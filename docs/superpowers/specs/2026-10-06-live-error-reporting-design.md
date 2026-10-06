@@ -215,3 +215,23 @@ From the 2026-10-06 status review, in agreed priority for the live-game goal:
 - **D. Parity gaps as players need them.** Note boards, bans, `play`, broken
   `clone`.
 - Save-on-SIGTERM, if deploy-time progress loss becomes a real complaint.
+- **Evaluate an out-of-the-box event processing paradigm.** Today every layer
+  is hand-rolled: a `select()` poll loop (miniboa's `asyncio.py` is not real
+  asyncio), pulse countdown counters in `update_handler`, direct function
+  calls between systems, a custom prog trigger registry
+  (`prog_triggers.fire_*`), and, after this spec, a custom notifier. Evaluate
+  replacing these with established tools:
+  - **Loop and scheduling:** a real `asyncio` event loop, with ticks as
+    scheduled tasks and a maintained telnet stack (e.g. `telnetlib3`).
+  - **Game events:** a pub/sub event bus (e.g. `blinker`, `pyee`), so combat,
+    death, movement, and speech are published once and consumed by progs,
+    logging, and reporting.
+  - **Error and event reporting:** an off-the-shelf SDK (e.g. Sentry, which
+    has built-in grouping, dedup, rate limits, and alert routing to Discord)
+    or OpenTelemetry, in place of `notify.py`.
+
+  Criteria: player-facing behavior unchanged, migration cost, test
+  determinism (fake clock, no network), new dependencies, and what it removes.
+  This spec does not wait on that evaluation. Its `guarded` boundaries and the
+  `notify` API stay valid, and a later move would only swap what sits behind
+  them.
