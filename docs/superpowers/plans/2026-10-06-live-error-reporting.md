@@ -149,7 +149,7 @@ def discord():
 
 Create `tests/test_notify.py`:
 
-```python
+````python
 """Discord notifier: message format, dedup, delivery safety. No network."""
 import pytest
 
@@ -270,7 +270,7 @@ def test_lifecycle_lines(discord):
 
 def test_package_version_is_a_string():
     assert isinstance(notify.package_version(), str)
-```
+````
 
 - [ ] **Step 3: Run the tests to verify they fail**
 
@@ -279,7 +279,7 @@ Expected: FAIL / ERROR with `ImportError: cannot import name 'notify' from 'rom2
 
 - [ ] **Step 4: Write `src/rom24/notify.py`**
 
-```python
+````python
 """Discord webhook notifier for swallowed exceptions and server lifecycle events.
 
 Off unless PYROM_DISCORD_WEBHOOK is set: every public call is then a no-op and
@@ -539,7 +539,7 @@ def report_lifecycle(event, detail=""):
 def flush(timeout):
     notifier = _get()
     return notifier.flush(timeout) if notifier else True
-```
+````
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
