@@ -797,17 +797,10 @@ class Pc(living.Living):
                 # or played-time math below would count the gap between
                 # sessions as played time.
                 obj.logon = merc.current_time
-                # This just ensures that all items the player has are actually loaded.
-                if obj.inventory:
-                    for item_id in obj.inventory[:]:
-                        handler_item.Items.load(
-                            instance_id=item_id, player_name=player_name
-                        )
-                for item_id in obj.equipped.values():
-                    if item_id and item_id not in obj.inventory:
-                        handler_item.Items.load(
-                            instance_id=item_id, player_name=player_name
-                        )
+                # Pc.__init__(**kwargs), called by from_json just above to
+                # build obj, already loaded every inventory and worn item
+                # once; loading them again here only duplicated the work and
+                # logged a spurious "already loaded" warning per item.
                 return obj
             else:
                 logger.error("Could not load player file for %s", player_name)
