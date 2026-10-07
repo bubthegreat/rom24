@@ -99,13 +99,17 @@ class Pc(living.Living):
                 self.master = None
                 self.leader = None
                 self.pet = None
+                # A worn item is carried exactly once (stock's single
+                # carrying list). Pfiles saved before Task 20 can list a
+                # removed item twice; drop the repeats.
+                self.inventory = list(dict.fromkeys(self.inventory))
                 if self.inventory:
                     for instance_id in self.inventory[:]:
                         handler_item.Items.load(
                             instance_id=instance_id, player_name=self.name
                         )
                 for item_id in self.equipped.values():
-                    if item_id:
+                    if item_id and item_id not in self.inventory:
                         handler_item.Items.load(
                             instance_id=item_id, player_name=self.name
                         )
@@ -732,7 +736,8 @@ class Pc(living.Living):
                 item = instance.items[item_id]
                 item.save(in_inventory=True, player_name=self.name, force=force)
         for item_id in self.equipped.values():
-            if item_id:
+            # A worn item is carried too, and was saved above.
+            if item_id and item_id not in self.inventory:
                 if item_id not in instance.items:
                     # logger.error('Item %d is in Player %s\'s inventory, but does not exist?', item_id, self.name)
                     continue
@@ -763,7 +768,7 @@ class Pc(living.Living):
                             instance_id=item_id, player_name=player_name
                         )
                 for item_id in obj.equipped.values():
-                    if item_id:
+                    if item_id and item_id not in obj.inventory:
                         handler_item.Items.load(
                             instance_id=item_id, player_name=player_name
                         )

@@ -329,12 +329,7 @@ def _unused_item_vnum(item_type=None):
 
 
 def _discard(mob):
-    """Extract a reset mob. Living.extract (via raw_unequip) appends each worn
-    item to the inventory it never left, then extracts it twice and raises
-    KeyError. Clear the worn slots first so each item is extracted once."""
-    for slot in mob.equipped:
-        mob.equipped[slot] = None
-    mob.inventory[:] = list(dict.fromkeys(mob.inventory))
+    """Extract a reset mob, worn gear and all."""
     mob.extract(True)
 
 

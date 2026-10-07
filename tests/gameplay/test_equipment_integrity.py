@@ -1,0 +1,221 @@
+"""Equipment and extract integrity match stock ROM 2.4b6.
+
+Stock keeps a worn object in ch->carrying with wear_loc != WEAR_NONE: one
+list, no duplicates. The port's matching model: a worn item is in
+``ch.inventory`` exactly once, and its worn state lives in the slot mapping
+(``ch.equipped``) and ``item.equipped_to``. Unequipping only clears the slot.
+
+Stock references: handler.c equip_char, unequip_char, obj_from_char,
+extract_char, extract_obj, get_obj_carry, get_obj_type; act_info.c
+show_list_to_char; act_obj.c do_wear; act_comm.c nuke_pets; act_wiz.c
+do_mstat; db.c number_fuzzy.
+"""
+import json
+import os
+from types import SimpleNamespace
+
+import pytest
+
+from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from rom24 import (
+    db,
+    game_utils,
+    handler_ch,
+    handler_pc,
+    instance,
+    merc,
+    object_creator,
+    settings,
+)
+
+SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
+VEST = merc.OBJ_VNUM_SCHOOL_VEST
+SHIELD = merc.OBJ_VNUM_SCHOOL_SHIELD
+RING = 3043  # a ring fits either finger
+
+
+@pytest.fixture
+def player_dir(tmp_path, monkeypatch):
+    """Save/quit tests write pfiles to tmp_path, never src/data/players."""
+    monkeypatch.setattr(settings, "PLAYER_DIR", str(tmp_path))
+    return tmp_path
+
+
+def _geared_pc(name, room_vnum=3001):
+    pc = make_pc(name=name, room_vnum=room_vnum, level=20)
+    items = [spawn_item(vnum, pc) for vnum in (SWORD, VEST, SHIELD)]
+    for item in items:
+        run(pc, "wear %s" % item.name.split()[0])
+    return pc, items
+
+
+def _gone(pc):
+    if pc.instance_id in instance.characters:
+        pc.extract(True)
+
+
+# --- extract / quit -------------------------------------------------------------
+
+
+def test_extracting_a_geared_pc_extracts_each_item_once(booted_world, discord):
+    pc, items = _geared_pc("Eqextracter")
+    assert {i.instance_id for i in items} <= set(pc.equipped.values())
+
+    pc.extract(True)
+
+    for item in items:
+        assert item.instance_id not in instance.items
+        assert item.instance_id not in instance.instances_by_item.get(item.vnum, [])
+    assert pc.instance_id not in instance.characters
+    assert discord.drain() == []
+
+
+def test_quit_with_gear_succeeds_and_saves_the_gear(booted_world, player_dir, discord):
+    pc, items = _geared_pc("Eqquitter")
+    worn = {slot: i for slot, i in pc.equipped.items() if i}
+
+    out = run(pc, "quit")
+
+    assert "Alas, all good things must come to an end." in out
+    assert pc.instance_id not in instance.characters
+    for item in items:
+        assert item.instance_id not in instance.items
+    pdir = player_dir / "e" / "Eqquitter"
+    with open(pdir / "player.json") as fp:
+        saved = json.load(fp)["__class__/rom24.handler_pc.Pc"]
+    inventory = saved["inventory"]
+    assert sorted(inventory) == sorted(i.instance_id for i in items)
+    slots = dict(saved["slots"]["__class__/rom24.equipment.Equipped"]["equipped"]["__type__/OrderedDict"])
+    assert {s: i for s, i in slots.items() if i} == worn
+    for item in items:
+        assert (pdir / "inventory" / ("%d-item.json" % item.instance_id)).is_file()
+    assert discord.drain() == []
+
+
+# --- one inventory entry per worn item -------------------------------------------
+
+
+def test_remove_leaves_exactly_one_inventory_entry(booted_world, discord):
+    pc = make_pc(name="Eqremover", room_vnum=3001, level=20)
+    sword = spawn_item(SWORD, pc)
+    try:
+        run(pc, "wield sword")
+        assert pc.equipped["main_hand"] == sword.instance_id
+
+        run(pc, "remove sword")
+
+        assert pc.equipped["main_hand"] is None
+        assert pc.inventory.count(sword.instance_id) == 1
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_wear_remove_cycles_leave_no_duplicates(booted_world, discord):
+    pc = make_pc(name="Eqcycler", room_vnum=3001, level=20)
+    vest = spawn_item(VEST, pc)
+    try:
+        for _ in range(3):
+            run(pc, "wear vest")
+            assert pc.equipped["body"] == vest.instance_id
+            run(pc, "remove vest")
+            assert pc.equipped["body"] is None
+        assert pc.inventory == [vest.instance_id]
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_wear_all_skips_items_already_worn(booted_world, discord):
+    """Stock do_wear 'all' wears only obj->wear_loc == WEAR_NONE objects."""
+    pc = make_pc(name="Eqringer", room_vnum=3001, level=20)
+    ring = spawn_item(RING, pc)
+    try:
+        run(pc, "wear all")
+        run(pc, "wear all")
+
+        worn = [slot for slot, i in pc.equipped.items() if i == ring.instance_id]
+        assert len(worn) == 1
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_worn_item_is_not_found_as_carried(booted_world, discord):
+    """Stock get_obj_carry skips worn objects, so 'wear' cannot re-wear one."""
+    pc = make_pc(name="Eqrewearer", room_vnum=3001, level=20)
+    ring = spawn_item(RING, pc)
+    try:
+        run(pc, "wear ring")
+
+        out = run(pc, "wear ring")
+
+        assert "You do not have that item." in out
+        assert list(pc.equipped.values()).count(ring.instance_id) == 1
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_inventory_lists_only_unworn_items(booted_world, discord):
+    """Stock show_list_to_char shows only obj->wear_loc == WEAR_NONE objects."""
+    pc = make_pc(name="Eqlister", room_vnum=3001, level=20)
+    sword = spawn_item(SWORD, pc)
+    vest = spawn_item(VEST, pc)
+    try:
+        run(pc, "wear vest")
+
+        inv = run(pc, "inventory")
+        eq = run(pc, "equipment")
+
+        assert sword.short_descr in inv
+        assert vest.short_descr not in inv
+        assert vest.short_descr in eq
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_taking_a_worn_item_from_its_wearer_unequips_it(booted_world, discord):
+    """Stock obj_from_char calls unequip_char on a worn object."""
+    pc = make_pc(name="Eqtaker", room_vnum=3001, level=20)
+    sword = spawn_item(SWORD, pc)
+    try:
+        run(pc, "wield sword")
+
+        pc.get(sword)
+
+        assert pc.equipped["main_hand"] is None
+        assert sword.instance_id not in pc.inventory
+        assert sword.environment is None
+        sword.extract()
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_old_pfile_with_a_duplicate_loads_without_it(booted_world, player_dir, discord):
+    pc = make_pc(name="Eqdupeload", room_vnum=3001, level=20)
+    sword = spawn_item(SWORD, pc)
+    run(pc, "wield sword")
+    pc.save(force=True)
+    pc.extract(True)
+    pfile = player_dir / "e" / "Eqdupeload" / "player.json"
+    with open(pfile) as fp:
+        raw = json.load(fp)
+    # What the old raw_unequip produced: the worn id appended a second time.
+    raw["__class__/rom24.handler_pc.Pc"]["inventory"] += [sword.instance_id]
+    with open(pfile, "w") as fp:
+        json.dump(raw, fp)
+
+    loaded = handler_pc.Pc.load("Eqdupeload")
+    try:
+        _room(3001).put(loaded)  # as nanny does after the load
+        assert loaded.inventory == [sword.instance_id]
+        assert loaded.equipped["main_hand"] == sword.instance_id
+        assert instance.items[sword.instance_id].equipped_to == "main_hand"
+        loaded.extract(True)
+        assert sword.instance_id not in instance.items
+        assert discord.drain() == []
+    finally:
+        _gone(loaded)

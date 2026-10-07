@@ -225,7 +225,7 @@ def show_list_to_char(clist, ch, fShort, fShowNothing):
     item_dict = collections.OrderedDict()
     for item_id in clist:
         item = instance.items[item_id]
-        if ch.can_see_item(item):
+        if not item.equipped_to and ch.can_see_item(item):
             # logger.trace("Showing an item")
             frmt = handler_item.format_item_to_char(item, ch, fShort)
             if frmt not in item_dict:

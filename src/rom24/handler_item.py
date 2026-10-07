@@ -455,9 +455,9 @@ class Items(
 
     # Extract an obj from the world.
     def extract(self):
+        # Stock extract_obj: leave wherever it is (a wearer unequips it on
+        # the way out).
         if self.environment:
-            if self.equipped_to:
-                self.in_living.raw_unequip(self)
             self.environment.get(self)
             for item_id in self.inventory[:]:
                 if self.instance_id not in instance.items:

@@ -293,6 +293,9 @@ class Living(
 
     def get(self, instance_object):
         if instance_object.is_item and instance_object.instance_id in self.inventory:
+            # Stock obj_from_char: a worn object is unequipped as it leaves.
+            if instance_object.equipped_to:
+                self.raw_unequip(instance_object)
             self.inventory.remove(instance_object.instance_id)
             self.carry_number -= instance_object.get_number()
             self.carry_weight -= instance_object.get_weight()
@@ -681,10 +684,8 @@ class Living(
             handler_ch.die_follower(self)
         fight.stop_fighting(self, True)
 
-        for item_id in self.equipped.values():
-            if item_id:
-                item = instance.global_instances[item_id]
-                self.raw_unequip(item)
+        # Stock extract_char: extract each carried object once. A worn item
+        # is carried too, and leaving the inventory unequips it.
         for item_id in self.inventory[:]:
             item = instance.global_instances[item_id]
             item.extract()
@@ -783,8 +784,12 @@ class Living(
         number, arg = game_utils.number_argument(argument)
         count = 0
         for item_id in ch.items:
-            item = instance.items.get(item_id, None)
-            if viewer.can_see_item(item) and game_utils.is_name(arg, item.name.lower()):
+            item = instance.items[item_id]
+            if (
+                not item.equipped_to
+                and viewer.can_see_item(item)
+                and game_utils.is_name(arg, item.name.lower())
+            ):
                 count += 1
                 if count == number:
                     return item
@@ -1262,7 +1267,6 @@ class Living(
         if item.flags.two_handed and self.slots.off_hand:
             self.equipped["off_hand"] = None
         self.equipped[item.equipped_to] = None
-        self.inventory += [item.instance_id]
         self.remove_affect(item)
         if (
             item.flags.light

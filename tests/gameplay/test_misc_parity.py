@@ -73,7 +73,8 @@ def test_compare_single_item_against_worn(booted_world):
     run(pc, "wear vest")
     assert vest_worn.equipped_to or vest_carried.equipped_to
 
-    out = run(pc, "compare 2.vest")
+    # Stock get_obj_carry skips worn objects, so "vest" is the carried one.
+    out = run(pc, "compare vest")
 
     assert "aren't wearing anything comparable" not in out.lower(), out
     assert "look" in out.lower(), out
