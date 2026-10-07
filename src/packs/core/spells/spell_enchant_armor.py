@@ -87,8 +87,10 @@ def spell_enchant_armor(ctx):
         obj.affected[:] = []
 
         # clear all flags */
-        obj.item_attributes = set()
-        obj.item_restrictions = set()
+        # Stock clears extra_flags only. The port keeps two stock wear
+        # flags beside them, take and no_sac; leave those alone.
+        obj.item_attributes = obj.item_attributes & {"take"}
+        obj.item_restrictions = obj.item_restrictions & {"no_sac"}
         return
 
     if result <= fail:  # failed, no bad result */

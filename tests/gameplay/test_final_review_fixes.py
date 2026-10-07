@@ -6,7 +6,9 @@ Each test pins one finding from the final review brief against stock ROM
 Stock references: handler.c affect_remove_obj / affect_to_obj; save.c
 fwrite_char (never writes ch->on); update.c hit_gain / mana_gain / move_gain;
 act_info.c show_char_to_char_0; effects.c fire_effect (acts to
-obj->in_room->people, the room's first occupant).
+obj->in_room->people, the room's first occupant); magic.c
+spell_enchant_weapon / spell_enchant_armor (disenchant clears extra_flags
+only; ITEM_TAKE and ITEM_NO_SAC are wear flags).
 """
 import json
 import os
@@ -18,6 +20,7 @@ from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import const, effects, handler_pc, instance, merc, settings, update
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
+VEST = merc.OBJ_VNUM_SCHOOL_VEST
 SCROLL = 1362  # an old scroll: level 0, not burn-proof
 
 
@@ -211,3 +214,42 @@ def test_dragon_fire_breath_over_a_floor_scroll_damages_the_player(
         pc.extract(True)
         if dragon.instance_id in instance.characters:
             dragon.extract(True)
+
+
+# --- I2: a disenchanted item keeps its wear flags ----------------------------------
+
+
+@pytest.mark.parametrize("spell, vnum", [("enchant weapon", SWORD), ("enchant armor", VEST)])
+def test_disenchant_clears_extra_flags_but_keeps_take_and_no_sac(
+    booted_world, monkeypatch, discord, spell, vnum
+):
+    """Stock clears obj->extra_flags; the port's take/no_sac are stock wear flags."""
+    keyword = "finaldis%d" % vnum
+    pc = make_pc(name="Finaldis%d" % vnum, level=10, room_vnum=3001)
+    item = spawn_item(vnum, pc)
+    item.name = keyword
+    item.enchanted = True  # judge the roll by the item's own, empty affects
+    item.affected = []
+    item.flags.glow = True
+    item.flags.no_drop = True
+    item.flags.no_sac = True
+    assert item.flags.take
+    randint = random.randint
+    monkeypatch.setattr(random, "randint", lambda a, b: 4)  # the disenchant band at level 1
+
+    const.skill_table[spell].spell_fun(spell, 1, pc, item, merc.TARGET_ITEM)
+
+    monkeypatch.setattr(random, "randint", randint)
+    assert "glows brightly, then fades" in "".join(pc.captured)
+    assert not item.flags.glow and not item.flags.no_drop  # extra flags cleared
+    assert item.flags.take and item.flags.no_sac  # wear flags kept
+    try:
+        run(pc, "drop " + keyword)
+        assert item.instance_id in pc.in_room.items
+        run(pc, "get " + keyword)
+        assert item.instance_id in pc.inventory
+        assert discord.drain() == []
+    finally:
+        pc.extract(True)
+        if item.instance_id in instance.items:
+            item.extract()
