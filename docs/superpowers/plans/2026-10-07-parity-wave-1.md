@@ -403,3 +403,11 @@ Fix each against stock, with a test each (`tests/gameplay/test_combat_equipment.
 ### Task 22: Smoke test must not write into the repo
 
 `tests/gameplay/test_smoke_all_commands.py` runs every command for `Smoke<idx>` PCs without redirecting `settings.PLAYER_DIR`, so it writes `src/data/players/s/Smoke*`. The `bug` / `typo` commands also append to the real `bug.txt` / `typo.txt`. Fix: in the smoke test (or a shared gameplay fixture), redirect PLAYER_DIR and the bug/typo/idea file paths (find their settings) to tmp_path. Test: running the smoke test leaves `git status` for src/data/players, bug.txt and typo.txt unchanged (assert the files' mtimes or contents before and after inside the test, or assert the redirected paths were used).
+
+---
+
+### Task 23: Loop and attribute robustness (found during Tasks 20–21)
+
+1. Loops over a snapshot of a room's people that resolve `instance.characters[id]` can now meet a character extracted earlier in the same loop (pets are extracted with their owner; Task 20). Known sites: `fight.check_assist` (~52-53), area-damage loops such as `do_brandish` (~43), the `do_purge` room branch (~20-21), plus any similar `for x_id in room.people[:]` loop that can kill or extract (spells: earthquake, area breaths, holy word, demonfire, and others; grep the pattern). Fix: resolve with `.get` and skip a missing id. Stock frees and skips. Test: an NPC assister kills a PC whose pet comes later in the room snapshot, and check_assist raises nothing (`discord.drain() == []` through violence_update).
+2. `living.py` (~1024) tests `item.equipped_to` with a substring check where a membership/equality check is meant. Fix it to match the Task 20 equipment model.
+3. `.contents` doesn't exist on Living/Pc/Npc, but `spell_remove_curse.py` (~55, the character-target branch) and `save.py` (~83, legacy) read it. Stock remove curse on a character iterates `victim->carrying` for NODROP/NOREMOVE items and uncurses one. Fix remove curse to iterate the victim's inventory (and worn items) as stock does; fix or delete the dead save.py reference. Test: `cast 'remove curse' <player>` uncurses a cursed item the player carries.
