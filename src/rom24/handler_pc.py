@@ -1,5 +1,6 @@
 import os
 import random
+import shutil
 import time
 import json
 import copy
@@ -783,7 +784,14 @@ class Pc(living.Living):
                     # logger.error('Item %d is in Player %s\'s inventory, but does not exist?', item_id, self.name)
                     continue
                 item = instance.items[item_id]
-                item.save(is_equipped=True, player_name=self.name, force=force)
+                item.save(in_inventory=True, player_name=self.name, force=force)
+        # Every carried item now lives in inventory/. An equipment/ folder
+        # only holds stale copies from the old drop/put/sell of a worn item
+        # (it lay in a room); left in place, a copy could load the item into
+        # that room as well as onto the player.
+        equipment_dir = os.path.join(pathname, "equipment")
+        if os.path.isdir(equipment_dir):
+            shutil.rmtree(equipment_dir, ignore_errors=True)
 
     @classmethod
     def load(cls, player_name: str = None):

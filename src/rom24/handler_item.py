@@ -621,10 +621,21 @@ class Items(
 
         target_file = f"{number}-item.json"
         filename = None
-        for a_path, a_directory, i_files in os.walk(pathname):
-            if target_file in i_files:
-                filename = os.path.join(a_path, target_file)
-                break
+        if player_name:
+            # inventory/ is the folder the current model writes. An
+            # equipment/ copy is a leftover of the old drop/put/sell of a
+            # worn item and must never shadow it, whatever order os.walk
+            # visits the folders in.
+            for folder in ("inventory", "equipment"):
+                candidate = os.path.join(pathname, folder, target_file)
+                if os.path.isfile(candidate):
+                    filename = candidate
+                    break
+        if not filename:
+            for a_path, a_directory, i_files in os.walk(pathname):
+                if target_file in i_files:
+                    filename = os.path.join(a_path, target_file)
+                    break
         if not filename:
             raise ValueError("Cannot find %s" % target_file)
 
