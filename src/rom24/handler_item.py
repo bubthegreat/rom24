@@ -666,13 +666,11 @@ def get_item(ch, item, this_container):
     if item.in_room:
         for gch_id in item.in_room.people[:]:
             gch = instance.characters[gch_id]
-            if gch.on:
-                on_item = instance.items[gch.on]
-                if on_item.instance_id in item.in_room.items:
-                    handler_game.act(
-                        "$N appears to be using $p.", ch, item, gch, merc.TO_CHAR
-                    )
-                    return
+            if gch.on == item.instance_id:
+                handler_game.act(
+                    "$N appears to be using $p.", ch, item, gch, merc.TO_CHAR
+                )
+                return
     # Get things from a container.
     if this_container:
         if this_container.vnum == merc.OBJ_VNUM_PIT and ch.trust < item.level:
