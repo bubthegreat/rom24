@@ -1054,17 +1054,13 @@ def make_corpse(ch):
     corpse.short_descr = corpse.short_descr % name
     corpse.description = corpse.description % name
 
-    for item_id in ch.equipped.values():
-        if not item_id:
-            continue
-        item = instance.items[item_id]
-        ch.unequip(item.equipped_to, silent=True, forced=True)
-
     for item_id in ch.inventory[:]:
         item = instance.items[item_id]
-        floating = False
-        if item.flags.float:
-            floating = True
+        # Stock checks wear_loc == WEAR_FLOAT before obj_from_char clears it:
+        # a float-capable item that merely sits in inventory, unworn, is not
+        # floating. ch.get() unequips (silently, regardless of no_remove,
+        # same as stock obj_from_char) and removes it in one step.
+        floating = item.equipped_to == "float"
         ch.get(item)
         if item.item_type == ITEM_POTION:
             item.timer = random.randint(500, 1000)
@@ -1522,8 +1518,11 @@ def disarm(ch, victim):
     )
     handler_game.act("You disarm $N!", ch, None, victim, TO_CHAR)
     handler_game.act("$n disarms $N!", ch, None, victim, TO_NOTVICT)
-    victim.unequip("main_hand")
-    if not item.flags.no_drop or item.flags.shop_inventory:
+    # Stock obj_from_char: unequip and remove from the victim in one step.
+    victim.get(item)
+    if item.flags.no_drop or item.flags.shop_inventory:
+        victim.put(item)
+    else:
         victim.in_room.put(item)
         if victim.is_npc() and victim.wait == 0 and victim.can_see_item(item):
             handler_item.get_item(victim, item, None)

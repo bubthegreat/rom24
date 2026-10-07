@@ -370,12 +370,8 @@ class Items(
     def apply_ac(self, ac_position):
         if self.item_type != merc.ITEM_ARMOR:
             return 0
-        multi = {"body": 3, "head": 2, "legs": 2, "about": 2}
-        for worn_on in self.equipped_to:
-            if worn_on in multi.keys():
-                return multi[worn_on] * self.value[ac_position]
-        else:
-            return self.value[ac_position]
+        multi = {"body": 3, "head": 2, "legs": 2, "about_body": 2}
+        return multi.get(self.equipped_to, 1) * self.value[ac_position]
 
     # enchanted stuff for eq */
     def affect_enchant(self):
