@@ -14,19 +14,51 @@ from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import boundary
 
 
 done = False
+shutdown_reason = None
+
+APOLOGY = "Oops — something broke. It's been reported.\n"
+LOGIN_REDACTED = "<login input redacted>"
 
 
 def process_input():
     for d in merc.descriptor_list:
         if d.active and d.cmd_ready and d.connected:
-            d.connected()
-            if d.is_connected(nanny.con_playing):
-                ch = handler_ch.CH(d)
-                if ch:
-                    ch.timer = 0
+            _process_descriptor(d)
+
+
+def _process_descriptor(d):
+    """Run one queued input line. A failure reaches only this descriptor."""
+    playing = d.is_connected(nanny.con_playing)
+    ch = handler_ch.CH(d) if playing else None
+    if playing:
+        cmd = d.command_list[0] if d.command_list else None
+        room = ch.in_room.vnum if ch and ch.in_room else None
+    else:
+        cmd, room = LOGIN_REDACTED, None  # never post login input (passwords)
+    with boundary.guard("command", ch=ch, cmd=cmd, room=room) as g:
+        d.connected()
+        if d.is_connected(nanny.con_playing):
+            ch = handler_ch.CH(d)
+            if ch:
+                ch.timer = 0
+    if g.failed:
+        d.send(APOLOGY)
+
+
+def check_breaker():
+    """Halt the loop if errors are arriving fast enough to mean a hot loop."""
+    global done, shutdown_reason
+    if boundary.breaker.tripped and not done:
+        shutdown_reason = "halt: more than %d errors in %d s" % (
+            boundary.HALT_ERRORS,
+            boundary.HALT_WINDOW,
+        )
+        logger.critical("Circuit breaker tripped (%s); halting.", shutdown_reason)
+        done = True
 
 
 def set_connected(self, state):
@@ -240,7 +272,7 @@ def game_loop(server):
     from rom24.pyom import startup_time
 
     # import sysutils
-    global done
+    global done, shutdown_reason
 
     db.boot_db()
 
@@ -254,16 +286,9 @@ def game_loop(server):
     logger.info("Beginning server polling.")
     logger.info("Pyom is ready to rock on port %d", server.port)
 
-    done = False
-    errors = 0
     while not done:
-        try:
+        with boundary.guard("game_loop"):
             server.poll()
             process_input()
             update_handler()
-        except Exception as e:
-            logger.exception("Exception %s caught - continuing loop.", e)
-            # Protect us from infinite errors.
-            errors += 1
-            if errors > 50:
-                done = True
+        check_breaker()

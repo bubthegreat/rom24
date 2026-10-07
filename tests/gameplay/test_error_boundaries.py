@@ -1,0 +1,109 @@
+"""Error boundaries in the live loop: one failure must not hurt anyone else."""
+from types import MethodType
+
+import pytest
+
+from helpers import make_pc
+from rom24 import api, boundary, comm, interp, living, merc, nanny
+
+
+class _LiveDesc:
+    """Descriptor stand-in that process_input can drive: one queued input line."""
+
+    def __init__(self, ch, line, state=nanny.con_playing):
+        self.active = True
+        self.command_list = [line]
+        self.cmd_ready = True
+        self.character = ch
+        self.original = None
+        self.snoop_by = None
+        self.sent = []
+        self.connected = MethodType(state, self)
+
+    def is_connected(self, state):
+        return self.connected == MethodType(state, self)
+
+    def get_command(self):
+        cmd = self.command_list.pop(0) if self.command_list else None
+        self.cmd_ready = bool(self.command_list)
+        return cmd
+
+    def send(self, text):
+        self.sent.append(text)
+
+
+@pytest.fixture
+def temp_commands(booted_world):
+    """Register xboomx (raises) and xpingx (answers pong); remove them afterwards."""
+
+    def do_xboomx(ctx):
+        raise RuntimeError("boom")
+
+    def do_xpingx(ctx):
+        ctx.ch.send("pong")
+
+    api.register("xboomx", do_xboomx, pos=merc.POS_DEAD)
+    api.register("xpingx", do_xpingx, pos=merc.POS_DEAD)
+    yield
+    for name in ("xboomx", "xpingx"):
+        interp.cmd_table.pop(name, None)
+        if hasattr(living.Living, "do_" + name):
+            delattr(living.Living, "do_" + name)
+
+
+def test_raising_command_apologizes_reports_and_spares_other_players(
+    temp_commands, discord, monkeypatch
+):
+    boomer = make_pc(name="Boomer")
+    pinger = make_pc(name="Pinger")
+    d1 = _LiveDesc(boomer, "xboomx now")
+    d2 = _LiveDesc(pinger, "xpingx")
+    monkeypatch.setattr(merc, "descriptor_list", [d1, d2])
+
+    comm.process_input()
+
+    assert d1.sent == [comm.APOLOGY]
+    assert "pong" in "".join(pinger.captured)
+    [post] = discord.drain()
+    assert "RuntimeError: boom" in post
+    assert "player=Boomer" in post
+    assert "cmd=xboomx now" in post
+    assert "room=%d" % merc.ROOM_VNUM_SCHOOL in post
+    assert "subsystem=command" in post
+
+
+def test_login_input_is_never_posted(discord, monkeypatch, booted_world):
+    def con_boom(self):
+        self.get_command()
+        raise RuntimeError("login broke")
+
+    d = _LiveDesc(make_pc(name="Newbie"), "hunter2", state=con_boom)
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    comm.process_input()
+
+    assert d.sent == [comm.APOLOGY]
+    [post] = discord.drain()
+    assert "hunter2" not in post
+    assert "cmd=" + comm.LOGIN_REDACTED in post
+    assert "player=" not in post
+
+
+def test_check_breaker_halts_with_reason(monkeypatch):
+    monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(comm, "shutdown_reason", None)
+    for _ in range(boundary.HALT_ERRORS + 1):
+        boundary.breaker.record()
+
+    comm.check_breaker()
+
+    assert comm.done is True
+    assert comm.shutdown_reason.startswith("halt: more than 50 errors")
+
+
+def test_check_breaker_does_nothing_when_healthy(monkeypatch):
+    monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(comm, "shutdown_reason", None)
+    comm.check_breaker()
+    assert comm.done is False
+    assert comm.shutdown_reason is None
