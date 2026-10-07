@@ -182,6 +182,69 @@ def test_purging_a_player_with_a_pet(booted_world, player_dir, discord):
             _gone(ch)
 
 
+def _restore_characters(monkeypatch, *chars):
+    """Undo a stand-in character list, then drop anything extracted under it."""
+    monkeypatch.undo()
+    for ch in chars:
+        if ch.instance_id in instance.global_instances:
+            _gone(ch)
+        else:
+            instance.characters.pop(ch.instance_id, None)
+
+
+def test_char_update_survives_a_pet_owner_dying_mid_tick(
+    booted_world, player_dir, monkeypatch, discord
+):
+    pc = make_pc(name="Eqtickdier", room_vnum=3001, level=20)
+    pet = _give_pet(pc)
+    pc.position, pc.hit = merc.POS_MORTAL, -10  # the tick's damage(ch, ch, 1) kills
+    monkeypatch.setattr(update, "hit_gain", lambda ch: 0)
+    monkeypatch.setattr(update, "save_number", 0)
+    monkeypatch.setattr(
+        instance, "characters", {pc.instance_id: pc, pet.instance_id: pet}
+    )
+    try:
+        update.char_update()
+
+        assert pc.in_room is _death_room(pc)
+        assert pet.instance_id not in instance.characters
+        assert discord.drain() == []
+    finally:
+        _restore_characters(monkeypatch, pet, pc)
+
+
+def test_aggr_update_survives_a_pet_owner_killed_mid_loop(
+    booted_world, player_dir, monkeypatch, discord
+):
+    empty = next(
+        room.vnum for room in instance.rooms.values()
+        if 3000 <= room.vnum < 3100
+        and not room.people
+        and not room.room_flags & merc.ROOM_SAFE
+    )
+    pc = make_pc(name="Eqaggrvictim", room_vnum=empty, level=20)
+    brute = spawn_mob(3062, pc.in_room, level=30)
+    brute.act.set_bit(merc.ACT_AGGRESSIVE)
+    brute.act.rem_bit(merc.ACT_WIMPY)
+    brute.affected_by.set_bit(merc.AFF_INFRARED)  # sees in the dark too
+    pet = _give_pet(pc)  # after the brute in the room's people list
+    assert list(pc.in_room.people) == [pc.instance_id, brute.instance_id, pet.instance_id]
+    monkeypatch.setattr(pc.in_area, "empty", False)
+    monkeypatch.setattr(update.random, "randint", lambda a, b: b)  # always attack
+    monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: fight.raw_kill(victim))
+    monkeypatch.setattr(
+        instance, "characters", {c.instance_id: c for c in (pc, brute, pet)}
+    )
+    try:
+        update.aggr_update()
+
+        assert pc.in_room is _death_room(pc)
+        assert pet.instance_id not in instance.characters
+        assert discord.drain() == []
+    finally:
+        _restore_characters(monkeypatch, pet, brute, pc)
+
+
 # --- one inventory entry per worn item -------------------------------------------
 
 

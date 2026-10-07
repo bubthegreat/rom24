@@ -459,10 +459,10 @@ def char_update():
     ch_quit = []
     id_list = [instance_id for instance_id in instance.characters.keys()]
     for character_id in id_list:
-        with boundary.guard(
-            "char_update", entity=instance.characters.get(character_id), trips=False
-        ):
-            ch = instance.characters[character_id]
+        ch = instance.characters.get(character_id)
+        if ch is None:  # extracted earlier this tick (e.g. a dead owner's pet)
+            continue
+        with boundary.guard("char_update", entity=ch, trips=False):
             if ch.timer > 30:
                 ch_quit.append(ch)
 
@@ -797,7 +797,8 @@ def item_update():
 # * -- Furey
 # */
 def aggr_update():
-    for wch in instance.characters.values():
+    # A kill below can extract characters (a dead owner's pet), so walk a copy.
+    for wch in list(instance.characters.values()):
         with boundary.guard("aggr_update", entity=wch, trips=False):
             if (
                 wch.is_npc()
@@ -808,9 +809,10 @@ def aggr_update():
                 continue
 
             for ch_id in wch.in_room.people[:]:
-                ch = instance.characters[ch_id]
+                ch = instance.characters.get(ch_id)
                 if (
-                    not ch.is_npc()
+                    ch is None  # extracted by an earlier kill in this loop
+                    or not ch.is_npc()
                     or not ch.act.is_set(merc.ACT_AGGRESSIVE)
                     or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_SAFE)
                     or ch.is_affected(merc.AFF_CALM)
