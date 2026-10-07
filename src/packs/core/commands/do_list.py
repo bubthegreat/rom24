@@ -30,7 +30,8 @@ def do_list(ctx):
             ch.send("You can't do that here.\n")
             return
         found = False
-        for pet in pRoomIndexNext.people[:]:
+        for pet_id in pRoomIndexNext.people[:]:
+            pet = instance.characters[pet_id]
             if pet.act.is_set(merc.ACT_PET):
                 if not found:
                     found = True
@@ -62,7 +63,7 @@ def do_list(ctx):
                 else:
                     k = (item.vnum, item.short_descr)
                     if k not in items:
-                        items[k] = (item, 1)
+                        items[k] = [item, 1]
                     else:
                         items[k][1] += 1
         if not items:

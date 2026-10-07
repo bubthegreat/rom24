@@ -5,6 +5,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import merc
 from rom24 import game_utils
+from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import handler_room
 from rom24 import interp
@@ -24,7 +25,7 @@ def do_buy(ctx):
     if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):
         if ch.is_npc():
             return
-        argument, arg = merc.read_word(argument)
+        argument, arg = game_utils.read_word(argument)
         pRoomIndexNext = None
         # hack to make new thalos pets work
         if ch.in_room.vnum == 9621:
@@ -37,12 +38,12 @@ def do_buy(ctx):
             logger.warn("BUG: Do_buy: bad pet shop at vnum %d.", ch.in_room.vnum)
             ch.send("Sorry, you can't buy that here.\n")
             return
-        in_room = ch.in_room
-        ch.in_environment = pRoomIndexNext
+        old_environment = ch._environment
+        ch.environment = pRoomIndexNext.instance_id
         pet = ch.get_char_room(arg)
-        ch.in_environment = in_room
+        ch.environment = old_environment
 
-        if not pet or not state_checks.IS_SET(pet.act, handler_game.act_PET):
+        if not pet or not state_checks.IS_SET(pet.act, merc.ACT_PET):
             ch.send("Sorry, you can't buy that here.\n")
             return
         if ch.pet:
@@ -64,22 +65,22 @@ def do_buy(ctx):
             if ch.is_pc:
                 ch.check_improve("haggle", True, 4)
         ch.deduct_cost(cost)
-        pet = object_creator.create_mobile(pet.pIndexData)
-        pet.act = state_checks.SET_BIT(pet.act, handler_game.act_PET)
-        pet.affected_by = state_checks.SET_BIT(pet.affected_by, merc.AFF_CHARM)
+        pet = object_creator.create_mobile(instance.npc_templates[pet.vnum])
+        pet.act.set_bit(merc.ACT_PET)
+        pet.affected_by.set_bit(merc.AFF_CHARM)
         pet.comm = merc.COMM_NOTELL | merc.COMM_NOSHOUT | merc.COMM_NOCHANNELS
 
-        argument, arg = merc.read_word(argument)
+        argument, arg = game_utils.read_word(argument)
         if arg:
             pet.name = "%s %s" % (pet.name, arg)
         pet.description = "%sA neck tag says 'I belong to %s'.\n" % (
             pet.description,
             ch.name,
         )
-        pet.put(ch.in_room)
-        merc.add_follower(pet, ch)
-        pet.leader = ch
-        ch.pet = pet
+        ch.in_room.put(pet)
+        handler_ch.add_follower(pet, ch)
+        pet.leader = ch.instance_id
+        ch.pet = pet.instance_id
         ch.send("Enjoy your pet.\n")
         handler_game.act("$n bought $N as a pet.", ch, None, pet, merc.TO_ROOM)
         return
