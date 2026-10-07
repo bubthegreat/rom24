@@ -338,3 +338,16 @@ Also (found during Task 15):
 - A P reset into a container already holding `arg4` items adds none.
 - An E reset equips into the `arg3` wear location.
 - `number_percent()` can return 100 (pin `random.randint`, or check the call bounds).
+
+---
+
+### Task 19: Live game time (`current_time`) (found during Task 17)
+
+**Bug.** `merc.current_time` starts at 0 and is never updated. Stock sets `current_time` from the system clock on every game-loop pass (comm.c game_loop: `gettimeofday(&now_time); current_time = (time_t) now_time.tv_sec;`). Every played-time calculation therefore runs against 0: xp_compute's `time_per_level`, `advance_level`'s `last_level`, save's `Plyd` (played time), logon-based idle timers, and anything else that reads current_time. Some modules also import it with `from rom24.merc import *`, which takes a stale one-time copy, so updating `merc.current_time` alone would not reach them.
+
+**Fix.** Update `merc.current_time` once per game-loop iteration (comm.game_loop, where stock does it). Make every reader use the live value (`merc.current_time` through the module, or a small accessor), not a star-imported copy. Grep every use of `current_time`.
+
+**Tests** (`tests/gameplay/test_game_time.py`):
+- After one game-loop step (call the function that updates it, or a small extracted helper), `merc.current_time` is close to `time.time()`.
+- A PC's played time saved by `save` grows with real time elapsed since logon (monkeypatch time).
+- xp_compute's time adjustment uses real played time (with played time below the stock threshold, a low-level character's XP is reduced as stock does).
