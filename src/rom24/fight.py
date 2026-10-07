@@ -4,6 +4,7 @@ import random
 logger = logging.getLogger(__name__)
 
 from rom24.merc import *
+from rom24 import merc
 from rom24 import handler_ch
 from rom24 import handler_item
 from rom24 import object_creator
@@ -1372,13 +1373,15 @@ def xp_compute(gch, victim, total_levels):
         xp = 15 * xp // (gch.level - 25)
     # reduce for playing time */
     # compute quarter-hours per level */
-    # gch.played is always >= 0, but current_time - gch.logon can go
-    # negative in this port (merc.current_time never advances past 0 -
-    # tracked separately as Task 19), so this dividend is not provably
-    # non-negative; use c_div for C-exact truncation either way.
+    # Read merc.current_time live through the module: `from rom24.merc
+    # import *` above only copied the value at import time, which would
+    # stay stale. gch.played is always >= 0, but merc.current_time -
+    # gch.logon can in principle still be negative (e.g. a pinned test
+    # clock), so this dividend is not provably non-negative; use c_div for
+    # C-exact truncation either way.
     time_per_level = game_utils.c_div(
         game_utils.c_div(
-            4 * (gch.played + int(current_time - gch.logon)), 3600
+            4 * (gch.played + int(merc.current_time - gch.logon)), 3600
         ),
         gch.level,
     )

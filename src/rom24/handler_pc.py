@@ -62,7 +62,12 @@ class Pc(living.Living):
         self.prefix = ""
         self.lines = 22
         self.played = 0
-        self.logon = 0
+        # Stock's clear_char (db.c) stamps logon from the live current_time
+        # at character creation; a brand-new Pc (not loaded from a pfile)
+        # never goes through Pc.load()'s login stamp below, so it needs the
+        # same live value here, not a fixed 0 (which would make current
+        # session time look enormous once merc.current_time is advancing).
+        self.logon = merc.current_time
         self.practice = 0
         self.train = 0
         self.dampen = False
@@ -648,6 +653,15 @@ class Pc(living.Living):
             else:
                 tmp_dict[k] = v
 
+        # Stock writes Plyd as ch->played + (current_time - ch->logon) on
+        # every save (save.c fwrite_char), without ever mutating ch->played
+        # itself mid-session - the next load's base is always "played at
+        # last save/load", and the clock accrues again from the fresh
+        # logon stamped by Pc.load(). Mirror that here: compute the live
+        # total for the saved file, but leave self.played untouched so a
+        # second save in the same session doesn't double-count.
+        tmp_dict["played"] = self.played + int(merc.current_time - self.logon)
+
         cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
         return {cls_name: outer_encoder(tmp_dict)}
 
@@ -761,6 +775,14 @@ class Pc(living.Living):
             if isinstance(obj, Pc):
                 obj._last_login = time.time()
                 obj._last_logout = None
+                # Stock sets ch->logon = current_time where a connection
+                # starts playing a character (db.c clear_char / recycle.c);
+                # this port's equivalent moment is loading the pfile back
+                # in at login. The pfile's own "logon" value (whatever it
+                # was when last saved) must not survive into this session,
+                # or played-time math below would count the gap between
+                # sessions as played time.
+                obj.logon = merc.current_time
                 # This just ensures that all items the player has are actually loaded.
                 if obj.inventory:
                     for item_id in obj.inventory[:]:

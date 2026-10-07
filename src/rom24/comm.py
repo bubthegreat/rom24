@@ -321,6 +321,20 @@ def is_reconnecting(d, name):
     return False
 
 
+def tick_clock():
+    """Refresh merc.current_time from the wall clock.
+
+    Stock stamps `current_time` from gettimeofday() on every game-loop pass
+    (comm.c game_loop_unix: `gettimeofday(&last_time, NULL); current_time =
+    (time_t) last_time.tv_sec;`). game_loop() itself can't run under pytest
+    (db.boot_db() is not idempotent), so this is pulled out as its own
+    function: the loop calls it once per iteration, and tests call it (or
+    set merc.current_time directly) without booting the game loop.
+    """
+    merc.current_time = int(time.time())
+    return merc.current_time
+
+
 def game_loop(server):
     from rom24.update import update_handler
     from rom24.pyom import startup_time
@@ -349,6 +363,7 @@ def game_loop(server):
 
     while not done:
         with boundary.guard("game_loop"):
+            tick_clock()
             server.poll()
             process_input()
             update_handler()

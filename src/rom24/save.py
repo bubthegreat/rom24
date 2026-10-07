@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 from rom24 import object_creator
 from rom24 import instance
 from rom24.merc import *
+from rom24 import merc
 from rom24 import tables
 from rom24 import world_classes
 from rom24 import settings
@@ -142,7 +143,7 @@ def fwrite_char(ch):
     chdict["Cla"] = ch.guild.name
     chdict["Levl"] = ch.level
     chdict["Tru"] = ch.trust
-    chdict["Plyd"] = ch.played + int(current_time - ch.logon)
+    chdict["Plyd"] = ch.played + int(merc.current_time - ch.logon)
     chdict["Scro"] = ch.lines
     if ch.in_room.vnum == ROOM_VNUM_LIMBO and ch.was_in_room:
         in_room = ch.was_in_room
