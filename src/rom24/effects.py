@@ -129,9 +129,9 @@ def acid_effect(vo, level, dam, target):
                 item.affected.append(paf)
 
             if item.in_living and item.equipped_to:
-                for i in range(4):
-                    item.in_living.armor[i] = [i + 1 for i in item.in_living.armor]
-                return
+                item.in_living.armor = [a + 1 for a in item.in_living.armor]
+            return
+
         # get rid of the object */
         if item.inventory:  # dump contents */
             for t_item_id in item.inventory[:]:
@@ -145,7 +145,8 @@ def acid_effect(vo, level, dam, target):
                     t_item.extract()
                     continue
                 acid_effect(t_item, level // 2, dam // 2, merc.TARGET_ITEM)
-            item.extract()
+        item.extract()
+        return
 
 
 def cold_effect(vo, level, dam, target):
