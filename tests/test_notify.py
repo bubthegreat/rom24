@@ -123,3 +123,92 @@ def test_lifecycle_lines(discord):
 
 def test_package_version_is_a_string():
     assert isinstance(notify.package_version(), str)
+
+
+import threading
+import urllib.error
+
+
+def test_unset_webhook_is_a_noop_and_starts_no_thread():
+    before = {t.name for t in threading.enumerate()}
+    notify.report_exception(_raise(KeyError("x")))
+    notify.report_lifecycle("boot")
+    assert notify.flush(0.1) is True
+    assert notify._get() is None
+    assert "notify" not in {t.name for t in threading.enumerate()} - before
+
+
+def test_empty_webhook_is_a_noop(monkeypatch):
+    monkeypatch.setenv(notify.WEBHOOK_ENV, "")
+    notify.reset()
+    assert notify._get() is None
+
+
+def test_module_facade_routes_to_configured_notifier(discord):
+    notify.report_exception(_raise(KeyError("via facade")), subsystem="x")
+    notify.report_lifecycle("shutdown", "test")
+    assert len(discord.drain()) == 2
+
+
+def test_payload_disables_mentions(discord):
+    # Review Focus 2: a player's "@everyone" must not ping the server.
+    discord.notifier.report_exception(_raise(KeyError("k")), cmd="say @everyone hi")
+    discord.drain()
+    assert discord.payloads[0]["allowed_mentions"] == {"parse": []}
+    assert "@everyone" in discord.payloads[0]["content"]
+
+
+def test_full_queue_drops_without_blocking_and_reports_the_count(discord):
+    for i in range(notify.QUEUE_MAX + 5):
+        discord.notifier.report_lifecycle("boot", str(i))
+    assert discord.notifier.dropped == 5
+    posts = discord.drain()
+    assert len(posts) == notify.QUEUE_MAX
+    assert posts[0].startswith("⚠ 5 reports dropped (queue full)\n")
+    assert not posts[1].startswith("⚠")
+
+
+def test_http_error_is_swallowed_and_next_post_works(discord, caplog):
+    # Review Focus 4: Discord answers 429; delivery logs and moves on.
+    calls = []
+
+    def flaky(url, payload):
+        calls.append(payload)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+
+    discord.notifier._poster = flaky
+    discord.notifier.report_lifecycle("boot", "one")
+    discord.notifier.report_lifecycle("boot", "two")
+    discord.notifier.drain()
+    assert len(calls) == 2
+    assert "Discord notify failed" in caplog.text
+
+
+def test_thread_delivers_and_flush_waits():
+    posted = []
+    done = threading.Event()
+
+    def poster(url, payload):
+        posted.append(payload["content"])
+        done.set()
+
+    n = notify.Notifier("https://discord.invalid/hook", poster=poster, version="1", env="t")
+    n.report_lifecycle("boot", "threaded")
+    assert n.flush(2) is True
+    assert done.is_set()
+    assert posted == ["🟢 pyrom 1 (t) ready — threaded"]
+
+
+def test_flush_gives_up_after_timeout():
+    release = threading.Event()
+
+    def slow(url, payload):
+        release.wait(5)
+
+    n = notify.Notifier("https://discord.invalid/hook", poster=slow, version="1")
+    n.report_lifecycle("boot")
+    try:
+        assert n.flush(0.2) is False
+    finally:
+        release.set()

@@ -31,3 +31,14 @@ def booted_world():
     init_monitoring()
     db.boot_db()
     return db
+
+
+@pytest.fixture(autouse=True)
+def _isolate_reporting(monkeypatch):
+    """No test may post to a real Discord webhook, even if the shell exports one."""
+    from rom24 import notify
+
+    monkeypatch.delenv(notify.WEBHOOK_ENV, raising=False)
+    notify.reset()
+    yield
+    notify.reset()
