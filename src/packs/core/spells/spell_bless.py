@@ -33,25 +33,24 @@ def spell_bless(ctx):
             return
         if obj.flags.evil:
             paf = state_checks.affect_find(obj.affected, "curse")
-            level = obj.level
-            if paf:
-                level = paf.level
-            if not handler_magic.saves_dispel(level, level, 0):
+            if not handler_magic.saves_dispel(
+                level, paf.level if paf is not None else obj.level, 0
+            ):
                 if paf:
                     obj.affect_remove(paf)
-                    handler_game.act(
-                        "$p glows a pale blue.", ch, obj, None, merc.TO_ALL
-                    )
-                    obj.flags.evil = False
-                    return
-                else:
-                    handler_game.act(
-                        "The evil of $p is too powerful for you to overcome.",
-                        ch,
-                        obj,
-                        send_to=merc.TO_CHAR,
-                    )
-                    return
+                handler_game.act(
+                    "$p glows a pale blue.", ch, obj, None, merc.TO_ALL
+                )
+                obj.flags.evil = False
+                return
+            else:
+                handler_game.act(
+                    "The evil of $p is too powerful for you to overcome.",
+                    ch,
+                    obj,
+                    send_to=merc.TO_CHAR,
+                )
+                return
         af = handler_game.AFFECT_DATA()
         af.where = merc.TO_OBJECT
         af.type = sn

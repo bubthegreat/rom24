@@ -26,7 +26,7 @@ Root causes fixed:
 """
 import random
 
-from rom24 import const, instance, merc
+from rom24 import const, handler_game, handler_magic, instance, merc
 from helpers import _room, make_pc, spawn_item, spawn_mob, run
 
 
@@ -80,6 +80,46 @@ def test_enchant_armor_lowers_ac(booted_world, monkeypatch, discord):
     assert armor.flags.magic, "enchanted armor should be flagged magic"
 
 
+def test_enchant_armor_destroyed_returns_without_falling_into_disenchant(
+    booted_world, monkeypatch, discord
+):
+    """The "item destroyed" branch must return immediately.
+
+    Stock (magic.c ~2284-2290) does `extract_obj(obj); return;`. The port's
+    `obj.extract()` had no `return`, so execution fell through into the
+    "item disenchanted" check and kept operating on the already-extracted
+    object (removing its affects, sending a second "glows brightly" message)
+    -- unlike `spell_enchant_weapon.py`, which already has the `return`.
+    """
+    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # land in the destroy branch
+    pc = make_pc(name="Unlucky", guild="mage", level=50, room_vnum=3001)
+    armor_vnum = next(
+        vnum
+        for vnum, tmpl in instance.item_templates.items()
+        if getattr(tmpl, "item_type", None) == merc.ITEM_ARMOR
+    )
+    armor = spawn_item(armor_vnum, pc)
+    # Give it an existing AC bonus so `fail` is pushed well above the
+    # destroy/disenchant thresholds regardless of caster level.
+    armor.enchanted = True
+    bonus = handler_game.AFFECT_DATA()
+    bonus.location = merc.APPLY_AC
+    bonus.modifier = 5
+    armor.affected.append(bonus)
+    start = len(pc.captured)
+
+    const.skill_table["enchant armor"].spell_fun(
+        "enchant armor", pc.level, pc, armor, merc.TARGET_ITEM
+    )
+
+    assert discord.drain() == []
+    out = "".join(pc.captured[start:]).lower()
+    assert "evaporates" in out, "destroy message was not sent: %r" % out
+    assert "glows brightly" not in out, (
+        "fell through into the disenchant branch after destroying the item: %r" % out
+    )
+
+
 def test_cast_remove_curse_clears_nodrop_and_noremove(booted_world, monkeypatch, discord):
     """`cast 'remove curse'` clears NODROP/NOREMOVE on a cursed inventory item."""
     monkeypatch.setattr(random, "randint", lambda a, b: 50)  # win the skill roll and the dispel check
@@ -109,6 +149,32 @@ def test_cast_bless_item_sets_bless_flag(booted_world, monkeypatch, discord):
 
     assert discord.drain() == []
     assert bag.flags.bless, "bless did not set the BLESS flag: %r" % out
+
+
+def test_cast_bless_evil_item_without_curse_affect_clears_evil(
+    booted_world, monkeypatch, discord
+):
+    """`bless` on an EVIL item with no matching "curse" affect still clears EVIL.
+
+    Stock (magic.c ~783-801) ties the "glows pale blue" / clear-EVIL outcome
+    to `!saves_dispel(...)` succeeding; `paf` only gates whether
+    `affect_remove_obj` runs. The port nested that outcome inside `if paf:`
+    and fell into the "too powerful" message whenever no curse affect was
+    found, even when the dispel attempt itself succeeded.
+    """
+    monkeypatch.setattr(random, "randint", lambda a, b: 50)  # win the skill roll
+    monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **kw: False)  # dispel succeeds
+    pc = make_pc(name="Purifier", guild="cleric", level=50, room_vnum=3001)
+    pc.learned["bless"] = 100
+    pc.mana = 100
+    bag = spawn_item(3032, pc)
+    bag.flags.evil = True  # no matching "curse" affect in bag.affected
+
+    out = run(pc, "cast bless bag")
+
+    assert discord.drain() == []
+    assert not bag.flags.evil, "EVIL was not cleared: %r" % out
+    assert "pale blue" in out.lower(), "expected the pale-blue message: %r" % out
 
 
 def test_cast_invis_item_in_inventory_makes_it_invisible(booted_world, monkeypatch, discord):

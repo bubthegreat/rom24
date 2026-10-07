@@ -74,6 +74,7 @@ def spell_enchant_armor(ctx):
             "$p flares blindingly... and evaporates! ", ch, obj, None, merc.TO_ROOM
         )
         obj.extract()
+        return
 
     if result < (fail // 3):  # item disenchanted */
         handler_game.act(
