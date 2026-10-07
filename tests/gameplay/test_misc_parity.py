@@ -202,6 +202,22 @@ def test_flag_plr_sets_and_removes(booted_world):
     assert not target.act.is_set(merc.PLR_HOLYLIGHT)
 
 
+def test_flag_plr_sets_and_removes_spaced_operator(booted_world):
+    """do_flags: stock one_argument only recognizes the +/-/= operator as a
+    SEPARATE token ("flag char <pc> plr + holylight"); an attached
+    "+holylight" is a no-op in stock (one_argument reads it as a single
+    throwaway word). The port additionally supports the attached form as a
+    harmless immortal superset, but the stock spaced form must also work."""
+    target = make_pc(name="Flaggable2")
+    wizard = make_pc(name="Flagwizard2", level=merc.L4)
+
+    run(wizard, "flag char flaggable2 plr + holylight")
+    assert target.act.is_set(merc.PLR_HOLYLIGHT)
+
+    run(wizard, "flag char flaggable2 plr - holylight")
+    assert not target.act.is_set(merc.PLR_HOLYLIGHT)
+
+
 def test_new_pc_condition_not_drunk_or_starving(booted_world):
     """handler_pc.Pc.__init__: condition=[48, 48, 48, 0] put 48 at DRUNK (0)
     and 0 at HUNGER (3); stock starts DRUNK at 0 and THIRST/FULL/HUNGER at 48."""
