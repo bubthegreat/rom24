@@ -19,6 +19,9 @@ def on_signal(signum, frame):
     """Stop the game loop cleanly; game_loop posts the shutdown notice on exit."""
     comm.done = True
     comm.shutdown_reason = signal.Signals(signum).name
+    if signum == signal.SIGINT:
+        # A second Ctrl-C forces exit if the clean shutdown hangs.
+        signal.signal(signal.SIGINT, signal.default_int_handler)
 
 
 def pyom():

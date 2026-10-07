@@ -73,9 +73,17 @@ def test_signal_handler_stops_the_loop_with_reason(monkeypatch, signum, name):
 
     monkeypatch.setattr(comm, "done", False)
     monkeypatch.setattr(comm, "shutdown_reason", None)
-    pyom.on_signal(signum, None)
-    assert comm.done is True
-    assert comm.shutdown_reason == name
+    saved = signal.getsignal(signal.SIGINT)
+    try:
+        signal.signal(signal.SIGINT, pyom.on_signal)  # as pyom() installs it
+        pyom.on_signal(signum, None)
+        assert comm.done is True
+        assert comm.shutdown_reason == name
+        # After the first Ctrl-C, a second one forces exit.
+        expected = signal.default_int_handler if signum == signal.SIGINT else pyom.on_signal
+        assert signal.getsignal(signal.SIGINT) is expected
+    finally:
+        signal.signal(signal.SIGINT, saved)
 
 
 @pytest.mark.parametrize("command", ["shutdown", "reboot"])

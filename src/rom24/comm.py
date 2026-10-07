@@ -37,12 +37,18 @@ def _process_descriptor(d):
     """Run one queued input line. A failure reaches only this descriptor."""
     head = d.command_list[0] if d.command_list else None
     playing = d.is_connected(nanny.con_playing)
-    ch = handler_ch.CH(d) if playing else None
+    ch = room = None
     if playing:
-        cmd = _posted_cmd(ch, head)
-        room = ch.in_room.vnum if ch and ch.in_room else None
+        try:
+            ch = handler_ch.CH(d)
+            room = ch.in_room.vnum if ch and ch.in_room else None
+            cmd = _posted_cmd(ch, head)
+        except Exception:  # noqa: BLE001 - report context must never stop the command
+            logger.warning("Could not gather report context for a command.", exc_info=True)
+            ch = room = None
+            cmd = _redacted(head)  # no character, so no alias: cannot rule out a secret
     else:
-        cmd, room = LOGIN_REDACTED, None  # never post login input (passwords)
+        cmd = LOGIN_REDACTED  # never post login input (passwords)
     with boundary.guard("command", ch=ch, cmd=cmd, room=room, trips=False) as g:
         d.connected()
         if d.is_connected(nanny.con_playing):
@@ -79,7 +85,13 @@ def _posted_cmd(ch, line):
             return line
     except Exception:  # noqa: BLE001 - redaction must never break command processing
         logger.warning("Could not resolve a command for redaction; redacting it.", exc_info=True)
-    return "%s %s" % (line.split(None, 1)[0], ARGS_REDACTED)
+    return _redacted(line)
+
+
+def _redacted(line):
+    """First word of `line`, then ARGS_REDACTED."""
+    words = (line or "").split(None, 1)
+    return "%s %s" % (words[0], ARGS_REDACTED) if words else ARGS_REDACTED
 
 
 def check_breaker():

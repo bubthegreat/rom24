@@ -315,3 +315,33 @@ def test_redaction_failure_redacts_and_still_runs_commands(temp_commands, discor
     [post] = discord.drain()
     assert "xyzzy" not in post
     assert "cmd=xboomx " + comm.ARGS_REDACTED in post
+
+
+def test_context_lookup_failure_still_runs_the_command(temp_commands, discord, monkeypatch):
+    from rom24 import handler_ch
+
+    boomer = make_pc(name="Boomer")
+    pinger = make_pc(name="Pinger")
+    d1 = _LiveDesc(boomer, "xboomx now")
+    d2 = _LiveDesc(pinger, "xpingx")
+    monkeypatch.setattr(merc, "descriptor_list", [d1, d2])
+    real_ch = handler_ch.CH
+    broke = []
+
+    def ch_breaks_once(d):
+        if not broke:  # only the first call: the context lookup for d1
+            broke.append(d)
+            raise RuntimeError("CH broke")
+        return real_ch(d)
+
+    monkeypatch.setattr(handler_ch, "CH", ch_breaks_once)
+
+    comm.process_input()
+
+    assert broke == [d1]
+    assert d1.sent == [comm.APOLOGY]  # the command still ran (and raised)
+    assert "pong" in "".join(pinger.captured)
+    [post] = discord.drain()
+    assert "RuntimeError: boom" in post
+    assert "player=" not in post and "room=" not in post
+    assert "cmd=xboomx " + comm.ARGS_REDACTED in post  # no character: no alias check

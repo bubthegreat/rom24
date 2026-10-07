@@ -301,7 +301,7 @@ store its URL as a Secret in each namespace. Never commit the URL.
       --from-literal=webhook-url='https://discord.com/api/webhooks/...'
     kubectl -n pyrom-dev create secret generic pyrom-discord \
       --from-literal=webhook-url='https://discord.com/api/webhooks/...'
-    kubectl -n pyrom-prod rollout restart deployment/pyrom
+    kubectl -n pyrom-prod rollout restart deployment/pyrom-deployment
 
 Each environment can point at its own channel. `PYROM_ENV` (from the overlay
 ConfigMap) labels every message `prod` or `dev`.

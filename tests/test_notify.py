@@ -155,6 +155,7 @@ def test_payload_disables_mentions(discord):
     discord.notifier.report_exception(_raise(KeyError("k")), cmd="say @everyone hi")
     discord.drain()
     assert discord.payloads[0]["allowed_mentions"] == {"parse": []}
+    assert discord.payloads[0]["flags"] == 4  # SUPPRESS_EMBEDS: no link previews
     assert "@everyone" in discord.payloads[0]["content"]
 
 
@@ -212,3 +213,35 @@ def test_flush_gives_up_after_timeout():
         assert n.flush(0.2) is False
     finally:
         release.set()
+
+
+class _Unprintable(Exception):
+    def __str__(self):
+        raise RuntimeError("broken __str__")
+
+
+def test_unprintable_exception_does_not_silence_its_fingerprint(discord):
+    # The raise reaches guard(), which survives a failing notifier. It must not
+    # first mark the fingerprint as seen, or the next 10 minutes go silent.
+    exc = _raise(_Unprintable())
+    with pytest.raises(RuntimeError, match="broken __str__"):
+        discord.notifier.report_exception(exc)
+    assert notify.fingerprint(exc) not in discord.notifier._seen
+
+
+def test_dropped_count_survives_a_failed_post(discord):
+    calls = []
+
+    def flaky(url, payload):
+        calls.append(payload["content"])
+        if len(calls) == 1:
+            raise OSError("network down")
+
+    discord.notifier._poster = flaky
+    discord.notifier.dropped = 3
+    discord.notifier.report_lifecycle("boot", "one")
+    discord.notifier.report_lifecycle("boot", "two")
+    discord.notifier.drain()
+    assert calls[0].startswith("⚠ 3 reports dropped (queue full)\n")
+    assert calls[1].startswith("⚠ 3 reports dropped (queue full)\n")  # not lost
+    assert discord.notifier.dropped == 0

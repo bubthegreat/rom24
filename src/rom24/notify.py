@@ -29,6 +29,7 @@ POST_TIMEOUT = 5
 USER_AGENT = "DiscordBot (https://github.com/bubthegreat/rom24, 1.0)"
 FENCE_OPEN = "```py\n"
 FENCE_CLOSE = "\n```"
+SUPPRESS_EMBEDS = 4  # Discord message flag: no link previews
 
 LIFECYCLE = {
     "boot": ("🟢", "ready"),
@@ -118,13 +119,14 @@ class Notifier:
             seen[1] += 1
             return
         repeats = seen[1] if seen else 0
-        self._seen[fp] = [now, 0]
-        self._enqueue(
-            self.format_exception(
-                exc, repeats=repeats, ch=ch, cmd=cmd, room=room,
-                subsystem=subsystem, entity=entity,
-            )
+        # Format first: if it raises (e.g. a broken __str__), the fingerprint
+        # must not be marked as seen, or it would stay silent for DEDUP_WINDOW.
+        content = self.format_exception(
+            exc, repeats=repeats, ch=ch, cmd=cmd, room=room,
+            subsystem=subsystem, entity=entity,
         )
+        self._seen[fp] = [now, 0]
+        self._enqueue(content)
 
     def report_lifecycle(self, event, detail=""):
         icon, words = LIFECYCLE[event]
@@ -173,11 +175,18 @@ class Notifier:
             dropped, self.dropped = self.dropped, 0
         if dropped:
             content = "⚠ %d reports dropped (queue full)\n%s" % (dropped, content)
-        payload = {"content": content, "allowed_mentions": {"parse": []}}
+        payload = {
+            "content": content,
+            "allowed_mentions": {"parse": []},
+            "flags": SUPPRESS_EMBEDS,
+        }
         try:
             self._poster(self.webhook, payload)
         except Exception as exc:  # noqa: BLE001 - never let delivery hurt the game
             logger.warning("Discord notify failed: %s", exc)
+            if dropped:
+                with self._lock:
+                    self.dropped += dropped  # report the count on the next successful post
 
     def _worker(self):
         while True:
