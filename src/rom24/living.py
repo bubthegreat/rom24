@@ -1021,10 +1021,10 @@ class Living(
                 self.affect_modify(paf, True)
 
     def raw_equip(self, item, to_location):
+        # Stock equip_char sets the one wear_loc: a two-handed weapon holds
+        # only the wield slot, never the shield slot as well.
         self.equipped[to_location] = item.instance_id
         item.environment = self.instance_id
-        if item.flags.two_handed and item.equipped_to == "main_hand":
-            self.equipped["off_hand"] = item.instance_id
         for i in range(4):
             self.armor[i] -= item.apply_ac(i)
         self.apply_affect(item)
@@ -1043,63 +1043,51 @@ class Living(
         #         logger.exception("Encountered an exception trying to get the item from the environment.")
         #         return
 
-        if (
-            (item.flags.anti_evil and self.is_evil())
-            or (item.flags.anti_good and self.is_good())
-            or (item.flags.anti_neutral and self.is_neutral())
-        ):
-            handler_game.act(
-                "You are zapped by $p and drop it.", self, item, None, merc.TO_CHAR
-            )
-            handler_game.act(
-                "$n is zapped by $p and drops it.", self, item, None, merc.TO_ROOM
-            )
-            self.get(item)
-            self.in_room.put(item)
+        if self.zapped_by(item):
             return False
         if should_replace:
             if not self.unequip(loc):
                 return False
-        if not self.is_npc():
-            if loc == "main_hand":
-
-                if item.get_weight() > (
-                    const.str_app[self.stat(merc.STAT_STR)].wield * 10
-                ):
-                    if wverbose:
-                        self.send("That weapon is too heavy for you to wield.\n")
-                    return False
-                elif item.flags.two_handed:
-                    if self.slots.off_hand and self.size < merc.SIZE_LARGE:
-                        if wverbose:
-                            self.send("You need two hands free for that weapon.\n")
-
-                        return False
-                    elif self.size < merc.SIZE_LARGE:
-
-                        if wverbose:
-                            self.send("That weapon is too large for you to wield.\n")
-
-                        return False
-                    else:
-                        return True
-                else:
-                    return True
-            elif loc == "off_hand":
-                if (
-                    self.slots.main_hand
-                    and item.flags.two_handed
-                    and self.size < merc.SIZE_LARGE
-                ):
-                    if wverbose:
-                        self.send("Your hands are tied up with your weapon!\n")
-                    return False
-                else:
-                    return True
-            else:
-                return True
-        else:
+        # Stock wear_obj: below SIZE_LARGE a shield can't go on beside a
+        # two-handed weapon. This side has no IS_NPC test.
+        if loc == "off_hand":
+            weapon = self.slots.main_hand
+            if weapon and weapon.flags.two_handed and self.size < merc.SIZE_LARGE:
+                if wverbose:
+                    self.send("Your hands are tied up with your weapon!\n")
+                return False
+        if self.is_npc() or loc != "main_hand":
             return True
+        if item.get_weight() > (const.str_app[self.stat(merc.STAT_STR)].wield * 10):
+            if wverbose:
+                self.send("That weapon is too heavy for you to wield.\n")
+            return False
+        # Stock wear_obj: a PC below SIZE_LARGE can't wield a two-handed
+        # weapon while wearing a shield.
+        if item.flags.two_handed and self.slots.off_hand and self.size < merc.SIZE_LARGE:
+            if wverbose:
+                self.send("You need two hands free for that weapon.\n")
+            return False
+        return True
+
+    def zapped_by(self, item):
+        """Stock equip_char: an anti-alignment item zaps its wearer, who
+        drops it. Returns True when the item was refused this way."""
+        if not (
+            (item.flags.anti_evil and self.is_evil())
+            or (item.flags.anti_good and self.is_good())
+            or (item.flags.anti_neutral and self.is_neutral())
+        ):
+            return False
+        handler_game.act(
+            "You are zapped by $p and drop it.", self, item, None, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$n is zapped by $p and drops it.", self, item, None, merc.TO_ROOM
+        )
+        self.get(item)
+        self.in_room.put(item)
+        return True
 
     # * Equip a char with an obj.
     def equip(
@@ -1264,8 +1252,6 @@ class Living(
             return None
         for i in range(4):
             self.armor[i] += item.apply_ac(i)
-        if item.flags.two_handed and self.slots.off_hand:
-            self.equipped["off_hand"] = None
         self.equipped[item.equipped_to] = None
         self.remove_affect(item)
         if (

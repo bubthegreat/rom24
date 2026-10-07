@@ -17,19 +17,12 @@ def do_equipment(ctx):
         item = ch.get_eq(slot)
         if not item:
             continue
-        if (
-            item.flags.two_handed
-            and ch.equipped["off_hand"] == item.instance_id
-            and "off_hand" in slot
-        ):
-            continue
+        ch.send(merc.eq_slot_strings[slot])
+        if ch.can_see_item(item):
+            ch.send(handler_item.format_item_to_char(item, ch, True) + "\n")
         else:
-            ch.send(merc.eq_slot_strings[slot])
-            if ch.can_see_item(item):
-                ch.send(handler_item.format_item_to_char(item, ch, True) + "\n")
-            else:
-                ch.send("something.\n")
-            found = True
+            ch.send("something.\n")
+        found = True
     if not found:
         ch.send("Nothing.\n")
 

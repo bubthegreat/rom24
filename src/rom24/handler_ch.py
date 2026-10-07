@@ -394,18 +394,9 @@ def show_char_to_char_1(victim, ch):
         if not instance_id:
             continue
         item = instance.items[instance_id]
-        if item:
-            if ch.can_see_item(item):
-                if (
-                    item.flags.two_handed
-                    and victim.equipped["off_hand"] == item.instance_id
-                    and "off_hand" in location
-                ):
-                    continue
-                else:
-                    if ch.can_see_item(item):
-                        ch.send(merc.eq_slot_strings[location])
-                        ch.send(handler_item.format_item_to_char(item, ch, True) + "\n")
+        if item and ch.can_see_item(item):
+            ch.send(merc.eq_slot_strings[location])
+            ch.send(handler_item.format_item_to_char(item, ch, True) + "\n")
     if (
         victim != ch
         and not ch.is_npc()

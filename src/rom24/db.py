@@ -318,13 +318,14 @@ def g_e_reset(pReset, last, level, npc):
     npc.put(item)
     if pReset.command == "E":
         # Stock equip_char(mob, obj, pReset->arg3): the reset's wear
-        # location, with no wear-flag check, and never over a worn item.
+        # location, with no wear-flag check, never over a worn item, and
+        # none of wear_obj's checks (a mob may wield a two-hander and wear
+        # a shield). Its only refusal is the anti-alignment zap.
         slot = merc.wear_num_to_str.get(pReset.arg3)
         if slot not in npc.equipped or npc.equipped[slot]:
-            # A known divergence (two-handed weapon plus shield resets hit it
-            # every reset until Wave 2), so it is a warning, not an error.
+            # Stock logs a bug() here. It stays a warning in the port.
             logger.warning("Equip_char: already equipped (%d).", pReset.arg3)
-        elif npc.can_equip(item, slot):
+        elif not npc.zapped_by(item):
             npc.raw_equip(item, slot)
     item = None
     last = True

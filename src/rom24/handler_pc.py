@@ -122,6 +122,15 @@ class Pc(living.Living):
                 # carrying list). Pfiles saved before Task 20 can list a
                 # removed item twice; drop the repeats.
                 self.inventory = list(dict.fromkeys(self.inventory))
+                # A worn item holds one slot (stock's single wear_loc).
+                # Pfiles saved before Wave 2 put a two-handed weapon in
+                # off_hand too; main_hand comes first, so it is kept.
+                worn = set()
+                for slot, item_id in self.equipped.items():
+                    if item_id in worn:
+                        self.equipped[slot] = None
+                    elif item_id:
+                        worn.add(item_id)
                 if self.inventory:
                     for instance_id in self.inventory[:]:
                         handler_item.Items.load(
