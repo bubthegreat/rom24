@@ -20,27 +20,33 @@ def do_flags(ctx):
     frem = None
     fequals = None
 
-    if "+" in argument:
-        argument.strip("+")
-        fadd = True
-    elif "-" in argument:
-        argument.strip("-")
-        frem = True
-    elif "=" in argument:
-        argument.strip("=")
-        fequals = True
-
     victim = None
 
     f_argument, arg1 = game_utils.read_word(argument)
     f_argument, arg2 = game_utils.read_word(f_argument)
     f_argument, arg3 = game_utils.read_word(f_argument)
 
-    in_flags = set({})
+    # The operator (+/-/=) is the first character of whatever is left after
+    # the mob/char, name and field words are pulled off, e.g. "+holylight".
+    # read_word() leaves the separating space on the front of what it hands
+    # back, so strip it before looking at the first character.
+    f_argument = f_argument.lstrip()
+    if f_argument.startswith("+"):
+        fadd = True
+        f_argument = f_argument[1:].lstrip()
+    elif f_argument.startswith("-"):
+        frem = True
+        f_argument = f_argument[1:].lstrip()
+    elif f_argument.startswith("="):
+        fequals = True
+        f_argument = f_argument[1:].lstrip()
+
+    in_flags = set()
 
     while f_argument:
         f_argument, aflag = game_utils.read_word(f_argument)
-        in_flags |= set(aflag)
+        if aflag:
+            in_flags.add(aflag)
 
     if not argument:
         ch.send("Syntax:\n")
@@ -66,6 +72,9 @@ def do_flags(ctx):
 
     if arg1 in ("mob", "npc", "character", "char"):
         victim = ch.get_char_world(arg2)
+        if not victim:
+            ch.send("You can't find them.\n")
+            return
     else:
         ch.send("You cannot find them.")
         return
@@ -100,10 +109,10 @@ def do_flags(ctx):
         if victim.is_npc():
             ch.send("Use act for NPCs.\n")
             return
-        for comp_flag in in_flags:
-            if not comp_flag not in tables.plr_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
+        for comp_flag in list(in_flags):
+            if comp_flag not in tables.plr_flags:
+                ch.send("Flag %s does not exist" % comp_flag)
+                in_flags.discard(comp_flag)
                 continue
             else:
                 if fequals:
@@ -115,7 +124,7 @@ def do_flags(ctx):
                     victim.act.rem_bit(tables.plr_flags[comp_flag].bit)
         ch.send(
             "Plr flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
+                disp_flags=", ".join(in_flags)
             )
         )
 
@@ -290,4 +299,4 @@ def do_flags(ctx):
         )
 
 
-api.register("flag", do_flags, pos=merc.POS_RESTING, level=merc.L4, log=merc.LOG_NORMAL, show=1)
+api.register("flag", do_flags, pos=merc.POS_DEAD, level=merc.L4, log=merc.LOG_ALWAYS, show=1)
