@@ -402,17 +402,17 @@ def weather_update():
 
     if handler_game.weather_info.sky == merc.SKY_CLOUDLESS:
         if handler_game.weather_info.mmhg < 990 or (
-            handler_game.weather_info.mmhg < 1010 and random.randint(0, 2) == 0
+            handler_game.weather_info.mmhg < 1010 and random.getrandbits(2) == 0
         ):
             buf += "The sky is getting cloudy.\n"
             handler_game.weather_info.sky = merc.SKY_CLOUDY
     elif handler_game.weather_info.sky == merc.SKY_CLOUDY:
         if handler_game.weather_info.mmhg < 970 or (
-            handler_game.weather_info.mmhg < 990 and random.randint(0, 2) == 0
+            handler_game.weather_info.mmhg < 990 and random.getrandbits(2) == 0
         ):
             buf += "It starts to rain.\n"
             handler_game.weather_info.sky = merc.SKY_RAINING
-        if handler_game.weather_info.mmhg > 1030 and random.randint(0, 2) == 0:
+        if handler_game.weather_info.mmhg > 1030 and random.getrandbits(2) == 0:
             buf += "The clouds disappear.\n"
             handler_game.weather_info.sky = merc.SKY_CLOUDLESS
     elif handler_game.weather_info.sky == merc.SKY_RAINING:
@@ -420,13 +420,13 @@ def weather_update():
             buf += "Lightning flashes in the sky.\n"
             handler_game.weather_info.sky = merc.SKY_LIGHTNING
         if handler_game.weather_info.mmhg > 1030 or (
-            handler_game.weather_info.mmhg > 1010 and random.randint(0, 2) == 0
+            handler_game.weather_info.mmhg > 1010 and random.getrandbits(2) == 0
         ):
             buf += "The rain stopped.\n"
             handler_game.weather_info.sky = merc.SKY_CLOUDY
     elif handler_game.weather_info.sky == merc.SKY_LIGHTNING:
         if handler_game.weather_info.mmhg > 1010 or (
-            handler_game.weather_info.mmhg > 990 and random.randint(0, 2) == 0
+            handler_game.weather_info.mmhg > 990 and random.getrandbits(2) == 0
         ):
             buf += "The lightning has stopped.\n"
             handler_game.weather_info.sky = merc.SKY_RAINING
@@ -437,9 +437,10 @@ def weather_update():
     if buf:
         from rom24 import nanny
 
-        for char in instance.players.items():
+        for char in instance.players.values():
             if (
-                char.desc.is_connected(nanny.con_playing)
+                char.desc
+                and char.desc.is_connected(nanny.con_playing)
                 and state_checks.IS_OUTSIDE(char)
                 and state_checks.IS_AWAKE(char)
             ):
@@ -922,7 +923,8 @@ def update_handler():
             pulse_point = merc.PULSE_TICK
             with boundary.guard("wiznet_tick"):
                 handler_game.wiznet("TICK!", None, None, merc.WIZ_TICKS, 0, 0)
-            # weather_update  ( )
+            with boundary.guard("weather_update"):
+                weather_update()
             with boundary.guard("char_update"):
                 char_update()
             with boundary.guard("item_update"):
