@@ -44,6 +44,17 @@ from rom24 import update
 from rom24 import instance
 
 
+def _act_item_effect(msg, item):
+    # Stock: act to obj->carried_by, else to obj->in_room->people (the
+    # room's first occupant), with TO_ALL.
+    if item.in_living:
+        handler_game.act(msg, item.in_living, item, None, merc.TO_ALL)
+    elif item.in_room and item.in_room.people:
+        rch = instance.characters.get(item.in_room.people[0])
+        if rch:
+            handler_game.act(msg, rch, item, None, merc.TO_ALL)
+
+
 def acid_effect(vo, level, dam, target):
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         for item_id in vo.items:
@@ -94,10 +105,7 @@ def acid_effect(vo, level, dam, target):
 
         if random.randint(1, 100) > chance:
             return
-        if item.in_living:
-            handler_game.act(msg, item.in_living, item, None, merc.TO_ALL)
-        elif item.in_room and item.in_room.people is not None:
-            handler_game.act(msg, item.in_room.people, item, None, merc.TO_ALL)
+        _act_item_effect(msg, item)
         if item.item_type == merc.ITEM_ARMOR:  # etch it */
             af_found = False
             item.affect_enchant()
@@ -204,10 +212,7 @@ def cold_effect(vo, level, dam, target):
         if random.randint(1, 100) > chance:
             return
 
-        if item.in_living is not None:
-            handler_game.act(msg, item.in_living, item, None, merc.TO_ALL)
-        elif item.in_room and item.in_room.people:
-            handler_game.act(msg, item.in_room.people, item, None, merc.TO_ALL)
+        _act_item_effect(msg, item)
         item.extract()
         return
 
@@ -294,10 +299,7 @@ def fire_effect(vo, level, dam, target):
         if random.randint(1, 100) > chance:
             return
 
-        if item.in_living:
-            handler_game.act(msg, item.in_living, item, None, merc.TO_ALL)
-        elif item.in_room and item.in_room.people:
-            handler_game.act(msg, item.in_room.people, item, None, merc.TO_ALL)
+        _act_item_effect(msg, item)
 
         if item.inventory:
             # dump the contents */
@@ -428,9 +430,6 @@ def shock_effect(vo, level, dam, target):
         if random.randint(1, 100) > chance:
             return
 
-        if item.in_living:
-            handler_game.act(msg, item.in_living, item, None, merc.TO_ALL)
-        elif item.in_room and item.in_room.people:
-            handler_game.act(msg, item.in_room.people, item, None, merc.TO_ALL)
+        _act_item_effect(msg, item)
         item.extract()
         return

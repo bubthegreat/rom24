@@ -5,17 +5,20 @@ Each test pins one finding from the final review brief against stock ROM
 
 Stock references: handler.c affect_remove_obj / affect_to_obj; save.c
 fwrite_char (never writes ch->on); update.c hit_gain / mana_gain / move_gain;
-act_info.c show_char_to_char_0.
+act_info.c show_char_to_char_0; effects.c fire_effect (acts to
+obj->in_room->people, the room's first occupant).
 """
 import json
 import os
+import random
 
 import pytest
 
-from helpers import _room, make_pc, run, spawn_item
-from rom24 import const, handler_pc, instance, merc, settings, update
+from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from rom24 import const, effects, handler_pc, instance, merc, settings, update
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
+SCROLL = 1362  # an old scroll: level 0, not burn-proof
 
 
 # --- C1: an expiring affect on a worn item --------------------------------------
@@ -154,3 +157,57 @@ def test_a_missing_furniture_id_reads_as_no_furniture(booted_world, discord):
     finally:
         sitter.extract(True)
         looker.extract(True)
+
+
+# --- I1: elemental effects on floor items in an occupied room ---------------------
+
+
+def _burn_everything(monkeypatch):
+    # randint(0, 4) never rolls the 0 that spares an item, and the
+    # randint(1, 100) chance roll always lands under the chance.
+    monkeypatch.setattr(random, "randint", lambda a, b: max(a, 1))
+
+
+def test_fire_on_a_floor_scroll_burns_it_in_an_occupied_room(
+    booted_world, monkeypatch, discord
+):
+    """Stock acts to obj->in_room->people; the port passed the id tuple as ch."""
+    pc = make_pc(name="Finalwatcher", level=30, room_vnum=3001)
+    scroll = spawn_item(SCROLL, pc.in_room)
+    _burn_everything(monkeypatch)
+    start = len(pc.captured)
+    try:
+        effects.fire_effect(pc.in_room, 50, 200, merc.TARGET_ROOM)
+
+        assert discord.drain() == []
+        assert scroll.instance_id not in instance.items
+        assert "crackles and burns!" in "".join(pc.captured[start:])
+    finally:
+        pc.extract(True)
+
+
+def test_dragon_fire_breath_over_a_floor_scroll_damages_the_player(
+    booted_world, monkeypatch, discord
+):
+    room = _room(3001)
+    dragon = spawn_mob(3068, room, level=60)
+    dragon.position = merc.POS_FIGHTING
+    dragon.hit = 500
+    pc = make_pc(name="Finalbreathed", level=30, room_vnum=3001)
+    pc.position = merc.POS_FIGHTING
+    pc.hit = pc.max_hit = 300
+    pc.fighting = dragon
+    scroll = spawn_item(SCROLL, room)
+    _burn_everything(monkeypatch)
+    try:
+        const.skill_table["fire breath"].spell_fun(
+            "fire breath", dragon.level, dragon, pc, merc.TARGET_CHAR
+        )
+
+        assert discord.drain() == []
+        assert pc.hit < 300
+        assert scroll.instance_id not in instance.items
+    finally:
+        pc.extract(True)
+        if dragon.instance_id in instance.characters:
+            dragon.extract(True)
