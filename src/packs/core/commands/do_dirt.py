@@ -53,7 +53,7 @@ def do_dirt(ctx):
     ):
         ch.send("Kill stealing is not permitted.\n")
         return
-    if ch.is_affected(merc.AFF_CHARM) and ch.master == victim:
+    if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
         handler_game.act(
             "But $N is such a good friend!", ch, None, victim, merc.TO_CHAR
         )

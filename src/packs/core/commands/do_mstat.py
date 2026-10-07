@@ -10,6 +10,7 @@ from rom24 import tables
 from rom24 import const
 from rom24 import game_utils
 from rom24 import state_checks
+from rom24 import instance
 
 
 def do_mstat(ctx):
@@ -147,9 +148,9 @@ def do_mstat(ctx):
     ch.send(
         "Master: %s  Leader: %s  Pet: %s\n"
         % (
-            victim.master.name if victim.master else "(none)",
-            victim.leader.name if victim.leader else "(none)",
-            victim.pet.name if victim.pet else "(none)",
+            instance.characters[victim.master].name if victim.master else "(none)",
+            instance.characters[victim.leader].name if victim.leader else "(none)",
+            instance.characters[victim.pet].name if victim.pet else "(none)",
         )
     )
     ch.send(

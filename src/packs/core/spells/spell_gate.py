@@ -49,7 +49,7 @@ def spell_gate(ctx):
         ch.send("You failed.\n")
         return
 
-    if ch.pet and ch.in_room == ch.pet.in_room:
+    if ch.pet and ch.in_room == instance.characters[ch.pet].in_room:
         gate_pet = True
     else:
         gate_pet = False
@@ -65,13 +65,14 @@ def spell_gate(ctx):
     ch.do_look("auto")
 
     if gate_pet:
+        pet = instance.characters[ch.pet]
         handler_game.act(
-            "$n steps through a gate and vanishes.", ch.pet, None, None, merc.TO_ROOM
+            "$n steps through a gate and vanishes.", pet, None, None, merc.TO_ROOM
         )
-        instance.characters[ch.pet].send("You step through a gate and vanish.\n")
-        instance.characters[ch.pet].in_room.get(instance.characters[ch.pet])
-        ch.in_room.put(instance.characters[ch.pet])
+        pet.send("You step through a gate and vanish.\n")
+        pet.in_room.get(pet)
+        ch.in_room.put(pet)
         handler_game.act(
-            "$n has arrived through a gate.", ch.pet, None, None, merc.TO_ROOM
+            "$n has arrived through a gate.", pet, None, None, merc.TO_ROOM
         )
-        ch.pet.do_look("auto")
+        pet.do_look("auto")

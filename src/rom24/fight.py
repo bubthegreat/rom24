@@ -522,7 +522,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
             if not ch.fighting:
                 set_fighting(ch, victim)
         # More charm stuff.
-        if victim.master == ch:
+        if victim.master == ch.instance_id:
             handler_ch.stop_follower(victim)
     # * Inviso attacks ... not.
     if ch.is_affected(AFF_INVISIBLE):
@@ -755,7 +755,7 @@ def is_safe(ch, victim):
                 return True
 
             # no charmed creatures unless owner */
-            if victim.is_affected(AFF_CHARM) and ch != victim.master:
+            if victim.is_affected(AFF_CHARM) and ch.instance_id != victim.master:
                 ch.send("You don't own that monster.\n")
                 return True
     # killing players */
@@ -768,7 +768,11 @@ def is_safe(ch, victim):
                 return True
 
             # charmed mobs and pets cannot attack players while owned */
-            if ch.is_affected(AFF_CHARM) and ch.master and ch.master.fighting != victim:
+            if (
+                ch.is_affected(AFF_CHARM)
+                and ch.master
+                and instance.characters[ch.master].fighting != victim
+            ):
                 ch.send("Players are your friends!\n")
                 return True
         # player doing the killing */
@@ -1210,7 +1214,7 @@ def group_gain(ch, victim):
         members = 1
         group_levels = ch.level
 
-    lch = ch.leader if ch.leader else ch
+    lch = instance.characters[ch.leader] if ch.leader else ch
 
     for gch_id in ch.in_room.people[:]:
         gch = instance.characters[gch_id]

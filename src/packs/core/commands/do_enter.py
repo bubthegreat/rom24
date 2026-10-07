@@ -115,12 +115,12 @@ def do_enter(ctx):
                 # no following through dead portals
                 continue
             if (
-                fch.master == ch
+                fch.master == ch.instance_id
                 and state_checks.IS_AFFECTED(fch, merc.AFF_CHARM)
                 and fch.position < merc.POS_STANDING
             ):
                 fch.do_stand("")
-            if fch.master == ch and fch.position == merc.POS_STANDING:
+            if fch.master == ch.instance_id and fch.position == merc.POS_STANDING:
                 if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_LAW) and (
                     state_checks.IS_NPC(fch) and fch.act.is_set(merc.ACT_AGGRESSIVE)
                 ):

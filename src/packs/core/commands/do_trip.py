@@ -57,7 +57,7 @@ def do_trip(ctx):
         handler_game.act("$n trips over $s own feet!", ch, None, None, merc.TO_ROOM)
         return
 
-    if ch.is_affected(merc.AFF_CHARM) and ch.master == victim:
+    if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
         handler_game.act("$N is your beloved master.", ch, None, victim, merc.TO_CHAR)
         return
     # modifiers */

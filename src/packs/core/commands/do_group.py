@@ -16,7 +16,7 @@ def do_group(ctx):
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
     if not arg:
-        leader = ch.leader if ch.leader else ch
+        leader = instance.characters[ch.leader] if ch.leader else ch
         ch.send("%s's group:\n" % state_checks.PERS(leader, ch))
 
         for gch in instance.characters.values():
@@ -41,10 +41,10 @@ def do_group(ctx):
     if not victim:
         ch.send("They aren't here.\n")
         return
-    if ch.master or (ch.leader and ch.leader != ch):
+    if ch.master or (ch.leader and ch.leader != ch.instance_id):
         ch.send("But you are following someone else:!\n")
         return
-    if victim.master != ch and ch != victim:
+    if victim.master != ch.instance_id and ch != victim:
         handler_game.act(
             "$N isn't following you.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING
         )
@@ -89,7 +89,7 @@ def do_group(ctx):
             merc.POS_SLEEPING,
         )
         return
-    victim.leader = ch
+    victim.leader = ch.instance_id
     handler_game.act(
         "$N joins $n's group.", ch, None, victim, merc.TO_NOTVICT, merc.POS_RESTING
     )

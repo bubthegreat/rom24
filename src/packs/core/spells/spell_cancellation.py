@@ -29,7 +29,7 @@ def spell_cancellation(ctx):
     if (
         not ch.is_npc()
         and victim.is_npc()
-        and not (ch.is_affected(merc.AFF_CHARM) and ch.master == victim)
+        and not (ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id)
     ) or (ch.is_npc() and not victim.is_npc()):
         ch.send("You failed, try dispel magic.\n")
         return

@@ -42,7 +42,7 @@ def do_order(ctx):
             return
         if (
             not victim.is_affected(merc.AFF_CHARM)
-            or victim.master != ch
+            or victim.master != ch.instance_id
             or (state_checks.IS_IMMORTAL(victim) and victim.trust >= ch.trust)
         ):
             ch.send("Do it yourself!\n")
@@ -52,7 +52,7 @@ def do_order(ctx):
         och = instance.characters[och_id]
         if (
             state_checks.IS_AFFECTED(och, merc.AFF_CHARM)
-            and och.master == ch
+            and och.master == ch.instance_id
             and (fAll or och == victim)
         ):
             found = True

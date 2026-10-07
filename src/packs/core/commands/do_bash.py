@@ -43,7 +43,7 @@ def do_bash(ctx):
     if victim.is_npc() and victim.fighting and not ch.is_same_group(victim.fighting):
         ctx.send("Kill stealing is not permitted.")
         return
-    if ch.is_affected(api.AFF_CHARM) and ch.master == victim:
+    if ch.is_affected(api.AFF_CHARM) and ch.master == victim.instance_id:
         ctx.act("But $N is your friend!", None, victim, to=api.TO_CHAR)
         return
 

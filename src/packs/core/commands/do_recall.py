@@ -11,6 +11,7 @@ from rom24 import fight
 from rom24 import handler_room
 from rom24 import state_checks
 from rom24 import update
+from rom24 import instance
 
 
 def do_recall(ctx):
@@ -54,7 +55,7 @@ def do_recall(ctx):
     ch.do_look("auto")
 
     if ch.pet is not None:
-        ch.pet.do_recall("")
+        instance.characters[ch.pet].do_recall("")
     return
 
 

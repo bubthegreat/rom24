@@ -607,8 +607,9 @@ def con_read_motd(self):
         ch.trust,
     )
     if ch.pet:
-        ch.in_room.put(ch.pet)
-        handler_game.act("$n has entered the game.", ch.pet, None, None, merc.TO_ROOM)
+        pet = instance.characters[ch.pet]
+        ch.in_room.put(pet)
+        handler_game.act("$n has entered the game.", pet, None, None, merc.TO_ROOM)
 
 
 def con_playing(self):

@@ -8,6 +8,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import handler_ch
 from rom24 import handler_game
+from rom24 import instance
 
 
 def do_follow(ctx):
@@ -24,7 +25,11 @@ def do_follow(ctx):
         return
     if ch.is_affected(merc.AFF_CHARM) and ch.master:
         handler_game.act(
-            "But you'd rather follow $N!", ch, None, ch.master, merc.TO_CHAR
+            "But you'd rather follow $N!",
+            ch,
+            None,
+            instance.characters[ch.master],
+            merc.TO_CHAR,
         )
         return
     if victim == ch:

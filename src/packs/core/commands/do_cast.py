@@ -76,7 +76,7 @@ def do_cast(ctx):
 
             fight.check_killer(ch, victim)
 
-        if ch.is_affected(merc.AFF_CHARM) and ch.master == victim:
+        if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
             ch.send("You can't do that on your own follower.\n")
             return
         vo = victim
@@ -124,7 +124,7 @@ def do_cast(ctx):
                 if fight.is_safe_spell(ch, victim, False) and victim != ch:
                     ch.send("Not on that target.\n")
                     return
-                if ch.is_affected(merc.AFF_CHARM) and ch.master == victim:
+                if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
                     ch.send("You can't do that on your own follower.\n")
                     return
                 if not ch.is_npc():
