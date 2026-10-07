@@ -279,6 +279,11 @@ After Task 1 every affect type and spell `dt` is a name string. These places sti
 - `special.py` `spec_cast_adept`: `random.randint(1, 15)` means case 0 (armor) never fires. Stock uses `number_bits(4)`, which gives 0–15.
 - `do_recite.py`: the "You recite $p." / "$n recites $p." messages appear only when a target argument is given. Stock always shows them.
 
+Also (found during Task 15):
+- `do_flee.py` sets `ch.in_environment = ...`, but that attribute has no setter (a no-op). Stock do_flee temporarily moves `ch->in_room` to test the exit, then restores it. Check whether fleeing actually works today. Fix it to match stock act_move.c do_flee: the random exit attempts, the XP loss for PCs, and the "You flee from combat!" message. Test: a fighting PC types `flee` with a valid exit, ends up in another room, is no longer fighting, and loses the stock XP.
+- `do_buy.py` pet branch: `pet.comm = <int OR>` overwrites the Bit field with a plain int. Use set_bit, as stock `SET_BIT(pet->comm, ...)`.
+- `do_list.py`: the `if item.inventory:` branch tests the wrong property (stock checks ITEM_INVENTORY: `item.flags.shop_inventory` or the port's equivalent). Fix it so shop-inventory items list as stock does.
+
 **Stock reference.** `magic.c: spell_dispel_magic, spell_faerie_fog, skill_lookup`; `fight.c: damage, one_hit` (the invis strip on attack); `magic.c: obj_cast_spell`; `special.c: spec_cast_adept`; `act_obj.c: do_recite`.
 
 **Tests** (`tests/gameplay/test_spell_names.py`):
