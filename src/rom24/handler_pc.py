@@ -51,7 +51,7 @@ class Pc(living.Living):
         self.perm_move = 0
         self.true_sex = 0
         self.last_level = 0
-        self.condition = [48, 48, 48, 0]
+        self.condition = [0, 48, 48, 48]  # [DRUNK, FULL, THIRST, HUNGER]
         self.learned = {}
         self.group_known = {}
         self.points = 0
