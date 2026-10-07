@@ -252,6 +252,7 @@ Fix each against stock, with one test each (`tests/gameplay/test_misc_parity.py`
 - `practice <multi word skill>` needs quotes (stock does not).
 - `buy N*item` (stock `buy 3*bread`) is unsupported.
 - `description <text>` does not replace the description (stock: `description <text>` sets it; `+`/`-` add or remove lines).
+- `get` is blocked for everyone in a room whenever anyone sits on any furniture there: the handler_item `get` guard (~line 687) checks `on_item.instance_id in item.in_room.items` instead of whether *this* item is the furniture someone is on. Stock `act_obj.c: get_obj` refuses only when a character is on the object being taken. Test: a PC sits on a chair, and another PC can `get` a different item in the room, but not the occupied chair.
 - New players start drunk and starving: `handler_pc.py` sets `condition = [48, 48, 48, 0]`, but the indexes are DRUNK=0 and HUNGER=3. Stock (`save.c` new char) sets THIRST, FULL and HUNGER to 48 and DRUNK to 0. Test: a fresh `Pc` is not drunk and not hungry.
 
 ---
