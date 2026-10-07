@@ -19,6 +19,8 @@ from rom24 import settings
 from rom24 import state_checks
 from rom24 import update
 from rom24 import handler_item
+from rom24 import tables
+from rom24 import bit
 
 
 class Pc(living.Living):
@@ -79,6 +81,16 @@ class Pc(living.Living):
                 if self.environment:
                     if self._environment not in instance.global_instances.keys():
                         self.environment = None
+                # Defensive repair: a pfile saved while affected_by/act/comm
+                # was corrupted to None (eg. by the Task 7 rem_bit/set_bit
+                # assignment bug) must not keep crashing every load. Replace
+                # a None bit field with a fresh, empty one.
+                if self.affected_by is None:
+                    self.affected_by = bit.Bit(flags=tables.affect_flags)
+                if self.act is None:
+                    self.act = bit.Bit(flags=[tables.act_flags, tables.plr_flags])
+                if self.comm is None:
+                    self.comm = bit.Bit(flags=tables.comm_flags)
                 # Stock never persists master/leader, and saves pets through
                 # a separate fwrite_pet block (not yet ported - Wave 2). The
                 # ids we do persist are stale the moment this player logs

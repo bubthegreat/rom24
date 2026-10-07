@@ -38,7 +38,7 @@ def do_log(ctx):
         return
     # No level check, gods can log anyone.
     if victim.act.is_set(merc.PLR_LOG):
-        victim.act = victim.act.rem_bit(merc.PLR_LOG)
+        victim.act.rem_bit(merc.PLR_LOG)
         ch.send("LOG removed.\n")
     else:
         victim.act = state_checks.SET_BIT(victim.act, merc.PLR_LOG)

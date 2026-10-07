@@ -5,6 +5,8 @@ likely to break the JSON codec survive: coin, experience, permanent stats,
 carried inventory, and an equipped weapon. Death/respawn checks a slain player
 lands at the altar, stays alive, and leaves a corpse behind.
 """
+import json
+import os
 import tempfile
 
 from helpers import make_pc, spawn_item, corpse_in_room
@@ -54,3 +56,42 @@ def test_pc_death_respawns_at_altar(booted_world):
     )
     assert pc.position > merc.POS_DEAD and pc.hit > 0, "player did not survive death"
     assert corpse_in_room(death_room) is not None, "no corpse left where the player died"
+
+
+def test_load_repairs_none_bit_fields(booted_world):
+    """Task 7: a pfile saved with a corrupted (None) bit field self-heals on load.
+
+    Before the Task 7 fix, a failed steal/pardon/log could assign ``rem_bit``'s
+    ``None`` return value onto ``affected_by``/``act``/``comm`` and save it,
+    so an already-corrupted pfile exists on disk. Loading it must not keep
+    propagating that crash: None becomes an empty, working bit field.
+    """
+    orig_dir = settings.PLAYER_DIR
+    settings.PLAYER_DIR = tempfile.mkdtemp()
+    try:
+        pc = make_pc(name="Taskbitrepair", level=10)
+        pc.save(force=True)
+
+        pathname = os.path.join(settings.PLAYER_DIR, "t", "Taskbitrepair")
+        filename = os.path.join(pathname, "player.json")
+        with open(filename, "r") as fp:
+            raw = json.load(fp)
+        cls_key = "__class__/rom24.handler_pc.Pc"
+        raw[cls_key]["affected_by"] = None
+        raw[cls_key]["act"] = None
+        raw[cls_key]["comm"] = None
+        with open(filename, "w") as fp:
+            json.dump(raw, fp)
+
+        loaded = handler_pc.Pc.load("Taskbitrepair")
+
+        assert loaded is not None, "load returned nothing"
+        assert loaded.affected_by is not None, "affected_by stayed None after load"
+        assert loaded.act is not None, "act stayed None after load"
+        assert loaded.comm is not None, "comm stayed None after load"
+        # Each repaired field is a real, working (empty) bit field.
+        assert loaded.affected_by.is_set(merc.AFF_SNEAK) == 0
+        assert loaded.act.is_set(merc.PLR_KILLER) == 0
+        assert loaded.comm.is_set(merc.COMM_QUIET) == 0
+    finally:
+        settings.PLAYER_DIR = orig_dir
