@@ -20,16 +20,16 @@ def do_affects(ctx):
                 else:
                     continue
             else:
-                ch.send("Spell: %-15s" % paf.type.name)
+                ch.send("Spell: %-15s" % paf.type)
             if ch.level >= 20:
                 ch.send(
                     ": modifies %s by %d "
                     % (merc.affect_loc_name(paf.location), paf.modifier)
                 )
-            if paf.duration == -1:
-                ch.send("permanently")
-            else:
-                ch.send("for %d hours" % paf.duration)
+                if paf.duration == -1:
+                    ch.send("permanently")
+                else:
+                    ch.send("for %d hours" % paf.duration)
             ch.send("\n")
             paf_last = paf
     else:
