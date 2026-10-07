@@ -287,3 +287,22 @@ After Task 1 every affect type and spell `dt` is a name string. These places sti
 - An item that names an unknown spell logs instead of raising.
 - With pinned randomness, `spec_cast_adept` can cast armor.
 - `recite <scroll>` with no target shows the recite messages.
+
+---
+
+### Task 17: XP gain parity (found during Task 5)
+
+**Bug.**
+- `fight.xp_compute` begins with `return 5000`, a leftover stub, so every kill grants 5,000 XP and players level absurdly fast. The real port below the stub is unverified.
+- `fight.group_gain` enforces the "You are too high/low for this group." level filter, which stock has commented out ("Taken out, add it back if you want it", fight.c ~1737).
+
+**Stock reference.** `fight.c: xp_compute` (base XP by level range, kill bonus, the alignment adjustments by victim alignment, the time-played adjustment for low levels, and the final scaling by group levels) and `fight.c: group_gain`.
+
+**Fix.** Remove the stub. Make `xp_compute` match stock exactly, including the integer arithmetic. Disable the group level filter as stock does.
+
+**Tests** (`tests/gameplay/test_xp.py`):
+- XP for killing a mob 3 levels below versus equal to versus above the killer follows stock's table (pin the randomness `number_range`).
+- The alignment adjustment for a good killer slaying a good victim reduces XP.
+- A two-person group splits XP by level share.
+- A member 6 levels above the leader still gets XP (no filter).
+- A player gains a level only after earning the stock `exp_per_level` amount.
