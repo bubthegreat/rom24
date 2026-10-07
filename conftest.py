@@ -34,6 +34,35 @@ def booted_world():
 
 
 @pytest.fixture(autouse=True)
+def _no_repo_writes(tmp_path, monkeypatch):
+    """No test may write into the tracked repo tree.
+
+    Several commands write real files: ``save`` (and anything that calls
+    ``Pc.save``/``Item.save``) writes under ``settings.PLAYER_DIR``; ``bug``
+    and ``typo`` append to ``settings.BUG_FILE``/``settings.TYPO_FILE``
+    (plain relative filenames, so they land wherever the process's cwd is);
+    and ``dump`` (``do_dump.py``) writes a hardcoded ``mem.dmp`` relative to
+    the cwd too. Left alone, the gameplay/smoke suite (which drives every
+    registered command, including these) dirties ``src/data/players/...``,
+    ``bug.txt``, ``typo.txt`` and ``mem.dmp`` in the owner's working tree.
+
+    Redirect all of it to a throwaway ``tmp_path`` for every test: point the
+    player-save directory and the bug/typo log paths at files under
+    ``tmp_path``, then chdir into ``tmp_path`` so cwd-relative writes (like
+    ``mem.dmp``) land there too instead of the repo root.
+    """
+    from rom24 import settings
+
+    player_dir = tmp_path / "players"
+    player_dir.mkdir(parents=True, exist_ok=True)
+
+    monkeypatch.setattr(settings, "PLAYER_DIR", str(player_dir))
+    monkeypatch.setattr(settings, "BUG_FILE", str(tmp_path / "bug.txt"))
+    monkeypatch.setattr(settings, "TYPO_FILE", str(tmp_path / "typo.txt"))
+    monkeypatch.chdir(tmp_path)
+
+
+@pytest.fixture(autouse=True)
 def _isolate_reporting(monkeypatch):
     """No test may post to a real Discord webhook, even if the shell exports one,
     and no test inherits another test's circuit-breaker count."""
