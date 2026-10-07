@@ -43,4 +43,4 @@ def do_at(ctx):
             break
 
 
-api.register("doat", do_at, pos=merc.POS_DEAD, level=merc.L6, log=merc.LOG_NORMAL, show=1)
+api.register("at", do_at, pos=merc.POS_DEAD, level=merc.L6, log=merc.LOG_NORMAL, show=1)

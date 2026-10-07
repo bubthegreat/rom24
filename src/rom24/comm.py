@@ -78,7 +78,7 @@ def _command_log_level(ch, line):
     aliases = getattr(ch, "alias", None)
     if aliases and word in aliases:
         _, word = game_utils.read_word(aliases[word])
-    cmd = state_checks.prefix_lookup(interp.cmd_table, word)
+    cmd = interp.find_command(word, ch.trust)
     return getattr(cmd, "log", None)
 
 

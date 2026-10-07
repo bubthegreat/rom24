@@ -16,7 +16,6 @@ from rom24 import instance
 from rom24 import interp
 from rom24 import game_utils
 from rom24 import merc
-from rom24 import state_checks
 
 
 class Npc(living.Living):
@@ -124,10 +123,7 @@ class Npc(living.Living):
 
         # Look for command in command table.
         trust = self.trust
-        cmd = state_checks.prefix_lookup(interp.cmd_table, command)
-        if cmd is not None:
-            if cmd.level > trust:
-                cmd = None
+        cmd = interp.find_command(command, trust)
 
         if not cmd:
             # NPCs do not use the socials table (Pc.check_social is PC-only).

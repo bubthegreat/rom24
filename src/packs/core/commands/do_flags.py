@@ -290,4 +290,4 @@ def do_flags(ctx):
         )
 
 
-api.register("flag", do_flags, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)
+api.register("flag", do_flags, pos=merc.POS_RESTING, level=merc.L4, log=merc.LOG_NORMAL, show=1)

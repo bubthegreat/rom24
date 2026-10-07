@@ -561,6 +561,9 @@ class Pc(living.Living):
         # No hiding.
         self.affected_by.rem_bit(merc.AFF_HIDE)
 
+        if not argument:
+            return
+
         # Implement freeze command.
         if not self.is_npc() and self.act.is_set(merc.PLR_FREEZE):
             self.send("You're totally frozen!\n")
@@ -576,10 +579,7 @@ class Pc(living.Living):
             argument, command = game_utils.read_word(argument)
         # Look for command in command table.
         trust = self.trust
-        cmd = state_checks.prefix_lookup(interp.cmd_table, command)
-        if cmd is not None:
-            if cmd.level > trust:
-                cmd = None
+        cmd = interp.find_command(command, trust)
 
         # * Log and snoop.
         if (

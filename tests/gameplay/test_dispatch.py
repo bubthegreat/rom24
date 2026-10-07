@@ -1,5 +1,6 @@
 """Command dispatch behavior (the front door: interpret -> cmd_table -> ctx)."""
 from helpers import make_pc, run
+from rom24 import merc
 
 
 def test_unknown_command_says_huh(booted_world):
@@ -24,3 +25,63 @@ def test_comma_shortcut_emotes_the_text(booted_world):
     pc = make_pc()
     out = run(pc, ",smiles")
     assert "smiles" in out, "comma shortcut mangled text: %r" % out
+
+
+def test_abbreviation_g_resolves_to_get_not_goto(booted_world):
+    """Stock cmd_table order ranks 'get' ahead of 'goto', 'gain', etc. for a
+    'g' prefix. A level 10 mortal can't use goto (L8) anyway, but the port's
+    old pack-load order let a seeded 'goto' entry win the prefix match
+    first and abort the whole search instead of moving on to 'get'."""
+    pc = make_pc(name="Abbrev1", level=10)
+    out = run(pc, "g sword")
+    assert "Huh" not in out, "abbreviation 'g' produced Huh?: %r" % out
+    assert "no such location" not in out.lower(), "abbreviation 'g' resolved to goto: %r" % out
+    assert "sword" in out.lower(), "abbreviation 'g' did not dispatch to get: %r" % out
+
+
+def test_abbreviation_l_resolves_to_look(booted_world):
+    pc = make_pc(name="Abbrev2")
+    out = run(pc, "l")
+    assert "Huh" not in out, "'l' produced Huh?: %r" % out
+    assert "Entrance to Mud School" in out, "'l' did not resolve to look: %r" % out
+
+
+def test_abbreviation_pu_is_not_purge_for_mortal(booted_world):
+    """'put' (level 0) ranks ahead of 'purge' (L4) in stock order, so a
+    mortal's 'pu' should resolve to 'put', never to the immortal purge
+    command."""
+    pc = make_pc(name="Abbrev4", level=10)
+    out = run(pc, "pu")
+    assert "Ok" not in out and "Ho ho ho" not in out, "'pu' resolved to purge for a mortal: %r" % out
+    assert "Put what in what?" in out, "'pu' did not resolve to put: %r" % out
+
+
+def test_mortal_cannot_run_flag_or_freset(booted_world):
+    pc = make_pc(name="Mortal1", level=10)
+    out = run(pc, "flag")
+    assert "Huh" in out, "mortal ran immortal-only 'flag': %r" % out
+
+    out = run(pc, "freset")
+    assert "Huh" in out, "mortal ran immortal-only 'freset': %r" % out
+
+
+def test_immortal_at_room_look_works(booted_world):
+    imm = make_pc(name="Immortal1", level=60)
+    out = run(imm, "at %d look" % merc.ROOM_VNUM_SCHOOL)
+    assert "Huh" not in out, "immortal 'at' command not recognized: %r" % out
+    assert "No such location" not in out, "immortal 'at' command failed: %r" % out
+
+
+def test_pc_interpret_empty_argument_is_silent_noop(booted_world):
+    pc = make_pc(name="Empty1")
+    out = run(pc, "   ")
+    assert out == "", "whitespace-only input produced output: %r" % out
+
+
+def test_force_with_whitespace_only_argument_does_not_raise(booted_world):
+    """Reaches Pc.interpret with argument == '   ' after 'force <name>' is
+    stripped off; this used to IndexError on argument[0]."""
+    immortal = make_pc(name="Forcer1", level=60)
+    target = make_pc(name="Target1", level=10)
+    out = run(immortal, "force %s   " % target.name)
+    assert "Ok" in out, "force did not complete: %r" % out

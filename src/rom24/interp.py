@@ -28,7 +28,7 @@ cmd_table["south"] = None
 cmd_table["west"] = None
 cmd_table["up"] = None
 cmd_table["down"] = None
-cmd_table["doat"] = None
+cmd_table["at"] = None
 cmd_table["buy"] = None
 cmd_table["cast"] = None
 cmd_table["follow"] = None
@@ -45,3 +45,72 @@ cmd_table["autolist"] = None
 def register_command(entry: cmd_type):
     cmd_table[entry.name] = entry
     logger.debug("    %s registered in command table.", entry.name)
+
+
+# Stock interp.c cmd_table order (ROM 2.4b6), command names only, with
+# commented-out (disabled) duplicate rows in the stock source left out.
+# `find_command` ranks prefix matches by this order so an abbreviation
+# resolves to the same command stock's `interpret` would pick, regardless
+# of the order commands happen to load into this port's `cmd_table` (pack
+# load order, effectively alphabetical by file name).
+COMMAND_ORDER = (
+    "north", "east", "south", "west", "up", "down", "at", "cast", "auction",
+    "buy", "channels", "exits", "get", "goto", "group", "guild", "hit",
+    "inventory", "kill", "look", "clan", "music", "order", "practice",
+    "rest", "sit", "sockets", "stand", "tell", "unlock", "wield", "wizhelp",
+    "affects", "areas", "bug", "changes", "commands", "compare", "consider",
+    "count", "credits", "equipment", "examine", "help", "idea", "info",
+    "motd", "news", "read", "report", "rules", "score", "skills", "socials",
+    "show", "spells", "story", "time", "typo", "weather", "who", "whois",
+    "wizlist", "worth", "alia", "alias", "autolist", "autoassist",
+    "autoexit", "autogold", "autoloot", "autosac", "autosplit", "brief",
+    "combine", "compact", "description", "delet", "delete", "nofollow",
+    "noloot", "nosummon", "outfit", "password", "prompt", "scroll", "title",
+    "unalias", "wimpy", "afk", "answer", "deaf", "emote", "pmote", ".",
+    "gossip", ",", "grats", "gtell", ";", "note", "pose", "question",
+    "quote", "quiet", "reply", "replay", "say", "'", "shout", "unread",
+    "yell", "brandish", "close", "drink", "drop", "eat", "envenom", "fill",
+    "give", "heal", "hold", "list", "lock", "open", "pick", "pour", "put",
+    "quaff", "recite", "remove", "sell", "take", "sacrifice", "junk", "tap",
+    "value", "wear", "zap", "backstab", "bash", "bs", "berserk", "dirt",
+    "disarm", "flee", "kick", "murde", "murder", "rescue", "trip", "enter",
+    "follow", "gain", "go", "groups", "hide", "play", "qui", "quit",
+    "recall", "/", "rent", "save", "sleep", "sneak", "split", "steal",
+    "train", "visible", "wake", "where", "advance", "dump", "trust",
+    "violate", "allow", "ban", "deny", "disconnect", "flag", "freeze",
+    "permban", "protect", "reboo", "reboot", "set", "shutdow", "shutdown",
+    "wizlock", "force", "load", "newlock", "nochannels", "noemote",
+    "noshout", "notell", "pecho", "pardon", "purge", "restore", "sla",
+    "slay", "teleport", "transfer", "poofin", "poofout", "gecho",
+    "holylight", "incognito", "invis", "log", "memory", "mwhere", "owhere",
+    "peace", "penalty", "echo", "return", "snoop", "stat", "string",
+    "switch", "wizinvis", "vnum", "zecho", "clone", "wiznet", "immtalk",
+    "imotd", ":", "smote", "prefi", "prefix",
+)
+_COMMAND_RANK = {name: i for i, name in enumerate(COMMAND_ORDER)}
+
+
+def find_command(command, trust):
+    """Stock-order, trust-gated prefix lookup against `cmd_table`.
+
+    Mirrors the search loop in stock `interp.c: interpret()`: walk the
+    command table in stock order, and return the first entry whose name has
+    `command` as a prefix AND whose level is at most `trust`. A command
+    above the caller's trust is skipped in favor of a later match, instead
+    of aborting the search the way a plain prefix lookup would.
+
+    Commands this port has that stock does not are not in `COMMAND_ORDER`;
+    they rank after every stock command, in `cmd_table`'s own order (pack
+    load order), which is a superset of stock behavior and does not change
+    how any stock abbreviation resolves.
+    """
+    if not command:
+        return None
+    unranked = len(COMMAND_ORDER)
+    candidates = [name for name in cmd_table if name.startswith(command)]
+    candidates.sort(key=lambda name: _COMMAND_RANK.get(name, unranked))
+    for name in candidates:
+        cmd = cmd_table[name]
+        if cmd is not None and cmd.level <= trust:
+            return cmd
+    return None

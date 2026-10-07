@@ -18,4 +18,4 @@ def do_freset(ctx):
     ch.send("Area reset.\n")
 
 
-api.register("freset", do_freset, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)
+api.register("freset", do_freset, pos=merc.POS_DEAD, level=merc.L4, log=merc.LOG_NORMAL, show=1)
