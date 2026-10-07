@@ -302,7 +302,7 @@ def npc_update():
             if (
                 npc.act.is_set(merc.ACT_SCAVENGER)
                 and npc.in_room.items is not None
-                and random.randint(0, 6) == 0
+                and random.getrandbits(6) == 0
             ):
                 top = 1
                 item_best = None
@@ -323,13 +323,11 @@ def npc_update():
                     handler_game.act("$n gets $p.", npc, item_best, None, merc.TO_ROOM)
 
             # Wander */
-            door = random.randint(0, 5)
-            pexit = npc.in_room.exit[door]
-
             if (
                 not npc.act.is_set(merc.ACT_SENTINEL)
-                and random.randint(0, 3) == 0
-                and pexit
+                and random.getrandbits(3) == 0
+                and (door := random.getrandbits(5)) <= 5
+                and (pexit := npc.in_room.exit[door])
                 and pexit.to_room
                 and not pexit.exit_info.is_set(merc.EX_CLOSED)
                 and not state_checks.IS_SET(
@@ -473,7 +471,7 @@ def char_update():
                 if (
                     ch.is_npc()
                     and ch.zone
-                    and ch.zone != instance.area_templates[ch.zone]
+                    and ch.zone != ch.in_room.area
                     and not ch.desc
                     and not ch.fighting
                     and not ch.is_affected(merc.AFF_CHARM)
@@ -481,7 +479,6 @@ def char_update():
                 ):
                     handler_game.act("$n wanders on home.", ch, None, None, merc.TO_ROOM)
                     ch.extract(True)
-                    id_list.remove(character_id)
                     continue
 
             if ch.hit < ch.max_hit:

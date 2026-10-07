@@ -55,7 +55,7 @@ def test_scavenger_picks_up_a_valuable_item(limbo, monkeypatch, discord):
     loot.cost = 50
     monkeypatch.setattr(limbo.in_area, "empty", False)
     monkeypatch.setattr(instance, "characters", {scavenger.instance_id: scavenger})
-    monkeypatch.setattr(update.random, "randint", lambda low, high: low)
+    monkeypatch.setattr(update.random, "getrandbits", lambda bits: 0)  # number_bits(6) == 0
 
     update.npc_update()
 

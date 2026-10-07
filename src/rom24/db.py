@@ -109,7 +109,7 @@ def fix_exits():
 
 # * Repopulate areas periodically.
 def area_update():
-    for area_id, area in instance.areas.items():
+    for area in instance.areas.values():
         area.age += 1
         if area.age < 3:
             continue
@@ -118,20 +118,20 @@ def area_update():
         # * Note: Mud School resets every 3 minutes (not 15).
         # */
         if (
-            not area.empty and (area.character == 0 or area.age >= 15)
+            not area.empty and (area.player_count == 0 or area.age >= 15)
         ) or area.age >= 31:
             reset_area(area)
             handler_game.wiznet(
                 "%s has just been reset." % area.name, None, None, merc.WIZ_RESETS, 0, 0
             )
 
-        area.age = random.randint(0, 3)
-        school_instance_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
-        school_instance = instance.rooms[school_instance_id]
-        if school_instance and area_id == school_instance.area:
-            area.age = 15 - 2
-        elif area.player_count == 0:
-            area.empty = True
+            area.age = random.randint(0, 3)
+            school_instance_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
+            school_instance = instance.rooms[school_instance_id]
+            if school_instance and school_instance.in_area is area:
+                area.age = 15 - 2
+            elif area.player_count == 0:
+                area.empty = True
 
 
 def m_reset(pReset, last, level, npc):
@@ -152,14 +152,13 @@ def m_reset(pReset, last, level, npc):
         last = False
         return last, level, npc
     count = 0
-    for npc_id in roomInstance.people[:]:
-        npc = instance.global_instances[npc_id]
-        if npc.is_npc():
-            if npc.vnum == npcTemplate.vnum:
-                count += 1
-                if count >= pReset.arg4:
-                    last = False
-                    break
+    for occupant_id in roomInstance.people[:]:
+        occupant = instance.global_instances[occupant_id]
+        if occupant.is_npc() and occupant.vnum == npcTemplate.vnum:
+            count += 1
+            if count >= pReset.arg4:
+                last = False
+                break
 
     if count >= pReset.arg4:
         return last, level, npc
@@ -177,7 +176,7 @@ def m_reset(pReset, last, level, npc):
             npc.act.set_bit(merc.ACT_PET)
 
     # set area */
-    npc.area = roomInstance.area
+    npc.zone = roomInstance.area
 
     roomInstance.put(npc)
     level = max(0, min(npc.level - 2, merc.LEVEL_HERO - 1))
@@ -280,8 +279,8 @@ def g_e_reset(pReset, last, level, npc):
         return last, level, npc
     else:
         itemTemplate = instance.item_templates[pReset.arg1]
-    # if not last:
-    #    continue
+    if not last:
+        return last, level, npc
 
     if not npc:
         logger.error("Reset_area: 'E' or 'G': None mob for vnum %d.", pReset.arg1)
@@ -378,7 +377,6 @@ def r_reset(pReset, last, level, npc):
         pexit = roomInstance.exit[d0]
         roomInstance.exit[d0] = roomInstance.exit[d1]
         roomInstance.exit[d1] = pexit
-        break
     return last, level, npc
 
 
