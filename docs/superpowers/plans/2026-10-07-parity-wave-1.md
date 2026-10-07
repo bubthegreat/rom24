@@ -64,6 +64,7 @@
 - An NPC corpse with timer 1 in a room, holding an item: after one `item_update()` the corpse is gone, the item is on the floor, and the room got the decay message.
 - Food with timer 1 in a player's inventory decays with the carrier message.
 - An item with timer 0 (no timer) is never extracted.
+- Item affects with a string type (for example an object `bless`, or envenom's `"poison"`) tick down and wear off in `item_update` without a TypeError. Today `paf.type > 0` raises for string types. Also fix the inverted `multi` check: stock sends `msg_obj` only when no other affect of the same type remains.
 
 ---
 
@@ -249,6 +250,7 @@ Fix each against stock, with one test each (`tests/gameplay/test_misc_parity.py`
 - `practice <multi word skill>` needs quotes (stock does not).
 - `buy N*item` (stock `buy 3*bread`) is unsupported.
 - `description <text>` does not replace the description (stock: `description <text>` sets it; `+`/`-` add or remove lines).
+- New players start drunk and starving: `handler_pc.py` sets `condition = [48, 48, 48, 0]`, but the indexes are DRUNK=0 and HUNGER=3. Stock (`save.c` new char) sets THIRST, FULL and HUNGER to 48 and DRUNK to 0. Test: a fresh `Pc` is not drunk and not hungry.
 
 ---
 
@@ -261,3 +263,25 @@ Fix each against stock, with one test each (`tests/gameplay/test_misc_parity.py`
 **Scope.** Buying and listing pets only. Saving pets (`fwrite_pet`) is a separate Wave 2 feature.
 
 **Tests** (`tests/gameplay/test_pet_shop.py`): in the Midgaard pet shop, `list` shows the pets; `buy <pet>` charges gold, creates a charmed follower with ACT_PET that follows the buyer, and sets `ch.pet`. Buying a second pet is refused as in stock.
+
+---
+
+### Task 16: Spell-name consistency (found during Task 1)
+
+After Task 1 every affect type and spell `dt` is a name string. These places still disagree with that, or with stock:
+- `spell_dispel_magic.py` and `fight.py` (~line 529) strip `"invis"`, but the spell is named `"invisibility"`. Stock uses `skill_lookup("invis")`, a prefix match. `spell_faerie_fog.py` strips `"mass_invis"` (underscore), which never matches `"mass invis"`. Resolve these names the way stock does: a prefix lookup in `const.skill_table` gives the canonical name.
+- `fight.py` (~line 493): `dam > 1200 and dt >= TYPE_HIT` raises TypeError when `dt` is a spell or skill name. Match stock `damage()`: the over-1200 check applies only to weapon hits (`dt >= TYPE_HIT` for integer dt).
+- `handler_magic.py` (~line 159): `"bad sn %d." % sn` raises TypeError for a string sn. Log with `%s`.
+- `special.py` `spec_cast_adept`: `random.randint(1, 15)` means case 0 (armor) never fires. Stock uses `number_bits(4)`, which gives 0–15.
+- `do_recite.py`: the "You recite $p." / "$n recites $p." messages appear only when a target argument is given. Stock always shows them.
+
+**Stock reference.** `magic.c: spell_dispel_magic, spell_faerie_fog, skill_lookup`; `fight.c: damage, one_hit` (the invis strip on attack); `magic.c: obj_cast_spell`; `special.c: spec_cast_adept`; `act_obj.c: do_recite`.
+
+**Tests** (`tests/gameplay/test_spell_names.py`):
+- `dispel magic` removes invisibility from a target.
+- Attacking while invisible strips invisibility (stock fight.c).
+- `faerie fog` strips mass invis.
+- `damage(..., dt="fireball")` with dam > 1200 does not raise.
+- An item that names an unknown spell logs instead of raising.
+- With pinned randomness, `spec_cast_adept` can cast armor.
+- `recite <scroll>` with no target shows the recite messages.
