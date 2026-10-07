@@ -19,6 +19,7 @@ import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import (
     db,
+    fight,
     game_utils,
     handler_ch,
     handler_pc,
@@ -26,6 +27,7 @@ from rom24 import (
     merc,
     object_creator,
     settings,
+    update,
 )
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -123,6 +125,61 @@ def test_nuke_pets_resolves_the_pet_id(booted_world, discord):
     finally:
         _gone(pet)
         _gone(pc)
+
+
+def _give_pet(pc):
+    pet = spawn_mob(3062, pc.in_room)  # a fido
+    pet.act.set_bit(merc.ACT_PET)
+    pet.affected_by.set_bit(merc.AFF_CHARM)
+    handler_ch.add_follower(pet, pc)
+    pet.leader = pc.instance_id
+    pc.pet = pet.instance_id
+    return pet
+
+
+def _death_room(pc):
+    """Stock extract_char(ch, FALSE): get_room_index(clan_table[ch->clan].hall)."""
+    return instance.rooms[instance.instances_by_room[pc.clan.hall][0]]
+
+
+def test_pet_owner_killed_respawns_in_the_death_room_without_the_pet(
+    booted_world, player_dir, discord
+):
+    """Stock raw_kill leaves the victim in its room for extract_char, which
+    nukes the pet before char_from_room."""
+    pc = make_pc(name="Eqpetdier", room_vnum=3001, level=20)
+    pet = _give_pet(pc)
+    try:
+        fight.raw_kill(pc)
+
+        assert pc.clan.hall == merc.ROOM_VNUM_ALTAR
+        assert pc.in_room is _death_room(pc)
+        assert pc.instance_id in pc.in_room.people
+        assert pc.instance_id not in _room(3001).people
+        assert pc.instance_id in instance.characters
+        assert pet.instance_id not in instance.characters
+        assert pc.pet is None
+        assert discord.drain() == []
+    finally:
+        _gone(pet)
+        _gone(pc)
+
+
+def test_purging_a_player_with_a_pet(booted_world, player_dir, discord):
+    imm = make_pc(name="Eqpurger", room_vnum=3001, level=merc.MAX_LEVEL)
+    victim = make_pc(name="Eqpurgee", room_vnum=3001, level=10)
+    pet = _give_pet(victim)
+    try:
+        run(imm, "purge eqpurgee")
+
+        assert victim.instance_id not in instance.characters
+        assert pet.instance_id not in instance.characters
+        assert victim.instance_id not in _room(3001).people
+        assert pet.instance_id not in _room(3001).people
+        assert discord.drain() == []
+    finally:
+        for ch in (pet, victim, imm):
+            _gone(ch)
 
 
 # --- one inventory entry per worn item -------------------------------------------

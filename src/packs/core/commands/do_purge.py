@@ -24,7 +24,6 @@ def do_purge(ctx):
                 and not state_checks.IS_SET(victim.act, merc.ACT_NOPURGE)
                 and victim != ch
             ):  # safety precaution
-                victim.in_room.get(victim)
                 victim.extract(True)
         for item_id in ch.in_room.items:
             item = instance.items[item_id]
@@ -51,8 +50,7 @@ def do_purge(ctx):
         if victim.level > 1:
             victim.save(logout=True, force=True)
         d = victim.desc
-        victim.in_room.get(victim)
-        victim.extract(True)
+        victim.extract(True)  # extract_char takes it out of the room itself
         if d:
             comm.close_socket(d)
         return

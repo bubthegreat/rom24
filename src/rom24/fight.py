@@ -1174,15 +1174,13 @@ def raw_kill(victim):
     death_cry(victim)
     make_corpse(victim)
 
+    # Stock extract_char takes the victim out of its room itself, after
+    # nuke_pets and the objects; for a PC it then moves it to the death room.
     if victim.is_npc():
         instance.npc_templates[victim.vnum].killed += 1
         # kill_table[max(0, min(victim.level, MAX_LEVEL-1))].killed += 1
-        if victim.in_room:
-            victim.in_room.get(victim)
         victim.extract(True)
         return
-    if victim.in_room:
-        victim.in_room.get(victim)
     victim.extract(False)
     for af in victim.affected[:]:
         victim.affect_remove(af)
