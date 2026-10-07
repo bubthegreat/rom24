@@ -12,6 +12,7 @@ from rom24 import handler_game
 from rom24 import merc
 from rom24 import nanny
 from rom24 import handler_ch
+from rom24 import interp
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import boundary
@@ -23,6 +24,7 @@ shutdown_reason = None
 
 APOLOGY = "Oops — something broke. It's been reported.\n"
 LOGIN_REDACTED = "<login input redacted>"
+ARGS_REDACTED = "<args redacted>"
 
 
 def process_input():
@@ -33,10 +35,11 @@ def process_input():
 
 def _process_descriptor(d):
     """Run one queued input line. A failure reaches only this descriptor."""
+    head = d.command_list[0] if d.command_list else None
     playing = d.is_connected(nanny.con_playing)
     ch = handler_ch.CH(d) if playing else None
     if playing:
-        cmd = d.command_list[0] if d.command_list else None
+        cmd = _posted_cmd(ch, head)
         room = ch.in_room.vnum if ch and ch.in_room else None
     else:
         cmd, room = LOGIN_REDACTED, None  # never post login input (passwords)
@@ -47,7 +50,36 @@ def _process_descriptor(d):
             if ch:
                 ch.timer = 0
     if g.failed:
+        # Some states (e.g. con_read_motd) raise before they consume the line.
+        # Drop it, or it would fail again on every loop iteration.
+        if d.command_list and d.command_list[0] is head:
+            d.command_list.pop(0)
+            d.cmd_ready = bool(d.command_list)
         d.send(APOLOGY)
+
+
+def _command_log_level(ch, line):
+    """The log level of the command `line` runs, resolved as interpret does:
+    the character's alias for the first word, then prefix lookup in cmd_table."""
+    _, word = game_utils.read_word(line)
+    aliases = getattr(ch, "alias", None)
+    if aliases and word in aliases:
+        _, word = game_utils.read_word(aliases[word])
+    cmd = state_checks.prefix_lookup(interp.cmd_table, word)
+    return getattr(cmd, "log", None)
+
+
+def _posted_cmd(ch, line):
+    """The input line as it may be posted to Discord. A LOG_NEVER command
+    (password, authenticator) keeps only its first word."""
+    if not line or not line.strip():
+        return line
+    try:
+        if _command_log_level(ch, line) != merc.LOG_NEVER:
+            return line
+    except Exception:  # noqa: BLE001 - redaction must never break command processing
+        logger.warning("Could not resolve a command for redaction; redacting it.", exc_info=True)
+    return "%s %s" % (line.split(None, 1)[0], ARGS_REDACTED)
 
 
 def check_breaker():

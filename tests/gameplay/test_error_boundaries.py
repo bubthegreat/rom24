@@ -233,3 +233,85 @@ def test_prompt_failure_still_sends_output(discord, monkeypatch):
     assert "subsystem=output" in post
     assert "player=Prompty" in post
     assert boundary.breaker.tripped is False and len(boundary.breaker._times) == 0
+
+
+def test_failed_line_that_was_never_consumed_is_dropped(discord, monkeypatch, booted_world):
+    # Like con_read_motd: the state raises before it calls get_command().
+    def con_stuck(self):
+        raise RuntimeError("motd broke")
+
+    d = _LiveDesc(make_pc(name="Stuck"), "first", state=con_stuck)
+    d.command_list.append("second")
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    comm.process_input()
+    assert d.command_list == ["second"]
+    assert d.cmd_ready is True
+
+    comm.process_input()
+    assert d.command_list == []
+    assert d.cmd_ready is False
+
+    comm.process_input()  # nothing left: the line is not retried forever
+    assert d.sent == [comm.APOLOGY, comm.APOLOGY]
+
+
+@pytest.fixture
+def secret_command(booted_world):
+    """Register xsecretx: never logged (like `password`), and it raises."""
+
+    def do_xsecretx(ctx):
+        raise RuntimeError("secret broke")
+
+    api.register("xsecretx", do_xsecretx, pos=merc.POS_DEAD, log=merc.LOG_NEVER)
+    yield
+    interp.cmd_table.pop("xsecretx", None)
+    if hasattr(living.Living, "do_xsecretx"):
+        delattr(living.Living, "do_xsecretx")
+
+
+def test_never_logged_command_has_its_arguments_redacted(secret_command, discord, monkeypatch):
+    d = _LiveDesc(make_pc(name="Secretive"), "xsecretx hunter2")
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    comm.process_input()
+
+    assert d.sent == [comm.APOLOGY]
+    [post] = discord.drain()
+    assert "xsecretx" in post
+    assert "hunter2" not in post
+    assert "cmd=xsecretx " + comm.ARGS_REDACTED in post
+
+
+def test_alias_to_never_logged_command_is_redacted(secret_command, discord, monkeypatch):
+    ch = make_pc(name="Aliaser")
+    ch.alias = {"qqq": "xsecretx"}
+    d = _LiveDesc(ch, "qqq hunter2")
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    comm.process_input()
+
+    assert d.sent == [comm.APOLOGY]
+    [post] = discord.drain()
+    assert "hunter2" not in post
+    assert "cmd=qqq " + comm.ARGS_REDACTED in post
+
+
+def test_redaction_failure_redacts_and_still_runs_commands(temp_commands, discord, monkeypatch):
+    def broken(ch, line):
+        raise RuntimeError("resolver broke")
+
+    monkeypatch.setattr(comm, "_command_log_level", broken)
+    boomer = make_pc(name="Boomer")
+    pinger = make_pc(name="Pinger")
+    d1 = _LiveDesc(boomer, "xboomx xyzzy")
+    d2 = _LiveDesc(pinger, "xpingx")
+    monkeypatch.setattr(merc, "descriptor_list", [d1, d2])
+
+    comm.process_input()
+
+    assert d1.sent == [comm.APOLOGY]
+    assert "pong" in "".join(pinger.captured)
+    [post] = discord.drain()
+    assert "xyzzy" not in post
+    assert "cmd=xboomx " + comm.ARGS_REDACTED in post
