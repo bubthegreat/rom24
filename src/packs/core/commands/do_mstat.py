@@ -39,9 +39,11 @@ def do_mstat(ctx):
     )
 
     if victim.is_npc():
-        # stock pIndexData->count: the live copies of this vnum.
+        # stock pIndexData->count/killed: the template's totals, not this
+        # instance's (fight.py increments npc_templates[vnum].killed).
         ch.send(
-            "Count: %d  Killed: %d\n" % (db.npc_count(victim.vnum), victim.killed)
+            "Count: %d  Killed: %d\n"
+            % (db.npc_count(victim.vnum), instance.npc_templates[victim.vnum].killed)
         )
     ch.send(
         "Str: %d(%d)  Int: %d(%d)  Wis: %d(%d)  Dex: %d(%d)  Con: %d(%d)\n"
