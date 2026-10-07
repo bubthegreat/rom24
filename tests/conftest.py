@@ -32,3 +32,52 @@ def command_source(booted_world):
             return fp.read()
 
     return _get
+
+
+class _FakeClock:
+    """Monotonic clock the test moves by hand."""
+
+    def __init__(self, start=1000.0):
+        self.now = start
+
+    def __call__(self):
+        return self.now
+
+    def advance(self, seconds):
+        self.now += seconds
+
+
+class _DiscordSpy:
+    """Captures what the notifier would post to Discord. No network."""
+
+    def __init__(self):
+        self.posts = []
+        self.payloads = []
+        self.clock = _FakeClock()
+        self.notifier = None
+
+    def __call__(self, url, payload):
+        self.payloads.append(payload)
+        self.posts.append(payload["content"])
+
+    def drain(self):
+        self.notifier.drain()
+        return self.posts
+
+
+@pytest.fixture
+def discord():
+    """Route notify through a fake poster with a fake clock; no thread, no network."""
+    from rom24 import notify
+
+    spy = _DiscordSpy()
+    spy.notifier = notify.configure(
+        webhook="https://discord.invalid/hook",
+        poster=spy,
+        clock=spy.clock,
+        env="test",
+        version="9.9.9",
+        start_thread=False,
+    )
+    yield spy
+    notify.reset()
