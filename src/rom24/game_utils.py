@@ -505,6 +505,20 @@ def number_argument(argument):
         return 1, argument[dot + 1 :]
 
 
+# * Pick off a "N*item" multiplier (used by buy/sell), per stock mult_argument.
+def mult_argument(argument):
+    if not argument:
+        return 1, ""
+    if "*" not in argument:
+        return 1, argument
+    star = argument.find("*")
+    number = argument[:star]
+    rest = argument[star + 1 :]
+    if number.isdigit():
+        return int(number), rest
+    return 0, rest
+
+
 # * Simple linear interpolation.
 def interpolate(level, value_00, value_32):
     return value_00 + level * (value_32 - value_00) // 32

@@ -87,10 +87,7 @@ def do_buy(ctx):
         keeper = shop_utils.find_keeper(ch)
         if not keeper:
             return
-        number, arg = game_utils.number_argument(argument)
-        # TODO: Allow multiple purchase arguments.
-        # number = 1
-        # number, arg = merc.mult_argument(argument)
+        number, arg = game_utils.mult_argument(argument)
         obj = shop_utils.get_obj_keeper(ch, keeper, arg)
         cost = shop_utils.get_cost(keeper, obj, True)
         if number < 1 or number > 99:
@@ -179,8 +176,8 @@ def do_buy(ctx):
             )
 
         ch.deduct_cost(cost * number)
-        keeper.gold += cost * number / 100
-        keeper.silver += cost * number - (cost * number / 100) * 100
+        keeper.gold += cost * number // 100
+        keeper.silver += cost * number - (cost * number // 100) * 100
         t_obj = None
         if obj.flags.shop_inventory:
             items = []
