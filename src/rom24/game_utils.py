@@ -484,6 +484,20 @@ def is_name(arg, name):
     return False
 
 
+def c_div(a, b):
+    """Integer division that truncates toward zero, like C's `/` operator.
+
+    Python's `//` floors toward negative infinity. C's integer division
+    truncates toward zero instead. The two agree whenever a and b share a
+    sign (or a is 0), and disagree whenever exactly one of a, b is negative
+    and the division is not exact. Stock ROM formulas ported with `//`
+    silently diverge from stock C output whenever an operand can go
+    negative (e.g. a character's alignment); use this helper there instead.
+    """
+    q = abs(a) // abs(b)
+    return q if (a >= 0) == (b >= 0) else -q
+
+
 def dice(number, size):
     return sum([random.randint(1, size) for x in range(number)])
 

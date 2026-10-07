@@ -1301,7 +1301,13 @@ def xp_compute(gch, victim, total_levels):
         change = max(1, change)
         gch.alignment = min(1000, gch.alignment + change)
     else:  # improve this someday */
-        change = gch.alignment * base_exp // 500 * gch.level // total_levels
+        # gch.alignment can be negative here (align>500/<-500 above only
+        # ever multiply non-negative operands, so they're safe with plain
+        # //); C's `/` truncates toward zero while Python's `//` floors, so
+        # use c_div to stay bit-for-bit faithful to stock when it's negative.
+        change = game_utils.c_div(
+            game_utils.c_div(gch.alignment * base_exp, 500) * gch.level, total_levels
+        )
         gch.alignment -= change
     # calculate exp multiplier */
     if victim.act.is_set(ACT_NOALIGN):
@@ -1366,8 +1372,15 @@ def xp_compute(gch, victim, total_levels):
         xp = 15 * xp // (gch.level - 25)
     # reduce for playing time */
     # compute quarter-hours per level */
-    time_per_level = (
-        4 * (gch.played + int(current_time - gch.logon)) // 3600 // gch.level
+    # gch.played is always >= 0, but current_time - gch.logon can go
+    # negative in this port (merc.current_time never advances past 0 -
+    # tracked separately as Task 19), so this dividend is not provably
+    # non-negative; use c_div for C-exact truncation either way.
+    time_per_level = game_utils.c_div(
+        game_utils.c_div(
+            4 * (gch.played + int(current_time - gch.logon)), 3600
+        ),
+        gch.level,
     )
     time_per_level = max(2, min(time_per_level, 12))
     if gch.level < 15:  # make it a curve */

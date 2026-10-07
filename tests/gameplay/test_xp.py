@@ -127,6 +127,44 @@ def test_group_gain_has_no_level_filter(booted_world, monkeypatch):
     assert member.exp > 0
 
 
+def test_xp_compute_negative_alignment_truncates_toward_zero(booted_world, monkeypatch):
+    """The neutral alignment branch must truncate toward zero like C, not
+    floor like Python `//`, when the killer's alignment is negative.
+
+    Fix round 1 finding: stock's
+        change = gch->alignment * base_exp/500 * gch->level/total_levels;
+    uses C division (truncates toward zero). The port used Python `//`
+    (floors toward -infinity), which differs whenever the running product
+    is negative and not an exact multiple of the next divisor.
+
+    Concretely, with gch.alignment=-1000, base_exp=9 (level_range=-6),
+    gch.level=10, total_levels=11: -1000*9//500*10//11 (Python //) gives
+    -17, but C's -1000*9/500*10/11 gives -16 (the last step, -180/11,
+    truncates to -16 instead of flooring to -17). That 1-point-of-alignment
+    difference is exactly what src/rom24/game_utils.c_div fixes.
+    """
+    _pin_randint_low(monkeypatch)
+
+    killer = make_pc(name="Taskxpnegalign", level=10)
+    killer.alignment = -1000
+
+    # victim.level - killer.level == -6 -> base_exp 9. victim.alignment is
+    # chosen so align = victim.alignment - killer.alignment (= 400) stays
+    # inside (-500, 500): the neutral "else" branch, not the >500/<-500 ones
+    # (which only ever multiply non-negative operands and were never buggy).
+    victim = spawn_mob(3068, killer.in_room, level=4)
+    victim.alignment = -600
+    assert not victim.act.is_set(merc.ACT_NOALIGN)
+
+    xp = fight.xp_compute(killer, victim, 11)
+
+    assert killer.alignment == -984, (
+        "alignment adjustment did not truncate toward zero like stock C; "
+        f"got {killer.alignment}, expected -984 (-983 is the old floor-divide bug)"
+    )
+    assert xp == 1
+
+
 def test_gain_exp_levels_up_only_at_stock_threshold(booted_world, monkeypatch):
     """A player gains a level only after reaching exp_per_level * (level+1).
 
