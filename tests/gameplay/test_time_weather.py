@@ -57,7 +57,7 @@ def test_shopkeeper_respects_open_close_hours(monkeypatch, booted_world):
     assert "closed" not in out.lower(), "shop should accept list inside open hours: %r" % out
 
 
-def test_update_handler_calls_weather_update(monkeypatch, booted_world):
+def test_update_handler_calls_weather_update(monkeypatch, booted_world, discord):
     """The actual root cause: the call site in update_handler was commented
     out, so the clock never advanced during real play even though
     weather_update() itself worked fine when called directly."""
@@ -78,3 +78,4 @@ def test_update_handler_calls_weather_update(monkeypatch, booted_world):
     update.update_handler()
 
     assert calls == [True], "update_handler never called weather_update"
+    assert discord.drain() == []
