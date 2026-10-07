@@ -46,7 +46,9 @@ def spell_gas_breath(ctx):
 
     for vch_id in ch.in_room.people:
 
-        vch = instance.characters[vch_id]
+        vch = instance.characters.get(vch_id)
+        if vch is None:  # extracted by an earlier hit in this loop
+            continue
         if fight.is_safe_spell(ch, vch, True) or (
             ch.is_npc() and vch.is_npc() and (ch.fighting == vch or vch.fighting == ch)
         ):

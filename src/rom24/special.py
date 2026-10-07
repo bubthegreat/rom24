@@ -172,7 +172,9 @@ def spec_nasty(ch):
 
     if ch.position != merc.POS_FIGHTING:
         for victim_id in ch.in_room.people[:]:
-            victim = instance.characters[victim_id]
+            victim = instance.characters.get(victim_id)
+            if victim is None:  # extracted earlier in this loop
+                continue
             if (
                 not victim.is_npc()
                 and (victim.level > ch.level)

@@ -1,0 +1,311 @@
+"""Task 23: loop and attribute robustness (found during Tasks 20-21).
+
+Equipment model (Task 20): a worn item lives in ``ch.inventory`` exactly
+once; a slot in ``ch.equipped`` holding its id marks it worn.
+``item.equipped_to`` reads the slot name back from the character, or None
+when the item cannot resolve its wearer. ``Living.get`` unequips first.
+
+Pets are extracted with their owner: any character's ``extract()`` calls
+``handler_ch.nuke_pets(self)`` first, which always extracts the pet with
+``fPull=True`` (true removal from ``instance.characters``), regardless of
+whether the owner itself is truly removed (an NPC) or just moved to the
+death room (a PC). A loop that snapshots a room's people (or walks
+``instance.characters`` directly) and then resolves each id can meet an id
+that an earlier step in the very same loop already extracted.
+
+1. Loops over ``<room>.people`` that resolve ``instance.characters[id]``
+   unconditionally must use ``.get(id)`` and skip a missing id (stock frees
+   and skips). ``spell_earthquake`` instead walks ``instance.characters``
+   directly without a snapshot, so a kill mid-loop raises
+   ``RuntimeError: dictionary changed size during iteration``; it needs a
+   list() snapshot plus the same skip-if-missing guard.
+2. ``living.py Living.raw_equip`` tested ``"main_hand" in item.equipped_to``,
+   a substring check that raises ``TypeError`` once ``equipped_to`` is
+   ``None`` (e.g. the equipper not yet resolvable through
+   ``item.environment``). Task 20's model makes ``equipped_to`` a single
+   slot name or ``None``; an equality check is what stock's single-slot
+   WEAR_WIELD comparison means, and never raises on ``None``.
+3. ``spell_remove_curse`` (character branch) and the dead legacy
+   ``save.fwrite_obj`` both read ``.contents``, which does not exist on
+   Living or on Items; stock iterates ``victim->carrying``, which under this
+   port's Task 20 model is ``victim.inventory``/``victim.items``, and the
+   port's objects expose ``.inventory``, not ``.contents``.
+"""
+import random
+
+from helpers import make_pc, run, spawn_item, spawn_mob, _room
+from rom24 import const, fight, handler_ch, handler_magic, instance, merc
+
+ROOM = 3001
+PET_VNUM = 3062  # a fido
+VEST = merc.OBJ_VNUM_SCHOOL_VEST
+SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
+
+
+def _empty_room():
+    """A room with nobody in it, so a test's own people land at known
+    indices in ``room.people`` (the session-scoped world has resets
+    standing in plenty of rooms already)."""
+    return next(
+        room.vnum
+        for room in instance.rooms.values()
+        if 3000 <= room.vnum < 3100
+        and not room.people
+        and not room.room_flags & merc.ROOM_SAFE
+    )
+
+
+def _gone(ch):
+    if ch.instance_id in instance.characters:
+        ch.extract(True)
+
+
+def _give_pet(pc):
+    """A charmed follower set as ``pc.pet``, inserted after ``pc`` in the
+    room's people list (so it sorts after anyone already in the room)."""
+    pet = spawn_mob(PET_VNUM, pc.in_room)
+    pet.act.set_bit(merc.ACT_PET)
+    pet.affected_by.set_bit(merc.AFF_CHARM)
+    handler_ch.add_follower(pet, pc)
+    pet.leader = pc.instance_id
+    pc.pet = pet.instance_id
+    return pet
+
+
+# --- 1. room.people loops that can kill/extract mid-loop -------------------
+
+
+def test_check_assist_survives_an_assister_killing_a_pet_owner_mid_loop(
+    booted_world, discord, monkeypatch
+):
+    """Stock fight.c check_assist: an NPC with ASSIST_ALL can kill the
+    character its ally is fighting. If that victim's pet sorts later in the
+    room's people snapshot than the assister, the next iteration's
+    ``instance.characters[rch_id]`` must not crash. Driven through
+    ``fight.violence_update()`` so the real ``boundary.guard`` is exercised."""
+    room = _empty_room()
+    attacker = spawn_mob(PET_VNUM, _room(room), level=10)
+    helper = spawn_mob(PET_VNUM, _room(room), level=10)
+    helper.off_flags.set_bit(merc.ASSIST_ALL)
+    victim = make_pc(name="Assistvictim", room_vnum=room, level=10)
+    pet = _give_pet(victim)
+
+    assert list(attacker.in_room.people) == [
+        attacker.instance_id,
+        helper.instance_id,
+        victim.instance_id,
+        pet.instance_id,
+    ]
+
+    attacker.fighting = victim
+    victim.fighting = attacker
+
+    monkeypatch.setattr(fight.random, "randint", lambda a, b: b)
+    monkeypatch.setattr(
+        fight,
+        "multi_hit",
+        lambda ch, v, dt: fight.raw_kill(v) if ch is helper else None,
+    )
+    monkeypatch.setattr(
+        instance,
+        "characters",
+        {c.instance_id: c for c in (attacker, helper, victim, pet)},
+    )
+    try:
+        fight.violence_update()
+
+        assert pet.instance_id not in instance.characters
+        assert discord.drain() == []
+    finally:
+        monkeypatch.undo()
+        for ch in (pet, victim, helper, attacker):
+            if ch.instance_id in instance.global_instances:
+                _gone(ch)
+            else:
+                instance.characters.pop(ch.instance_id, None)
+
+
+def test_purge_room_survives_an_owner_being_purged_before_its_pet(booted_world):
+    """do_purge's room branch (no argument) extracts every NPC in the room.
+    If one of them owns a pet (nuke_pets on extract) that sorts later in the
+    room, the loop must not crash resolving the pet's already-extracted id."""
+    purger = make_pc(name="Purgeroom", room_vnum=_empty_room(), level=merc.MAX_LEVEL)
+    owner = spawn_mob(PET_VNUM, purger.in_room)
+    pet = spawn_mob(PET_VNUM, purger.in_room)
+    owner.pet = pet.instance_id
+
+    assert list(purger.in_room.people) == [
+        purger.instance_id,
+        owner.instance_id,
+        pet.instance_id,
+    ]
+    try:
+        run(purger, "purge")
+
+        assert owner.instance_id not in instance.characters
+        assert pet.instance_id not in instance.characters
+    finally:
+        _gone(purger)
+
+
+def test_brandish_survives_a_target_dying_mid_loop(booted_world, monkeypatch):
+    """do_brandish's area loop invokes the staff's spell on every matching
+    character in the room. If invoking it on one victim kills them (and
+    their pet, sorted later in the room), the loop must not crash resolving
+    the pet's id."""
+    room = _empty_room()
+    caster = make_pc(name="Brandisher", room_vnum=room, level=50)
+    staff = spawn_item(SWORD, caster)
+    staff.item_type = merc.ITEM_STAFF
+    staff.flags.two_handed = False
+    staff.value = [50, 0, 3, "armor", 0]
+    caster.raw_equip(staff, "held")
+    victim = make_pc(name="Brandishvictim", room_vnum=room, level=10)
+    pet = _give_pet(victim)
+
+    assert list(caster.in_room.people) == [
+        caster.instance_id,
+        victim.instance_id,
+        pet.instance_id,
+    ]
+
+    monkeypatch.setattr(random, "randint", lambda a, b: a)  # staves check succeeds
+    monkeypatch.setattr(caster, "get_skill", lambda name: 100)
+    monkeypatch.setattr(
+        handler_magic,
+        "obj_cast_spell",
+        lambda sn, lvl, ch, vch, obj: fight.raw_kill(vch) if vch is victim else None,
+    )
+    try:
+        caster.do_brandish("")
+
+        assert pet.instance_id not in instance.characters
+    finally:
+        _gone(caster)
+        if victim.instance_id in instance.characters:
+            _gone(victim)
+
+
+def test_mob_hit_area_attack_survives_a_victim_dying_mid_loop(booted_world, monkeypatch):
+    """fight.mob_hit's OFF_AREA_ATTACK loop hits every other character
+    fighting the attacker. If one hit kills a victim whose pet sorts later
+    in the room, the loop must not crash resolving the pet's id."""
+    room = _empty_room()
+    brute = spawn_mob(PET_VNUM, _room(room), level=30)
+    brute.off_flags.set_bit(merc.OFF_AREA_ATTACK)
+    main_target = make_pc(name="Areamain", room_vnum=room, level=10)
+    side_target = make_pc(name="Areaside", room_vnum=room, level=10)
+    pet = _give_pet(side_target)
+    main_target.fighting = brute
+    side_target.fighting = brute
+    brute.fighting = main_target
+
+    assert list(brute.in_room.people) == [
+        brute.instance_id,
+        main_target.instance_id,
+        side_target.instance_id,
+        pet.instance_id,
+    ]
+
+    monkeypatch.setattr(
+        fight,
+        "one_hit",
+        lambda ch, v, dt: fight.raw_kill(v) if v is side_target else None,
+    )
+    monkeypatch.setattr(
+        instance,
+        "characters",
+        {c.instance_id: c for c in (brute, main_target, side_target, pet)},
+    )
+    try:
+        fight.mob_hit(brute, main_target, merc.TYPE_UNDEFINED)
+
+        assert pet.instance_id not in instance.characters
+    finally:
+        for ch in (pet, side_target, main_target, brute):
+            if ch.instance_id in instance.global_instances:
+                _gone(ch)
+            else:
+                instance.characters.pop(ch.instance_id, None)
+
+
+def test_earthquake_survives_a_pet_owner_dying_mid_loop(booted_world, monkeypatch):
+    """spell_earthquake walks instance.characters.values() directly (no
+    snapshot). Killing a victim mid-loop extracts their pet and mutates the
+    dict being iterated, which must not raise RuntimeError."""
+    caster = spawn_mob(PET_VNUM, _room(ROOM), level=53)
+    victim = make_pc(name="Quakevictim", room_vnum=ROOM, level=10)
+    pet = _give_pet(victim)
+
+    monkeypatch.setattr(fight, "is_safe_spell", lambda a, b, c: False)
+    monkeypatch.setattr(
+        fight,
+        "damage",
+        lambda a, v, dam, sn, dtype, show: fight.raw_kill(v) if v is victim else True,
+    )
+    monkeypatch.setattr(
+        instance, "characters", {c.instance_id: c for c in (caster, victim, pet)}
+    )
+    try:
+        const.skill_table["earthquake"].spell_fun(
+            "earthquake", 53, caster, None, merc.TARGET_NONE
+        )
+
+        assert pet.instance_id not in instance.characters
+    finally:
+        for ch in (pet, victim, caster):
+            if ch.instance_id in instance.global_instances:
+                _gone(ch)
+            else:
+                instance.characters.pop(ch.instance_id, None)
+
+
+# --- 2. living.py raw_equip: equipped_to equality, not substring -----------
+
+
+def test_raw_equip_two_handed_check_survives_an_unresolved_equipper(booted_world):
+    """living.py Living.raw_equip (~1026) used `"main_hand" in
+    item.equipped_to`. Once equipped_to can be None (the equipper not yet in
+    instance.global_instances), `in` raises TypeError; `==` does not."""
+    pc = make_pc(name="Eqrobust", room_vnum=ROOM, level=20)
+    sword = spawn_item(SWORD, pc)
+    sword.flags.two_handed = True
+    del instance.global_instances[pc.instance_id]
+    try:
+        pc.raw_equip(sword, "main_hand")  # must not raise TypeError
+    finally:
+        instance.global_instances[pc.instance_id] = pc
+        _gone(pc)
+
+
+# --- 3. .contents does not exist on Living or Items -------------------------
+
+
+def test_remove_curse_on_a_character_uncurses_a_carried_item(booted_world, monkeypatch):
+    """spell_remove_curse's character branch read `victim.contents`, which
+    does not exist on Living. Stock iterates victim->carrying, which under
+    the Task 20 model is victim.items (the resolvable ids in inventory)."""
+    caster = make_pc(name="Curecaster", room_vnum=ROOM, level=30)
+    target = make_pc(name="Cursedholder", room_vnum=ROOM, level=10)
+    item = spawn_item(VEST, target)
+    item.flags.no_drop = True
+
+    monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **k: False)
+    try:
+        const.skill_table["remove curse"].spell_fun(
+            "remove curse", 30, caster, target, merc.TARGET_CHAR
+        )
+
+        assert not item.flags.no_drop
+    finally:
+        _gone(caster)
+        _gone(target)
+
+
+# save.py's legacy fwrite_obj (~83) has the same dead `.contents` reference
+# (fixed below), but the function is long dead (no live caller; both its
+# call sites in do_quit.py/do_save.py are commented out) and already raises
+# on unrelated, pre-existing attribute mismatches with the current Items
+# model (extra_flags, wear_flags, wear_loc, condition do not exist either).
+# Making it actually runnable is out of this task's scope; see the report's
+# "Other bugs found".

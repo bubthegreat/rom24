@@ -41,7 +41,9 @@ def do_brandish(ctx):
                 ch.check_improve("staves", False, 2)
         else:
             for vch_id in ch.in_room.people[:]:
-                vch = instance.characters[vch_id]
+                vch = instance.characters.get(vch_id)
+                if vch is None:  # extracted by an earlier invoke in this loop
+                    continue
                 target = const.skill_table[sn].target
                 if target == merc.TAR_IGNORE:
                     if vch != ch:

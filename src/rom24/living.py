@@ -1023,7 +1023,7 @@ class Living(
     def raw_equip(self, item, to_location):
         self.equipped[to_location] = item.instance_id
         item.environment = self.instance_id
-        if item.flags.two_handed and "main_hand" in item.equipped_to:
+        if item.flags.two_handed and item.equipped_to == "main_hand":
             self.equipped["off_hand"] = item.instance_id
         for i in range(4):
             self.armor[i] -= item.apply_ac(i)

@@ -33,7 +33,9 @@ def spell_holy_word(ctx):
 
     for vch_id in ch.in_room.people:
 
-        vch = instance.characters[vch_id]
+        vch = instance.characters.get(vch_id)
+        if vch is None:  # extracted by an earlier strike in this loop
+            continue
         if (
             (ch.is_good() and vch.is_good())
             or (ch.is_evil() and vch.is_evil())

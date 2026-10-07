@@ -32,7 +32,11 @@ def spell_earthquake(ctx):
         "$n makes the earth tremble and shiver.", ch, None, None, merc.TO_ROOM
     )
 
-    for vch in instance.characters.values():
+    # A kill below can extract characters (a dead owner's pet), so walk a
+    # copy and skip anyone an earlier iteration already removed.
+    for vch in list(instance.characters.values()):
+        if vch.instance_id not in instance.characters:
+            continue
         if not vch.in_room:
             continue
         if vch.in_room == ch.in_room:

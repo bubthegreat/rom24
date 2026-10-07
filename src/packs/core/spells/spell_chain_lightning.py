@@ -61,7 +61,9 @@ def spell_chain_lightning(ctx):
     while level > 0:
         found = False
         for tmp_vict_id in ch.in_room.people:
-            tmp_vict = instance.characters[tmp_vict_id]
+            tmp_vict = instance.characters.get(tmp_vict_id)
+            if tmp_vict is None:  # extracted by an earlier arc in this loop
+                continue
             if (
                 not fight.is_safe_spell(ch, tmp_vict, True)
                 and tmp_vict is not last_vict

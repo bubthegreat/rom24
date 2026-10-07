@@ -2,6 +2,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import handler_game
 from rom24 import handler_magic
+from rom24 import instance
 from rom24 import merc
 
 
@@ -52,7 +53,11 @@ def spell_remove_curse(ctx):
         victim.send("You feel better.\n")
         handler_game.act("$n looks more relaxed.", victim, None, None, merc.TO_ROOM)
 
-    for obj in victim.contents:
+    # Stock iterates victim->carrying; under this port's Task 20 equipment
+    # model, a worn item lives in victim.inventory too, so victim.items (the
+    # still-resolvable ids in it) is the equivalent full carrying list.
+    for item_id in victim.items:
+        obj = instance.items[item_id]
         if (obj.flags.no_drop or obj.flags.no_remove) and not obj.flags.no_uncurse:
             # attempt to remove curse */
             if not handler_magic.saves_dispel(level, obj.level, 0):

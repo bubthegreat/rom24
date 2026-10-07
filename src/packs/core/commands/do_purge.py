@@ -18,7 +18,9 @@ def do_purge(ctx):
     argument, arg = game_utils.read_word(argument)
     if not arg:
         for victim_id in ch.in_room.people:
-            victim = instance.characters[victim_id]
+            victim = instance.characters.get(victim_id)
+            if victim is None:  # extracted by an earlier purge in this loop
+                continue
             if (
                 victim.is_npc()
                 and not state_checks.IS_SET(victim.act, merc.ACT_NOPURGE)

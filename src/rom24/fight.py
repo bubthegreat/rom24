@@ -50,7 +50,9 @@ def violence_update():
 # for auto assisting */
 def check_assist(ch, victim):
     for rch_id in ch.in_room.people[:]:
-        rch = instance.characters[rch_id]
+        rch = instance.characters.get(rch_id)
+        if rch is None:  # extracted by an earlier kill in this loop
+            continue
         if state_checks.IS_AWAKE(rch) and rch.fighting is None:
             # quick check for ASSIST_PLAYER */
             if (
@@ -174,7 +176,9 @@ def mob_hit(ch, victim, dt):
     # Area attack -- BALLS nasty! */
     if ch.off_flags.is_set(OFF_AREA_ATTACK):
         for vch_id in ch.in_room.people[:]:
-            vch = instance.characters[vch_id]
+            vch = instance.characters.get(vch_id)
+            if vch is None:  # extracted by an earlier hit in this loop
+                continue
             if vch != victim and vch.fighting == ch:
                 one_hit(ch, vch, dt)
 

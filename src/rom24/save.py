@@ -80,7 +80,7 @@ def fwrite_obj(ch, obj, contained_by=None):
     odict["ExDe"] = {ed.keyword: ed.description for ed in obj.extra_descr}
     if contained_by:
         odict["In"] = contained_by.instance_id
-    if obj.contents:
+    if obj.inventory:
         odict["inventory"] = [fwrite_obj(ch, o, obj) for o in obj.inventory]
     return odict
 

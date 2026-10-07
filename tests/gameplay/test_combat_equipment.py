@@ -89,10 +89,14 @@ def test_armor_worn_on_the_body_applies_3x_ac(booted_world, discord):
 
 
 def test_apply_ac_does_not_raise_when_unequipped(booted_world, discord):
+    """Controller ruling (Task 23 extra item): stock handler.c apply_ac
+    returns 0 for any wear location outside its explicit armor-slot cases
+    (light, fingers, wield, float), and an unworn item resolves to none of
+    them (equipped_to is None), so it must also return 0 - not 1x value."""
     pc = make_pc(name="Acunequipped", room_vnum=3001, level=20)
     vest = spawn_item(VEST, pc)
     try:
-        assert vest.apply_ac(0) == vest.value[0]
+        assert vest.apply_ac(0) == 0
         assert discord.drain() == []
     finally:
         _gone(pc)

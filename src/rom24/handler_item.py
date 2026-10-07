@@ -370,8 +370,26 @@ class Items(
     def apply_ac(self, ac_position):
         if self.item_type != merc.ITEM_ARMOR:
             return 0
-        multi = {"body": 3, "head": 2, "legs": 2, "about_body": 2}
-        return multi.get(self.equipped_to, 1) * self.value[ac_position]
+        # Stock handler.c apply_ac: an explicit multiplier per wear
+        # location; anything else (light, fingers, wield, float, and
+        # unequipped) returns 0, not 1.
+        multi = {
+            "body": 3,
+            "head": 2,
+            "legs": 2,
+            "about_body": 2,
+            "feet": 1,
+            "hands": 1,
+            "arms": 1,
+            "off_hand": 1,  # stock WEAR_SHIELD
+            "neck": 1,  # stock WEAR_NECK_1
+            "collar": 1,  # stock WEAR_NECK_2
+            "waist": 1,
+            "left_wrist": 1,
+            "right_wrist": 1,
+            "held": 1,  # stock WEAR_HOLD
+        }
+        return multi.get(self.equipped_to, 0) * self.value[ac_position]
 
     # enchanted stuff for eq */
     def affect_enchant(self):

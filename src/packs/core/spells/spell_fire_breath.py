@@ -46,7 +46,9 @@ def spell_fire_breath(ctx):
     effects.fire_effect(victim.in_room, level, dam // 2, merc.TARGET_ROOM)
 
     for vch_id in victim.in_room.people[:]:
-        vch = instance.characters[vch_id]
+        vch = instance.characters.get(vch_id)
+        if vch is None:  # extracted by an earlier hit in this loop
+            continue
         if fight.is_safe_spell(ch, vch, True) or (
             vch.is_npc() and ch.is_npc() and (ch.fighting != vch or vch.fighting != ch)
         ):
