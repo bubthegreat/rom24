@@ -6,6 +6,13 @@ normal play, and the gameplay/smoke suite drives all of them. Without
 redirection those writes land in ``src/data/players/...``, ``bug.txt``,
 ``typo.txt`` and ``mem.dmp`` in the owner's working tree. These tests assert
 the redirection is actually in effect, not just configured.
+
+``db.boot_db()`` (run once, session-scoped, by ``booted_world``) also writes
+``settings.INSTANCE_NUM_FILE`` via ``update.instance_number_save()`` before
+any function-scoped fixture gets a turn, so ``booted_world`` redirects that
+path itself (see repo-root conftest.py). It's gitignored, so plain
+``git status`` would never flag a stray write there, but it is still a real
+write into the repo tree, which is exactly what this fixture exists to stop.
 """
 import os
 
@@ -18,6 +25,7 @@ def test_settings_point_under_tmp_path(tmp_path):
     assert os.path.commonpath([settings.PLAYER_DIR, str(tmp_path)]) == str(tmp_path)
     assert os.path.commonpath([settings.BUG_FILE, str(tmp_path)]) == str(tmp_path)
     assert os.path.commonpath([settings.TYPO_FILE, str(tmp_path)]) == str(tmp_path)
+    assert os.path.commonpath([settings.INSTANCE_NUM_FILE, str(tmp_path)]) == str(tmp_path)
     # do_dump's hardcoded "mem.dmp" is relative to the cwd, so cwd must be
     # redirected too.
     assert os.getcwd() == str(tmp_path)
@@ -74,3 +82,38 @@ def test_save_command_does_not_touch_repo_player_dir(booted_world, tmp_path):
         "src", "data", "players", "w", "Writecheck3",
     )
     assert not os.path.isdir(repo_player_dir), "save command wrote into the repo's player dir"
+
+
+def test_instance_number_save_does_not_touch_repo_file(booted_world, tmp_path, monkeypatch):
+    """``update.instance_number_save`` (piggybacked on every area-update pulse,
+    and run once at the end of ``db.boot_db()``) must never write the real
+    ``src/data/world/instances/instance_tracker.txt``, only the redirected
+    ``settings.INSTANCE_NUM_FILE``."""
+    from rom24 import instance, settings, update
+
+    repo_instance_file = os.path.normpath(
+        os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "src", "data", "world", "instances", "instance_tracker.txt",
+        )
+    )
+    before = (
+        os.stat(repo_instance_file).st_mtime_ns if os.path.isfile(repo_instance_file) else None
+    )
+
+    assert str(tmp_path) in settings.INSTANCE_NUM_FILE
+
+    # instance_number_save() only writes when max_instance_id has advanced
+    # past the last-saved high-water mark; force that branch.
+    monkeypatch.setattr(instance, "previous_max_instance_id", -1)
+    monkeypatch.setattr(instance, "max_instance_id", 999999)
+
+    update.instance_number_save()
+
+    assert os.path.isfile(settings.INSTANCE_NUM_FILE)
+    assert open(settings.INSTANCE_NUM_FILE).read().strip() == "999999"
+
+    after = (
+        os.stat(repo_instance_file).st_mtime_ns if os.path.isfile(repo_instance_file) else None
+    )
+    assert after == before, "instance_number_save wrote into the repo's instance_tracker.txt"

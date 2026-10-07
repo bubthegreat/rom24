@@ -17,15 +17,31 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "tests", "gameplay"))
 
 
 @pytest.fixture(scope="session")
-def booted_world():
+def booted_world(tmp_path_factory):
     """Boot the ROM database exactly once for the entire test session.
 
     ``init_monitoring`` loads every command and spell module, binding the
     ``do_*`` methods onto ``Living`` (see ``interp.cmd_type``) — the live server
     does this in ``pyom()`` before the game loop, so tests must too.
+
+    ``db.boot_db()`` itself writes a real file before returning:
+    ``update.instance_number_save()`` (piggybacked at the end of boot, and
+    again every area pulse) writes ``settings.INSTANCE_NUM_FILE`` —
+    ``src/data/world/instances/instance_tracker.txt`` by default. Boot is
+    session-scoped and runs once, before any function-scoped fixture gets a
+    turn, so the per-test ``_no_repo_writes`` fixture below can't redirect it
+    in time. Redirect it here instead, before ``db.boot_db()`` runs. Pre-touch
+    the tmp file first: ``db.init_instance()`` (called from ``boot_db``) opens
+    it append-then-read, the same "create it if it's not there yet" dance
+    ``settings.py`` does at import time for the real file, so the redirected
+    path needs to exist up front too.
     """
-    from rom24 import db
+    from rom24 import db, settings
     from rom24.hotfix import init_monitoring
+
+    instance_num_file = tmp_path_factory.mktemp("world") / "instance_tracker.txt"
+    instance_num_file.touch()
+    settings.INSTANCE_NUM_FILE = str(instance_num_file)
 
     random.seed(1234)
     init_monitoring()
@@ -41,15 +57,23 @@ def _no_repo_writes(tmp_path, monkeypatch):
     ``Pc.save``/``Item.save``) writes under ``settings.PLAYER_DIR``; ``bug``
     and ``typo`` append to ``settings.BUG_FILE``/``settings.TYPO_FILE``
     (plain relative filenames, so they land wherever the process's cwd is);
-    and ``dump`` (``do_dump.py``) writes a hardcoded ``mem.dmp`` relative to
-    the cwd too. Left alone, the gameplay/smoke suite (which drives every
-    registered command, including these) dirties ``src/data/players/...``,
-    ``bug.txt``, ``typo.txt`` and ``mem.dmp`` in the owner's working tree.
+    ``dump`` (``do_dump.py``) writes a hardcoded ``mem.dmp`` relative to the
+    cwd too; and the area-update pulse (``update.instance_number_save``, see
+    ``update_handler``) writes ``settings.INSTANCE_NUM_FILE`` whenever a test
+    drives it directly. Left alone, the gameplay/smoke suite (which drives
+    every registered command, including these) dirties
+    ``src/data/players/...``, ``bug.txt``, ``typo.txt``, ``mem.dmp`` and
+    ``src/data/world/instances/instance_tracker.txt`` in the owner's working
+    tree.
 
     Redirect all of it to a throwaway ``tmp_path`` for every test: point the
-    player-save directory and the bug/typo log paths at files under
-    ``tmp_path``, then chdir into ``tmp_path`` so cwd-relative writes (like
-    ``mem.dmp``) land there too instead of the repo root.
+    player-save directory, the bug/typo log paths and the instance-number
+    file at paths under ``tmp_path``, then chdir into ``tmp_path`` so
+    cwd-relative writes (like ``mem.dmp``) land there too instead of the repo
+    root. ``INSTANCE_NUM_FILE`` is also redirected (to a session tmp dir) in
+    ``booted_world`` above, since boot itself writes it before this
+    function-scoped fixture ever runs; this re-patch just keeps any
+    mid-test pulse redirected to that same safe family of paths too.
     """
     from rom24 import settings
 
@@ -59,6 +83,7 @@ def _no_repo_writes(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "PLAYER_DIR", str(player_dir))
     monkeypatch.setattr(settings, "BUG_FILE", str(tmp_path / "bug.txt"))
     monkeypatch.setattr(settings, "TYPO_FILE", str(tmp_path / "typo.txt"))
+    monkeypatch.setattr(settings, "INSTANCE_NUM_FILE", str(tmp_path / "instance_tracker.txt"))
     monkeypatch.chdir(tmp_path)
 
 
