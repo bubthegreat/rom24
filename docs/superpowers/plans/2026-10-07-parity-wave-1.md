@@ -383,3 +383,21 @@ Also (found during Task 15):
 - mstat shows the live count.
 - p_reset targets the newest container instance.
 - number_fuzzy's distribution follows stock's (pin getrandbits).
+
+---
+
+### Task 21: Combat/equipment follow-ups (found during Task 20)
+
+Fix each against stock, with a test each (`tests/gameplay/test_combat_equipment.py`):
+1. `fight.py` disarm (~1524): the weapon ends up both in the room and in the victim's inventory, and the NODROP condition is inverted. Stock fight.c disarm: unequip; if NODROP or INVENTORY, `obj_to_char(victim)`, otherwise `obj_to_room` (and an NPC may re-get it later). This is an item-duplication exploit. Test: after a disarm the weapon exists exactly once.
+2. `Items.apply_ac` loops over the `equipped_to` string one character at a time, and uses the key "about" where the slot is "about_body". So the stock 3x body and 2x head/legs/about AC multipliers never apply, and it raises on unequipped armor. Match stock handler.c apply_ac. Test: armor worn on the body applies 3x its AC value to the wearer.
+3. `do_mstat` "Killed:" shows the per-instance `victim.killed`; fight.py increments `npc_templates[vnum].killed`. Show the template value, as stock does.
+4. `make_corpse` unequips with `forced=True` and sends "You can't remove $p." to a dying player wearing no-remove items. It also treats `item.flags.float` as worn-floating. Match stock fight.c make_corpse: a silent move into the corpse; floating means `wear_loc == WEAR_FLOAT`.
+5. `do_clone`: `new_obj.put(clone)` has its arguments reversed, and cloned gear is not re-equipped. Match stock act_wiz.c do_clone / recursive_clone.
+6. `Pc.load` loads every item twice (once in `Pc.__init__` and again in `load`), logging "already loaded" per item per login. Load once.
+
+---
+
+### Task 22: Smoke test must not write into the repo
+
+`tests/gameplay/test_smoke_all_commands.py` runs every command for `Smoke<idx>` PCs without redirecting `settings.PLAYER_DIR`, so it writes `src/data/players/s/Smoke*`. The `bug` / `typo` commands also append to the real `bug.txt` / `typo.txt`. Fix: in the smoke test (or a shared gameplay fixture), redirect PLAYER_DIR and the bug/typo/idea file paths (find their settings) to tmp_path. Test: running the smoke test leaves `git status` for src/data/players, bug.txt and typo.txt unchanged (assert the files' mtimes or contents before and after inside the test, or assert the redirected paths were used).
