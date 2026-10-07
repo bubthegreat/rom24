@@ -394,6 +394,8 @@ Fix each against stock, with a test each (`tests/gameplay/test_combat_equipment.
 3. `do_mstat` "Killed:" shows the per-instance `victim.killed`; fight.py increments `npc_templates[vnum].killed`. Show the template value, as stock does.
 4. `make_corpse` unequips with `forced=True` and sends "You can't remove $p." to a dying player wearing no-remove items. It also treats `item.flags.float` as worn-floating. Match stock fight.c make_corpse: a silent move into the corpse; floating means `wear_loc == WEAR_FLOAT`.
 5. `do_clone`: `new_obj.put(clone)` has its arguments reversed, and cloned gear is not re-equipped. Match stock act_wiz.c do_clone / recursive_clone.
+7. `do_steal.py` (~138) calls `item.get()` with no argument, which raises TypeError on every successful item steal. Stock calls obj_from_char(obj) then obj_to_char(obj, ch). Test: a successful item steal (roll pinned) moves the item to the thief.
+8. `spell_heat_metal.py` (~39) adds None (an empty equipment slot) to its item list, so `instance.items[None]` raises KeyError unless every slot is filled. Match stock spell_heat_metal (iterate carried objects).
 6. `Pc.load` loads every item twice (once in `Pc.__init__` and again in `load`), logging "already loaded" per item per login. Load once.
 
 ---
