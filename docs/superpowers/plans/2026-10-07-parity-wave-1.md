@@ -351,3 +351,35 @@ Also (found during Task 15):
 - After one game-loop step (call the function that updates it, or a small extracted helper), `merc.current_time` is close to `time.time()`.
 - A PC's played time saved by `save` grows with real time elapsed since logon (monkeypatch time).
 - xp_compute's time adjustment uses real played time (with played time below the stock threshold, a low-level character's XP is reduced as stock does).
+
+---
+
+### Task 20: Equipment/extract integrity (CRITICAL — found during Task 18)
+
+**Bug.**
+1. `raw_equip` leaves a worn item in `inventory`, and `raw_unequip` then appends it again. So `Living.extract`'s inventory loop extracts the worn item twice, and the second extraction raises KeyError (probe: `make_pc` + `wield sword` + `pc.extract(True)` raises KeyError). Effects:
+   - `quit` for any player wearing gear;
+   - char_update's wander-home extract for E-reset mobs (swallowed by the guard; the mob stays);
+   - `remove` leaves a duplicate inventory entry.
+
+   Stock keeps the worn item in `ch->carrying` with `wear_loc != WEAR_NONE`: one list, no duplicates. extract_char extracts each carried object once.
+2. `Living.extract` has `nuke_pets` commented out (living.py ~675). A quitting player's pet stays in the world (stock extract_char → nuke_pets extracts it). nuke_pets itself passes a raw pet id to stop_follower; fix it to resolve the id.
+3. `Items.extract` (handler_item.py ~457-472) extracts contents only when the item has an environment. A container with no environment leaks its contents, and they remain in instances_by_item, counting toward limits.
+4. `do_mstat` "Count:" shows the dead per-instance `count` (always 0). Use `db.npc_count(victim.vnum)`, matching stock's `pIndexData->count`.
+5. `db.p_reset` puts items into `instances_by_item[vnum][0]` (the oldest). Stock `get_obj_type` returns the newest (create_object prepends to object_list).
+6. `game_utils.number_fuzzy` is a uniform `randint(n-1, n+1)`. Stock: `number_bits(2)` gives 0 → n-1, 3 → n+1, otherwise n; then `UMAX(1, n)`.
+
+**Stock reference.** `handler.c: equip_char, unequip_char, extract_char, extract_obj, obj_to_char, obj_from_char`; `act_comm.c: nuke_pets`; `act_wiz.c: do_mstat`; `db.c: get_obj_type` (handler.c), `number_fuzzy`.
+
+**Fix.** Pick one consistent inventory model for worn items, matching stock's single carrying list. A worn item is in `inventory` exactly once and is marked worn; unequip only clears the worn mark. Fix every reader and writer (equip, unequip, remove, wear, wield, hold, extract, save/load of equipped items, `inventory`/`equipment` displays, `get_eq`). Old pfiles that saved a duplicate must load without duplicates. Then fix items 2–6.
+
+**Tests** (`tests/gameplay/test_equipment_integrity.py`):
+- A PC wears 3 items; `pc.extract(True)` raises nothing, and all items are gone from `instance.items`.
+- `quit` for a geared PC succeeds (PLAYER_DIR redirected to tmp_path) and saves the gear.
+- `remove` leaves exactly one inventory entry.
+- wear → remove → wear cycles leave no duplicates.
+- A quitting player with a pet: the pet is extracted.
+- Extracting a container with no environment extracts its contents.
+- mstat shows the live count.
+- p_reset targets the newest container instance.
+- number_fuzzy's distribution follows stock's (pin getrandbits).
