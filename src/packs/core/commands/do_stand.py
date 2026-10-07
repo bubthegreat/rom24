@@ -28,7 +28,7 @@ def do_stand(ctx):
         ):
             ch.send("You can't seem to find a place to stand.\n")
             return
-        if ch.on != obj and obj.count_users() >= obj.value[0]:
+        if ch.on != obj.instance_id and obj.count_users() >= obj.value[0]:
             handler_game.act(
                 "There's no room to stand on $p.",
                 ch,
@@ -38,7 +38,7 @@ def do_stand(ctx):
                 merc.POS_DEAD,
             )
             return
-        ch.on = obj
+        ch.on = obj.instance_id
 
     if ch.position == merc.POS_SLEEPING:
         if ch.is_affected(merc.AFF_SLEEP):

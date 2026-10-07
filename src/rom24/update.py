@@ -138,7 +138,7 @@ def hit_gain(ch):
     gain = gain * ch.in_room.heal_rate // 100
 
     if ch.on and instance.items[ch.on].item_type == merc.ITEM_FURNITURE:
-        gain = gain * ch.on.value[3] // 100
+        gain = gain * instance.items[ch.on].value[3] // 100
 
     if ch.is_affected(merc.AFF_POISON):
         gain //= 4
@@ -195,7 +195,7 @@ def mana_gain(ch):
     gain = gain * ch.in_room.mana_rate // 100
 
     if ch.on and instance.items[ch.on].item_type == merc.ITEM_FURNITURE:
-        gain = gain * ch.on.value[4] // 100
+        gain = gain * instance.items[ch.on].value[4] // 100
 
     if ch.is_affected(merc.AFF_POISON):
         gain //= 4
@@ -232,7 +232,7 @@ def move_gain(ch):
     gain = gain * ch.in_room.heal_rate // 100
 
     if ch.on and instance.items[ch.on].item_type == merc.ITEM_FURNITURE:
-        gain = gain * ch.on.value[3] // 100
+        gain = gain * instance.items[ch.on].value[3] // 100
 
     if ch.is_affected(merc.AFF_POISON):
         gain //= 4

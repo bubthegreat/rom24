@@ -4,6 +4,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import api
 from rom24 import handler_game
+from rom24 import instance
 from rom24 import interp
 from rom24 import merc
 from rom24 import state_checks
@@ -27,7 +28,7 @@ def do_sleep(ctx):
             ch.position = merc.POS_SLEEPING
         else:  # find an object and sleep on it
             if not argument:
-                obj = ch.on
+                obj = instance.items[ch.on] if ch.on else None
             else:
                 obj = ch.get_item_list(argument, ch.in_room.items)
 
@@ -41,7 +42,7 @@ def do_sleep(ctx):
             ):
                 ch.send("You can't sleep on that!\n")
                 return
-            if ch.on != obj and obj.count_users() >= obj.value[0]:
+            if ch.on != obj.instance_id and obj.count_users() >= obj.value[0]:
                 handler_game.act(
                     "There is no room on $p for you.",
                     ch,
@@ -51,7 +52,7 @@ def do_sleep(ctx):
                     merc.POS_DEAD,
                 )
                 return
-            ch.on = obj
+            ch.on = obj.instance_id
             if state_checks.IS_SET(obj.value[2], merc.SLEEP_AT):
                 handler_game.act("You go to sleep at $p.", ch, obj, None, merc.TO_CHAR)
                 handler_game.act("$n goes to sleep at $p.", ch, obj, None, merc.TO_ROOM)
