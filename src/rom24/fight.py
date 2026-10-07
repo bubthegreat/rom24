@@ -1222,13 +1222,12 @@ def group_gain(ch, victim):
             continue
 
         # Taken out, add it back if you want it
-        if gch.level - lch.level >= 5:
-            gch.send("You are too high for this group.\n")
-            continue
-        if gch.level - lch.level <= -5:
-            gch.send("You are too low for this group.\n")
-            continue
-        # */
+        # if gch.level - lch.level >= 5:
+        #     gch.send("You are too high for this group.\n")
+        #     continue
+        # if gch.level - lch.level <= -5:
+        #     gch.send("You are too low for this group.\n")
+        #     continue
 
         xp = xp_compute(gch, victim, group_levels)
         gch.send("You receive %d experience points.\n" % xp)
@@ -1254,7 +1253,6 @@ def group_gain(ch, victim):
 # Also adjust alignment of killer.
 # Edit this function to change xp computations.
 def xp_compute(gch, victim, total_levels):
-    return 5000
     level_range = victim.level - gch.level
     # compute the base exp */
     if level_range == -9:
