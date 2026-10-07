@@ -142,16 +142,17 @@ def do_cast(ctx):
             target = merc.TARGET_CHAR
         else:
             victim = ch.get_char_room(handler_magic.target_name)
-            obj = ch.get_item_carry(handler_magic.target_name, ch)
-            if not victim:
+            if victim:
                 vo = victim
                 target = merc.TARGET_CHAR
-            elif not obj:
-                vo = obj
-                target = merc.TARGET_ITEM
             else:
-                ch.send("You don't see that here.\n")
-                return
+                obj = ch.get_item_carry(handler_magic.target_name, ch)
+                if obj:
+                    vo = obj
+                    target = merc.TARGET_ITEM
+                else:
+                    ch.send("You don't see that here.\n")
+                    return
     else:
         logging.error("BUG: Do_cast: bad target for sn %s.", sn)
         return
@@ -176,8 +177,8 @@ def do_cast(ctx):
             sn.spell_fun(sn.name, ch.level, ch, vo, target)
         else:
             sn.spell_fun(sn.name, 3 * ch.level // 4, ch, vo, target)
-            if ch.is_pc:
-                ch.check_improve(sn, True, 1)
+        if ch.is_pc:
+            ch.check_improve(sn, True, 1)
 
     if (
         (

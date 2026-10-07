@@ -1,0 +1,90 @@
+"""Task 8: `cast` targeting (TAR_OBJ_CHAR_DEF) and skill improvement.
+
+Bug 1: the TAR_OBJ_CHAR_DEF branch of do_cast was inverted, so casting a
+TAR_OBJ_CHAR_DEF spell (bless, invis, remove curse) on another player or on
+an item gave the spell a None target and still spent mana.
+
+Bug 2: a successful cast by an fMana (spellcasting) class -- mage or cleric --
+never called check_improve, because the call lived inside the wrong else
+branch (the non-fMana, 3/4-level branch).
+"""
+import random
+
+from helpers import make_pc, spawn_item, run
+
+
+def test_cast_bless_other_player_blesses_target(booted_world, monkeypatch, discord):
+    """`cast bless <other player>` blesses the target (TAR_OBJ_CHAR_DEF char path)."""
+    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # always win the skill roll
+    caster = make_pc(name="Blesser", guild="cleric", level=20, room_vnum=3001)
+    target = make_pc(name="Blessee", guild="cleric", level=20, room_vnum=3001)
+    caster.learned["bless"] = 100
+    caster.mana = 100
+
+    out = run(caster, "cast bless Blessee")
+
+    assert "favor" in out.lower(), "bless cast on another player did not land: %r" % out
+    assert any(af.type == "bless" for af in target.affected), (
+        "target was not affected by bless: %r" % target.affected
+    )
+    assert discord.drain() == []
+
+
+def test_cast_remove_curse_item_in_inventory_resolves_to_the_item(booted_world, monkeypatch, discord):
+    """`cast 'remove curse' <item in inventory>` resolves to the item (TAR_OBJ_CHAR_DEF obj path).
+
+    `remove curse` on an uncursed item takes the early "no curse" branch in
+    spell_remove_curse, which never touches the object's affect list. That makes
+    it a clean probe for do_cast's object-routing fix: with the old inverted
+    branch, `vo` stayed None and the spell crashed trying to read obj.flags on
+    None (see the RED run). It also sidesteps an unrelated, pre-existing bug in
+    handler_item.affect_add (see report, "Other bugs found") that currently
+    crashes any TAR_OBJ_CHAR_DEF spell -- bless or invis included -- cast on an
+    object when it tries to add a real affect with a bitvector.
+    """
+    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # always win the skill roll
+    pc = make_pc(name="Uncurser", guild="cleric", level=20, room_vnum=3001)
+    pc.learned["remove curse"] = 100
+    pc.mana = 100
+    bag = spawn_item(3032, pc)
+
+    out = run(pc, "cast 'remove curse' bag")
+
+    assert "doesn't seem to be a curse" in out.lower(), (
+        "cast did not resolve to the carried item: %r" % out
+    )
+    assert discord.drain() == []
+
+
+def test_successful_cast_calls_check_improve_true_for_mana_class(booted_world, monkeypatch, discord):
+    """A successful cast by an fMana class calls check_improve(.., True, 1)."""
+    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # always win the skill roll
+    pc = make_pc(name="Improver", guild="cleric", level=20, room_vnum=3001)
+    pc.learned["bless"] = 100
+    pc.mana = 100
+    calls = []
+    monkeypatch.setattr(pc, "check_improve", lambda *args, **kw: calls.append(args))
+
+    run(pc, "cast bless")
+
+    assert calls, "check_improve was never called on a successful mana-class cast"
+    success_arg = calls[0][1]
+    assert success_arg is True, "check_improve was not called with success=True: %r" % (calls[0],)
+    assert discord.drain() == []
+
+
+def test_cast_bless_nobody_gives_stock_message_and_spends_no_mana(booted_world, discord):
+    """An invalid TAR_OBJ_CHAR_DEF target gives the stock message and spends no mana."""
+    pc = make_pc(name="Fumbler", guild="cleric", level=20, room_vnum=3001)
+    pc.learned["bless"] = 100
+    pc.mana = 100
+    before = pc.mana
+
+    out = run(pc, "cast bless nobody")
+
+    assert "you don't see that here" in out.lower(), "wrong message: %r" % out
+    assert pc.mana == before, "mana was spent despite an invalid target (%d -> %d)" % (
+        before,
+        pc.mana,
+    )
+    assert discord.drain() == []
