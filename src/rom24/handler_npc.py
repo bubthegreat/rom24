@@ -118,7 +118,7 @@ class Npc(living.Living):
         #   also no spaces needed after punctuation.
         if not argument[0].isalpha() and not argument[0].isdigit():
             command = argument[0]
-            argument = argument[:1].lstrip()
+            argument = argument[1:].lstrip()
         else:
             argument, command = game_utils.read_word(argument)
 
