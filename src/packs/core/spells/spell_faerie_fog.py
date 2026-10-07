@@ -40,8 +40,8 @@ def spell_faerie_fog(ctx):
         if ich == ch or handler_magic.saves_spell(level, ich, merc.DAM_OTHER):
             continue
 
-        ich.affect_strip("invis")
-        ich.affect_strip("mass_invis")
+        ich.affect_strip(handler_magic.skill_lookup("invis"))
+        ich.affect_strip(handler_magic.skill_lookup("mass invis"))
         ich.affect_strip("sneak")
         ich.affected_by.rem_bit(merc.AFF_HIDE)
         ich.affected_by.rem_bit(merc.AFF_INVISIBLE)

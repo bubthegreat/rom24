@@ -305,7 +305,7 @@ def spec_cast_adept(ch):
     if victim is None:
         return False
 
-    num = random.randint(1, 15)
+    num = random.randint(0, 15)  # number_bits(4): 0-15, so case 0 (armor) can fire
     if num == 0:
         handler_game.act("$n utters the word 'abrazak'.", ch, None, None, merc.TO_ROOM)
         const.skill_table["armor"].spell_fun(

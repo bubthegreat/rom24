@@ -130,6 +130,20 @@ def mana_cost(ch, min_mana, level):
     return max(min_mana, (100 // (2 + ch.level - level)))
 
 
+def skill_lookup(name):
+    # * Prefix-match a skill/spell name against const.skill_table (stock
+    # * skill_lookup); returns the canonical name, or None if nothing matches.
+    from rom24.const import skill_table
+
+    if not name:
+        return None
+    name = name.lower()
+    for key in skill_table:
+        if key.lower().startswith(name):
+            return key
+    return None
+
+
 def find_spell(ch, name):
     # * finds a spell the character can cast if possible */
     from rom24.const import skill_table
@@ -156,7 +170,7 @@ def obj_cast_spell(sn, level, ch, victim, obj):
     if not sn:
         return
     if sn not in const.skill_table or not const.skill_table[sn].spell_fun:
-        print("BUG: Obj_cast_spell: bad sn %d." % sn)
+        print("BUG: Obj_cast_spell: bad sn %s." % sn)
         return
     skill = const.skill_table[sn]
     if skill.target == merc.TAR_IGNORE:

@@ -66,7 +66,8 @@ def spell_dispel_magic(ctx):
 
     found = False
     for k, v in spells.items():
-        if handler_magic.check_dispel(level, victim, k):
+        resolved = handler_magic.skill_lookup(k)
+        if resolved and handler_magic.check_dispel(level, victim, resolved):
             if v:
                 handler_game.act(v, victim, None, None, merc.TO_ROOM)
             found = True

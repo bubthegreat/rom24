@@ -490,7 +490,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
         return False
 
     # Stop up any residual loopholes.
-    if dam > 1200 and dt >= TYPE_HIT:
+    if dam > 1200 and type(dt) == int and dt >= TYPE_HIT:
         logger.warn("BUG: Damage: %d: more than 1200 points!", dam)
         dam = 1200
         if not ch.is_immortal():
@@ -526,8 +526,8 @@ def damage(ch, victim, dam, dt, dam_type, show):
             handler_ch.stop_follower(victim)
     # * Inviso attacks ... not.
     if ch.is_affected(AFF_INVISIBLE):
-        ch.affect_strip("invis")
-        ch.affect_strip("mass invis")
+        ch.affect_strip(handler_magic.skill_lookup("invis"))
+        ch.affect_strip(handler_magic.skill_lookup("mass invis"))
         ch.affected_by.rem_bit(AFF_INVISIBLE)
         handler_game.act("$n fades into existence.", ch, None, None, TO_ROOM)
 
