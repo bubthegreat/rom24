@@ -321,7 +321,9 @@ def g_e_reset(pReset, last, level, npc):
         # location, with no wear-flag check, and never over a worn item.
         slot = merc.wear_num_to_str.get(pReset.arg3)
         if slot not in npc.equipped or npc.equipped[slot]:
-            logger.error("Equip_char: already equipped (%d).", pReset.arg3)
+            # A known divergence (two-handed weapon plus shield resets hit it
+            # every reset until Wave 2), so it is a warning, not an error.
+            logger.warning("Equip_char: already equipped (%d).", pReset.arg3)
         elif npc.can_equip(item, slot):
             npc.raw_equip(item, slot)
     item = None

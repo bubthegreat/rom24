@@ -11,13 +11,15 @@ spell_enchant_weapon / spell_enchant_armor (disenchant clears extra_flags
 only; ITEM_TAKE and ITEM_NO_SAC are wear flags).
 """
 import json
+import logging
 import os
 import random
+from types import SimpleNamespace
 
 import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
-from rom24 import const, effects, handler_pc, instance, merc, settings, update
+from rom24 import const, db, effects, handler_pc, instance, merc, settings, update
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 VEST = merc.OBJ_VNUM_SCHOOL_VEST
@@ -338,3 +340,22 @@ def test_an_item_saved_only_in_equipment_survives_the_folder_removal(booted_worl
     finally:
         if loaded.instance_id in instance.characters:
             loaded.extract(True)
+
+
+# --- M2: a reset into an occupied slot is a known divergence, not an error ------------
+
+
+def test_an_e_reset_into_a_worn_slot_logs_a_warning(booted_world, caplog, discord):
+    """Two-handed weapon plus shield mobs hit this on every reset (Wave 2)."""
+    mob = spawn_mob(3062, _room(3001))
+    reset = SimpleNamespace(command="E", arg1=VEST, arg2=-1, arg3=merc.WEAR_BODY, arg4=0)
+    try:
+        with caplog.at_level(logging.DEBUG, logger="rom24.db"):
+            db.g_e_reset(reset, True, 0, mob)
+            db.g_e_reset(reset, True, 0, mob)
+
+        levels = [r.levelname for r in caplog.records if "already equipped" in r.getMessage()]
+        assert levels == ["WARNING"]
+        assert discord.drain() == []
+    finally:
+        mob.extract(True)
