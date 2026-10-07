@@ -143,3 +143,55 @@ def test_item_affect_ticks_down_without_removal(booted_world):
 
     assert paf in item.affected
     assert paf.duration == 0
+
+
+def test_nested_item_in_bag_in_room_decays_silently(booted_world):
+    """Stock's obj_to_obj clears carried_by and in_room, so a nested
+    object takes neither messaging branch in obj_update: it decays and
+    extracts with nobody told (update.c's spill/message block only looks
+    at obj->carried_by / obj->in_room, both NULL for a nested object)."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    bag = spawn_item(3032, room)
+    bread = spawn_item(3011, bag)
+    bread.timer = 1
+    start = len(pc.captured)
+
+    update.item_update()
+
+    assert bread.instance_id not in instance.items
+    out = "".join(pc.captured[start:])
+    assert "decomposes" not in out
+
+
+def test_nested_item_in_bag_in_inventory_decays_silently(booted_world):
+    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    bag = spawn_item(3032, pc)
+    bread = spawn_item(3011, bag)
+    bread.timer = 1
+    start = len(pc.captured)
+
+    update.item_update()
+
+    assert bread.instance_id not in instance.items
+    out = "".join(pc.captured[start:])
+    assert "decomposes" not in out
+
+
+def test_nested_item_affect_wears_off_silently(booted_world):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    bag = spawn_item(3032, room)
+    nested = spawn_item(3011, bag)
+    paf = handler_game.AFFECT_DATA(
+        where=merc.TO_OBJECT, type="bless", level=10, duration=0,
+        location=0, modifier=0, bitvector=0,
+    )
+    nested.affected.append(paf)
+    start = len(pc.captured)
+
+    update.item_update()  # must not raise TypeError
+
+    assert paf not in nested.affected
+    out = "".join(pc.captured[start:])
+    assert "holy aura fades" not in out

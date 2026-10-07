@@ -664,7 +664,12 @@ def item_update():
                         if a.type == paf.type and a is not paf and a.duration > 0
                     ]
                     has_type = isinstance(paf.type, str) and paf.type in const.skill_table
-                    if not multi and has_type and const.skill_table[paf.type].msg_obj:
+                    if (
+                        not item.in_item
+                        and not multi
+                        and has_type
+                        and const.skill_table[paf.type].msg_obj
+                    ):
                         if item.in_living:
                             handler_game.act(
                                 const.skill_table[paf.type].msg_obj,
@@ -714,7 +719,12 @@ def item_update():
             else:
                 message = "$p crumbles into dust."
 
-            if item.in_living:
+            if item.in_item:
+                # Nested inside another object: stock's obj_to_obj clears
+                # carried_by and in_room, so neither branch below applies
+                # and the object decays/extracts with nobody told.
+                pass
+            elif item.in_living:
                 if state_checks.IS_NPC(item.in_living) and item.in_living.pShop:
                     item.in_living.silver += item.cost // 5
                 else:
@@ -734,6 +744,11 @@ def item_update():
                             merc.TO_ROOM,
                         )
             elif item.in_room and item.in_room.people[:]:
+                # item.in_item is always None here (we only reach this
+                # branch when it isn't set above), so this mirrors stock's
+                # own dead code (update.c:943-944): obj->in_obj is NULL
+                # whenever obj->in_room is set, making the pit check
+                # unreachable there too. Kept as-is to match stock.
                 if not (
                     item.in_item
                     and item.in_item.vnum == merc.OBJ_VNUM_PIT
