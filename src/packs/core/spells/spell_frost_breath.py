@@ -7,6 +7,7 @@ from rom24 import fight
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
+from rom24 import instance
 from rom24 import merc
 
 
@@ -48,7 +49,8 @@ def spell_frost_breath(ctx):
     dam = max(hp_dam + dice_dam // 10, dice_dam + hp_dam // 10)
     effects.cold_effect(victim.in_room, level, dam // 2, merc.TARGET_ROOM)
 
-    for vch in victim.in_room.people[:]:
+    for vch_id in victim.in_room.people[:]:
+        vch = instance.characters[vch_id]
         if fight.is_safe_spell(ch, vch, True) or (
             vch.is_npc() and ch.is_npc() and (ch.fighting != vch or vch.fighting != ch)
         ):

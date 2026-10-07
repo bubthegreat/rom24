@@ -42,9 +42,7 @@ def spell_bless(ctx):
                     handler_game.act(
                         "$p glows a pale blue.", ch, obj, None, merc.TO_ALL
                     )
-                    obj.extra_bits = state_checks.REMOVE_BIT(
-                        obj.extra_flags, merc.ITEM_EVIL
-                    )
+                    obj.flags.evil = False
                     return
                 else:
                     handler_game.act(
@@ -64,7 +62,7 @@ def spell_bless(ctx):
         af.bitvector = merc.ITEM_BLESS
         obj.affect_add(af)
         handler_game.act("$p glows with a holy aura.", ch, obj, send_to=merc.TO_ALL)
-        if obj.wear_loc != merc.WEAR_NONE:
+        if obj.equipped_to is not None:
             ch.saving_throw = ch.saving_throw - 1
         return
 

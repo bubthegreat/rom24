@@ -3,8 +3,8 @@ import random
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
+from rom24 import instance
 from rom24 import merc
-from rom24 import state_checks
 
 
 @api.spell(
@@ -32,7 +32,7 @@ def spell_enchant_weapon(ctx):
         ch.send("That isn't a weapon.\n")
         return
 
-    if obj.wear_loc != -1:
+    if obj.equipped_to is not None:
         ch.send("The item must be carried to be enchanted.\n")
         return
 
@@ -45,7 +45,7 @@ def spell_enchant_weapon(ctx):
     # find the bonuses */
     affected = obj.affected
     if not obj.enchanted:
-        affected = obj.pIndexData.affected
+        affected = instance.item_templates[obj.vnum].affected
 
     for paf in affected:
         if paf.location == merc.APPLY_HITROLL:
@@ -92,7 +92,8 @@ def spell_enchant_weapon(ctx):
         obj.affected[:] = []
 
         # clear all flags */
-        obj.extra_flags = 0
+        obj.item_attributes = set()
+        obj.item_restrictions = set()
         return
 
     if result <= fail:  # failed, no bad result */
@@ -102,7 +103,7 @@ def spell_enchant_weapon(ctx):
     # okay, move all the old flags into new vectors if we have to */
     if not obj.enchanted:
         obj.enchanted = True
-        for paf in obj.pIndexData.affected:
+        for paf in instance.item_templates[obj.vnum].affected:
             af_new = handler_game.AFFECT_DATA()
             af_new.where = paf.where
             af_new.type = max(0, paf.type)
@@ -115,13 +116,13 @@ def spell_enchant_weapon(ctx):
     if result <= (100 - level // 5):  # success!  */
         handler_game.act("$p glows blue.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows blue.", ch, obj, None, merc.TO_ROOM)
-        state_checks.SET_BIT(obj.extra_flags, merc.ITEM_MAGIC)
+        obj.flags.magic = True
         added = 1
     else:  # exceptional enchant */
         handler_game.act("$p glows a brillant blue! ", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows a brillant blue! ", ch, obj, None, merc.TO_ROOM)
-        state_checks.SET_BIT(obj.extra_flags, merc.ITEM_MAGIC)
-        state_checks.SET_BIT(obj.extra_flags, merc.ITEM_GLOW)
+        obj.flags.magic = True
+        obj.flags.glow = True
         added = 2
 
     # now add the enchantments */
@@ -135,7 +136,7 @@ def spell_enchant_weapon(ctx):
                 paf.modifier += added
                 paf.level = max(paf.level, level)
                 if paf.modifier > 4:
-                    state_checks.SET_BIT(obj.extra_flags, merc.ITEM_HUM)
+                    obj.flags.hum = True
     else:  # add a new affect */
         paf = handler_game.AFFECT_DATA()
 
@@ -155,7 +156,7 @@ def spell_enchant_weapon(ctx):
                 paf.modifier += added
                 paf.level = max(paf.level, level)
                 if paf.modifier > 4:
-                    state_checks.SET_BIT(obj.extra_flags, merc.ITEM_HUM)
+                    obj.flags.hum = True
     else:  # add a new affect */
         paf = handler_game.AFFECT_DATA()
 

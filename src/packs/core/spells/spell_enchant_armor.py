@@ -3,8 +3,8 @@ import random
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
+from rom24 import instance
 from rom24 import merc
-from rom24 import state_checks
 
 
 @api.spell(
@@ -31,7 +31,7 @@ def spell_enchant_armor(ctx):
         ch.send("That isn't an armor.\n")
         return
 
-    if not obj.equips_to:
+    if obj.equipped_to is not None:
         ch.send("The item must be carried to be enchanted.\n")
         return
 
@@ -42,7 +42,7 @@ def spell_enchant_armor(ctx):
     affected = obj.affected
     # find the bonuses */
     if not obj.enchanted:
-        affected = obj.affected
+        affected = instance.item_templates[obj.vnum].affected
 
     for paf in affected:
         if paf.location == merc.APPLY_AC:
@@ -86,7 +86,8 @@ def spell_enchant_armor(ctx):
         obj.affected[:] = []
 
         # clear all flags */
-        obj.extra_flags = 0
+        obj.item_attributes = set()
+        obj.item_restrictions = set()
         return
 
     if result <= fail:  # failed, no bad result */
@@ -96,7 +97,7 @@ def spell_enchant_armor(ctx):
     # okay, move all the old flags into new vectors if we have to */
     if not obj.enchanted:
         obj.enchanted = True
-        for paf in obj.pIndexData.affected:
+        for paf in instance.item_templates[obj.vnum].affected:
             af_new = handler_game.AFFECT_DATA()
             af_new.where = paf.where
             af_new.type = max(0, paf.type)
@@ -110,13 +111,13 @@ def spell_enchant_armor(ctx):
     if result <= (90 - level // 5):  # success!  */
         handler_game.act("$p shimmers with a gold aura.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p shimmers with a gold aura.", ch, obj, None, merc.TO_ROOM)
-        state_checks.SET_BIT(obj.extra_flags, merc.ITEM_MAGIC)
+        obj.flags.magic = True
         added = -1
     else:  # exceptional enchant */
         handler_game.act("$p glows a brillant gold! ", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows a brillant gold! ", ch, obj, None, merc.TO_ROOM)
-        state_checks.SET_BIT(obj.extra_flags, merc.ITEM_MAGIC)
-        state_checks.SET_BIT(obj.extra_flags, merc.ITEM_GLOW)
+        obj.flags.magic = True
+        obj.flags.glow = True
         added = -2
 
     # now add the enchantments */

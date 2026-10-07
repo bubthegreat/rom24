@@ -44,7 +44,7 @@ def spell_curse(ctx):
                 handler_game.act(
                     "$p glows with a red aura.", ch, obj, None, merc.TO_ALL
                 )
-                state_checks.REMOVE_BIT(obj.extra_flags, merc.ITEM_BLESS)
+                obj.flags.bless = False
                 return
             else:
                 handler_game.act(
@@ -67,7 +67,7 @@ def spell_curse(ctx):
 
         handler_game.act("$p glows with a malevolent aura.", ch, obj, None, merc.TO_ALL)
 
-        if obj.wear_loc != merc.WEAR_NONE:
+        if obj.equipped_to is not None:
             ch.saving_throw += 1
         return
 

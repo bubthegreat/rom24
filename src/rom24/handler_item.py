@@ -6,6 +6,7 @@ import copy
 import hashlib
 import time
 import logging
+import types
 
 logger = logging.getLogger(__name__)
 
@@ -393,36 +394,36 @@ class Items(
                 af_new.modifier = paf.modifier
                 af_new.bitvector = paf.bitvector
 
+    # given a bitvector of extra/weapon flags, apply or clear the matching
+    # named flags on self.flags (mirrors stock's SET_BIT/REMOVE_BIT on
+    # obj->extra_flags / obj->value[4], but the port stores flags as names).
+    def _set_bitvector_flags(self, bitvector, in_type, want_set):
+        out_data = types.SimpleNamespace(
+            attributes=set(), restrictions=set(), weapon=set(), slots=set()
+        )
+        game_utils.item_flags_from_bits(bitvector, out_data, in_type)
+        for flag_name in out_data.attributes | out_data.restrictions | out_data.weapon:
+            setattr(self.flags, flag_name, want_set)
+
     # give an affect to an object */
 
     def affect_add(self, paf):
         paf_new = handler_game.AFFECT_DATA()
+        paf_new.where = paf.where
+        paf_new.type = paf.type
+        paf_new.level = paf.level
+        paf_new.duration = paf.duration
+        paf_new.location = paf.location
+        paf_new.modifier = paf.modifier
+        paf_new.bitvector = paf.bitvector
         self.affected.append(paf_new)
         # apply any affect vectors to the object's extra_flags
         if paf.bitvector:
             if paf.where == merc.TO_OBJECT:
-                ret_str = game_utils.item_bitvector_flag_str(
-                    paf.bitvector, "extra flags"
-                )
-                if self.item_attribute_names.intersection(ret_str):
-                    self.item_attributes |= {ret_str}
-                elif self.item_restriction_names.intersection(ret_str):
-                    self.item_restrictions |= {ret_str}
-                else:
-                    raise ValueError(
-                        "paf set attempt failed, unable to find flag %s" % ret_str
-                    )
+                self._set_bitvector_flags(paf.bitvector, "extra flags", True)
             elif paf.where == merc.TO_WEAPON:
                 if self.item_type == merc.ITEM_WEAPON:
-                    ret_str = game_utils.item_bitvector_flag_str(
-                        paf.bitvector, "weapon flags"
-                    )
-                    if self.weapon_attribute_names.intersection(ret_str):
-                        self.weapon_attributes |= {ret_str}
-                    else:
-                        raise ValueError(
-                            "paf set attempt failed, unable to find flag %s" % ret_str
-                        )
+                    self._set_bitvector_flags(paf.bitvector, "weapon flags", True)
 
     def affect_remove(self, paf):
         if not self.affected:
@@ -438,29 +439,10 @@ class Items(
         # remove flags from the object if needed */
         if paf.bitvector:
             if paf.where == merc.TO_OBJECT:
-                ret_str = game_utils.item_bitvector_flag_str(
-                    paf.bitvector, "extra flags"
-                )
-                if self.item_attribute_names.intersection(ret_str):
-                    self.item_attributes -= {ret_str}
-                elif self.item_restriction_names.intersection(ret_str):
-                    self.item_restrictions -= {ret_str}
-                else:
-                    raise ValueError(
-                        "paf removal attempt failed, unable to find flag %s" % ret_str
-                    )
+                self._set_bitvector_flags(paf.bitvector, "extra flags", False)
             elif paf.where == merc.TO_WEAPON:
                 if self.item_type == merc.ITEM_WEAPON:
-                    ret_str = game_utils.item_bitvector_flag_str(
-                        paf.bitvector, "weapon flags"
-                    )
-                    if self.weapon_attribute_names.intersection(ret_str):
-                        self.weapon_attributes -= {ret_str}
-                    else:
-                        raise ValueError(
-                            "paf removal attempt failed, unable to find flag %s"
-                            % ret_str
-                        )
+                    self._set_bitvector_flags(paf.bitvector, "weapon flags", False)
 
         if paf not in self.affected:
             print("BUG: Affect_remove_object: cannot find paf.")

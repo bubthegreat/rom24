@@ -46,13 +46,13 @@ from rom24 import instance
 
 def acid_effect(vo, level, dam, target):
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
-        for item_id in vo.inventory[:]:
+        for item_id in vo.items:
             item = instance.items[item_id]
             acid_effect(item, level, dam, merc.TARGET_ITEM)
         return
     if target == merc.TARGET_CHAR:  # do the effect on a victim */
         # let's toast some gear */
-        for item_id in vo.inventory[:]:
+        for item_id in vo.items:
             item = instance.items[item_id]
             acid_effect(item, level, dam, merc.TARGET_ITEM)
         return
@@ -143,7 +143,7 @@ def acid_effect(vo, level, dam, target):
 def cold_effect(vo, level, dam, target):
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         room = vo
-        for item_id in room.inventory[:]:
+        for item_id in room.items:
             item = instance.items[item_id]
             cold_effect(item, level, dam, merc.TARGET_ITEM)
         return
@@ -172,7 +172,7 @@ def cold_effect(vo, level, dam, target):
             update.gain_condition(victim, merc.COND_HUNGER, dam / 20)
 
         # let's toast some gear */
-        for item_id in victim.inventory[:]:
+        for item_id in victim.items:
             item = instance.items[item_id]
             cold_effect(item, level, dam, merc.TARGET_ITEM)
         return
@@ -215,7 +215,7 @@ def cold_effect(vo, level, dam, target):
 def fire_effect(vo, level, dam, target):
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         room = vo
-        for item_id in room.inventory[:]:
+        for item_id in room.items:
             item = instance.items[item_id]
             fire_effect(item, level, dam, merc.TARGET_ITEM)
         return
@@ -249,7 +249,7 @@ def fire_effect(vo, level, dam, target):
             update.gain_condition(victim, merc.COND_THIRST, dam / 20)
 
         # let's toast some gear! */
-        for item_id in victim.inventory[:]:
+        for item_id in victim.items:
             item = instance.items[item_id]
             fire_effect(item, level, dam, merc.TARGET_ITEM)
 
@@ -319,7 +319,7 @@ def fire_effect(vo, level, dam, target):
 def poison_effect(vo, level, dam, target):
     if target == merc.TARGET_ROOM:  # nail objects on the floor */
         room = vo
-        for item_id in room.inventory[:]:
+        for item_id in room.items:
             item = instance.items[item_id]
             poison_effect(item, level, dam, merc.TARGET_ITEM)
         return
@@ -344,7 +344,7 @@ def poison_effect(vo, level, dam, target):
             af.bitvector = merc.AFF_POISON
             victim.affect_join(af)
             # equipment */
-        for item_id in victim.inventory[:]:
+        for item_id in victim.items:
             item = instance.items[item_id]
             poison_effect(item, level, dam, merc.TARGET_ITEM)
         return
@@ -380,7 +380,7 @@ def poison_effect(vo, level, dam, target):
 def shock_effect(vo, level, dam, target):
     if target == merc.TARGET_ROOM:
         room = vo
-        for item_id in room.inventory[:]:
+        for item_id in room.items:
             item = instance.items[item_id]
             shock_effect(item, level, dam, merc.TARGET_ITEM)
         return
@@ -394,7 +394,7 @@ def shock_effect(vo, level, dam, target):
             victim.send("Your muscles stop responding.\n\r")
             state_checks.DAZE_STATE(victim, max(12, level // 4 + dam / 20))
         # toast some gear */
-        for item_id in victim.inventory[:]:
+        for item_id in victim.items:
             item = instance.items[item_id]
             shock_effect(item, level, dam, merc.TARGET_ITEM)
         return
