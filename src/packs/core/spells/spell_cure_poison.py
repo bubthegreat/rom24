@@ -25,7 +25,7 @@ def spell_cure_poison(ctx):
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    if not state_checks.is_affected(victim, const.skill_table["poison"]):
+    if not state_checks.is_affected(victim, "poison"):
         if victim == ch:
             ch.send("You aren't poisoned.\n")
         else:
@@ -34,7 +34,7 @@ def spell_cure_poison(ctx):
             )
         return
 
-    if handler_magic.check_dispel(level, victim, const.skill_table["poison"]):
+    if handler_magic.check_dispel(level, victim, "poison"):
         victim.send("A warm feeling runs through your body.\n")
         handler_game.act("$n looks much better.", victim, None, None, merc.TO_ROOM)
         return

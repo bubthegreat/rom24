@@ -104,16 +104,16 @@ def saves_dispel(dis_level, spell_level, duration):
     return random.randint(1, 99) < save
 
 
-def check_dispel(dis_level, victim, skill):
+def check_dispel(dis_level, victim, sn):
     from rom24.const import skill_table
 
-    if state_checks.is_affected(victim, skill):
+    if state_checks.is_affected(victim, sn):
         for af in victim.affected[:]:
-            if af.type == skill:
+            if af.type == sn:
                 if not saves_dispel(dis_level, af.level, af.duration):
-                    victim.affect_strip(skill)
-                    if skill.msg_off:
-                        victim.send(skill_table[skill.name].msg_off + "\n")
+                    victim.affect_strip(sn)
+                    if skill_table[sn].msg_off:
+                        victim.send(skill_table[sn].msg_off + "\n")
                     return True
                 else:
                     af.level -= 1
@@ -158,10 +158,10 @@ def obj_cast_spell(sn, level, ch, victim, obj):
     if sn not in const.skill_table or not const.skill_table[sn].spell_fun:
         print("BUG: Obj_cast_spell: bad sn %d." % sn)
         return
-    sn = const.skill_table[sn]
-    if sn.target == merc.TAR_IGNORE:
+    skill = const.skill_table[sn]
+    if skill.target == merc.TAR_IGNORE:
         vo = None
-    elif sn.target == merc.TAR_CHAR_OFFENSIVE:
+    elif skill.target == merc.TAR_CHAR_OFFENSIVE:
         if not victim:
             victim = ch.fighting
         if not victim:
@@ -172,18 +172,18 @@ def obj_cast_spell(sn, level, ch, victim, obj):
             return
         vo = victim
         target = merc.TARGET_CHAR
-    elif sn.target == merc.TAR_CHAR_DEFENSIVE or sn.target == merc.TAR_CHAR_SELF:
+    elif skill.target == merc.TAR_CHAR_DEFENSIVE or skill.target == merc.TAR_CHAR_SELF:
         if not victim:
             victim = ch
         vo = victim
         target = merc.TARGET_CHAR
-    elif sn.target == merc.TAR_OBJ_INV:
+    elif skill.target == merc.TAR_OBJ_INV:
         if not obj:
             ch.send("You can't do that.\n")
             return
         vo = obj
         target = merc.TARGET_ITEM
-    elif sn.target == merc.TAR_OBJ_CHAR_OFF:
+    elif skill.target == merc.TAR_OBJ_CHAR_OFF:
         if not victim and not obj:
             if ch.fighting:
                 victim = ch.fighting
@@ -199,7 +199,7 @@ def obj_cast_spell(sn, level, ch, victim, obj):
         else:
             vo = obj
             target = merc.TARGET_ITEM
-    elif sn.target == merc.TAR_OBJ_CHAR_DEF:
+    elif skill.target == merc.TAR_OBJ_CHAR_DEF:
         if not victim and not obj:
             vo = ch
             target = merc.TARGET_CHAR
@@ -210,14 +210,14 @@ def obj_cast_spell(sn, level, ch, victim, obj):
             vo = obj
             target = merc.TARGET_ITEM
     else:
-        print("BUG: Obj_cast_spell: bad target for sn %s." % sn.name)
+        print("BUG: Obj_cast_spell: bad target for sn %s." % sn)
         return
     target_name = ""
-    sn.spell_fun(sn, level, ch, vo, target)
+    skill.spell_fun(sn, level, ch, vo, target)
     if (
         (
-            sn.target == merc.TAR_CHAR_OFFENSIVE
-            or (sn.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR)
+            skill.target == merc.TAR_CHAR_OFFENSIVE
+            or (skill.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR)
         )
         and victim != ch
         and victim.master != ch.instance_id

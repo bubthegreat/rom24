@@ -49,7 +49,7 @@ def spell_remove_curse(ctx):
         return
 
     # characters */
-    if handler_magic.check_dispel(level, victim, const.skill_table["curse"]):
+    if handler_magic.check_dispel(level, victim, "curse"):
         victim.send("You feel better.\n")
         handler_game.act("$n looks more relaxed.", victim, None, None, merc.TO_ROOM)
 

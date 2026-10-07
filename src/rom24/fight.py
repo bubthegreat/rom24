@@ -1444,7 +1444,9 @@ def dam_message(ch, victim, dam, dt, immune):
         if type(dt) == const.skill_type:
             attack = dt.noun_damage
         elif isinstance(dt, str):
-            attack = dt
+            # A skill/spell name: stock prints skill_table[dt].noun_damage.
+            skill = const.skill_table.get(dt)
+            attack = skill.noun_damage if skill else dt
         elif TYPE_HIT <= dt < TYPE_HIT + len(const.attack_table):
             attack = const.attack_table[dt - TYPE_HIT].noun
         else:

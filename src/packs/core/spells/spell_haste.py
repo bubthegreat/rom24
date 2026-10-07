@@ -43,7 +43,7 @@ def spell_haste(ctx):
             )
         return
     if victim.is_affected(merc.AFF_SLOW):
-        if not handler_magic.check_dispel(level, victim, const.skill_table["slow"]):
+        if not handler_magic.check_dispel(level, victim, "slow"):
             if victim != ch:
                 ch.send("Spell failed.\n")
             victim.send("You feel momentarily faster.\n")

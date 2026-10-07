@@ -66,7 +66,7 @@ def spell_dispel_magic(ctx):
 
     found = False
     for k, v in spells.items():
-        if handler_magic.check_dispel(level, victim, const.skill_table[k]):
+        if handler_magic.check_dispel(level, victim, k):
             if v:
                 handler_game.act(v, victim, None, None, merc.TO_ROOM)
             found = True
@@ -74,7 +74,7 @@ def spell_dispel_magic(ctx):
     if (
         victim.is_affected(merc.AFF_SANCTUARY)
         and not handler_magic.saves_dispel(level, victim.level, -1)
-        and not state_checks.is_affected(victim, const.skill_table["sanctuary"])
+        and not state_checks.is_affected(victim, "sanctuary")
     ):
         state_checks.REMOVE_BIT(victim.affected_by, merc.AFF_SANCTUARY)
         handler_game.act(

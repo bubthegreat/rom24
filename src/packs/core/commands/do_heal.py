@@ -125,7 +125,7 @@ def do_heal(ctx):
         return
     if sn == -1:
         return
-    spell(sn, mob.level, mob, ch, merc.TARGET_CHAR)
+    spell(sn.name, mob.level, mob, ch, merc.TARGET_CHAR)
 
 
 api.register("heal", do_heal, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

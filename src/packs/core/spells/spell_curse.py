@@ -35,7 +35,7 @@ def spell_curse(ctx):
             return
 
         if obj.flags.bless:
-            paf = state_checks.affect_find(obj.affected, const.skill_table["bless"])
+            paf = state_checks.affect_find(obj.affected, "bless")
             if not handler_magic.saves_dispel(
                 level, paf.level if paf is not None else obj.level, 0
             ):

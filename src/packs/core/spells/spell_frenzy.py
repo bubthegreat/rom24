@@ -34,7 +34,7 @@ def spell_frenzy(ctx):
             )
         return
 
-    if state_checks.is_affected(victim, const.skill_table["calm"]):
+    if state_checks.is_affected(victim, "calm"):
         if victim == ch:
             ch.send("Why don't you just relax for a while?\n")
         else:

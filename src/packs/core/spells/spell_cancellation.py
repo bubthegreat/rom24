@@ -69,7 +69,7 @@ def spell_cancellation(ctx):
     }
 
     for k, v in spells.items():
-        if handler_magic.check_dispel(level, victim, const.skill_table[k]):
+        if handler_magic.check_dispel(level, victim, k):
             if v:
                 handler_game.act(v, victim, None, None, merc.TO_ROOM)
             found = True

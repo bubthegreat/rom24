@@ -173,9 +173,9 @@ def do_cast(ctx):
         ch.mana -= mana
         if ch.is_npc() or ch.guild.fMana:
             # class has spells
-            sn.spell_fun(sn, ch.level, ch, vo, target)
+            sn.spell_fun(sn.name, ch.level, ch, vo, target)
         else:
-            sn.spell_fun(sn, 3 * ch.level // 4, ch, vo, target)
+            sn.spell_fun(sn.name, 3 * ch.level // 4, ch, vo, target)
             if ch.is_pc:
                 ch.check_improve(sn, True, 1)
 

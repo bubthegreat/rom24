@@ -62,7 +62,7 @@ def test_charm_person_makes_follower_not_enemy(booted_world, monkeypatch):
         room.put(victim)
 
         sn = const.skill_table["charm person"]
-        sn.spell_fun(sn, caster.level, caster, victim, merc.TARGET_CHAR)
+        sn.spell_fun(sn.name, caster.level, caster, victim, merc.TARGET_CHAR)
 
         # The charm actually took hold.
         assert victim.is_affected(merc.AFF_CHARM), "victim not AFF_CHARM after charm"
@@ -114,7 +114,7 @@ def test_identify_reports_item(booted_world):
     caster.send = buf.append  # capture output (base Living.send is a no-op)
 
     sn = const.skill_table["identify"]
-    sn.spell_fun(sn, 30, caster, item, merc.TARGET_ITEM)
+    sn.spell_fun(sn.name, 30, caster, item, merc.TARGET_ITEM)
 
     output = "".join(buf)
     assert output, "identify sent nothing"

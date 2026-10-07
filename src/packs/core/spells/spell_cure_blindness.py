@@ -25,7 +25,7 @@ def spell_cure_blindness(ctx):
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    if not state_checks.is_affected(victim, const.skill_table["blindness"]):
+    if not state_checks.is_affected(victim, "blindness"):
         if victim == ch:
             ch.send("You aren't blind.\n")
         else:
@@ -34,7 +34,7 @@ def spell_cure_blindness(ctx):
             )
         return
 
-    if handler_magic.check_dispel(level, victim, const.skill_table["blindness"]):
+    if handler_magic.check_dispel(level, victim, "blindness"):
         victim.send("Your vision returns!\n")
         handler_game.act("$n is no longer blinded.", victim, None, None, merc.TO_ROOM)
     else:

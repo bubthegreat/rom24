@@ -90,7 +90,12 @@ class AFFECT_DATA:
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
             tmp_data = outer_decoder(data[cls_name])
-            return cls(**tmp_data)
+            af = cls(**tmp_data)
+            # Affect types are spell names. Only an old save could hold a
+            # skill object here, so keep its name.
+            if hasattr(af.type, "name"):
+                af.type = af.type.name
+            return af
         return data
 
 
