@@ -3,12 +3,17 @@
 Each test pins one finding from the final review brief against stock ROM
 2.4b6.
 
-Stock references: handler.c affect_remove_obj / affect_to_obj.
+Stock references: handler.c affect_remove_obj / affect_to_obj; save.c
+fwrite_char (never writes ch->on); update.c hit_gain / mana_gain / move_gain;
+act_info.c show_char_to_char_0.
 """
+import json
+import os
+
 import pytest
 
-from helpers import make_pc, run, spawn_item
-from rom24 import const, instance, merc, update
+from helpers import _room, make_pc, run, spawn_item
+from rom24 import const, handler_pc, instance, merc, settings, update
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 
@@ -44,3 +49,108 @@ def test_expiring_affect_on_a_worn_item_leaves_item_and_wearer(
     assert not sword.flags.bless
     assert pc.saving_throw == saves  # the wearer's modifier is gone too
     assert "holy aura fades" in "".join(pc.captured[start:])
+
+
+# --- C2: ch.on is never carried across a save ------------------------------------
+
+
+def _chair(room, name):
+    chair = spawn_item(3011, room)  # bread's template, reshaped into furniture
+    chair.item_type = merc.ITEM_FURNITURE
+    chair.name = chair.short_descr = name
+    chair.value = [2, 0, merc.SIT_ON | merc.SLEEP_ON, 100, 100]
+    chair.flags.take = False
+    return chair
+
+
+def _pfile(name):
+    return os.path.join(settings.PLAYER_DIR, name[0].lower(), name, "player.json")
+
+
+def _login(name, room):
+    loaded = handler_pc.Pc.load(name)
+    loaded.captured = []
+    loaded.send = lambda text: loaded.captured.append(text)
+    room.put(loaded)
+    return loaded
+
+
+def test_a_player_saved_on_furniture_loads_on_nothing(booted_world, discord):
+    """Stock never saves ch->on. A stale furniture id broke look and hit_gain."""
+    room = _room(3001)
+    chair = _chair(room, "finalchair")
+    pc = make_pc(name="Finalsitter", level=20, room_vnum=3001)
+    run(pc, "sit finalchair")
+    assert pc.on == chair.instance_id
+    pc.save(force=True)
+    chair.extract()  # the furniture does not survive the reboot
+    pc.extract(True)
+
+    loaded = _login("Finalsitter", room)
+    other = make_pc(name="Finallooker", level=20, room_vnum=3001)
+    try:
+        assert loaded.on is None
+        out = run(other, "look")
+        update.hit_gain(loaded)
+        update.mana_gain(loaded)
+        update.move_gain(loaded)
+        assert discord.drain() == []
+        assert "Finalsitter is sitting here." in out
+    finally:
+        loaded.extract(True)
+        other.extract(True)
+
+
+def test_an_old_pfile_with_inlined_furniture_loads_without_a_ghost(booted_world, discord):
+    """Before ch.on held an id, a save inlined the whole furniture object.
+
+    Decoding that JSON builds an Items instance and registers it. Loading must
+    leave on None and take the ghost back out of the instance registries.
+    """
+    room = _room(3001)
+    chair = _chair(room, "finalghostchair")
+    pc = make_pc(name="Finalghost", level=20, room_vnum=3001)
+    run(pc, "sit finalghostchair")
+    pc.save(force=True)
+    with open(_pfile("Finalghost")) as fp:
+        raw = json.load(fp)
+    raw["__class__/rom24.handler_pc.Pc"]["on"] = json.loads(
+        json.dumps(chair, default=instance.to_json)
+    )
+    with open(_pfile("Finalghost"), "w") as fp:
+        json.dump(raw, fp)
+    ghost_id, ghost_vnum = chair.instance_id, chair.vnum
+    chair.extract()
+    pc.extract(True)
+
+    loaded = _login("Finalghost", room)
+    try:
+        assert loaded.on is None
+        assert ghost_id not in instance.items
+        assert ghost_id not in instance.global_instances
+        assert ghost_id not in instance.instances_by_item.get(ghost_vnum, [])
+        assert discord.drain() == []
+    finally:
+        loaded.extract(True)
+
+
+def test_a_missing_furniture_id_reads_as_no_furniture(booted_world, discord):
+    """Defense in depth: every ch.on reader treats a missing id as no furniture."""
+    sitter = make_pc(name="Finalstale", level=20, room_vnum=3001)
+    looker = make_pc(name="Finalstalelook", level=20, room_vnum=3001)
+    sitter.position = merc.POS_SITTING
+    sitter.on = max(instance.global_instances) + 1000  # no such item
+    try:
+        out = run(looker, "look")
+        update.hit_gain(sitter)
+        update.mana_gain(sitter)
+        update.move_gain(sitter)
+        sit_out = run(sitter, "sit")
+        sleep_out = run(sitter, "sleep")
+        assert discord.drain() == []
+        assert "Finalstale is sitting here." in out
+        assert "You are already sitting down." in sit_out
+        assert "You go to sleep." in sleep_out
+    finally:
+        sitter.extract(True)
+        looker.extract(True)

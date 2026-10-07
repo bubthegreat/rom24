@@ -24,7 +24,7 @@ def do_sit(ctx):
             ch.send("You don't see that here.\n")
             return
     else:
-        obj = instance.items[ch.on] if ch.on else None
+        obj = instance.items.get(ch.on) if ch.on else None
 
     if obj:
         if obj.item_type != merc.ITEM_FURNITURE or (

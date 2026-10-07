@@ -286,6 +286,8 @@ def show_char_to_char_0(victim, ch):
     ):
         buf += victim.title
 
+    # A missing furniture id reads as no furniture (stock never has one).
+    on_item = instance.items.get(victim.on) if victim.on else None
     if victim.position == merc.POS_DEAD:
         buf += " is DEAD!!"
     elif victim.position == merc.POS_MORTAL:
@@ -295,8 +297,7 @@ def show_char_to_char_0(victim, ch):
     elif victim.position == merc.POS_STUNNED:
         buf += " is lying here stunned."
     elif victim.position == merc.POS_SLEEPING:
-        if victim.on:
-            on_item = instance.items[victim.on]
+        if on_item:
             if state_checks.IS_SET(on_item.value[2], merc.SLEEP_AT):
                 buf += " is sleeping at %s." % on_item.short_descr
             elif state_checks.IS_SET(on_item.value[2], merc.SLEEP_ON):
@@ -306,8 +307,7 @@ def show_char_to_char_0(victim, ch):
         else:
             buf += " is sleeping here."
     elif victim.position == merc.POS_RESTING:
-        if victim.on:
-            on_item = instance.items[victim.on]
+        if on_item:
             if state_checks.IS_SET(on_item.value[2], merc.REST_AT):
                 buf += " is resting at %s." % on_item.short_descr
             elif state_checks.IS_SET(on_item.value[2], merc.REST_ON):
@@ -317,8 +317,7 @@ def show_char_to_char_0(victim, ch):
         else:
             buf += " is resting here."
     elif victim.position == merc.POS_SITTING:
-        if victim.on:
-            on_item = instance.items[victim.on]
+        if on_item:
             if state_checks.IS_SET(on_item.value[2], merc.SIT_AT):
                 buf += " is sitting at %s." % on_item.short_descr
             elif state_checks.IS_SET(on_item.value[2], merc.SIT_ON):
@@ -328,8 +327,7 @@ def show_char_to_char_0(victim, ch):
         else:
             buf += " is sitting here."
     elif victim.position == merc.POS_STANDING:
-        if victim.on:
-            on_item = instance.items[victim.on]
+        if on_item:
             if state_checks.IS_SET(on_item.value[2], merc.STAND_AT):
                 buf += " is standing at %s." % on_item.short_descr
             elif state_checks.IS_SET(on_item.value[2], merc.STAND_ON):

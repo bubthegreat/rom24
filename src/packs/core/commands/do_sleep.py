@@ -22,13 +22,14 @@ def do_sleep(ctx):
         or ch.position == merc.POS_SITTING
         or ch.position == merc.POS_STANDING
     ):
-        if not argument and not ch.on:
+        on_obj = instance.items.get(ch.on) if ch.on else None
+        if not argument and not on_obj:
             ch.send("You go to sleep.\n")
             handler_game.act("$n goes to sleep.", ch, None, None, merc.TO_ROOM)
             ch.position = merc.POS_SLEEPING
         else:  # find an object and sleep on it
             if not argument:
-                obj = instance.items[ch.on] if ch.on else None
+                obj = on_obj
             else:
                 obj = ch.get_item_list(argument, ch.in_room.items)
 

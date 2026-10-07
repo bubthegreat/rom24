@@ -79,6 +79,16 @@ class Pc(living.Living):
                 self.name = template
                 self.instancer()
             if kwargs:
+                # Pfiles saved before ch.on held an id inlined the whole
+                # furniture object there, and decoding that JSON registered
+                # it as a live item. Take the ghost back out before it is
+                # copied in; ch.on itself is reset below.
+                stale_on = kwargs.pop("on", None)
+                if (
+                    isinstance(stale_on, handler_item.Items)
+                    and instance.items.get(stale_on.instance_id) is stale_on
+                ):
+                    stale_on.instance_destructor()
                 [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
                 if self._fighting:
                     self._fighting = None
@@ -104,6 +114,9 @@ class Pc(living.Living):
                 self.master = None
                 self.leader = None
                 self.pet = None
+                # Stock never saves ch->on either: the furniture's id did
+                # not survive the reboot.
+                self.on = None
                 # A worn item is carried exactly once (stock's single
                 # carrying list). Pfiles saved before Task 20 can list a
                 # removed item twice; drop the repeats.
