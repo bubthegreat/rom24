@@ -75,6 +75,21 @@ spec:
                   name: pyrom-config
                   key: PYROM_LOG_LEVEL
                   optional: true
+            - name: PYROM_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: pyrom-config
+                  key: PYROM_ENV
+                  optional: true
+            # Discord webhook for error + lifecycle notices. The Secret is created
+            # out of band per namespace (see DEPLOYMENT.md). optional: the pod
+            # still starts without it, and notify is then a no-op.
+            - name: PYROM_DISCORD_WEBHOOK
+              valueFrom:
+                secretKeyRef:
+                  name: pyrom-discord
+                  key: webhook-url
+                  optional: true
             # Point to persistent storage directories
             - name: PYROM_PLAYER_DIR
               value: "/pyrom-persistent/players"

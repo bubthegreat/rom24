@@ -288,3 +288,30 @@ the `0.0.x` line (alphas allowed) via the annotations on the pyrom ApplicationSe
 ArgoCD write-back (no git creds). Overlays pin the baseline tag (`0.0.1-alpha2`).
 Release flow: bump `version` in pyproject.toml, `make build`, tag+push
 `bubthegreat/pyrom:<version>`; the updater rolls pods to the new 0.0.x tag.
+
+## Discord error and lifecycle notices
+
+The server posts swallowed exceptions and boot / shutdown / crash-recovery
+notices to a Discord webhook. It is off unless the webhook is configured.
+
+Create the webhook in Discord (Channel settings → Integrations → Webhooks), then
+store its URL as a Secret in each namespace. Never commit the URL.
+
+    kubectl -n pyrom-prod create secret generic pyrom-discord \
+      --from-literal=webhook-url='https://discord.com/api/webhooks/...'
+    kubectl -n pyrom-dev create secret generic pyrom-discord \
+      --from-literal=webhook-url='https://discord.com/api/webhooks/...'
+    kubectl -n pyrom-prod rollout restart deployment/pyrom
+
+Each environment can point at its own channel. `PYROM_ENV` (from the overlay
+ConfigMap) labels every message `prod` or `dev`.
+
+What gets posted:
+- Each new exception the game loop contains (player, command, room or
+  subsystem/entity, traceback). Repeats of the same failure within 10 minutes
+  are counted and summarized, not reposted.
+- `ready` at boot, `shutting down` with the reason (SIGTERM, `shutdown by X`,
+  circuit-breaker halt), and `recovered from an unclean exit` when the previous
+  run crashed or was killed.
+
+Login input is never posted. Player-typed `@everyone` / `@here` cannot ping.

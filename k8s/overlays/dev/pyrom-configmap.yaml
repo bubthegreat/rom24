@@ -5,4 +5,5 @@ metadata:
 data:
   # Enable debug logging in dev environment
   PYROM_LOG_LEVEL: "DEBUG"
+  PYROM_ENV: "dev"
 
