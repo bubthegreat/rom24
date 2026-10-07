@@ -36,6 +36,7 @@ def process_input():
 def _process_descriptor(d):
     """Run one queued input line. A failure reaches only this descriptor."""
     head = d.command_list[0] if d.command_list else None
+    queued = len(d.command_list)
     playing = d.is_connected(nanny.con_playing)
     ch = room = None
     if playing:
@@ -57,8 +58,14 @@ def _process_descriptor(d):
                 ch.timer = 0
     if g.failed:
         # Some states (e.g. con_read_motd) raise before they consume the line.
-        # Drop it, or it would fail again on every loop iteration.
-        if d.command_list and d.command_list[0] is head:
+        # Drop it, or it would fail again on every loop iteration. The length
+        # check matters: CPython shares one object per one-character string,
+        # so an identical next line ("n", "n") would also pass the `is` check.
+        if (
+            d.command_list
+            and len(d.command_list) == queued
+            and d.command_list[0] is head
+        ):
             d.command_list.pop(0)
             d.cmd_ready = bool(d.command_list)
         d.send(APOLOGY)

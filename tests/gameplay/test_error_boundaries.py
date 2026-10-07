@@ -345,3 +345,22 @@ def test_context_lookup_failure_still_runs_the_command(temp_commands, discord, m
     assert "RuntimeError: boom" in post
     assert "player=" not in post and "room=" not in post
     assert "cmd=xboomx " + comm.ARGS_REDACTED in post  # no character: no alias check
+
+
+def test_failed_line_that_was_consumed_keeps_an_identical_next_line(discord, monkeypatch, booted_world):
+    # CPython shares one object per one-character string, so the head-identity
+    # check alone would also drop the second "n".
+    def con_consume_then_raise(self):
+        self.get_command()
+        raise RuntimeError("move broke")
+
+    d = _LiveDesc(make_pc(name="Walker"), "n", state=con_consume_then_raise)
+    d.command_list.append("n")
+    assert d.command_list[0] is d.command_list[1]
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    comm.process_input()
+
+    assert d.command_list == ["n"]
+    assert d.cmd_ready is True
+    assert d.sent == [comm.APOLOGY]
