@@ -77,6 +77,7 @@ def test_compare_single_item_against_worn(booted_world):
     out = run(pc, "compare vest")
 
     assert "aren't wearing anything comparable" not in out.lower(), out
+    assert "itself" not in out.lower(), out  # compared against the worn vest
     assert "look" in out.lower(), out
 
 

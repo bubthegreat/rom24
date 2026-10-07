@@ -421,6 +421,43 @@ def test_old_pfile_with_a_slot_missing_from_inventory_carries_it(
             instance.items[sword.instance_id].extract()
 
 
+@pytest.mark.parametrize("npc", [True, False])
+def test_make_corpse_takes_each_worn_and_carried_item_once(booted_world, discord, npc):
+    room = _room(3005)
+    if npc:
+        victim = spawn_mob(3062, room)
+    else:
+        victim = make_pc(name="Eqcorpser", room_vnum=3005, level=20)
+    worn = [spawn_item(vnum, victim) for vnum in (SWORD, VEST, SHIELD)]
+    worn[1].flags.no_remove = True  # obj_from_char unequips it all the same
+    for item, slot in zip(worn, ("main_hand", "body", "off_hand")):
+        victim.equip(item, to_loc=slot)
+    carried = [spawn_item(3032, victim), spawn_item(RING, victim)]
+    assert {s: i for s, i in victim.equipped.items() if i} == {
+        "main_hand": worn[0].instance_id,
+        "body": worn[1].instance_id,
+        "off_hand": worn[2].instance_id,
+    }
+    try:
+        fight.make_corpse(victim)
+
+        corpse = instance.items[room.items[-1]]
+        assert corpse.item_type in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC)
+        ids = [i.instance_id for i in worn + carried]
+        assert sorted(corpse.inventory) == sorted(ids)
+        assert victim.inventory == []
+        assert not any(victim.equipped.values())
+        for item in worn + carried:
+            assert item.environment is corpse
+        assert discord.drain() == []
+    finally:
+        _gone(victim)
+        if room.items and instance.items[room.items[-1]].item_type in (
+            merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC
+        ):
+            instance.items[room.items[-1]].extract()
+
+
 # --- Items.extract ----------------------------------------------------------------
 
 

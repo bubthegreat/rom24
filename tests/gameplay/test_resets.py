@@ -301,6 +301,26 @@ def test_mob_away_from_home_wanders_home(walker, monkeypatch, discord):
     assert discord.drain() == []
 
 
+def test_geared_e_reset_mob_wanders_home(walker, monkeypatch, discord):
+    """Task 20: the wander-home extract_char frees each worn item once."""
+    mob = walker.mob
+    for vnum, wear in ((merc.OBJ_VNUM_SCHOOL_VEST, merc.WEAR_BODY),
+                       (merc.OBJ_VNUM_SCHOOL_SHIELD, merc.WEAR_SHIELD)):
+        db.g_e_reset(_reset("E", vnum, -1, wear), True, 0, mob)
+    gear = [i for i in mob.equipped.values() if i]
+    assert len(gear) == 2 and sorted(gear) == sorted(mob.inventory)
+    away = _room(603)  # New Ofcol
+    mob.in_room.get(mob)
+    away.put(mob)
+    mob.zone = "Midgaard"
+
+    update.char_update()
+
+    assert mob.instance_id not in instance.npcs
+    assert not any(item_id in instance.items for item_id in gear)
+    assert discord.drain() == []
+
+
 # --- reset counts and world limits (Task 18) ------------------------------------
 #
 # Stock keeps pMobIndex->count / pObjIndex->count: create_mobile/create_object
