@@ -35,10 +35,12 @@ def booted_world():
 
 @pytest.fixture(autouse=True)
 def _isolate_reporting(monkeypatch):
-    """No test may post to a real Discord webhook, even if the shell exports one."""
-    from rom24 import notify
+    """No test may post to a real Discord webhook, even if the shell exports one,
+    and no test inherits another test's circuit-breaker count."""
+    from rom24 import boundary, notify
 
     monkeypatch.delenv(notify.WEBHOOK_ENV, raising=False)
+    monkeypatch.setattr(boundary, "breaker", boundary.CircuitBreaker())
     notify.reset()
     yield
     notify.reset()
