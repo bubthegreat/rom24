@@ -203,3 +203,43 @@ Add the regression tests Wave 1 left untested, with code changes only if a test 
 - load repair of a None `act`/`comm` uses living.py's defaults (PLR_NOSUMMON; COMM_COMBINE | COMM_PROMPT).
 
 Fix the last item (the defaults) in code as well.
+
+---
+
+## New systems (owner-approved designs, `docs/superpowers/specs/2026-10-07-wave2-new-systems-design.md`)
+
+Each of Tasks 11–14 implements one design section EXACTLY as approved (including the owner decisions at the top of the spec), with that section's test plan. The shared groundwork in the spec applies to all of them: SYSTEM_DIR resolved at call time, atomic writes, boot-time loads in stock order, and conftest redirects/resets for SYSTEM_DIR plus module state. Whichever of these tasks runs first adds the SYSTEM_DIR conftest redirect.
+
+### Task 11: Pet persistence (spec §1)
+### Task 12: Notes and boards (spec §2). Depends on Task 1.
+### Task 13: Ban system (spec §3). Depends on Task 15.
+### Task 14: Jukebox and music (spec §4), with `play loud` immortal-only.
+
+---
+
+### Task 15: Reconnect crash and disconnect output flush
+
+**Bug.**
+1. `comm.check_reconnect` logs `d.host`, but no descriptor has `host`. So a link-dead player reconnecting raises AttributeError, and reconnect is broken.
+2. The miniboa deactivate path drops pending output. So messages sent right before a disconnect, such as "You have been denied access.", never reach the client.
+
+**Stock reference.** `comm.c: init_descriptor` (host), `check_reconnect`, `close_socket` (stock flushes `outbuf` with `write_to_descriptor` before closing).
+
+**Fix.** Set `d.host = d.address` in `init_descriptor` (the ban design relies on it). Flush pending output on close/deactivate, as stock does. Check every closing path: quit, deny, wizlock, newlock, password failure, ban.
+
+**Tests:**
+- A link-dead PC reconnects (drive con_get_old_password / check_reconnect with a fake descriptor) without raising, and receives "Reconnecting.".
+- A denied character's descriptor receives the deny message before it closes (the fake socket records the sent bytes).
+
+---
+
+### Task 16: Command-argument bugs (found during Task 1)
+
+Fix each against stock, with a test each (`tests/gameplay/test_command_args.py`):
+1. The title gets two leading spaces (`game_utils.set_title` adds one, and the `Pc.title` setter adds another). Stock stores one.
+2. `do_alias` stores only the second word, not the whole remainder (stock). Listing aliases calls `ch.alias.iteritems()` (Python 2), which crashes.
+3. `substitute_alias` checks `"alias".startswith(argument)` (reversed). Stock is `!str_prefix("alias", argument)`, and stock checks "una", not "unalias".
+4. `do_cast` sets `handler_magic.target_name` to one word. Stock uses the whole remainder. `spell_ventriloquate` reads `ctx.target_type` (an int) instead of the target text.
+5. `do_ofind` with a numeric argument indexes `instances_by_item[arg][argument]`, which is broken.
+6. `do_outfit` with no argument picks the last weapon. Stock picks the weapon skill the character knows best.
+7. `do_mwhere` uses a substring test. Stock uses `is_name`.
