@@ -15,6 +15,7 @@ def do_shutdown(ctx):
     if ch.invis_level < merc.LEVEL_HERO:
         ch.do_echo("Shutdown by %s." % ch.name)
     comm.done = True
+    comm.shutdown_reason = "shutdown by %s" % ch.name
     for d in merc.descriptor_list[:]:
         vch = handler_ch.CH(d)
         if vch:

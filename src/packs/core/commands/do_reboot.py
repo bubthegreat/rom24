@@ -15,6 +15,7 @@ def do_reboot(ctx):
     if ch.invis_level < merc.LEVEL_HERO:
         ch.do_echo("Reboot by %s." % ch.name)
     comm.done = True
+    comm.shutdown_reason = "reboot by %s" % ch.name
     for d in merc.descriptor_list[:]:
         vch = handler_ch.CH(d)
         if vch:

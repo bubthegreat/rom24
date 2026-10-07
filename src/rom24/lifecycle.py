@@ -1,0 +1,65 @@
+"""Server lifecycle notices: boot, shutdown, and recovery from an unclean exit.
+
+A marker file in SYSTEM_DIR is written at boot and removed at clean shutdown.
+If it is still there at the next boot, the previous run crashed or was killed
+(OOM, SIGKILL), and we say so.
+"""
+import json
+import logging
+import os
+import time
+
+from rom24 import notify, settings
+
+logger = logging.getLogger(__name__)
+
+MARKER_NAME = "running.marker"
+SHUTDOWN_FLUSH_SECONDS = 2
+
+
+def marker_path():
+    return os.path.join(settings.SYSTEM_DIR, MARKER_NAME)
+
+
+def on_boot(path, *, port, area_count, boot_seconds, now=time.time):
+    previous = _read_marker(path)
+    if previous is not None:
+        started = previous.get("started") or "at an unknown time"
+        notify.report_lifecycle("crash_recovered", "previous run started %s" % started)
+    marker = {
+        "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now())),
+        "pid": os.getpid(),
+        "version": notify.package_version(),
+    }
+    try:
+        with open(path, "w") as fp:
+            json.dump(marker, fp)
+    except OSError as exc:
+        logger.warning("Could not write run marker %s: %s", path, exc)
+    notify.report_lifecycle(
+        "boot", "port %d, %d areas, boot %.1f s" % (port, area_count, boot_seconds)
+    )
+
+
+def on_shutdown(path, reason):
+    try:
+        os.remove(path)
+    except FileNotFoundError:
+        pass
+    except OSError as exc:
+        logger.warning("Could not remove run marker %s: %s", path, exc)
+    notify.report_lifecycle("shutdown", reason)
+    if not notify.flush(SHUTDOWN_FLUSH_SECONDS):
+        logger.warning("Shutdown notices may not have been delivered.")
+
+
+def _read_marker(path):
+    """The previous run's marker data, {} if unreadable, or None if there is none."""
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path) as fp:
+            data = json.load(fp)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}

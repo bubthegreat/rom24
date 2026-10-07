@@ -15,6 +15,7 @@ from rom24 import handler_ch
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import boundary
+from rom24 import lifecycle
 
 
 done = False
@@ -286,9 +287,18 @@ def game_loop(server):
     logger.info("Beginning server polling.")
     logger.info("Pyom is ready to rock on port %d", server.port)
 
+    lifecycle.on_boot(
+        lifecycle.marker_path(),
+        port=server.port,
+        area_count=len(instance.area_templates),
+        boot_seconds=boot_time - startup_time,
+    )
+
     while not done:
         with boundary.guard("game_loop"):
             server.poll()
             process_input()
             update_handler()
         check_breaker()
+
+    lifecycle.on_shutdown(lifecycle.marker_path(), shutdown_reason or "game loop exited")
