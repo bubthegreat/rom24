@@ -151,6 +151,13 @@ class Room(
                 and self.available_light > 0
             ):
                 self.available_light -= 1
+            # obj_from_room (handler.c): clear ch->on for every bystander
+            # sitting on the object being removed from the room, not just
+            # the object's own .on.
+            for person_id in self.people:
+                person = instance.characters[person_id]
+                if person.on == instance_object.instance_id:
+                    person.on = None
         else:
             raise TypeError(
                 "Unknown instance type trying to be removed from Room %r"

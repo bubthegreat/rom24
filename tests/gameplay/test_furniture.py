@@ -101,6 +101,29 @@ def test_sit_and_bare_rest_use_the_named_object(booted_world, discord):
     assert "rest on" in out
     assert pc.position == merc.POS_RESTING
     assert pc.on == chair.instance_id
+    assert discord.drain() == []
+
+
+def test_extract_occupied_furniture_clears_bystanders_on(booted_world, discord):
+    """Stock obj_from_room (handler.c ~1731-1737) walks every character in
+    the room and clears ch->on for anyone sitting on the object being
+    removed. Room.get() only cleared the departing instance's own .on, never
+    a bystander's, so purging/extracting occupied furniture left a seated
+    PC's ch.on pointing at a deleted id and the next look KeyError'd."""
+    room = _room(merc.ROOM_VNUM_ALTAR)
+    sitter = make_pc(name="Sitter2", room_vnum=merc.ROOM_VNUM_ALTAR)
+    looker = make_pc(name="Looker3", room_vnum=merc.ROOM_VNUM_ALTAR)
+    chair = _furniture(room, "chairF11", merc.SIT_ON)
+
+    run(sitter, "sit chairF11")
+    assert sitter.on == chair.instance_id
+
+    chair.extract()
+
+    assert sitter.on is None
+    out = run(looker, "look")
+    assert "sitting here" in out
+    assert discord.drain() == []
 
 
 def test_stand_clears_on(booted_world, discord):
