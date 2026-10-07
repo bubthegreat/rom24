@@ -59,7 +59,11 @@ def do_sacrifice(ctx):
     ch.silver += silver
     if ch.act.is_set(merc.PLR_AUTOSPLIT):
         # AUTOSPLIT code
-        members = len([gch for gch in ch.in_room.people if gch.is_same_group(ch)])
+        members = 0
+        for gch_id in ch.in_room.people:
+            gch = instance.characters[gch_id]
+            if gch.is_same_group(ch):
+                members += 1
         if members > 1 and silver > 1:
             ch.do_split("%d" % silver)
     handler_game.act("$n sacrifices $p to Mota.", ch, item, None, merc.TO_ROOM)
