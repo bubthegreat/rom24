@@ -17,6 +17,7 @@ from rom24 import handler_game
 from rom24 import handler_ch
 from rom24 import game_utils
 from rom24 import instance
+from rom24 import boundary
 
 
 # Advancement stuff.
@@ -272,86 +273,87 @@ def npc_update():
 
     # Examine all mobs. */
     for npc in list(instance.characters.values()):
-        if not npc.is_npc() or npc.in_room is None or npc.is_affected(merc.AFF_CHARM):
-            continue
-
-        # Random-tick progs fire each update for any mob that registered one.
-        prog_triggers.fire_random(npc)
-
-        if instance.area_templates[npc.in_room.area] and not npc.act.is_set(
-            merc.ACT_UPDATE_ALWAYS
-        ):
-            continue
-
-        # Examine call for special procedure */
-        if npc.spec_fun:
-            if npc.spec_fun(npc):
+        with boundary.guard("npc_update", entity=npc):
+            if not npc.is_npc() or npc.in_room is None or npc.is_affected(merc.AFF_CHARM):
                 continue
 
-        if npc.pShop:  # give him some gold */
-            if (npc.gold * 100 + npc.silver) < npc.wealth:
-                npc.gold += npc.wealth * random.randint(1, 20) // 5000000
-                npc.silver += npc.wealth * random.randint(1, 20) // 50000
+            # Random-tick progs fire each update for any mob that registered one.
+            prog_triggers.fire_random(npc)
 
-        # That's all for sleeping / busy monster, and empty zones */
-        if npc.position != merc.POS_STANDING:
-            continue
+            if instance.area_templates[npc.in_room.area] and not npc.act.is_set(
+                merc.ACT_UPDATE_ALWAYS
+            ):
+                continue
 
-        # Scavenge */
-        if (
-            npc.act.is_set(merc.ACT_SCAVENGER)
-            and npc.in_room.items is not None
-            and random.randint(0, 6) == 0
-        ):
-            top = 1
-            item_best = None
-            for item_id in npc.in_room.items:
-                item = instance.items[item_id]
-                if (
-                    item.take
-                    and npc.can_loot(item)
-                    and item.cost > top
-                    and item.cost > 0
-                ):
-                    item_best = item
-                    top = item.cost
+            # Examine call for special procedure */
+            if npc.spec_fun:
+                if npc.spec_fun(npc):
+                    continue
 
-            if item_best:
-                item_best.from_environment()
-                item_best.to_environment(npc.instance_id)
-                handler_game.act("$n gets $p.", npc, item_best, None, merc.TO_ROOM)
+            if npc.pShop:  # give him some gold */
+                if (npc.gold * 100 + npc.silver) < npc.wealth:
+                    npc.gold += npc.wealth * random.randint(1, 20) // 5000000
+                    npc.silver += npc.wealth * random.randint(1, 20) // 50000
 
-        # Wander */
-        door = random.randint(0, 5)
-        pexit = npc.in_room.exit[door]
+            # That's all for sleeping / busy monster, and empty zones */
+            if npc.position != merc.POS_STANDING:
+                continue
 
-        if (
-            not npc.act.is_set(merc.ACT_SENTINEL)
-            and random.randint(0, 3) == 0
-            and pexit
-            and pexit.to_room
-            and not pexit.exit_info.is_set(merc.EX_CLOSED)
-            and not state_checks.IS_SET(
-                instance.rooms[pexit.to_room].room_flags, merc.ROOM_NO_MOB
-            )
-            and (
-                not npc.act.is_set(merc.ACT_STAY_AREA)
-                or instance.rooms[pexit.to_room].area == npc.in_room.area
-            )
-            and (
-                not npc.act.is_set(merc.ACT_OUTDOORS)
-                or not state_checks.IS_SET(
-                    instance.rooms[pexit.to_room].room_flags, merc.ROOM_INDOORS
+            # Scavenge */
+            if (
+                npc.act.is_set(merc.ACT_SCAVENGER)
+                and npc.in_room.items is not None
+                and random.randint(0, 6) == 0
+            ):
+                top = 1
+                item_best = None
+                for item_id in npc.in_room.items:
+                    item = instance.items[item_id]
+                    if (
+                        item.take
+                        and npc.can_loot(item)
+                        and item.cost > top
+                        and item.cost > 0
+                    ):
+                        item_best = item
+                        top = item.cost
+
+                if item_best:
+                    item_best.from_environment()
+                    item_best.to_environment(npc.instance_id)
+                    handler_game.act("$n gets $p.", npc, item_best, None, merc.TO_ROOM)
+
+            # Wander */
+            door = random.randint(0, 5)
+            pexit = npc.in_room.exit[door]
+
+            if (
+                not npc.act.is_set(merc.ACT_SENTINEL)
+                and random.randint(0, 3) == 0
+                and pexit
+                and pexit.to_room
+                and not pexit.exit_info.is_set(merc.EX_CLOSED)
+                and not state_checks.IS_SET(
+                    instance.rooms[pexit.to_room].room_flags, merc.ROOM_NO_MOB
                 )
-            )
-            and (
-                not npc.act.is_set(merc.ACT_INDOORS)
-                or state_checks.IS_SET(
-                    instance.rooms[pexit.to_room].room_flags, merc.ROOM_INDOORS
+                and (
+                    not npc.act.is_set(merc.ACT_STAY_AREA)
+                    or instance.rooms[pexit.to_room].area == npc.in_room.area
                 )
-            )
-        ):
-            handler_ch.move_char(npc, door, False)
+                and (
+                    not npc.act.is_set(merc.ACT_OUTDOORS)
+                    or not state_checks.IS_SET(
+                        instance.rooms[pexit.to_room].room_flags, merc.ROOM_INDOORS
+                    )
+                )
+                and (
+                    not npc.act.is_set(merc.ACT_INDOORS)
+                    or state_checks.IS_SET(
+                        instance.rooms[pexit.to_room].room_flags, merc.ROOM_INDOORS
+                    )
+                )
+            ):
+                handler_ch.move_char(npc, door, False)
 
 
 #
@@ -459,170 +461,171 @@ def char_update():
     ch_quit = []
     id_list = [instance_id for instance_id in instance.characters.keys()]
     for character_id in id_list:
-        ch = instance.characters[character_id]
-        if ch.timer > 30:
-            ch_quit.append(ch)
+        with boundary.guard("char_update", entity=instance.characters.get(character_id)):
+            ch = instance.characters[character_id]
+            if ch.timer > 30:
+                ch_quit.append(ch)
 
-        if ch.position >= merc.POS_STUNNED:
-            # check to see if we need to go home */
-            if (
-                ch.is_npc()
-                and ch.zone
-                and ch.zone != instance.area_templates[ch.zone]
-                and not ch.desc
-                and not ch.fighting
-                and not ch.is_affected(merc.AFF_CHARM)
-                and random.randint(1, 99) < 5
-            ):
-                handler_game.act("$n wanders on home.", ch, None, None, merc.TO_ROOM)
-                ch.extract(True)
-                id_list.remove(character_id)
-                continue
-
-        if ch.hit < ch.max_hit:
-            ch.hit += hit_gain(ch)
-        else:
-            ch.hit = ch.max_hit
-
-        if ch.mana < ch.max_mana:
-            ch.mana += mana_gain(ch)
-        else:
-            ch.mana = ch.max_mana
-
-        if ch.move < ch.max_move:
-            ch.move += move_gain(ch)
-        else:
-            ch.move = ch.max_move
-
-        if ch.position == merc.POS_STUNNED:
-            fight.update_pos(ch)
-
-        if not ch.is_npc() and ch.level < merc.LEVEL_IMMORTAL:
-            item = ch.get_eq("light")
-            if item and item.item_type == merc.ITEM_LIGHT and item.value[2] > 0:
-                item.value[2] -= 1
-                if item.value[2] == 0 and ch.in_room is not None:
-                    ch.in_room.available_light -= 1
-                    handler_game.act("$p goes out.", ch, item, None, merc.TO_ROOM)
-                    handler_game.act(
-                        "$p flickers and goes out.", ch, item, None, merc.TO_CHAR
-                    )
-                    item.extract()
-                elif item.value[2] <= 5 and ch.in_room:
-                    handler_game.act("$p flickers.", ch, item, None, merc.TO_CHAR)
-
-            if ch.is_immortal():
-                ch.timer = 0
-            ch.timer += 1
-            if ch.timer >= 12:
-                if not ch.was_in_room and ch.in_room:
-                    ch.was_in_room = ch.in_room
-                    if ch.fighting:
-                        fight.stop_fighting(ch, True)
-                    handler_game.act(
-                        "$n disappears into the void.", ch, None, None, merc.TO_ROOM
-                    )
-                    ch.send("You disappear into the void.\n")
-                    if ch.level > 1:
-                        ch.save()
-                    limbo_id = instance.instances_by_room[merc.ROOM_VNUM_LIMBO][0]
-                    limbo = instance.rooms[limbo_id]
-                    ch.in_room.get(ch)
-                    limbo.put(ch)
-
-            gain_condition(ch, merc.COND_DRUNK, -1)
-            gain_condition(ch, merc.COND_FULL, -4 if ch.size > merc.SIZE_MEDIUM else -2)
-            gain_condition(ch, merc.COND_THIRST, -1)
-            gain_condition(
-                ch, merc.COND_HUNGER, -2 if ch.size > merc.SIZE_MEDIUM else -1
-            )
-
-        for paf in ch.affected[:]:
-            if paf.duration > 0:
-                paf.duration -= 1
-                if random.randint(0, 4) == 0 and paf.level > 0:
-                    paf.level -= 1  # spell strength fades with time */
-            elif paf.duration < 0:
-                pass
-            else:
-                # multiple affects. don't send the spelldown msg
-                multi = [
-                    a
-                    for a in ch.affected
-                    if a.type == paf.type and a is not paf and a.duration > 0
-                ]
-                if not multi and paf.type and const.skill_table[paf.type].msg_off:
-                    ch.send(const.skill_table[paf.type].msg_off + "\n")
-
-                ch.affect_remove(paf)
-                #
-                # * Careful with the damages here,
-                # *   MUST NOT refer to ch after damage taken,
-                # *   as it may be lethal damage (on NPC).
-                # */
-
-        if state_checks.is_affected(ch, "plague") and ch:
-            if ch.in_room is None:
-                continue
-
-            handler_game.act(
-                "$n writhes in agony as plague sores erupt from $s skin.",
-                ch,
-                None,
-                None,
-                merc.TO_ROOM,
-            )
-            ch.send("You writhe in agony from the plague.\n")
-            af = [a for a in ch.affected if af.type == "plague"][:1]
-            if not af:
-                ch.affected_by.rem_bit(merc.AFF_PLAGUE)
-                continue
-            if af.level == 1:
-                continue
-            plague = handler_game.AFFECT_DATA()
-            plague.where = merc.TO_AFFECTS
-            plague.type = "plague"
-            plague.level = af.level - 1
-            plague.duration = random.randint(1, 2 * plague.level)
-            plague.location = merc.APPLY_STR
-            plague.modifier = -5
-            plague.bitvector = merc.AFF_PLAGUE
-
-            for vch_id in ch.in_room.people[:]:
-                vch = instance.characters[vch_id]
+            if ch.position >= merc.POS_STUNNED:
+                # check to see if we need to go home */
                 if (
-                    not handler_magic.saves_spell(
-                        plague.level - 2, vch, merc.DAM_DISEASE
-                    )
-                    and not vch.is_immmortal()
-                    and not vch.is_affected(merc.AFF_PLAGUE)
-                    and random.randint(0, 4) == 0
+                    ch.is_npc()
+                    and ch.zone
+                    and ch.zone != instance.area_templates[ch.zone]
+                    and not ch.desc
+                    and not ch.fighting
+                    and not ch.is_affected(merc.AFF_CHARM)
+                    and random.randint(1, 99) < 5
                 ):
-                    vch.send("You feel hot and feverish.\n")
-                    handler_game.act(
-                        "$n shivers and looks very ill.", vch, None, None, merc.TO_ROOM
-                    )
-                    vch.affect_join(plague)
-            dam = min(ch.level, af.level // 5 + 1)
-            ch.mana -= dam
-            ch.move -= dam
-            fight.damage(ch, ch, dam, "plague", merc.DAM_DISEASE, False)
-        elif (
-            ch.is_affected(merc.AFF_POISON) and ch and not ch.is_affected(merc.AFF_SLOW)
-        ):
-            poison = state_checks.affect_find(ch.affected, "poison")
-            if poison:
+                    handler_game.act("$n wanders on home.", ch, None, None, merc.TO_ROOM)
+                    ch.extract(True)
+                    id_list.remove(character_id)
+                    continue
+
+            if ch.hit < ch.max_hit:
+                ch.hit += hit_gain(ch)
+            else:
+                ch.hit = ch.max_hit
+
+            if ch.mana < ch.max_mana:
+                ch.mana += mana_gain(ch)
+            else:
+                ch.mana = ch.max_mana
+
+            if ch.move < ch.max_move:
+                ch.move += move_gain(ch)
+            else:
+                ch.move = ch.max_move
+
+            if ch.position == merc.POS_STUNNED:
+                fight.update_pos(ch)
+
+            if not ch.is_npc() and ch.level < merc.LEVEL_IMMORTAL:
+                item = ch.get_eq("light")
+                if item and item.item_type == merc.ITEM_LIGHT and item.value[2] > 0:
+                    item.value[2] -= 1
+                    if item.value[2] == 0 and ch.in_room is not None:
+                        ch.in_room.available_light -= 1
+                        handler_game.act("$p goes out.", ch, item, None, merc.TO_ROOM)
+                        handler_game.act(
+                            "$p flickers and goes out.", ch, item, None, merc.TO_CHAR
+                        )
+                        item.extract()
+                    elif item.value[2] <= 5 and ch.in_room:
+                        handler_game.act("$p flickers.", ch, item, None, merc.TO_CHAR)
+
+                if ch.is_immortal():
+                    ch.timer = 0
+                ch.timer += 1
+                if ch.timer >= 12:
+                    if not ch.was_in_room and ch.in_room:
+                        ch.was_in_room = ch.in_room
+                        if ch.fighting:
+                            fight.stop_fighting(ch, True)
+                        handler_game.act(
+                            "$n disappears into the void.", ch, None, None, merc.TO_ROOM
+                        )
+                        ch.send("You disappear into the void.\n")
+                        if ch.level > 1:
+                            ch.save()
+                        limbo_id = instance.instances_by_room[merc.ROOM_VNUM_LIMBO][0]
+                        limbo = instance.rooms[limbo_id]
+                        ch.in_room.get(ch)
+                        limbo.put(ch)
+
+                gain_condition(ch, merc.COND_DRUNK, -1)
+                gain_condition(ch, merc.COND_FULL, -4 if ch.size > merc.SIZE_MEDIUM else -2)
+                gain_condition(ch, merc.COND_THIRST, -1)
+                gain_condition(
+                    ch, merc.COND_HUNGER, -2 if ch.size > merc.SIZE_MEDIUM else -1
+                )
+
+            for paf in ch.affected[:]:
+                if paf.duration > 0:
+                    paf.duration -= 1
+                    if random.randint(0, 4) == 0 and paf.level > 0:
+                        paf.level -= 1  # spell strength fades with time */
+                elif paf.duration < 0:
+                    pass
+                else:
+                    # multiple affects. don't send the spelldown msg
+                    multi = [
+                        a
+                        for a in ch.affected
+                        if a.type == paf.type and a is not paf and a.duration > 0
+                    ]
+                    if not multi and paf.type and const.skill_table[paf.type].msg_off:
+                        ch.send(const.skill_table[paf.type].msg_off + "\n")
+
+                    ch.affect_remove(paf)
+                    #
+                    # * Careful with the damages here,
+                    # *   MUST NOT refer to ch after damage taken,
+                    # *   as it may be lethal damage (on NPC).
+                    # */
+
+            if state_checks.is_affected(ch, "plague") and ch:
+                if ch.in_room is None:
+                    continue
+
                 handler_game.act(
-                    "$n shivers and suffers.", ch, None, None, merc.TO_ROOM
+                    "$n writhes in agony as plague sores erupt from $s skin.",
+                    ch,
+                    None,
+                    None,
+                    merc.TO_ROOM,
                 )
-                ch.send("You shiver and suffer.\n")
-                fight.damage(
-                    ch, ch, poison.level // 10 + 1, "poison", merc.DAM_POISON, False
-                )
-        elif ch.position == merc.POS_INCAP and random.randint(0, 1) == 0:
-            fight.damage(ch, ch, 1, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
-        elif ch.position == merc.POS_MORTAL:
-            fight.damage(ch, ch, 1, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
+                ch.send("You writhe in agony from the plague.\n")
+                af = [a for a in ch.affected if af.type == "plague"][:1]
+                if not af:
+                    ch.affected_by.rem_bit(merc.AFF_PLAGUE)
+                    continue
+                if af.level == 1:
+                    continue
+                plague = handler_game.AFFECT_DATA()
+                plague.where = merc.TO_AFFECTS
+                plague.type = "plague"
+                plague.level = af.level - 1
+                plague.duration = random.randint(1, 2 * plague.level)
+                plague.location = merc.APPLY_STR
+                plague.modifier = -5
+                plague.bitvector = merc.AFF_PLAGUE
+
+                for vch_id in ch.in_room.people[:]:
+                    vch = instance.characters[vch_id]
+                    if (
+                        not handler_magic.saves_spell(
+                            plague.level - 2, vch, merc.DAM_DISEASE
+                        )
+                        and not vch.is_immmortal()
+                        and not vch.is_affected(merc.AFF_PLAGUE)
+                        and random.randint(0, 4) == 0
+                    ):
+                        vch.send("You feel hot and feverish.\n")
+                        handler_game.act(
+                            "$n shivers and looks very ill.", vch, None, None, merc.TO_ROOM
+                        )
+                        vch.affect_join(plague)
+                dam = min(ch.level, af.level // 5 + 1)
+                ch.mana -= dam
+                ch.move -= dam
+                fight.damage(ch, ch, dam, "plague", merc.DAM_DISEASE, False)
+            elif (
+                ch.is_affected(merc.AFF_POISON) and ch and not ch.is_affected(merc.AFF_SLOW)
+            ):
+                poison = state_checks.affect_find(ch.affected, "poison")
+                if poison:
+                    handler_game.act(
+                        "$n shivers and suffers.", ch, None, None, merc.TO_ROOM
+                    )
+                    ch.send("You shiver and suffer.\n")
+                    fight.damage(
+                        ch, ch, poison.level // 10 + 1, "poison", merc.DAM_POISON, False
+                    )
+            elif ch.position == merc.POS_INCAP and random.randint(0, 1) == 0:
+                fight.damage(ch, ch, 1, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
+            elif ch.position == merc.POS_MORTAL:
+                fight.damage(ch, ch, 1, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
 
     #
     # * Autosave and autoquit.
@@ -630,9 +633,11 @@ def char_update():
     # */
     for ch in instance.characters.values():
         if not ch.is_npc() and ch.desc and save_number == 28:
-            ch.save()
+            with boundary.guard("autosave", entity=ch):
+                ch.save()
     for ch in ch_quit[:]:
-        ch.do_quit("")
+        with boundary.guard("autoquit", entity=ch):
+            ch.do_quit("")
 
     #
     # Update all items.
@@ -780,53 +785,54 @@ def item_update():
 # */
 def aggr_update():
     for wch in instance.characters.values():
-        if (
-            wch.is_npc()
-            or wch.level >= merc.LEVEL_IMMORTAL
-            or wch.in_room is None
-            or wch.in_area.empty
-        ):
-            continue
-
-        for ch_id in wch.in_room.people[:]:
-            ch = instance.characters[ch_id]
+        with boundary.guard("aggr_update", entity=wch):
             if (
-                not ch.is_npc()
-                or not ch.act.is_set(merc.ACT_AGGRESSIVE)
-                or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_SAFE)
-                or ch.is_affected(merc.AFF_CALM)
-                or ch.fighting is not None
-                or ch.is_affected(merc.AFF_CHARM)
-                or not ch.is_awake()
-                or (ch.act.is_set(merc.ACT_WIMPY) and wch.is_awake())
-                or not ch.can_see(wch)
-                or random.randint(0, 1) == 0
+                wch.is_npc()
+                or wch.level >= merc.LEVEL_IMMORTAL
+                or wch.in_room is None
+                or wch.in_area.empty
             ):
                 continue
 
-            #
-            # * Ok we have a 'wch' player character and a 'ch' npc aggressor.
-            # * Now make the aggressor fight a RANDOM pc victim in the room,
-            # *   giving each 'vch' an equal chance of selection.
-            count = 0
-            victim = None
-            for vch_id in wch.in_room.people[:]:
-                vch = instance.characters[vch_id]
+            for ch_id in wch.in_room.people[:]:
+                ch = instance.characters[ch_id]
                 if (
-                    not vch.is_npc()
-                    and vch.level < merc.LEVEL_IMMORTAL
-                    and ch.level >= vch.level - 5
-                    and (not ch.act.is_set(merc.ACT_WIMPY) or not vch.is_awake())
-                    and ch.can_see(vch)
+                    not ch.is_npc()
+                    or not ch.act.is_set(merc.ACT_AGGRESSIVE)
+                    or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_SAFE)
+                    or ch.is_affected(merc.AFF_CALM)
+                    or ch.fighting is not None
+                    or ch.is_affected(merc.AFF_CHARM)
+                    or not ch.is_awake()
+                    or (ch.act.is_set(merc.ACT_WIMPY) and wch.is_awake())
+                    or not ch.can_see(wch)
+                    or random.randint(0, 1) == 0
                 ):
-                    if random.randint(0, count) == 0:
-                        victim = vch
-                    count += 1
+                    continue
 
-            if not victim:
-                continue
+                #
+                # * Ok we have a 'wch' player character and a 'ch' npc aggressor.
+                # * Now make the aggressor fight a RANDOM pc victim in the room,
+                # *   giving each 'vch' an equal chance of selection.
+                count = 0
+                victim = None
+                for vch_id in wch.in_room.people[:]:
+                    vch = instance.characters[vch_id]
+                    if (
+                        not vch.is_npc()
+                        and vch.level < merc.LEVEL_IMMORTAL
+                        and ch.level >= vch.level - 5
+                        and (not ch.act.is_set(merc.ACT_WIMPY) or not vch.is_awake())
+                        and ch.can_see(vch)
+                    ):
+                        if random.randint(0, count) == 0:
+                            victim = vch
+                        count += 1
 
-            fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
+                if not victim:
+                    continue
+
+                fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
 
 
 def instance_number_save():
@@ -882,23 +888,32 @@ def update_handler():
 
         if pulse_area <= 0:
             pulse_area = merc.PULSE_AREA
-            db.area_update()
-            instance_number_save()  # Piggyback on area updates to save the instance number.
+            with boundary.guard("area_update"):
+                db.area_update()
+            with boundary.guard("instance_number_save"):
+                instance_number_save()  # Piggyback on area updates to save the instance number.
 
         if pulse_npc <= 0:
             pulse_npc = merc.PULSE_MOBILE
-            npc_update()
+            with boundary.guard("npc_update"):
+                npc_update()
         if pulse_violence <= 0:
-            hotfix.poll_files()
+            with boundary.guard("poll_files"):
+                hotfix.poll_files()
             pulse_violence = merc.PULSE_VIOLENCE
-            fight.violence_update()
+            with boundary.guard("violence_update"):
+                fight.violence_update()
         if pulse_point <= 0:
-            handler_game.wiznet("TICK!", None, None, merc.WIZ_TICKS, 0, 0)
             pulse_point = merc.PULSE_TICK
+            with boundary.guard("wiznet_tick"):
+                handler_game.wiznet("TICK!", None, None, merc.WIZ_TICKS, 0, 0)
             # weather_update  ( )
-            char_update()
-            item_update()
-        aggr_update()
+            with boundary.guard("char_update"):
+                char_update()
+            with boundary.guard("item_update"):
+                item_update()
+        with boundary.guard("aggr_update"):
+            aggr_update()
 
 
 def get_precise_time():

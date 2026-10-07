@@ -107,3 +107,65 @@ def test_check_breaker_does_nothing_when_healthy(monkeypatch):
     comm.check_breaker()
     assert comm.done is False
     assert comm.shutdown_reason is None
+
+
+from helpers import spawn_mob, _room
+from rom24 import fight, hotfix, instance, update
+
+
+@pytest.fixture
+def one_pulse(monkeypatch):
+    """Arrange for update_handler to run exactly one pulse with npc + violence due."""
+    monkeypatch.setattr(update, "previous_pulse", update.get_precise_time() - merc.MILLISECONDS_PER_PULSE - 1)
+    monkeypatch.setattr(update, "pulse_area", 999)
+    monkeypatch.setattr(update, "pulse_npc", 1)
+    monkeypatch.setattr(update, "pulse_violence", 1)
+    monkeypatch.setattr(update, "pulse_point", 999)
+    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
+    monkeypatch.setattr(update, "aggr_update", lambda: None)
+
+
+def test_failing_subsystem_does_not_stop_the_next(one_pulse, discord, monkeypatch):
+    calls = []
+
+    def broken_npc_update():
+        raise RuntimeError("npc tick broke")
+
+    monkeypatch.setattr(update, "npc_update", broken_npc_update)
+    monkeypatch.setattr(fight, "violence_update", lambda: calls.append("violence"))
+
+    update.update_handler()
+
+    assert calls == ["violence"]
+    [post] = discord.drain()
+    assert "RuntimeError: npc tick broke" in post
+    assert "subsystem=npc_update" in post
+
+
+def test_raising_spec_fun_does_not_stop_other_mobs(booted_world, discord, monkeypatch):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    broken = spawn_mob(3068, room)
+    healthy = spawn_mob(3068, room)
+    ran = []
+
+    def spec_boom(mob):
+        raise RuntimeError("spec_fun broke")
+
+    def spec_ok(mob):
+        ran.append(mob)
+        return True  # "handled": npc_update skips the rest of this mob's tick
+
+    for mob, fn in ((broken, spec_boom), (healthy, spec_ok)):
+        mob.spec_fun = fn
+        mob.act.set_bit(merc.ACT_UPDATE_ALWAYS)
+    # Only these two mobs tick, in this order: broken first.
+    monkeypatch.setattr(
+        instance, "characters", {broken.instance_id: broken, healthy.instance_id: healthy}
+    )
+
+    update.npc_update()
+
+    assert ran == [healthy]
+    [post] = discord.drain()
+    assert "subsystem=npc_update" in post
+    assert "entity=" in post

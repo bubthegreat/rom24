@@ -17,6 +17,7 @@ from rom24 import skills
 from rom24 import state_checks
 from rom24 import settings
 from rom24 import instance
+from rom24 import boundary
 
 
 # Control the fights going on.
@@ -26,20 +27,21 @@ def violence_update():
     for character in ch_list:
         ch = instance.characters.get(character, None)
         if ch:
-            if not ch.fighting or not ch.in_room:
-                continue
-            victim = ch.fighting
-            if ch.is_awake() and ch.in_room == victim.in_room:
-                multi_hit(ch, victim, TYPE_UNDEFINED)
-            else:
-                stop_fighting(ch, False)
-            if not ch.fighting:
-                continue
-            victim = ch.fighting
-            #
-            # * Fun for the whole family!
-            # */
-            check_assist(ch, victim)
+            with boundary.guard("violence_update", entity=ch):
+                if not ch.fighting or not ch.in_room:
+                    continue
+                victim = ch.fighting
+                if ch.is_awake() and ch.in_room == victim.in_room:
+                    multi_hit(ch, victim, TYPE_UNDEFINED)
+                else:
+                    stop_fighting(ch, False)
+                if not ch.fighting:
+                    continue
+                victim = ch.fighting
+                #
+                # * Fun for the whole family!
+                # */
+                check_assist(ch, victim)
     ch_list = None
     return
 
