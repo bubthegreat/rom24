@@ -308,3 +308,28 @@ After Task 1 every affect type and spell `dt` is a name string. These places sti
 - A two-person group splits XP by level share.
 - A member 6 levels above the leader still gets XP (no filter).
 - A player gains a level only after earning the stock `exp_per_level` amount.
+
+---
+
+### Task 18: Reset counts, world limits, and reset-loop parity (found during Task 13)
+
+**Bug.**
+1. Per-template `count` (`pMobIndex->count` / `pObjIndex->count` in stock) is never maintained, so it stays 0. As a result:
+   - M resets never enforce the world limit (`arg2`). A mob that wanders out of its reset room is duplicated on the next reset.
+   - The G/E `count < limit` and P `count >= limit` checks are always "under limit".
+
+   Stock increments the count in create_mobile/create_object and decrements it in extract_char/extract_obj. The port keeps `instance.instances_by_npc[vnum]` / `instances_by_item[vnum]`. Either maintain `count` the way stock does, or derive it from those lists. Pick one source of truth and use it in every reset check.
+2. `db.p_reset`: the fill loop adds one item even when the container already holds `arg4` items. Stock uses `while (count < arg4)`.
+3. `db.d_reset` never sets `last = True` (stock does).
+4. `db.g_e_reset`: E resets ignore `arg3`, the stock wear location (`equip_char(mob, obj, pReset->arg3)`), and `replace=True` can unequip an existing item.
+5. `db.g_e_reset`: the shop olevel loop for pills, potions and scrolls uses values as indexes. It is unreachable today because every template is new_format; make it correct, or remove it with a comment citing new_format.
+6. Port-wide: `number_percent()` is `random.randint(1, 99)`. Stock returns 1..100.
+
+**Stock reference.** `db.c: reset_room` (all branches), `create_mobile`, `create_object`; `handler.c: extract_char`, `extract_obj`; `db.c: number_percent`.
+
+**Tests** (`tests/gameplay/test_resets.py`, append):
+- After one reset of a room with an M reset of world limit 1, moving the mob out and resetting again does NOT create a second one.
+- Extracting the mob and resetting creates exactly one.
+- A P reset into a container already holding `arg4` items adds none.
+- An E reset equips into the `arg3` wear location.
+- `number_percent()` can return 100 (pin `random.randint`, or check the call bounds).
