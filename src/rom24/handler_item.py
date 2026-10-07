@@ -444,8 +444,11 @@ class Items(
             print("BUG: Affect_remove_object: no affect.")
             return
 
-        if self.in_living is not None and self.equipped_to:
-            instance.characters[self.in_living].affect_modify(paf, False)
+        # stock: obj->carried_by != NULL && obj->wear_loc != -1. in_living
+        # is the wearer object itself, not an id.
+        wearer = self.in_living if self.equipped_to else None
+        if wearer is not None:
+            wearer.affect_modify(paf, False)
 
         where = paf.where
         vector = paf.bitvector
@@ -463,8 +466,8 @@ class Items(
             return
         self.affected.remove(paf)
         del paf
-        if self.in_living is not None and self.equipped_to:
-            instance.characters[self.in_living].affect_check(where, vector)
+        if wearer is not None:
+            wearer.affect_check(where, vector)
         return
 
     # Extract an obj from the world.
