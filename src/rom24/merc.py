@@ -595,6 +595,11 @@ dir_name = ["north", "east", "south", "west", "up", "down"]
 rev_dir = [2, 3, 0, 1, 5, 4]
 movement_loss = [1, 2, 2, 3, 4, 6, 4, 1, 6, 10, 6]
 
+# Static Mobile VNUMs and mob groups (gangland), used by spec_troll/ogre_member
+MOB_VNUM_PATROLMAN = 2106
+GROUP_VNUM_TROLLS = 2100
+GROUP_VNUM_OGRES = 2101
+
 # Static Room VNUMs
 ROOM_VNUM_LIMBO = 2
 ROOM_VNUM_CHAT = 1200

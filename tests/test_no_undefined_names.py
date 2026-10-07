@@ -16,10 +16,16 @@ TARGET_DIRS = [
     "src/packs/core/commands",
     "src/packs/core/spells",
 ]
+# Engine modules whose code only runs on game ticks (mob specials, regen,
+# plague, weather), so a NameError there stays hidden until a mob acts.
+TARGET_FILES = [
+    "src/rom24/special.py",
+    "src/rom24/update.py",
+]
 
 
 def _pack_files():
-    files = []
+    files = [os.path.join(ROOT, f) for f in TARGET_FILES]
     for d in TARGET_DIRS:
         files.extend(glob.glob(os.path.join(ROOT, d, "*.py")))
     return sorted(f for f in files if not os.path.basename(f).startswith("__"))

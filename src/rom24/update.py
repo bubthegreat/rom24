@@ -309,7 +309,7 @@ def npc_update():
                 for item_id in npc.in_room.items:
                     item = instance.items[item_id]
                     if (
-                        item.take
+                        item.flags.take
                         and npc.can_loot(item)
                         and item.cost > top
                         and item.cost > 0
@@ -318,8 +318,8 @@ def npc_update():
                         top = item.cost
 
                 if item_best:
-                    item_best.from_environment()
-                    item_best.to_environment(npc.instance_id)
+                    npc.in_room.get(item_best)
+                    npc.put(item_best)
                     handler_game.act("$n gets $p.", npc, item_best, None, merc.TO_ROOM)
 
             # Wander */
@@ -416,7 +416,7 @@ def weather_update():
             buf += "The clouds disappear.\n"
             handler_game.weather_info.sky = merc.SKY_CLOUDLESS
     elif handler_game.weather_info.sky == merc.SKY_RAINING:
-        if handler_game.weather_info.mmhg < 970 and number_bits(2) == 0:
+        if handler_game.weather_info.mmhg < 970 and random.getrandbits(2) == 0:
             buf += "Lightning flashes in the sky.\n"
             handler_game.weather_info.sky = merc.SKY_LIGHTNING
         if handler_game.weather_info.mmhg > 1030 or (
@@ -577,7 +577,7 @@ def char_update():
                     merc.TO_ROOM,
                 )
                 ch.send("You writhe in agony from the plague.\n")
-                af = [a for a in ch.affected if af.type == "plague"][:1]
+                af = next((a for a in ch.affected if a.type == "plague"), None)
                 if not af:
                     ch.affected_by.rem_bit(merc.AFF_PLAGUE)
                     continue
@@ -598,7 +598,7 @@ def char_update():
                         not handler_magic.saves_spell(
                             plague.level - 2, vch, merc.DAM_DISEASE
                         )
-                        and not vch.is_immmortal()
+                        and not vch.is_immortal()
                         and not vch.is_affected(merc.AFF_PLAGUE)
                         and random.randint(0, 4) == 0
                     ):
@@ -735,7 +735,7 @@ def item_update():
                 if not (
                     item.in_item
                     and instance.items[item.in_item].vnum == merc.OBJ_VNUM_PIT
-                    and not item.take
+                    and not item.flags.take
                 ):
                     handler_game.act(
                         message, item.in_room.people[:1], item, None, merc.TO_ROOM

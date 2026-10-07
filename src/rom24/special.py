@@ -7,6 +7,7 @@ from rom24 import handler_ch
 from rom24 import const
 from rom24 import fight
 from rom24 import handler_game
+from rom24 import instance
 from rom24 import merc
 from rom24 import state_checks
 
@@ -20,6 +21,7 @@ def spec_troll_member(ch):
         or ch.fighting is not None
     ):
         return False
+    victim = None
     count = 0
     # find an ogre to beat up */
     for vch_id in ch.in_room.people[:]:
@@ -27,11 +29,11 @@ def spec_troll_member(ch):
         if not vch.is_npc() or ch == vch:
             continue
 
-        if vch.vnum == MOB_VNUM_PATROLMAN:
+        if vch.vnum == merc.MOB_VNUM_PATROLMAN:
             return False
 
         if (
-            vch.group == GROUP_VNUM_OGRES
+            vch.group == merc.GROUP_VNUM_OGRES
             and ch.level > vch.level - 2
             and not fight.is_safe(ch, vch)
         ):
@@ -75,11 +77,11 @@ def spec_ogre_member(ch):
         if not vch.is_npc() or ch == vch:
             continue
 
-        if vch.vnum == MOB_VNUM_PATROLMAN:
+        if vch.vnum == merc.MOB_VNUM_PATROLMAN:
             return False
 
         if (
-            vch.group == GROUP_VNUM_TROLLS
+            vch.group == merc.GROUP_VNUM_TROLLS
             and ch.level > vch.level - 2
             and not fight.is_safe(ch, vch)
         ):
@@ -115,6 +117,7 @@ def spec_patrolman(ch):
     ):
         return False
     victim = None
+    count = 0
     # look for a fight in the room */
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
@@ -128,34 +131,24 @@ def spec_patrolman(ch):
 
     if victim is None or (victim.is_npc() and victim.spec_fun == ch.spec_fun):
         return False
-    neck = ch.get_eq("neck")
-    collar = ch.get_eq("collar")
-    if (neck and neck.vnum == merc.OBJ_VNUM_WHISTLE) or (
-        collar and collar.vnum == merc.OBJ_VNUM_WHISTLE
-    ):
+    whistle = next(
+        (
+            worn
+            for worn in (ch.get_eq("neck"), ch.get_eq("collar"))
+            if worn and worn.vnum == merc.OBJ_VNUM_WHISTLE
+        ),
+        None,
+    )
+    if whistle:
+        handler_game.act("You blow down hard on $p.", ch, whistle, None, merc.TO_CHAR)
         handler_game.act(
-            "You blow down hard on $p.",
-            ch,
-            instance.items[neck.instance_id],
-            None,
-            merc.TO_CHAR,
-        )
-        handler_game.act(
-            "$n blows on $p, ***WHEEEEEEEEEEEET***",
-            ch,
-            instance.items[neck.instance_id],
-            None,
-            merc.TO_ROOM,
+            "$n blows on $p, ***WHEEEEEEEEEEEET***", ch, whistle, None, merc.TO_ROOM
         )
 
         for vch in instance.characters.values():
             if vch.in_room is None:
                 continue
-            if (
-                vch.in_room != ch.in_room
-                and instance.area_templates[instance.rooms[vch.in_room].area]
-                == instance.area_templates[instance.room_templates[ch.in_room].area]
-            ):
+            if vch.in_room != ch.in_room and vch.in_room.area == ch.in_room.area:
                 vch.send("You hear a shrill whistling sound.\n")
 
     messages = [
@@ -243,7 +236,7 @@ def dragon(ch, spell_name):
         return False
     if spell_name not in const.skill_table:
         return False
-    const.skill_table[spell_name].spell_fun(sn, ch.level, ch, victim, merc.TARGET_CHAR)
+    const.skill_table[spell_name].spell_fun(spell_name, ch.level, ch, victim, merc.TARGET_CHAR)
     return True
 
 
@@ -285,7 +278,7 @@ def spec_breath_gas(ch):
 
     if "gas breath" not in const.skill_table:
         return False
-    const.skill_table["gas breath"].spell_fun(sn, ch.level, ch, None, merc.TARGET_CHAR)
+    const.skill_table["gas breath"].spell_fun("gas breath", ch.level, ch, None, merc.TARGET_CHAR)
     return True
 
 
@@ -297,7 +290,7 @@ def spec_cast_adept(ch):
     if not ch.is_awake():
         return False
     victim = None
-    for vch_id in instance.rooms[ch.in_room].people[:]:
+    for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
         if (
             vch != ch
@@ -421,7 +414,7 @@ def spec_cast_cleric(ch):
 
     if spell not in const.skill_table:
         return False
-    const.skill_table[spell].spell_fun(sn, ch.level, ch, victim, merc.TARGET_CHAR)
+    const.skill_table[spell].spell_fun(spell, ch.level, ch, victim, merc.TARGET_CHAR)
     return True
 
 
@@ -442,7 +435,7 @@ def spec_cast_judge(ch):
     spell = "high explosive"
     if spell not in const.skill_table:
         return False
-    const.skill_table[spell].spell_fun(sn, ch.level, ch, victim, merc.TARGET_CHAR)
+    const.skill_table[spell].spell_fun(spell, ch.level, ch, victim, merc.TARGET_CHAR)
     return True
 
 
@@ -497,7 +490,7 @@ def spec_cast_mage(ch):
 
     if spell not in const.skill_table:
         return False
-    const.skill_table[spell].spell_fun(sn, ch.level, ch, victim, merc.TARGET_CHAR)
+    const.skill_table[spell].spell_fun(spell, ch.level, ch, victim, merc.TARGET_CHAR)
     return True
 
 
@@ -551,7 +544,7 @@ def spec_cast_undead(ch):
             break
     if spell not in const.skill_table:
         return False
-    const.skill_table[spell].spell_fun(sn, ch.level, ch, victim, merc.TARGET_CHAR)
+    const.skill_table[spell].spell_fun(spell, ch.level, ch, victim, merc.TARGET_CHAR)
     return True
 
 
@@ -586,7 +579,7 @@ def spec_fido(ch):
     if not ch.is_awake():
         return False
 
-    for corpse_id in ch.in_room.inventory[:]:
+    for corpse_id in ch.in_room.items:
         corpse = instance.items[corpse_id]
         if corpse.item_type != merc.ITEM_CORPSE_NPC:
             continue
@@ -645,7 +638,7 @@ def spec_janitor(ch):
     if not ch.is_awake():
         return False
 
-    for trash_id in ch.in_room.inventory[:]:
+    for trash_id in ch.in_room.items:
         trash = instance.items[trash_id]
         if not trash.flags.take or not ch.can_loot(trash):
             continue
@@ -736,7 +729,7 @@ def spec_mayor(ch):
     elif path[pos] == "O":
         # do_function(ch, &do_unlock, "gate" ) */
         ch.do_open("gate")
-    elif "C":
+    elif path[pos] == "C":
         ch.do_close("gate")
         # do_function(ch, &do_lock, "gate" ) */
     elif path[pos] == ".":
