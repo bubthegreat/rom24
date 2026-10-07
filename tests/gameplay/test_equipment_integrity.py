@@ -92,6 +92,39 @@ def test_quit_with_gear_succeeds_and_saves_the_gear(booted_world, player_dir, di
     assert discord.drain() == []
 
 
+def test_quitting_player_with_a_pet_extracts_the_pet(booted_world, player_dir, discord):
+    pc = make_pc(name="Eqpetowner", room_vnum=3001, level=20)
+    pet = spawn_mob(3062, pc.in_room)  # a fido
+    pet.act.set_bit(merc.ACT_PET)
+    pet.affected_by.set_bit(merc.AFF_CHARM)
+    handler_ch.add_follower(pet, pc)
+    pet.leader = pc.instance_id
+    pc.pet = pet.instance_id
+
+    run(pc, "quit")
+
+    assert pet.instance_id not in instance.characters
+    assert pet.instance_id not in _room(3001).people
+    assert discord.drain() == []
+
+
+def test_nuke_pets_resolves_the_pet_id(booted_world, discord):
+    pc = make_pc(name="Eqnuker", room_vnum=3001, level=20)
+    pet = spawn_mob(3062, pc.in_room)
+    pet.act.set_bit(merc.ACT_PET)
+    handler_ch.add_follower(pet, pc)
+    pc.pet = pet.instance_id
+    try:
+        handler_ch.nuke_pets(pc)
+
+        assert pc.pet is None
+        assert pet.instance_id not in instance.characters
+        assert discord.drain() == []
+    finally:
+        _gone(pet)
+        _gone(pc)
+
+
 # --- one inventory entry per worn item -------------------------------------------
 
 
@@ -219,3 +252,21 @@ def test_old_pfile_with_a_duplicate_loads_without_it(booted_world, player_dir, d
         assert discord.drain() == []
     finally:
         _gone(loaded)
+
+
+# --- Items.extract ----------------------------------------------------------------
+
+
+def test_extracting_a_container_with_no_environment_extracts_its_contents(booted_world, discord):
+    bag = object_creator.create_item(instance.item_templates[3032], 0)
+    assert bag.environment is None
+    inner = spawn_item(3032, bag)
+    nested = spawn_item(SWORD, inner)
+    loose = spawn_item(SWORD, bag)
+
+    bag.extract()
+
+    for item in (bag, inner, nested, loose):
+        assert item.instance_id not in instance.items
+        assert item.instance_id not in instance.instances_by_item.get(item.vnum, [])
+    assert discord.drain() == []

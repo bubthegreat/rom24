@@ -675,12 +675,12 @@ class Living(
         if not self.in_room:
             logger.warn("Character being extracted is not in a room.")
 
-        # nuke_pets(ch)
+        from rom24 import handler_ch
+
+        handler_ch.nuke_pets(self)
         self.pet = None  # just in case
 
         if fPull:
-            from rom24 import handler_ch
-
             handler_ch.die_follower(self)
         fight.stop_fighting(self, True)
 

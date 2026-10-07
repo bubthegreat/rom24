@@ -456,19 +456,20 @@ class Items(
     # Extract an obj from the world.
     def extract(self):
         # Stock extract_obj: leave wherever it is (a wearer unequips it on
-        # the way out).
+        # the way out), then extract the contents whether or not it was
+        # anywhere.
         if self.environment:
             self.environment.get(self)
-            for item_id in self.inventory[:]:
-                if self.instance_id not in instance.items:
-                    logger.error(
-                        "Extract_obj: obj %d not found in obj_instance dict."
-                        % self.instance_id
-                    )
-                    return
-                tmp = instance.items[item_id]
-                self.get(tmp)
-                tmp.extract()
+        for item_id in self.inventory[:]:
+            if self.instance_id not in instance.items:
+                logger.error(
+                    "Extract_obj: obj %d not found in obj_instance dict."
+                    % self.instance_id
+                )
+                return
+            tmp = instance.items[item_id]
+            self.get(tmp)
+            tmp.extract()
         self.instance_destructor()
 
     # Return the number of players "on" an object.

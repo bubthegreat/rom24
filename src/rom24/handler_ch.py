@@ -155,17 +155,13 @@ def add_follower(ch, master):
 
 # nukes charmed monsters and pets */
 def nuke_pets(ch):
-    if ch.pet:
-        stop_follower(ch.pet)
-        if instance.characters[ch.pet].in_room:
-            handler_game.act(
-                "$N slowly fades away.",
-                ch,
-                None,
-                instance.characters[ch.pet],
-                merc.TO_NOTVICT,
-            )
-        instance.characters[ch.pet].extract(True)
+    # ch.pet is an instance id; stop_follower clears it, so resolve it first.
+    pet = instance.characters.get(ch.pet) if ch.pet else None
+    if pet:
+        stop_follower(pet)
+        if pet.in_room:
+            handler_game.act("$N slowly fades away.", ch, None, pet, merc.TO_NOTVICT)
+        pet.extract(True)
     ch.pet = None
     return
 
