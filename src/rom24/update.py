@@ -280,9 +280,8 @@ def npc_update():
             # Random-tick progs fire each update for any mob that registered one.
             prog_triggers.fire_random(npc)
 
-            if instance.area_templates[npc.in_room.area] and not npc.act.is_set(
-                merc.ACT_UPDATE_ALWAYS
-            ):
+            # Mobs in areas with no players stay idle (ROM: area->empty).
+            if npc.in_area.empty and not npc.act.is_set(merc.ACT_UPDATE_ALWAYS):
                 continue
 
             # Examine call for special procedure */
