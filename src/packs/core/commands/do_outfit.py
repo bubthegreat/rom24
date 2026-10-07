@@ -43,7 +43,7 @@ def do_outfit(ctx):
     if not item:
         vnum = merc.OBJ_VNUM_SCHOOL_SWORD  # just in case!
         for k, weapon in const.weapon_table.items():
-            if argument in weapon.gsn:
+            if argument.lower() in weapon.gsn:
                 vnum = weapon.vnum
         item = object_creator.create_item(instance.item_templates[vnum], 0)
         ch.put(item)

@@ -12,7 +12,7 @@ from rom24 import api
 def do_exits(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    fAuto = argument == "auto"
+    fAuto = argument.lower() == "auto"
     buf = ""
     if not ch.check_blind():
         return

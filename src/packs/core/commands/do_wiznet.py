@@ -21,17 +21,17 @@ def do_wiznet(ctx):
             ch.wiznet = state_checks.SET_BIT(ch.wiznet, merc.WIZ_ON)
         return
 
-    if "on".startswith(argument):
+    if "on".startswith(argument.lower()):
         ch.send("Welcome to Wiznet!\n")
         ch.wiznet = state_checks.SET_BIT(ch.wiznet, merc.WIZ_ON)
         return
-    if "off".startswith(argument):
+    if "off".startswith(argument.lower()):
         ch.send("Signing off of Wiznet.\n")
         ch.wiznet = state_checks.REMOVE_BIT(ch.wiznet, merc.WIZ_ON)
         return
     buf = ""
     # show wiznet status
-    if "status".startswith(argument):
+    if "status".startswith(argument.lower()):
         if not state_checks.IS_SET(ch.wiznet, merc.WIZ_ON):
             buf += "off "
         for name, flag in const.wiznet_table.items():
@@ -39,7 +39,7 @@ def do_wiznet(ctx):
                 buf += name + " "
             ch.send("Wiznet status:\n%s\n" % buf)
             return
-    if "show".startswith(argument):
+    if "show".startswith(argument.lower()):
         # list of all wiznet options
         buf = ""
         for name, flag in const.wiznet_table.items():

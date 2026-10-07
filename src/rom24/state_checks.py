@@ -27,9 +27,11 @@ def name_lookup(pdict, arg, key="name"):
 
 
 def prefix_lookup(pdict, arg):
+    # Stock lookups use str_prefix, which ignores case.
     if not arg:
         return None
-    results = [v for k, v in pdict.items() if k.startswith(arg)]
+    arg = arg.lower()
+    results = [v for k, v in pdict.items() if k.lower().startswith(arg)]
     if results:
         return results[0]
     return None

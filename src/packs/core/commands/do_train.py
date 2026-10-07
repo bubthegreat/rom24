@@ -28,6 +28,8 @@ def do_train(ctx):
     if not argument:
         ch.send("You have %d training sessions.\n" % ch.train)
         argument = "foo"
+    # Stock compares the stat name with str_cmp, which ignores case.
+    argument = argument.lower()
     cost = 1
     if argument == "str":
         if ch.guild.attr_prime == merc.STAT_STR:

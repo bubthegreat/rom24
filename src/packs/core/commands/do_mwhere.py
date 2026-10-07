@@ -45,7 +45,7 @@ def do_mwhere(ctx):
         return
     found = False
     for victim in instance.characters.values():
-        if victim.in_room and argument in victim.name:
+        if victim.in_room and argument.lower() in victim.name.lower():
             found = True
             count += 1
             ch.send(
