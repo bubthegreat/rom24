@@ -211,3 +211,25 @@ def test_one_spec_fun_shared_by_many_mobs_does_not_halt(booted_world, monkeypatc
     assert boundary.breaker.tripped is False
     comm.check_breaker()
     assert comm.done is False
+
+
+def test_prompt_failure_still_sends_output(discord, monkeypatch):
+    ch = make_pc(name="Prompty")
+    d = _LiveDesc(ch, "unused")
+    d.send_buffer = "You see a fountain.\n"
+    flushed = []
+    d.miniboa_send = lambda: flushed.append(True)
+
+    def broken_prompt(ch):
+        raise RuntimeError("prompt broke")
+
+    monkeypatch.setattr(comm, "bust_a_prompt", broken_prompt)
+
+    comm.process_output(d)
+
+    assert flushed == [True]
+    [post] = discord.drain()
+    assert "RuntimeError: prompt broke" in post
+    assert "subsystem=output" in post
+    assert "player=Prompty" in post
+    assert boundary.breaker.tripped is False and len(boundary.breaker._times) == 0

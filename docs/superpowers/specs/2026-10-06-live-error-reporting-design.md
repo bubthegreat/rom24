@@ -92,8 +92,8 @@ constants.
 
 Only failures that are not contained count toward the breaker. The subsystem
 boundaries in `update_handler` and the `game_loop` boundary record to it. The
-command boundary and the entity boundaries
-(`npc_update`, `char_update`, `autosave`, `autoquit`, `aggr_update`,
+command boundary, the prompt/output boundary (`comm.process_output`), and the
+entity boundaries (`npc_update`, `char_update`, `autosave`, `autoquit`, `aggr_update`,
 `violence_update`) do not record to it (`trips=False`). Otherwise one player
 pasting 60 copies of a failing command, a stuck login state, or one broken
 spec_fun shared by 21 mobs would halt the server for everyone, which breaks

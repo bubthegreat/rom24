@@ -305,8 +305,8 @@ class TelnetClient(object):
         """
         if len(self.send_buffer):
             try:
-                # convert to ansi before sending
-                sent = self.sock.send(bytes(self.send_buffer, "cp1252"))
+                # convert to ansi before sending; "?" for characters cp1252 lacks
+                sent = self.sock.send(bytes(self.send_buffer, "cp1252", "replace"))
             except socket.error as err:
                 logger.error("SEND error '{}' from {}".format(err, self.addrport()))
                 self.active = False
@@ -321,8 +321,8 @@ class TelnetClient(object):
         Called by TelnetServer when recv data is ready.
         """
         try:
-            # Encode recieved bytes in ansi
-            data = str(self.sock.recv(2048), "cp1252")
+            # Encode recieved bytes in ansi; U+FFFD for bytes cp1252 lacks (e.g. 0x81)
+            data = str(self.sock.recv(2048), "cp1252", "replace")
         except socket.error as err:
             logger.error(
                 "RECIEVE socket error '{}' from {}".format(err, self.addrport())

@@ -17,10 +17,11 @@ Which guards trip the breaker:
   ``update.update_handler`` and the ``game_loop`` guard. A failure there skips
   work for every player, so a burst of them means a hot loop.
 - ``trips=False``: guards that contain a failure to one player or one entity -
-  the per-player command guard and the per-entity guards (npc_update,
-  char_update, autosave, autoquit, aggr_update, violence_update). These must
-  not count, or one player spamming a broken command, or one broken spec_fun
-  shared by many mobs, would halt the live server for everyone.
+  the per-player command and output (prompt) guards in ``comm``, and the
+  per-entity guards (npc_update, char_update, autosave, autoquit, aggr_update,
+  violence_update). These must not count, or one player spamming a broken
+  command, or one broken spec_fun shared by many mobs, would halt the live
+  server for everyone.
 """
 import collections
 import logging

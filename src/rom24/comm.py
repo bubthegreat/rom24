@@ -72,37 +72,39 @@ def is_connected(self, state):
 
 def process_output(self):
     ch = handler_ch.CH(self)
-    if ch and self.is_connected(nanny.con_playing) and self.send_buffer:
-        # /* battle prompt */
-        if ch.fighting:
-            victim = ch.fighting
-            if victim and ch.can_see(victim):
-                if victim.max_hit > 0:
-                    percent = victim.hit * 100 / victim.max_hit
-                else:
-                    percent = -1
-                if percent >= 100:
-                    wound = "is in excellent condition."
-                elif percent >= 90:
-                    wound = "has a few scratches."
-                elif percent >= 75:
-                    wound = "has some small wounds and bruises."
-                elif percent >= 50:
-                    wound = "has quite a few wounds."
-                elif percent >= 30:
-                    wound = "has some big nasty wounds and scratches."
-                elif percent >= 15:
-                    wound = "looks pretty hurt."
-                elif percent >= 0:
-                    wound = "is in awful condition."
-                else:
-                    wound = "is bleeding to death."
-                wound = "%s %s \n" % (state_checks.PERS(victim, ch), wound)
-                wound = wound.capitalize()
-                ch.send(wound)
-        if not ch.comm.is_set(merc.COMM_COMPACT):
-            self.send("\n")
-        bust_a_prompt(ch)
+    # A broken prompt reaches only this player; their queued output still goes out.
+    with boundary.guard("output", ch=ch, trips=False):
+        if ch and self.is_connected(nanny.con_playing) and self.send_buffer:
+            # /* battle prompt */
+            if ch.fighting:
+                victim = ch.fighting
+                if victim and ch.can_see(victim):
+                    if victim.max_hit > 0:
+                        percent = victim.hit * 100 / victim.max_hit
+                    else:
+                        percent = -1
+                    if percent >= 100:
+                        wound = "is in excellent condition."
+                    elif percent >= 90:
+                        wound = "has a few scratches."
+                    elif percent >= 75:
+                        wound = "has some small wounds and bruises."
+                    elif percent >= 50:
+                        wound = "has quite a few wounds."
+                    elif percent >= 30:
+                        wound = "has some big nasty wounds and scratches."
+                    elif percent >= 15:
+                        wound = "looks pretty hurt."
+                    elif percent >= 0:
+                        wound = "is in awful condition."
+                    else:
+                        wound = "is bleeding to death."
+                    wound = "%s %s \n" % (state_checks.PERS(victim, ch), wound)
+                    wound = wound.capitalize()
+                    ch.send(wound)
+            if not ch.comm.is_set(merc.COMM_COMPACT):
+                self.send("\n")
+            bust_a_prompt(ch)
     self.miniboa_send()
 
 
