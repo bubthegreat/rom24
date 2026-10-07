@@ -1,15 +1,26 @@
 """Error boundaries: contain one failure to the player, subsystem, or entity that caused it.
 
 Use ``guard`` around one unit of work. If the block raises, the exception is
-logged, reported through ``notify``, counted by the circuit breaker, and
-swallowed, so the caller moves on to the next unit:
+logged, reported through ``notify``, counted by the circuit breaker (unless
+``trips=False``), and swallowed, so the caller moves on to the next unit:
 
     for npc in npcs:
-        with boundary.guard("npc_update", entity=npc):
+        with boundary.guard("npc_update", entity=npc, trips=False):
             ...  # `continue` still works in here
 
 The game loop halts only when ``breaker`` trips: more than HALT_ERRORS errors
 inside HALT_WINDOW seconds, which means a hot loop.
+
+Which guards trip the breaker:
+
+- ``trips=True`` (the default): the subsystem guards in
+  ``update.update_handler`` and the ``game_loop`` guard. A failure there skips
+  work for every player, so a burst of them means a hot loop.
+- ``trips=False``: guards that contain a failure to one player or one entity -
+  the per-player command guard and the per-entity guards (npc_update,
+  char_update, autosave, autoquit, aggr_update, violence_update). These must
+  not count, or one player spamming a broken command, or one broken spec_fun
+  shared by many mobs, would halt the live server for everyone.
 """
 import collections
 import logging
@@ -65,8 +76,9 @@ def describe(entity):
 class guard:
     """Context manager that reports and swallows any Exception raised in its block."""
 
-    def __init__(self, subsystem, *, ch=None, cmd=None, room=None, entity=None):
+    def __init__(self, subsystem, *, ch=None, cmd=None, room=None, entity=None, trips=True):
         self.subsystem = subsystem
+        self.trips = trips  # False: the failure is contained; do not count it toward a halt
         self.ch = ch
         self.cmd = cmd
         self.room = room
@@ -94,5 +106,6 @@ class guard:
             )
         except Exception:  # noqa: BLE001 - reporting must never take the game down
             logger.warning("Could not report exception from %s.", self.subsystem, exc_info=True)
-        breaker.record()
+        if self.trips:
+            breaker.record()
         return True

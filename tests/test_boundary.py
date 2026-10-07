@@ -62,6 +62,23 @@ def test_guard_records_into_the_breaker():
     assert len(boundary.breaker._times) == 1
 
 
+def test_guard_with_trips_false_reports_but_does_not_record(discord):
+    # One player's or one entity's failure must never count toward a halt.
+    with boundary.guard("command", trips=False) as g:
+        raise RuntimeError("one player's bug")
+    assert g.failed is True
+    [post] = discord.drain()
+    assert "RuntimeError: one player's bug" in post
+    assert len(boundary.breaker._times) == 0
+
+
+def test_game_loop_failures_trip_the_breaker():
+    for _ in range(boundary.HALT_ERRORS + 1):
+        with boundary.guard("game_loop"):
+            raise RuntimeError("hot loop")
+    assert boundary.breaker.tripped is True
+
+
 def test_breaker_trips_on_more_than_limit_inside_window():
     clock = _Clock()
     b = boundary.CircuitBreaker(limit=50, window=10.0, clock=clock)

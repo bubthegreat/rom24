@@ -54,8 +54,16 @@ def guarded(fn, *args, context=None, **kwargs):
 
 `context` is a dict of report fields (`ch`, `cmd`, `room`, `subsystem`). On an
 exception, `guarded` calls `notify.report_exception(exc, **context)`, records
-the error with the circuit breaker, and returns `False`. Callers that need to
-react (the command boundary sends the apology) check the return value.
+the error with the circuit breaker (unless the boundary contains the failure
+to one player or one entity; see **Circuit breaker**), and returns `False`.
+Callers that need to react (the command boundary sends the apology) check the
+return value.
+
+> **Amended 2026-10-06 after final review.** The helper shipped as the context
+> manager `boundary.guard(subsystem, *, ch, cmd, room, entity, trips=True)`
+> (`g.failed` replaces the `False` return value). It takes a keyword-only
+> `trips` flag. With `trips=False` it still logs, reports, and swallows the
+> exception, but it does not record it with the circuit breaker.
 
 **Command boundary (`comm.process_input`).** Each descriptor's
 `d.connected()` call runs inside its own boundary. On an exception:
@@ -81,6 +89,20 @@ That pattern means a hot loop, where restarting is correct. On trip it sets
 `comm.done = True` and `comm.shutdown_reason = "halt: >50 errors in 10 s"`, so
 the post-loop `shutdown` event (§3) carries the reason. Thresholds are module
 constants.
+
+Only failures that are not contained count toward the breaker. The subsystem
+boundaries in `update_handler` and the `game_loop` boundary record to it. The
+command boundary and the entity boundaries
+(`npc_update`, `char_update`, `autosave`, `autoquit`, `aggr_update`,
+`violence_update`) do not record to it (`trips=False`). Otherwise one player
+pasting 60 copies of a failing command, a stuck login state, or one broken
+spec_fun shared by 21 mobs would halt the server for everyone, which breaks
+both Goals: "One failure affects only the player or entity that caused it" and
+"The server halts only on a real hot loop".
+
+> **Amended 2026-10-06 after final review.** The original text counted every
+> boundary toward the breaker. The final review found that contained failures
+> could then halt the live server, so contained boundaries no longer count.
 
 ## §2 Discord notifier (`src/rom24/notify.py`)
 

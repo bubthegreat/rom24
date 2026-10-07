@@ -27,7 +27,7 @@ def violence_update():
     for character in ch_list:
         ch = instance.characters.get(character, None)
         if ch:
-            with boundary.guard("violence_update", entity=ch):
+            with boundary.guard("violence_update", entity=ch, trips=False):
                 if not ch.fighting or not ch.in_room:
                     continue
                 victim = ch.fighting

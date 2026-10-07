@@ -273,7 +273,7 @@ def npc_update():
 
     # Examine all mobs. */
     for npc in list(instance.characters.values()):
-        with boundary.guard("npc_update", entity=npc):
+        with boundary.guard("npc_update", entity=npc, trips=False):
             if not npc.is_npc() or npc.in_room is None or npc.is_affected(merc.AFF_CHARM):
                 continue
 
@@ -461,7 +461,9 @@ def char_update():
     ch_quit = []
     id_list = [instance_id for instance_id in instance.characters.keys()]
     for character_id in id_list:
-        with boundary.guard("char_update", entity=instance.characters.get(character_id)):
+        with boundary.guard(
+            "char_update", entity=instance.characters.get(character_id), trips=False
+        ):
             ch = instance.characters[character_id]
             if ch.timer > 30:
                 ch_quit.append(ch)
@@ -633,10 +635,10 @@ def char_update():
     # */
     for ch in instance.characters.values():
         if not ch.is_npc() and ch.desc and save_number == 28:
-            with boundary.guard("autosave", entity=ch):
+            with boundary.guard("autosave", entity=ch, trips=False):
                 ch.save()
     for ch in ch_quit[:]:
-        with boundary.guard("autoquit", entity=ch):
+        with boundary.guard("autoquit", entity=ch, trips=False):
             ch.do_quit("")
 
     #
@@ -785,7 +787,7 @@ def item_update():
 # */
 def aggr_update():
     for wch in instance.characters.values():
-        with boundary.guard("aggr_update", entity=wch):
+        with boundary.guard("aggr_update", entity=wch, trips=False):
             if (
                 wch.is_npc()
                 or wch.level >= merc.LEVEL_IMMORTAL

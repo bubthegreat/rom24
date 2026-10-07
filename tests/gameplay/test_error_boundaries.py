@@ -169,3 +169,45 @@ def test_raising_spec_fun_does_not_stop_other_mobs(booted_world, discord, monkey
     [post] = discord.drain()
     assert "subsystem=npc_update" in post
     assert "entity=" in post
+
+
+def test_one_player_spamming_a_failing_command_does_not_halt(temp_commands, monkeypatch):
+    monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(comm, "shutdown_reason", None)
+    d = _LiveDesc(make_pc(name="Spammer"), "unused")
+    # Distinct string objects, as the socket produces them (see F3's identity check).
+    d.command_list = ["xboomx %d" % i for i in range(60)]
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    for _ in range(60):
+        comm.process_input()
+
+    assert d.sent == [comm.APOLOGY] * 60
+    assert boundary.breaker.tripped is False
+    comm.check_breaker()
+    assert comm.done is False
+
+
+def test_one_spec_fun_shared_by_many_mobs_does_not_halt(booted_world, monkeypatch):
+    monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(comm, "shutdown_reason", None)
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    mobs = [spawn_mob(3068, room) for _ in range(21)]
+    failures = []
+
+    def spec_boom(mob):
+        failures.append(mob)
+        raise RuntimeError("shared spec_fun broke")
+
+    for mob in mobs:
+        mob.spec_fun = spec_boom
+        mob.act.set_bit(merc.ACT_UPDATE_ALWAYS)
+    monkeypatch.setattr(instance, "characters", {mob.instance_id: mob for mob in mobs})
+
+    for _ in range(3):
+        update.npc_update()
+
+    assert len(failures) == 63  # more than HALT_ERRORS, all contained per mob
+    assert boundary.breaker.tripped is False
+    comm.check_breaker()
+    assert comm.done is False

@@ -40,7 +40,7 @@ def _process_descriptor(d):
         room = ch.in_room.vnum if ch and ch.in_room else None
     else:
         cmd, room = LOGIN_REDACTED, None  # never post login input (passwords)
-    with boundary.guard("command", ch=ch, cmd=cmd, room=room) as g:
+    with boundary.guard("command", ch=ch, cmd=cmd, room=room, trips=False) as g:
         d.connected()
         if d.is_connected(nanny.con_playing):
             ch = handler_ch.CH(d)
