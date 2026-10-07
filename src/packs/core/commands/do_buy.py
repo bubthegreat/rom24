@@ -39,9 +39,11 @@ def do_buy(ctx):
             ch.send("Sorry, you can't buy that here.\n")
             return
         old_environment = ch._environment
-        ch.environment = pRoomIndexNext.instance_id
-        pet = ch.get_char_room(arg)
-        ch.environment = old_environment
+        try:
+            ch.environment = pRoomIndexNext.instance_id
+            pet = ch.get_char_room(arg)
+        finally:
+            ch.environment = old_environment
 
         if not pet or not state_checks.IS_SET(pet.act, merc.ACT_PET):
             ch.send("Sorry, you can't buy that here.\n")
@@ -68,7 +70,7 @@ def do_buy(ctx):
         pet = object_creator.create_mobile(instance.npc_templates[pet.vnum])
         pet.act.set_bit(merc.ACT_PET)
         pet.affected_by.set_bit(merc.AFF_CHARM)
-        pet.comm = merc.COMM_NOTELL | merc.COMM_NOSHOUT | merc.COMM_NOCHANNELS
+        pet.comm.set_bit(merc.COMM_NOTELL | merc.COMM_NOSHOUT | merc.COMM_NOCHANNELS)
 
         argument, arg = game_utils.read_word(argument)
         if arg:

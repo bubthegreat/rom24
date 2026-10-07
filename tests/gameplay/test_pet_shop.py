@@ -12,6 +12,8 @@ Also covers the controller-ruling fix for stock do_list's item counter: a
 shop with two items sharing (vnum, short_descr) used to crash on
 ``items[k][1] += 1`` because the dict stored a tuple (immutable).
 """
+import pytest
+
 from helpers import make_pc, spawn_item, run
 from rom24 import merc, instance, shop_utils
 
@@ -71,6 +73,43 @@ def test_cannot_buy_a_second_pet(booted_world, discord):
     assert discord.drain() == [], "second buy crashed instead of being refused"
     assert "already own a pet" in out.lower(), "second pet was not refused: %r" % out
     assert pc.pet == first_pet, "the original pet was replaced"
+
+
+def test_buy_pet_sets_comm_bits_not_a_plain_int(booted_world, discord):
+    """``pet.comm = int_or_flags`` used to overwrite the Bit() wrapper with a
+    plain int, so later ``pet.comm.is_set(...)`` calls (do_tell, etc.) would
+    crash. Stock SET_BIT(pet->comm, ...)."""
+    pc = make_pc(name="Petcommer", room_vnum=PET_SHOP_ROOM, level=5)
+    pc.gold = 10
+    pc.silver = 0
+
+    run(pc, "buy kitten")
+
+    assert discord.drain() == []
+    pet = instance.characters[pc.pet]
+    assert pet.comm.is_set(merc.COMM_NOTELL), "pet.comm lost COMM_NOTELL"
+    assert pet.comm.is_set(merc.COMM_NOSHOUT), "pet.comm lost COMM_NOSHOUT"
+    assert pet.comm.is_set(merc.COMM_NOCHANNELS), "pet.comm lost COMM_NOCHANNELS"
+
+
+def test_buy_pet_restores_buyer_room_even_if_lookup_raises(booted_world):
+    """The buyer's environment is swapped to the kennel to look up the pet
+    and must be restored even if the lookup raises, so the buyer is never
+    left pointing at the kennel."""
+    pc = make_pc(name="Petunlucky", room_vnum=PET_SHOP_ROOM, level=5)
+    pc.gold = 10
+    pc.silver = 0
+    before_room = pc.in_room.instance_id
+
+    def boom(arg):
+        raise RuntimeError("boom")
+
+    pc.get_char_room = boom
+
+    with pytest.raises(RuntimeError):
+        run(pc, "buy kitten")
+
+    assert pc.in_room.instance_id == before_room, "buyer was left pointing at the kennel"
 
 
 def test_list_with_duplicate_items_does_not_crash(booted_world, discord):

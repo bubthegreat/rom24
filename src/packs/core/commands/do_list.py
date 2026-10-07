@@ -58,8 +58,13 @@ def do_list(ctx):
                 and cost > 0
                 and (not arg or arg in item.name.lower())
             ):
-                if item.inventory:
-                    items[(item.vnum, item.short_descr)] = (item.vnum, -1)
+                if item.flags.shop_inventory:
+                    # Unlimited stock: stock lists each one on its own line,
+                    # never merged with another item's count. Key on the
+                    # instance so it cannot collide with the counted-item
+                    # bucket below, and keep the actual item (not its vnum)
+                    # so rendering below works.
+                    items[("inventory", item.instance_id)] = (item, -1)
                 else:
                     k = (item.vnum, item.short_descr)
                     if k not in items:
