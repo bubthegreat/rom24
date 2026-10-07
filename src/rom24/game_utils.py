@@ -84,13 +84,14 @@ def old_read_word(pstr, lower=True):
 def read_word(pstr, to_lower=True):
     """Split the first word off `pstr` and return (remainder, word).
 
-    Like stock one_argument, only the returned word is lowercased (when
-    `to_lower` is set). The remainder keeps its case.
+    Like stock one_argument: only the returned word is lowercased (when
+    `to_lower` is set), and the spaces after the word are skipped. The
+    remainder otherwise keeps its case and text.
     """
     if not pstr:
         return "", ""
 
-    def case(word):
+    def _cased(word):
         return word.lower() if to_lower else word
 
     start = None
@@ -105,7 +106,7 @@ def read_word(pstr, to_lower=True):
                 end = quote
             else:
                 end = len(pstr)
-            return pstr[end + 1 :], case(pstr[start:end])
+            return pstr[end + 1 :].lstrip(), _cased(pstr[start:end])
         elif c == '"' and start is None:
             start = i + 1
             quote = pstr.find('"', i + 1)
@@ -113,7 +114,7 @@ def read_word(pstr, to_lower=True):
                 end = quote
             else:
                 end = len(pstr)
-            return pstr[end + 1 :], case(pstr[start:end])
+            return pstr[end + 1 :].lstrip(), _cased(pstr[start:end])
         elif c.isspace():
             if start is not None:
                 end = i
@@ -124,7 +125,7 @@ def read_word(pstr, to_lower=True):
 
     if not end:
         end = len(pstr)
-    return pstr[end:], case(pstr[start:end])
+    return pstr[end:].lstrip(), _cased(pstr[start:end])
 
 
 def read_int(pstr):

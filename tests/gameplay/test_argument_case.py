@@ -1,27 +1,31 @@
 """Argument case: read_word lowercases only the word it returns.
 
-Stock interp.c one_argument copies the first word through LOWER() and returns
-the rest of the argument untouched. The port's game_utils.read_word lowercased
-the whole input before splitting, so the remainder came back lowercased too.
-Every command that prints its argument (say, tell, emote, title, ...) lost
-the player's capitals.
+Stock interp.c one_argument copies the first word through LOWER(), skips the
+spaces after it, and returns the rest of the argument untouched. The port's
+game_utils.read_word lowercased the whole input before splitting, so the
+remainder came back lowercased too. Every command that prints its argument
+(say, tell, emote, title, ...) lost the player's capitals.
 """
+import hashlib
 import random
 
 from helpers import make_pc, spawn_item, spawn_mob, run
-from rom24 import game_utils, handler_game
+from rom24 import game_utils, handler_game, merc, settings
 
 
 def test_read_word_lowercases_only_the_word():
-    rest, word = game_utils.read_word("TELL Bob Hi There")
-    assert word == "tell"
-    assert rest.strip() == "Bob Hi There"
+    assert game_utils.read_word("TELL Bob Hi There") == ("Bob Hi There", "tell")
 
 
 def test_read_word_lowercases_a_quoted_word_and_keeps_the_rest():
-    rest, word = game_utils.read_word("'Magic Missile' Cityguard")
-    assert word == "magic missile"
-    assert rest.strip() == "Cityguard"
+    assert game_utils.read_word("'Magic Missile' Cityguard") == ("Cityguard", "magic missile")
+
+
+def test_read_word_skips_the_spaces_after_the_word():
+    """Stock one_argument skips whitespace after the word; trailing text is kept."""
+    assert game_utils.read_word("  hi   There ") == ("There ", "hi")
+    assert game_utils.read_word('"Two Words"   rest') == ("rest", "two words")
+    assert game_utils.read_word("last   ") == ("", "last")
 
 
 def test_say_keeps_case(booted_world, discord):
@@ -97,10 +101,9 @@ def test_alias_expansion_keeps_mixed_case(booted_world, discord):
     pc.alias = {"gr": "say Good Morning"}
     start = len(pc.captured)
     handler_game.substitute_alias(_AliasDesc(pc), "gr Everyone")
-    # Collapse whitespace: substitute_alias's spacing is a separate issue
-    # (see the task 1 report); this test is about case.
-    out = " ".join("".join(pc.captured[start:]).split())
-    assert "You say 'Good Morning Everyone'" in out, out
+    # Stock: alias_sub + " " + one_argument's remainder -> one space.
+    out = "".join(pc.captured[start:])
+    assert "You say 'Good Morning Everyone'\n" in out, out
     assert discord.drain() == []
 
 
@@ -177,4 +180,40 @@ def test_outfit_mixed_case_weapon(booted_world, discord):
     wielded = pc.slots.main_hand
     assert wielded is not None
     assert wielded.vnum == const.weapon_table["dagger"].vnum, wielded.vnum
+    assert discord.drain() == []
+
+
+# --- Callers fed the remainder's leading space ------------------------------
+
+
+def test_oset_numeric_value(booted_world, discord):
+    imm = make_pc(name="CaseOsetter", level=merc.MAX_LEVEL)
+    widget = spawn_item(3022, imm)
+    widget.name = "caseosetwidget"
+    run(imm, "oset caseosetwidget level 7")
+    assert widget.level == 7, widget.level
+    assert discord.drain() == []
+
+
+def test_clone_object_by_name(booted_world, discord):
+    imm = make_pc(name="CaseCloner", level=merc.MAX_LEVEL)
+    widget = spawn_item(3022, imm)
+    widget.name = "caseclonewidget"
+    out = run(imm, "clone object caseclonewidget")
+    assert "You clone" in out, out
+    assert discord.drain() == []
+
+
+def _pwd_hash(text):
+    if settings.ENCRYPT_PASSWORD:
+        return hashlib.sha512(text.encode()).hexdigest()
+    return text
+
+
+def test_password_keeps_case(booted_world, discord):
+    pc = make_pc(name="CasePassworder")
+    pc.pwd = _pwd_hash("Secret1")
+    out = run(pc, "password Secret1 NewPass1")
+    assert "Ok." in out, out
+    assert pc.pwd == _pwd_hash("NewPass1")
     assert discord.drain() == []

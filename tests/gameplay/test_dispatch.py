@@ -79,12 +79,13 @@ def test_pc_interpret_empty_argument_is_silent_noop(booted_world):
 
 
 def test_force_with_whitespace_only_argument_does_not_raise(booted_world):
-    """Reaches Pc.interpret with argument == '   ' after 'force <name>' is
-    stripped off; this used to IndexError on argument[0]."""
+    """'force <name>   ' used to IndexError on argument[0] in Pc.interpret.
+    Stock one_argument skips the spaces after the name, so do_force sees an
+    empty command and answers "Force whom to do what?" without forcing."""
     immortal = make_pc(name="Forcer1", level=60)
     target = make_pc(name="Target1", level=10)
     out = run(immortal, "force %s   " % target.name)
-    assert "Ok" in out, "force did not complete: %r" % out
+    assert "Force whom to do what?" in out, "force did not stop cleanly: %r" % out
 
 
 def test_blank_line_does_not_remove_hide(booted_world):
