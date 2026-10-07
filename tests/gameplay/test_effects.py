@@ -22,7 +22,7 @@ the "does it hit" roll (``randint(1, 100)``) is pinned to 1, which always
 clears the stock chance clamp (minimum 5).
 """
 from helpers import _room, make_pc, spawn_item
-from rom24 import effects, instance, merc
+from rom24 import effects, handler_magic, instance, merc
 
 
 def _pin_rolls(monkeypatch):
@@ -104,3 +104,121 @@ def test_fire_destroys_container_and_spills_contents(monkeypatch, booted_world):
     assert bag_id not in instance.items, "burning container was not extracted"
     assert bottle_id in instance.items, "spilled contents must survive"
     assert bottle_id in room.items, "spilled contents must land in the room"
+
+
+# --- Fix round 1: remaining float/int-division and switch-translation bugs ---
+#
+# Stock does every one of these computations with C integer division
+# (truncating toward zero). The port used Python's `/` (true division) in a
+# few spots, which either raises (a float can't be a random.randint bound),
+# or silently drifts the result away from the integer stock computes and
+# leaves state (an item's AC-affect-free "destroy" chance, a pc's hunger/
+# thirst condition) as a float instead of an int.
+
+
+def test_fire_effect_on_character_does_not_crash_at_non_multiple_of_ten_level(
+    monkeypatch, booted_world
+):
+    """fire_effect's TARGET_CHAR branch rolled a blind-affect duration from
+    random.randint(0, level / 10). That raises TypeError whenever level
+    isn't a multiple of 10, because random.randint requires integer bounds.
+    Stock's number_range(0, level/10) truncates with C integer division;
+    the fix is `level // 10`.
+
+    Pin the save (not the roll) so the vulnerable branch is guaranteed to
+    run: the real random.randint is left alone, so a true regression here
+    would still raise.
+    """
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
+    victim = make_pc(name="Scorchvictim", room_vnum=3001)
+
+    effects.fire_effect(victim, 25, 50, merc.TARGET_CHAR)  # must not raise
+
+    assert victim.is_affected(merc.AFF_BLIND), "the blind affect never landed"
+
+
+def test_poison_effect_poisons_food(monkeypatch, booted_world):
+    """ITEM_FOOD must fall through into the poisoning logic like stock's
+    switch (default: return; case ITEM_FOOD: break; ...). The port's
+    mistranslated if/else attached the switch's "default: return" to the
+    ITEM_DRINK_CON check instead, so food always returned early and could
+    never be poisoned."""
+    _pin_rolls(monkeypatch)
+    room = _room(3001)
+    food = spawn_item(6644, room)  # "a juicy steak"
+    assert food.value[3] == 0, "fixture already poisoned; pick another vnum"
+
+    effects.poison_effect(food, 20, 50, merc.TARGET_ITEM)
+
+    assert food.value[3] == 1, "food was never poisoned"
+
+
+def test_acid_chance_uses_stock_integer_division(monkeypatch, booted_world):
+    """acid_effect's object-destroy chance was computed with float division
+    (level / 4 + dam / 10); stock truncates each term first, like the
+    sibling effects already do (level // 4 + dam // 10).
+
+    level=23, dam=19 is chosen so the two computations diverge: float gives
+    23/4 + 19/10 = 7.65 (then +10 for a scroll = 17.65, clamped), while
+    stock's int math gives 23//4 + 19//10 = 6 (then +10 = 16). Pinning the
+    "does it hit" roll to 17 lands strictly between the two: stock's integer
+    chance (16) must fail the roll (item survives), while the old float
+    chance (17.65) would have passed it (item destroyed).
+    """
+
+    def fake_randint(a, b):
+        if (a, b) == (0, 4):
+            return 1  # never the 1-in-5 "no effect at all" roll
+        if (a, b) == (1, 100):
+            return 17  # strictly between the int (16) and float (19.65) chance
+        return a
+
+    monkeypatch.setattr(effects.random, "randint", fake_randint)
+    room = _room(3001)
+    scroll = spawn_item(1362, room)  # "an old scroll", level 0, no special flags
+    scroll_id = scroll.instance_id
+
+    effects.acid_effect(scroll, 23, 19, merc.TARGET_ITEM)
+
+    assert scroll_id in instance.items, (
+        "acid used float division: a roll that stock's integer chance fails "
+        "destroyed the scroll anyway"
+    )
+
+
+def test_cold_effect_gain_condition_uses_int_division(monkeypatch, booted_world):
+    """cold_effect's hunger-condition bump was `dam / 20` (float). Stock's
+    `dam/20` is C integer division: below 20 damage it truncates to 0, which
+    gain_condition then treats as a no-op (its `value == 0` early-out), and
+    at or above 20 it must add a plain int, not a float, to ch.condition."""
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: True)
+    victim = make_pc(name="Frostbite", room_vnum=3001)
+    victim.condition[merc.COND_HUNGER] = 10
+
+    effects.cold_effect(victim, 20, 19, merc.TARGET_CHAR)  # 19 // 20 == 0
+
+    assert victim.condition[merc.COND_HUNGER] == 10, "low damage must be a no-op"
+    assert isinstance(victim.condition[merc.COND_HUNGER], int)
+
+    effects.cold_effect(victim, 20, 45, merc.TARGET_CHAR)  # 45 // 20 == 2
+
+    assert victim.condition[merc.COND_HUNGER] == 12, "must add stock's int amount (2)"
+    assert isinstance(victim.condition[merc.COND_HUNGER], int)
+
+
+def test_fire_effect_gain_condition_uses_int_division(monkeypatch, booted_world):
+    """Same bug as above, in fire_effect's thirst-condition bump
+    (`dam / 20`, should be `dam // 20`)."""
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: True)
+    victim = make_pc(name="Heatstroke", room_vnum=3001)
+    victim.condition[merc.COND_THIRST] = 10
+
+    effects.fire_effect(victim, 20, 19, merc.TARGET_CHAR)  # 19 // 20 == 0
+
+    assert victim.condition[merc.COND_THIRST] == 10, "low damage must be a no-op"
+    assert isinstance(victim.condition[merc.COND_THIRST], int)
+
+    effects.fire_effect(victim, 20, 45, merc.TARGET_CHAR)  # 45 // 20 == 2
+
+    assert victim.condition[merc.COND_THIRST] == 12, "must add stock's int amount (2)"
+    assert isinstance(victim.condition[merc.COND_THIRST], int)

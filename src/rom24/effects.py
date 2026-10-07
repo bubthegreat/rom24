@@ -71,7 +71,7 @@ def acid_effect(vo, level, dam, target):
         item = vo
         if item.flags.burn_proof or item.flags.no_purge or random.randint(0, 4) == 0:
             return
-        chance = level / 4 + dam / 10
+        chance = level // 4 + dam // 10
         if chance > 25:
             chance = (chance - 25) // 2 + 25
         if chance > 50:
@@ -178,7 +178,7 @@ def cold_effect(vo, level, dam, target):
 
         # hunger! (warmth sucked out */
         if not victim.is_npc():
-            update.gain_condition(victim, merc.COND_HUNGER, dam / 20)
+            update.gain_condition(victim, merc.COND_HUNGER, dam // 20)
 
         # let's toast some gear */
         for item_id in victim.items:
@@ -245,19 +245,20 @@ def fire_effect(vo, level, dam, target):
             af.where = merc.TO_AFFECTS
             af.type = "fire breath"
             af.level = level
-            af.duration = random.randint(0, level / 10)
+            af.duration = random.randint(0, level // 10)
             af.location = merc.APPLY_HITROLL
             af.modifier = -4
             af.bitvector = merc.AFF_BLIND
             victim.affect_add(af)
         # getting thirsty */
         if not victim.is_npc():
-            update.gain_condition(victim, merc.COND_THIRST, dam / 20)
+            update.gain_condition(victim, merc.COND_THIRST, dam // 20)
 
         # let's toast some gear! */
         for item_id in victim.items:
             item = instance.items[item_id]
             fire_effect(item, level, dam, merc.TARGET_ITEM)
+        return
 
     if target == merc.TARGET_ITEM:  # toast an object */
         item = vo
@@ -366,7 +367,7 @@ def poison_effect(vo, level, dam, target):
 
         if item.item_type == merc.ITEM_FOOD:
             pass
-        if item.item_type == merc.ITEM_DRINK_CON:
+        elif item.item_type == merc.ITEM_DRINK_CON:
             if item.value[0] == item.value[1]:
                 return
         else:
