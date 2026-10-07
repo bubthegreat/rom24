@@ -65,12 +65,17 @@ def test_different_fingerprints_both_post(discord):
 
 
 def test_long_traceback_keeps_the_innermost_frames(discord):
-    def recurse(n):
+    # Two functions alternate, so CPython cannot collapse the frames
+    # ("[Previous line repeated N times]" only folds identical ones).
+    def ping(n):
         if n == 0:
             raise RuntimeError("deepest")
-        recurse(n - 1)
+        pong(n - 1)
 
-    exc = _raise_from(lambda: recurse(200))
+    def pong(n):
+        ping(n - 1)
+
+    exc = _raise_from(lambda: ping(200))
     discord.notifier.report_exception(exc)
     [post] = discord.drain()
     assert len(post) <= notify.DISCORD_LIMIT
