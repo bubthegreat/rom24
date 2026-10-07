@@ -106,11 +106,11 @@ class Npc(living.Living):
         # Strip leading spaces.
         argument = argument.lstrip()
 
-        # No hiding.
-        self.affected_by.rem_bit(merc.AFF_HIDE)
-
         if not argument:
             return
+
+        # No hiding.
+        self.affected_by.rem_bit(merc.AFF_HIDE)
 
         # Grab the command word.
         # Special parsing so ' can be a command,

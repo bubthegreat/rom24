@@ -558,11 +558,11 @@ class Pc(living.Living):
         # Strip leading spaces.
         argument = argument.lstrip()
 
-        # No hiding.
-        self.affected_by.rem_bit(merc.AFF_HIDE)
-
         if not argument:
             return
+
+        # No hiding.
+        self.affected_by.rem_bit(merc.AFF_HIDE)
 
         # Implement freeze command.
         if not self.is_npc() and self.act.is_set(merc.PLR_FREEZE):

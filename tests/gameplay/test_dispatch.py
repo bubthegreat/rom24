@@ -85,3 +85,16 @@ def test_force_with_whitespace_only_argument_does_not_raise(booted_world):
     target = make_pc(name="Target1", level=10)
     out = run(immortal, "force %s   " % target.name)
     assert "Ok" in out, "force did not complete: %r" % out
+
+
+def test_blank_line_does_not_remove_hide(booted_world):
+    """Stock interp.c (~378-380) returns on a blank argument BEFORE
+    REMOVE_BIT(ch->affected_by, AFF_HIDE). A hidden player sending a blank
+    line keeps hide; a real command still removes it."""
+    pc = make_pc(name="Hider1")
+    pc.affected_by.set_bit(merc.AFF_HIDE)
+    run(pc, "   ")
+    assert pc.affected_by.is_set(merc.AFF_HIDE), "blank line removed AFF_HIDE"
+
+    run(pc, "look")
+    assert not pc.affected_by.is_set(merc.AFF_HIDE), "'look' did not remove AFF_HIDE"
