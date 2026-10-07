@@ -35,15 +35,15 @@ def spell_heat_metal(ctx):
     if not handler_magic.saves_spell(
         level + 2, victim, merc.DAM_FIRE
     ) and not state_checks.IS_SET(victim.imm_flags, merc.IMM_FIRE):
-        total_items = set({})
-        total_items.update([an_item for an_item in victim.equipped.values()])
-        total_items.update(victim.contents)
-        for item_id in total_items:
+        # Stock iterates victim->carrying: one list holding both worn and
+        # carried objects. This port's equivalent is ch.inventory (a worn
+        # item lives there too; see Task 20's equipment model).
+        for item_id in list(victim.inventory):
             item = instance.items[item_id]
             if (
                 random.randint(1, 2 * level) > item.level
                 and not handler_magic.saves_spell(level, victim, merc.DAM_FIRE)
-                and not item.flags.no_n_metal
+                and not item.flags.non_metal
                 and not item.flags.burn_proof
             ):
                 if item.item_type == merc.ITEM_ARMOR:

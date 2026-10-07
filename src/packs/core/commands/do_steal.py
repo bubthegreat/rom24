@@ -135,7 +135,7 @@ def do_steal(ctx):
     if ch.carry_weight + item.get_weight() > ch.can_carry_w():
         ch.send("You can't carry that much weight.\n")
         return
-    item.get()
+    victim.get(item)
     ch.put(item)
     handler_game.act("You pocket $p.", ch, item, None, merc.TO_CHAR)
     if ch.is_pc:
