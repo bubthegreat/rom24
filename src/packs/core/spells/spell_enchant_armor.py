@@ -63,7 +63,7 @@ def spell_enchant_armor(ctx):
 
     fail = max(5, min(fail, 85))
 
-    result = random.randint(1, 99)
+    result = random.randint(1, 100)
 
     # the moment of truth */
     if result < (fail // 5):  # item destroyed */

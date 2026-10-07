@@ -92,7 +92,7 @@ def acid_effect(vo, level, dam, target):
 
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 99) > chance:
+        if random.randint(1, 100) > chance:
             return
         if item.in_living:
             handler_game.act(msg, item.in_living, item, None, merc.TO_ALL)
@@ -201,7 +201,7 @@ def cold_effect(vo, level, dam, target):
 
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 99) > chance:
+        if random.randint(1, 100) > chance:
             return
 
         if item.in_living is not None:
@@ -291,7 +291,7 @@ def fire_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 99) > chance:
+        if random.randint(1, 100) > chance:
             return
 
         if item.in_living:
@@ -370,7 +370,7 @@ def poison_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 99) > chance:
+        if random.randint(1, 100) > chance:
             return
 
         item.value[3] = 1
@@ -425,7 +425,7 @@ def shock_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 99) > chance:
+        if random.randint(1, 100) > chance:
             return
 
         if item.in_living:

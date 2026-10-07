@@ -867,7 +867,7 @@ rom_wear_loc_map = {
 }
 
 # * Equpiment wear locations.
-# * Used in #RESETS.
+# * Used in #RESETS: stock WEAR_* number (arg3 of an 'E' reset) -> port slot.
 
 wear_num_to_str = collections.OrderedDict(
     [
@@ -883,13 +883,13 @@ wear_num_to_str = collections.OrderedDict(
         (8, "feet"),
         (9, "hands"),
         (10, "arms"),
-        (11, "unused"),
-        (12, "about"),
+        (11, "off_hand"),  # WEAR_SHIELD
+        (12, "about_body"),
         (13, "waist"),
         (14, "left_wrist"),
         (15, "right_wrist"),
         (16, "main_hand"),
-        (17, "off_hand"),
+        (17, "held"),
         (18, "float"),
     ]
 )

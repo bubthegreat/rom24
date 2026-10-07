@@ -54,7 +54,7 @@ def do_flee(ctx):
         if not ch.is_npc():
             ch.send("You flee from combat!\n")
             if ch.guild.name == "thief" and (
-                random.randint(1, 99) < 3 * (ch.level // 2)
+                random.randint(1, 100) < 3 * (ch.level // 2)
             ):
                 ch.send("You snuck away safely.\n")
             else:

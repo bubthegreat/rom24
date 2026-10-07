@@ -16,7 +16,7 @@ def do_hide(ctx):
     if ch.is_affected(merc.AFF_HIDE):
         ch.affected_by.rem_bit(merc.AFF_HIDE)
 
-    if random.randint(1, 99) < ch.get_skill("hide"):
+    if random.randint(1, 100) < ch.get_skill("hide"):
         ch.affected_by.set_bit(merc.AFF_HIDE)
         if ch.is_pc:
             ch.check_improve("hide", True, 3)

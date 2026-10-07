@@ -42,7 +42,7 @@ def do_rescue(ctx):
         ch.send("Kill stealing is not permitted.\n")
         return
     state_checks.WAIT_STATE(ch, const.skill_table["rescue"].beats)
-    if random.randint(1, 99) > ch.get_skill("rescue"):
+    if random.randint(1, 100) > ch.get_skill("rescue"):
         ch.send("You fail the rescue.\n")
         if ch.is_pc:
             ch.check_improve("rescue", False, 1)

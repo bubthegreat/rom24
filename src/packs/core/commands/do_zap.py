@@ -53,7 +53,7 @@ def do_zap(ctx):
             handler_game.act("You zap $P with $p.", ch, wand, obj, merc.TO_CHAR)
         if (
             ch.level < wand.level
-            or random.randint(1, 99) >= 20 + ch.get_skill("wands") * 4 // 5
+            or random.randint(1, 100) >= 20 + ch.get_skill("wands") * 4 // 5
         ):
             handler_game.act(
                 "Your efforts with $p produce only smoke and sparks.",

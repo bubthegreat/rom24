@@ -601,7 +601,7 @@ class Living(
             chance -= self.stat(merc.STAT_INT) * 2
             chance -= self.level - victim.level * 3 // 2
 
-            if random.randint(1, 99) < chance:
+            if random.randint(1, 100) < chance:
                 return False
 
         if (

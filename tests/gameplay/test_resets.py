@@ -3,12 +3,16 @@
 Stock references: db.c area_update / reset_area (M/G/E/R handling, mob->zone),
 update.c mobile_update (wander and scavenge odds) and char_update (wander home).
 """
+import copy
+import pathlib
+import random
+import re
 from types import SimpleNamespace
 
 import pytest
 
 from helpers import _room, spawn_item, spawn_mob
-from rom24 import db, instance, merc, update
+from rom24 import db, handler_magic, instance, merc, update
 
 
 def _reset(command, arg1, arg2=0, arg3=0, arg4=0):
@@ -295,3 +299,234 @@ def test_mob_away_from_home_wanders_home(walker, monkeypatch, discord):
     assert mob.instance_id not in instance.npcs
     assert other.hit > 1  # the next character still got its tick
     assert discord.drain() == []
+
+
+# --- reset counts and world limits (Task 18) ------------------------------------
+#
+# Stock keeps pMobIndex->count / pObjIndex->count: create_mobile/create_object
+# add one, extract_char/extract_obj take one away. reset_area checks them for
+# the M world limit (arg2) and the G/E/P item limits.
+
+
+def _live_npcs(vnum):
+    return [instance.npcs[i] for i in instance.instances_by_npc.get(vnum, [])]
+
+
+def _unused_mob_vnum():
+    """A plain (non-shop) mob with no live instance, so a world limit of 1 is exact."""
+    return next(
+        vnum for vnum, tpl in instance.npc_templates.items()
+        if not instance.instances_by_npc.get(vnum) and not tpl.pShop
+    )
+
+
+def _unused_item_vnum(item_type=None):
+    return next(
+        vnum for vnum, tpl in instance.item_templates.items()
+        if not instance.instances_by_item.get(vnum)
+        and (item_type is None or tpl.item_type == item_type)
+    )
+
+
+def _discard(mob):
+    """Extract a reset mob. Living.extract (via raw_unequip) appends each worn
+    item to the inventory it never left, then extracts it twice and raises
+    KeyError. Clear the worn slots first so each item is extracted once."""
+    for slot in mob.equipped:
+        mob.equipped[slot] = None
+    mob.inventory[:] = list(dict.fromkeys(mob.inventory))
+    mob.extract(True)
+
+
+def test_m_reset_world_limit_stops_a_wandered_mob_duplicating(booted_world, discord):
+    vnum = _unused_mob_vnum()
+    home, away = _room(3001), _room(3014)
+    area = SimpleNamespace(reset_list=[_reset("M", vnum, 1, 3001, 1)], player_count=0)
+    try:
+        db.reset_area(area)
+        [mob] = _live_npcs(vnum)
+        assert mob.in_room is home
+        home.get(mob)
+        away.put(mob)  # it wandered off: the room limit no longer sees it
+
+        db.reset_area(area)
+
+        assert _live_npcs(vnum) == [mob]
+        assert discord.drain() == []
+    finally:
+        for mob in _live_npcs(vnum):
+            _discard(mob)
+
+
+def test_m_reset_replaces_an_extracted_mob_exactly_once(booted_world, discord):
+    vnum = _unused_mob_vnum()
+    home = _room(3001)
+    # World limit 1, room limit 2: only the world count can stop a second mob.
+    area = SimpleNamespace(reset_list=[_reset("M", vnum, 1, 3001, 2)], player_count=0)
+    try:
+        db.reset_area(area)
+        [first] = _live_npcs(vnum)
+        first.extract(True)
+
+        db.reset_area(area)
+        db.reset_area(area)
+
+        [second] = _live_npcs(vnum)
+        assert second is not first
+        assert second.in_room is home
+        assert discord.drain() == []
+    finally:
+        for mob in _live_npcs(vnum):
+            _discard(mob)
+
+
+def test_g_reset_respects_the_item_world_limit(booted_world, monkeypatch, discord):
+    mob_vnum, item_vnum = _unused_mob_vnum(), _unused_item_vnum()
+    elsewhere = spawn_item(item_vnum, _room(3014))  # the one copy the limit allows
+    monkeypatch.setattr(db.random, "randint", lambda a, b: b)  # number_range(0,4) != 0
+    area = SimpleNamespace(
+        reset_list=[_reset("M", mob_vnum, 1, 3001, 1), _reset("G", item_vnum, 1)],
+        player_count=0,
+    )
+    try:
+        db.reset_area(area)
+
+        [mob] = _live_npcs(mob_vnum)
+        assert mob.inventory == []
+        assert instance.instances_by_item[item_vnum] == [elsewhere.instance_id]
+        assert discord.drain() == []
+    finally:
+        for mob in _live_npcs(mob_vnum):
+            _discard(mob)
+        elsewhere.extract()
+
+
+@pytest.fixture
+def chest(booted_world):
+    """A lone container in Market Square: P resets pick the first live copy."""
+    box = spawn_item(_unused_item_vnum(merc.ITEM_CONTAINER), _room(3014))
+    yield box
+    box.extract()
+
+
+def _p_reset(chest, item_vnum, limit, fill):
+    return SimpleNamespace(
+        reset_list=[_reset("P", item_vnum, limit, chest.vnum, fill)], player_count=0
+    )
+
+
+def test_p_reset_adds_nothing_to_a_full_container(chest, discord):
+    item_vnum = _unused_item_vnum()
+    for _ in range(2):
+        spawn_item(item_vnum, chest)
+
+    db.reset_area(_p_reset(chest, item_vnum, -1, 2))
+
+    assert len(chest.inventory) == 2
+    assert discord.drain() == []
+
+
+def test_p_reset_fills_a_container_up_to_arg4(chest, discord):
+    item_vnum = _unused_item_vnum()
+    spawn_item(item_vnum, chest)
+
+    db.reset_area(_p_reset(chest, item_vnum, -1, 3))
+
+    assert len(chest.inventory) == 3
+    assert discord.drain() == []
+
+
+def test_p_reset_respects_the_item_world_limit(chest, monkeypatch, discord):
+    item_vnum = _unused_item_vnum()
+    elsewhere = spawn_item(item_vnum, _room(3014))
+    monkeypatch.setattr(db.random, "randint", lambda a, b: b)  # number_range(0,4) != 0
+    try:
+        db.reset_area(_p_reset(chest, item_vnum, 1, 2))
+
+        assert chest.inventory == []
+        assert discord.drain() == []
+    finally:
+        elsewhere.extract()
+
+
+@pytest.mark.parametrize("item_vnum, wear, slot", [
+    (3043, merc.WEAR_FINGER_R, "right_finger"),  # a ring fits either finger
+    (merc.OBJ_VNUM_SCHOOL_SHIELD, merc.WEAR_SHIELD, "off_hand"),
+    (9225, merc.WEAR_HOLD, "held"),  # magic dust: equip_char never checks wear flags
+])
+def test_e_reset_equips_into_the_reset_wear_location(booted_world, discord, item_vnum, wear, slot):
+    mob_vnum = _unused_mob_vnum()
+    area = SimpleNamespace(
+        reset_list=[_reset("M", mob_vnum, 1, 3001, 1), _reset("E", item_vnum, -1, wear)],
+        player_count=0,
+    )
+    try:
+        db.reset_area(area)
+
+        [mob] = _live_npcs(mob_vnum)
+        worn = {s: instance.items[i].vnum for s, i in mob.equipped.items() if i}
+        assert worn == {slot: item_vnum}
+        assert discord.drain() == []
+    finally:
+        for mob in _live_npcs(mob_vnum):
+            _discard(mob)
+
+
+def test_e_reset_never_replaces_what_the_mob_already_wears(booted_world, discord):
+    mob_vnum, vest = _unused_mob_vnum(), merc.OBJ_VNUM_SCHOOL_VEST
+    area = SimpleNamespace(
+        reset_list=[
+            _reset("M", mob_vnum, 1, 3001, 1),
+            _reset("E", vest, -1, merc.WEAR_BODY),
+            _reset("E", vest, -1, merc.WEAR_BODY),
+        ],
+        player_count=0,
+    )
+    try:
+        db.reset_area(area)
+
+        [mob] = _live_npcs(mob_vnum)
+        # stock: obj_to_char, then equip_char refuses an occupied slot
+        first, second = dict.fromkeys(mob.inventory)
+        assert mob.equipped["body"] == first
+        assert second not in mob.equipped.values()
+        assert discord.drain() == []
+    finally:
+        for mob in _live_npcs(mob_vnum):
+            _discard(mob)
+
+
+def test_d_reset_sets_last(booted_world, monkeypatch, discord):
+    room = _room(3014)
+    door = room.exit[merc.DIR_NORTH]
+    monkeypatch.setattr(door, "exit_info", copy.deepcopy(door.exit_info))
+
+    last, _, _ = db.d_reset(_reset("D", 3014, merc.DIR_NORTH, 1), False, 0, None)
+
+    assert last is True
+    assert door.exit_info.is_set(merc.EX_CLOSED)
+    assert discord.drain() == []
+
+
+# --- number_percent ---------------------------------------------------------------
+#
+# Stock number_percent() returns 1..100. The port inlines it as random.randint;
+# it rolled randint(1, 99), so a 100% chance could never miss.
+
+
+def test_number_percent_can_roll_100(monkeypatch):
+    rolls = []
+    monkeypatch.setattr(random, "randint", lambda a, b: rolls.append((a, b)) or b)
+
+    handler_magic.saves_dispel(10, 10, 5)  # one number_percent() roll
+
+    assert rolls == [(1, 100)]
+
+
+def test_no_percentile_roll_is_capped_at_99():
+    src = pathlib.Path(db.__file__).parent.parent
+    capped = sorted(
+        str(path.relative_to(src)) for path in src.rglob("*.py")
+        if re.search(r"randint\(1,\s*99\)", path.read_text())
+    )
+    assert capped == []

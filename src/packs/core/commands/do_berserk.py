@@ -49,7 +49,7 @@ def do_berserk(ctx):
     hp_percent = 100 * ch.hit // ch.max_hit
     chance += 25 - hp_percent // 2
 
-    if random.randint(1, 99) < chance:
+    if random.randint(1, 100) < chance:
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         ch.mana -= 50
         ch.move //= 2

@@ -51,7 +51,7 @@ def do_sell(ctx):
         return
     handler_game.act("$n sells $p.", ch, item, None, merc.TO_ROOM)
     # haggle
-    roll = random.randint(1, 99)
+    roll = random.randint(1, 100)
     if not item.flags.sell_extract and roll < ch.get_skill("haggle"):
         ch.send("You haggle with the shopkeeper.\n")
         cost += item.cost // 2 * roll // 100

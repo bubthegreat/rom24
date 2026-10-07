@@ -38,7 +38,7 @@ def do_steal(ctx):
         )
         return
     state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats)
-    percent = random.randint(1, 99)
+    percent = random.randint(1, 100)
 
     if not state_checks.IS_AWAKE(victim):
         percent -= 10

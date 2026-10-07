@@ -312,13 +312,13 @@ def check_improve(ch, sn, success, multiplier):
 
     if success:
         chance = max(5, min(100 - ch.learned[sn.name], 95))
-        if random.randint(1, 99) < chance:
+        if random.randint(1, 100) < chance:
             ch.send("You have become better at %s!\n" % sn.name)
             ch.learned[sn.name] += 1
             update.gain_exp(ch, 2 * sn.rating[ch.guild.name])
     else:
         chance = max(5, min(ch.learned[sn.name] / 2, 30))
-        if random.randint(1, 99) < chance:
+        if random.randint(1, 100) < chance:
             ch.send(
                 "You learn from your mistakes, and your %s skill improves.\n" % sn.name
             )

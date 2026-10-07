@@ -14,7 +14,6 @@ from rom24 import settings
 from rom24 import state_checks
 from rom24 import game_utils
 from rom24 import handler_game
-from rom24 import const
 from rom24.database.read import read_tables as read
 from rom24 import instance
 
@@ -134,6 +133,18 @@ def area_update():
                 area.empty = True
 
 
+# Stock pMobIndex->count / pObjIndex->count: how many of a template exist.
+# create_mobile/create_object add one and extract_char/extract_obj take one
+# away. The port already tracks every live instance by vnum (instance_setup /
+# instance_destructor), so the reset limits count those lists.
+def npc_count(vnum):
+    return len(instance.instances_by_npc.get(vnum, ()))
+
+
+def item_count(vnum):
+    return len(instance.instances_by_item.get(vnum, ()))
+
+
 def m_reset(pReset, last, level, npc):
     if pReset.arg1 not in instance.npc_templates.keys():
         logger.error("Reset_area: 'M': bad vnum %d.", pReset.arg1)
@@ -148,7 +159,7 @@ def m_reset(pReset, last, level, npc):
         roomInstance_id = instance.instances_by_room[pReset.arg3][0]
         roomInstance = instance.global_instances[roomInstance_id]
 
-    if npcTemplate.count >= pReset.arg2:
+    if npc_count(npcTemplate.vnum) >= pReset.arg2:
         last = False
         return last, level, npc
     count = 0
@@ -244,30 +255,24 @@ def p_reset(pArea, pReset, last, level, npc):
         pArea.player_count > 0
         or not item_to
         or (not item_to.in_room and not last)
-        or (itemTemplate.count >= limit and random.randint(0, 4) != 0)
+        or (item_count(itemTemplate.vnum) >= limit and random.randint(0, 4) != 0)
         or handler_item.count_obj_list(itemTemplate, item_to.inventory) > pReset.arg4
     ):
         last = False
         return last, level, npc
     count = handler_item.count_obj_list(itemTemplate, item_to.inventory)
-    # Converted while to For Loop, testing indicated
-    # While loop was ~.002-.004
-    # For loop ~.0009-.001
-    if item_to:
-        for i in range(pReset.arg4):
-            item = object_creator.create_item(
-                itemTemplate, game_utils.number_fuzzy(item_to.level)
-            )
-            item_to.put(item)
-            item = None
-            count += 1
-            if count >= pReset.arg4:
-                break
-            if itemTemplate.count >= limit:
-                break
+    while count < pReset.arg4:
+        item = object_creator.create_item(
+            itemTemplate, game_utils.number_fuzzy(item_to.level)
+        )
+        item_to.put(item)
+        item = None
+        count += 1
+        if item_count(itemTemplate.vnum) >= limit:
+            break
 
-        # fix object lock state! */
-        item_to.value[1] = item_toTemplate.value[1]
+    # fix object lock state! */
+    item_to.value[1] = item_toTemplate.value[1]
     last = True
     return last, level, npc
 
@@ -287,34 +292,12 @@ def g_e_reset(pReset, last, level, npc):
         last = False
         return last, level, npc
 
-    olevel = 0
     if instance.npc_templates[npc.vnum].pShop:
-        if not itemTemplate.new_format:
-            if (
-                itemTemplate.item_type == merc.ITEM_PILL
-                or itemTemplate.item_type == merc.ITEM_POTION
-                or itemTemplate.item_type == merc.ITEM_SCROLL
-            ):
-                olevel = 53
-                for i in itemTemplate.value:
-                    if i > 0:
-                        for j in const.skill_table[itemTemplate.value[i]].skill_level:
-                            olevel = min(olevel, j)
-
-                olevel = max(0, (olevel * 3 // 4) - 2)
-
-            elif itemTemplate.item_type == merc.ITEM_WAND:
-                olevel = random.randint(10, 20)
-            elif itemTemplate.item_type == merc.ITEM_STAFF:
-                olevel = random.randint(15, 25)
-            elif itemTemplate.item_type == merc.ITEM_ARMOR:
-                olevel = random.randint(5, 15)
-            elif itemTemplate.item_type == merc.ITEM_WEAPON:
-                olevel = random.randint(5, 15)
-            elif itemTemplate.item_type == merc.ITEM_TREASURE:
-                olevel = random.randint(10, 20)
-
-        item = object_creator.create_item(itemTemplate, olevel)
+        # Stock picks a shop item level (olevel) only for old-format
+        # (#OBJOLD) templates, and create_object ignores the level of a
+        # new_format one. Every port template is new_format, so the level
+        # is always 0.
+        item = object_creator.create_item(itemTemplate, 0)
         item.flags.shop_inventory = True
     else:
         if pReset.arg2 > 50:  # old format */
@@ -324,7 +307,7 @@ def g_e_reset(pReset, last, level, npc):
         else:
             limit = pReset.arg2
 
-        if itemTemplate.count < limit or random.randint(0, 4) == 0:
+        if item_count(itemTemplate.vnum) < limit or random.randint(0, 4) == 0:
             item = object_creator.create_item(
                 itemTemplate, min(game_utils.number_fuzzy(level), merc.LEVEL_HERO - 1)
             )
@@ -332,7 +315,13 @@ def g_e_reset(pReset, last, level, npc):
             return last, level, npc
     npc.put(item)
     if pReset.command == "E":
-        npc.equip(item, True)
+        # Stock equip_char(mob, obj, pReset->arg3): the reset's wear
+        # location, with no wear-flag check, and never over a worn item.
+        slot = merc.wear_num_to_str.get(pReset.arg3)
+        if slot not in npc.equipped or npc.equipped[slot]:
+            logger.error("Equip_char: already equipped (%d).", pReset.arg3)
+        elif npc.can_equip(item, slot):
+            npc.raw_equip(item, slot)
     item = None
     last = True
     return last, level, npc
@@ -352,15 +341,12 @@ def d_reset(pReset, last, level, npc):
     if pReset.arg3 == 0:
         pexit.exit_info = state_checks.REMOVE_BIT(pexit.exit_info, merc.EX_CLOSED)
         pexit.exit_info = state_checks.REMOVE_BIT(pexit.exit_info, merc.EX_LOCKED)
-        return last, level, npc
     elif pReset.arg3 == 1:
         pexit.exit_info = state_checks.SET_BIT(pexit.exit_info, merc.EX_CLOSED)
         pexit.exit_info = state_checks.REMOVE_BIT(pexit.exit_info, merc.EX_LOCKED)
-        return last, level, npc
     elif pReset.arg3 == 2:
         pexit.exit_info = state_checks.SET_BIT(pexit.exit_info, merc.EX_CLOSED)
         pexit.exit_info = state_checks.SET_BIT(pexit.exit_info, merc.EX_LOCKED)
-        return last, level, npc
     last = True
     return last, level, npc
 

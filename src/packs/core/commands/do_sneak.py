@@ -19,7 +19,7 @@ def do_sneak(ctx):
     if ch.is_affected(merc.AFF_SNEAK):
         return
 
-    if random.randint(1, 99) < ch.get_skill("sneak"):
+    if random.randint(1, 100) < ch.get_skill("sneak"):
         if ch.is_pc:
             ch.check_improve("sneak", True, 3)
         af = handler_game.AFFECT_DATA()

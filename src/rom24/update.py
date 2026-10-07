@@ -113,7 +113,7 @@ def hit_gain(ch):
     else:
         gain = max(3, ch.stat(merc.STAT_CON) - 3 + ch.level // 2)
         gain += ch.guild.hp_max - 10
-        number = random.randint(1, 99)
+        number = random.randint(1, 100)
         if number < ch.get_skill("fast healing"):
             gain += number * gain // 100
             if ch.hit < ch.max_hit:
@@ -168,7 +168,7 @@ def mana_gain(ch):
             gain //= 2
     else:
         gain = (ch.stat(merc.STAT_WIS) + ch.stat(merc.STAT_INT) + ch.level) // 2
-        number = random.randint(1, 99)
+        number = random.randint(1, 100)
         if number < ch.get_skill("meditation"):
             gain += number * gain // 100
             if ch.mana < ch.max_mana:
@@ -475,7 +475,7 @@ def char_update():
                     and not ch.desc
                     and not ch.fighting
                     and not ch.is_affected(merc.AFF_CHARM)
-                    and random.randint(1, 99) < 5
+                    and random.randint(1, 100) < 5
                 ):
                     handler_game.act("$n wanders on home.", ch, None, None, merc.TO_ROOM)
                     ch.extract(True)

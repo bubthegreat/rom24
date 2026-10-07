@@ -91,7 +91,7 @@ def saves_spell(level, victim, dam_type):
         save = 9 * save // 10
     save = max(5, min(save, 95))
 
-    return random.randint(1, 99) < save
+    return random.randint(1, 100) < save
 
 
 def saves_dispel(dis_level, spell_level, duration):
@@ -101,7 +101,7 @@ def saves_dispel(dis_level, spell_level, duration):
 
     save = 50 + (spell_level - dis_level) * 5
     save = max(5, min(save, 95))
-    return random.randint(1, 99) < save
+    return random.randint(1, 100) < save
 
 
 def check_dispel(dis_level, victim, sn):

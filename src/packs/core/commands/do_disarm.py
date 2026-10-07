@@ -60,7 +60,7 @@ def do_disarm(ctx):
     chance += (ch.level - victim.level) * 2
 
     # and now the attack
-    if random.randint(1, 99) < chance:
+    if random.randint(1, 100) < chance:
         state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats)
         fight.disarm(ch, victim)
         if ch.is_pc:

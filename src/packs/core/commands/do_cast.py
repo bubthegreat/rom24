@@ -165,7 +165,7 @@ def do_cast(ctx):
         handler_magic.say_spell(ch, sn)
     state_checks.WAIT_STATE(ch, sn.beats)
 
-    if random.randint(1, 99) > ch.get_skill(sn.name):
+    if random.randint(1, 100) > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")
         if ch.is_pc:
             ch.check_improve(sn, False, 1)

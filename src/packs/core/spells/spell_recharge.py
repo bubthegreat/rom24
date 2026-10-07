@@ -44,7 +44,7 @@ def spell_recharge(ctx):
 
     chance = max(level // 2, chance)
 
-    percent = random.randint(1, 99)
+    percent = random.randint(1, 100)
 
     if percent < chance // 2:
         handler_game.act("$p glows softly.", ch, obj, None, merc.TO_CHAR)

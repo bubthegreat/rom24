@@ -742,7 +742,7 @@ def spec_poison(ch):
     if (
         ch.position != merc.POS_FIGHTING
         or not ch.fighting
-        or random.randint(1, 99) > 2 * ch.level
+        or random.randint(1, 100) > 2 * ch.level
     ):
         return False
     victim = ch.fighting

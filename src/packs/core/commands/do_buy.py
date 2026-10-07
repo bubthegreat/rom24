@@ -60,7 +60,7 @@ def do_buy(ctx):
             ch.send("You're not powerful enough to master this pet.\n")
             return
         # haggle
-        roll = random.randint(1, 99)
+        roll = random.randint(1, 100)
         if roll < ch.get_skill("haggle"):
             cost -= cost // 2 * roll // 100
             ch.send("You haggle the price down to %d coins.\n" % cost)
@@ -156,7 +156,7 @@ def do_buy(ctx):
             ch.send("You can't carry that much weight.\n")
             return
         # haggle
-        roll = random.randint(1, 99)
+        roll = random.randint(1, 100)
         if not obj.flags.sell_extract and roll < ch.get_skill("haggle"):
             cost -= obj.cost // 2 * roll // 100
             handler_game.act("You haggle with $N.", ch, None, keeper, merc.TO_CHAR)

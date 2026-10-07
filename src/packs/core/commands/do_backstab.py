@@ -57,7 +57,7 @@ def do_backstab(ctx):
             return
         fight.check_killer(ch, victim)
         state_checks.WAIT_STATE(ch, const.skill_table["backstab"].beats)
-        if random.randint(1, 99) < ch.get_skill("backstab") or (
+        if random.randint(1, 100) < ch.get_skill("backstab") or (
             ch.get_skill("backstab") >= 2 and not state_checks.IS_AWAKE(victim)
         ):
             if ch.is_pc:

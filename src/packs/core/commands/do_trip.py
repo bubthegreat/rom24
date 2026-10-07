@@ -81,7 +81,7 @@ def do_trip(ctx):
     # level */
     chance += (ch.level - victim.level) * 2
     # now the attack */
-    if random.randint(1, 99) < chance:
+    if random.randint(1, 100) < chance:
         handler_game.act(
             "$n trips you and you go down!", ch, None, victim, merc.TO_VICT
         )

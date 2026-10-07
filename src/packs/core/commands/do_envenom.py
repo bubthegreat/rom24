@@ -31,7 +31,7 @@ def do_envenom(ctx):
         if item.flags.bless or item.flags.burn_proof:
             handler_game.act("You fail to poison $p.", ch, item, None, merc.TO_CHAR)
             return
-        if random.randint(1, 99) < skill:  # success!
+        if random.randint(1, 100) < skill:  # success!
             handler_game.act(
                 "$n treats $p with deadly poison.", ch, item, None, merc.TO_ROOM
             )
@@ -74,7 +74,7 @@ def do_envenom(ctx):
         if state_checks.IS_WEAPON_STAT(item, merc.WEAPON_POISON):
             handler_game.act("$p is already envenomed.", ch, item, None, merc.TO_CHAR)
             return
-        percent = random.randint(1, 99)
+        percent = random.randint(1, 100)
         if percent < skill:
             af = handler_game.AFFECT_DATA()
             af.where = merc.TO_WEAPON
