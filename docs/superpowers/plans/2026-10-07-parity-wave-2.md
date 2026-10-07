@@ -1,0 +1,205 @@
+# Stock ROM Parity — Wave 2 (bug fixes) Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Fix the remaining stock-ROM divergences carried over from Wave 1 (see `2026-10-07-parity-wave-2-backlog.md`). Each fix is pinned by a regression test.
+
+**Architecture:** Bug fixes only. Each task fixes one root cause where the port diverges from stock C, adds a behavior test (through `pc.interpret(...)` where a command is involved), and is reviewed against the stock function. New systems (pet saving, notes/boards, bans, jukebox) are NOT in this plan; they get their own owner-approved designs.
+
+**Tech Stack:** Python 3.12, pytest, uv. Harness: `tests/gameplay/helpers.py`. Fixtures: `booted_world`, `discord`, plus autouse redirects of PLAYER_DIR / bug / typo / INSTANCE_NUM_FILE to tmp.
+
+**Spec:** stock ROM 2.4b6 behavior; the source is at `.superpowers/ref/rom24b6/src/` (read-only, git-ignored). The owner pre-approved parity bug fixes (TDD + stock match + reviewer).
+
+## Global Constraints
+
+- Stock C is the authority. Read the cited C function completely before changing the port. Match its behavior, and keep the code idiomatic Python that reads like the surrounding port.
+- Every fix gets a regression test written first (RED for the expected reason, then GREEN), in `tests/gameplay/test_<area>.py`.
+- Tests driving guarded tick/command code assert `discord.drain() == []`. (`run(pc, ...)` calls `pc.interpret` unguarded, so a crash there fails the test directly.)
+- Fix only the task's root cause. List other bugs under "Other bugs found" in the report.
+- Established port conventions, which must be kept:
+  - Affect types are spell-name strings.
+  - `master` / `leader` / `pet` / `on` are instance ids, cleared on pfile load.
+  - A worn item is in `inventory` exactly once, and is worn when a slot in `ch.equipped` holds its id.
+  - `interp.find_command` resolves commands in stock order.
+  - `game_utils.c_div` does C-style truncating division.
+  - `db.npc_count` / `db.item_count` give live counts.
+- No new dependencies. Never start the server. Never touch the network.
+- Git: stage only your files. Never `git add -A` / `.`. Never `git stash`, `checkout` or `reset` in any form. Never push. The subject line goes on its own line; trailers go as separate `-m` arguments.
+- The working tree has the owner's unrelated dirty files (bug.txt, typo.txt, mem.dmp, .coverage, src/data/players/s/Smoke164/...). Never commit them.
+- Commands: focused `uv run pytest <file> -q --no-cov -p no:cacheprovider`; full suite once before committing `uv run pytest tests src/areas -q --no-cov -p no:cacheprovider`; `uv run ty check src` must exit 0.
+
+## Review Focus
+
+1. Argument handling: commands typed with mixed case, quoted multi-word names, or extra spaces behave as in stock.
+2. Old pfiles and live world state must not crash after the fix (missing ids, missing files, old field values).
+3. Player versus NPC branches: stock often differs by IS_NPC (for example two-handed weapon plus shield).
+4. Integer arithmetic matches C (truncation toward zero, UMAX/UMIN clamps).
+5. Tick paths: test them directly, with monkeypatched randomness and time, and restore globals.
+
+---
+
+### Task 1: Argument case (`read_word` lowercases the whole remainder)
+
+**Bug.** `game_utils.read_word` lowercases the entire input string before splitting, so the returned *remainder* is lowercased too. Stock `one_argument` lowercases only the extracted word and returns the rest of the argument untouched. So in the port, `say Hello There` says "hello there", and `tell bob Hi`, `emote Waves`, `title the Great`, `description ...`, `note ...`, and similar commands lose their case.
+
+**Stock reference.** `interp.c: one_argument` (and `interpret`, which uses `one_argument` for the command word and passes the raw remainder), plus `act_comm.c: do_say, do_tell, do_emote, do_yell, do_shout`, `act_info.c: do_title, do_description`.
+
+**Fix.** Make read_word lowercase only the word it returns (keep a quoted word's case rule the same as stock's: LOWER on every copied character). Return the remainder unchanged. Then audit every read_word caller for code that compared the *remainder* against lowercase literals and relied on the old lowercasing. Fix each one to lowercase what it compares (stock uses case-insensitive `str_cmp` / `str_prefix` / `is_name`). Check `Pc.interpret` and `Npc.interpret` command parsing, alias substitution, and the nanny name/password prompts. A password must keep its case. Check what stock's nanny does with the password line (it reads the raw argument).
+
+**Tests** (`tests/gameplay/test_argument_case.py`):
+- `say Hello There` gives "You say 'Hello There'".
+- `tell <pc> Hi Bob` keeps the case.
+- `emote Waves Happily` keeps the case.
+- `title The Great` keeps the case.
+- `get SWORD` still finds "sword" (case-insensitive matching).
+- `cast 'Magic Missile' <target>` still resolves the spell.
+- A command typed as `LOOK` still resolves to look.
+- An alias whose expansion has mixed case keeps it.
+
+---
+
+### Task 2: `spec_nasty` target and `obj_cast_spell` killer flag
+
+**Bug.**
+1. `special.py` (~185) `spec_nasty`: the `do_murder` branch is unconditional instead of nested in the victim match, so the mob attacks the wrong room occupant.
+2. `handler_magic.obj_cast_spell`: the killer-flag loop never resolves its loop variable (it compares a Living to an int, which is always False), so the stock behavior of flagging the user of an offensive item on a PC is dead.
+
+**Stock reference.** `special.c: spec_nasty`; `magic.c: obj_cast_spell` (the `TAR_CHAR_OFFENSIVE` / `TAR_OBJ_CHAR_OFF` part that loops `vch` and calls `multi_hit` on an NPC that isn't fighting); compare with the port's do_cast loop, which works.
+
+**Tests** (`tests/gameplay/test_specials_wave2.py`):
+- spec_nasty attacks only the matched victim (a high-level PC stays untouched while another PC is the target), with randomness pinned.
+- Zapping a wand of an offensive spell at an NPC makes the NPC attack back (stock `multi_hit`).
+
+---
+
+### Task 3: `acid_effect` (and sibling effects) parity
+
+**Bug.** `effects.py` acid_effect:
+1. A non-container item that fails the roll is never destroyed, because `extract()` sits inside `if item.inventory:`. Stock always calls `extract_obj` after dumping the contents.
+2. The armor-etch branch sets each AC slot to a list, which corrupts the wearer's armor until the next login `reset()`. It also returns only when the armor is worn, while stock always returns after etching.
+
+Audit `cold_effect`, `fire_effect`, `poison_effect` and `shock_effect` for the same two patterns, and fix any that match.
+
+**Stock reference.** `effects.c: acid_effect, cold_effect, fire_effect, poison_effect, shock_effect`.
+
+**Tests** (`tests/gameplay/test_effects.py`):
+- A scroll on the floor destroyed by acid (pin the roll) is gone from `instance.items`.
+- Worn armor etched by acid lowers its AC by stock's amount, and the wearer's `armor` stays a list of four ints.
+- A container destroyed by fire spills its contents as in stock.
+
+---
+
+### Task 4: Two-handed weapons and shields
+
+**Bug.** The port models a two-handed weapon as occupying both `main_hand` and `off_hand`. Stock has `WEAR_WIELD` plus `WEAR_SHIELD`. A two-handed weapon blocks a shield only for PCs below SIZE_LARGE (stock `wear_obj`). NPCs can wear both. Consequences:
+- 10 E resets put a shield on a mob with a two-handed weapon; the shield stays in inventory (logged at warning).
+- `Living.reset()` sees the weapon in both slots and applies its affects twice at login.
+- `do_clone` copies only the first slot.
+
+**Stock reference.** `act_obj.c: wear_obj` (two-hands checks for PC size and an existing shield); `handler.c: equip_char, get_eq_char, reset_char`; `act_wiz.c: recursive_clone`.
+
+**Fix.** Make a two-handed weapon occupy only the wield slot in the port's model. Enforce stock's restriction only where stock does: a PC below SIZE_LARGE can't wield a two-hander while wearing a shield, nor wear a shield while wielding one. Then:
+- E resets can equip the shield;
+- `reset()` counts the weapon once;
+- clone copies it once.
+
+Grep every reader of `off_hand` that assumes a two-hander lives there (dual-wield doesn't exist in stock; check `get_eq("off_hand")` uses for shield logic, parry, shield block). Old pfiles that have a two-hander in both slots must load cleanly (clear the duplicate slot on load).
+
+**Tests** (`tests/gameplay/test_two_handed.py`):
+- An NPC E reset with a two-hander plus a shield wears both.
+- A medium-size PC wielding a two-hander can't wear a shield (stock message), and the reverse.
+- A large-size PC can.
+- Login `reset()` applies the weapon's affects once.
+- Clone of a mob with a two-hander gives a clone with one wielded copy.
+- An old pfile with the weapon id in both slots loads with only the wield slot set.
+
+---
+
+### Task 5: `flag` command completeness
+
+**Bug.** `do_flags.py`:
+- the `=` branch reads `old_flag.bit` off a dict key (AttributeError);
+- the `resist` / `immunity` (and other) field matching uses `arg3.startswith("resist")`, but stock uses `str_prefix(arg3, "resist")` (the typed word is a prefix of the field name), so the abbreviations `res` / `imm` fail.
+
+**Stock reference.** `flags.c: do_flag`.
+
+**Tests** (`tests/gameplay/test_flag_command.py`):
+- `flag char <pc> plr = holylight` sets exactly that flag set.
+- `flag mob <mob> res + fire` (the abbreviated field) works.
+- `flag mob <mob> imm - poison` works.
+
+---
+
+### Task 6: Age and death affects
+
+**Bug.**
+1. `state_checks.GET_AGE` / `Pc.age` use `time.time()`. Stock: `17 + (ch->played + (int)(current_time - ch->logon)) / 72000`.
+2. `fight.raw_kill` uses `set_bit` for the race affects where stock assigns them (`victim->affected_by = race_table[victim->race].aff`), so affects that should be cleared at death stay.
+
+**Stock reference.** `merc.h: GET_AGE`; `fight.c: raw_kill`.
+
+**Tests:**
+- With pinned played/logon/current_time, the age is stock's value.
+- After a PC death, `affected_by` equals the race's base affects exactly (an extra non-race bit set before death is gone).
+
+---
+
+### Task 7: Load robustness for stale ids
+
+**Bug.**
+- `Living.extract` indexes `instance.global_instances[item_id]` with no guard for a stale id.
+- A worn-slot id with no item file makes `Items.load` raise at login.
+
+**Fix.** Skip ids that are missing (log a warning) in extract. At load, drop slot ids whose item can't be loaded (log a warning), so the player still logs in.
+
+**Tests:**
+- A PC whose inventory holds a stale id extracts cleanly.
+- A pfile with a slot id and no item file loads; the slot is empty, and a warning is logged.
+
+---
+
+### Task 8: Port-wide C-division audit
+
+**Bug.** Python `//` floors, while C `/` truncates toward zero. Wave 1 fixed xp_compute with `game_utils.c_div`. Other divisions with possibly-negative operands still differ from stock: alignment, AC, saves, damage modifiers, hitroll/damroll formulas, and stat bonuses.
+
+**Fix.** Grep `//` in `src/rom24` and `src/packs`. For each division whose dividend or divisor can be negative in stock semantics, switch to `c_div`. Leave provably non-negative ones alone. In the report, list every site, with the decision and a one-line reason.
+
+**Tests:** for 3–5 representative fixed sites (for example AC display, alignment shift, negative hitroll/damroll math in `one_hit`), with negative inputs, the port matches the C-truncated value.
+
+---
+
+### Task 9: Help system parity
+
+**Bug.**
+- `do_help` uses substring matching and prints every hit. Stock matches with `is_name` on the keyword list, and shows each matching help with a separator.
+- There is no `page_to_char`, so long output isn't paged and the `scroll` setting does nothing.
+
+**Stock reference.** `act_info.c: do_help`; `comm.c: page_to_char, show_string` (the `showstr_head` / `showstr_point` paging, with `[Hit Return to continue]` and any input continuing or aborting); `act_info.c: do_scroll`.
+
+**Fix.** Port is_name-based help matching and stock paging:
+- the descriptor buffers paged text;
+- the next input line continues or quits paging, as stock show_string does;
+- `scroll N` sets the lines per page (0 means no paging).
+
+Use page_to_char where stock does (help, and long lists such as `who`, `areas`, `commands` and `socials` where stock pages).
+
+**Tests** (`tests/gameplay/test_help_paging.py`):
+- `help mud` (or a known keyword) shows only is_name matches.
+- With `scroll 10`, a 30-line help shows 10 lines plus the continue prompt.
+- Sending a blank line shows the next page.
+- Sending `q` (stock: any non-empty input) aborts.
+- `scroll 0` shows everything at once.
+
+---
+
+### Task 10: Coverage gaps from Wave 1
+
+Add the regression tests Wave 1 left untested, with code changes only if a test exposes a bug:
+- weather excludes a sleeping outdoor player;
+- the `affects` `paf_last` suppression of same-type affects (level ≥ 20 shows 22 spaces; below 20, skipped);
+- a non-stock (pack-only) command resolves by full name and by an abbreviation that doesn't collide;
+- the five untested `.get`-skip loop sites (holy word, chain lightning, fire/frost/gas breath) survive a mid-loop extraction;
+- a dragon breath item-burn outcome;
+- load repair of a None `act`/`comm` uses living.py's defaults (PLR_NOSUMMON; COMM_COMBINE | COMM_PROMPT).
+
+Fix the last item (the defaults) in code as well.
