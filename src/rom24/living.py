@@ -675,8 +675,10 @@ class Living(
         # nuke_pets(ch)
         self.pet = None  # just in case
 
-        # if fPull:
-        #    die_follower( ch )
+        if fPull:
+            from rom24 import handler_ch
+
+            handler_ch.die_follower(self)
         fight.stop_fighting(self, True)
 
         for item_id in self.equipped.values():

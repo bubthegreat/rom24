@@ -10,8 +10,10 @@ other gameplay test files), so a common name like "leader" or "guard" could
 match a leftover character from elsewhere in the suite instead of the one
 this test just spawned.
 """
+import tempfile
+
 from helpers import make_pc, spawn_mob, run
-from rom24 import merc, fight, handler_ch
+from rom24 import merc, fight, handler_ch, handler_pc, settings
 
 
 def test_follow_then_group_lists_both(booted_world):
@@ -81,3 +83,87 @@ def test_order_charmed_mob_speaks(booted_world):
 
     out = run(owner, "order taskocharmling say hi")
     assert "says" in out.lower() and "hi" in out.lower(), out
+
+
+def test_group_kill_by_follower_splits_xp(booted_world):
+    """group_gain's `lch` lookup resolves ch.leader (an id) to an object.
+
+    The other kill test always has the leader land the blow, so ch.leader is
+    None there and `lch` just falls back to `ch` - the `instance.characters[
+    ch.leader]` branch never runs. Here the *follower* lands the kill, so
+    ch.leader is the leader's id and that branch is actually exercised.
+    """
+    leader = make_pc(name="Taskflleader", level=50)
+    follower = make_pc(name="Taskflfollow", level=50, room_vnum=leader.in_room.vnum)
+    follower.hitroll = 300
+    follower.damroll = 300
+
+    run(follower, "follow taskflleader")
+    run(leader, "group taskflfollow")
+
+    mob = spawn_mob(3068, leader.in_room, level=1)  # cityguard, killable
+
+    fight.set_fighting(follower, mob)
+    fight.set_fighting(mob, follower)
+    for _ in range(300):
+        fight.multi_hit(follower, mob, merc.TYPE_UNDEFINED)
+        if mob.position == merc.POS_DEAD or mob.hit < 0:
+            break
+
+    assert any("experience points" in line for line in leader.captured), leader.captured
+    assert any("experience points" in line for line in follower.captured), follower.captured
+    assert leader.exp > 0
+    assert follower.exp > 0
+
+
+def test_charmed_pet_survives_master_extract(booted_world):
+    """Extracting a master must not leave dangling ids on its followers.
+
+    Living.extract() used to skip stock's die_follower(ch) call entirely.
+    Without it, a charmed pet's `master` kept pointing at an instance id that
+    no longer existed in instance.characters, and any later unguarded
+    `instance.characters[ch.master]` read (e.g. fight.is_safe) would raise
+    KeyError instead of just treating the pet as ownerless.
+    """
+    owner = make_pc(name="Taskeowner", level=10)
+    room = owner.in_room
+    mob = spawn_mob(3068, room, level=1)
+    handler_ch.add_follower(mob, owner)
+    mob.affected_by.set_bit(merc.AFF_CHARM)
+    assert mob.master == owner.instance_id
+
+    owner.extract(True)
+
+    assert mob.master is None, "pet still points at its extracted master"
+
+    bystander = make_pc(name="Taskebystander", level=10, room_vnum=room.vnum)
+    # Must not raise KeyError resolving a dangling master id.
+    fight.is_safe(mob, bystander)
+
+
+def test_leader_master_pet_cleared_on_load(booted_world):
+    """Stock never persists master/leader, and saves pets separately.
+
+    The port persists master/leader/pet as raw ids in player.json. Those ids
+    are stale the instant the player logs back in (nothing on the other end
+    survived the reboot under the same instance id), so load must reset all
+    three to None. Pet persistence across reboots is a later Wave 2 feature;
+    for now a reloaded player always comes back petless.
+    """
+    orig_dir = settings.PLAYER_DIR
+    settings.PLAYER_DIR = tempfile.mkdtemp()
+    try:
+        pc = make_pc(name="Taskpersist", level=10)
+        pc.leader = 999999  # stale id, as if this player were mid-group at save time
+        pc.master = 999998
+        pc.pet = 999997
+        pc.save(force=True)
+
+        loaded = handler_pc.Pc.load("Taskpersist")
+
+        assert loaded is not None, "load returned nothing"
+        assert loaded.leader is None, "leader survived a save/load round trip"
+        assert loaded.master is None, "master survived a save/load round trip"
+        assert loaded.pet is None, "pet survived a save/load round trip"
+    finally:
+        settings.PLAYER_DIR = orig_dir

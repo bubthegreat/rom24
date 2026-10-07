@@ -79,6 +79,14 @@ class Pc(living.Living):
                 if self.environment:
                     if self._environment not in instance.global_instances.keys():
                         self.environment = None
+                # Stock never persists master/leader, and saves pets through
+                # a separate fwrite_pet block (not yet ported - Wave 2). The
+                # ids we do persist are stale the moment this player logs
+                # back in, since whoever/whatever they pointed at did not
+                # survive the reboot under the same instance id.
+                self.master = None
+                self.leader = None
+                self.pet = None
                 if self.inventory:
                     for instance_id in self.inventory[:]:
                         handler_item.Items.load(
