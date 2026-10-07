@@ -202,6 +202,7 @@
 - `freset` (not in stock) is level 0, so mortals can reset areas.
 - Abbreviations resolve to commands the player can't use: `g` resolves to goto, `o` to ofind, `p` to poofin, `pu` to purge, `sl` to slay. Mortals get "Huh?". Stock skips commands above the player's trust and keeps searching.
 - `at` is registered as `doat`.
+- `Pc.interpret` lacks stock's empty-argument return (`interp.c` ~378: `if (argument[0] == '\0') return;`). A whitespace-only line (reachable through `force`/`order`/`at`) raises IndexError. `Npc.interpret` already has the guard.
 
 **Stock reference.** `interp.c: interpret` (the command search loop with the trust check) and the `cmd_table` order and levels.
 
@@ -217,6 +218,7 @@
 - `pu` for a mortal is not purge (it resolves to the next allowed match, or "Huh?" as stock would).
 - A mortal typing `flag` / `freset` gets "Huh?".
 - An immortal `at <room> look` works.
+- `pc.interpret("   ")` is a silent no-op, and `force <pc>   ` (whitespace only) does not raise.
 
 ---
 
