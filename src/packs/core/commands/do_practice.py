@@ -15,7 +15,6 @@ from rom24 import instance
 def do_practice(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    temp, argument = game_utils.read_word(argument)
     if ch.is_npc():
         return
     if not argument:

@@ -26,13 +26,15 @@ def do_description(ctx):
                 ch.description = ""
                 ch.send("Description cleared.\n")
                 return
-        if argument[0] == "+":
+        elif argument[0] == "+":
             argument = argument[1:].lstrip()
 
             if len(argument) + len(ch.description) >= 1024:
                 ch.send("Description too long.\n")
                 return
             ch.description += argument + "\n"
+        else:
+            ch.description = argument + "\n"
 
     ch.send("Your description is:\n")
     ch.send(ch.description if ch.description else "(None).\n")
