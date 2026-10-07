@@ -646,7 +646,7 @@ def char_update():
 
 
 def item_update():
-    for item in instance.items.values():
+    for item in list(instance.items.values()):
         # go through affects and decrement */
         if item:
             for paf in item.affected[:]:
@@ -657,33 +657,38 @@ def item_update():
                 elif paf.duration < 0:
                     pass
                 else:
+                    # multiple affects. don't send the spelldown msg
                     multi = [
                         a
                         for a in item.affected
                         if a.type == paf.type and a is not paf and a.duration > 0
                     ]
-                    if multi and paf.type > 0 and const.skill_table[paf.type].msg_obj:
+                    has_type = isinstance(paf.type, str) and paf.type in const.skill_table
+                    if not multi and has_type and const.skill_table[paf.type].msg_obj:
                         if item.in_living:
-                            rch = instance.characters[item.in_living]
                             handler_game.act(
                                 const.skill_table[paf.type].msg_obj,
-                                rch,
+                                item.in_living,
                                 item,
                                 None,
                                 merc.TO_CHAR,
                             )
 
                         if item.in_room is not None and item.in_room.people[:]:
+                            rch = instance.characters[item.in_room.people[0]]
                             handler_game.act(
                                 const.skill_table[paf.type].msg_obj,
-                                item.in_room.people,
+                                rch,
                                 item,
                                 None,
                                 merc.TO_ALL,
                             )
                     item.affect_remove(paf)
+
+            if item.timer <= 0:
+                continue
             item.timer -= 1
-            if item.timer <= 0 or item.timer > 0:
+            if item.timer > 0:
                 continue
 
             if item.item_type == merc.ITEM_FOUNTAIN:
@@ -710,23 +715,20 @@ def item_update():
                 message = "$p crumbles into dust."
 
             if item.in_living:
-                if (
-                    state_checks.IS_NPC(instance.characters[item.in_living])
-                    and instance.characters[item.in_living].pShop
-                ):
-                    instance.characters[item.in_living].silver += item.cost // 5
+                if state_checks.IS_NPC(item.in_living) and item.in_living.pShop:
+                    item.in_living.silver += item.cost // 5
                 else:
                     handler_game.act(
                         message,
-                        instance.characters[item.in_living],
+                        item.in_living,
                         item,
                         None,
                         merc.TO_CHAR,
                     )
-                    if "float" in item.equipped_to:
+                    if item.equipped_to == "float":
                         handler_game.act(
                             message,
-                            instance.characters[item.in_living],
+                            item.in_living,
                             item,
                             None,
                             merc.TO_ROOM,
@@ -734,38 +736,35 @@ def item_update():
             elif item.in_room and item.in_room.people[:]:
                 if not (
                     item.in_item
-                    and instance.items[item.in_item].vnum == merc.OBJ_VNUM_PIT
-                    and not item.flags.take
+                    and item.in_item.vnum == merc.OBJ_VNUM_PIT
+                    and not item.in_item.flags.take
                 ):
-                    handler_game.act(
-                        message, item.in_room.people[:1], item, None, merc.TO_ROOM
-                    )
-                    handler_game.act(
-                        message, item.in_room.people[:1], item, None, merc.TO_CHAR
-                    )
+                    rch = instance.characters[item.in_room.people[0]]
+                    handler_game.act(message, rch, item, None, merc.TO_ROOM)
+                    handler_game.act(message, rch, item, None, merc.TO_CHAR)
 
             if (
-                item.item_type == merc.ITEM_CORPSE_PC or "float" in item.equipped_to
+                item.item_type == merc.ITEM_CORPSE_PC or item.equipped_to == "float"
             ) and item.inventory:
                 # save the contents */
                 for t_item_id in item.inventory[:]:
                     t_item = instance.items[t_item_id]
-                    t_item.get()
+                    item.get(t_item)
 
                     if item.in_item:  # in another object */
-                        t_item.put(item.in_item)
+                        item.in_item.put(t_item)
                     elif item.in_living:  # carried */
-                        if "float" in item.equipped_to:
+                        if item.equipped_to == "float":
                             if item.in_living.in_room is None:
                                 t_item.extract()
                             else:
-                                t_item.put(item.in_living.in_room)
+                                item.in_living.in_room.put(t_item)
                         else:
-                            t_item.put(item.in_living)
+                            item.in_living.put(t_item)
                     elif not item.in_room:  # destroy it */
                         t_item.extract()
                     else:  # to a room */
-                        t_item.put(item.in_room)
+                        item.in_room.put(t_item)
             item.extract()
     return
 

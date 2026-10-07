@@ -1,0 +1,145 @@
+"""Object decay (update.c: obj_update).
+
+Stock decrements a timer and, on expiry, picks a message by item type,
+spills contained items (to the room, the carrier, or the containing
+object -- but only for a PC corpse or a floating disc; an NPC corpse's
+unlooted contents are destroyed with it), and extracts the object.
+
+update.item_update previously had ``if timer <= 0 or timer > 0: continue``,
+a tautology (every int is either <= 0 or > 0) that skipped decay for every
+item, forever. The decay code that ran after that line (once reachable) had
+further bugs: it indexed ``instance.characters``/``instance.items`` with
+objects that are already resolved (``item.in_living``, ``item.in_item`` are
+properties returning objects, not ids), and it called ``.put()``/``.get()``
+backwards (on the item being moved instead of on its destination
+container).
+"""
+from rom24 import const, handler_game, instance, merc, update
+
+from helpers import make_pc, room_items, spawn_item, _room
+
+
+def test_timer_zero_item_is_never_extracted(booted_world):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    item = spawn_item(3011, room)  # bread; timer 0 means "does not decay"
+    assert item.timer == 0
+
+    update.item_update()
+
+    assert item.instance_id in instance.items
+    assert item.instance_id in room.items
+
+
+def test_food_in_inventory_decays_with_carrier_message(booted_world):
+    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    food = spawn_item(3011, pc)  # bread
+    food.timer = 1
+    start = len(pc.captured)
+
+    update.item_update()
+
+    assert food.instance_id not in instance.items
+    assert food.instance_id not in pc.inventory
+    out = "".join(pc.captured[start:])
+    assert "decomposes" in out
+
+
+def test_npc_corpse_decay_destroys_unlooted_contents(booted_world):
+    """Stock: only ITEM_CORPSE_PC (or a floating disc) spills contents on
+    decay. An ITEM_CORPSE_NPC's contents are destroyed along with it
+    (update.c: obj_update's spill-contents clause tests item_type ==
+    ITEM_CORPSE_PC, not CORPSE_NPC)."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    corpse = spawn_item(3010, room)  # reuse the pit's container shape
+    corpse.item_type = merc.ITEM_CORPSE_NPC
+    corpse.timer = 1
+    loot = spawn_item(3032, corpse)  # bag, stashed inside the corpse
+    start = len(pc.captured)
+
+    update.item_update()
+
+    assert corpse.instance_id not in instance.items
+    assert loot.instance_id not in instance.items
+    out = "".join(pc.captured[start:])
+    assert "decays into dust" in out
+
+
+def test_pc_corpse_decay_spills_contents_to_the_room(booted_world):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    corpse = spawn_item(3010, room)
+    corpse.item_type = merc.ITEM_CORPSE_PC
+    corpse.timer = 1
+    loot = spawn_item(3032, corpse)
+
+    update.item_update()
+
+    assert corpse.instance_id not in instance.items
+    assert loot.instance_id in instance.items
+    assert loot in room_items(room)
+
+
+def test_item_affect_with_string_type_wears_off_without_crash(booted_world):
+    """Today ``paf.type > 0`` raises TypeError once paf.type is a spell
+    name string (int vs str comparison). Also checks the wear-off message
+    fires when no other affect of the same type remains (the inverted
+    ``multi`` check)."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    item = spawn_item(3011, room)
+    paf = handler_game.AFFECT_DATA(
+        where=merc.TO_OBJECT, type="bless", level=10, duration=0,
+        location=0, modifier=0, bitvector=0,
+    )
+    item.affected.append(paf)
+    start = len(pc.captured)
+
+    update.item_update()  # must not raise TypeError
+
+    assert paf not in item.affected
+    out = "".join(pc.captured[start:])
+    assert "holy aura fades" in out
+
+
+def test_item_affect_message_suppressed_while_another_of_same_type_remains(booted_world):
+    """Stock sends msg_obj only when no other affect of the same type is
+    still active (update.c: ``paf_next == NULL || paf_next->type !=
+    paf->type || paf_next->duration > 0``). The port's ``multi`` check had
+    this inverted."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
+    item = spawn_item(3011, room)
+    expiring = handler_game.AFFECT_DATA(
+        where=merc.TO_OBJECT, type="bless", level=10, duration=0,
+        location=0, modifier=0, bitvector=0,
+    )
+    still_active = handler_game.AFFECT_DATA(
+        where=merc.TO_OBJECT, type="bless", level=10, duration=5,
+        location=0, modifier=0, bitvector=0,
+    )
+    item.affected.append(expiring)
+    item.affected.append(still_active)
+    start = len(pc.captured)
+
+    update.item_update()
+
+    assert expiring not in item.affected
+    assert still_active in item.affected
+    out = "".join(pc.captured[start:])
+    assert "holy aura fades" not in out
+
+
+def test_item_affect_ticks_down_without_removal(booted_world):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    item = spawn_item(3011, room)
+    paf = handler_game.AFFECT_DATA(
+        where=merc.TO_OBJECT, type="bless", level=10, duration=1,
+        location=0, modifier=0, bitvector=0,
+    )
+    item.affected.append(paf)
+
+    update.item_update()
+
+    assert paf in item.affected
+    assert paf.duration == 0
