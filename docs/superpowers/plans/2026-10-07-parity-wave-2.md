@@ -243,3 +243,13 @@ Fix each against stock, with a test each (`tests/gameplay/test_command_args.py`)
 5. `do_ofind` with a numeric argument indexes `instances_by_item[arg][argument]`, which is broken.
 6. `do_outfit` with no argument picks the last weapon. Stock picks the weapon skill the character knows best.
 7. `do_mwhere` uses a substring test. Stock uses `is_name`.
+
+---
+
+### Task 17: Wear/wield and shield-block follow-ups (found during Task 4)
+
+Fix each against stock, with a test each (`tests/gameplay/test_wear.py`):
+1. `fight.py` (~956) `check_shield_block` checks the attacker's shield instead of the victim's. Stock fight.c check_shield_block uses `get_eq_char(victim, WEAR_SHIELD)`.
+2. `do_wear` / `do_wield` have no level check. Stock wear_obj: `if (ch->level < obj->level) { "You must be level %d to use this object." ; act "$n tries to use $p, but is too inexperienced." }`.
+3. When `wear` / `wield` replaces a worn item, refusal messages are never shown (both branches pass verbose=False). `wear all` refusals are also silent. Match stock wear_obj and do_wear (fReplace / "wear all" semantics: stock's wear all passes fReplace FALSE and stays silent where stock is silent; check exactly).
+4. The weight message ("It is too heavy for you to wield.") text differs from stock. Match it.
