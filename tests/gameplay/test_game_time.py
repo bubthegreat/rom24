@@ -39,6 +39,13 @@ def test_tick_clock_sets_current_time_to_wall_clock(monkeypatch):
     stock's game_loop_unix stamps it from gettimeofday() once per pass."""
     fixed = 1_700_000_000.0
     monkeypatch.setattr(time_mod, "time", lambda: fixed)
+    # tick_clock() writes merc.current_time directly, not through
+    # monkeypatch, so monkeypatch has nothing to undo unless we first put
+    # it in charge of the attribute ourselves. Without this, the real
+    # current_time (0, from merc.py's module-level default) would stay
+    # clobbered at `fixed` for every test that runs after this one in the
+    # same pytest session.
+    monkeypatch.setattr(merc, "current_time", merc.current_time)
 
     result = comm.tick_clock()
 
