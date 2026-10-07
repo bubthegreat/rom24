@@ -374,6 +374,53 @@ def test_old_pfile_with_a_duplicate_loads_without_it(booted_world, player_dir, d
         _gone(loaded)
 
 
+def test_old_pfile_with_a_slot_missing_from_inventory_carries_it(
+    booted_world, player_dir, discord
+):
+    """The old drop/put/sell-a-worn-item bug saved a slot for an item no
+    longer in the inventory. Stock wears only what it carries, so the
+    worn item is carried again on load, once, and extract frees it."""
+    pc = make_pc(name="Eqslotload", room_vnum=3001, level=20)
+    sword = spawn_item(SWORD, pc)
+    run(pc, "wield sword")
+    pc.save(force=True)
+    weight, number = pc.carry_weight, pc.carry_number
+    pc.extract(True)
+    pdir = player_dir / "e" / "Eqslotload"
+    with open(pdir / "player.json") as fp:
+        raw = json.load(fp)
+    raw["__class__/rom24.handler_pc.Pc"]["inventory"] = []
+    raw["__class__/rom24.handler_pc.Pc"]["carry_weight"] = 0
+    raw["__class__/rom24.handler_pc.Pc"]["carry_number"] = 0
+    with open(pdir / "player.json", "w") as fp:
+        json.dump(raw, fp)
+    # The item was dropped while worn: its file says it lies in a room.
+    item_file = pdir / "inventory" / ("%d-item.json" % sword.instance_id)
+    with open(item_file) as fp:
+        iraw = json.load(fp)
+    iraw["__class__/rom24.handler_item.Items"]["_environment"] = _room(3001).instance_id
+    with open(item_file, "w") as fp:
+        json.dump(iraw, fp)
+
+    loaded = handler_pc.Pc.load("Eqslotload")
+    try:
+        _room(3001).put(loaded)  # as nanny does after the load
+        worn = instance.items[sword.instance_id]
+        assert loaded.inventory == [sword.instance_id]
+        assert loaded.equipped["main_hand"] == sword.instance_id
+        assert worn.environment is loaded
+        assert worn.equipped_to == "main_hand"
+        assert sword.instance_id not in _room(3001).items
+        assert (loaded.carry_weight, loaded.carry_number) == (weight, number)
+        loaded.extract(True)
+        assert sword.instance_id not in instance.items
+        assert discord.drain() == []
+    finally:
+        _gone(loaded)
+        if sword.instance_id in instance.items:
+            instance.items[sword.instance_id].extract()
+
+
 # --- Items.extract ----------------------------------------------------------------
 
 

@@ -113,11 +113,16 @@ class Pc(living.Living):
                         handler_item.Items.load(
                             instance_id=instance_id, player_name=self.name
                         )
-                for item_id in self.equipped.values():
+                # Stock wears only what it carries. The old drop/put/sell of
+                # a worn item saved a slot whose item had left the inventory;
+                # carry it again, so the worn armor and affects the pfile
+                # still counts stay matched and extract frees it.
+                for item_id in dict.fromkeys(self.equipped.values()):
                     if item_id and item_id not in self.inventory:
                         handler_item.Items.load(
                             instance_id=item_id, player_name=self.name
                         )
+                        self._carry_worn_item(instance.items[item_id])
             self.instance_setup()
         if self.instance_id:
             Pc.instance_count += 1
@@ -125,6 +130,15 @@ class Pc(living.Living):
             Pc.template_count += 1
         self._last_saved = None
         self._md5 = None
+
+    def _carry_worn_item(self, item):
+        holder = item.environment  # eg. the room it was dropped in
+        if holder is not None and item.instance_id in holder.inventory:
+            holder.get(item)
+        self.inventory.append(item.instance_id)
+        item.environment = self.instance_id
+        self.carry_number += item.get_number()
+        self.carry_weight += item.get_weight()
 
     def __del__(self):
         try:
