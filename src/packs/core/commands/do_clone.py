@@ -49,9 +49,9 @@ def do_clone(ctx):
         clone = object_creator.create_item(instance.item_templates[obj.vnum], 0)
         object_creator.clone_item(obj, clone)
         if obj.in_living:
-            clone.put(ch)
+            ch.put(clone)
         else:
-            clone.put(ch.in_room)
+            ch.in_room.put(clone)
         handler_item.recursive_clone(ch, obj, clone)
 
         handler_game.act("$n has created $p.", ch, clone, None, merc.TO_ROOM)
@@ -82,9 +82,14 @@ def do_clone(ctx):
                 new_obj = object_creator.create_item(instance.item_templates[obj.vnum], 0)
                 object_creator.clone_item(obj, new_obj)
                 handler_item.recursive_clone(ch, obj, new_obj)
-                new_obj.put(clone)
-                new_obj.equips_to = obj.equips_to
-        clone.put(ch.in_room)
+                clone.put(new_obj)
+                # Stock: new_obj->wear_loc = obj->wear_loc (a raw copy of the
+                # slot, bypassing equip_char's own AC/affect side effects,
+                # which clone_mobile already copied onto the new mobile).
+                wear_loc = obj.equipped_to
+                if wear_loc:
+                    clone.equipped[wear_loc] = new_obj.instance_id
+        ch.in_room.put(clone)
         handler_game.act("$n has created $N.", ch, None, clone, merc.TO_ROOM)
         handler_game.act("You clone $N.", ch, None, clone, merc.TO_CHAR)
         handler_game.wiznet(
