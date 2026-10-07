@@ -270,3 +270,79 @@ def test_extracting_a_container_with_no_environment_extracts_its_contents(booted
         assert item.instance_id not in instance.items
         assert item.instance_id not in instance.instances_by_item.get(item.vnum, [])
     assert discord.drain() == []
+
+
+# --- mstat, p_reset, number_fuzzy ---------------------------------------------------
+
+
+def _unused_mob_vnum():
+    return next(
+        vnum for vnum, tpl in instance.npc_templates.items()
+        if not instance.instances_by_npc.get(vnum) and not tpl.pShop
+    )
+
+
+def _unused_item_vnum(item_type=None):
+    return next(
+        vnum for vnum, tpl in instance.item_templates.items()
+        if not instance.instances_by_item.get(vnum)
+        and (item_type is None or tpl.item_type == item_type)
+    )
+
+
+def test_mstat_count_is_the_live_vnum_count(booted_world, discord):
+    imm = make_pc(name="Eqstatter", room_vnum=3001, level=merc.MAX_LEVEL)
+    vnum = _unused_mob_vnum()
+    mobs = [spawn_mob(vnum, imm.in_room) for _ in range(2)]
+    try:
+        out = run(imm, "mstat %s" % mobs[0].name.split()[0])
+
+        assert "Count: 2 " in out
+        assert discord.drain() == []
+    finally:
+        for mob in mobs:
+            _gone(mob)
+        _gone(imm)
+
+
+def test_p_reset_fills_the_newest_container(booted_world, discord):
+    """Stock get_obj_type returns the head of object_list: the newest copy."""
+    box_vnum = _unused_item_vnum(merc.ITEM_CONTAINER)
+    older = spawn_item(box_vnum, _room(3014))
+    newer = spawn_item(box_vnum, _room(3014))
+    item_vnum = _unused_item_vnum()
+    area = SimpleNamespace(
+        reset_list=[SimpleNamespace(command="P", arg1=item_vnum, arg2=-1, arg3=box_vnum, arg4=1)],
+        player_count=0,
+    )
+    try:
+        db.reset_area(area)
+
+        assert older.inventory == []
+        assert [instance.items[i].vnum for i in newer.inventory] == [item_vnum]
+        assert discord.drain() == []
+    finally:
+        older.extract()
+        newer.extract()
+
+
+@pytest.mark.parametrize("bits, number, expected", [
+    (0, 10, 9),
+    (1, 10, 10),
+    (2, 10, 10),
+    (3, 10, 11),
+    (0, 1, 1),   # UMAX(1, number)
+    (0, 0, 1),
+    (1, -5, 1),
+])
+def test_number_fuzzy_follows_stock_number_bits_2(monkeypatch, bits, number, expected):
+    widths = []
+
+    def getrandbits(width):
+        widths.append(width)
+        return bits
+
+    monkeypatch.setattr(game_utils.random, "getrandbits", getrandbits)
+
+    assert game_utils.number_fuzzy(number) == expected
+    assert widths == [2]

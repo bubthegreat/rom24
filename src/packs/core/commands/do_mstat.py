@@ -8,6 +8,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import tables
 from rom24 import const
+from rom24 import db
 from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import instance
@@ -38,7 +39,10 @@ def do_mstat(ctx):
     )
 
     if victim.is_npc():
-        ch.send("Count: %d  Killed: %d\n" % (victim.count, victim.killed))
+        # stock pIndexData->count: the live copies of this vnum.
+        ch.send(
+            "Count: %d  Killed: %d\n" % (db.npc_count(victim.vnum), victim.killed)
+        )
     ch.send(
         "Str: %d(%d)  Int: %d(%d)  Wis: %d(%d)  Dex: %d(%d)  Con: %d(%d)\n"
         % (

@@ -246,10 +246,12 @@ def p_reset(pArea, pReset, last, level, npc):
         limit = 999
     else:
         limit = pReset.arg2
+    # Stock get_obj_type: the first match in object_list, where
+    # create_object prepends, so the newest copy.
     item_to = None
     item_to_list = instance.instances_by_item.get(item_toTemplate.vnum, None)
     if item_to_list:
-        item_to = instance.global_instances[item_to_list[0]]
+        item_to = instance.global_instances[item_to_list[-1]]
 
     if (
         pArea.player_count > 0

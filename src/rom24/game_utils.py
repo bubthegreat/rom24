@@ -503,7 +503,13 @@ def dice(number, size):
 
 
 def number_fuzzy(number):
-    return random.randint(number - 1, number + 1)
+    # Stock: number_bits(2) is 0 -> one less, 3 -> one more, else unchanged.
+    bits = random.getrandbits(2)
+    if bits == 0:
+        number -= 1
+    elif bits == 3:
+        number += 1
+    return max(1, number)
 
 
 def number_argument(argument):
