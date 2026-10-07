@@ -6,6 +6,7 @@ from rom24 import game_utils
 from rom24 import merc
 from rom24 import interp
 from rom24 import handler_game
+from rom24 import instance
 from rom24 import api
 
 
@@ -24,14 +25,17 @@ def do_compare(ctx):
         return
     obj2 = None
     if not arg2:
-        for obj2 in ch.inventory[:]:
+        for obj2_id in ch.inventory[:]:
+            obj2 = instance.items[obj2_id]
             if (
                 obj2.equipped_to
                 and ch.can_see_item(obj2)
                 and obj1.item_type == obj2.item_type
-                and (obj1.equips_to & obj2.equips_to & ~merc.ITEM_TAKE) != 0
+                and (obj1.equips_to & obj2.equips_to)
             ):
                 break
+        else:
+            obj2 = None
 
         if not obj2:
             ch.send("You aren't wearing anything comparable.\n")

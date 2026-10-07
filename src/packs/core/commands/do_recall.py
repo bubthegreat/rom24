@@ -47,7 +47,7 @@ def do_recall(ctx):
             ch.check_improve("recall", True, 4)
         ch.send("You recall from combat!  You lose %d exps.\n" % lose)
         fight.stop_fighting(ch, True)
-    ch.move /= 2
+    ch.move //= 2
     handler_game.act("$n disappears.", ch, None, None, merc.TO_ROOM)
     ch.in_room.get(ch)
     location.put(ch)

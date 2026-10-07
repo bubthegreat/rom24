@@ -483,7 +483,7 @@ def con_get_timecode(self):
     self.character = ch
     log_buf = "%s@%s has connected." % (ch.name, self.addrport())
     logger.info(log_buf)
-    handler_game.wiznet(log_buf, None, None, merc.WIZ_SITES, 0, ch_dummy.trust)
+    handler_game.wiznet(log_buf, None, None, merc.WIZ_SITES, 0, ch.trust)
     if ch.is_immortal():
         ch.do_help("imotd")
         self.set_connected(con_read_imotd)
