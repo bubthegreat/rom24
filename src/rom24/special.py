@@ -181,8 +181,9 @@ def spec_nasty(ch):
                 and (victim.level < ch.level + 10)
             ):
                 ch.do_backstab(victim.name)
-            if ch.position != merc.POS_FIGHTING:
-                ch.do_murder(victim.name)
+                if ch.position != merc.POS_FIGHTING:
+                    ch.do_murder(victim.name)
+
                 # should steal some coins right away? :) */
                 return True
         return False  # No one to attack */

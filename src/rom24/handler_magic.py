@@ -236,7 +236,11 @@ def obj_cast_spell(sn, level, ch, victim, obj):
         and victim != ch
         and victim.master != ch.instance_id
     ):
-        for vch in ch.in_room.people[:]:
+        for vch_id in ch.in_room.people[:]:
+            vch = instance.characters.get(vch_id)
+            if vch is None:  # extracted earlier in this loop
+                continue
             if victim == vch and not victim.fighting:
                 fight.check_killer(victim, ch)
                 fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
+                break
