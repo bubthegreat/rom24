@@ -360,6 +360,10 @@ def test_switched_immortal_pages_through_the_descriptor(booted_world, add_help, 
         assert out == _lines(1, 8) + CONTINUE, out
         assert _type(d, "") == _lines(9, 16) + CONTINUE
         out = _type(d, "q")
+        # The rest is dropped and the prompt is back: the switched body's
+        # prompt (d->character), not the original's.
+        prompt = "\n<%dhp %dm %dmv> " % (mob.hit, mob.mana, mob.move)
+        assert out.startswith(prompt), repr(out)
         assert "Pager line" not in out and CONTINUE not in out, out
         assert d.showstr_point is None
 

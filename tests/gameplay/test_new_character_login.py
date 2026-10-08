@@ -146,14 +146,20 @@ def test_no_at_the_name_confirm_frees_the_first_character(new_login, discord):
 
 def test_drop_mid_creation_leaves_no_character(new_login, discord):
     d = new_login
-    for line in ["Nldrop", "y", "secret1", "secret1", "human"]:
-        _type(d, line)
-    assert d.is_connected(nanny.con_get_new_sex)
+    ch = None
+    try:
+        for line in ["Nldrop", "y", "secret1", "secret1", "human"]:
+            _type(d, line)
+            ch = d.character
+        assert d.is_connected(nanny.con_get_new_sex)
 
-    comm.close_socket(d)  # the socket drops while choosing a sex
+        comm.close_socket(d)  # the socket drops while choosing a sex
 
-    assert _registered("Nldrop") == ([], [])
-    assert discord.drain() == []
+        assert _registered("Nldrop") == ([], [])
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)  # safe to call twice
+        _gone(ch)
 
 
 def test_autosave_after_login_writes_the_chosen_race_and_class(
@@ -209,4 +215,4 @@ def test_autosave_mid_creation_writes_only_the_one_character(new_login, monkeypa
         assert discord.drain() == []
     finally:
         comm.close_socket(d)  # abandon creation: frees the unplaced Pc
-        assert _registered("Nlmidsave") == ([], [])
+    assert _registered("Nlmidsave") == ([], [])

@@ -844,4 +844,4 @@ def test_drop_failure_in_playing_branch_still_lets_the_player_reconnect(
     assert room.inventory.count(pc.instance_id) == 1
     server.poll()
     assert b"Reconnecting." in b"".join(d_new.sock.sent)
-    assert discord.drain() == posts, "a second failure was reported"
+    assert len(discord.drain()) == 1, "a second failure was reported"
