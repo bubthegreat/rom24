@@ -7,9 +7,12 @@ tests under ``src/areas/<name>/tests/`` share the single boot instead of each
 trying to boot their own. It also puts the gameplay helpers on ``sys.path`` so
 area tests can ``from helpers import ...`` the same way the gameplay suite does.
 """
+import logging
 import os
+import pathlib
 import random
 import sys
+import tempfile
 
 import pytest
 
@@ -84,6 +87,11 @@ def _no_repo_writes(tmp_path, monkeypatch):
     function-scoped fixture ever runs; this re-patch just keeps any
     mid-test pulse redirected to that same safe family of paths too.
     """
+    _redirect_repo_writes(monkeypatch, tmp_path)
+
+
+def _redirect_repo_writes(monkeypatch, tmp_path):
+    """Point every file the game writes at ``tmp_path`` (see _no_repo_writes)."""
     from rom24 import settings
 
     player_dir = tmp_path / "players"
@@ -146,3 +154,64 @@ def _isolate_reporting(monkeypatch):
     notify.reset()
     yield
     notify.reset()
+
+
+@pytest.fixture(autouse=True)
+def _snapshot_live_objects(request):
+    """Record every registered game-object id before the test runs.
+
+    The booted world is shared by the whole session, so a mob, item or
+    player a test makes and never extracts stays in its room for every
+    later test (Task 10 carry-ins 8 and 11: leftover cityguards in the
+    school room broke ``switch cityguard``; leftover bags and swords
+    changed what ``get`` found). ``pytest_runtest_teardown`` below extracts
+    whatever is new once the test's fixtures are torn down.
+
+    ``booted_world`` is session-scoped, so pytest sets it up before this
+    function-scoped fixture: the snapshot already holds the whole boot.
+    A world that is not booted yet has nothing to protect, and a boot later
+    in the test must not count as new, so then there is no snapshot.
+    """
+    from rom24 import instance
+    from helpers import live_ids
+
+    request.node._live_ids_before = live_ids() if instance.rooms else None
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_teardown(item, nextitem):
+    """After every fixture of the test is torn down, extract each character
+    and item the test made and left behind (``helpers.extract_new_objects``:
+    the production extract path; already-extracted objects are skipped;
+    never raises).
+
+    It runs after teardown, not inside a fixture, so every monkeypatch the
+    test made (registries, act, descriptor lists, ...) is already undone
+    and extraction sees the real game. Extraction itself writes no files
+    and posts nothing, but it runs with the same file redirect and Discord
+    isolation as a test, in case some path ever does.
+    """
+    try:
+        return (yield)
+    finally:
+        before = item.__dict__.pop("_live_ids_before", None)
+        if before is not None:
+            _extract_leftovers(before)
+
+
+def _extract_leftovers(before):
+    """Never raises: a teardown error must not fail or hide a test result."""
+    from helpers import extract_new_objects
+    from rom24 import notify
+
+    try:
+        with tempfile.TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as mp:
+            _redirect_repo_writes(mp, pathlib.Path(tmp))
+            mp.delenv(notify.WEBHOOK_ENV, raising=False)
+            notify.reset()
+            try:
+                extract_new_objects(before)
+            finally:
+                notify.reset()
+    except Exception:
+        logging.getLogger(__name__).exception("test isolation: cleanup failed")

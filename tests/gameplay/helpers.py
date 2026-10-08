@@ -4,7 +4,12 @@ Tests build a real playable Pc + mobs/items in a room, run command STRINGS via
 ``ch.interpret(...)`` (the full dispatch path -> ctx shim -> command logic), and
 assert on captured output + world state.
 """
+import logging
+
 from rom24 import handler_pc, const, merc, instance, object_creator
+from rom24 import handler_item, living
+
+logger = logging.getLogger(__name__)
 
 
 class _Desc:
@@ -110,3 +115,92 @@ def corpse_in_room(room):
         if it in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC) or "corpse" in (item.name or "").lower():
             return item
     return None
+
+
+# --- test isolation -----------------------------------------------------------
+# The booted world is shared by every test. The repo-root conftest snapshots
+# live_ids() before each test and calls extract_new_objects() after it.
+
+
+def live_ids():
+    """Every registered game-object id: rooms, characters and items."""
+    return set(instance.global_instances) | set(instance.characters) | set(instance.items)
+
+
+def _lookup(oid):
+    for registry in (instance.global_instances, instance.characters, instance.items):
+        obj = registry.get(oid)
+        if obj is not None:
+            return obj
+    return None
+
+
+def _remove_by_hand(oid, obj):
+    """Last resort when an extract raised: take the object out of its holder
+    and out of every registry and index, so later tests cannot see it."""
+    holder = instance.global_instances.get(getattr(obj, "_environment", None))
+    if holder is not None and oid in getattr(holder, "inventory", ()):
+        try:
+            holder.get(obj)
+        except Exception:
+            holder.inventory.remove(oid)
+    for registry in (
+        instance.global_instances,
+        instance.characters,
+        instance.players,
+        instance.npcs,
+        instance.items,
+    ):
+        registry.pop(oid, None)
+    for index in (
+        instance.instances_by_npc,
+        instance.instances_by_item,
+        instance.instances_by_player,
+    ):
+        for ids in index.values():
+            while oid in ids:
+                ids.remove(oid)
+
+
+def extract_new_objects(before):
+    """Extract every character and item registered since ``before`` (a
+    ``live_ids()`` snapshot); return their ids, newest first.
+
+    Characters go first, newest first, through the production
+    ``extract(True)`` (stock extract_char with fPull): it also extracts what
+    they carry, and a switched mob returns its player before the player
+    goes. Then the remaining items, newest first, through ``extract()``.
+    Anything already extracted is skipped. Rooms and anything older than
+    the snapshot are never touched. This never raises: a failing extract is
+    logged and the object is removed by hand.
+    """
+    found = {oid: _lookup(oid) for oid in sorted(live_ids() - before, reverse=True)}
+    for kind in (living.Living, handler_item.Items):
+        for oid, obj in found.items():
+            if not isinstance(obj, kind) or _lookup(oid) is None:
+                continue  # another kind, or already extracted
+            try:
+                if kind is living.Living:
+                    obj.extract(True)
+                else:
+                    obj.extract()
+                error = None
+            except Exception as exc:
+                error = exc
+            if _lookup(oid) is not None or oid in instance.players or error:
+                logger.warning(
+                    "test isolation: extracting %s %d (%s) left it behind (%r); "
+                    "removing it by hand",
+                    type(obj).__name__,
+                    oid,
+                    getattr(obj, "name", "?"),
+                    error,
+                )
+                try:
+                    _remove_by_hand(oid, obj)
+                except Exception:
+                    logger.exception("test isolation: could not remove %d by hand", oid)
+    return [
+        oid for oid, obj in found.items()
+        if isinstance(obj, (living.Living, handler_item.Items))
+    ]
