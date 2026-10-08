@@ -41,3 +41,35 @@ def test_time_code_matches_rfc6238_sha1_vectors():
     totp = _rfc_secret_auth()
     for moment, expected in _RFC_6238_VECTORS:
         assert totp.time_code(float(moment)) == expected, moment
+
+
+# --- Final fix wave: verify() compares in constant time. ---------------------
+# `token in trials` is an early-exit string compare, which leaks through
+# timing how much of a code was right. hmac.compare_digest takes the same
+# time however much matches; verify() runs it against every trial.
+
+
+def test_verify_compares_every_trial_with_compare_digest(monkeypatch):
+    totp = auth.TwoFactorAuth(auth.random_base32_token())
+    monkeypatch.setattr(auth.time, "time", lambda: 1234567890.0)
+    right = totp.time_code(1234567890.0)
+    calls = []
+    real = auth.hmac.compare_digest
+
+    def spy(a, b):
+        calls.append((a, b))
+        return real(a, b)
+
+    monkeypatch.setattr(auth.hmac, "compare_digest", spy)
+
+    assert totp.verify(right) is True
+    assert len(calls) == 3  # previous, current and next code, no early exit
+    calls.clear()
+    assert totp.verify("000000" if right != "000000" else "111111") is False
+    assert len(calls) == 3
+
+
+def test_verify_refuses_a_non_ascii_token_without_raising(monkeypatch):
+    totp = auth.TwoFactorAuth(auth.random_base32_token())
+    assert totp.verify("12345é") is False
+    assert totp.verify(int(totp.time_code(auth.time.time()))) is True

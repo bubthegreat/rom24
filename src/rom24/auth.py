@@ -120,10 +120,13 @@ class TwoFactorAuth:
         """
         if isinstance(token, int):
             token = "%06d" % token
+        token = str(token).encode("utf-8")
         trials = [self.time_code(time.time() + offset) for offset in (-30, 0, 30)]
-        if token in trials:
-            return True
-        return False
+        # compare_digest takes the same time however much of the code is
+        # right; check every trial, so the match position leaks nothing
+        # either. Bytes, as compare_digest refuses non-ASCII str.
+        matches = [hmac.compare_digest(token, trial.encode()) for trial in trials]
+        return any(matches)
 
     @property
     def secret(self):
