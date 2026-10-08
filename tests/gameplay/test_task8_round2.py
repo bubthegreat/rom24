@@ -40,45 +40,26 @@ def _gone(ch):
         ch.extract(True)
 
 
-def test_level_zero_plague_carrier_can_walk_into_a_room(
+def test_level_zero_plague_spreads_on_room_entry_without_crashing(
     monkeypatch, discord, booted_world
 ):
     """Room.put runs spread_plague for every plague carrier that enters a
-    room, so a level-0 plague affect crashed plain movement. The bystander
-    saves here, so only the duration roll is under test (see "Other bugs
-    found" in task-8-report.md for what happens on entry when one fails)."""
+    room, so a level-0 plague affect crashed plain movement. Stock:
+    plague.level = 0 - 1 = -1, and number_range(1, 2 * -1) returns its low
+    bound, 1, as the duration."""
     host = make_pc(name="Plaguewalker4", room_vnum=3001, level=10)
     host.affect_add(_level_zero_plague())
     host.move = 100
     start = host.in_room
     destination = instance.rooms[start.exit[merc.DIR_SOUTH].to_room]
-    bystander = make_pc(name="Plaguebystander4", room_vnum=destination.vnum, level=10)
-    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: True)
+    victim = make_pc(name="Plaguebystander4", room_vnum=destination.vnum, level=10)
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
+    monkeypatch.setattr(random, "getrandbits", lambda bits: 0)
     try:
         run(host, "south")
 
         assert host.in_room is destination
         assert discord.drain() == []
-        assert not bystander.is_affected(merc.AFF_PLAGUE)
-    finally:
-        _gone(host)
-        _gone(bystander)
-
-
-def test_level_zero_plague_spread_uses_stock_number_range_duration(
-    monkeypatch, booted_world
-):
-    """The spread itself: plague.level = 0 - 1 = -1, and stock
-    number_range(1, 2 * -1) returns its low bound, 1, as the duration."""
-    room = _room(merc.ROOM_VNUM_LIMBO)
-    host = make_pc(name="Plaguecarrier4", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)
-    host.affect_add(_level_zero_plague())
-    victim = make_pc(name="Plaguevictim4", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)
-    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
-    monkeypatch.setattr(random, "getrandbits", lambda bits: 0)
-    try:
-        room.spread_plague(host)
-
         caught = next(a for a in victim.affected if a.type == "plague")
         assert caught.level == -1
         assert caught.duration == 1
@@ -116,7 +97,6 @@ def test_level_zero_plague_spreads_on_char_update_without_crashing(
         monkeypatch.setattr(instance, "characters", real_characters)
         _gone(host)
         _gone(victim)
-
 
 
 def test_level_zero_npc_steals_coins_without_crashing(discord, booted_world):

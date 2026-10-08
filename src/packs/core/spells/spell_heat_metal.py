@@ -39,9 +39,9 @@ def spell_heat_metal(ctx):
         # item lives there too; see Task 20's equipment model).
         for item_id in list(victim.inventory):
             item = instance.items[item_id]
-            # Every `random.randint(1, item.level)` below is stock's
-            # number_range(1, item->level); a level-0 item would make
-            # random.randint(1, 0) raise, where stock just returns 1.
+            # Every number_range(1, item.level) below is stock's
+            # number_range(1, item->level). For a level-0 item it returns 1
+            # without a draw; Python's random.randint(1, 0) would raise.
             if (
                 game_utils.number_range(1, 2 * level) > item.level
                 and not handler_magic.saves_spell(level, victim, merc.DAM_FIRE)

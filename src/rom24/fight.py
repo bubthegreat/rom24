@@ -1129,11 +1129,14 @@ def death_cry(ch):
     num = random.getrandbits(4)
     if num == 0:
         msg = "$n hits the ground ... DEAD."
-    elif num == 1:
-        if ch.material == 0:
+    elif num in (1, 2):
+        # Stock case 1 is `if (ch->material == 0) { ...; break; }` with no
+        # break after it, so it falls through into case 2. material is a
+        # char pointer: new_char() leaves it NULL for players, and
+        # create_mobile always sets it, so only a player stops at case 1.
+        if num == 1 and not ch.is_npc():
             msg = "$n splatters blood on your armor."
-    elif num == 2:
-        if ch.parts.is_set(PART_GUTS):
+        elif ch.parts.is_set(PART_GUTS):
             msg = "$n spills $s guts all over the floor."
             vnum = OBJ_VNUM_GUTS
     elif num == 3:
@@ -1169,7 +1172,7 @@ def death_cry(ch):
                 item.value[3] = 1
             elif not ch.form.is_set(FORM_EDIBLE):
                 item.item_type = ITEM_TRASH
-            ch.in_room.put(item)
+        ch.in_room.put(item)
 
     if ch.is_npc():
         msg = "You hear something's death cry."
@@ -1321,10 +1324,9 @@ def xp_compute(gch, victim, total_levels):
         change = max(1, change)
         gch.alignment = min(1000, gch.alignment + change)
     else:  # improve this someday */
-        # gch.alignment can be negative here (align>500/<-500 above only
-        # ever multiply non-negative operands, so they're safe with plain
-        # //); C's `/` truncates toward zero while Python's `//` floors, so
-        # use c_div to stay bit-for-bit faithful to stock when it's negative.
+        # gch.alignment can be negative here. C's `/` truncates toward zero
+        # while Python's `//` floors, so c_div keeps this (like every
+        # game-state division) bit-for-bit faithful to stock.
         change = game_utils.c_div(
             game_utils.c_div(gch.alignment * base_exp, 500) * gch.level, total_levels
         )

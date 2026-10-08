@@ -113,8 +113,6 @@ class Room(
                 and instance_object.slots.light.value[2] != 0
             ):
                 self.available_light += 1
-            if instance_object.is_affected(merc.AFF_PLAGUE):
-                self.spread_plague(instance_object)
         if instance_object.is_item:
             if instance_object.flags.light and instance_object.value[2] != 0:
                 self.available_light += 1
@@ -124,6 +122,11 @@ class Room(
         except:
             pass
         instance_object.environment = self.instance_id
+        # Stock char_to_room links the character into the room first and
+        # spreads the plague last. Spreading earlier left the carrier's
+        # in_room unset, and the "shivers" act() crashed on it.
+        if instance_object.is_living and instance_object.is_affected(merc.AFF_PLAGUE):
+            self.spread_plague(instance_object)
         return instance_object
 
     def get(self, instance_object):
