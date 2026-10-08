@@ -25,6 +25,10 @@ def write_tables(listener=None, loc=DATA_DIR, extn=DATA_EXTN):
 
 def _encode(obj):
     # Stock's NULL spell_fun ("reserved"); read_tables turns it back.
+    # This round trip relies on tracker.skill_filter dropping every skill
+    # with a real spell function: only a falsy spell_fun (None, the port's
+    # spell_null, or SPELL_FUN_NULL) reaches this encoder. A real spell
+    # function would raise the TypeError below.
     if obj is const.SPELL_FUN_NULL:
         return "NULL"
     raise TypeError("%r is not JSON serializable" % (obj,))
