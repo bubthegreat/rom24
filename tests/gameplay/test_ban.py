@@ -10,10 +10,12 @@ can be checked before the full pfile loads; ``ban``/``allow`` are L2,
 """
 import json
 import os
+import select
 
 from helpers import make_pc, run
 
-from rom24 import ban, comm, handler_pc, merc, nanny, settings
+from rom24 import ban, comm, handler_pc, merc, nanny, pyom, settings
+from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 
 
@@ -51,6 +53,25 @@ def _client(monkeypatch):
     comm.init_descriptor(d)
     d.send_buffer = ""  # drop the random greeting
     return d
+
+
+def _server(monkeypatch, *clients):
+    """A real TelnetServer, wired as pyom wires it (on_disconnect =
+    pyom.on_disconnect, which runs comm.close_socket inside a boundary
+    guard). No real listening socket: built with __new__, and
+    select.select is replaced with a fake that reports nothing extra to
+    read/write (same pattern as test_reconnect_disconnect.py's _server)."""
+    server = TelnetServer.__new__(TelnetServer)
+    server.clients = {c.fileno: c for c in clients}
+    server.server_fileno = 99
+    server.timeout = 0.0
+    server.on_disconnect = pyom.on_disconnect
+
+    def fake_select(recv, send, err, timeout):
+        return [], list(send), []
+
+    monkeypatch.setattr(select, "select", fake_select)
+    return server
 
 
 # ---------------------------------------------------------------------------
@@ -134,6 +155,46 @@ def test_non_banned_site_still_gets_the_greeting(monkeypatch, booted_world):
     assert d.active is True
     assert d in merc.descriptor_list
     assert d.host == "9.9.9.9"
+
+
+def test_ban_all_rejection_survives_the_next_poll_without_crashing(
+    monkeypatch, booted_world, discord
+):
+    """(CRITICAL, fix round 1) comm.init_descriptor's BAN_ALL branch used to
+    send the refusal and `return` before d.character/d.original/d.snoop_by
+    were ever set (those were only set on the normal, not-banned path,
+    further down). TelnetClient never sets them itself.
+
+    miniboa's TelnetServer.poll() registers a brand-new client in
+    server.clients BEFORE calling on_connect (init_descriptor) -- so even a
+    client this function refuses and never adds to merc.descriptor_list is
+    still polled again on the very next pass. An inactive client there goes
+    to on_disconnect -> comm.close_socket, which reads those three
+    attributes unconditionally: AttributeError, caught and reported to
+    Discord by boundary.guard (pyom.on_disconnect), for every single banned
+    connection attempt.
+    """
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    ban.ban_list.append(ban.Ban("1.2.3.4", 10, {ban.BAN_ALL}))
+
+    d = TelnetClient(_FakeSock(1), ("1.2.3.4", 4000))
+    d.address = "1.2.3.4"
+
+    # TelnetServer.poll() would have already done this (self.clients[fileno]
+    # = new_client) before ever calling on_connect.
+    server = _server(monkeypatch, d)
+    comm.init_descriptor(d)  # on_connect: the accept-time BAN_ALL refusal
+
+    assert d.active is False
+    assert d not in merc.descriptor_list
+    sent = b"".join(d.sock.sent).decode("cp1252")
+    assert "Your site has been banned from this mud." in sent
+
+    server.poll()  # the next pass: on_disconnect(d) -> close_socket(d)
+
+    assert d.fileno not in server.clients
+    assert d not in merc.descriptor_list
+    assert discord.drain() == []
 
 
 def test_newbies_ban_does_not_trip_the_all_check_at_accept(monkeypatch, booted_world):

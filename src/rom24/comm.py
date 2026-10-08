@@ -173,6 +173,20 @@ def init_descriptor(d):
     d.set_connected(nanny.con_get_name)
     d.host = d.address
 
+    # These must exist before ANY early return below. TelnetServer.poll()
+    # (miniboa) already added this client to server.clients before calling
+    # us (on_connect), so even a client we refuse here and never add to
+    # merc.descriptor_list is polled again next pass: an inactive client
+    # goes to on_disconnect -> comm.close_socket, which reads
+    # d.character/d.original/d.snoop_by unconditionally. TelnetClient never
+    # sets them itself. Leaving them unset past a BAN_ALL refusal's
+    # `return` raised AttributeError in close_socket on the very next poll,
+    # and boundary.guard reported every single banned connection attempt
+    # to Discord.
+    d.character = None
+    d.original = None
+    d.snoop_by = None
+
     # Stock comm.c new_descriptor: a BAN_ALL site is refused before the
     # greeting is ever sent, and never joins descriptor_list.
     if ban.check_ban(d.host, ban.BAN_ALL):
@@ -189,9 +203,6 @@ def init_descriptor(d):
     greeting = random.choice(merc.greeting_list)
     d.send(greeting.text)
     d.active = True
-    d.character = None
-    d.original = None
-    d.snoop_by = None
     d.close = d.deactivate
     # Gain control over process output without messing with miniboa.
     d.miniboa_send = d.socket_send
