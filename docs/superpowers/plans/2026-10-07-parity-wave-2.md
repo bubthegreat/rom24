@@ -284,3 +284,20 @@ Fix each against stock, with a test each (`tests/gameplay/test_wear.py`):
 **Fix.** For a missing **registration** of an existing implementation (like ventriloquate), or a wrong table value, fix it with a test: `cast ventriloquate` works end to end for a mage at a level that has it. For a stock entry with **no implementation** at all, do not implement it here. List it in a new `docs/superpowers/plans/2026-10-07-parity-wave-3-backlog.md` with its stock file:function and a size estimate.
 
 **Report.** One table per audited source, listing every divergence and its decision.
+
+---
+
+### Task 20: Character-creation flow parity (found during Task 9)
+
+**Bugs.**
+1. **Half-created characters get saved.** A new character is registered (and has a descriptor) as soon as its name is entered. Autosave and char_update therefore save a half-created level-0 character. If the player then abandons creation, the name stays taken by a level-0 pfile. Stock adds the character to `char_list` only in CON_READ_MOTD (comm.c ~2074). Before that, nothing walks over the character or saves it.
+2. **Characters being created share their picks.** `nanny.ch_selections` is one module-level dict, so two connections creating characters at the same time share race, class and weapon choices. Stock keeps all creation state on the character/pcdata.
+3. **The legacy-format pfile login path fails.** `ch_dummy.stub` is missing on that path. Either fix it, or prove the path is unreachable and say so in the report. Do not delete loaders.
+
+**Fix.** Match stock. A character in nanny states other than playing must not be walked by char_update, autosave, autoquit, weather, or any other update loop, and must not be saved by them. Choose the smallest of these two:
+- register the character at CON_READ_MOTD, as stock does; or
+- keep the registration and gate every update and save loop on `desc.is_connected(con_playing)`.
+
+Explain the choice in the report. Creation state lives per character or per descriptor.
+
+**Tests** (all through the real nanny path): an autosave tick during creation writes no pfile, and abandoning creation leaves no pfile and no registered Pc. Two concurrent creations keep separate picks. A character that finishes creation is saved normally, with its chosen race and class.
