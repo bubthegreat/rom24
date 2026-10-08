@@ -621,6 +621,8 @@ def con_read_motd(self):
         ch.in_room.put(pet)
         handler_game.act("$n has entered the game.", pet, None, None, merc.TO_ROOM)
 
+    ch.do_unread("")
+
 
 def con_playing(self):
     command = self.get_command()

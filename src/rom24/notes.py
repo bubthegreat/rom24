@@ -1,0 +1,238 @@
+"""Notes and boards: stock note.c.
+
+Five spools ("boards"): note (expires after 14 days), idea (28 days),
+penalty, news and changes (these three never expire). Expired notes are
+dropped only when the boards load at boot (``load_notes``, called from
+``db.boot_db``), never afterwards.
+
+Each note has a sender, a display date string, a ``date_stamp`` (epoch
+seconds, stamped from ``merc.current_time``), a space-separated ``to_list``,
+a subject and a text body. A note is visible to a reader ("is_note_to") when
+the reader is the sender, ``to_list`` names "all", the reader is immortal and
+``to_list`` names "immortal", ``to_list`` names the reader's clan, or
+``to_list`` names the reader.
+
+Storage: one JSON file per board under ``settings.SYSTEM_DIR/notes/``. Each
+write (post or remove) rewrites the whole file atomically: a temp file is
+written, then ``os.replace``d over the real file, so a crash mid-write never
+leaves a half-written board.
+
+Owner decision (a documented fix over stock): stock's note_remove forgets to
+save a recipient-only ``remove`` (the name silently comes back after a
+reboot). This port persists it instead -- ``note_remove`` saves the board in
+both the "strip one name" and the "delete the whole note" branches.
+
+``note forward`` (not part of stock 2.4b6; a KBK pack feature) is out of
+scope here, left for a later pack.
+"""
+import json
+import logging
+import os
+
+logger = logging.getLogger(__name__)
+
+from rom24 import game_utils
+from rom24 import merc
+from rom24 import settings
+
+NOTE_NOTE = "note"
+NOTE_IDEA = "idea"
+NOTE_PENALTY = "penalty"
+NOTE_NEWS = "news"
+NOTE_CHANGES = "changes"
+
+ALL_TYPES = (NOTE_NOTE, NOTE_IDEA, NOTE_PENALTY, NOTE_NEWS, NOTE_CHANGES)
+
+_DAY = 24 * 60 * 60
+
+# (file name, expiry in seconds (0 = never), the plural noun used in messages)
+_BOARD_SPECS = {
+    NOTE_NOTE: ("notes.json", 14 * _DAY, "notes"),
+    NOTE_IDEA: ("ideas.json", 28 * _DAY, "ideas"),
+    NOTE_PENALTY: ("penalties.json", 0, "penalties"),
+    NOTE_NEWS: ("news.json", 0, "news"),
+    NOTE_CHANGES: ("changes.json", 0, "changes"),
+}
+
+# Attribute on Pc holding the last-read stamp for each board (Pc already
+# defines these; see handler_pc.Pc.__init__).
+_LAST_READ_ATTR = {
+    NOTE_NOTE: "last_note",
+    NOTE_IDEA: "last_idea",
+    NOTE_PENALTY: "last_penalty",
+    NOTE_NEWS: "last_news",
+    NOTE_CHANGES: "last_changes",
+}
+
+# In-memory board state: type -> list[Note], oldest first (append order).
+boards = {t: [] for t in ALL_TYPES}
+
+
+class Note:
+    """One note/idea/penalty/news/changes entry."""
+
+    def __init__(self, type, sender="", date="", date_stamp=0, to_list="", subject="", text=""):
+        self.type = type
+        self.sender = sender
+        self.date = date
+        self.date_stamp = date_stamp
+        self.to_list = to_list
+        self.subject = subject
+        self.text = text
+
+    def to_dict(self):
+        return {
+            "sender": self.sender,
+            "date": self.date,
+            "date_stamp": self.date_stamp,
+            "to_list": self.to_list,
+            "subject": self.subject,
+            "text": self.text,
+        }
+
+    @classmethod
+    def from_dict(cls, type, data):
+        return cls(
+            type,
+            sender=data.get("sender", ""),
+            date=data.get("date", ""),
+            date_stamp=data.get("date_stamp", 0),
+            to_list=data.get("to_list", ""),
+            subject=data.get("subject", ""),
+            text=data.get("text", ""),
+        )
+
+
+def list_name(type):
+    return _BOARD_SPECS[type][2]
+
+
+def _board_dir():
+    # Read settings.SYSTEM_DIR at call time (not import time) so a test's
+    # monkeypatch of it takes effect.
+    return os.path.join(settings.SYSTEM_DIR, "notes")
+
+
+def _board_path(type):
+    filename, _, _ = _BOARD_SPECS[type]
+    return os.path.join(_board_dir(), filename)
+
+
+def _atomic_write(path, payload):
+    directory = os.path.dirname(path)
+    os.makedirs(directory, exist_ok=True)
+    tmp_path = path + ".tmp"
+    with open(tmp_path, "w") as fp:
+        json.dump(payload, fp, indent=2)
+    os.replace(tmp_path, path)
+
+
+def load_board(type):
+    """Load one board's JSON file into `boards[type]`, pruning expired notes.
+
+    Expiry (stock load_thread's `free_time` check) is applied only here, at
+    load time -- never while the board sits in memory during a session.
+    """
+    path = _board_path(type)
+    _, expire_seconds, _ = _BOARD_SPECS[type]
+
+    try:
+        with open(path, "r") as fp:
+            raw = json.load(fp)
+    except (OSError, ValueError):
+        boards[type] = []
+        return
+
+    notes = [Note.from_dict(type, entry) for entry in raw]
+    if expire_seconds:
+        cutoff = merc.current_time - expire_seconds
+        notes = [n for n in notes if n.date_stamp >= cutoff]
+    boards[type] = notes
+
+
+def load_notes():
+    """Load all five boards, in stock boot_db order."""
+    for type in ALL_TYPES:
+        load_board(type)
+
+
+def save_board(type):
+    _atomic_write(_board_path(type), [n.to_dict() for n in boards[type]])
+
+
+def append_note(note):
+    boards[note.type].append(note)
+    save_board(note.type)
+
+
+def is_note_to(ch, note):
+    """Stock note.c is_note_to: is `note` addressed to `ch`?"""
+    if ch.name.lower() == note.sender.lower():
+        return True
+    if game_utils.is_exact_name("all", note.to_list):
+        return True
+    if ch.is_immortal() and game_utils.is_exact_name("immortal", note.to_list):
+        return True
+    if ch.is_clan() and game_utils.is_exact_name(ch.clan.name, note.to_list):
+        return True
+    if game_utils.is_exact_name(ch.name, note.to_list):
+        return True
+    return False
+
+
+def hide_note(ch, note):
+    """Stock note.c hide_note: should `note` be hidden from `ch` (already
+    read, ch's own note, or not addressed to ch)?"""
+    if ch.is_npc():
+        return True
+
+    last_read = getattr(ch, _LAST_READ_ATTR[note.type])
+    if note.date_stamp <= last_read:
+        return True
+
+    if ch.name.lower() == note.sender.lower():
+        return True
+
+    if not is_note_to(ch, note):
+        return True
+
+    return False
+
+
+def update_read(ch, note):
+    """Stock note.c update_read: advance ch's last-read stamp for this board."""
+    if ch.is_npc():
+        return
+    attr = _LAST_READ_ATTR[note.type]
+    setattr(ch, attr, max(getattr(ch, attr), note.date_stamp))
+
+
+def catchup(ch, type):
+    """Stock note.c catchup: set ch's last-read stamp for this board to now."""
+    setattr(ch, _LAST_READ_ATTR[type], merc.current_time)
+
+
+def count_spool(ch, type):
+    """Stock note.c count_spool: how many notes on this board are unread?"""
+    return sum(1 for note in boards[type] if not hide_note(ch, note))
+
+
+def note_remove(ch, note, delete):
+    """Stock note.c note_remove, with a documented fix: a recipient-only
+    removal (delete=False, ch is not the sender) is persisted to disk, where
+    stock forgets to save it (the name silently reappears after a reboot).
+    """
+    if not delete:
+        words = [w for w in note.to_list.split() if w.lower() != ch.name.lower()]
+        if ch.name.lower() != note.sender.lower() and words:
+            note.to_list = " ".join(words)
+            save_board(note.type)
+            return
+
+    # Nuke the whole note.
+    try:
+        boards[note.type].remove(note)
+    except ValueError:
+        logger.error("Note_remove: pnote not found.")
+        return
+    save_board(note.type)

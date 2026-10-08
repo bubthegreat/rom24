@@ -79,6 +79,10 @@ class Pc(living.Living):
         # The pfile's saved pet block (stock #PET), held until
         # nanny.con_read_motd rebuilds the pet (pet_persist.restore_pet).
         self._pet_save = None
+        # The note/idea/penalty/news/changes post currently being composed
+        # (stock ch->pnote). Never persisted -- stock never saves it either,
+        # so it is lost at quit, same as stock.
+        self.pnote = None
         if template or kwargs:
             if template and not kwargs:
                 self.name = template
@@ -748,7 +752,7 @@ class Pc(living.Living):
                 continue
             elif str(k) in ("desc", "send"):
                 continue
-            elif str(k) in ("_last_saved", "_md5", "_pet_save"):
+            elif str(k) in ("_last_saved", "_md5", "_pet_save", "pnote"):
                 continue
             else:
                 tmp_dict[k] = v

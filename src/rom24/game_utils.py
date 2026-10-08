@@ -491,6 +491,25 @@ def is_name(arg, name):
     return False
 
 
+def is_exact_name(string, namelist):
+    """Whole-word, case-insensitive match of `string` against the
+    space-separated `namelist`. Mirrors stock handler.c is_exact_name, used by
+    note.c's is_note_to to match a note's recipient list ("all", "immortal",
+    a clan name, or a player name) one token at a time.
+    """
+    if not string or not namelist:
+        return False
+    target = string.lower()
+    remainder = namelist
+    while remainder:
+        remainder, word = read_word(remainder)
+        if not word:
+            return False
+        if word == target:
+            return True
+    return False
+
+
 def c_div(a, b):
     """Integer division that truncates toward zero, like C's `/` operator.
 

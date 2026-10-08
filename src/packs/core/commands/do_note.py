@@ -1,0 +1,275 @@
+"""Notes and boards: stock note.c's parse_note, split one command per board.
+
+note/idea/penalty/news/changes all share one dispatcher (``_parse_note``),
+parameterized by board type -- exactly like stock's ``parse_note(ch,
+argument, type)``, called from five one-line ``do_<board>`` wrappers.
+
+Subcommands: read [next|N|all] (empty means "read next"), list, remove N,
+delete N (trust >= L1), catchup, then (gated: news needs L7, changes needs
+L1) +, -, subject, to, clear, show, post/send.
+
+Two stock message strings are missing their line terminator in note.c ("There
+aren't that many %s." in the remove/delete branches, and "You aren't high
+enough level to write %s." in the write-trust gate) -- kept verbatim here for
+parity; it is a cosmetic stock bug, not a behavior difference.
+"""
+import time
+
+from rom24 import api
+from rom24 import game_utils
+from rom24 import merc
+from rom24 import notes
+
+
+def _prefix(abbrev, full):
+    """stock str_prefix(abbrev, full), inverted to a plain bool: True when
+    `abbrev` is a (possibly empty) prefix of `full`."""
+    return full.startswith(abbrev)
+
+
+def _is_number(s):
+    if not s:
+        return False
+    if s[0] in "+-":
+        s = s[1:]
+    return s.isdigit() and s != ""
+
+
+def _no_notes_message(type):
+    return {
+        notes.NOTE_NOTE: "There are no notes for you.\n",
+        notes.NOTE_IDEA: "There are no ideas for you.\n",
+        notes.NOTE_PENALTY: "There are no penalties for you.\n",
+        notes.NOTE_NEWS: "There is no news for you.\n",
+        notes.NOTE_CHANGES: "There are no changes for you.\n",
+    }[type]
+
+
+def _send_note(ch, note, index):
+    ch.send(
+        "[%3d] %s: %s\n%s\nTo: %s\n" % (index, note.sender, note.subject, note.date, note.to_list)
+    )
+    ch.send(note.text)
+
+
+def _attach(ch, type):
+    """stock note_attach: start a new in-progress note, if there isn't one
+    already (of any type -- a second attach while one is in progress is a
+    no-op, same as stock)."""
+    if ch.pnote is None:
+        ch.pnote = notes.Note(type, sender=ch.name, date="", date_stamp=0, to_list="", subject="", text="")
+
+
+def _read_next(ch, type, name):
+    pos = 0
+    for note in notes.boards[type]:
+        if not notes.hide_note(ch, note):
+            _send_note(ch, note, pos)
+            notes.update_read(ch, note)
+            return
+        if notes.is_note_to(ch, note):
+            pos += 1
+    ch.send("You have no unread %s.\n" % name)
+
+
+def _read_numbered(ch, type, name, anum, fAll):
+    pos = 0
+    for note in notes.boards[type]:
+        if notes.is_note_to(ch, note):
+            if pos == anum or fAll:
+                _send_note(ch, note, pos)
+                notes.update_read(ch, note)
+                return
+            pos += 1
+    ch.send("There aren't that many %s.\n" % name)
+
+
+def _do_read(ch, type, name, remainder):
+    stripped = remainder.strip()
+    if stripped.lower() == "all":
+        _read_numbered(ch, type, name, 0, True)
+        return
+    if stripped == "" or _prefix(stripped.lower(), "next"):
+        _read_next(ch, type, name)
+        return
+    if _is_number(stripped):
+        _read_numbered(ch, type, name, int(stripped), False)
+        return
+    ch.send("Read which number?\n")
+
+
+def _do_list(ch, type, name):
+    pos = 0
+    out = ""
+    for note in notes.boards[type]:
+        if notes.is_note_to(ch, note):
+            marker = " " if notes.hide_note(ch, note) else "N"
+            out += "[%3d%s] %s: %s\n" % (pos, marker, note.sender, note.subject)
+            pos += 1
+    if pos == 0:
+        ch.send(_no_notes_message(type))
+    else:
+        ch.send(out)
+
+
+def _do_remove_or_delete(ch, type, name, remainder, delete):
+    if not _is_number(remainder.strip()):
+        ch.send("Note %s which number?\n" % ("delete" if delete else "remove"))
+        return
+    anum = int(remainder.strip())
+    pos = 0
+    for note in notes.boards[type]:
+        if notes.is_note_to(ch, note):
+            if pos == anum:
+                notes.note_remove(ch, note, delete)
+                ch.send("Ok.\n")
+                return
+            pos += 1
+    # Stock bug kept verbatim: no newline on this message.
+    ch.send("There aren't that many %s." % name)
+
+
+def _parse_note(ch, argument, type):
+    if ch.is_npc():
+        return
+
+    name = notes.list_name(type)
+    remainder, arg = game_utils.read_word(argument)
+
+    if _prefix(arg, "read"):
+        _do_read(ch, type, name, remainder)
+        return
+
+    if _prefix(arg, "list"):
+        _do_list(ch, type, name)
+        return
+
+    if _prefix(arg, "remove"):
+        _do_remove_or_delete(ch, type, name, remainder, False)
+        return
+
+    if _prefix(arg, "delete") and ch.trust >= merc.L1:
+        _do_remove_or_delete(ch, type, name, remainder, True)
+        return
+
+    if _prefix(arg, "catchup"):
+        notes.catchup(ch, type)
+        return
+
+    # Below this point only certain people can edit notes. Stock checks this
+    # unconditionally once the subcommand wasn't one of the above -- so an
+    # unrecognized word on a news/changes board hits this gate too, before
+    # ever reaching the final "You can't do that." fallback.
+    if (type == notes.NOTE_NEWS and ch.trust < merc.L7) or (
+        type == notes.NOTE_CHANGES and ch.trust < merc.L1
+    ):
+        # Stock bug kept verbatim: no newline on this message.
+        ch.send("You aren't high enough level to write %s." % name)
+        return
+
+    if arg == "+":
+        _attach(ch, type)
+        if ch.pnote.type != type:
+            ch.send("You already have a different note in progress.\n")
+            return
+        if len(ch.pnote.text) + len(remainder) >= 4096:
+            ch.send("Note too long.\n")
+            return
+        ch.pnote.text = ch.pnote.text + remainder + "\n"
+        ch.send("Ok.\n")
+        return
+
+    if arg == "-":
+        _attach(ch, type)
+        if ch.pnote.type != type:
+            ch.send("You already have a different note in progress.\n")
+            return
+        if not ch.pnote.text:
+            ch.send("No lines left to remove.\n")
+            return
+        lines = ch.pnote.text.splitlines(True)
+        lines.pop()
+        ch.pnote.text = "".join(lines)
+        return
+
+    if _prefix(arg, "subject"):
+        _attach(ch, type)
+        if ch.pnote.type != type:
+            ch.send("You already have a different note in progress.\n")
+            return
+        ch.pnote.subject = remainder
+        ch.send("Ok.\n")
+        return
+
+    if _prefix(arg, "to"):
+        _attach(ch, type)
+        if ch.pnote.type != type:
+            ch.send("You already have a different note in progress.\n")
+            return
+        ch.pnote.to_list = remainder
+        ch.send("Ok.\n")
+        return
+
+    if _prefix(arg, "clear"):
+        ch.pnote = None
+        ch.send("Ok.\n")
+        return
+
+    if _prefix(arg, "show"):
+        if ch.pnote is None:
+            ch.send("You have no note in progress.\n")
+            return
+        if ch.pnote.type != type:
+            ch.send("You aren't working on that kind of note.\n")
+            return
+        ch.send("%s: %s\nTo: %s\n" % (ch.pnote.sender, ch.pnote.subject, ch.pnote.to_list))
+        ch.send(ch.pnote.text)
+        return
+
+    if _prefix(arg, "post") or _prefix(arg, "send"):
+        if ch.pnote is None:
+            ch.send("You have no note in progress.\n")
+            return
+        if ch.pnote.type != type:
+            ch.send("You aren't working on that kind of note.\n")
+            return
+        if ch.pnote.to_list == "":
+            ch.send("You need to provide a recipient (name, all, or immortal).\n")
+            return
+        if ch.pnote.subject == "":
+            ch.send("You need to provide a subject.\n")
+            return
+        ch.pnote.date = time.ctime(merc.current_time)
+        ch.pnote.date_stamp = merc.current_time
+        notes.append_note(ch.pnote)
+        ch.pnote = None
+        return
+
+    ch.send("You can't do that.\n")
+
+
+def do_note(ctx):
+    _parse_note(ctx.ch, ctx.arg, notes.NOTE_NOTE)
+
+
+def do_idea(ctx):
+    _parse_note(ctx.ch, ctx.arg, notes.NOTE_IDEA)
+
+
+def do_penalty(ctx):
+    _parse_note(ctx.ch, ctx.arg, notes.NOTE_PENALTY)
+
+
+def do_news(ctx):
+    _parse_note(ctx.ch, ctx.arg, notes.NOTE_NEWS)
+
+
+def do_changes(ctx):
+    _parse_note(ctx.ch, ctx.arg, notes.NOTE_CHANGES)
+
+
+api.register("note", do_note, pos=merc.POS_SLEEPING, level=0, log=merc.LOG_NORMAL, show=1)
+api.register("idea", do_idea, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)
+api.register("penalty", do_penalty, pos=merc.POS_DEAD, level=merc.L7, log=merc.LOG_NORMAL, show=1)
+api.register("news", do_news, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)
+api.register("changes", do_changes, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

@@ -35,6 +35,12 @@ def booted_world(tmp_path_factory):
     it append-then-read, the same "create it if it's not there yet" dance
     ``settings.py`` does at import time for the real file, so the redirected
     path needs to exist up front too.
+
+    ``boot_db()`` also calls ``notes.load_notes()`` (Task 12), which reads
+    ``settings.SYSTEM_DIR/notes/*.json`` — the owner's real note boards by
+    default. Redirect ``SYSTEM_DIR`` here too, before boot, for the same
+    reason: the per-test ``_no_repo_writes`` fixture runs too late for this
+    one-time session boot.
     """
     from rom24 import db, settings
     from rom24.hotfix import init_monitoring
@@ -42,6 +48,9 @@ def booted_world(tmp_path_factory):
     instance_num_file = tmp_path_factory.mktemp("world") / "instance_tracker.txt"
     instance_num_file.touch()
     settings.INSTANCE_NUM_FILE = str(instance_num_file)
+
+    system_dir = tmp_path_factory.mktemp("system")
+    settings.SYSTEM_DIR = str(system_dir)
 
     random.seed(1234)
     init_monitoring()
@@ -84,7 +93,22 @@ def _no_repo_writes(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "BUG_FILE", str(tmp_path / "bug.txt"))
     monkeypatch.setattr(settings, "TYPO_FILE", str(tmp_path / "typo.txt"))
     monkeypatch.setattr(settings, "INSTANCE_NUM_FILE", str(tmp_path / "instance_tracker.txt"))
+    system_dir = tmp_path / "system"
+    system_dir.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(settings, "SYSTEM_DIR", str(system_dir))
     monkeypatch.chdir(tmp_path)
+
+
+@pytest.fixture(autouse=True)
+def _reset_notes_state():
+    """``notes.boards`` is module-level in-memory board state (the note,
+    idea, penalty, news and changes spools). Reset it before and after every
+    test so one test's posted note cannot leak into the next."""
+    from rom24 import notes
+
+    notes.boards = {t: [] for t in notes.ALL_TYPES}
+    yield
+    notes.boards = {t: [] for t in notes.ALL_TYPES}
 
 
 @pytest.fixture(autouse=True)
