@@ -4,7 +4,7 @@ Smoke only proves 'north' does not raise. These assert the player actually
 changes rooms, and that a closed exit stops the move instead of silently
 teleporting through it.
 """
-from helpers import make_pc, spawn_mob, run
+from helpers import make_pc, spawn_mob, run, _room
 from rom24 import handler_room, merc, settings
 
 
@@ -126,3 +126,53 @@ def test_goto_announces_custom_bamfout_and_bamfin_for_a_pc(booted_world, discord
         "custom bamfin not shown to the room arrived in: %r" % new_out
     )
     assert "swirling mist" not in new_out
+
+
+def test_violate_enters_a_private_room_with_custom_bamfout_and_bamfin(
+    booted_world, discord
+):
+    """Fix round 1, item 5: do_violate.py referenced a nonexistent
+    ``ch.pcdata`` (AttributeError-prone) and called ``ch.get()`` /
+    ``ch.put(location)`` instead of ``location.put(ch.in_room.get(ch))``
+    (do_goto.py's pattern). Stock act_wiz.c do_violate is otherwise
+    do_goto's twin, except it REQUIRES the destination to already be
+    private (refusing "That room isn't private, use goto." instead), and
+    skips do_goto's own private-room guard on the way out. End to end: an
+    immortal violates into a private room and the right messages and
+    move land."""
+    imm = make_pc(name="Violateimm", room_vnum=3001, level=60)
+    imm.bamfout = "Violateimm vanishes in a puff of smoke."
+    imm.bamfin = "Violateimm appears in a puff of smoke."
+    witness_old = make_pc(name="Violatewitold", room_vnum=3001)
+    target_room = _room(3005)
+    witness_new = make_pc(name="Violatewitnew", room_vnum=3005)
+    target_room.room_flags |= merc.ROOM_IMP_ONLY  # always private, any headcount
+    try:
+        out = run(imm, "violate 3005")
+
+        assert discord.drain() == []
+        assert imm.in_room.vnum == 3005, "violate did not move the immortal: %r" % out
+        old_out = "".join(witness_old.captured)
+        new_out = "".join(witness_new.captured)
+        assert "vanishes in a puff of smoke" in old_out, (
+            "custom bamfout not shown to the room left behind: %r" % old_out
+        )
+        assert "swirling mist" not in old_out
+        assert "appears in a puff of smoke" in new_out, (
+            "custom bamfin not shown to the room arrived in: %r" % new_out
+        )
+        assert "swirling mist" not in new_out
+    finally:
+        target_room.room_flags &= ~merc.ROOM_IMP_ONLY
+
+
+def test_violate_refuses_a_room_that_is_not_private(booted_world, discord):
+    """Stock's own guard (the opposite of do_goto's): violate refuses a
+    destination that is not private."""
+    imm = make_pc(name="Violaterefused", room_vnum=3001, level=60)
+
+    out = run(imm, "violate 3005")
+
+    assert "That room isn't private, use goto." in out, out
+    assert imm.in_room.vnum == 3001, "violate moved into a non-private room"
+    assert discord.drain() == []

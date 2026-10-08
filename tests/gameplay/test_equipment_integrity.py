@@ -313,6 +313,231 @@ def test_wearing_a_third_ring_replaces_the_left_finger_first(booted_world, disco
         _gone(pc)
 
 
+# Fix round 1, item 1: the integration test above now passes every time
+# (the fix routes the pick through an ordered list), but proving the OLD
+# code was wrong needs a hash seed sweep: Python randomizes `str` hashing
+# per process by default, so a `set`'s iteration order for
+# {"left_finger", "right_finger"} varies run to run, and a single
+# in-process assertion cannot show that. Each seed below is its own
+# subprocess (PYTHONHASHSEED can only be set before the interpreter
+# starts).
+_SEED_PICK_SNIPPET = """
+from rom24 import equipment
+e = equipment.Equipped()
+equips_to = {"left_finger", "right_finger"}
+# OLD (pre-fix, in-memory reverted) pick: a plain Python `set`.
+old_overlap = equips_to & {k for k in e._equipped.keys()}
+old_pick = [k for k in old_overlap][0]
+# NEW (fixed) pick: an ordered list comprehension over the OrderedDict.
+new_overlap = [slot for slot in e._equipped.keys() if slot in equips_to]
+new_pick = new_overlap[0]
+print("%s %s" % (old_pick, new_pick))
+"""
+
+
+def test_old_unordered_pick_is_hash_seed_dependent_new_pick_is_not(booted_world):
+    """Fix round 1, item 1: sweep >= 10 distinct PYTHONHASHSEED values.
+    The OLD (set-based) slot pick must disagree with itself across seeds
+    (sometimes left_finger, sometimes right_finger -- the "passes about
+    50% of the time" the review found), while the FIXED (ordered-list)
+    pick must return left_finger on every single one, regardless of
+    seed."""
+    import os
+    import subprocess
+    import sys
+
+    old_picks = set()
+    new_picks = set()
+    for seed in range(10):
+        env = dict(os.environ, PYTHONHASHSEED=str(seed))
+        result = subprocess.run(
+            [sys.executable, "-c", _SEED_PICK_SNIPPET],
+            env=env,
+            capture_output=True,
+            text=True,
+            cwd=os.path.dirname(os.path.dirname(os.path.dirname(__file__))) or ".",
+            check=True,
+        )
+        old_pick, new_pick = result.stdout.strip().split()
+        old_picks.add(old_pick)
+        new_picks.add(new_pick)
+
+    assert old_picks == {"left_finger", "right_finger"}, (
+        "expected the old unordered pick to disagree with itself across "
+        "hash seeds (proving it was never reliable), got %r" % old_picks
+    )
+    assert new_picks == {"left_finger"}, (
+        "the fixed, ordered pick must return left_finger on every seed, got %r"
+        % new_picks
+    )
+
+
+# Fix round 1, item 2: Living.equip's NON-replace (free-slot) branch has
+# the same unordered-`set` problem as the replace branch (item 1), via
+# `item.equips_to & self.slots.available` (Equipped.available is itself
+# a `set` comprehension).
+_FREE_SLOT_SNIPPET = """
+from rom24 import equipment
+e = equipment.Equipped()
+equips_to = {"left_finger", "right_finger"}
+# OLD (pre-fix, in-memory reverted) pick.
+old_overlap = equips_to & e.available
+old_pick = [k for k in old_overlap][0]
+# NEW (fixed) pick: ordered, filtered by availability.
+new_overlap = [
+    slot for slot in e._equipped.keys()
+    if slot in equips_to and not e._equipped[slot]
+]
+new_pick = new_overlap[0]
+print("%s %s" % (old_pick, new_pick))
+"""
+
+
+def test_old_unordered_free_slot_pick_is_hash_seed_dependent_new_pick_is_not(
+    booted_world,
+):
+    """Fix round 1, item 2: same hash-seed sweep as item 1, for the
+    non-replace (free-slot) branch's candidate pick."""
+    import os
+    import subprocess
+    import sys
+
+    old_picks = set()
+    new_picks = set()
+    for seed in range(10):
+        env = dict(os.environ, PYTHONHASHSEED=str(seed))
+        result = subprocess.run(
+            [sys.executable, "-c", _FREE_SLOT_SNIPPET],
+            env=env,
+            capture_output=True,
+            text=True,
+            cwd=os.path.dirname(os.path.dirname(os.path.dirname(__file__))) or ".",
+            check=True,
+        )
+        old_pick, new_pick = result.stdout.strip().split()
+        old_picks.add(old_pick)
+        new_picks.add(new_pick)
+
+    assert old_picks == {"left_finger", "right_finger"}, (
+        "expected the old unordered free-slot pick to disagree with "
+        "itself across hash seeds, got %r" % old_picks
+    )
+    assert new_picks == {"left_finger"}, (
+        "the fixed, ordered free-slot pick must return left_finger on "
+        "every seed, got %r" % new_picks
+    )
+
+
+def test_wearing_first_ring_with_both_fingers_free_uses_left_finger(
+    booted_world, discord
+):
+    """Fix round 1, item 2: stock wear_obj's CAN_WEAR(ITEM_WEAR_FINGER)
+    branch checks WEAR_FINGER_L before WEAR_FINGER_R; with both empty,
+    the ring must land in the LEFT finger, not whichever the unordered
+    set iteration happened to yield."""
+    pc = make_pc(name="Eqfirstring", room_vnum=3001, level=20)
+    ring = spawn_item(RING, pc)
+    try:
+        run(pc, "wear ring")
+
+        assert pc.equipped["left_finger"] == ring.instance_id, (
+            "the first ring (both fingers free) should land in left_finger"
+        )
+        assert pc.equipped["right_finger"] is None
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_replace_tries_the_right_finger_when_the_left_is_noremove(
+    booted_world, discord
+):
+    """Fix round 1, item 3: stock wear_obj's full condition is
+    `get_eq_char(L) != NULL && get_eq_char(R) != NULL &&
+    !remove_obj(ch, L, fReplace) && !remove_obj(ch, R, fReplace)` -- if
+    removing L fails (eg. NOREMOVE), it falls through and tries R next,
+    only aborting if BOTH fail. The port's replace branch aborted after
+    the first (left) slot's removal failed, never trying the right."""
+    pc = make_pc(name="Eqnoremoveleft", room_vnum=3001, level=20)
+    ring_left = spawn_item(RING, pc)
+    ring_left.flags.no_remove = True
+    ring_right = spawn_item(RING, pc)
+    ring3 = spawn_item(RING, pc)
+    try:
+        pc.equip(ring_left, to_loc="left_finger")
+        pc.equip(ring_right, to_loc="right_finger")
+        assert pc.equipped["left_finger"] == ring_left.instance_id
+        assert pc.equipped["right_finger"] == ring_right.instance_id
+
+        out = run(pc, "wear ring")
+
+        assert "can't remove" in out.lower(), (
+            "expected the stock NOREMOVE message for the left ring: %r" % out
+        )
+        assert pc.equipped["left_finger"] == ring_left.instance_id, (
+            "the NOREMOVE left ring must stay put"
+        )
+        assert pc.equipped["right_finger"] == ring3.instance_id, (
+            "the third ring should have replaced the (removable) right ring"
+        )
+        assert discord.drain() == []
+    finally:
+        ring_left.flags.no_remove = False
+        _gone(pc)
+
+
+def test_replace_aborts_when_both_slots_are_noremove(booted_world, discord):
+    """Fix round 1, item 3: when BOTH slots refuse removal, stock
+    aborts (no wear at all) after trying both, each with its own
+    message."""
+    pc = make_pc(name="Eqnoremoveboth", room_vnum=3001, level=20)
+    ring_left = spawn_item(RING, pc)
+    ring_left.flags.no_remove = True
+    ring_right = spawn_item(RING, pc)
+    ring_right.flags.no_remove = True
+    ring3 = spawn_item(RING, pc)
+    try:
+        pc.equip(ring_left, to_loc="left_finger")
+        pc.equip(ring_right, to_loc="right_finger")
+
+        out = run(pc, "wear ring")
+
+        assert out.lower().count("can't remove") == 2, (
+            "expected a NOREMOVE message for each of the two tried slots: %r" % out
+        )
+        assert pc.equipped["left_finger"] == ring_left.instance_id
+        assert pc.equipped["right_finger"] == ring_right.instance_id
+        assert ring3.instance_id not in pc.equipped.values()
+        assert discord.drain() == []
+    finally:
+        ring_left.flags.no_remove = False
+        ring_right.flags.no_remove = False
+        _gone(pc)
+
+
+def test_collar_wear_message_matches_stock_neck_text(booted_world, discord):
+    """Fix round 1, item 4: stock act_obj.c's WEAR_NECK_1 and WEAR_NECK_2
+    use identical "$n wears $p around $s neck." / "You wear $p around
+    your neck." text (act_obj.c ~1438-1447). The port's second neck slot
+    ("collar") said "around your/$s collar" instead."""
+    pc = make_pc(name="Collarwearer", room_vnum=3001, level=20)
+    item = spawn_item(RING, pc)
+    bystander = make_pc(name="Collarwitness", room_vnum=3001)
+    try:
+        pc.verbose_wear_strings(item, "collar")
+
+        char_out = "".join(pc.captured)
+        room_out = "".join(bystander.captured)
+        assert "around your neck" in char_out, char_out
+        assert "collar" not in char_out
+        assert "neck" in room_out, room_out
+        assert "collar" not in room_out
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+        _gone(bystander)
+
+
 def test_wear_all_skips_items_already_worn(booted_world, discord):
     """Stock do_wear 'all' wears only obj->wear_loc == WEAR_NONE objects."""
     pc = make_pc(name="Eqringer", room_vnum=3001, level=20)

@@ -1109,13 +1109,23 @@ class Living(
             self.raw_equip(item, to_loc)
             return
         else:
-            possible_slots = item.equips_to & self.slots.available
+            # Fix round 1, item 2: stock wear_obj fills the first EMPTY
+            # slot in left-then-right order (eg. CAN_WEAR(ITEM_WEAR_FINGER)
+            # checks WEAR_FINGER_L before WEAR_FINGER_R). self.equipped is
+            # an OrderedDict in that same order; `item.equips_to &
+            # self.slots.available` routed through two unordered `set`s
+            # instead, whose iteration order does not match stock's.
+            possible_slots = [
+                slot
+                for slot in self.equipped.keys()
+                if slot in item.equips_to and not self.equipped[slot]
+            ]
             if len(possible_slots) > 0:
-                success = self.can_equip(item, [k for k in possible_slots][0], False)
+                location = possible_slots[0]
+                success = self.can_equip(item, location, False)
                 if not success:
                     return
                 else:
-                    location = [k for k in possible_slots][0]
                     self.raw_equip(item, location)
                     if verbose_all:
                         self.verbose_wear_strings(item, location)
@@ -1132,8 +1142,21 @@ class Living(
                         slot for slot in self.equipped.keys() if slot in item.equips_to
                     ]
                     if len(overlap) > 0:
-                        location = overlap[0]
-                        success = self.can_equip(item, location, True)
+                        # Fix round 1, item 3: stock's full guard is
+                        # `!remove_obj(ch, L, fReplace) &&
+                        # !remove_obj(ch, R, fReplace)` -- if removing L
+                        # fails (eg. NOREMOVE; self.unequip already sends
+                        # "You can't remove $p." for it), stock falls
+                        # through and tries R, only aborting once every
+                        # candidate has refused removal.
+                        location = None
+                        for candidate in overlap:
+                            if self.unequip(candidate):
+                                location = candidate
+                                break
+                        if location is None:
+                            return
+                        success = self.can_equip(item, location, False)
                         if not success:
                             return
                         else:
@@ -1286,11 +1309,14 @@ class Living(
             )
             return
         elif slot == "collar":
+            # Fix round 1, item 4: stock act_obj.c uses the SAME "neck"
+            # text for both WEAR_NECK_1 and WEAR_NECK_2 (act_obj.c
+            # ~1438-1447), not a distinct "collar" message.
             handler_game.act(
-                "$n wears $p around $s collar.", self, item, None, merc.TO_ROOM
+                "$n wears $p around $s neck.", self, item, None, merc.TO_ROOM
             )
             handler_game.act(
-                "You wear $p around your collar.", self, item, None, merc.TO_CHAR
+                "You wear $p around your neck.", self, item, None, merc.TO_CHAR
             )
             return
         elif slot == "body":
