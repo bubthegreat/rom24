@@ -27,6 +27,15 @@ from rom24 import bit
 from rom24 import pet_persist
 
 
+def pfile_dir(player_name):
+    """The folder that holds one character's pfile: login.json (the login
+    stub), player.json and inventory/. Stock keeps one file,
+    PLAYER_DIR/<Name>."""
+    return os.path.join(
+        settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize()
+    )
+
+
 class Pc(living.Living):
     template_count = 0
     instance_count = 0
@@ -852,9 +861,7 @@ class Pc(living.Living):
     def save_stub(self, logout: bool = False):
         if logout:
             self._last_logout = time.time()
-        pathname = os.path.join(
-            settings.PLAYER_DIR, self.name[0].lower(), self.name.capitalize()
-        )
+        pathname = pfile_dir(self.name)
         os.makedirs(pathname, 0o755, True)
         filename = os.path.join(pathname, "login.json")
         stub = dict({})
@@ -880,9 +887,7 @@ class Pc(living.Living):
         if not player_name:
             raise KeyError("Player name is required to load a player!")
 
-        pathname = os.path.join(
-            settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize()
-        )
+        pathname = pfile_dir(player_name)
         filename = os.path.join(pathname, "login.json")
 
         if os.path.isfile(filename):
@@ -906,9 +911,7 @@ class Pc(living.Living):
 
         self._last_saved = time.time()
         self.save_stub(logout)
-        pathname = os.path.join(
-            settings.PLAYER_DIR, self.name[0].lower(), self.name.capitalize()
-        )
+        pathname = pfile_dir(self.name)
         os.makedirs(pathname, 0o755, True)
         filename = os.path.join(pathname, "player.json")
         # logger.info('Saving %s', filename)
@@ -947,9 +950,7 @@ class Pc(living.Living):
         if not player_name:
             raise KeyError("Player name is required to load a player!")
 
-        pathname = os.path.join(
-            settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize()
-        )
+        pathname = pfile_dir(player_name)
         filename = os.path.join(pathname, "player.json")
 
         if os.path.isfile(filename):
