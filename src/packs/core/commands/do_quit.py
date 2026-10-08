@@ -37,9 +37,13 @@ def do_quit(ctx):
         comm.close_socket(d)
 
     # toast evil cheating bastards
+    # Only a second copy of this character has its id (game_utils.get_pc_id).
+    # A connection at the password prompt holds a nanny.CharDummy, which has
+    # no id: the port loads the pfile only after the password, so there is
+    # no loaded copy there to toast.
     for d in merc.descriptor_list[:]:
         tch = handler_ch.CH(d)
-        if tch and tch.id == id:
+        if tch and getattr(tch, "id", None) == id:
             tch.extract(True)
             comm.close_socket(d)
     return

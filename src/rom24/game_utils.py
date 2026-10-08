@@ -639,6 +639,19 @@ def set_title(ch, title):
     ch.title = title
 
 
+last_pc_id = 0
+
+
+def get_pc_id():
+    """Stock recycle.c get_pc_id: the current time, or one more than the
+    last id when the clock has not passed it, so no two player characters
+    share an id (do_quit's duplicate check matches on it)."""
+    global last_pc_id
+    val = last_pc_id + 1 if merc.current_time <= last_pc_id else merc.current_time
+    last_pc_id = val
+    return val
+
+
 def get_mob_id():
     return time.time()
 

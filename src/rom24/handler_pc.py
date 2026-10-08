@@ -218,6 +218,13 @@ class Pc(living.Living):
                     if item is not None:
                         self.carry_number += item.get_number()
                         self.carry_weight += item.get_weight()
+            # Stock load_char_obj: ch->id = get_pc_id() for every character
+            # it makes, new or returning, and fread_char's "Id" key then
+            # overwrites it, so a saved character keeps its id. Pfiles saved
+            # before the port gave ids hold 0 (or no id): they keep the fresh
+            # one, and the next save writes it out.
+            if not self.id:
+                self.id = game_utils.get_pc_id()
             self.instance_setup()
         if self.instance_id:
             Pc.instance_count += 1
