@@ -11,11 +11,16 @@ returns its low bound, 1, for any empty range.
 Item 10: do_steal's coin branch rolled ``random.randint(1, ch.level)``. An
 NPC thief skips every failure check, so a level-0 NPC reached that roll
 and crashed. Stock number_range(1, 0) returns 1.
+
+Item 11 (found in round 2): fight.death_cry switched on number_range(0, 7).
+Stock switches on number_bits(4) (0..15, fight.c:1552). Values 8..15 hit no
+case, so stock keeps the plain death-cry message and drops no body part half
+the time; the port dropped a part on every death.
 """
 import random
 
 from helpers import _room, make_pc, run, spawn_mob
-from rom24 import handler_game, handler_magic, instance, merc, update
+from rom24 import fight, handler_game, handler_magic, instance, merc, update
 
 
 def _level_zero_plague():
@@ -130,3 +135,26 @@ def test_level_zero_npc_steals_coins_without_crashing(discord, booted_world):
     finally:
         _gone(thief)
         _gone(mark)
+
+
+def test_death_cry_rolls_number_bits_four(monkeypatch, booted_world):
+    room = _room(merc.ROOM_VNUM_LIMBO)
+    corpse = spawn_mob(3068, room, level=10)  # cityguard: has PART_BRAINS
+    assert corpse.parts.is_set(merc.PART_BRAINS)
+    observer = make_pc(name="Deathcrywitness11", room_vnum=merc.ROOM_VNUM_LIMBO)
+    items_before = set(room.items)
+    # number_bits(4) == 8 matches no case. Any inclusive draw returns its
+    # upper bound, so the old number_range(0, 7) would land on case 7
+    # (brains) every time instead of passing by luck.
+    monkeypatch.setattr(random, "getrandbits", lambda bits: 8)
+    monkeypatch.setattr(random, "randint", lambda a, b: b)
+    try:
+        fight.death_cry(corpse)
+
+        out = "".join(observer.captured)
+        assert "death cry" in out
+        assert "brains" not in out
+        assert set(room.items) == items_before
+    finally:
+        _gone(corpse)
+        _gone(observer)

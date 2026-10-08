@@ -1124,7 +1124,9 @@ def make_corpse(ch):
 def death_cry(ch):
     vnum = 0
     msg = "You hear $n's death cry."
-    num = game_utils.number_range(0, 7)
+    # Stock: switch (number_bits(4)), 0..15. Values 8..15 match no case and
+    # keep the plain death cry; number_range(0, 7) dropped a part every time.
+    num = random.getrandbits(4)
     if num == 0:
         msg = "$n hits the ground ... DEAD."
     elif num == 1:
