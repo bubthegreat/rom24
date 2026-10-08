@@ -269,3 +269,18 @@ Fix each against stock, with a test each (`tests/gameplay/test_wear.py`):
 **Fix.** Build each recipient's text from the original format string. Keep every existing act() behavior otherwise (POS filtering, TO_* targeting, capitalization of the first letter, the trailing newline).
 
 **Tests** (`tests/gameplay/test_act.py`): a room with an invisible actor, one viewer who can see invisible and one who can't; `act("$n smiles.", actor, None, None, TO_ROOM)`; the seeing viewer gets the actor's name, the other gets "Someone smiles.", regardless of recipient order. Do the same for `$p` with an invisible object.
+
+---
+
+### Task 19: Stock table completeness audit (found during Task 16)
+
+**Why.** Task 16 found that `ventriloquate` is a stock spell (const.c: levels {1, 53, 2, 53}, ratings {1, 1, 2, 2}, TAR_IGNORE, POS_STANDING, SLOT(41), min_mana 5, beats 12, msg_off "!Ventriloquate!") that the port has implemented but never registered. It is missing from `skill_table.json` and has no `@api.spell`, so `cast ventriloquate` cannot work. Other stock entries may be missing the same way.
+
+**Audit** (stock reference: `.superpowers/ref/rom24b6/src`):
+1. `const.c` skill_table: every stock skill and spell exists in the port with the same levels, ratings, target, minimum position, slot, min_mana, beats, damage noun and messages, and with its spell function registered. Also check the group_table (`const.c`) entries.
+2. `interp.c` cmd_table: every stock command exists, with the same position, level, log and show values.
+3. `special.c` spec_table: every stock spec_fun exists and is registered under its stock name.
+
+**Fix.** For a missing **registration** of an existing implementation (like ventriloquate), or a wrong table value, fix it with a test: `cast ventriloquate` works end to end for a mage at a level that has it. For a stock entry with **no implementation** at all, do not implement it here. List it in a new `docs/superpowers/plans/2026-10-07-parity-wave-3-backlog.md` with its stock file:function and a size estimate.
+
+**Report.** One table per audited source, listing every divergence and its decision.
