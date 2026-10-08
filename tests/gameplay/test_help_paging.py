@@ -541,15 +541,7 @@ def test_new_character_login_shows_the_newbie_help(booted_world, monkeypatch, di
 
         assert "Ah! Another mortal, seeking adventure." in out, out
         assert "No help on that word." not in out, out
-        # con_read_motd then crashes on a second room.put of the new
-        # character (a separate bug, reported in the task 9 report). Allow
-        # only that report.
-        others = [
-            post
-            for post in discord.drain()
-            if "Instance already present in room inventory" not in post
-        ]
-        assert others == []
+        assert discord.drain() == []
     finally:
         _gone(pc)
 

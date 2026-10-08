@@ -557,7 +557,10 @@ def con_read_motd(self):
     ch.reset()
     self.set_connected(con_playing)
 
-    if ch.level == 0:
+    # Stock places the character with ONE if / else if chain. The level-0
+    # block changes ch.level, so decide which branch runs before it does.
+    new_player = ch.level == 0
+    if new_player:
         ch.perm_stat[ch.guild.attr_prime] += 3
         ch.position = merc.POS_STANDING
         ch.level = 1
@@ -577,7 +580,9 @@ def con_read_motd(self):
         school_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
         school = instance.rooms[school_id]
         school.put(ch)
+        ch.send("\n")
         ch.do_help("newbie info")
+        ch.send("\n")
 
         # TODO: create a player manifest that we can use/check, instead of needing to walk the dir.
         player_files = os.listdir(settings.PLAYER_DIR)
@@ -593,8 +598,7 @@ def con_read_motd(self):
                 + "the IMPLEMENTOR, the sucker in charge, the place where the buck stops.\n"
                 + "Enjoy!\n\n"
             )
-
-    if ch._environment in instance.global_instances.keys() and not ch.level == 0:
+    elif ch._environment in instance.global_instances.keys():
         # Stock: else if (ch->in_room != NULL) char_to_room(ch, ch->in_room).
         # A valid saved room id only means the room object still exists
         # (eg. no reboot since this player quit); the player's own id was
@@ -604,7 +608,7 @@ def con_read_motd(self):
         room = instance.global_instances.get(ch._environment, None)
         if room:
             room.put(ch)
-    elif ch.is_immortal() and not ch.level == 0:
+    elif ch.is_immortal():
         to_instance_id = instance.instances_by_room[merc.ROOM_VNUM_CHAT][0]
         to_instance = instance.rooms[to_instance_id]
         to_instance.put(ch)
