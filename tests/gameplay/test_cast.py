@@ -88,3 +88,34 @@ def test_cast_bless_nobody_gives_stock_message_and_spends_no_mana(booted_world, 
         pc.mana,
     )
     assert discord.drain() == []
+
+
+# --- Final fix wave: a switched NPC casting a real spell. --------------------
+# Stock magic.c do_cast prices the spell with ch->level and
+# skill_level[ch->class]. An NPC's class is new_char's 0, the mage
+# (create_mobile never sets it). The port read ch.guild.name, and an NPC's
+# guild is None, so a switched immortal casting any spell crashed.
+
+
+def test_switched_npc_pays_mage_column_mana_for_a_real_spell(booted_world, discord):
+    from helpers import spawn_mob
+    from rom24 import const, game_utils
+
+    holder = make_pc(name="Castswitcher", room_vnum=3001)
+    mob = spawn_mob(3020, holder.in_room, level=30)
+    mob.desc = holder.desc  # switched: do_cast lets a mob with a desc cast
+    mob.send = lambda text: None
+    mob.mana = mob.max_mana = 500
+    armor = const.skill_table["armor"]
+    level = armor.skill_level["mage"]
+    if mob.level + 2 == level:
+        cost = 50
+    else:
+        cost = max(armor.min_mana, game_utils.c_div(100, 2 + mob.level - level))
+
+    # A mob's spell skill is 40 + 2 * level = 100: the cast always lands.
+    mob.interpret("cast armor")
+
+    assert mob.mana == 500 - cost
+    assert any(af.type == "armor" for af in mob.affected)
+    assert discord.drain() == []
