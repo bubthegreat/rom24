@@ -12,26 +12,35 @@ Stock reference: comm.c init_descriptor (sets d->host), check_reconnect
 (logs "%s@%s reconnected.", ch->name, d->host), close_socket (flushes outbuf
 with write_to_descriptor before the descriptor goes away).
 """
+import select
+import sys
 from types import MethodType, SimpleNamespace
 
-from helpers import make_pc, run, spawn_mob
+import pytest
+from helpers import make_pc, run, spawn_item, spawn_mob
 
-from rom24 import comm, handler_pc, instance, merc, nanny, settings
+from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, settings
+from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 
 
 class _FakeSock:
     """Just enough of a socket for TelnetClient: captures what gets sent."""
 
-    def __init__(self):
+    def __init__(self, fileno=-1):
         self.sent = []
+        self.closed = False
+        self._fileno = fileno
 
     def fileno(self):
-        return -1
+        return self._fileno
 
     def send(self, data):
         self.sent.append(data)
         return len(data)
+
+    def close(self):
+        self.closed = True
 
 
 def _client(monkeypatch):
@@ -461,3 +470,290 @@ def test_second_login_of_playing_character_can_kick_and_reconnect(monkeypatch, b
     assert d_new.is_connected(nanny.con_playing)
     assert "Reconnecting." in d_new.send_buffer
     assert pc.send == d_new.send
+
+
+# --- Fix round 4 (round-3 re-review): close_socket ran twice on the same ---
+# --- descriptor; link-dead output piled up; drop failures skipped Discord. ---
+
+
+def _playing_client(pc, fileno):
+    """A real TelnetClient over a fake socket, in CON_PLAYING, bound to pc
+    the way every login path binds it (d.character, ch.desc, ch.send)."""
+    d = TelnetClient(_FakeSock(fileno), ("127.0.0.1", 4000 + fileno))
+    comm.init_descriptor(d)
+    d.send_buffer = ""  # drop the greeting
+    d.character = pc
+    pc.desc = d
+    pc.send = d.send
+    d.set_connected(nanny.con_playing)
+    return d
+
+
+def _server(monkeypatch, *clients):
+    """A real TelnetServer, wired as pyom wires it (on_disconnect =
+    comm.close_socket). No real socket: it is built with __new__ (which
+    skips the listening-socket bind) and select.select is replaced. The fake
+    select reports every client with pending output as writable, and records
+    what poll() asked it to watch."""
+    server = TelnetServer.__new__(TelnetServer)
+    server.clients = {c.fileno: c for c in clients}
+    server.server_fileno = 99
+    server.timeout = 0.0
+    server.on_disconnect = comm.close_socket
+    calls = []
+
+    def fake_select(recv, send, err, timeout):
+        calls.append((list(recv), list(send)))
+        return [], list(send), []
+
+    monkeypatch.setattr(select, "select", fake_select)
+    return server, calls
+
+
+def test_break_connect_then_next_poll_keeps_the_new_session(
+    monkeypatch, booted_world, discord, caplog
+):
+    """(CRITICAL) con_break_connect's "Y" branch closes d_old, then
+    check_reconnect binds the character to d_new. close_socket only marked
+    d_old inactive: d_old kept .character = pc, still CON_PLAYING. The next
+    real TelnetServer.poll() calls on_disconnect (close_socket) for every
+    inactive client, so the playing branch ran again and set pc.desc = None,
+    undoing the reconnect. Stock frees the descriptor (free_descriptor), so
+    its close_socket can never run twice."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Pollkept", room_vnum=3001)
+    witness = make_pc(name="Pollwitness", room_vnum=3001)
+    d_old = _playing_client(pc, fileno=1)
+    d_new = TelnetClient(_FakeSock(2), ("127.0.0.1", 4002))
+    comm.init_descriptor(d_new)
+
+    assert comm.check_playing(d_new, "Pollkept") is True
+    d_new.character = SimpleNamespace(name="Pollkept")
+    d_new.command_list = ["y"]
+    d_new.cmd_ready = True
+    nanny.con_break_connect(d_new)
+    assert pc.desc is d_new
+
+    server, _ = _server(monkeypatch, d_old, d_new)
+    server.poll()  # the real next pass: on_disconnect(d_old) runs here
+
+    assert pc.desc is d_new, "the next poll's close_socket(d_old) unbound the new session"
+    assert d_new.character is pc
+    assert d_old not in merc.descriptor_list
+    assert d_old.active is False
+    assert d_old.fileno not in server.clients
+    seen = "".join(witness.captured)
+    assert "has reconnected" in seen
+    assert "lost" not in seen.split("has reconnected")[-1], "'lost link' shown after the reconnect"
+
+    pc.send("Later output.\n")
+    server.poll()
+    assert b"Later output." in b"".join(d_new.sock.sent)
+
+    # The unbound session also made quit extract the character twice.
+    with caplog.at_level("WARNING"):
+        pc.interpret("quit")
+    assert pc.instance_id not in instance.characters
+    assert "not in a room" not in caplog.text
+    assert discord.drain() == []
+
+
+def test_disconnect_command_shows_lost_link_exactly_once(monkeypatch, booted_world, discord):
+    """do_disconnect closes the victim's descriptor; the next poll then ran
+    close_socket on it again, so the room saw "has lost its link" twice and
+    wiznet showed "Net death" twice."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    imm = make_pc(name="Discimm", room_vnum=3001, level=merc.MAX_LEVEL)
+    victim = make_pc(name="Discvictim", room_vnum=3001)
+    # The immortal gets a real descriptor (wiznet walks descriptor_list) but
+    # keeps make_pc's capturing send, so the test can read what it saw.
+    d_imm = TelnetClient(_FakeSock(1), ("127.0.0.1", 4001))
+    comm.init_descriptor(d_imm)
+    d_imm.send_buffer = ""
+    d_imm.character = imm
+    imm.desc = d_imm
+    d_imm.set_connected(nanny.con_playing)
+    imm.wiznet.set_bit(merc.WIZ_ON)
+    imm.wiznet.set_bit(merc.WIZ_LINKS)
+    d_victim = _playing_client(victim, fileno=2)
+
+    assert "Ok." in run(imm, "disconnect Discvictim")
+    server, _ = _server(monkeypatch, d_imm, d_victim)
+    server.poll()
+
+    seen = "".join(imm.captured)
+    assert seen.count("has lost") == 1, seen
+    assert seen.count("Net death") == 1, seen
+    assert victim.desc is None
+    assert discord.drain() == []
+
+
+def test_motd_drop_with_a_filled_container_leaves_nothing_behind(monkeypatch, booted_world):
+    """A drop at the MOTD frees the half-loaded character the way stock
+    free_char does: every carried object, and everything inside a carried
+    container, is extracted. No item and no global id may be left behind."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
+    pc = make_pc(name="Bagcarrier", room_vnum=3001)
+    bag = spawn_item(3032, pc)
+    spawn_item(3022, bag)
+    run(pc, "quit")  # saves the bag and its contents, then extracts
+    items_before = set(instance.items)
+    globals_before = set(instance.global_instances)
+
+    d = TelnetClient(_FakeSock(), ("127.0.0.1", 4000))
+    comm.init_descriptor(d)
+    d.character = SimpleNamespace(
+        name="Bagcarrier",
+        stub={"pwd": "rightpwd", "auth": None},
+        desc=d,
+        failed_attempts=0,
+        send=d.send,
+    )
+    d.command_list = ["rightpwd"]
+    d.cmd_ready = True
+    nanny.con_get_old_password(d)  # the real relogin: Pc.load() runs here
+    assert d.is_connected(nanny.con_read_motd)
+    loaded = d.character
+    [bag_id] = loaded.inventory
+    assert instance.items[bag_id].inventory, "the bag came back empty; the test proves nothing"
+
+    comm.close_socket(d)
+
+    assert set(instance.items) == items_before, "items were left behind"
+    assert set(instance.global_instances) == globals_before, "global ids were left behind"
+    assert loaded.instance_id not in instance.characters
+    assert d.character is None
+
+
+def test_link_dead_pc_output_is_dropped_not_buffered(monkeypatch, booted_world):
+    """Stock send_to_char writes nothing while ch->desc is NULL. The port
+    left ch.send bound to the dead descriptor's send, so a link-dead PC's
+    output piled up in a buffer nothing would ever flush."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Deadbuffer")
+    d = _playing_client(pc, fileno=1)
+    comm.close_socket(d)  # the real drop
+    assert pc.desc is None
+    sent_at_close = list(d.sock.sent)
+    captured_at_close = list(pc.captured)
+
+    pc.send("You are hungry.\n")
+
+    assert d.send_buffer == "", "a link-dead PC's output was buffered on the dead descriptor"
+    assert d.sock.sent == sent_at_close
+    assert pc.captured == captured_at_close
+    assert pc.send != d.send
+
+
+def test_close_socket_twice_is_a_noop_the_second_time(monkeypatch, booted_world):
+    """miniboa's poll() calls on_disconnect (close_socket) for any inactive
+    client, including one game code already closed. Stock frees the
+    descriptor after one close; the port must make the second call do
+    nothing: no second "lost link", no second snoop notice, no state change."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Twiceclosed")
+    witness = make_pc(name="Twicewitness")
+    room = pc.in_room
+    d = _playing_client(pc, fileno=1)
+    d_snoop = TelnetClient(_FakeSock(2), ("127.0.0.1", 4002))
+    comm.init_descriptor(d_snoop)
+    d_snoop.send_buffer = ""
+    d.snoop_by = d_snoop
+
+    comm.close_socket(d)
+    assert "has lost" in "".join(witness.captured)
+    assert "Your victim has left the game." in d_snoop.send_buffer
+    after_first = (list(witness.captured), d_snoop.send_buffer, list(d.sock.sent))
+
+    comm.close_socket(d)  # what the next poll's on_disconnect does
+
+    assert (list(witness.captured), d_snoop.send_buffer, list(d.sock.sent)) == after_first
+    assert pc.desc is None
+    assert pc.instance_id in instance.players
+    assert room.inventory.count(pc.instance_id) == 1
+    assert d.character is None
+    assert d.original is None
+
+
+def test_close_socket_failure_still_drops_the_descriptor(monkeypatch, booted_world):
+    """A raise partway through close_socket must still take d out of
+    descriptor_list and mark it inactive. Otherwise a ghost descriptor stays
+    listed, and check_playing tells the player's next login "That character
+    is already playing" for a session that no longer exists."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Ghostdesc")
+    d = _playing_client(pc, fileno=1)
+
+    def broken_act(*args, **kwargs):
+        raise RuntimeError("act broke")
+
+    monkeypatch.setattr(handler_game, "act", broken_act)
+    with pytest.raises(RuntimeError):
+        comm.close_socket(d)
+
+    assert d not in merc.descriptor_list
+    assert d.active is False
+    d2 = TelnetClient(_FakeSock(2), ("127.0.0.1", 4002))
+    comm.init_descriptor(d2)
+    assert comm.check_playing(d2, "Ghostdesc") is False
+
+
+def test_free_unplaced_character_clears_the_closing_descriptor(monkeypatch, booted_world):
+    """_free_unplaced_character cleared ch.desc.character - whatever
+    descriptor the character happens to point at - instead of the
+    descriptor being closed. Here they differ: the closing d must end with
+    no character, and the other descriptor must be left alone."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    ch = make_pc(name="Otherdesc")
+    d = _StandInDesc("", state=nanny.con_read_motd)  # mid-login, not playing
+    d.character = ch
+    other = _StandInDesc("", state=nanny.con_playing)
+    other.character = ch
+    ch.desc = other
+    merc.descriptor_list.append(d)
+
+    comm.close_socket(d)
+
+    assert ch.instance_id not in instance.characters
+    assert d.character is None
+    assert other.character is ch, "close_socket cleared another descriptor's character"
+
+
+def test_disconnect_failure_is_reported_to_discord(monkeypatch, booted_world, discord):
+    """pyom wires miniboa's on_disconnect. A close_socket failure there was
+    only logged by miniboa's last-resort except, never reported. Guarded at
+    the wiring site, it reaches Discord like every other contained failure,
+    and the descriptor is still dropped."""
+    from rom24 import pyom
+
+    servers = []
+
+    class _NoSocketServer:
+        def __init__(self, port):
+            servers.append(self)
+
+    monkeypatch.setattr(pyom, "TelnetServer", _NoSocketServer)
+    monkeypatch.setattr(pyom, "init_monitoring", lambda: None)
+    monkeypatch.setattr(pyom, "game_loop", lambda server: None)
+    monkeypatch.setattr(pyom.signal, "signal", lambda *args: None)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    pyom.pyom()
+    [server] = servers
+
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Reportdrop")
+    d = _playing_client(pc, fileno=1)
+
+    def broken_act(*args, **kwargs):
+        raise RuntimeError("act broke")
+
+    monkeypatch.setattr(handler_game, "act", broken_act)
+    server.on_disconnect(d)  # must not raise
+
+    posts = discord.drain()
+    assert len(posts) == 1, posts
+    assert "RuntimeError" in posts[0]
+    assert "close_socket" in posts[0]
+    assert d not in merc.descriptor_list
+    assert d.active is False

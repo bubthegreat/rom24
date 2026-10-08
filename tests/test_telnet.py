@@ -60,7 +60,7 @@ class _FakeClient:
         self.send_pending = False
 
 
-def test_on_disconnect_crash_does_not_stall_other_clients(monkeypatch):
+def test_on_disconnect_crash_does_not_stall_other_clients(monkeypatch, caplog):
     """Task 15 fix round 3, defense in depth: on_disconnect (wired to
     comm.close_socket) runs game logic this layer doesn't control. If it
     raises, poll() must still remove/close the dead client and must not
@@ -83,10 +83,21 @@ def test_on_disconnect_crash_does_not_stall_other_clients(monkeypatch):
         raise KeyError("boom - stands in for close_socket's KeyError")
 
     server.on_disconnect = boom
-    monkeypatch.setattr(select, "select", lambda *a, **kw: ([], [], []))
+    watched = []
 
-    server.poll()  # before the fix: the KeyError propagated straight out
+    def fake_select(recv, send, err, timeout):
+        watched.append(list(recv))
+        return [], [], []
+
+    monkeypatch.setattr(select, "select", fake_select)
+
+    with caplog.at_level("ERROR", logger="rom24.miniboa.asyncio"):
+        server.poll()  # before the fix: the KeyError propagated straight out
 
     assert 1 not in server.clients, "the dead client was never removed"
     assert 2 in server.clients, "the other client was wrongly dropped too"
     assert dead.sock.closed is True
+    # The alive client's input was still watched this same pass.
+    assert watched and 2 in watched[0], "select never saw the alive client"
+    [record] = [r for r in caplog.records if "on_disconnect raised" in r.getMessage()]
+    assert record.exc_info is not None and record.exc_info[0] is KeyError
