@@ -208,6 +208,16 @@ def test_get_pc_id_is_stock(monkeypatch):
     assert game_utils.get_pc_id() == 9001
 
 
+def test_get_mob_id_is_stock():
+    """recycle.c get_mob_id: ++last_mob_id, an incrementing counter. The
+    port returned time.time(), a float that two mobs made in one tick
+    could share."""
+    first = game_utils.get_mob_id()
+    second = game_utils.get_mob_id()
+    assert type(first) is int and first > 0
+    assert second == first + 1
+
+
 def test_one_quit_leaves_every_other_connection_alone(logins, discord):
     d1, others = _crowd(logins, "Uqq")
     quitter = d1.character
@@ -273,6 +283,8 @@ def test_two_new_characters_in_the_same_second_get_different_ids(
     logins, monkeypatch, discord
 ):
     monkeypatch.setattr(merc, "current_time", 1_800_000_000)
+    # get_pc_id raises last_pc_id to the patched clock; restore it after.
+    monkeypatch.setattr(game_utils, "last_pc_id", 0)
     d1 = logins()
     d2 = logins()
     _type(d1, "Uqsameone")  # load_char_obj makes the new character here

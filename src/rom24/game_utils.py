@@ -652,8 +652,14 @@ def get_pc_id():
     return val
 
 
+last_mob_id = 0
+
+
 def get_mob_id():
-    return time.time()
+    """Stock recycle.c get_mob_id: ++last_mob_id, a plain counter."""
+    global last_mob_id
+    last_mob_id += 1
+    return last_mob_id
 
 
 # * Get an extra description from a list.
