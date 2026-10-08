@@ -14,9 +14,9 @@ with write_to_descriptor before the descriptor goes away).
 """
 from types import MethodType, SimpleNamespace
 
-from helpers import make_pc, run
+from helpers import make_pc, run, spawn_mob
 
-from rom24 import comm, handler_pc, merc, nanny
+from rom24 import comm, handler_pc, instance, merc, nanny
 from rom24.miniboa.telnet import TelnetClient
 
 
@@ -154,6 +154,7 @@ def test_closing_first_descriptor_does_not_skip_second_in_same_pass(monkeypatch)
 
     class _PwdDummy:
         def __init__(self):
+            self.name = "Wrongpass"
             self.failed_attempts = 3
             self.stub = {"pwd": "rightpwd"}
 
@@ -219,3 +220,108 @@ def test_relogin_without_reboot_rejoins_room_exactly_once(monkeypatch, booted_wo
     # room.inventory.
     run(loaded, "south")
     assert loaded.in_room is not None and loaded.in_room.instance_id != before
+
+
+# --- Fix round 2 (task review): close_socket never cleared ch.desc, or ---
+# --- freed a half-loaded login. ---
+
+
+def test_playing_pc_drop_leaves_them_link_dead_in_the_room(monkeypatch, booted_world):
+    """A real socket drop (pyom's server.on_disconnect -> close_socket)
+    while CON_PLAYING must leave the character in the world, link-dead:
+    stock's close_socket acts "$n has lost $s link." and sets
+    ch->desc = NULL - it does not extract them."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Linkdropper")
+    witness = make_pc(name="Linkwitness")
+    room = pc.in_room
+    before_count = room.inventory.count(pc.instance_id)
+
+    d = _StandInDesc("", state=nanny.con_playing)
+    d.character = pc
+    pc.desc = d
+    merc.descriptor_list.append(d)
+
+    comm.close_socket(d)
+
+    assert pc.desc is None
+    assert pc.instance_id in instance.players, "the character was wrongly extracted"
+    assert room.inventory.count(pc.instance_id) == before_count, "the PC left the room"
+    assert "has lost" in "".join(witness.captured).lower()
+
+
+def test_relogin_after_real_drop_reconnects_same_pc_no_duplicate(monkeypatch, booted_world):
+    """Before the fix, ch.desc was never cleared on a real drop, so
+    check_reconnect's `not ch.desc` never matched; re-login ran Pc.load()
+    and created a second Pc (and would have rebuilt a second pet), while
+    the first stayed in the world as a ghost."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Dropper")
+    pet = spawn_mob(3062, pc.in_room)  # a fido, standing in for a real pet
+    pet.master = pc.instance_id
+    pet.leader = pc.instance_id
+    pet.act.set_bit(merc.ACT_PET)
+    pc.pet = pet.instance_id
+    before_ids = set(instance.characters.keys())
+
+    d = _StandInDesc("", state=nanny.con_playing)
+    d.character = pc
+    pc.desc = d
+    merc.descriptor_list.append(d)
+    comm.close_socket(d)  # the real drop
+
+    assert pc.desc is None  # otherwise check_reconnect below can't match
+
+    d2 = TelnetClient(_FakeSock(), ("127.0.0.1", 4000))
+    comm.init_descriptor(d2)
+    d2.character = SimpleNamespace(name="Dropper")
+
+    assert comm.check_reconnect(d2, "Dropper", True) is True
+    assert d2.character is pc, "a second Pc.load() ran instead of reusing this one"
+    assert pc.desc is d2
+    assert pc.captured[-1] == "Reconnecting. Type replay to see missed tells.\n"
+
+    # No second Pc, and (since con_read_motd/restore_pet never ran again)
+    # no second pet either.
+    assert set(instance.characters.keys()) == before_ids
+    assert pc.pet == pet.instance_id
+
+
+def test_drop_during_nanny_before_playing_leaves_no_pc_behind(monkeypatch, booted_world):
+    """A socket dropped while still in nanny (password accepted, pfile
+    already loaded into instance.characters/players, but not yet
+    CON_PLAYING - eg. during the 2FA or MOTD step) must not leave a
+    half-loaded Pc registered forever. Stock frees it directly
+    (free_char); the port's equivalent is to extract it."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    ch = make_pc(name="Halfloaded")  # stands in for Pc.load()'s result, mid-login
+    ch_id = ch.instance_id
+
+    d = _StandInDesc("", state=nanny.con_read_motd)  # reached, but not yet CON_PLAYING
+    d.character = ch
+    ch.desc = d
+    merc.descriptor_list.append(d)
+
+    comm.close_socket(d)
+
+    assert ch_id not in instance.characters, "a half-loaded Pc was left behind"
+    assert ch_id not in instance.players
+    assert d.character is None
+
+
+def test_quit_still_extracts_and_closes_cleanly(monkeypatch, booted_world):
+    """do_quit already extracts (which clears ch.desc.character) before
+    calling close_socket; close_socket's new link-loss/free handling must
+    not double-fire a second "lost link" message or re-extract."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Quitter")
+    witness = make_pc(name="Quitwitness")
+    pc_id = pc.instance_id
+
+    run(pc, "quit")
+
+    witness_text = "".join(witness.captured).lower()
+    assert "has left the game" in witness_text
+    assert "lost" not in witness_text, "close_socket double-handled an already-extracted quit"
+    assert pc_id not in instance.characters
+    assert pc_id not in instance.players

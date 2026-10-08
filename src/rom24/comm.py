@@ -238,6 +238,40 @@ def close_socket(d):
     # descriptor stand-ins may have neither attribute; skip the flush then.
     if getattr(d, "send_buffer", "") and hasattr(d, "miniboa_send"):
         d.miniboa_send()
+
+    if d.snoop_by is not None:
+        d.snoop_by.send("Your victim has left the game.\n")
+    for other in merc.descriptor_list:
+        if other.snoop_by is d:
+            other.snoop_by = None
+
+    ch = d.character
+    if ch is not None:
+        logger.info("Closing link to %s.", ch.name)
+        if d.is_connected(nanny.con_playing):
+            # The character stays in the world, link-dead. Clearing
+            # ch.desc is what lets check_reconnect's `not ch.desc` match
+            # them again later - without it, a real socket drop left them
+            # unreconnectable and re-login created a second Pc (and a
+            # second pet) while the first stayed in the world as a ghost.
+            handler_game.act("$n has lost $s link.", ch, None, None, merc.TO_ROOM)
+            handler_game.wiznet(
+                "Net death has claimed $N.", ch, None, merc.WIZ_LINKS, 0, 0
+            )
+            ch.desc = None
+        else:
+            # Not playing yet (still in nanny): this login never finished,
+            # so discard the half-loaded character instead of leaving a
+            # ghost Pc in instance.characters/players. do_quit/do_purge
+            # already extract() before calling close_socket, which clears
+            # d.character first (see Living.extract), so ch is None by the
+            # time we get here for those; this only fires for a genuine
+            # mid-login drop. Use `original` over `character` if switched,
+            # as stock's free_char(dclose->original ? ... : ...) does.
+            target = d.original if d.original else ch
+            if getattr(target, "instance_id", None) in instance.characters:
+                target.extract(True)
+
     if d in merc.descriptor_list:
         merc.descriptor_list.remove(d)
     d.active = False
