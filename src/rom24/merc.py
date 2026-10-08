@@ -596,6 +596,9 @@ rev_dir = [2, 3, 0, 1, 5, 4]
 movement_loss = [1, 2, 2, 3, 4, 6, 4, 1, 6, 10, 6]
 
 # Static Mobile VNUMs and mob groups (gangland), used by spec_troll/ogre_member
+# MOB_VNUM_FIDO is stock merc.h's value: 3090 is the Midgaard kitten, not the
+# fido (3062). The name is historical. fread_pet builds it for a bad pet vnum.
+MOB_VNUM_FIDO = 3090
 MOB_VNUM_PATROLMAN = 2106
 GROUP_VNUM_TROLLS = 2100
 GROUP_VNUM_OGRES = 2101

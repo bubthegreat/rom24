@@ -1,4 +1,5 @@
-"""Task 15: Pet shops — buy and list only (pet persistence is Wave 2).
+"""Task 15: Pet shops — buy and list. Saving a pet across logins is covered
+in test_pet_persistence.py (Wave 2 Task 11).
 
 The Midgaard pet shop is room 3031 (ROOM_PET_SHOP); the sample pets for sale
 stand in the kennel room 3032 (vnum + 1), each flagged ACT_PET. Before the

@@ -22,6 +22,7 @@ from rom24 import update
 from rom24 import handler_item
 from rom24 import tables
 from rom24 import bit
+from rom24 import pet_persist
 
 
 class Pc(living.Living):
@@ -75,6 +76,9 @@ class Pc(living.Living):
         self._last_login = time.time()
         self._last_logout = None
         self._saved_room_vnum = merc.ROOM_VNUM_TEMPLE
+        # The pfile's saved pet block (stock #PET), held until
+        # nanny.con_read_motd rebuilds the pet (pet_persist.restore_pet).
+        self._pet_save = None
         if template or kwargs:
             if template and not kwargs:
                 self.name = template
@@ -90,6 +94,7 @@ class Pc(living.Living):
                     and instance.items.get(stale_on.instance_id) is stale_on
                 ):
                     stale_on.instance_destructor()
+                self._pet_save = kwargs.pop("pet_save", None)
                 [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
                 if self._fighting:
                     self._fighting = None
@@ -116,10 +121,11 @@ class Pc(living.Living):
                 # a no-op for a pfile that already has them.
                 self.affected_by.set_bit(self.race.aff)
                 # Stock never persists master/leader, and saves pets through
-                # a separate fwrite_pet block (not yet ported - Wave 2). The
-                # ids we do persist are stale the moment this player logs
-                # back in, since whoever/whatever they pointed at did not
-                # survive the reboot under the same instance id.
+                # a separate fwrite_pet block ("pet_save", held above in
+                # self._pet_save). The ids we do persist are stale the moment
+                # this player logs back in, since whoever/whatever they
+                # pointed at did not survive the reboot under the same
+                # instance id.
                 self.master = None
                 self.leader = None
                 self.pet = None
@@ -742,7 +748,7 @@ class Pc(living.Living):
                 continue
             elif str(k) in ("desc", "send"):
                 continue
-            elif str(k) in ("_last_saved", "_md5"):
+            elif str(k) in ("_last_saved", "_md5", "_pet_save"):
                 continue
             else:
                 tmp_dict[k] = v
@@ -755,6 +761,15 @@ class Pc(living.Living):
         # total for the saved file, but leave self.played untouched so a
         # second save in the same session doesn't double-count.
         tmp_dict["played"] = self.played + int(merc.current_time - self.logon)
+
+        # Stock save_char_obj writes the #PET block in the same file. A pet
+        # not yet rebuilt (a save between the pfile load and the MOTD) keeps
+        # its loaded block: stock has already built that pet by then.
+        pet_save = pet_persist.pet_block(self)
+        if pet_save is None:
+            pet_save = self._pet_save
+        if pet_save is not None:
+            tmp_dict["pet_save"] = pet_save
 
         cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
         return {cls_name: outer_encoder(tmp_dict)}

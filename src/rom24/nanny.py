@@ -19,6 +19,7 @@ from rom24 import world_classes
 from rom24 import sys_utils
 from rom24 import update
 from rom24 import instance
+from rom24 import pet_persist
 
 
 class CharDummy:
@@ -606,6 +607,7 @@ def con_read_motd(self):
         merc.WIZ_SITES,
         ch.trust,
     )
+    pet_persist.restore_pet(ch)
     if ch.pet:
         pet = instance.characters[ch.pet]
         ch.in_room.put(pet)
