@@ -1,5 +1,3 @@
-import random
-
 from rom24 import api
 from rom24 import const
 from rom24 import effects
@@ -38,7 +36,10 @@ def spell_gas_breath(ctx):
     )
 
     hpch = max(16, ch.hit)
-    hp_dam = random.randint(hpch // 15 + 1, 8)
+    # Stock number_range(hpch/15+1, 8): once hpch >= 120 the low bound (9+)
+    # exceeds the fixed upper bound of 8, which random.randint would raise
+    # on; number_range returns the low bound outright instead.
+    hp_dam = game_utils.number_range(hpch // 15 + 1, 8)
     dice_dam = game_utils.dice(level, 12)
 
     dam = max(hp_dam + dice_dam // 10, dice_dam + hp_dam // 10)

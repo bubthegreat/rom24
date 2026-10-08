@@ -37,9 +37,12 @@ def spec_troll_member(ch):
             and ch.level > vch.level - 2
             and not fight.is_safe(ch, vch)
         ):
+            # Stock's count++ runs for every qualifying candidate, not
+            # only the ones the roll picks (special.c:148-151); doing it
+            # only on a hit breaks the reservoir-sampling uniformity.
             if random.randint(0, count) == 0:
                 victim = vch
-                count += 1
+            count += 1
 
     if victim is None:
         return False
@@ -125,9 +128,12 @@ def spec_patrolman(ch):
             continue
 
         if vch.fighting is not None:  # break it up! */
+            # Stock's count++ runs for every qualifying candidate, not
+            # only the ones the roll picks (special.c:263-266); doing it
+            # only on a hit breaks the reservoir-sampling uniformity.
             if random.randint(0, count) == 0:
                 victim = vch if (vch.level > vch.fighting.level) else vch.fighting
-                count += 1
+            count += 1
 
     if victim is None or (victim.is_npc() and victim.spec_fun == ch.spec_fun):
         return False

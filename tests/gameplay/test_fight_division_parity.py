@@ -55,10 +55,14 @@ def test_one_hit_ac_division_truncates_toward_zero(monkeypatch, booted_world):
 
     monkeypatch.setattr(fight.random, "randint", fake_randint)
 
-    fight.one_hit(attacker, victim, merc.TYPE_UNDEFINED)
+    try:
+        fight.one_hit(attacker, victim, merc.TYPE_UNDEFINED)
 
-    assert victim.hit < 1000, (
-        "diceroll=14 should be a HIT once GET_AC's division truncates toward "
-        "zero (victim_ac=0); the old floor division (victim_ac=-1) made this "
-        "a miss instead"
-    )
+        assert victim.hit < 1000, (
+            "diceroll=14 should be a HIT once GET_AC's division truncates "
+            "toward zero (victim_ac=0); the old floor division "
+            "(victim_ac=-1) made this a miss instead"
+        )
+    finally:
+        attacker.extract(True)
+        victim.extract(True)

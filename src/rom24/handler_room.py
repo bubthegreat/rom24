@@ -12,6 +12,7 @@ from rom24 import merc
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import environment
+from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import inventory
 from rom24 import type_bypass
@@ -351,11 +352,22 @@ def get_room_by_vnum(vnum):
 
 
 def get_random_room(ch):
+    # Stock act_enter.c get_random_room: pick a random vnum in 0..65535 and
+    # retry until one exists and passes the filters below. random.choice
+    # can't operate on instance.rooms.values() (a dict_values, not a
+    # sequence) -- it always raised TypeError, crashing spell_teleport and
+    # do_enter's random portals outright. Most draws miss (only a few
+    # thousand of the 65536 possible vnums exist), matching stock's own
+    # mostly-miss rejection loop.
     room = None
     while True:
-        room = random.choice(instance.rooms.values())
+        vnum = game_utils.number_range(0, 65535)
+        instance_ids = instance.instances_by_room.get(vnum)
+        if not instance_ids:
+            continue
+        room = instance.rooms[instance_ids[0]]
         if (
-            ch.can_see_room(room)
+            ch.can_see_room(room.instance_id)
             and not room.is_private()
             and not state_checks.IS_SET(room.room_flags, merc.ROOM_PRIVATE)
             and not state_checks.IS_SET(room.room_flags, merc.ROOM_SOLITARY)

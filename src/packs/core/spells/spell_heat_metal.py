@@ -3,6 +3,7 @@ import random
 from rom24 import api
 from rom24 import const
 from rom24 import fight
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -40,6 +41,9 @@ def spell_heat_metal(ctx):
         # item lives there too; see Task 20's equipment model).
         for item_id in list(victim.inventory):
             item = instance.items[item_id]
+            # Every `random.randint(1, item.level)` below is stock's
+            # number_range(1, item->level); a level-0 item would make
+            # random.randint(1, 0) raise, where stock just returns 1.
             if (
                 random.randint(1, 2 * level) > item.level
                 and not handler_magic.saves_spell(level, victim, merc.DAM_FIRE)
@@ -68,7 +72,7 @@ def spell_heat_metal(ctx):
                                 None,
                                 merc.TO_CHAR,
                             )
-                            dam += random.randint(1, item.level) // 3
+                            dam += game_utils.number_range(1, item.level) // 3
                             victim.get(item)
                             victim.in_room.put(item)
                             fail = False
@@ -80,7 +84,7 @@ def spell_heat_metal(ctx):
                                 None,
                                 merc.TO_CHAR,
                             )
-                            dam += random.randint(1, item.level)
+                            dam += game_utils.number_range(1, item.level)
                             fail = False
                     else:  # drop it if we can */
                         if victim.can_drop_item(item):
@@ -98,7 +102,7 @@ def spell_heat_metal(ctx):
                                 None,
                                 merc.TO_CHAR,
                             )
-                            dam += random.randint(1, item.level) // 6
+                            dam += game_utils.number_range(1, item.level) // 6
                             victim.get(item)
                             victim.in_room.put(item)
                             fail = False
@@ -110,7 +114,7 @@ def spell_heat_metal(ctx):
                                 None,
                                 merc.TO_CHAR,
                             )
-                            dam += random.randint(1, item.level) // 2
+                            dam += game_utils.number_range(1, item.level) // 2
                             fail = False
                 if item.item_type == merc.ITEM_WEAPON:
                     if item.equipped_to:  # try to drop it */
@@ -135,7 +139,7 @@ def spell_heat_metal(ctx):
                             fail = False
                         else:  # YOWCH!  */
                             victim.send("Your weapon sears your flesh! \n")
-                            dam += random.randint(1, item.level)
+                            dam += game_utils.number_range(1, item.level)
                             fail = False
                     else:  # drop it if we can */
                         if victim.can_drop_item(item):
@@ -153,7 +157,7 @@ def spell_heat_metal(ctx):
                                 None,
                                 merc.TO_CHAR,
                             )
-                            dam += random.randint(1, item.level) // 6
+                            dam += game_utils.number_range(1, item.level) // 6
                             victim.get(item)
                             victim.in_room.put(item)
                             fail = False
@@ -165,7 +169,7 @@ def spell_heat_metal(ctx):
                                 None,
                                 merc.TO_CHAR,
                             )
-                            dam += random.randint(1, item.level) // 2
+                            dam += game_utils.number_range(1, item.level) // 2
                             fail = False
     if fail:
         ch.send("Your spell had no effect.\n")

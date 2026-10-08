@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -6,6 +5,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import game_utils
 from rom24 import handler_game
 
 
@@ -175,10 +175,13 @@ def do_pose(ctx):
     argument = ctx.arg
     if ch.is_npc():
         return
+    # Stock act_comm.c do_pose: level = UMIN(ch->level, pose_table_size-1);
+    # pose = number_range(0, level). The "band" math below did not match
+    # stock's indexing at all (and divided LEVEL_HERO by len(poses), not
+    # the pose table's own size minus one).
     poses = pose_table["to_ch"][ch.guild.name]
-    band = merc.LEVEL_HERO // len(poses)
-    level = min(ch.level, merc.LEVEL_HERO) // band
-    choice = min(random.randint(0, level), len(poses) - 1)
+    level = min(ch.level, len(poses) - 1)
+    choice = game_utils.number_range(0, level)
 
     handler_game.act(
         pose_table["to_ch"][ch.guild.name][choice], ch, None, None, merc.TO_CHAR

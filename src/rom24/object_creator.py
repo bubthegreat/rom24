@@ -172,7 +172,11 @@ def create_mobile(npc_template):
             npc.perm_stat[merc.STAT_DEX] += 2
 
         npc.perm_stat[merc.STAT_STR] += npc.size - merc.SIZE_MEDIUM
-        npc.perm_stat[merc.STAT_CON] += (npc.size - merc.SIZE_MEDIUM) // 2
+        # npc.size - SIZE_MEDIUM is negative for SIZE_TINY/SMALL; c_div
+        # truncates toward zero like stock's `/` instead of floor `//`.
+        npc.perm_stat[merc.STAT_CON] += game_utils.c_div(
+            npc.size - merc.SIZE_MEDIUM, 2
+        )
         af = handler_game.AFFECT_DATA()
         # let's get some spell action */
         if npc.is_affected(merc.AFF_SANCTUARY):
@@ -224,7 +228,10 @@ def create_mobile(npc_template):
         npc.max_hit = npc.level * 8 + random.randint(
             npc.level * npc.level // 4, npc.level * npc.level
         )
-        npc.max_hit *= 0.9
+        # Stock assigns a float multiply back into an int field
+        # (mob->max_hit *= .9), which truncates toward zero on assignment;
+        # `*= 0.9` alone leaves npc.max_hit a Python float.
+        npc.max_hit = int(npc.max_hit * 0.9)
         npc.hit = npc.max_hit
         npc.max_mana = 100 + game_utils.dice(npc.level, 10)
         npc.mana = npc.max_mana

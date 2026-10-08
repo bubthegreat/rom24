@@ -431,10 +431,14 @@ def one_hit(ch, victim, dt):
 
         if ch.fighting == victim and wield.flags.poison:
             poison = state_checks.affect_find(wield.affected, "poison")
+            # Stock: `if ((poison = affect_find(...)) == NULL) level =
+            # wield->level; else level = poison->level`. This was
+            # inverted: a poisoned weapon with no poison affect (the
+            # common case) hit `poison.level` on None and crashed.
             if poison:
-                level = wield.level
-            else:
                 level = poison.level
+            else:
+                level = wield.level
             if not handler_magic.saves_spell(level // 2, victim, DAM_POISON):
                 victim.send("You feel poison coursing through your veins.")
                 handler_game.act(
@@ -719,7 +723,8 @@ def damage(ch, victim, dam, dt, dam_type, show):
     if victim.is_npc() and dam > 0 and victim.wait < PULSE_VIOLENCE // 2:
         if (
             victim.act.is_set(ACT_WIMPY)
-            and random.randint(0, 4) == 0
+            # Stock: number_bits(2) == 0 (1/4), not randint(0, 4) == 0 (1/5).
+            and random.getrandbits(2) == 0
             and victim.hit < victim.max_hit // 5
         ) or (
             victim.is_affected(AFF_CHARM)

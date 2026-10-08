@@ -7,6 +7,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import handler_game
 from rom24 import const
+from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import handler_item
 from rom24 import instance
@@ -80,7 +81,7 @@ def move_char(ch, door, follow):
             merc.movement_loss[min(merc.SECT_MAX - 1, in_room.sector_type)]
             + merc.movement_loss[min(merc.SECT_MAX - 1, to_room.sector_type)]
         )
-        move /= 2  # i.e. the average */
+        move //= 2  # i.e. the average */ (movement_loss entries are non-negative)
         # conditional effects */
         if ch.is_affected(merc.AFF_FLYING) or ch.is_affected(merc.AFF_HASTE):
             move //= 2
@@ -372,7 +373,9 @@ def show_char_to_char_1(victim, ch):
             "You see nothing special about $M.", ch, None, victim, merc.TO_CHAR
         )
     if victim.max_hit > 0:
-        percent = (100 * victim.hit) // victim.max_hit
+        # victim.hit can be negative (mortally wounded); c_div truncates
+        # toward zero like stock's `/` instead of floor `//`.
+        percent = game_utils.c_div(100 * victim.hit, victim.max_hit)
     else:
         percent = -1
     buf = state_checks.PERS(victim, ch)

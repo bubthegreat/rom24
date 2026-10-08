@@ -99,7 +99,8 @@ class Environment:
                 not handler_magic.saves_spell(plague.level - 2, vch, merc.DAM_DISEASE)
                 and not vch.is_immortal()
                 and not vch.is_affected(merc.AFF_PLAGUE)
-                and random.randint(0, 5) == 0
+                # Stock: number_bits(6) == 0 (1/64), not randint(0, 5) == 0 (1/6).
+                and random.getrandbits(6) == 0
             ):
                 vch.send("You feel hot and feverish.\n\r")
                 handler_game.act(

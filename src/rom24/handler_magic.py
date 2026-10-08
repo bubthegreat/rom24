@@ -88,7 +88,12 @@ def saves_spell(level, victim, dam_type):
         save -= 2
 
     if not victim.is_npc() and victim.guild.fMana:
-        save = 9 * save // 10
+        # save can be negative (high saving_throw bonus, big level gap);
+        # c_div matches stock's truncating `/`. The max(5, ...) clamp just
+        # below absorbs the floor-vs-truncate difference for any negative
+        # save (both land below 5), but c_div is used anyway to stay
+        # bit-for-bit faithful to stock rather than relying on that clamp.
+        save = game_utils.c_div(9 * save, 10)
     save = max(5, min(save, 95))
 
     return random.randint(1, 100) < save

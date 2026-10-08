@@ -535,8 +535,37 @@ def c_div(a, b):
     return q if (a >= 0) == (b >= 0) else -q
 
 
+def number_range(a, b):
+    """Stock db.c number_range(from, to): uniform over [a, b] inclusive,
+    but with two degenerate cases Python's `random.randint` has no
+    equivalent for:
+
+    - ``a == 0 and b == 0`` returns 0.
+    - ``b - a + 1 <= 1`` (i.e. ``b <= a``) returns ``a`` outright, with no
+      random draw at all.
+
+    `random.randint(a, b)` requires `a <= b` and raises `ValueError`
+    otherwise, so any call site that can see a reversed or empty range
+    (e.g. a stat-derived upper bound that can dip below the lower bound)
+    must go through this helper instead, or it crashes in live play where
+    stock would not.
+    """
+    if a == 0 and b == 0:
+        return 0
+    if b - a + 1 <= 1:
+        return a
+    return random.randint(a, b)
+
+
 def dice(number, size):
-    return sum([random.randint(1, size) for x in range(number)])
+    # Stock db.c dice(): size 0 is always 0, size 1 is always `number`,
+    # with no random draw either way (and no chance to crash on a size <
+    # 1 that a random.randint(1, size) call would raise on).
+    if size == 0:
+        return 0
+    if size == 1:
+        return number
+    return sum([number_range(1, size) for _ in range(number)])
 
 
 def number_fuzzy(number):

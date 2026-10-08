@@ -36,6 +36,32 @@ def limbo(booted_world):
     return _room(merc.ROOM_VNUM_LIMBO)
 
 
+def _forbid_randint(monkeypatch):
+    """Make spec_nasty's steal/flee roll fail loudly, not quietly, if it
+    ever goes back to random.randint(0, 2). Patching only getrandbits left
+    a regression to randint free to call the real, unpatched function and
+    (depending on draw) pass by luck instead of failing deterministically.
+
+    ``random`` is one shared module object, so this can't patch
+    ``randint`` wholesale: do_flee's own number_door() roll
+    (``random.randint(0, 5)``) runs in the same test (bits == 1 flees) and
+    must still work. Only the specific (0, 2) call spec_nasty's old,
+    too-narrow range used is forbidden; every other call falls through to
+    the real randint.
+    """
+    real_randint = special.random.randint
+
+    def _guarded(a, b):
+        if (a, b) == (0, 2):
+            raise AssertionError(
+                "spec_nasty must roll via random.getrandbits(2), not "
+                "random.randint(0, 2)"
+            )
+        return real_randint(a, b)
+
+    monkeypatch.setattr(special.random, "randint", _guarded)
+
+
 def test_spec_nasty_steal_roll_covers_the_full_number_bits_two_range(
     limbo, monkeypatch, discord
 ):
@@ -47,6 +73,7 @@ def test_spec_nasty_steal_roll_covers_the_full_number_bits_two_range(
     fight.set_fighting(victim, mugger)
     starting_gold = victim.gold = 1000
 
+    _forbid_randint(monkeypatch)
     monkeypatch.setattr(special.random, "getrandbits", lambda bits: 3)
 
     try:
@@ -66,6 +93,7 @@ def test_spec_nasty_steal_roll_still_steals_on_bits_zero(limbo, monkeypatch, dis
     fight.set_fighting(victim, mugger)
     victim.gold = 1000
 
+    _forbid_randint(monkeypatch)
     monkeypatch.setattr(special.random, "getrandbits", lambda bits: 0)
 
     try:
@@ -85,6 +113,7 @@ def test_spec_nasty_steal_roll_flees_on_bits_one(limbo, monkeypatch, discord):
     fight.set_fighting(victim, mugger)
     victim.gold = 1000
 
+    _forbid_randint(monkeypatch)
     monkeypatch.setattr(special.random, "getrandbits", lambda bits: 1)
 
     try:
@@ -128,14 +157,13 @@ def test_spell_calm_ignores_idle_bystanders_level(monkeypatch, booted_world):
     high-level bystanders must compute mlevel from the fighter alone.
 
     ``in_room`` is a read-only property (no setter), so this test can't
-    swap in a fake room to dodge the real, session-shared Limbo room's
-    leftover mobs/PCs from other tests (see helpers.py's "Use unique names,
-    and extract anything you spawn with try/finally" note). Instead it
-    replicates stock's position-gated sum, by hand, over whatever is
-    actually in the room right now (this test's own idle bystanders plus
-    any pre-existing residue), and pins the roll to exactly that value. A
-    fixed implementation's own mlevel then equals the roll (``roll >=
-    mlevel`` trivially holds); a buggy one that also counts idle bystanders
+    swap in a fake room to dodge whatever else is already in the real,
+    session-shared Limbo room. Instead it replicates stock's
+    position-gated sum, by hand, over whatever is actually in the room
+    right now (this test's own idle bystanders plus any pre-existing
+    residue), and pins the roll to exactly that value. A fixed
+    implementation's own mlevel then equals the roll (``roll >= mlevel``
+    trivially holds); a buggy one that also counts idle bystanders
     computes a strictly larger mlevel than this roll, so the fighter would
     stay locked in combat.
     """
@@ -175,3 +203,8 @@ def test_spell_calm_ignores_idle_bystanders_level(monkeypatch, booted_world):
     finally:
         fight.stop_fighting(fighter_a, True)
         fight.stop_fighting(fighter_b, True)
+        caster.extract(True)
+        fighter_a.extract(True)
+        fighter_b.extract(True)
+        for bystander in bystanders:
+            bystander.extract(True)

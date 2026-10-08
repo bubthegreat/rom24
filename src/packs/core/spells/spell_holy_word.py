@@ -68,4 +68,6 @@ def spell_holy_word(ctx):
                 fight.damage(ch, vch, dam, sn, merc.DAM_ENERGY, True)
     ch.send("You feel drained.\n")
     ch.move = 0
-    ch.hit = ch.hit // 2
+    # ch.hit is not provably non-negative at this point (position checks
+    # don't guarantee hit > 0); c_div matches stock's truncating `/`.
+    ch.hit = game_utils.c_div(ch.hit, 2)

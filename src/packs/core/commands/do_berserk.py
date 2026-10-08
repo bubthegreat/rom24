@@ -46,8 +46,11 @@ def do_berserk(ctx):
         chance += 10
 
     # damage -- below 50% of hp helps, above hurts
-    hp_percent = 100 * ch.hit // ch.max_hit
-    chance += 25 - hp_percent // 2
+    # ch.hit can be negative (no guard here beyond ch.mana >= 50); c_div
+    # truncates toward zero like stock fight.c:2160's `100*ch->hit/ch->max_hit`.
+    hp_percent = game_utils.c_div(100 * ch.hit, ch.max_hit)
+    # hp_percent can likewise be negative here; same c_div reasoning.
+    chance += 25 - game_utils.c_div(hp_percent, 2)
 
     if random.randint(1, 100) < chance:
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)

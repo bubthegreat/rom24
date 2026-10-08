@@ -35,12 +35,18 @@ def advance_level(ch, hide):
     add_hp = const.con_app[ch.stat(merc.STAT_CON)].hitp + random.randint(
         ch.guild.hp_min, ch.guild.hp_max
     )
-    add_mana = random.randint(
+    # Stock number_range(2, (2*INT+WIS)/5) and number_range(1, (CON+DEX)/6):
+    # for low stats, the computed upper bound can fall below the lower
+    # bound, which random.randint raises on; number_range returns the
+    # lower bound outright instead.
+    add_mana = game_utils.number_range(
         2, (2 * ch.stat(merc.STAT_INT) + ch.stat(merc.STAT_WIS)) // 5
     )
     if not ch.guild.fMana:
         add_mana //= 2
-    add_move = random.randint(1, (ch.stat(merc.STAT_CON) + ch.stat(merc.STAT_DEX)) // 6)
+    add_move = game_utils.number_range(
+        1, (ch.stat(merc.STAT_CON) + ch.stat(merc.STAT_DEX)) // 6
+    )
     add_prac = const.wis_app[ch.stat(merc.STAT_WIS)].practice
 
     add_hp = add_hp * 9 // 10
@@ -602,7 +608,8 @@ def char_update():
                         )
                         and not vch.is_immortal()
                         and not vch.is_affected(merc.AFF_PLAGUE)
-                        and random.randint(0, 4) == 0
+                        # Stock: number_bits(4) == 0 (1/16), not randint(0, 4) == 0 (1/5).
+                        and random.getrandbits(4) == 0
                     ):
                         vch.send("You feel hot and feverish.\n")
                         handler_game.act(

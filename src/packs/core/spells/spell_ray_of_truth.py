@@ -55,7 +55,9 @@ def spell_ray_of_truth(ctx):
     align -= 350
 
     if align < -1000:
-        align = -1000 + (align + 1000) // 3
+        # align + 1000 is negative here (align < -1000); c_div truncates
+        # toward zero like stock's `/` instead of floor `//`.
+        align = -1000 + game_utils.c_div(align + 1000, 3)
 
     dam = (dam * align * align) // 1000000
 
