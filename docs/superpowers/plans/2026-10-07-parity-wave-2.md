@@ -257,3 +257,15 @@ Fix each against stock, with a test each (`tests/gameplay/test_wear.py`):
 6. `Living.can_equip` zaps (anti-alignment) before the wear_obj checks. Stock zaps inside equip_char, after every check passes, so a refused wear never zaps.
 7. `handler_ch.py` (~392) prints "$N is using:" every time. Stock prints a blank line and the header only when at least one worn item is visible.
 8. Tests: removing a two-hander while a large PC also wears a shield keeps the shield worn with its AC and affects counted once; update the stale docstring in tests/gameplay/test_loop_robustness.py (~266-279), which still describes the old two-hand check.
+
+---
+
+### Task 18: `act()` per-recipient formatting (found during Task 14)
+
+**Bug.** `handler_game.act()` reassigns its own `format` parameter inside the per-recipient loop. In multi-recipient TO_ROOM / TO_NOTVICT / TO_ALL messages, every recipient after the first gets the first recipient's substituted text ($n / $N / $p / $e / $m / $s, which depend on whether each viewer can see the actor or object). Players see "someone" / "something" or the wrong names in room messages whenever the first viewer can't see the actor.
+
+**Stock reference.** `comm.c: act_new` (it builds `buf` per recipient from the untouched `format`, substituting per viewer with PERS / can_see_obj).
+
+**Fix.** Build each recipient's text from the original format string. Keep every existing act() behavior otherwise (POS filtering, TO_* targeting, capitalization of the first letter, the trailing newline).
+
+**Tests** (`tests/gameplay/test_act.py`): a room with an invisible actor, one viewer who can see invisible and one who can't; `act("$n smiles.", actor, None, None, TO_ROOM)`; the seeing viewer gets the actor's name, the other gets "Someone smiles.", regardless of recipient order. Do the same for `$p` with an invisible object.
