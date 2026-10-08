@@ -218,7 +218,6 @@ def init_descriptor(d):
     d.is_connected = MethodType(is_connected, d)
     d.set_connected(nanny.con_get_name)
     d.host = d.address
-    d.name_retries = 0  # illegal names typed at "Name:" (nanny.con_get_name)
 
     # These must exist before ANY early return below. TelnetServer.poll()
     # (miniboa) already added this client to server.clients before calling
@@ -267,8 +266,11 @@ def check_playing(d, name):
         if (
             dold != d
             and dold.character
-            and dold.connected != nanny.con_get_name
-            and dold.connected != nanny.con_get_old_password
+            # Stock skips a connection that has not proved the name yet.
+            # The port's authenticator step is part of that proof.
+            and not dold.is_connected(nanny.con_get_name)
+            and not dold.is_connected(nanny.con_get_old_password)
+            and not dold.is_connected(nanny.con_get_timecode)
             and name == (dold.original.name if dold.original else dold.character.name)
         ):
             d.send("That character is already playing.\n")
@@ -288,9 +290,10 @@ def check_reconnect(d, name, fConn):
         ):
             if not fConn:
                 d.character.pwd = ch.pwd
+                # The port's authenticator belongs to the password check.
+                d.character.auth = ch.auth
             else:
-                d.character.pwd = ""
-                del d.character
+                _free_unplaced_character(d.character)  # stock free_char
                 d.character = ch
                 ch.desc = d
                 # Every nanny login path rebinds ch.send to the live
@@ -314,7 +317,7 @@ def check_reconnect(d, name, fConn):
 
 def _free_unplaced_character(ch):
     """Stock free_char (recycle.c) for a descriptor's character that never
-    reached CON_PLAYING.
+    reached CON_PLAYING. A nanny.CharDummy (or None) holds nothing to free.
 
     Such a character is off the char_list (nanny takes it off right after
     loading it; con_read_motd puts it on), but it still holds its instance
@@ -331,6 +334,8 @@ def _free_unplaced_character(ch):
     carried item, remove the character from its room ONLY if it is really
     a member there, then unregister it.
     """
+    if getattr(ch, "instance_id", None) not in instance.global_instances:
+        return
     for item_id in ch.inventory[:]:
         item = instance.global_instances.get(item_id)
         if item is None:
@@ -341,8 +346,7 @@ def _free_unplaced_character(ch):
     if room is not None and ch.instance_id in room.inventory:
         room.get(ch)
 
-    if ch.instance_id in instance.global_instances:
-        ch.instance_destructor()
+    ch.instance_destructor()
 
 
 def close_socket(d):
@@ -400,17 +404,16 @@ def close_socket(d):
                 )
             else:
                 # Not playing yet (still in nanny): this login never
-                # finished, so discard the half-loaded character instead of
-                # leaving a ghost Pc in instance.characters/players.
+                # finished, so free the half-made character (stock
+                # free_char). It is off the char list, but it still holds
+                # its instance id, and so do the items it carries.
                 # do_quit/do_purge already extract() before calling
                 # close_socket, which clears d.character first (see
                 # Living.extract), so ch is None by the time we get here for
                 # those; this only fires for a genuine mid-login drop. Use
                 # `original` over `character` if switched, as stock's
                 # free_char(dclose->original ? ... : ...) does.
-                target = d.original if d.original else ch
-                if getattr(target, "instance_id", None) in instance.global_instances:
-                    _free_unplaced_character(target)
+                _free_unplaced_character(d.original if d.original else ch)
             d.character = None
             d.original = None
     finally:
@@ -570,13 +573,6 @@ def bust_a_prompt(ch):
 
     ch.desc.send_ga()
     return
-
-
-def is_reconnecting(d, name):
-    for ch in instance.players.values():
-        if not ch.desc and ch.name == name:
-            return True
-    return False
 
 
 def tick_clock():

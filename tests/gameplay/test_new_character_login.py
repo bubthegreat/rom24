@@ -28,7 +28,7 @@ import os
 
 import pytest
 
-from rom24 import comm, const, instance, merc, nanny, settings, update
+from rom24 import auth, ban, comm, const, handler_pc, instance, merc, nanny, settings, update
 from rom24.miniboa.telnet import TelnetClient
 
 
@@ -88,6 +88,16 @@ def _registered(name):
     return pcs, ids
 
 
+def _held(name):
+    """Every Pc named `name` that still holds an instance id, on the char
+    list or not. A character still in the nanny is off the char list but
+    holds its id until it is freed."""
+    return [
+        o for o in instance.global_instances.values()
+        if isinstance(o, handler_pc.Pc) and o.name == name
+    ]
+
+
 def _school():
     return instance.rooms[instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]]
 
@@ -136,8 +146,12 @@ def test_no_at_the_name_confirm_frees_the_first_character(new_login, discord):
     d = new_login
     try:
         assert "Did I get that right, Nlfirst" in _type(d, "Nlfirst")
+        first = d.character
+        assert _held("Nlfirst") == [first]
         assert "Ok, what IS it, then?" in _type(d, "n")
         assert _registered("Nlfirst") == ([], [])  # stock free_char
+        assert first.instance_id not in instance.global_instances
+        assert _held("Nlfirst") == []
 
         for line in _creation("Nlsecond"):
             _type(d, line)
@@ -163,6 +177,7 @@ def test_drop_mid_creation_leaves_no_character(new_login, discord):
         comm.close_socket(d)  # the socket drops while choosing a sex
 
         assert _registered("Nldrop") == ([], [])
+        assert _held("Nldrop") == []
         assert discord.drain() == []
     finally:
         comm.close_socket(d)  # safe to call twice
@@ -357,30 +372,7 @@ def test_two_concurrent_creations_keep_their_own_picks(new_login, discord):
         _gone(d2.character)
 
 
-def test_illegal_names_count_per_connection(new_login, discord):
-    """The port closes a connection after its fourth illegal name. The
-    count was one module-level number, so other connections' typos
-    used up this connection's tries."""
-    d1 = new_login
-    d2 = _connect()
-    try:
-        for _ in range(3):
-            assert "Illegal name, try another." in _type(d1, "x")
-        assert d1.active
-
-        assert "Illegal name, try another." in _type(d2, "x")
-        assert d2.active and d2 in merc.descriptor_list
-
-        out = _type(d1, "x")  # d1's fourth
-        assert "Please come back when you think of a name." in out
-        assert not d1.active
-        assert discord.drain() == []
-    finally:
-        comm.close_socket(d1)
-        comm.close_socket(d2)
-
-
-def test_level_zero_pfile_finishes_creation_after_a_reboot(new_login, monkeypatch, discord):
+def test_level_zero_pfile_finishes_creation_after_a_reboot(new_login, discord):
     """Stock do_reboot / do_shutdown save every descriptor's character, one
     still in creation too, so a level 0 pfile can exist. Its next login
     runs CON_READ_MOTD's level 0 block. The port took the outfit weapon from
@@ -390,8 +382,6 @@ def test_level_zero_pfile_finishes_creation_after_a_reboot(new_login, monkeypatc
         _create_to(d, "Nlrebooted", "con_pick_weapon")
         d.character.save(logout=True, force=True)  # as do_reboot does
         comm.close_socket(d)
-        # A fresh process: no creation has run since boot.
-        monkeypatch.setattr(nanny, "ch_selections", {}, raising=False)
 
         d = _connect()
         _type(d, "Nlrebooted")
@@ -428,11 +418,8 @@ def test_completed_creation_joins_the_char_list_at_the_motd(new_login, discord):
 
 
 def _play(d, line):
-    """Type a command once in the game. con_read_motd never reads its line,
-    so the Return typed there is still queued; and paged text (the newbie
-    help) takes every line until it ends. Clear both first."""
-    while d.cmd_ready:
-        comm.process_input()
+    """Type a command once in the game. Paged text (the newbie help) takes
+    every line until it ends, so page through it first."""
     while d.showstr_point is not None:
         _type(d, "")
     return _type(d, line)
@@ -566,3 +553,498 @@ def test_second_login_while_playing_takes_the_character_over(new_login, discord)
         assert discord.drain() == []
     finally:
         _gone(ch)
+
+
+# --- Task 20 fix round 1: the rest of stock nanny. ---------------------------
+
+
+def _enter_game(d, name, **picks):
+    """Create `name` on d and enter the game (no pfile is written)."""
+    for line in _creation(name, **picks):
+        _type(d, line)
+    assert d.is_connected(nanny.con_playing)
+    while d.showstr_point is not None:  # page through the newbie help
+        _type(d, "")
+    return d.character
+
+
+def _closed(d):
+    return not d.active and d not in merc.descriptor_list
+
+
+# Item 1. Stock CON_GET_NAME runs check_reconnect(d, name, FALSE) for every
+# name. It walks char_list, so a character already in the game (playing or
+# link-dead) is an old player even before it has a pfile, and its password
+# is the one to check. The port asked only when a pfile stub existed, so a
+# brand-new character could be made a second time under the same name.
+
+
+def test_unsaved_playing_character_asks_for_the_password(new_login, discord):
+    d1 = new_login
+    ch = None
+    try:
+        ch = _enter_game(d1, "Nlunsaved")
+        assert _pfiles("Nlunsaved") == {}
+
+        d2 = _connect()
+        out = _type(d2, "Nlunsaved")
+        assert "Password:" in out
+        assert "Did I get that right" not in out
+        out = _type(d2, "secret1")
+        assert "That character is already playing." in out
+        out = _type(d2, "y")
+
+        assert "Reconnecting." in out
+        assert _closed(d1)
+        assert d2.character is ch and ch.desc is d2
+        assert d2.is_connected(nanny.con_playing)
+        assert _held("Nlunsaved") == [ch]
+        assert _registered("Nlunsaved") == ([ch], [ch.instance_id])
+        assert discord.drain() == []
+    finally:
+        _gone(ch)
+
+
+def test_link_dead_unsaved_character_reconnects(new_login, discord):
+    d = new_login
+    ch = None
+    try:
+        ch = _enter_game(d, "Nlunsavedld")
+        comm.close_socket(d)  # the link drops before any save
+        assert ch.desc is None and _pfiles("Nlunsavedld") == {}
+
+        d = _connect()
+        assert "Password:" in _type(d, "Nlunsavedld")
+        out = _type(d, "secret1")
+
+        assert "Reconnecting." in out
+        assert d.character is ch and ch.desc is d
+        assert d.is_connected(nanny.con_playing)
+        assert _held("Nlunsavedld") == [ch]
+        assert discord.drain() == []
+    finally:
+        _gone(ch)
+
+
+def test_wrong_password_for_an_unsaved_character_frees_the_blank_one(new_login, discord):
+    d1 = new_login
+    ch = None
+    try:
+        ch = _enter_game(d1, "Nlunsavedpw")
+        d2 = _connect()
+        _type(d2, "Nlunsavedpw")
+        assert len(_held("Nlunsavedpw")) == 2  # stock load_char_obj's blank one
+
+        assert "Wrong password." in _type(d2, "nottheone")
+
+        assert _closed(d2)
+        assert _held("Nlunsavedpw") == [ch]
+        assert discord.drain() == []
+    finally:
+        _gone(ch)
+
+
+def test_link_dead_mortal_reconnects_during_wizlock(new_login, monkeypatch, discord):
+    """Stock checks wizlock only when check_reconnect finds nobody."""
+    d = new_login
+    ch = None
+    try:
+        _create_and_quit(d, "Nlwizlocked")
+        d = _log_back_in("Nlwizlocked")
+        ch = d.character
+        comm.close_socket(d)
+        monkeypatch.setattr(settings, "WIZLOCK", True)
+
+        d = _connect()
+        assert "Password:" in _type(d, "Nlwizlocked")
+        out = _type(d, "secret1")
+
+        assert "Reconnecting." in out
+        assert d.character is ch and d.is_connected(nanny.con_playing)
+        assert discord.drain() == []
+    finally:
+        _gone(ch)
+
+
+def test_new_name_is_refused_during_wizlock(new_login, monkeypatch, discord):
+    """Stock: wizlock && !IS_IMMORTAL(ch) for the character load_char_obj
+    made, a new one included."""
+    monkeypatch.setattr(settings, "WIZLOCK", True)
+    d = new_login
+
+    out = _type(d, "Nlnewwizlock")
+
+    assert "Wizlocked" in out
+    assert _closed(d)
+    assert _held("Nlnewwizlock") == []
+    assert discord.drain() == []
+
+
+def test_new_name_is_refused_at_a_permit_banned_site(new_login, discord):
+    """Stock: check_ban(d->host, BAN_PERMIT) && !IS_SET(ch->act, PLR_PERMIT)
+    for the character load_char_obj made. A new one never has PLR_PERMIT."""
+    ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_PERMIT}))
+    d = new_login
+
+    out = _type(d, "Nlpermitban")
+
+    assert "Your site has been banned from this mud." in out
+    assert _closed(d)
+    assert _held("Nlpermitban") == []
+    assert discord.drain() == []
+
+
+# Item 2. Stock nanny gets each input line once; CON_READ_IMOTD and
+# CON_READ_MOTD just ignore it. The port's two states never read the line,
+# so it stayed queued and ran again in the next state.
+
+
+def test_text_typed_at_the_motd_is_not_run_as_a_command(new_login, discord):
+    d = new_login
+    try:
+        _create_to(d, "Nlmotdsay", "con_read_motd")
+        out = _type(d, "say hello from the motd")
+        assert d.is_connected(nanny.con_playing)
+
+        for _ in range(3):  # later passes of the game loop, no new input
+            comm.process_input()
+            out += b"".join(d.sock.sent).decode("cp1252")
+
+        assert not d.cmd_ready
+        assert "hello from the motd" not in out
+        assert discord.drain() == []
+    finally:
+        _gone(d.character)
+
+
+def test_immortal_return_at_the_imotd_waits_at_the_motd(new_login, discord):
+    d = new_login
+    try:
+        ch = _enter_game(d, "Nlimmortal")
+        ch.level = merc.LEVEL_IMMORTAL
+        ch.trust = merc.LEVEL_IMMORTAL
+        _play(d, "quit")
+
+        d = _connect()
+        _type(d, "Nlimmortal")
+        _type(d, "secret1")
+        assert d.is_connected(nanny.con_read_imotd)
+
+        _type(d, "")
+        comm.process_input()  # the next pass of the game loop, no new input
+
+        assert d.is_connected(nanny.con_read_motd)
+        assert not d.cmd_ready
+        assert discord.drain() == []
+    finally:
+        if d.is_connected(nanny.con_playing):
+            _gone(d.character)
+        else:
+            comm.close_socket(d)
+
+
+# Item 3. Stock check_playing skips a connection still at CON_GET_NAME or
+# CON_GET_OLD_PASSWORD: it has typed a name, but has not proved it.
+
+
+def test_a_connection_at_the_password_prompt_is_not_already_playing(new_login, discord):
+    d1 = new_login
+    d2 = None
+    try:
+        _create_and_quit(d1, "Nlpwdwait")
+        d1 = _connect()
+        _type(d1, "Nlpwdwait")
+        assert d1.is_connected(nanny.con_get_old_password)
+
+        d2 = _connect()
+        _type(d2, "Nlpwdwait")
+        out = _type(d2, "secret1")
+
+        assert "already playing" not in out
+        assert d2.is_connected(nanny.con_read_motd)
+        assert d1.active and d1.is_connected(nanny.con_get_old_password)
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d1)
+        if d2 is not None:
+            comm.close_socket(d2)
+
+
+# Item 10 (and item 3 for the port's authenticator step, which belongs to
+# the password check).
+
+
+_TIMECODE = "424242"
+
+
+def _with_authenticator(d, name, monkeypatch):
+    """A saved, logged-out character with the authenticator on. The code
+    _TIMECODE is the one that verifies. (TwoFactorAuth.time_code itself
+    raises struct.error on a float time; see the Task 20 report.)"""
+    monkeypatch.setattr(
+        auth.TwoFactorAuth, "verify", lambda self, token: token == _TIMECODE
+    )
+    ch = _enter_game(d, name)
+    ch.auth = auth.TwoFactorAuth(auth.random_base32_token())
+    _play(d, "quit")
+
+
+def test_authenticator_login_is_off_the_char_list_until_the_motd(
+    new_login, monkeypatch, discord
+):
+    d = new_login
+    try:
+        _with_authenticator(d, "Nltwofactor", monkeypatch)
+        d = _connect()
+        _type(d, "Nltwofactor")
+        assert "Authenticator code:" in _type(d, "secret1")
+        assert d.is_connected(nanny.con_get_timecode)
+
+        _type(d, _TIMECODE)
+
+        assert d.is_connected(nanny.con_read_motd)
+        ch = d.character
+        assert isinstance(ch, handler_pc.Pc)
+        assert _registered("Nltwofactor") == ([], [])
+        assert _held("Nltwofactor") == [ch]
+
+        _type(d, "")
+
+        assert d.is_connected(nanny.con_playing)
+        assert _registered("Nltwofactor") == ([ch], [ch.instance_id])
+        assert discord.drain() == []
+    finally:
+        if d.is_connected(nanny.con_playing):
+            _gone(d.character)
+        else:
+            comm.close_socket(d)
+
+
+def test_a_connection_at_the_authenticator_prompt_is_not_already_playing(
+    new_login, monkeypatch, discord
+):
+    d1 = new_login
+    d2 = None
+    try:
+        _with_authenticator(d1, "Nltfawait", monkeypatch)
+        d1 = _connect()
+        _type(d1, "Nltfawait")
+        _type(d1, "secret1")
+        assert d1.is_connected(nanny.con_get_timecode)
+
+        d2 = _connect()
+        _type(d2, "Nltfawait")
+        _type(d2, "secret1")
+        out = _type(d2, _TIMECODE)
+
+        assert "already playing" not in out
+        assert d2.is_connected(nanny.con_read_motd)
+        assert d1.active and d1.is_connected(nanny.con_get_timecode)
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d1)
+        if d2 is not None:
+            comm.close_socket(d2)
+
+
+# Item 4. Stock CON_PICK_WEAPON reads learned[] (0 for a skill never
+# learned), lists the weapons learned above 0, and prompts once.
+
+
+def _creation_mage(name):
+    """The lines that reach con_default_choice as an elf mage."""
+    return [name, "y", "secret1", "secret1", "elf", "f", "mage", "g"]
+
+
+def test_picking_an_unlearned_weapon_is_refused_with_one_prompt(new_login, discord):
+    d = new_login
+    try:
+        for line in _creation_mage("Nlmagepick") + ["n"]:  # the default groups
+            _type(d, line)
+        assert d.is_connected(nanny.con_pick_weapon)
+        ch = d.character
+        assert ch.learned.get("polearm", 0) == 0  # a mage never learns it
+
+        out = _type(d, "polearm")
+
+        assert "That's not a valid selection. Choices are:" in out
+        assert out.count("Your choice?") == 1
+        assert d.is_connected(nanny.con_pick_weapon)
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+def test_weapon_choices_list_only_weapons_learned_above_zero(new_login, discord):
+    d = new_login
+    try:
+        _create_to(d, "Nlpickzero", "con_pick_weapon")
+        ch = d.character
+        assert ch.learned["axe"] > 0  # warrior default
+        ch.learned["axe"] = 0
+
+        out = _type(d, "nosuchweapon")
+
+        choices = out.split("Choices are:")[1]
+        assert "sword" in choices
+        assert "axe" not in choices
+        assert out.count("Your choice?") == 1
+        assert d.is_connected(nanny.con_pick_weapon)
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+# Item 5. Stock CON_GEN_GROUPS "done" refuses points <= 40 + race points,
+# and every other command ends with the "menu choice" help.
+
+
+def test_customize_done_needs_more_than_forty_points(new_login, discord):
+    d = new_login
+    try:
+        _create_to(d, "Nlfortypts", "con_gen_groups")
+        ch = d.character
+        race_points = const.pc_race_table[ch.race.name].points
+        ch.points = 40 + race_points
+
+        out = _type(d, "done")
+
+        assert "You must take at least %d points" % (40 + race_points) in out
+        assert "Choice (add,drop,list,help)?" not in out  # stock breaks out
+        assert d.is_connected(nanny.con_gen_groups)
+
+        ch.points = 41 + race_points
+        out = _type(d, "done")
+
+        assert "Please pick a weapon" in out
+        assert d.is_connected(nanny.con_pick_weapon)
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+def test_customize_shows_the_menu_choice_after_every_command(new_login, discord):
+    d = new_login
+    try:
+        _create_to(d, "Nlmenuhelp", "con_gen_groups")
+
+        out = _type(d, "list")
+
+        assert "Choice (add,drop,list,help)?" in out
+        assert d.is_connected(nanny.con_gen_groups)
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+# Item 6. Stock CON_GET_NEW_RACE assigns form and parts and sets no act bit.
+
+
+def test_race_pick_sets_no_autoexit(new_login, discord):
+    d = new_login
+    try:
+        _create_to(d, "Nlnoautoexit", "con_get_new_sex")
+
+        assert not d.character.act.is_set(merc.PLR_AUTOEXIT)
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+def test_race_pick_assigns_form_and_parts(new_login, discord):
+    d = new_login
+    try:
+        _create_to(d, "Nlformparts", "con_get_new_race")
+        ch = d.character
+        elf = const.race_table["elf"]
+        ch.form.set_bit(2)  # bits the race does not have
+        ch.parts.set_bit(2048)
+        assert ch.form.bits & ~elf.form and ch.parts.bits & ~elf.parts
+
+        _type(d, "elf")
+
+        assert ch.form.bits == elf.form
+        assert ch.parts.bits == elf.parts
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+# Item 7. Stock do_reboot / do_shutdown: for every descriptor, save its
+# character (save_char_obj skips nothing but NPCs), then close the socket.
+# A connection at the port's password prompt holds a nanny.CharDummy, which
+# has no pfile loaded yet and no save().
+
+
+@pytest.mark.parametrize("command", ["reboot", "shutdown"])
+def test_reboot_saves_real_characters_and_closes_every_socket(
+    new_login, monkeypatch, discord, command
+):
+    from helpers import make_pc, run
+
+    monkeypatch.setattr(comm, "done", comm.done)
+    monkeypatch.setattr(comm, "shutdown_reason", comm.shutdown_reason)
+    prefix = "Nl" + command[:4]
+    d_name = new_login
+    _create_and_quit(d_name, prefix + "pwd")
+    d_name = _connect()  # at the "Name:" prompt: no character
+    d_pwd = _connect()
+    _type(d_pwd, prefix + "pwd")
+    assert isinstance(d_pwd.character, nanny.CharDummy)
+    d_new = _connect()
+    _create_to(d_new, prefix + "new", "con_get_new_sex")
+    d_play = _connect()
+    player = _enter_game(d_play, prefix + "play")
+    imm = make_pc(name=prefix + "imm", level=merc.MAX_LEVEL)
+    imm.trust = merc.MAX_LEVEL
+    try:
+        run(imm, command)
+
+        for d in (d_name, d_pwd, d_new, d_play):
+            assert _closed(d)
+        assert "player.json" in _pfiles(prefix + "play")
+        assert "player.json" in _pfiles(prefix + "new")  # stock saves it too
+        assert comm.done
+        assert discord.drain() == []
+    finally:
+        _gone(player)
+        _gone(imm)
+
+
+# Item 8. Stock CON_GET_NAME closes on an empty line and has no limit on
+# illegal names; CON_GET_OLD_PASSWORD closes on the first wrong password.
+
+
+def test_an_empty_name_closes_the_connection(new_login, discord):
+    d = new_login
+
+    _type(d, "")
+
+    assert _closed(d)
+    assert discord.drain() == []
+
+
+def test_illegal_names_never_close_the_connection(new_login, discord):
+    d = new_login
+    try:
+        for _ in range(6):
+            assert "Illegal name, try another." in _type(d, "x")
+
+        assert d.active and d.is_connected(nanny.con_get_name)
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+def test_one_wrong_password_closes_the_connection(new_login, discord):
+    d = new_login
+    _create_and_quit(d, "Nlwrongpw")
+    d = _connect()
+    _type(d, "Nlwrongpw")
+
+    out = _type(d, "nottheone")
+
+    assert "Wrong password." in out
+    assert _closed(d)
+    assert _held("Nlwrongpw") == []
+    assert discord.drain() == []

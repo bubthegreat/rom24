@@ -29,6 +29,7 @@ def test_nanny_timecode_login_does_not_crash(monkeypatch):
             self.character = SimpleNamespace(
                 name="Miscbug14",
                 stub={"auth": _FakeAuth()},
+                auth=_FakeAuth(),
                 failed_attempts=0,
                 send=lambda text: None,
             )

@@ -92,9 +92,8 @@ def _creation(name):
 
 
 def _settle(d):
-    """con_read_motd never reads its line, so the Return typed there is
-    still queued; and paged text (the newbie help) takes every line until
-    it ends. Clear both."""
+    """Run any line still queued, and page through paged text (the newbie
+    help), which takes every line until it ends."""
     while d.cmd_ready:
         comm.process_input()
     while d.showstr_point is not None:

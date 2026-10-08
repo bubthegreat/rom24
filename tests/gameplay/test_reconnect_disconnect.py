@@ -164,14 +164,13 @@ def test_closing_first_descriptor_does_not_skip_second_in_same_pass(monkeypatch)
     mid-pass (close_socket removes its descriptor from that same list)
     shifted the next descriptor into the slot the for-loop had already
     consumed, skipping it for this pass. Two descriptors: the first's
-    3rd/4th wrong password closes it; the second's queued line must still
-    run in the same comm.process_input() call."""
+    wrong password closes it (stock closes on the first one); the second's
+    queued line must still run in the same comm.process_input() call."""
 
     class _PwdDummy:
         def __init__(self):
             self.name = "Wrongpass"
-            self.failed_attempts = 3
-            self.stub = {"pwd": "rightpwd"}
+            self.pwd = "rightpwd"  # what con_get_old_password checks
 
         def send(self, text):
             pass
@@ -370,6 +369,8 @@ def test_drop_while_waiting_for_motd_after_relogin_does_not_crash(monkeypatch, b
     d.character = SimpleNamespace(
         name="Motdwaiter",
         stub={"pwd": "rightpwd", "auth": None},
+        pwd="rightpwd",  # what con_get_old_password checks
+        auth=None,
         desc=d,
         failed_attempts=0,
         send=d.send,
@@ -629,6 +630,8 @@ def test_motd_drop_with_a_filled_container_leaves_nothing_behind(monkeypatch, bo
     d.character = SimpleNamespace(
         name="Bagcarrier",
         stub={"pwd": "rightpwd", "auth": None},
+        pwd="rightpwd",  # what con_get_old_password checks
+        auth=None,
         desc=d,
         failed_attempts=0,
         send=d.send,

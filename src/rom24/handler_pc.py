@@ -225,6 +225,9 @@ class Pc(living.Living):
             # one, and the next save writes it out.
             if not self.id:
                 self.id = game_utils.get_pc_id()
+            # This also puts the Pc on the char list. A Pc made for a login
+            # (nanny) is not playing yet: the nanny must take it off with
+            # remove_from_char_list() until CON_READ_MOTD puts it back.
             self.instance_setup()
         if self.instance_id:
             Pc.instance_count += 1
@@ -261,6 +264,10 @@ class Pc(living.Living):
         return "<PC: %s ID %d>" % (self.name, self.instance_id)
 
     def instance_setup(self):
+        """Register the Pc: its id in global_instances, and the char list.
+        Stock's load_char_obj leaves a character off char_list until
+        CON_READ_MOTD, so the nanny calls remove_from_char_list() on every
+        Pc it makes or loads (nanny.con_get_name, nanny._password_accepted)."""
         instance.global_instances[self.instance_id] = self
         self.add_to_char_list()
 

@@ -6,6 +6,7 @@ from typing import *
 logger = logging.getLogger(__name__)
 
 from rom24 import ban
+from rom24 import bit
 from rom24 import const
 from rom24 import object_creator
 from rom24 import game_utils
@@ -18,15 +19,21 @@ from rom24 import state_checks
 from rom24 import handler_pc
 from rom24 import world_classes
 from rom24 import sys_utils
+from rom24 import tables
 from rom24 import update
 from rom24 import instance
 from rom24 import pet_persist
 
 
 class CharDummy:
+    """d->character between CON_GET_NAME and the password for a character
+    with a pfile. The port reads only the login stub there and loads the
+    pfile after the password."""
+
     def __init__(self):
         self.name = ""
-        self.pwd = None
+        self.pwd = None  # what CON_GET_OLD_PASSWORD checks
+        self.auth = None  # the authenticator (a port addition)
         self.desc = None
         self.stub = None
         self.failed_attempts = 0
@@ -75,50 +82,35 @@ def check_parse_name(name):
 
 
 def con_get_name(self):
-    argument = self.get_command()
+    argument = (self.get_command() or "").strip()
+    # Stock: an empty line ends the connection.
+    if not argument:
+        comm.close_socket(self)
+        return
     name = argument.title()
 
     if not check_parse_name(name):
-        self.send("Illegal name, try another.\nName:")
-        # Port addition (stock has no limit): counted per connection, so
-        # one connection's typos never close another.
-        self.name_retries += 1
-        if self.name_retries > 3:
-            self.send("Please come back when you think of a name.")
-            comm.close_socket(self)
+        self.send("Illegal name, try another.\nName: ")
         return
 
-    found = False
-    if not self.character:
-        ch_dummy = CharDummy()
-        ch_dummy.desc = self
-        self.character = ch_dummy
-        ch_dummy.send = self.send
-    else:
-        ch_dummy = self.character
-    ch_dummy.name = name
-    ch_dummy.stub = handler_pc.Pc.load_stub(name)
-    if ch_dummy.stub:
+    stub = handler_pc.Pc.load_stub(name)
+    if stub:
+        # Stock load_char_obj reads the whole pfile here; the port reads the
+        # login stub and loads the pfile after the password.
         found = True
-        if ch_dummy.stub["is_banned"]:
-            logger.info(
-                "Denying access to %s@%s" % (ch_dummy.stub["name"], self.host)
-            )
-            self.send("You have been denied access.")
-            comm.close_socket(self)
-            return
-        if ban.check_ban(self.host, ban.BAN_PERMIT) and not ch_dummy.stub.get(
-            "is_permit", False
-        ):
-            self.send("Your site has been banned from this mud.\n")
-            comm.close_socket(self)
-            return
-        if settings.WIZLOCK and not ch_dummy.stub["is_immortal"]:
-            self.send("Game is Wizlocked. Try again later.")
-            comm.close_socket(self)
-            return
-        if comm.is_reconnecting(self, name):
-            found = True
+        if not self.character:
+            ch_dummy = CharDummy()
+            ch_dummy.desc = self
+            self.character = ch_dummy
+            ch_dummy.send = self.send
+        else:
+            ch_dummy = self.character
+        ch_dummy.name = name
+        ch_dummy.stub = stub
+        ch_dummy.pwd = stub.get("pwd")
+        ch_dummy.auth = stub.get("auth")
+        denied = stub["is_banned"]
+        permitted = stub.get("is_permit", False)
     else:
         found, ch_dummy = save.legacy_load_char_obj(self, name)
         # Stock load_char_obj makes the character, but only CON_READ_MOTD
@@ -129,6 +121,31 @@ def con_get_name(self):
         ch_dummy.send = self.send
         ch_dummy.desc = self
         self.character = ch_dummy
+        denied = ch_dummy.act.is_set(merc.PLR_DENY)
+        permitted = ch_dummy.act.is_set(merc.PLR_PERMIT)
+
+    if denied:
+        logger.info("Denying access to %s@%s" % (name, self.host))
+        self.send("You have been denied access.")
+        comm.close_socket(self)
+        return
+    if ban.check_ban(self.host, ban.BAN_PERMIT) and not permitted:
+        self.send("Your site has been banned from this mud.\n")
+        comm.close_socket(self)
+        return
+
+    # Stock check_reconnect(d, name, FALSE): a character already in the
+    # game, playing or link-dead, is an old player even before it has a
+    # pfile. It also hands its password over, and only then does stock
+    # check the wizlock.
+    if comm.check_reconnect(self, name, False):
+        found = True
+    elif settings.WIZLOCK and not (
+        stub["is_immortal"] if stub else ch_dummy.is_immortal()
+    ):
+        self.send("Game is Wizlocked. Try again later.")
+        comm.close_socket(self)
+        return
 
     if found:
         ch_dummy.send("Password: ")
@@ -160,8 +177,7 @@ def con_confirm_new_name(self):
         ch_dummy.send("Ok, what IS it, then? ")
         # Stock: free_char(d->character); d->character = NULL. The new Pc
         # con_get_name made still holds an instance id, so release it too.
-        if getattr(ch_dummy, "instance_id", None) in instance.global_instances:
-            comm._free_unplaced_character(ch_dummy)
+        comm._free_unplaced_character(ch_dummy)
         ch_dummy.desc = None
         self.character = None
         self.set_connected(con_get_name)
@@ -245,9 +261,11 @@ def con_get_new_race(self):
     ch.imm_flags.set_bit(const.race_table[race.name].imm)
     ch.res_flags.set_bit(const.race_table[race.name].res)
     ch.vuln_flags.set_bit(const.race_table[race.name].vuln)
+    # Stock assigns form and parts (ch->form = race_table[race].form).
+    ch.form = bit.Bit(flags=tables.form_flags)
     ch.form.set_bit(const.race_table[race.name].form)
+    ch.parts = bit.Bit(flags=tables.part_flags)
     ch.parts.set_bit(const.race_table[race.name].parts)
-    ch.act.set_bit(merc.PLR_AUTOEXIT)
 
     # add skills */
     for i in race.skills:
@@ -350,33 +368,38 @@ def con_default_choice(self):
         self.set_connected(con_gen_groups)
     elif argument == "n":
         ch.group_add(ch.guild.default_group, True)
+        ch.send("\n")
         ch.send("Please pick a weapon from the following choices:\n")
-
-        for k, weapon in const.weapon_table.items():
-            if weapon.gsn in ch.learned:
-                ch.send("%s " % weapon.name)
-
-        ch.send("\nYour choice? ")
+        ch.send(_weapon_choices(ch))
         self.set_connected(con_pick_weapon)
 
     else:
         ch.send("Please answer (Y/N)? ")
 
 
+def _weapon_choices(ch):
+    """Stock's weapon list: each weapon learned above 0, then the prompt."""
+    names = [
+        weapon.name
+        for weapon in const.weapon_table.values()
+        if ch.learned.get(weapon.gsn, 0) > 0
+    ]
+    return "".join("%s " % name for name in names) + "\nYour choice? "
+
+
 def con_pick_weapon(self):
     argument = self.get_command()
     ch = self.character
+    ch.send("\n")
     weapon = state_checks.prefix_lookup(const.weapon_table, argument)
-    if not weapon or ch.learned[weapon.gsn] <= 0:
+    # Stock reads learned[] directly: a skill never learned is 0.
+    if not weapon or ch.learned.get(weapon.gsn, 0) <= 0:
         ch.send("That's not a valid selection. Choices are:\n")
-        for k, weapon in const.weapon_table.items():
-            if weapon.gsn in ch.learned:
-                ch.send("%s " % weapon.name)
-
-            ch.send("\nYour choice? ")
+        ch.send(_weapon_choices(ch))
         return
 
     ch.learned[weapon.gsn] = 40
+    ch.send("\n")
     ch.do_help("motd")
     self.set_connected(con_read_motd)
 
@@ -384,12 +407,13 @@ def con_pick_weapon(self):
 def con_gen_groups(self):
     argument = self.get_command().lower()
     ch = self.character
+    ch.send("\n")
 
     if argument == "done":
         if ch.points == const.pc_race_table[ch.race.name].points:
             ch.send("You didn't pick anything.\n")
             return
-        if ch.points < 40 + const.pc_race_table[ch.race.name].points:
+        if ch.points <= 40 + const.pc_race_table[ch.race.name].points:
             ch.send(
                 "You must take at least %d points of skills and groups"
                 % (40 + const.pc_race_table[ch.race.name].points)
@@ -404,24 +428,20 @@ def con_gen_groups(self):
             ch.train = game_utils.c_div(40 - ch.points + 1, 2)
         del ch.gen_data
         ch.gen_data = None
+        ch.send("\n")
         ch.send("Please pick a weapon from the following choices:\n")
-
-        for w, weapon in const.weapon_table.items():
-            if weapon.gsn in ch.learned and ch.learned[weapon.gsn] > 0:
-                ch.send("%s " % weapon.name)
-
-        ch.send("\nYour choice? ")
+        ch.send(_weapon_choices(ch))
         self.set_connected(con_pick_weapon)
         return
 
     if not ch.parse_gen_groups(argument):
         ch.send("Choices are: list,learned,premise,add,drop,info,help, and done.\n")
-        ch.do_help("menu choice")
-        return
+    # Stock shows the menu prompt after every command but "done".
+    ch.do_help("menu choice")
 
 
 def con_get_old_password(self):
-    argument = self.get_command()
+    argument = self.get_command() or ""
     ch_dummy = self.character
     ch_dummy.desc.password_mode_off()
     if settings.ENCRYPT_PASSWORD:
@@ -429,53 +449,30 @@ def con_get_old_password(self):
         pwdcmp = hashlib.sha512(argument).hexdigest()
     else:
         pwdcmp = argument
-    if pwdcmp != ch_dummy.stub["pwd"]:
+    # ch_dummy.pwd is the pfile's password, or the one check_reconnect
+    # handed over from the character already in the game.
+    if pwdcmp != ch_dummy.pwd:
+        # Stock closes the connection on the first wrong password.
         ch_dummy.send("\nWrong password.\n")
-        ch_dummy.failed_attempts += 1
-        if ch_dummy.failed_attempts > 3:
-            comm.close_socket(self)
-        else:
-            ch_dummy.send("Password: ")
-            ch_dummy.desc.password_mode_on()
-            self.set_connected(con_get_old_password)
+        comm.close_socket(self)
         return
     # write_to_buffer( d, echo_on_str, 0 );
 
-    if ch_dummy.stub["auth"]:
+    if ch_dummy.auth:
         ch_dummy.failed_attempts = 0
         ch_dummy.send("\nAuthenticator code: ")
         self.set_connected(con_get_timecode)
         return
 
-    ch_dummy.send("\n")
-    if comm.check_playing(self, ch_dummy.name):
-        return
-
-    if comm.check_reconnect(self, ch_dummy.name, True):
-        return
-    ch = handler_pc.Pc.load(ch_dummy.name)
-    del ch_dummy
-    ch.remove_from_char_list()  # until CON_READ_MOTD, as for a new character
-    ch.send = self.send
-    ch.desc = self
-    self.character = ch
-    log_buf = "%s@%s has connected." % (ch.name, self.addrport())
-    logger.info(log_buf)
-    handler_game.wiznet(log_buf, None, None, merc.WIZ_SITES, 0, ch.trust)
-    if ch.is_immortal():
-        ch.do_help("imotd")
-        self.set_connected(con_read_imotd)
-    else:
-        ch.do_help("motd")
-        self.set_connected(con_read_motd)
-    return
+    _password_accepted(self, ch_dummy)
 
 
 def con_get_timecode(self):
+    """The port's authenticator code, asked after a right password."""
     argument = self.get_command()
     ch_dummy = self.character
 
-    if not ch_dummy.stub["auth"].verify(argument):
+    if not ch_dummy.auth.verify(argument):
         ch_dummy.send("\nWrong timecode.\n")
         ch_dummy.failed_attempts += 1
         if ch_dummy.failed_attempts > 3:
@@ -485,6 +482,12 @@ def con_get_timecode(self):
             self.set_connected(con_get_timecode)
         return
 
+    _password_accepted(self, ch_dummy)
+
+
+def _password_accepted(self, ch_dummy):
+    """The rest of stock CON_GET_OLD_PASSWORD, once the password (and the
+    authenticator code) is right."""
     ch_dummy.send("\n")
     if comm.check_playing(self, ch_dummy.name):
         return
@@ -492,6 +495,10 @@ def con_get_timecode(self):
     if comm.check_reconnect(self, ch_dummy.name, True):
         return
     ch = handler_pc.Pc.load(ch_dummy.name)
+    # Stock keeps the character load_char_obj made at CON_GET_NAME. The
+    # port loads the pfile only now: free what CON_GET_NAME made instead (a
+    # CharDummy, or the blank Pc of a character that had no pfile yet).
+    comm._free_unplaced_character(ch_dummy)
     del ch_dummy
     ch.remove_from_char_list()  # until CON_READ_MOTD, as for a new character
     ch.send = self.send
@@ -527,16 +534,14 @@ def con_break_connect(self):
         if comm.check_reconnect(self, ch.name, True):
             return
         self.send("Reconnect attempt failed.\nName: ")
-        if self.character:
-            del self.character
-            self.character = None
+        comm._free_unplaced_character(self.character)  # stock free_char
+        self.character = None
         self.set_connected(con_get_name)
         return
     if argument == "n":
         self.send("Name: ")
-        if self.character:
-            del self.character
-            self.character = None
+        comm._free_unplaced_character(self.character)  # stock free_char
+        self.character = None
         self.set_connected(con_get_name)
         return
 
@@ -545,12 +550,15 @@ def con_break_connect(self):
 
 
 def con_read_imotd(self):
+    self.get_command()  # stock nanny takes the line; this state ignores it
     ch = self.character
+    ch.send("\n")
     ch.do_help("motd")
     self.set_connected(con_read_motd)
 
 
 def con_read_motd(self):
+    self.get_command()  # stock nanny takes the line; this state ignores it
     ch = self.character
     if not ch.pwd:
         ch.send("Warning! Null password!\n")
