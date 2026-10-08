@@ -301,3 +301,34 @@ Fix each against stock, with a test each (`tests/gameplay/test_wear.py`):
 Explain the choice in the report. Creation state lives per character or per descriptor.
 
 **Tests** (all through the real nanny path): an autosave tick during creation writes no pfile, and abandoning creation leaves no pfile and no registered Pc. Two concurrent creations keep separate picks. A character that finishes creation is saved normally, with its chosen race and class.
+
+---
+
+### Task 21: Unique player ids (P0, found during the Task 20 review)
+
+**Bug (severe, live, pre-existing).** No Pc ever gets a unique `id`. `Living.id = 0` (living.py:216). The modern `Pc.load` path never assigns one, and existing pfiles store `id: 0`.
+
+`do_quit` has stock's "toast evil cheating bastards" loop (src/packs/core/commands/do_quit.py:33-44). It extracts and disconnects EVERY descriptor whose `CH(d).id == ch.id`. So when any one player quits (or autoquits), every other connected player is extracted and disconnected WITHOUT a save. That includes connections still in character creation.
+
+Also, a connection at the password prompt holds a `nanny.CharDummy`, which has no `id`. That makes the loop raise AttributeError.
+
+**Stock.**
+- save.c load_char_obj sets `ch->id = get_pc_id()` (save.c:554). Then fread_char overwrites it from the pfile's `Id` key (save.c:985), so a saved character keeps its id.
+- get_pc_id (db.c or handler.c; grep for it) returns a value that increases strictly, based on current_time.
+- do_quit (act_comm.c ~1424-1440) only toasts characters that really share the quitter's id. That means a duplicate of the same character, never other players.
+
+**Fix.**
+- Port get_pc_id exactly.
+- Assign it to every Pc at load and creation, as stock does.
+- Persist it in the pfile.
+- When a pfile loads with `id` 0 or missing, which is every existing pfile, assign a fresh get_pc_id(). This must be idempotent: once saved, the id stays.
+- In the do_quit loop, skip descriptors whose character has no `id` (CharDummy), or match stock's exact structure if stock avoids the case.
+- Grep every other `.id ==` comparison on characters (for example group, follower and mob-prog code) and confirm none relies on PCs sharing id 0.
+
+**Tests**, all on real paths:
+- Two playing PCs, plus one connection in creation and one at the password prompt. PC 1 quits. PC 2 stays connected and registered, the creating and password-prompt connections are untouched, and discord is empty.
+- Autoquit (timer) of one PC does not touch the others.
+- A duplicate of the SAME character (same id) is still toasted, as in stock.
+- Ids are unique across two new characters created in the same second.
+- An id survives save and load.
+- An existing id-0 pfile gets a nonzero id on load, and keeps it after it is saved again.
