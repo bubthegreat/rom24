@@ -131,6 +131,11 @@ class Pc(living.Living):
                     self.comm = bit.Bit(
                         merc.COMM_COMBINE | merc.COMM_PROMPT, tables.comm_flags
                     )
+                # A half-made pfile from the pre-Task-20 autosave bug saved
+                # "_guild": null. Stock fread_char leaves ch->class at
+                # new_char's 0, the mage, when the pfile names no class.
+                if self.guild is None:
+                    self.guild = const.guild_table["mage"]
                 # Stock save.c load_char_obj's "initialize race" block re-ORs
                 # the race's base affects into affected_by on every load:
                 # ch->affected_by = ch->affected_by|race_table[ch->race].aff.

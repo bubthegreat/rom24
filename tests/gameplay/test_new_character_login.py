@@ -1112,6 +1112,7 @@ def test_password_after_an_unsaved_character_left_enters_with_the_blank_one(
         assert d2.is_connected(nanny.con_playing)
         assert d2.character is blank
         assert blank.level == 1  # CON_READ_MOTD's level 0 block ran
+        assert blank.guild.name == "mage"  # stock class 0 (new_char)
         assert _registered("Nlpurged") == ([blank], [blank.instance_id])
         assert _held("Nlpurged") == [blank]
         assert discord.drain() == []
@@ -1125,21 +1126,52 @@ def test_password_after_the_pfile_vanished_goes_back_to_the_name_prompt(
     new_login, discord
 ):
     d = new_login
-    _create_and_quit(d, "Nlvanished")
-    d = _connect()
-    _type(d, "Nlvanished")
-    assert isinstance(d.character, nanny.CharDummy)
-    os.remove(os.path.join(_pfile_dir("Nlvanished"), "player.json"))
+    try:
+        _create_and_quit(d, "Nlvanished")
+        d = _connect()
+        _type(d, "Nlvanished")
+        assert isinstance(d.character, nanny.CharDummy)
+        os.remove(os.path.join(_pfile_dir("Nlvanished"), "player.json"))
 
-    out = _type(d, "secret1")
+        out = _type(d, "secret1")
 
-    assert "Reconnect attempt failed." in out
-    assert out.rstrip().endswith("Name:")
-    assert d.active and d.is_connected(nanny.con_get_name)
-    assert d.character is None
-    assert _held("Nlvanished") == []
-    assert discord.drain() == []
-    comm.close_socket(d)
+        assert "Reconnect attempt failed." in out
+        assert out.rstrip().endswith("Name:")
+        assert d.active and d.is_connected(nanny.con_get_name)
+        assert d.character is None
+        assert _held("Nlvanished") == []
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+# Final fix wave: a half-made pfile from the pre-Task-20 autosave bug saved
+# "_guild": null. Stock fread_char leaves ch->class at new_char's 0 (mage)
+# when the pfile has no class, so the port defaults a null guild to mage on
+# load. Before, CON_READ_MOTD crashed on ch.guild.name.
+
+
+def test_pfile_with_a_null_guild_logs_in_as_a_mage(new_login, discord):
+    d = new_login
+    try:
+        _create_and_quit(d, "Nlnoguild")
+        path = os.path.join(_pfile_dir("Nlnoguild"), "player.json")
+        with open(path) as fp:
+            data = json.load(fp)
+        # The half-made pfile: level 0, no class.
+        data["__class__/rom24.handler_pc.Pc"]["_guild"] = None
+        data["__class__/rom24.handler_pc.Pc"]["level"] = 0
+        with open(path, "w") as fp:
+            json.dump(data, fp)
+
+        d = _log_back_in("Nlnoguild")
+
+        assert d.character.guild.name == "mage"
+        assert d.character.level == 1  # CON_READ_MOTD's level 0 block ran
+        assert discord.drain() == []
+    finally:
+        _gone(d.character)
+        comm.close_socket(d)
 
 
 # Stock new_descriptor puts each new connection at the FRONT of
