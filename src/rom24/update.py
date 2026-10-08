@@ -18,6 +18,7 @@ from rom24 import handler_ch
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import boundary
+from rom24 import music
 
 
 # Advancement stuff.
@@ -877,6 +878,7 @@ pulse_area = 0
 pulse_npc = 0
 pulse_violence = 0
 pulse_point = 0
+pulse_music = 0
 
 
 def update_handler():
@@ -885,6 +887,7 @@ def update_handler():
     global pulse_npc
     global pulse_violence
     global pulse_point
+    global pulse_music
 
     current_time = get_precise_time()
     if previous_pulse == -1:
@@ -897,6 +900,7 @@ def update_handler():
         pulse_npc -= 1
         pulse_violence -= 1
         pulse_point -= 1
+        pulse_music -= 1
 
         for ch in instance.characters.values():
             if ch.daze > 0:
@@ -910,6 +914,11 @@ def update_handler():
                 db.area_update()
             with boundary.guard("instance_number_save"):
                 instance_number_save()  # Piggyback on area updates to save the instance number.
+
+        if pulse_music <= 0:
+            pulse_music = merc.PULSE_MUSIC
+            with boundary.guard("song_update"):
+                music.song_update()
 
         if pulse_npc <= 0:
             pulse_npc = merc.PULSE_MOBILE

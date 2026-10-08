@@ -16,6 +16,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24.database.read import read_tables as read
 from rom24 import instance
+from rom24 import music
 
 
 def boot_db():
@@ -30,6 +31,7 @@ def boot_db():
     # fix_exits()
     area_update()
     object_creator.setup_exits()
+    music.load_songs()
     update.instance_number_save()
 
     # Log each line separately so each gets its own timestamp for troubleshooting

@@ -88,6 +88,18 @@ def _no_repo_writes(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _reset_music_state():
+    """``music.channel_songs`` is module-level global queue state (the global
+    jukebox channel). Reset it before every test so one test's queued song
+    cannot leak into the next."""
+    from rom24 import music
+
+    music.channel_songs = [-1] * (music.MAX_GLOBAL + 1)
+    yield
+    music.channel_songs = [-1] * (music.MAX_GLOBAL + 1)
+
+
+@pytest.fixture(autouse=True)
 def _isolate_reporting(monkeypatch):
     """No test may post to a real Discord webhook, even if the shell exports one,
     and no test inherits another test's circuit-breaker count."""
