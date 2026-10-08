@@ -3,12 +3,18 @@
 Stock references: const.c (skill_table, group_table), interp.c (cmd_table),
 special.c (spec_table); magic.c (spell_ventriloquate, skill_lookup,
 find_spell); skills.c (group_add, group_remove, group_lookup); act_info.c
-(do_credits and the other one-line do_help / do_look wrappers).
+(do_credits and the other one-line do_help / do_look wrappers); merc.h,
+interp.h and interp.c (the #define constants).
 
-The STOCK_* rows below were generated from the stock C source by the Task 19
-audit script (see the Task 19 report, appendix). They keep the stock C names
-for constants (POS_DEAD, L4, TAR_IGNORE, ...), so each row reads like its
-line in the C table; the tests resolve those names through rom24.merc.
+The data block below is the output of tools/stock_audit/gen_test_data.py,
+pasted verbatim (the stock source is git-ignored, so the rows are literals).
+The audit that found each divergence is
+docs/superpowers/audits/2026-10-08-stock-table-audit.md.
+
+The rows keep the stock C names for constants (POS_DEAD, L4, TAR_IGNORE,
+...), so each row reads like its line in the C table. The tests resolve
+those names through STOCK_CONSTANTS (the stock #define values), never
+through the port's merc; a separate test pins merc to the same values.
 A stock NULL string is written as "" (act() prints nothing for either).
 The port stores spell_null as a None spell_fun, so a stock spell_null row
 says None; stock's one NULL spell_fun ("reserved") says "NULL".
@@ -20,11 +26,47 @@ import random
 import pytest
 from helpers import make_pc, run
 
-from rom24 import const, handler_magic, interp, merc, skills, special
+from rom24 import const, handler_magic, interp, merc, special
 
 CLASSES = ("mage", "cleric", "thief", "warrior")  # const.c class_table order
 
 # fmt: off
+STOCK_CONSTANTS = {
+    'HE': 51,
+    'IM': 52,
+    'L1': 59,
+    'L2': 58,
+    'L3': 57,
+    'L4': 56,
+    'L5': 55,
+    'L6': 54,
+    'L7': 53,
+    'L8': 52,
+    'LEVEL_HERO': 51,
+    'LEVEL_IMMORTAL': 52,
+    'LOG_NORMAL': 0,
+    'LOG_ALWAYS': 1,
+    'LOG_NEVER': 2,
+    'MAX_LEVEL': 60,
+    'ML': 60,
+    'POS_DEAD': 0,
+    'POS_MORTAL': 1,
+    'POS_INCAP': 2,
+    'POS_STUNNED': 3,
+    'POS_SLEEPING': 4,
+    'POS_RESTING': 5,
+    'POS_SITTING': 6,
+    'POS_FIGHTING': 7,
+    'POS_STANDING': 8,
+    'TAR_IGNORE': 0,
+    'TAR_CHAR_OFFENSIVE': 1,
+    'TAR_CHAR_DEFENSIVE': 2,
+    'TAR_CHAR_SELF': 3,
+    'TAR_OBJ_INV': 4,
+    'TAR_OBJ_CHAR_DEF': 5,
+    'TAR_OBJ_CHAR_OFF': 6,
+}
+
 STOCK_SKILLS = (
     ('reserved', (99, 99, 99, 99), (99, 99, 99, 99), 'NULL', 'TAR_IGNORE', 'POS_STANDING', 0, 0, 0, '', '', ''),
     ('acid blast', (28, 53, 35, 32), (1, 1, 2, 2), 'spell_acid_blast', 'TAR_CHAR_OFFENSIVE', 'POS_FIGHTING', 70, 20, 12, 'acid blast', '!Acid Blast!', ''),
@@ -454,51 +496,39 @@ STOCK_SPECS = (
     'spec_ogre_member',
     'spec_patrolman',
 )
+
+STOCK_WRAPPERS = {
+    'do_credits': ('do_help', 'diku'),
+    'do_imotd': ('do_help', 'imotd'),
+    'do_motd': ('do_help', 'motd'),
+    'do_read': ('do_look', None),
+    'do_rules': ('do_help', 'rules'),
+    'do_story': ('do_help', 'story'),
+    'do_wizlist': ('do_help', 'wizlist'),
+}
 # fmt: on
 
 
-# Stock cmd_table rows whose do_fun is a one-line wrapper,
-# `do_function(ch, &do_Y, ARG)`. The port registers do_Y directly with ARG
-# as the command's default_arg (None when the wrapper passes `argument`).
-STOCK_WRAPPERS = {
-    "do_motd": ("do_help", "motd"),
-    "do_imotd": ("do_help", "imotd"),
-    "do_rules": ("do_help", "rules"),
-    "do_story": ("do_help", "story"),
-    "do_wizlist": ("do_help", "wizlist"),
-    "do_credits": ("do_help", "diku"),
-    "do_read": ("do_look", None),
-}
 # Same function, different Python name (do_flags.py implements flags.c:do_flag).
 PORT_FUN_NAMES = {"do_flag": "do_flags"}
 
 
 def _const(value):
-    return value if isinstance(value, int) else getattr(merc, value)
+    """A row's constant: a number as is, a stock name by its stock value."""
+    return value if isinstance(value, int) else STOCK_CONSTANTS[value]
+
+
+@pytest.mark.parametrize("name", sorted(STOCK_CONSTANTS))
+def test_merc_constant_matches_stock(name):
+    """The port's merc constants the table rows use (levels, positions,
+    targets, log types) have stock's #define values."""
+    assert getattr(merc, name) == STOCK_CONSTANTS[name]
 
 
 # --- const.c skill_table -----------------------------------------------------
 
 
-# Divergences the Task 19 audit found and left for wave 3
-# (docs/superpowers/plans/2026-10-07-parity-wave-3-backlog.md).
-KNOWN_SKILL_DIVERGENCES = {
-    "reserved": (
-        "wave-3 backlog: stock's NULL spell_fun keeps 'reserved' out of "
-        "`gain list` and the creation skill list; the port has no NULL "
-        "spell_fun (None means spell_null), so it lists 'reserved 99'"
-    ),
-}
-
-
-def _skill_params():
-    for row in STOCK_SKILLS:
-        reason = KNOWN_SKILL_DIVERGENCES.get(row[0])
-        marks = [pytest.mark.xfail(strict=True, reason=reason)] if reason else []
-        yield pytest.param(row, id=row[0], marks=marks)
-
-
-@pytest.mark.parametrize("row", list(_skill_params()))
+@pytest.mark.parametrize("row", STOCK_SKILLS, ids=lambda row: row[0])
 def test_skill_table_entry_matches_stock(booted_world, row):
     name, levels, ratings, fun, target, pos, slot, mana, beats, noun, off, obj = row
     sk = const.skill_table.get(name)
@@ -610,38 +640,14 @@ def test_group_table_is_in_stock_order(booted_world):
     assert [name for name in const.group_table if name in set(stock)] == stock
 
 
-def _pc_group_add(pc, name):
-    pc.group_add(name, False)
-
-
-def _skills_group_add(pc, name):
-    skills.group_add(pc, name, False)
-
-
-def _pc_group_remove(pc, name):
-    pc.group_remove(name)
-
-
-def _skills_group_remove(pc, name):
-    skills.group_remove(pc, name)
-
-
-@pytest.mark.parametrize(
-    "pc_name, add, remove",
-    [
-        ("Illusionpc", _pc_group_add, _pc_group_remove),
-        ("Illusionsk", _skills_group_add, _skills_group_remove),
-    ],
-    ids=["Pc.group_add", "skills.group_add"],
-)
-def test_illusion_group_teaches_and_removes_invisibility(booted_world, pc_name, add, remove):
+def test_illusion_group_teaches_and_removes_invisibility(booted_world):
     """Stock group "illusion" lists "invis"; stock group_add resolves it
     with skill_lookup (a prefix match), so it teaches "invisibility". The
     port matched the name exactly and taught nothing."""
-    pc = make_pc(name=pc_name, guild="mage")
-    add(pc, "illusion")
+    pc = make_pc(name="Illusionpc", guild="mage")
+    pc.group_add("illusion", False)
     assert {"invisibility", "mass invis", "ventriloquate"} <= set(pc.learned), pc.learned
-    remove(pc, "illusion")
+    pc.group_remove("illusion")
     assert not {"invisibility", "mass invis", "ventriloquate"} & set(pc.learned), pc.learned
 
 

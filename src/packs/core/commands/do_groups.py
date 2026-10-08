@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import const
 from rom24 import interp
 from rom24 import api
+from rom24 import skills
 
 
 def do_groups(ctx):
@@ -38,14 +39,14 @@ def do_groups(ctx):
             ch.send("\n")
         return
 
-    # show the sub-members of a group
-    if argument.lower() not in const.group_table:
+    # show the sub-members of a group (stock group_lookup: a prefix match)
+    gn = skills.group_lookup(argument)
+    if gn is None:
         ch.send("No group of that name exist.\n")
         ch.send("Type 'groups all' or 'info all' for a full listing.\n")
         return
 
-    gn = const.group_table[argument.lower()]
-    for sn in gn.spells:  # TODO:  This might be incorrect.
+    for sn in gn.spells:
         if not sn:
             break
         ch.send("%-20s " % sn)

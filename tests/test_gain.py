@@ -13,11 +13,6 @@ def _find_gainable_skill(guild_name):
     from rom24 import const, magic
 
     for name, skill in const.skill_table.items():
-        if name == "reserved":
-            # Stock's sn-0 placeholder (NULL spell_fun) is never gainable in
-            # stock; the port cannot tell it from a skill yet (wave-3
-            # backlog). skill_table is in stock order, so it comes first.
-            continue
         is_skill = skill.spell_fun is None or skill.spell_fun == magic.spell_null
         if is_skill and skill.rating[guild_name] > 0:
             return name

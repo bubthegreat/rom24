@@ -65,4 +65,5 @@ def read_tables(listener=None, locs=None, extn=settings.DATA_EXTN):
 
     # Spells registered at import; table skills were just (re)added after
     # them. Put skill_table back into stock const.c order for prefix lookups.
+    const.resolve_null_spell_funs()
     const.sort_skill_table()

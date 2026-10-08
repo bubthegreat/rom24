@@ -31,6 +31,37 @@ skill_type = namedtuple(
 skill_table: Dict[str, Any] = OrderedDict()
 
 
+class _NullSpellFun:
+    """Stock's NULL spell_fun. Only "reserved" (stock's sn-0 placeholder)
+    has one. It is neither a spell nor spell_null (the port stores spell_null
+    as None), so stock's `spell_fun == spell_null` tests are false for it:
+    gain and character creation do not offer it as a skill, and `gain
+    reserved` answers "You must learn the full group." Stock never casts it
+    (`sn < 1`); it is falsy, so the port's `if skill.spell_fun:` guards skip
+    it too. skill_table.json spells it "NULL" (see resolve_null_spell_funs)."""
+
+    __name__ = "NULL"
+
+    def __bool__(self):
+        return False
+
+    def __repr__(self):
+        return "SPELL_FUN_NULL"
+
+    def __reduce__(self):
+        return "SPELL_FUN_NULL"  # copy, deepcopy and pickle keep the one object
+
+
+SPELL_FUN_NULL = _NullSpellFun()
+
+
+def resolve_null_spell_funs():
+    """Swap the "NULL" that skill_table.json writes for SPELL_FUN_NULL."""
+    for name, entry in skill_table.items():
+        if isinstance(entry.spell_fun, str) and entry.spell_fun == "NULL":
+            skill_table[name] = entry._replace(spell_fun=SPELL_FUN_NULL)
+
+
 def register_spell(entry: skill_type):
     skill_table[entry.name] = entry
     spell_lookup_dict[entry.name] = [entry.slot]

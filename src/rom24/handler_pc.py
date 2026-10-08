@@ -130,6 +130,8 @@ class Pc(living.Living):
                 # them up on the next load; an OR is idempotent, so this is
                 # a no-op for a pfile that already has them.
                 self.affected_by.set_bit(self.race.aff)
+                # Stock fread_char re-adds every saved group with gn_add.
+                self.load_groups(self.group_known)
                 # Stock never persists master/leader, and saves pets through
                 # a separate fwrite_pet block ("pet_save", held above in
                 # self._pet_save). The ids we do persist are stale the moment
@@ -343,8 +345,8 @@ class Pc(living.Living):
             sn = const.skill_table[sn]
             if sn.name not in self.learned:  # i.e. not known */
                 self.learned[sn.name] = 1
-            if deduct:
-                self.points += sn.rating[self.guild.name]
+                if deduct:
+                    self.points += sn.rating[self.guild.name]
             return
 
         # now check groups */
@@ -353,27 +355,37 @@ class Pc(living.Living):
         if gn is not None:
             if gn.name not in self.group_known:
                 self.group_known[gn.name] = True
-            if deduct:
-                self.points += gn.rating[self.guild.name]
+                if deduct:
+                    self.points += gn.rating[self.guild.name]
 
             self.gn_add(gn)  # make sure all skills in the group are known */
 
     # used for processing a skill or group for deletion -- no points back! */
     def group_remove(self, name):
-        sn = handler_magic.skill_lookup(name)  # stock: prefix lookups, as in group_add
+        # Stock returns once skill_lookup finds the skill, learned or not:
+        # "heal" must never fall through to the prefix group "healing".
+        sn = handler_magic.skill_lookup(name)
         if sn is not None:
-            sn = const.skill_table[sn]
-            if sn.name in self.learned:
-                del self.learned[sn.name]
-                return
+            self.learned.pop(sn, None)
+            return
 
         # now check groups */
         gn = skills.group_lookup(name)
-        if gn is not None:
+        if gn is not None and gn.name in self.group_known:
+            del self.group_known[gn.name]
+            self.gn_remove(gn)  # be sure to call gn_add on all remaining groups */
 
-            if gn.name in self.group_known:
-                del self.group_known[gn.name]
-                self.gn_remove(gn)  # be sure to call gn_add on all remaining groups */
+    def load_groups(self, saved):
+        """Stock fread_char calls gn_add for each saved group ("Gr"), so a
+        skill added to a group later reaches existing characters. A name
+        group_lookup cannot find is dropped (stock bugs it)."""
+        self.group_known = {}
+        for name in saved:
+            gn = skills.group_lookup(name)
+            if gn is None:
+                logger.error("BUG: Fread_char: unknown group %r for %s.", name, self.name)
+            else:
+                self.gn_add(gn)
 
     # shows skills, groups and costs (only if not bought) */
     def list_group_costs(self):
@@ -493,9 +505,9 @@ class Pc(living.Living):
             if not argument:
                 self.send("You must provide a skill name.\n")
                 return True
-            argument = argument.lower()
-            if argument in const.group_table:
-                gn = const.group_table[argument]
+
+            gn = skills.group_lookup(argument)
+            if gn is not None:
                 if gn.name in self.gen_data.group_chosen or gn.name in self.group_known:
                     self.send("You already know that group!\n")
                     return True
@@ -516,9 +528,10 @@ class Pc(living.Living):
                 self.points += gn.rating[self.guild.name]
                 return True
 
-            if argument in const.skill_table:
-                sn = const.skill_table[argument]
-                if sn.name in self.gen_data.skill_chosen or sn.name in self.learned:
+            sn = handler_magic.skill_lookup(argument)
+            if sn is not None:
+                sn = const.skill_table[sn]
+                if sn.name in self.gen_data.skill_chosen or self.learned.get(sn.name, 0) > 0:
                     self.send("You already know that skill!\n")
                     return True
 
@@ -533,36 +546,38 @@ class Pc(living.Living):
                 self.send("%s skill added\n" % sn.name)
                 self.gen_data.skill_chosen[sn.name] = True
                 self.gen_data.points_chosen += sn.rating[self.guild.name]
-                self.learned[sn] = 1
+                self.learned[sn.name] = 1
                 self.points += sn.rating[self.guild.name]
                 return True
 
             self.send("No skills or groups by that name...\n")
             return True
 
-        if "drop".startswith(arg):
+        if arg == "drop":  # stock: !strcmp(arg, "drop"), the whole word only
             if not argument:
                 self.send("You must provide a skill to drop.\n")
                 return True
 
-            argument = argument.lower()
-            if argument in const.group_table and argument in self.gen_data.group_chosen:
-                gn = const.group_table[argument]
+            gn = skills.group_lookup(argument)
+            if gn is not None and gn.name in self.gen_data.group_chosen:
                 self.send("Group dropped.\n")
                 del self.gen_data.group_chosen[gn.name]
                 self.gen_data.points_chosen -= gn.rating[self.guild.name]
                 self.gn_remove(gn)
-                for k, v in self.gen_data.group_chosen:
-                    self.gn_add(const.group_table[k])
+                # Stock then loops over every group re-adding
+                # group_chosen[gn] -- the group it has just cleared -- so it
+                # re-adds nothing: a skill another chosen group also teaches
+                # stays removed.
                 self.points -= gn.rating[self.guild.name]
                 return True
 
-            if argument in const.skill_table and argument in self.gen_data.skill_chosen:
-                sn = const.skill_table[argument]
+            sn = handler_magic.skill_lookup(argument)
+            if sn is not None and sn in self.gen_data.skill_chosen:
+                sn = const.skill_table[sn]
                 self.send("Skill dropped.\n")
                 del self.gen_data.skill_chosen[sn.name]
                 self.gen_data.points_chosen -= sn.rating[self.guild.name]
-                del self.learned[sn]
+                self.learned.pop(sn.name, None)
                 self.points -= sn.rating[self.guild.name]
                 return True
 

@@ -10,6 +10,7 @@ from rom24 import const
 from rom24 import magic
 from rom24 import game_utils
 from rom24 import handler_game
+from rom24 import handler_magic
 from rom24 import instance
 
 def do_gain(ctx):
@@ -112,8 +113,10 @@ def do_gain(ctx):
         ch.points -= 1
         ch.exp = ch.exp_per_level(ch.points) * ch.level
         return
-    if argument.lower() in const.group_table:
-        gn = const.group_table[argument.lower()]
+    # else add a group/skill. Stock finds both by prefix, and takes a group
+    # only when `gn > 0`: group 0, "rom basics", is never gained.
+    gn = skills.group_lookup(argument)
+    if gn is not None and gn is not next(iter(const.group_table.values())):
         if gn.name in ch.group_known:
             handler_game.act(
                 "$N tells you 'You already know that group!'",
@@ -144,15 +147,16 @@ def do_gain(ctx):
             return
 
         # add the group
-        skills.gn_add(ch, gn)
+        ch.gn_add(gn)
         handler_game.act(
             "$N trains you in the art of $t", ch, gn.name, trainer, merc.TO_CHAR
         )
         ch.train -= gn.rating[ch.guild.name]
         return
 
-    if argument.lower() in const.skill_table:
-        sn = const.skill_table[argument.lower()]
+    sn = handler_magic.skill_lookup(argument)
+    if sn is not None:
+        sn = const.skill_table[sn]
         if sn.spell_fun is not None and sn.spell_fun != magic.spell_null:
             handler_game.act(
                 "$N tells you 'You must learn the full group.'",

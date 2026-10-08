@@ -4,6 +4,7 @@ import json
 
 logger = logging.getLogger(__name__)
 
+from rom24 import const
 from rom24.database.tracker import tables
 from rom24.settings import DATA_EXTN, DATA_DIR
 
@@ -22,9 +23,16 @@ def write_tables(listener=None, loc=DATA_DIR, extn=DATA_EXTN):
         write_table(path, tok)
 
 
+def _encode(obj):
+    # Stock's NULL spell_fun ("reserved"); read_tables turns it back.
+    if obj is const.SPELL_FUN_NULL:
+        return "NULL"
+    raise TypeError("%r is not JSON serializable" % (obj,))
+
+
 def write_table(path, tok):
     with open(path, "w") as fp:
         if tok.filter:
-            fp.write(json.dumps(tok.filter(tok.table), indent=4, sort_keys=True))
+            fp.write(json.dumps(tok.filter(tok.table), indent=4, sort_keys=True, default=_encode))
         else:
-            fp.write(json.dumps(tok.table, indent=4, sort_keys=True))
+            fp.write(json.dumps(tok.table, indent=4, sort_keys=True, default=_encode))

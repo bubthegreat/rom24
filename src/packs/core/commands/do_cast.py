@@ -33,7 +33,9 @@ def do_cast(ctx):
     sn = handler_magic.find_spell(ch, arg1)
     if (
         not sn
-        or sn.spell_fun is None
+        # None is spell_null; SPELL_FUN_NULL ("reserved") is falsy too, as
+        # stock's `sn < 1` refuses it.
+        or not sn.spell_fun
         or (
             not ch.is_npc()
             and (
