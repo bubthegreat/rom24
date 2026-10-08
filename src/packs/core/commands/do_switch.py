@@ -54,10 +54,17 @@ def do_switch(ctx):
         ch.trust,
     )
 
-    ch.desc.character = victim
-    ch.desc.original = ch
-    victim.desc = ch.desc
+    d = ch.desc
+    d.character = victim
+    d.original = ch
+    victim.desc = d
     ch.desc = None
+    # Link-dead convention (Task 15): a character with no desc drops
+    # output through the no-op Living.send. The original has no desc while
+    # switched, so unbind it; the switched mob needs the descriptor's send
+    # bound, or a switched immortal sees nothing.
+    vars(ch).pop("send", None)
+    victim.send = d.send
     # change communications to match
     if ch.prompt:
         victim.prompt = ch.prompt

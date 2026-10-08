@@ -10,10 +10,18 @@ from rom24 import object_creator
 from rom24 import instance
 
 
-# equips a character
+# Stock equip_char(): equip directly, with none of wear_obj's weight /
+# two-hand / level refusal checks -- its only refusal is the anti-alignment
+# zap (see Living.zapped_by). do_outfit never reads `argument`; stock's loop
+# below picks the weapon by learned skill percent, not by name.
+def _outfit_equip(ch, item, slot):
+    ch.put(item)
+    if not ch.zapped_by(item):
+        ch.raw_equip(item, slot)
+
+
 def do_outfit(ctx):
     ch = ctx.ch
-    argument = ctx.arg
     if ch.level > 5 or ch.is_npc():
         ch.send("Find it yourself!\n")
         return
@@ -24,8 +32,7 @@ def do_outfit(ctx):
             instance.item_templates[merc.OBJ_VNUM_SCHOOL_BANNER], 0
         )
         item.cost = 0
-        ch.put(item)
-        ch.equip(item, True, False)
+        _outfit_equip(ch, item, "light")
         item = None
 
     item = ch.slots.body
@@ -34,20 +41,23 @@ def do_outfit(ctx):
             instance.item_templates[merc.OBJ_VNUM_SCHOOL_VEST], 0
         )
         item.cost = 0
-        ch.put(item)
-        ch.equip(item, True, False)
+        _outfit_equip(ch, item, "body")
         item = None
 
     # do the weapon thing
     item = ch.slots.main_hand
     if not item:
         vnum = merc.OBJ_VNUM_SCHOOL_SWORD  # just in case!
-        for k, weapon in const.weapon_table.items():
-            if argument.lower() in weapon.gsn:
+        # Stock: pick the weapon_table entry whose skill the character
+        # knows best (strict >, so an earlier table entry wins ties).
+        best = 0
+        for weapon in const.weapon_table.values():
+            learned = ch.learned.get(weapon.gsn, 0)
+            if learned > best:
+                best = learned
                 vnum = weapon.vnum
         item = object_creator.create_item(instance.item_templates[vnum], 0)
-        ch.put(item)
-        ch.equip(item, True, False)
+        _outfit_equip(ch, item, "main_hand")
         item = None
 
     item = ch.slots.main_hand
@@ -57,8 +67,7 @@ def do_outfit(ctx):
             instance.item_templates[merc.OBJ_VNUM_SCHOOL_SHIELD], 0
         )
         item.cost = 0
-        ch.put(item)
-        ch.equip(item, True, False)
+        _outfit_equip(ch, item, "off_hand")
         item = None
 
     ch.send("You have been equipped by Mota.\n")

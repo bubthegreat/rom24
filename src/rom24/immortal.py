@@ -21,19 +21,21 @@ class Immortal:
 
     @property
     def trust(self):
-        if self.is_npc():
-            if self.level >= merc.LEVEL_HERO:
-                return merc.LEVEL_HERO - 1
-            else:
-                return self.level
-        trust = self._trust
-        level = self.level
+        # Stock get_trust: redirect to desc->original FIRST, before the
+        # IS_NPC check. The old order checked is_npc() first and returned
+        # early for any NPC, so a switched mob's trust never looked past
+        # its own (usually low) level at the possessing immortal's trust --
+        # do_return (level L6) could never be dispatched on that body.
+        target = self
         if self.desc and self.desc.original:
-            trust = self.desc.original._trust
-            level = self.desc.original.level
-        if trust:
-            return trust
-        return level
+            target = self.desc.original
+        if target._trust:
+            return target._trust
+        if target.is_npc():
+            if target.level >= merc.LEVEL_HERO:
+                return merc.LEVEL_HERO - 1
+            return target.level
+        return target.level
 
     @trust.setter
     def trust(self, value):

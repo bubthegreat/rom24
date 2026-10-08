@@ -12,13 +12,14 @@ from rom24 import instance
 def do_ofind(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    # Stock keeps `argument` as the whole original text (one_argument's
+    # remainder return is discarded); only `arg` (the first word) is used,
+    # and only to check for emptiness.
+    _, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Find what?\n")
         return
 
-    if arg.isdigit():
-        item_id = instance.instances_by_item[arg][argument]
     fAll = False  # !str_cmp( arg, "all" )
     found = False
     nMatch = 0
@@ -28,7 +29,7 @@ def do_ofind(ctx):
     # Do you?
     # -- Furey
     for objTemplate in instance.item_templates.values():
-        if fAll or game_utils.is_name(arg, objTemplate.name):
+        if fAll or game_utils.is_name(argument, objTemplate.name):
             found = True
             ch.send(
                 "[[%5d]] %s(%s)\n"

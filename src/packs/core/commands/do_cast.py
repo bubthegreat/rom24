@@ -21,8 +21,12 @@ def do_cast(ctx):
         return
 
     argument, arg1 = game_utils.read_word(argument)
-    argument, arg2 = game_utils.read_word(argument)
-    handler_magic.target_name = arg2
+    # Stock: target_name = one_argument(argument, arg1); then
+    # one_argument(target_name, arg2) only to populate arg2 -- target_name
+    # itself keeps the WHOLE remainder (needed verbatim by spells like
+    # ventriloquate), while arg2 is just its first word.
+    handler_magic.target_name = argument
+    _, arg2 = game_utils.read_word(argument)
 
     if not arg1:
         ch.send("Cast which what where?\n")
@@ -62,7 +66,7 @@ def do_cast(ctx):
                 ch.send("Cast the spell on whom?\n")
                 return
         else:
-            victim = ch.get_char_room(arg2)
+            victim = ch.get_char_room(handler_magic.target_name)
             if not victim:
                 ch.send("They aren't here.\n")
                 return

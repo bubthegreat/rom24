@@ -14,8 +14,9 @@ def do_alias(ctx):
     if ch.is_npc():
         return
 
+    # Stock only pulls the first word with one_argument(); everything left
+    # over (`argument`) is the substitution text verbatim, not a second word.
     argument, arg = game_utils.read_word(argument)
-    argument, arg2 = game_utils.read_word(argument)
 
     if not arg:
         if not ch.alias:
@@ -23,34 +24,38 @@ def do_alias(ctx):
             return
         ch.send("Your current aliases are:\n")
 
-        for alias, sub in ch.alias.iteritems():
+        for alias, sub in ch.alias.items():
             ch.send("    %s:  %s\n" % (alias, sub))
         return
 
-    if "unalias" == arg or "alias" == arg:
+    # Stock: !str_prefix("una",arg) || !str_cmp("alias",arg)
+    if arg.startswith("una") or arg == "alias":
         ch.send("Sorry, that word is reserved.\n")
         return
 
-    if not arg2:
+    if not argument:
         if arg not in ch.alias:
             ch.send("That alias is not defined.\n")
             return
         ch.send("%s aliases to '%s'.\n" % (arg, ch.alias[arg]))
         return
 
-    if arg2.startswith("delete") or arg2.startswith("prefix"):
+    # Stock: !str_prefix(argument,"delete") || !str_prefix(argument,"prefix")
+    # i.e. argument is a (case-insensitive) prefix of the literal word.
+    low = argument.lower()
+    if "delete".startswith(low) or "prefix".startswith(low):
         ch.send("That shall not be done!\n")
         return
 
-    if arg2 in ch.alias:
-        ch.alias[arg] = arg2
-        ch.send("%s is now realiased to '%s'.\n" % (arg, arg2))
+    if arg in ch.alias:
+        ch.alias[arg] = argument
+        ch.send("%s is now realiased to '%s'.\n" % (arg, argument))
         return
-    elif len(ch.alias) > merc.MAX_ALIAS:
+    if len(ch.alias) >= merc.MAX_ALIAS:
         ch.send("Sorry, you have reached the alias limit.\n")
         return
-    ch.alias[arg] = arg2
-    ch.send("%s is now aliased to '%s'.\n" % (arg, arg2))
+    ch.alias[arg] = argument
+    ch.send("%s is now aliased to '%s'.\n" % (arg, argument))
     return
 
 

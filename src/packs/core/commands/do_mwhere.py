@@ -8,6 +8,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import nanny
 from rom24 import instance
+from rom24 import game_utils
 
 
 def do_mwhere(ctx):
@@ -45,7 +46,7 @@ def do_mwhere(ctx):
         return
     found = False
     for victim in instance.characters.values():
-        if victim.in_room and argument.lower() in victim.name.lower():
+        if victim.in_room and game_utils.is_name(argument, victim.name):
             found = True
             count += 1
             ch.send(

@@ -229,12 +229,16 @@ def wiznet(string, ch, obj, flag, flag_skip, min_level):
             and d.character.is_immortal()
             and d.character.wiznet.is_set(merc.WIZ_ON)
             and (not flag or d.character.wiznet.is_set(flag))
-            and (not flag_skip or not d.character.wiznet.set(flag_skip))
+            and (not flag_skip or not d.character.wiznet.is_set(flag_skip))
             and d.character.trust >= min_level
             and d.character != ch
         ):
-            if d.character.wiznet.set_bit(merc.WIZ_PREFIX):
-                d.send("-. ", d.character)
+            # Stock: IS_SET(d->character->wiznet, WIZ_PREFIX) -- a read,
+            # never a write. set_bit()/.set() here both mutated the
+            # recipient's flags (and set_bit() always returns None, so the
+            # "-->" prefix never actually printed).
+            if d.character.wiznet.is_set(merc.WIZ_PREFIX):
+                d.character.send("--> ")
             act(string, d.character, obj, ch, merc.TO_CHAR, merc.POS_DEAD)
 
 
@@ -242,19 +246,24 @@ def wiznet(string, ch, obj, flag, flag_skip, min_level):
 def substitute_alias(d, argument):
     ch = handler_ch.CH(d)
     MAX_INPUT_LENGTH = 500
-    # check for prefix */
-    if ch.prefix and not "prefix".startswith(argument):
+    low = argument.lower()
+    # check for prefix: stock is str_prefix("prefix",argument), i.e. argument
+    # does NOT start with "prefix".
+    if ch.prefix and not low.startswith("prefix"):
         if len(ch.prefix) + len(argument) > MAX_INPUT_LENGTH:
             ch.send("Line to long, prefix not processed.\r\n")
         else:
-            prefix = "%s %s" % (ch.prefix, argument)
+            argument = "%s %s" % (ch.prefix, argument)
+            low = argument.lower()
 
+    # Stock: !str_prefix("alias",argument) || !str_prefix("una",argument)
+    # || !str_prefix("prefix",argument) -- argument starts with one of these.
     if (
         ch.is_npc()
         or not ch.alias
-        or "alias".startswith(argument)
-        or "unalias".startswith(argument)
-        or "prefix".startswith(argument)
+        or low.startswith("alias")
+        or low.startswith("una")
+        or low.startswith("prefix")
     ):
         ch.interpret(argument)
         return

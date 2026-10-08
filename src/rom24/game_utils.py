@@ -580,11 +580,11 @@ def mass_replace(pstr, pdict):
 def set_title(ch, title):
     if ch.is_npc():
         return
-    nospace = [".", ",", "!", "?"]
-    if title[0] in nospace:
-        ch.title = title
-    else:
-        ch.title = " " + title
+    # Stock set_title() does the leading-space logic below. The port moved
+    # that logic into Pc.title's setter, so this just delegates to it; doing
+    # the space-prefixing here too would double it (one leading space from
+    # each layer).
+    ch.title = title
 
 
 def get_mob_id():

@@ -9,9 +9,10 @@ def spell_ventriloquate(ctx):
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    target_name, speaker = game_utils.read_word(target)
+    # Stock reads the extern target_name global (the whole remainder do_cast
+    # left behind), not vo/target -- ventriloquate is TAR_IGNORE, so ctx has
+    # no real victim/target to offer.
+    target_name, speaker = game_utils.read_word(handler_magic.target_name)
     buf1 = "%s says '%s'.\n" % (speaker.capitalize(), target_name)
     buf2 = "Someone makes %s say '%s'.\n" % (speaker, target_name)
 

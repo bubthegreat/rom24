@@ -16,7 +16,10 @@ def do_return(ctx):
         ch.send("You aren't switched.\n")
         return
     ch.send("You return to your original body. Type replay to see any missed tells.\n")
-    if ch.prompt:
+    # Stock: every CHAR_DATA has a prompt field (usually NULL on a mob) --
+    # ch is the switched-into mob here, which the port never gives a
+    # `.prompt` attribute unless do_switch copied one onto it.
+    if getattr(ch, "prompt", None):
         ch.prompt = ""
     handler_game.wiznet(
         "$N returns from %s." % ch.short_descr,
@@ -26,10 +29,17 @@ def do_return(ctx):
         merc.WIZ_SECURE,
         ch.trust,
     )
-    ch.desc.character = ch.desc.original
-    ch.desc.original = None
-    ch.desc.character.desc = ch.desc
+    d = ch.desc
+    original = d.original
+    d.character = original
+    d.original = None
+    original.desc = d
     ch.desc = None
+    # Link-dead convention (Task 15): the released mob has no desc, so it
+    # drops output through the no-op Living.send; the original regains the
+    # descriptor's send so output reaches it again.
+    vars(ch).pop("send", None)
+    original.send = d.send
     return
 
 

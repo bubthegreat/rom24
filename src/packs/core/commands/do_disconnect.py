@@ -20,7 +20,11 @@ def do_disconnect(ctx):
     if arg.isdigit():
         desc = int(arg)
         for d in merc.descriptor_list:
-            if d.descriptor == desc:
+            # Stock compares against d->descriptor, the socket's file
+            # descriptor number; TelnetClient exposes that as d.fileno
+            # (set from sock.fileno() in init_descriptor) -- the same
+            # number do_sockets would show for this connection.
+            if d.fileno == desc:
                 comm.close_socket(d)
                 ch.send("Ok.\n")
                 return

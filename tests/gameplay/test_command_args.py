@@ -1,0 +1,360 @@
+"""Task 16: command-argument bugs (items 1-7) plus carry-ins (items 8-12).
+
+Stock references: act_info.c (do_title/set_title), alias.c (do_alias /
+substitute_alias), magic.c (do_cast / spell_ventriloquate), act_wiz.c
+(do_ofind / do_mwhere / do_switch / do_return / do_disconnect / do_outfit),
+handler.c (wiznet).
+"""
+import random
+
+from helpers import make_pc, run, spawn_item, spawn_mob
+
+from rom24 import comm, handler_game, merc
+
+
+# --- Item 1: set_title doubled the leading space ---------------------------
+
+
+def test_title_does_not_get_double_leading_space(booted_world, discord):
+    pc = make_pc(name="TitleSpacer")
+    run(pc, "title Great One")
+    assert pc.title == " Great One", repr(pc.title)
+    assert discord.drain() == []
+
+
+# --- Items 2/3/8: do_alias / substitute_alias -------------------------------
+
+
+def test_alias_stores_whole_remainder_not_second_word(booted_world, discord):
+    pc = make_pc(name="AliasStorer")
+    run(pc, "alias gt say Good Tidings Everyone")
+    assert pc.alias.get("gt") == "say Good Tidings Everyone", pc.alias
+    assert discord.drain() == []
+
+
+def test_alias_listing_shows_entries_without_crashing(booted_world, discord):
+    pc = make_pc(name="AliasLister")
+    pc.alias = {"gt": "say hi"}
+    out = run(pc, "alias")
+    assert "gt:  say hi" in out, out
+    assert discord.drain() == []
+
+
+def test_alias_reserved_words_are_blocked(booted_world, discord):
+    """Stock: !str_prefix("una",arg) || !str_cmp("alias",arg) -- "una" is a
+    PREFIX test, not an exact match against "unalias"."""
+    pc = make_pc(name="AliasReserver")
+    out1 = run(pc, "alias alias foo")
+    out2 = run(pc, "alias una foo")
+    out3 = run(pc, "alias unalias2 foo")
+    assert "reserved" in out1.lower(), out1
+    assert "reserved" in out2.lower(), out2
+    assert "reserved" in out3.lower(), out3
+    assert "una" not in pc.alias and "unalias2" not in pc.alias
+    assert discord.drain() == []
+
+
+def test_alias_substitution_cannot_start_with_delete_or_prefix(booted_world, discord):
+    pc = make_pc(name="AliasDeleteBlocker")
+    out1 = run(pc, "alias dd del")
+    out2 = run(pc, "alias pp pre")
+    assert "shall not be done" in out1.lower(), out1
+    assert "shall not be done" in out2.lower(), out2
+    assert "dd" not in pc.alias
+    assert "pp" not in pc.alias
+    assert discord.drain() == []
+
+
+def test_substitute_alias_una_prefix_bypasses_lookup(booted_world, discord):
+    """Stock: argument starting with "alias"/"una"/"prefix" always goes
+    straight to interpret(), even if an alias happens to share that name."""
+    pc = make_pc(name="AliasBypasser")
+    pc.desc.character = pc
+    pc.alias = {"unalias": "say should not run"}
+
+    start = len(pc.captured)
+    handler_game.substitute_alias(pc.desc, "unalias gr")
+    out = "".join(pc.captured[start:])
+
+    assert "should not run" not in out, out
+    assert discord.drain() == []
+
+
+def test_alias_end_to_end_define_and_run(booted_world, discord):
+    """Item 8: define an alias with `alias`, then run it through
+    substitute_alias and check the expanded command actually executes."""
+    pc = make_pc(name="AliasEndToEnder")
+    pc.desc.character = pc
+
+    run(pc, "alias gm say Good Morning")
+    assert pc.alias.get("gm") == "say Good Morning"
+
+    start = len(pc.captured)
+    handler_game.substitute_alias(pc.desc, "gm Everyone")
+    out = "".join(pc.captured[start:])
+
+    assert "You say 'Good Morning Everyone'" in out, out
+    assert discord.drain() == []
+
+
+# --- Item 4: do_cast target_name / spell_ventriloquate ----------------------
+
+
+def test_spell_ventriloquate_reads_target_name_not_ctx_target(
+    booted_world, monkeypatch, discord
+):
+    """spell_ventriloquate must read the multi-word speaker+message from
+    handler_magic.target_name, not ctx.target/ctx.target_type -- the real
+    fields do_cast leaves it (None / TARGET_NONE) for a TAR_IGNORE spell
+    like this one.
+
+    "ventriloquate" is not wired into skill_table (see report, "Other bugs
+    found"), so this calls the spell function directly rather than through
+    `cast`.
+    """
+    from types import SimpleNamespace
+    from rom24 import handler_magic
+    from packs.core.spells.spell_ventriloquate import spell_ventriloquate
+
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
+
+    caster = make_pc(name="VentriloquistDirect", level=30, room_vnum=3001)
+    mob = spawn_mob(3068, caster.in_room, level=10)
+    speaker = mob.name.split()[0]
+    handler_magic.target_name = "%s Hello there friend" % speaker
+
+    spell_ventriloquate(SimpleNamespace(sn="ventriloquate", level=30, ch=caster))
+
+    out = "".join(caster.captured)
+    assert "Hello there friend" in out, out
+    assert speaker.capitalize() in out, out
+    assert discord.drain() == []
+
+
+def test_cast_sets_target_name_to_whole_remainder(booted_world, monkeypatch, discord):
+    """do_cast must set handler_magic.target_name to the WHOLE remainder
+    after the spell name, not just the second word."""
+    from rom24 import handler_magic, const
+
+    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # win concentration roll
+    seen = {}
+
+    def _fake_spell_fun(sn, level, ch, vo, target):
+        seen["target_name"] = handler_magic.target_name
+
+    fake_sn = const.skill_type(
+        "fakespell", {"mage": 1}, {"mage": 1}, _fake_spell_fun,
+        merc.TAR_IGNORE, merc.POS_STANDING, None, 1, 0, 0, "", "", "",
+    )
+    # get_skill() (do_cast's concentration roll) reads const.skill_table
+    # directly, not handler_magic.find_spell's result, so the fake spell
+    # needs a real entry there too.
+    monkeypatch.setitem(const.skill_table, "fakespell", fake_sn)
+
+    caster = make_pc(name="CastTargetNamer", guild="mage", level=30, room_vnum=3001)
+    caster.learned["fakespell"] = 100
+    caster.mana = 100
+
+    run(caster, "cast fakespell some one two three")
+
+    assert seen["target_name"] == "some one two three", seen
+    assert discord.drain() == []
+
+
+# --- Item 5: do_ofind numeric argument --------------------------------------
+
+
+def test_ofind_numeric_argument_does_not_crash(booted_world, discord):
+    imm = make_pc(name="OfinderNumeric", level=merc.MAX_LEVEL)
+    out = run(imm, "ofind 3022")
+    assert discord.drain() == []
+    assert out is not None
+
+
+def test_ofind_finds_matching_items(booted_world, discord):
+    imm = make_pc(name="OfinderMatch", level=merc.MAX_LEVEL)
+    out = run(imm, "ofind sword")
+    assert "No objects by that name." not in out, out
+    assert discord.drain() == []
+
+
+# --- Item 6/8/12: do_outfit --------------------------------------------------
+# (the real-outcome rewrite lives in test_argument_case.py's
+# test_outfit_equips_banner_vest_weapon_and_shield, next to the other
+# argument-case tests it replaced)
+
+
+def test_outfit_equips_directly_bypassing_can_equip_refusals(
+    booted_world, discord, monkeypatch
+):
+    """Item 12: do_outfit must equip the way stock equip_char does -- directly,
+    with none of wear_obj's weight/two-hand/level refusal checks."""
+    pc = make_pc(name="OutfitDirect", level=1)
+    monkeypatch.setattr(pc, "can_equip", lambda *a, **k: False)
+
+    run(pc, "outfit")
+
+    assert pc.slots.light is not None
+    assert pc.slots.body is not None
+    assert pc.slots.main_hand is not None
+    assert pc.slots.off_hand is not None
+    assert discord.drain() == []
+
+
+# --- Item 7: do_mwhere substring vs is_name ---------------------------------
+
+
+def test_mwhere_uses_prefix_matching_not_substring(booted_world, discord):
+    imm = make_pc(name="MwhererPrefix", level=merc.MAX_LEVEL, room_vnum=3001)
+    spawn_mob(3068, imm.in_room)  # name: "cityguard guard"
+
+    out = run(imm, "mwhere ard")
+
+    assert "You didn't find any" in out, out
+    assert discord.drain() == []
+
+
+# --- Item 9: do_switch / do_return rebind output ----------------------------
+
+
+class _FakeDesc:
+    def __init__(self, character):
+        self.character = character
+        self.original = None
+        self.snoop_by = None
+        self.sent = []
+
+    def send(self, text):
+        self.sent.append(text)
+
+    def is_connected(self, state):
+        # This stays on a session-scoped PC's `.desc` after the test ends
+        # (booted_world is session-scoped); background tick code (e.g.
+        # update.weather_update) calls this on every player's desc, so it
+        # must not raise.
+        return False
+
+
+def test_switch_binds_output_and_return_restores_it(booted_world, discord):
+    imm = make_pc(name="Switcher", level=merc.MAX_LEVEL)
+    mob = spawn_mob(3068, imm.in_room, level=10)
+
+    d = _FakeDesc(imm)
+    imm.desc = d
+
+    run(imm, "switch %s" % mob.name.split()[0])
+
+    assert d.character is mob
+    assert d.original is imm
+    assert mob.send == d.send
+    assert "send" not in vars(imm)
+    assert "Ok.\n" in d.sent
+
+    # The switched mob runs 'return' through its own interpret, the way the
+    # real nanny loop dispatches interpret(d->character, ...).
+    mob.interpret("return")
+
+    assert d.character is imm
+    assert d.original is None
+    assert imm.send == d.send
+    assert "send" not in vars(mob)
+    assert any("return to your original body" in s for s in d.sent)
+    assert discord.drain() == []
+
+
+# --- Item 10: do_disconnect <number> ----------------------------------------
+
+
+class _NumberedDesc:
+    def __init__(self, fileno):
+        self.fileno = fileno
+        self.character = None
+        self.original = None
+        self.snoop_by = None
+
+    def is_connected(self, state):
+        return False
+
+
+def test_disconnect_by_descriptor_number(booted_world, discord, monkeypatch):
+    closed = []
+    monkeypatch.setattr(comm, "close_socket", lambda d: closed.append(d))
+
+    imm = make_pc(name="Disconnector", level=merc.MAX_LEVEL)
+    target = _NumberedDesc(42)
+    monkeypatch.setattr(merc, "descriptor_list", [target])
+
+    out = run(imm, "disconnect 42")
+
+    assert closed == [target]
+    assert "Ok." in out, out
+    assert discord.drain() == []
+
+
+# --- Item 11: wiznet prefix flag --------------------------------------------
+
+
+class _WizDesc:
+    def __init__(self, character):
+        self.character = character
+        self.original = None
+
+    def is_connected(self, state):
+        return True
+
+
+def test_wiznet_prefix_only_for_recipients_with_it_set(booted_world, discord, monkeypatch):
+    sender = make_pc(name="WizSender", level=merc.MAX_LEVEL)
+    with_prefix = make_pc(name="WizWithPrefix", level=merc.MAX_LEVEL)
+    without_prefix = make_pc(name="WizWithoutPrefix", level=merc.MAX_LEVEL)
+
+    for ch in (with_prefix, without_prefix):
+        ch.wiznet.set_bit(merc.WIZ_ON)
+    with_prefix.wiznet.set_bit(merc.WIZ_PREFIX)
+
+    d1 = _WizDesc(with_prefix)
+    d2 = _WizDesc(without_prefix)
+    monkeypatch.setattr(merc, "descriptor_list", [d1, d2])
+
+    handler_game.wiznet("Test message", sender, None, 0, 0, 0)
+
+    out1 = "".join(with_prefix.captured)
+    out2 = "".join(without_prefix.captured)
+
+    assert "--> " in out1, out1
+    assert "--> " not in out2, out2
+    assert not without_prefix.wiznet.is_set(merc.WIZ_PREFIX)
+    assert discord.drain() == []
+
+
+# --- Item 8: case-preservation coverage for smote/pmote/bamfin/bamfout ------
+
+
+def test_smote_keeps_mixed_case(booted_world, discord):
+    pc = make_pc(name="SmoteCaser", level=merc.MAX_LEVEL)
+    out = run(pc, "smote SmoteCaser does a Cartwheel")
+    assert "SmoteCaser does a Cartwheel" in out, out
+    assert discord.drain() == []
+
+
+def test_pmote_keeps_mixed_case(booted_world, discord):
+    pc = make_pc(name="PmoteCaser", level=10)
+    out = run(pc, "pmote Waves Happily")
+    assert "Waves Happily" in out, out
+    assert discord.drain() == []
+
+
+def test_bamfin_keeps_mixed_case(booted_world, discord):
+    pc = make_pc(name="BamfinCaser", level=merc.L8)
+    out = run(pc, "poofin BamfinCaser Appears In A Puff Of Smoke")
+    assert "BamfinCaser Appears In A Puff Of Smoke" in out, out
+    assert pc.bamfin == "BamfinCaser Appears In A Puff Of Smoke"
+    assert discord.drain() == []
+
+
+def test_bamfout_keeps_mixed_case(booted_world, discord):
+    pc = make_pc(name="BamfoutCaser", level=merc.L8)
+    out = run(pc, "poofout BamfoutCaser Vanishes In A Puff Of Smoke")
+    assert "BamfoutCaser Vanishes In A Puff Of Smoke" in out, out
+    assert pc.bamfout == "BamfoutCaser Vanishes In A Puff Of Smoke"
+    assert discord.drain() == []

@@ -172,14 +172,22 @@ def test_mwhere_mixed_case_name(booted_world, discord):
     assert discord.drain() == []
 
 
-def test_outfit_mixed_case_weapon(booted_world, discord):
-    from rom24 import const
+def test_outfit_equips_banner_vest_weapon_and_shield(booted_world, discord):
+    """Task 16, item 6/8: stock do_outfit never reads its argument -- it
+    equips the school banner/vest/shield and picks the weapon whose skill
+    the character knows best, over weapon_table order. "mace" is fed as
+    the argument below to prove it's ignored; the dagger skill decides.
+    """
+    from rom24 import merc
 
     pc = make_pc(name="CaseOutfitter", level=1)
-    run(pc, "outfit Dagger")
-    wielded = pc.slots.main_hand
-    assert wielded is not None
-    assert wielded.vnum == const.weapon_table["dagger"].vnum, wielded.vnum
+    pc.learned["dagger"] = 75
+    run(pc, "outfit mace")
+
+    assert pc.slots.light is not None and pc.slots.light.vnum == merc.OBJ_VNUM_SCHOOL_BANNER
+    assert pc.slots.body is not None and pc.slots.body.vnum == merc.OBJ_VNUM_SCHOOL_VEST
+    assert pc.slots.main_hand is not None and pc.slots.main_hand.vnum == merc.OBJ_VNUM_SCHOOL_DAGGER
+    assert pc.slots.off_hand is not None and pc.slots.off_hand.vnum == merc.OBJ_VNUM_SCHOOL_SHIELD
     assert discord.drain() == []
 
 
