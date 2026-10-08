@@ -474,21 +474,32 @@ def old_is_name(arg, name):
     return False
 
 
-_breakup = re.compile(r"(\".*?\"|'.*?'|[^\s]+)")
-
-
-def is_name(arg, name):
-    if not arg or not name:
+def is_name(string, namelist):
+    """Stock handler.c is_name: True when every word of `string` is a
+    prefix of some word in `namelist` (case-insensitive; quoted words count
+    as one, as one_argument reads them). Stock also returns True as soon as
+    the whole of `string` is a prefix of one name ("long sw" matches
+    'long sword'). An empty string or name list never matches.
+    """
+    if not namelist or not string:
         return False
-    arg = arg.lower()
-    name = name.lower()
-    words = _breakup.findall(name)
-    for word in words:
-        if word[0] in ('"', "'"):
-            word = word[1:-1]
-        if word.startswith(arg):
+    whole = string.lower()  # stock str_prefix compares case-insensitively
+    rest = string
+    # we need ALL parts of string to match part of namelist
+    while True:
+        rest, part = read_word(rest)
+        if not part:
             return True
-    return False
+        # check to see if this is part of namelist
+        names = namelist
+        while True:
+            names, name = read_word(names)
+            if not name:  # this name was not found
+                return False
+            if name.startswith(whole):
+                return True  # full pattern match
+            if name.startswith(part):
+                break
 
 
 def is_exact_name(string, namelist):

@@ -10,9 +10,9 @@ from rom24 import handler_pc, const, merc, instance, object_creator
 class _Desc:
     """Descriptor stand-in with the surface commands read off ch.desc."""
 
-    def __init__(self, character=None, captured=None):
+    def __init__(self, character=None, sink=None):
         self.character = character
-        self.captured = captured
+        self._sink = sink
         self.original = None
         self.snoop_by = None
         self.showstr_point = None  # comm.page_to_char's waiting text
@@ -30,8 +30,8 @@ class _Desc:
         # A live descriptor and its character share one output (every login
         # path binds ch.send = d.send), so text the pager writes to the
         # descriptor lands in the character's capture too.
-        if self.captured is not None:
-            self.captured.append(text)
+        if self._sink is not None:
+            self._sink(text)
 
     def __bool__(self):
         return True
@@ -44,7 +44,12 @@ def make_pc(name="Tester", guild="warrior", race="human",
     pc.is_pc = True
     pc.captured = []
     pc.send = lambda text: pc.captured.append(text)
-    pc.desc = _Desc(pc, pc.captured)
+    # Looks pc.captured up at send time, so a test may rebind it. Not via
+    # pc.send: after `switch`, that is the descriptor's own send.
+    pc.desc = _Desc(pc, lambda text: pc.captured.append(text))
+    # No paging, so run() returns all of a command's output. The paging
+    # tests (test_help_paging.py) set scroll on a real descriptor.
+    pc.lines = 0
 
     pc.race = const.race_table[race]
     pc._race = race

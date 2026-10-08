@@ -37,6 +37,9 @@ def process_input():
     for d in list(merc.descriptor_list):
         if not d.active or d not in merc.descriptor_list:
             continue
+        # Stock clears fcommand for every descriptor at the start of each
+        # input pass; _process_descriptor sets it again for a line read now.
+        d.fcommand = False
         if d.cmd_ready and d.connected:
             _process_descriptor(d)
 
@@ -58,10 +61,17 @@ def _process_descriptor(d):
             cmd = _redacted(head)  # no character, so no alias: cannot rule out a secret
     else:
         cmd = LOGIN_REDACTED  # never post login input (passwords)
+    # Stock sets d->fcommand for every line read, so the next output pass
+    # runs process_output (and the prompt) even when the line printed
+    # nothing (a blank line, or `q` at the pager). miniboa's poll only
+    # writes to a client with send_pending set.
+    d.fcommand = True
+    d.send_pending = True
+    paging = _paging(d)
     with boundary.guard("command", ch=ch, cmd=cmd, room=room, trips=False) as g:
         # Stock game_loop: while paged text is waiting, the line goes to the
         # pager (show_string), not to the interpreter or nanny.
-        if _paging(d):
+        if paging:
             show_string(d, d.get_command())
         else:
             d.connected()
@@ -70,6 +80,10 @@ def _process_descriptor(d):
             if ch:
                 ch.timer = 0
     if g.failed:
+        if paging:
+            # Drop the page that broke the pager, or every later line would
+            # go to show_string again, raise again and report again.
+            d.showstr_point = None
         # Some states (e.g. con_read_motd) raise before they consume the line.
         # Drop it, or it would fail again on every loop iteration. The length
         # check matters: CPython shares one object per one-character string,
@@ -144,15 +158,18 @@ def process_output(self):
     # ch.desc.send_ga() -- the original has no desc while switched.
     body = self.character
     ch = handler_ch.CH(self)
+    # Stock runs this for a descriptor with output waiting or a line read
+    # this pass (d->fcommand). Test stand-ins may lack the flag.
+    prompt_due = self.send_buffer or getattr(self, "fcommand", False)
     # A broken prompt reaches only this player; their queued output still goes out.
     with boundary.guard("output", ch=ch, trips=False):
         # Stock process_output: while paged text is waiting, this line
         # replaces the battle prompt, the blank line and the prompt.
         # "[[" and "]]" are the color-code escapes for "[" and "]"; a bare
         # "[H" would turn into the cursor-home code.
-        if _paging(self) and self.send_buffer:
+        if _paging(self) and prompt_due:
             self.send("[[Hit Return to continue]]\n")
-        elif body and self.is_connected(nanny.con_playing) and self.send_buffer:
+        elif body and self.is_connected(nanny.con_playing) and prompt_due:
             # /* battle prompt */
             if body.fighting:
                 victim = body.fighting
@@ -207,6 +224,7 @@ def init_descriptor(d):
     d.original = None
     d.snoop_by = None
     d.showstr_point = None
+    d.fcommand = False
 
     # Stock comm.c new_descriptor: a BAN_ALL site is refused before the
     # greeting is ever sent, and never joins descriptor_list.
@@ -403,14 +421,15 @@ def _paging(d):
 def page_to_char(txt, ch):
     """Stock page_to_char: send long text to ch one page at a time.
 
-    The text waits on ch's descriptor, and show_string sends the first
+    The text waits on ch's descriptor (replacing any page still waiting
+    there; empty text just ends the paging), and show_string sends the first
     page now. Each later input line goes to show_string too (see
     _process_descriptor): an empty line shows the next page, and anything
     else drops the rest. A character with no descriptor gets nothing, like
     send_to_char. With ch.lines == 0 (`scroll 0`) all of it goes at once.
     """
     d = ch.desc
-    if not txt or not d:
+    if txt is None or not d:
         return
     if ch.lines == 0:
         ch.send(txt)

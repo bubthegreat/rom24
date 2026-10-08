@@ -14,12 +14,16 @@ waiting, process_output writes "[Hit Return to continue]" in place of the
 prompt. The next input line goes to show_string, not to the interpreter:
 an empty line shows the next page, and any other input drops the rest.
 """
+import os
+import select
 from types import SimpleNamespace
 
 import pytest
 from helpers import make_pc, run, spawn_item, spawn_mob
 
-from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, notes
+from rom24 import comm, game_utils, handler_game, handler_pc, instance, merc, nanny, notes
+from rom24 import pyom, settings
+from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 
 CONTINUE = "[Hit Return to continue]\n"
@@ -270,15 +274,19 @@ def test_scroll_0_shows_everything_at_once(booted_world, add_help, discord):
 
 def test_default_page_is_pagelen_lines(booted_world, add_help, discord):
     add_help("PAGERLONG", LONG_TEXT)
+    fresh = handler_pc.Pc("Pagerfresh")
     pc = make_pc(name="Pagerdefault")
     try:
+        assert fresh.lines == merc.PAGELEN == 22  # a new character's default
+        pc.lines = merc.PAGELEN  # make_pc turns paging off for run()
         d = _connect(pc)
-        assert pc.lines == merc.PAGELEN == 22
 
         assert _type(d, "help pagerlong") == _lines(1, 22) + CONTINUE
         assert discord.drain() == []
     finally:
         _gone(pc)
+        if fresh.instance_id in instance.characters:
+            fresh.instance_destructor()
 
 
 def test_text_that_fits_one_page_ends_paging_at_once(booted_world, add_help, discord):
@@ -351,7 +359,8 @@ def test_switched_immortal_pages_through_the_descriptor(booted_world, add_help, 
 
         assert out == _lines(1, 8) + CONTINUE, out
         assert _type(d, "") == _lines(9, 16) + CONTINUE
-        assert _type(d, "q") == ""
+        out = _type(d, "q")
+        assert "Pager line" not in out and CONTINUE not in out, out
         assert d.showstr_point is None
 
         _type(d, "return")
@@ -464,6 +473,222 @@ def test_channels_shows_the_scroll_setting(booted_world, discord):
         assert "You display 30 lines of scroll." in run(pc, "channels")
         run(pc, "scroll 0")
         assert "Scroll buffering is off." in run(pc, "channels")
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+# --- Fix round 1 ----------------------------------------------------------------
+
+
+def test_is_name_needs_every_part_to_prefix_some_name():
+    """Stock handler.c is_name: each word of the argument must prefix a
+    word of the name list, case-insensitively."""
+    assert game_utils.is_name("newbie info", "NEWBIE INFO")
+    assert game_utils.is_name("long sword", "sword long")
+    assert game_utils.is_name("LON sw", "sword long")
+    assert not game_utils.is_name("long axe", "sword long")
+    assert not game_utils.is_name("ong", "sword long")
+
+
+def test_is_name_whole_argument_prefix_matches_early():
+    """Stock's shortcut: the whole argument prefixing one name is a match,
+    even when a single part ("sw") prefixes no name on its own."""
+    assert game_utils.is_name("long sw", "'long sword' blade")
+    assert not game_utils.is_name("blade sw", "'long sword' blade")
+
+
+def test_is_name_empty_argument_or_name_list_is_false():
+    assert not game_utils.is_name("sword", "")
+    assert not game_utils.is_name("sword", None)
+    assert not game_utils.is_name("", "sword long")
+
+
+def test_get_finds_an_item_by_a_quoted_multi_word_name(booted_world, discord):
+    """Item 3022's name list is "sword long". Stock one_argument keeps
+    'long sword' as one argument, and is_name matches it word by word.
+    (Without quotes, stock reads `get long sword` as "get long from the
+    container sword".)"""
+    pc = make_pc(name="Pagergetter")
+    sword = spawn_item(3022, pc.in_room)
+    try:
+        out = run(pc, "get 'long sword'")
+
+        assert "You get a long sword." in out, out
+        assert sword.instance_id in pc.inventory
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+        if sword.instance_id in instance.items:
+            sword.extract()
+
+
+def test_new_character_login_shows_the_newbie_help(booted_world, monkeypatch, discord):
+    """con_read_motd runs `help newbie info` for a level 0 character. Its
+    keyword is NEWBIE INFO (two unquoted words), which only stock's
+    word-by-word is_name matches."""
+    pc = make_pc(name="Pagernewbie", level=0)
+    pc.in_room.get(pc)  # con_read_motd places a new character itself
+    pc.pwd = "x"
+    monkeypatch.setitem(nanny.ch_selections, "weapon", "sword")
+    # Not the first player ever, so no promotion to implementor.
+    open(os.path.join(settings.PLAYER_DIR, "someone"), "w").close()
+    try:
+        d = _connect(pc)
+        d.set_connected(nanny.con_read_motd)
+
+        out = _type(d, "")
+
+        assert "Ah! Another mortal, seeking adventure." in out, out
+        assert "No help on that word." not in out, out
+        # con_read_motd then crashes on a second room.put of the new
+        # character (a separate bug, reported in the task 9 report). Allow
+        # only that report.
+        others = [
+            post
+            for post in discord.drain()
+            if "Instance already present in room inventory" not in post
+        ]
+        assert others == []
+    finally:
+        _gone(pc)
+
+
+def test_blank_line_reprints_the_prompt(booted_world, discord):
+    """Stock sets d->fcommand for every input line, and the output pass
+    then runs process_output even with nothing else to send."""
+    pc = make_pc(name="Pagerprompt")
+    try:
+        d = _connect(pc)
+        pc.prompt = "<PROMPTMARK> "
+
+        out = _type(d, "")
+
+        assert out.startswith("\n<PROMPTMARK> "), repr(out)
+        comm.process_input()  # the next input pass, with no new line
+        assert _flush(d) == ""  # one prompt per line, not one per output pass
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_aborting_a_page_reprints_the_prompt(booted_world, add_help, discord):
+    add_help("PAGERLONG", LONG_TEXT)
+    pc = make_pc(name="Pagerabort")
+    try:
+        d = _connect(pc)
+        pc.prompt = "<PROMPTMARK> "
+        _type(d, "scroll 10")
+        _type(d, "help pagerlong")
+
+        out = _type(d, "q")
+
+        assert out.startswith("\n<PROMPTMARK> "), repr(out)
+        assert "Pager line" not in out and CONTINUE not in out
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_poll_sends_the_prompt_for_a_line_with_no_output(
+    booted_world, monkeypatch, discord
+):
+    """The game loop's own output pass: TelnetServer.poll() only writes to
+    a client with output pending. A processed input line must count."""
+    pc = make_pc(name="Pagerpoll")
+    try:
+        d = _connect(pc)
+        pc.prompt = "<PROMPTMARK> "
+        server = TelnetServer.__new__(TelnetServer)
+        server.clients = {d.fileno: d}
+        server.server_fileno = 99
+        server.timeout = 0.0
+        server.on_disconnect = pyom.on_disconnect
+        monkeypatch.setattr(
+            select, "select", lambda recv, send, err, timeout: ([], list(send), [])
+        )
+        server.poll()  # flush anything left from the connect
+        start = len(d.sock.sent)
+
+        d.command_list.append("")
+        d.cmd_ready = True
+        comm.process_input()
+        server.poll()
+
+        out = b"".join(d.sock.sent[start:]).decode("cp1252").replace("\r\n", "\n")
+        assert out.startswith("\n<PROMPTMARK> "), repr(out)
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_empty_page_replaces_a_waiting_page(booted_world, add_help, discord):
+    """Stock page_to_char("") still replaces showstr_head, and show_string
+    then finds nothing left and ends the paging."""
+    add_help("PAGERLONG", LONG_TEXT)
+    pc = make_pc(name="Pagerempty")
+    try:
+        d = _connect(pc)
+        _type(d, "scroll 10")
+        assert CONTINUE in _type(d, "help pagerlong")
+
+        comm.page_to_char("", pc)
+
+        assert d.showstr_point is None
+        assert "You currently display 10 lines per page." in _type(d, "scroll")
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_pager_failure_drops_the_page_and_reports_once(
+    booted_world, add_help, monkeypatch, discord
+):
+    """A raise inside show_string must not leave the page waiting: every
+    later blank line would raise and report again."""
+    add_help("PAGERLONG", LONG_TEXT)
+    pc = make_pc(name="Pagerbroken")
+    try:
+        d = _connect(pc)
+        _type(d, "scroll 10")
+        _type(d, "help pagerlong")
+
+        def broken_show_string(d, input):
+            raise RuntimeError("pager broke")
+
+        monkeypatch.setattr(comm, "show_string", broken_show_string)
+
+        assert comm.APOLOGY in _type(d, "")
+        assert d.showstr_point is None
+        _type(d, "")
+        _type(d, "")
+
+        assert len(discord.drain()) == 1
+    finally:
+        _gone(pc)
+
+
+def test_run_sees_long_output_unpaged(booted_world, add_help, discord):
+    """make_pc turns paging off, so run() returns all of a command's output."""
+    add_help("PAGERLONG", LONG_TEXT)
+    pc = make_pc(name="Pagerunpaged")
+    try:
+        assert run(pc, "help pagerlong") == _lines(1, 30)
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_make_pc_desc_output_follows_a_rebound_capture_list(booted_world, add_help, discord):
+    """Pager output goes to the stand-in descriptor; it must land in
+    whatever list pc.captured is when the text is sent."""
+    add_help("PAGERLONG", LONG_TEXT)
+    pc = make_pc(name="Pagerrebind")
+    try:
+        pc.lines = 8
+        pc.captured = []
+
+        assert run(pc, "help pagerlong") == _lines(1, 8)
         assert discord.drain() == []
     finally:
         _gone(pc)
