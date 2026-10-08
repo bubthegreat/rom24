@@ -35,6 +35,27 @@ def test_read_word_skips_the_spaces_after_the_word():
     assert game_utils.read_word("last   ") == ("", "last")
 
 
+def test_read_word_on_whitespace_only_input_returns_empty_word_and_remainder():
+    """Task 10 carry-in 13: stock one_argument (interp.c) skips the leading
+    spaces, finds the string already exhausted, and returns an empty word
+    with an empty remainder. The port's read_word left `start` at None and
+    sliced `pstr[None:len(pstr)]`, which Python reads as `pstr[0:len(pstr)]`
+    -- the whole whitespace run came back as the "word" instead of ""."""
+    assert game_utils.read_word("   ") == ("", "")
+    assert game_utils.read_word("\t\t") == ("", "")
+
+
+def test_is_name_on_whitespace_only_argument_is_true():
+    """Task 10 carry-in 13: stock handler.c is_name treats a whitespace-only
+    `string` as having no words left to match, which the while loop's
+    `str_prefix` check never fails on -- so it falls out the far side TRUE
+    (vacuously, like an empty-string argument matching everything the
+    caller then filters by other means). Before the read_word fix, the
+    "word" extracted from "   " was "   " itself, which no namelist word
+    starts with, so is_name returned False."""
+    assert game_utils.is_name("   ", "longsword sword") is True
+
+
 def test_say_keeps_case(booted_world, discord):
     pc = make_pc(name="CaseSayer")
     out = run(pc, "say Hello There")

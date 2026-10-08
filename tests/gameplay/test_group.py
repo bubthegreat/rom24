@@ -50,6 +50,27 @@ def test_gtell_reaches_group_member(booted_world):
     assert "hello there" in heard, heard
 
 
+def test_gtell_does_not_echo_to_sender_or_scold_a_solo_sender(booted_world):
+    """Task 10 carry-in 10: stock do_gtell (act_comm.c ~1905-1929) only ever
+    calls act_new(...TO_VICT...) over is_same_group members; TO_VICT never
+    sends to ch itself (comm.c's act_new excludes `to == ch`), and there is
+    no "You do not have a group." message for a solo sender. The port added
+    both; neither is in stock."""
+    leader = make_pc(name="Taskgteller", level=10)
+    follower = make_pc(name="Taskgtellfollow", level=10, room_vnum=leader.in_room.vnum)
+    run(follower, "follow taskgteller")
+    run(leader, "group taskgtellfollow")
+
+    out = run(leader, "gtell hello there")
+    assert out == "", "sender should get no TO_CHAR echo of its own gtell: %r" % out
+
+    solo = make_pc(name="Taskgtellsolo", level=10)
+    solo_out = run(solo, "gtell anyone there")
+    assert solo_out == "", (
+        "stock has no 'You do not have a group.' message for gtell: %r" % solo_out
+    )
+
+
 def test_group_kill_splits_xp(booted_world):
     leader = make_pc(name="Taskkleader", level=50)
     follower = make_pc(name="Taskkfollow", level=50, room_vnum=leader.in_room.vnum)

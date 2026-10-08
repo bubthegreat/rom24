@@ -70,6 +70,94 @@ def test_flag_act_equals_does_not_crash_with_existing_flags(booted_world):
     assert not mob.act.is_set(merc.ACT_SENTINEL), out
 
 
+def test_flag_act_on_a_pc_is_refused_with_stock_message(booted_world):
+    """Task 10 carry-in 3: flags.c do_flag's act branch refuses a PC with
+    "Use plr for PCs.\\n" (flags.c ~105) and never touches the flags."""
+    wizard = make_pc(name="Flagwizard10a", level=merc.L4)
+    target = make_pc(name="Flagtarget10a")
+    before = target.act.bits
+
+    out = run(wizard, "flag char flagtarget10a act +sentinel")
+
+    assert "Use plr for PCs." in out, out
+    assert target.act.bits == before
+
+
+def test_flag_plr_on_an_npc_is_refused_with_stock_message(booted_world):
+    """flags.c ~117: the plr branch refuses an NPC with "Use act for
+    NPCs.\\n"."""
+    wizard = make_pc(name="Flagwizard10b", level=merc.L4)
+    mob = spawn_mob(3068, wizard.in_room)
+    mob.name = "cityguard10b"
+    before = mob.act.bits
+
+    out = run(wizard, "flag mob cityguard10b plr +holylight")
+
+    assert "Use act for NPCs." in out, out
+    assert mob.act.bits == before
+
+
+def test_flag_form_on_a_pc_is_refused_with_stock_message(booted_world):
+    """flags.c ~153: form can't be set on a PC."""
+    wizard = make_pc(name="Flagwizard10c", level=merc.L4)
+    target = make_pc(name="Flagtarget10c")
+
+    out = run(wizard, "flag char flagtarget10c form +animal")
+
+    assert "Form can't be set on PCs." in out, out
+
+
+def test_flag_parts_on_a_pc_is_refused_with_stock_message(booted_world):
+    """flags.c ~165: parts can't be set on a PC."""
+    wizard = make_pc(name="Flagwizard10d", level=merc.L4)
+    target = make_pc(name="Flagtarget10d")
+
+    out = run(wizard, "flag char flagtarget10d parts +head")
+
+    assert "Parts can't be set on PCs." in out, out
+
+
+def test_flag_comm_on_an_npc_is_refused_with_stock_message(booted_world):
+    """flags.c ~177: comm can't be set on an NPC."""
+    wizard = make_pc(name="Flagwizard10e", level=merc.L4)
+    mob = spawn_mob(3068, wizard.in_room)
+    mob.name = "cityguard10e"
+
+    out = run(wizard, "flag mob cityguard10e comm +quiet")
+
+    assert "Comm can't be set on NPCs." in out, out
+
+
+def test_flag_unknown_flag_name_aborts_with_stock_message(booted_world):
+    """flags.c ~206: an unrecognized flag word aborts the whole command
+    with "That flag doesn't exist!\\n", changing nothing."""
+    wizard = make_pc(name="Flagwizard10f", level=merc.L4)
+    target = make_pc(name="Flagtarget10f")
+    before = target.act.bits
+
+    out = run(wizard, "flag char flagtarget10f plr +nosuchflagexists")
+
+    assert "That flag doesn't exist!" in out, out
+    assert target.act.bits == before
+
+
+def test_flag_bare_toggle_flips_the_named_flag(booted_world):
+    """flags.c ~228-234: with no +/-/= operator, each marked flag toggles:
+    off becomes on, on becomes off. "permit" is the only plr flag stock
+    marks settable=TRUE (tables.c plr_flags); every other one (eg.
+    holylight) is sticky once on (flags.c's `!settable && IS_SET(old,...)`
+    guard keeps it set), so toggling it back off is not a valid probe."""
+    wizard = make_pc(name="Flagwizard10g", level=merc.L4)
+    target = make_pc(name="Flagtarget10g")
+    assert not target.act.is_set(merc.PLR_PERMIT)
+
+    run(wizard, "flag char flagtarget10g plr permit")
+    assert target.act.is_set(merc.PLR_PERMIT)
+
+    run(wizard, "flag char flagtarget10g plr permit")
+    assert not target.act.is_set(merc.PLR_PERMIT)
+
+
 def test_flag_mob_immunity_abbreviation_removes(booted_world):
     """flag mob <mob> imm - poison: "imm" must prefix-match the
     "immunity" field."""

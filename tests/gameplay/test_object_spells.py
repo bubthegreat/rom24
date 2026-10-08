@@ -224,3 +224,34 @@ def test_dragon_fire_breath_damages_player_without_crashing(booted_world, monkey
 
     assert discord.drain() == []
     assert pc.hit < before_hp, "fire breath did not damage the player"
+
+
+def test_dragon_fire_breath_burns_a_carried_item_to_destruction(
+    booted_world, monkeypatch, discord
+):
+    """Task 10 brief item 5: the item-burn OUTCOME, not just "doesn't
+    crash". effects.fire_effect's TARGET_ITEM branch extracts (destroys)
+    a flammable item on a successful burn roll. The test above uses
+    ``randint(a, b) -> a``, which always lands the 0..4 "skip burn" roll
+    on 0 (burn_proof/no_purge/``random.randint(0,4)==0`` all `return`
+    early), so an item never actually burns there. Force every
+    probability gate to the OTHER side here and assert the item is gone."""
+    monkeypatch.setattr(random, "randint", lambda a, b: max(a, 1))
+    room = _room(3001)
+    dragon = spawn_mob(3068, room, level=60)
+    dragon.position = merc.POS_FIGHTING
+    dragon.hit = 500
+
+    pc = make_pc(name="Burnedgear9", level=30, room_vnum=3001)
+    pc.position = merc.POS_FIGHTING
+    pc.hit = pc.max_hit = 300
+    pc.fighting = dragon
+    gear = spawn_item(3032, pc)  # a plain container: the ITEM_CONTAINER burn branch
+
+    const.skill_table["fire breath"].spell_fun(
+        "fire breath", dragon.level, dragon, pc, merc.TARGET_CHAR
+    )
+
+    assert gear.instance_id not in instance.items, "the flammable item did not burn away"
+    assert gear.instance_id not in pc.inventory
+    assert discord.drain() == []

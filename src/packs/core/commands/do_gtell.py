@@ -18,7 +18,8 @@ def do_gtell(ctx):
     if ch.comm.is_set(merc.COMM_NOTELL):
         ch.send("Your message didn't get through!\n")
         return
-    found = False
+    # Stock act_comm.c do_gtell: only the TO_VICT loop over is_same_group.
+    # No TO_CHAR echo and no "You do not have a group." for a solo sender.
     for gch in instance.characters.values():
         if gch.is_same_group(ch):
             handler_game.act(
@@ -29,13 +30,6 @@ def do_gtell(ctx):
                 merc.TO_VICT,
                 merc.POS_SLEEPING,
             )
-            found = True
-    if found:
-        handler_game.act(
-            "$n tells the group '$t'", ch, argument, ch, merc.TO_CHAR, merc.POS_SLEEPING
-        )
-    else:
-        ch.send("You do not have a group.\n")
     return
 
 

@@ -364,3 +364,40 @@ def test_failed_line_that_was_consumed_keeps_an_identical_next_line(discord, mon
     assert d.command_list == ["n"]
     assert d.cmd_ready is True
     assert d.sent == [comm.APOLOGY]
+
+
+def test_wound_message_does_not_re_roll_can_see(discord, monkeypatch, booted_world):
+    """Task 10 carry-in 12: stock comm.c process_output names the wound
+    message's subject with a plain ternary, IS_NPC(victim) ? short_descr :
+    name (comm.c ~1235), after already gating the whole block on
+    can_see(ch,victim). The port instead called state_checks.PERS(victim,
+    body), which runs can_see(victim) a SECOND time. can_see's sneak/hide
+    branches roll randomly, so the second call can disagree with the first
+    and show "someone" even though the gate already confirmed the body can
+    see the victim."""
+    body = make_pc(name="Woundwatcher", level=20)
+    victim = make_pc(name="Woundtarget", level=20, room_vnum=body.in_room.vnum)
+    body.fighting = victim
+    victim.hit = victim.max_hit = 100  # deterministic wound text
+    body.comm.rem_bit(merc.COMM_PROMPT)  # skip bust_a_prompt; irrelevant here
+
+    calls = {"n": 0}
+
+    def flaky_can_see(self, other):
+        calls["n"] += 1
+        return calls["n"] == 1  # only the first (gate) call says yes
+
+    monkeypatch.setattr(living.Living, "can_see", flaky_can_see)
+
+    d = _LiveDesc(body, "unused")
+    d.send_buffer = "x"
+    d.miniboa_send = lambda: None
+
+    comm.process_output(d)
+
+    assert discord.drain() == []
+    out = "".join(body.captured)
+    assert "someone" not in out.lower(), (
+        "wound message re-ran can_see and fell back to 'someone': %r" % out
+    )
+    assert "woundtarget" in out.lower(), out

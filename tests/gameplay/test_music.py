@@ -192,6 +192,50 @@ def test_global_queue_full_after_ten_songs(booted_world, monkeypatch):
         juke.extract()
 
 
+def test_update_handler_runs_the_real_song_update_through_its_guard(
+    monkeypatch, booted_world, discord
+):
+    """Task 10 carry-in 6: drive the REAL music.song_update() (not a
+    mock) through update.update_handler's own
+    ``with boundary.guard("song_update"): music.song_update()``, with a
+    real jukebox and the real global channel-song state, and assert both
+    the in-game output and that nothing reached discord (no crash)."""
+    monkeypatch.setattr(update, "weather_update", lambda: None)
+    monkeypatch.setattr(update, "char_update", lambda: None)
+    monkeypatch.setattr(update, "item_update", lambda: None)
+    monkeypatch.setattr(update, "aggr_update", lambda: None)
+    monkeypatch.setattr(update, "npc_update", lambda: None)
+    monkeypatch.setattr(merc, "descriptor_list", [])
+
+    pc = make_pc(name="Realguardlistener")
+    room = _room(ROOM_VNUM)
+    juke = spawn_item(JUKEBOX_VNUM, room)
+    try:
+        out = run(pc, "play bullet")
+        assert "Coming right up." in out
+        assert juke.value[1] == 0  # song index 0 == Bullet the Blue Sky
+        assert juke.value[0] == -1
+
+        monkeypatch.setattr(update, "pulse_area", 999)
+        monkeypatch.setattr(update, "pulse_npc", 999)
+        monkeypatch.setattr(update, "pulse_violence", 999)
+        monkeypatch.setattr(update, "pulse_point", 999)
+        monkeypatch.setattr(update, "pulse_music", 1)
+        monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)
+        monkeypatch.setattr(
+            update, "previous_pulse", 10_000 - merc.MILLISECONDS_PER_PULSE
+        )
+
+        update.update_handler()
+
+        assert discord.drain() == []
+        announce = "".join(pc.captured)
+        assert "starts playing U2, Bullet the Blue Sky." in announce
+        assert juke.value[0] == 0
+    finally:
+        juke.extract()
+
+
 def test_update_handler_drives_song_update_every_pulse(monkeypatch, booted_world, discord):
     calls = []
     monkeypatch.setattr(music, "song_update", lambda: calls.append(True))

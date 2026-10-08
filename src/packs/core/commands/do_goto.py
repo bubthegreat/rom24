@@ -34,7 +34,9 @@ def do_goto(ctx):
     for rch_id in ch.in_room.people[:]:
         rch = instance.characters[rch_id]
         if rch.trust >= ch.invis_level:
-            if ch.is_npc() and ch.bamfout:
+            # Stock act_wiz.c tests ch->pcdata != NULL: a PC's own bamfout,
+            # never an NPC's (NPCs have no pcdata). ch.is_npc() was inverted.
+            if not ch.is_npc() and ch.bamfout:
                 handler_game.act("$t", ch, ch.bamfout, rch, merc.TO_VICT)
             else:
                 handler_game.act(
@@ -45,7 +47,7 @@ def do_goto(ctx):
     for rch_id in ch.in_room.people[:]:
         rch = instance.characters[rch_id]
         if rch.trust >= ch.invis_level:
-            if ch.is_npc() and ch.bamfin:
+            if not ch.is_npc() and ch.bamfin:
                 handler_game.act("$t", ch, ch.bamfin, rch, merc.TO_VICT)
             else:
                 handler_game.act(

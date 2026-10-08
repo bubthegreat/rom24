@@ -14,7 +14,6 @@ from rom24 import merc
 from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import interp
-from rom24 import state_checks
 from rom24 import instance
 from rom24 import boundary
 from rom24 import lifecycle
@@ -197,7 +196,14 @@ def process_output(self):
                         wound = "is in awful condition."
                     else:
                         wound = "is bleeding to death."
-                    wound = "%s %s \n" % (state_checks.PERS(victim, body), wound)
+                    # Stock comm.c: a plain ternary, not a second can_see
+                    # check. The outer `body.can_see(victim)` gate already
+                    # decided visibility; can_see's sneak/hide branches roll
+                    # randomly, so calling it again here (via state_checks.PERS)
+                    # could disagree with the gate and show "someone" even
+                    # though the gate just confirmed victim is visible.
+                    subject = victim.short_descr if victim.is_npc() else victim.name
+                    wound = "%s %s \n" % (subject, wound)
                     wound = wound.capitalize()
                     body.send(wound)
             if not ch.comm.is_set(merc.COMM_COMPACT):

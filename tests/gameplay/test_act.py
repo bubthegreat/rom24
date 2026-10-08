@@ -319,7 +319,7 @@ def test_gossip_prints_typed_codes_literally(booted_world, discord, monkeypatch)
 # --- Round 2: bad codes and bad sex values do not raise -----------------------
 
 
-def test_bad_codes_print_the_stock_marker(booted_world, discord):
+def test_bad_codes_print_the_stock_marker(booted_world, discord, caplog):
     room_vnum = _empty_lit_room()
     actor = make_pc(name="Actbadcode", room_vnum=room_vnum)
     viewer = make_pc(name="Actbadview", room_vnum=room_vnum)
@@ -328,14 +328,134 @@ def test_bad_codes_print_the_stock_marker(booted_world, discord):
 
         # $z is not a code; a lone "$" ends the format; $N needs arg2; $p
         # needs an object in arg1.
-        handler_game.act("$n: $z, $N, $p, end $", actor, None, None, merc.TO_ROOM)
+        with caplog.at_level("ERROR"):
+            handler_game.act("$n: $z, $N, $p, end $", actor, None, None, merc.TO_ROOM)
 
         bad = " <@@@> "
         assert _heard(viewer) == ["Actbadcode: %s, %s, %s, end %s\n" % (bad, bad, bad, bad)]
         assert discord.drain() == []
+        # Task 10 carry-in 9: stock act_new's bug() calls. $z is a bad code;
+        # $N (uppercase) with arg2=None logs the separate "missing arg2"
+        # line instead.
+        assert "BUG: Act: bad code $z" in caplog.text
+        assert "BUG: Act: missing arg2 for code $N" in caplog.text
     finally:
         _gone(actor)
         _gone(viewer)
+
+
+def test_to_char_reaches_only_the_actor(booted_world, discord):
+    """Task 10 carry-in 9: TO_CHAR sends only to ch, never to anyone else
+    in the room."""
+    room_vnum = _empty_lit_room()
+    actor = make_pc(name="Acttocharactor", room_vnum=room_vnum)
+    bystander = make_pc(name="Acttocharby", room_vnum=room_vnum)
+    try:
+        handler_game.act("You feel great.", actor, None, None, merc.TO_CHAR)
+
+        assert _heard(actor) == ["You feel great.\n"]
+        assert _heard(bystander) == [""]
+        assert discord.drain() == []
+    finally:
+        _gone(actor)
+        _gone(bystander)
+
+
+def test_to_all_reaches_the_actor_and_everyone_else_in_the_room(booted_world, discord):
+    """Task 10 carry-in 9: TO_ALL (used by the jukebox) has no exclusion
+    check at all in the per-recipient loop, so it reaches ch too, unlike
+    TO_ROOM."""
+    room_vnum = _empty_lit_room()
+    actor = make_pc(name="Acttoallactor", room_vnum=room_vnum)
+    bystander = make_pc(name="Acttoallby", room_vnum=room_vnum)
+    try:
+        handler_game.act("$n announces to everyone.", actor, None, None, merc.TO_ALL)
+
+        assert _heard(actor) == ["Actall actor announces to everyone.\n".replace("Actall actor", actor.name)]
+        assert _heard(bystander) == ["%s announces to everyone.\n" % actor.name]
+        assert discord.drain() == []
+    finally:
+        _gone(actor)
+        _gone(bystander)
+
+
+def test_min_pos_filters_a_recipient_below_it(booted_world, discord):
+    """Task 10 carry-in 9: a recipient whose position is below min_pos is
+    skipped entirely (stock: `to->position < min_pos`)."""
+    room_vnum = _empty_lit_room()
+    actor = make_pc(name="Actminposactor", room_vnum=room_vnum)
+    sleeper = make_pc(name="Actminposer", room_vnum=room_vnum)
+    sleeper.position = merc.POS_SLEEPING
+    try:
+        handler_game.act(
+            "$n does something.", actor, None, None, merc.TO_ROOM, merc.POS_RESTING
+        )
+
+        assert _heard(sleeper) == [""], "a sleeping recipient below min_pos must not hear it"
+        assert discord.drain() == []
+    finally:
+        _gone(actor)
+        _gone(sleeper)
+
+
+def test_recipient_with_no_desc_is_skipped(booted_world, discord):
+    """Task 10 carry-in 9: stock skips `to->desc == NULL` (eg. a linkless
+    mob). A recipient with no descriptor must not raise and must not
+    receive the text."""
+    room_vnum = _empty_lit_room()
+    actor = make_pc(name="Actnodescactor", room_vnum=room_vnum)
+    deskless = make_pc(name="Actnodescvictim", room_vnum=room_vnum)
+    deskless.desc = None
+    try:
+        handler_game.act("$n does something.", actor, None, None, merc.TO_ROOM)
+
+        assert deskless.captured == []
+        assert discord.drain() == []
+    finally:
+        _gone(actor)
+        _gone(deskless)
+
+
+def test_non_string_dollar_t_prints_the_stock_marker(booted_world, discord):
+    """Task 10 carry-in 9: $t/$T only substitute a string arg1/arg2
+    (stock passes a raw char* there); a non-string value (eg. an object
+    passed by mistake) must fall through to the bad-code marker, not
+    crash or print the object's repr."""
+    room_vnum = _empty_lit_room()
+    actor = make_pc(name="Actdollart", room_vnum=room_vnum)
+    viewer = make_pc(name="Actdollartview", room_vnum=room_vnum)
+    try:
+        viewer.captured.clear()
+
+        handler_game.act("Say: $t", actor, SimpleNamespace(), None, merc.TO_ROOM)
+
+        assert _heard(viewer) == ["Say:  <@@@> \n"]
+        assert discord.drain() == []
+    finally:
+        _gone(actor)
+        _gone(viewer)
+
+
+def test_to_vict_with_a_roomless_victim_sends_nothing_and_does_not_crash(
+    booted_world, discord
+):
+    """Task 10 carry-in 9: stock act_new returns immediately when
+    `vch->in_room == NULL` (eg. a victim mid-transfer, between rooms).
+    No recipient anywhere must hear it, and nothing must raise."""
+    room_vnum = _empty_lit_room()
+    actor = make_pc(name="Actroomlessactor", room_vnum=room_vnum)
+    victim = make_pc(name="Actroomlessvictim", room_vnum=room_vnum)
+    victim.in_room.get(victim)  # pull the victim out of every room
+    try:
+        handler_game.act(
+            "$n sends you something.", actor, None, victim, merc.TO_VICT
+        )
+
+        assert victim.captured == []
+        assert discord.drain() == []
+    finally:
+        _gone(actor)
+        _gone(victim)
 
 
 @pytest.mark.parametrize("sex, pronouns", [(5, "she her her"), (-1, "it it its")])

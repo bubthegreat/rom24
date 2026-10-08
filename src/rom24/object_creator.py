@@ -258,7 +258,7 @@ def create_mobile(npc_template):
         npc.size = merc.SIZE_MEDIUM
         npc.material = ""
 
-        for i in merc.MAX_STATS:
+        for i in range(merc.MAX_STATS):
             npc.perm_stat[i] = 11 + npc.level // 4
     npc.position = npc.start_pos
 

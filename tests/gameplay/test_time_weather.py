@@ -32,6 +32,25 @@ def test_dawn_message_to_awake_outdoor_player_only(monkeypatch, booted_world):
     assert "The day has begun." not in "".join(indoor_pc.captured)
 
 
+def test_dawn_message_excludes_a_sleeping_outdoor_player(monkeypatch, booted_world):
+    """Task 10 brief item 1: stock update.c weather_update gates the
+    message on `IS_OUTSIDE(ch) && IS_AWAKE(ch)`. A sleeping outdoor
+    player is outdoors but not awake, so must not hear it."""
+    awake_pc = make_pc(name="Wideawake", room_vnum=3005)  # The Temple Square
+    sleeper = make_pc(name="Sleepyhead", room_vnum=3005)
+
+    _set_awake_outdoors(awake_pc)
+    _set_awake_outdoors(sleeper)
+    sleeper.position = merc.POS_SLEEPING
+
+    monkeypatch.setattr(handler_game.time_info, "hour", 4)
+
+    update.weather_update()
+
+    assert "The day has begun." in "".join(awake_pc.captured)
+    assert "The day has begun." not in "".join(sleeper.captured)
+
+
 def test_hour_rolls_over_and_day_advances(monkeypatch, booted_world):
     monkeypatch.setattr(handler_game.time_info, "hour", 23)
     monkeypatch.setattr(handler_game.time_info, "day", 10)

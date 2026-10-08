@@ -123,6 +123,13 @@ def read_word(pstr, to_lower=True):
             if start is None:
                 start = i
 
+    if start is None:
+        # Stock one_argument: skip leading spaces, then find nothing left.
+        # A whitespace-only `pstr` never reaches a non-space character, so
+        # `start` stays None; both the word and the remainder are empty
+        # (not `pstr[0:len(pstr)]`, which `pstr[None:end]` would slice to).
+        return "", ""
+
     if not end:
         end = len(pstr)
     return pstr[end:].lstrip(), _cased(pstr[start:end])

@@ -113,9 +113,13 @@ class Pc(living.Living):
                 if self.affected_by is None:
                     self.affected_by = bit.Bit(flags=tables.affect_flags)
                 if self.act is None:
-                    self.act = bit.Bit(flags=[tables.act_flags, tables.plr_flags])
+                    self.act = bit.Bit(
+                        merc.PLR_NOSUMMON, [tables.act_flags, tables.plr_flags]
+                    )
                 if self.comm is None:
-                    self.comm = bit.Bit(flags=tables.comm_flags)
+                    self.comm = bit.Bit(
+                        merc.COMM_COMBINE | merc.COMM_PROMPT, tables.comm_flags
+                    )
                 # Stock save.c load_char_obj's "initialize race" block re-ORs
                 # the race's base affects into affected_by on every load:
                 # ch->affected_by = ch->affected_by|race_table[ch->race].aff.
@@ -224,8 +228,11 @@ class Pc(living.Living):
             holder.get(item)
         self.inventory.append(item.instance_id)
         item.environment = self.instance_id
-        self.carry_number += item.get_number()
-        self.carry_weight += item.get_weight()
+        # Task 10 carry-in 4: carry_number/carry_weight are recomputed from
+        # scratch, from self.inventory, right after every caller of this
+        # method returns (see the loop just below __init__'s only call
+        # site). Incrementing them here was always overwritten before
+        # anything could observe it.
 
     def __del__(self):
         try:

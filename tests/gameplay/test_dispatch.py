@@ -39,6 +39,24 @@ def test_abbreviation_g_resolves_to_get_not_goto(booted_world):
     assert "sword" in out.lower(), "abbreviation 'g' did not dispatch to get: %r" % out
 
 
+def test_pack_only_command_resolves_by_full_name_and_abbreviation(booted_world):
+    """Task 10 brief item 3: a non-stock (pack-only) command is not in
+    interp.COMMAND_ORDER, so find_command ranks it after every stock
+    command, in cmd_table's own (pack load) order. "mfind" is one such
+    command (not in stock ROM's cmd_table at all); no stock or other
+    pack command starts with "mf", so it must still resolve both by its
+    full name and by that unambiguous abbreviation."""
+    imm = make_pc(name="Packabbrev", level=60)
+
+    full = run(imm, "mfind cityguard")
+    assert "Huh" not in full, "pack-only command's full name did not resolve: %r" % full
+    assert "No mobiles by that name." not in full or "[[" in full
+
+    out = run(imm, "mf cityguard")
+    assert "Huh" not in out, "pack-only command's abbreviation did not resolve: %r" % out
+    assert out == full, "abbreviation 'mf' did not resolve to the same command as 'mfind'"
+
+
 def test_abbreviation_l_resolves_to_look(booted_world):
     pc = make_pc(name="Abbrev2")
     out = run(pc, "l")

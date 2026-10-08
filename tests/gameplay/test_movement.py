@@ -83,3 +83,46 @@ def test_flee_announces_in_the_room_fled_from(booted_world, discord, monkeypatch
     assert "has fled" not in "".join(witness_new.captured).lower(), (
         "the room fled TO should not see the flee announcement"
     )
+
+
+def test_school_room_north_exit_is_open_to_a_fresh_low_level_pc(booted_world):
+    """Task 10 carry-in 5: the school entrance's north exit "reportedly
+    blocks fresh PCs." Stock's own room data (area/school.are #ROOMS
+    #3700, D0: `0 0 3757`) has flags 0, key 0 -- no door, nothing to
+    unlock -- and the port's src/areas/mud_school/rooms.json exit[0] for
+    vnum 3700 matches exactly (exit_info.bits == 0, to_room_vnum == 3757).
+    The room's "You may not pass these doors once you have passed level
+    5" text is flavor only; stock has no door/level/class guard enforcing
+    it anywhere in db.c/comm.c, and this port adds none either. A fresh,
+    level-1 PC must be able to walk north."""
+    pc = make_pc(name="Schoolnorther", room_vnum=merc.ROOM_VNUM_SCHOOL, level=1)
+    out = run(pc, "north")
+    assert pc.in_room.vnum == 3757, "a fresh level-1 PC could not go north: %r" % out
+
+
+def test_goto_announces_custom_bamfout_and_bamfin_for_a_pc(booted_world, discord):
+    """Task 10 carry-in 10: do_goto tested ``ch.is_npc() and ch.bamfout``, the
+    inverse of stock's ``ch->pcdata != NULL`` (act_wiz.c ~954, ~969), so a PC's
+    own custom bamfout/bamfin never showed; only an NPC's would (and NPCs
+    never have pcdata, so stock would never take that branch for them
+    either). A PC immortal with bamfout/bamfin set must have them shown to
+    witnesses in both rooms, not the generic swirling-mist text."""
+    pc = make_pc(name="Gotobamfer", room_vnum=3001, level=52)
+    pc.bamfout = "Gotobamfer vanishes in a puff of smoke."
+    pc.bamfin = "Gotobamfer appears in a puff of smoke."
+    witness_old = make_pc(name="Gotowitnessold", room_vnum=3001)
+    witness_new = make_pc(name="Gotowitnessnew", room_vnum=3005)
+
+    run(pc, "goto 3005")
+
+    assert discord.drain() == []
+    old_out = "".join(witness_old.captured)
+    new_out = "".join(witness_new.captured)
+    assert "vanishes in a puff of smoke" in old_out, (
+        "custom bamfout not shown to the room left behind: %r" % old_out
+    )
+    assert "swirling mist" not in old_out
+    assert "appears in a puff of smoke" in new_out, (
+        "custom bamfin not shown to the room arrived in: %r" % new_out
+    )
+    assert "swirling mist" not in new_out

@@ -59,28 +59,6 @@ class Grouping:
             return
         self._clan = value
 
-    def stop_follower(self):
-        if not self.master:
-            logger.error("BUG: Stop_follower: null master.")
-            return
-
-        if self.is_affected(merc.AFF_CHARM):
-            self.affected_by.rem_bit(merc.AFF_CHARM)
-            self.affect_strip("charm person")
-
-        if instance.characters[self.master].can_see(self) and self.in_room:
-            handler_game.act(
-                "$n stops following you.", self, None, self.master, merc.TO_VICT
-            )
-            handler_game.act(
-                "You stop following $N.", self, None, self.master, merc.TO_CHAR
-            )
-        if instance.characters[self.master].pet == self.instance_id:
-            instance.characters[self.master].pet = None
-        self.master = None
-        self.leader = None
-        return
-
     def is_clan(ch):
         return ch.clan.name != ""
 
@@ -1145,15 +1123,21 @@ class Living(
                     return
             else:
                 if replace:
-                    all_slots = {k for k in self.equipped.keys()}
-                    overlap = item.equips_to & all_slots
+                    # Stock wear_obj picks the slot to bump in a fixed
+                    # left-then-right order (remove_obj(L, fReplace) is
+                    # tried before remove_obj(R, fReplace)). self.equipped
+                    # is an OrderedDict in that same L-then-R order; keep
+                    # it instead of routing through an unordered set,
+                    # whose iteration order does not match stock's.
+                    overlap = [
+                        slot for slot in self.equipped.keys() if slot in item.equips_to
+                    ]
                     if len(overlap) > 0:
-                        success = self.can_equip(item, [k for k in overlap][0], True)
+                        location = overlap[0]
+                        success = self.can_equip(item, location, True)
                         if not success:
                             return
                         else:
-                            # Get first location for equipping.
-                            location = [k for k in overlap][0]
                             self.raw_equip(item, location)
                             if verbose_all:
                                 self.verbose_wear_strings(item, location)

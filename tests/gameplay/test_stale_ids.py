@@ -130,6 +130,70 @@ def test_pfile_with_a_missing_item_inside_a_container_drops_only_that_item(
         _gone(loaded)
 
 
+def test_pfile_with_stale_ids_at_every_level_of_nesting_drops_only_them(
+    booted_world, discord, caplog
+):
+    """Task 10 carry-in 4: a bag holding a pouch holding a sword, with a
+    stale (deleted-file) or missing (never-existed) id injected at EVERY
+    level -- the top-level inventory, the bag, and the pouch -- must still
+    load the whole real chain intact and drop only the three bad ids.
+    ``Items.load`` recurses into ``load_inventory`` for every container it
+    loads, and ``load_inventory`` already catches ``ValueError`` per id
+    (Fix round 1), so this proves that recursion holds at depth, not just
+    one level."""
+    pc = make_pc(name="Stalenest", room_vnum=ROOM, level=10)
+    bag = spawn_item(BAG, pc)
+    pouch = spawn_item(BAG, bag)  # a second container, nested one deeper
+    sword = spawn_item(LONGSWORD, pouch)
+    bag_id, pouch_id, sword_id = bag.instance_id, pouch.instance_id, sword.instance_id
+
+    # A stale (deleted-file) id inside the bag, alongside the real pouch.
+    stale_in_bag = spawn_item(DAGGER, bag)
+    stale_in_bag_id = stale_in_bag.instance_id
+    # A missing (never-existed) id inside the pouch, alongside the real sword.
+    missing_in_pouch = _stale_id()
+    pouch.inventory.append(missing_in_pouch)
+    # A missing (never-existed) id at the top level, alongside the real bag.
+    missing_at_top = _stale_id() + 1
+    pc.inventory.append(missing_at_top)
+
+    pc.save(force=True)
+    # The fake ids are only meant to corrupt the SAVED file; the save
+    # already captured them. Take them back out of the live, in-memory
+    # objects before extracting pc, so the extract's own recursive
+    # get_weight()/get_number() (which indexes instance.items directly,
+    # with no stale-id guard -- that is only safe because a *loaded*
+    # container never keeps a stale id past load_inventory) does not
+    # itself KeyError on an id nothing ever registered.
+    pouch.inventory.remove(missing_in_pouch)
+    pc.inventory.remove(missing_at_top)
+    _gone(pc)
+
+    stale_in_bag_file = os.path.join(
+        settings.PLAYER_DIR, "s", "Stalenest", "inventory",
+        "%d-item.json" % stale_in_bag_id,
+    )
+    assert os.path.isfile(stale_in_bag_file)
+    os.remove(stale_in_bag_file)
+
+    with caplog.at_level(logging.WARNING):
+        loaded = handler_pc.Pc.load("Stalenest")
+
+    try:
+        assert loaded is not None, "load crashed instead of dropping the stale ids"
+        _room(ROOM).put(loaded)  # as nanny does after the load
+        assert loaded.inventory == [bag_id]
+        loaded_bag = instance.items[bag_id]
+        assert loaded_bag.inventory == [pouch_id]
+        loaded_pouch = instance.items[pouch_id]
+        assert loaded_pouch.inventory == [sword_id]
+        for bad_id in (stale_in_bag_id, missing_in_pouch, missing_at_top):
+            assert str(bad_id) in caplog.text
+        assert discord.drain() == []
+    finally:
+        _gone(loaded)
+
+
 def test_pfile_with_a_deleted_equipped_item_loads_with_carry_totals_at_zero(
     booted_world, discord
 ):

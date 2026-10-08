@@ -20,6 +20,20 @@ def limbo(booted_world):
     return _room(merc.ROOM_VNUM_LIMBO)
 
 
+def test_freshly_created_mob_act_bits_match_its_template(limbo):
+    """Task 10 carry-in 2: stock db.c create_mobile's new-format branch sets
+    `mob->act = pMobIndex->act;` directly from the template (the port's
+    object_creator.py has this as a commented-out `# npc.act.bits =
+    npc_template.act.bits`). handler_npc.Npc.__init__'s own template-copy
+    loop (`[setattr(self, k, deepcopy(v)) for k, v in
+    template.__dict__.items()]`) already does this generically for every
+    template field before create_mobile runs, so a fresh mob's act bits
+    already equal its template's -- this guards that staying true."""
+    template = instance.npc_templates[MOB_VNUM]
+    mob = spawn_mob(MOB_VNUM, limbo)
+    assert mob.act.bits == template.act.bits
+
+
 def test_janitor_picks_up_trash(limbo):
     janitor = spawn_mob(MOB_VNUM, limbo)
     trash = spawn_item(TRASH_VNUM, limbo)

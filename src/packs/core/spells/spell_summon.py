@@ -53,5 +53,5 @@ def spell_summon(ctx):
     victim.in_room.get(victim)
     ch.in_room.put(victim)
     handler_game.act("$n arrives suddenly.", victim, None, None, merc.TO_ROOM)
-    handler_game.act("$n has summoned you! ", ch, None, victim, merc.TO_VICT)
+    handler_game.act("$n has summoned you!", ch, None, victim, merc.TO_VICT)
     victim.do_look("auto")

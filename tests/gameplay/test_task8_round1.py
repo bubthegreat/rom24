@@ -547,30 +547,23 @@ def test_move_char_keeps_move_points_as_int(booted_world):
 
 
 def test_create_mobile_old_format_max_hit_is_int(booted_world, monkeypatch):
+    """Task 10 carry-in 14: a separate, pre-existing bug further down this
+    same old-format branch (`for i in merc.MAX_STATS:`, where MAX_STATS is
+    a plain int, not `range(merc.MAX_STATS)`) used to crash before
+    create_mobile returned, so this test caught the TypeError and dug the
+    half-built npc out of instance.characters by hand. That branch is
+    fixed now (object_creator.py), so create_mobile runs end to end and
+    returns the npc directly, same as every other create_mobile test."""
     template = instance.npc_templates[MOB_VNUM]
     monkeypatch.setattr(template, "new_format", False)
-    before_ids = set(instance.characters.keys())
-    npc = None
+    npc = object_creator.create_mobile(template)
     try:
-        # A separate, pre-existing bug further down this same old-format
-        # branch (`for i in merc.MAX_STATS:` where MAX_STATS is a plain
-        # int, not `range(merc.MAX_STATS)`) crashes before create_mobile
-        # returns. That bug is outside Task 8's arithmetic/RNG scope
-        # (reported separately, not fixed here); max_hit is already set
-        # correctly by the time it crashes, so recover the half-built npc
-        # from instance.characters instead of the (never-returned) value.
-        with pytest.raises(TypeError):
-            object_creator.create_mobile(template)
-        new_ids = set(instance.characters.keys()) - before_ids
-        assert len(new_ids) == 1
-        npc = instance.characters[new_ids.pop()]
         assert isinstance(npc.max_hit, int), (
             "mob->max_hit *= .9 truncates toward zero on assignment in "
             "stock (an int field); plain `*= 0.9` leaves a Python float"
         )
     finally:
-        if npc is not None:
-            _gone(npc)
+        _gone(npc)
 
 
 # --- 20 (systematic second pass): do_berserk's hp_percent floored -----------

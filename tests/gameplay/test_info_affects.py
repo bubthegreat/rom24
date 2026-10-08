@@ -52,6 +52,39 @@ def test_affects_hides_details_below_level_20(booted_world, discord):
     assert discord.drain() == []
 
 
+def test_affects_same_type_pair_at_level_20_shows_22_spaces(booted_world, discord):
+    """Task 10 brief item 2: stock's `paf_last` check collapses a second
+    affect of the same type onto its own line, replacing "Spell: %-15s"
+    (22 characters: 7 + a 15-wide field) with 22 literal spaces, so the
+    detail columns still line up."""
+    pc = make_pc(name="Doubleaffected20", level=30, room_vnum=3001)
+    _add_affect(pc, "armor", merc.APPLY_AC, -20, 24)
+    _add_affect(pc, "armor", merc.APPLY_AC, -5, 12)
+
+    out = run(pc, "affects")
+
+    assert out == (
+        "You are affected by the following spells:\n"
+        "Spell: %-15s: modifies armor class by -20 for 24 hours\n"
+        "%s: modifies armor class by -5 for 12 hours\n"
+    ) % ("armor", " " * 22)
+    assert discord.drain() == []
+
+
+def test_affects_same_type_pair_below_level_20_is_skipped(booted_world, discord):
+    """Task 10 brief item 2: below level 20, stock `continue`s instead,
+    so a second affect of the same type prints nothing at all -- not even
+    a blank line."""
+    pc = make_pc(name="Doubleaffected15", level=15, room_vnum=3001)
+    _add_affect(pc, "armor", merc.APPLY_AC, -20, 24)
+    _add_affect(pc, "armor", merc.APPLY_AC, -5, 12)
+
+    out = run(pc, "affects")
+
+    assert out == "You are affected by the following spells:\nSpell: %-15s\n" % "armor"
+    assert discord.drain() == []
+
+
 def test_affects_with_no_spells(booted_world, discord):
     pc = make_pc(name="Unaffected", level=10, room_vnum=3001)
 

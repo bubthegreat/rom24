@@ -279,6 +279,40 @@ def test_wear_remove_cycles_leave_no_duplicates(booted_world, discord):
         _gone(pc)
 
 
+def test_wearing_a_third_ring_replaces_the_left_finger_first(booted_world, discord):
+    """Task 10 carry-in 1: stock act_obj.c wear_obj tries WEAR_FINGER_L
+    before WEAR_FINGER_R (remove_obj(L, fReplace) is attempted first, and
+    with fReplace it always frees L). Living.equip's replace branch built
+    its candidate slot from a plain Python `set` intersection, whose
+    iteration order is not L-then-R, so which ring got bumped was
+    arbitrary. A third ring must replace the LEFT ring, leaving the right
+    one untouched."""
+    pc = make_pc(name="Eqthirdring", room_vnum=3001, level=20)
+    ring1 = spawn_item(RING, pc)
+    ring2 = spawn_item(RING, pc)
+    ring3 = spawn_item(RING, pc)
+    try:
+        # Set up the starting state directly (a known slot each), since the
+        # *first* ring's slot pick (both fingers free) is a separate,
+        # already-unordered-set codepath this carry-in does not cover.
+        pc.equip(ring1, to_loc="left_finger")
+        pc.equip(ring2, to_loc="right_finger")
+        assert pc.equipped["left_finger"] == ring1.instance_id
+        assert pc.equipped["right_finger"] == ring2.instance_id
+
+        run(pc, "wear ring")
+
+        assert pc.equipped["left_finger"] == ring3.instance_id, (
+            "the third ring should have replaced the LEFT ring"
+        )
+        assert pc.equipped["right_finger"] == ring2.instance_id, (
+            "the right ring should not have been touched"
+        )
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
 def test_wear_all_skips_items_already_worn(booted_world, discord):
     """Stock do_wear 'all' wears only obj->wear_loc == WEAR_NONE objects."""
     pc = make_pc(name="Eqringer", room_vnum=3001, level=20)
