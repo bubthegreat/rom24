@@ -113,7 +113,10 @@ def load_songs():
 def _global_song_update():
     global channel_songs
 
-    if channel_songs[1] >= MAX_SONGS:
+    # Stock's song_table is a fixed MAX_SONGS array; the port's holds only
+    # the loaded songs. An index past them ends the song, like one past
+    # MAX_SONGS does in stock.
+    if channel_songs[1] >= MAX_SONGS or channel_songs[1] >= len(song_table):
         channel_songs[1] = -1
 
     if channel_songs[1] <= -1:
@@ -150,7 +153,8 @@ def _jukebox_song_update():
         if item.item_type != merc.ITEM_JUKEBOX or item.value[1] < 0:
             continue
 
-        if item.value[1] >= MAX_SONGS:
+        # An index past the loaded songs ends the song, as >= MAX_SONGS does.
+        if item.value[1] >= MAX_SONGS or item.value[1] >= len(song_table):
             item.value[1] = -1
             continue
 

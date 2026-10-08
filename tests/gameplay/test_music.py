@@ -258,3 +258,38 @@ def test_update_handler_drives_song_update_every_pulse(monkeypatch, booted_world
 
     assert calls == [True]
     assert discord.drain() == []
+
+
+# --- Final fix wave: a song index past the loaded songs ends the song. -------
+# Stock's song_table is a fixed MAX_SONGS array; the port's holds only the
+# loaded songs, so an index from len(song_table) up to MAX_SONGS raised
+# IndexError on every music pulse. It is now treated like >= MAX_SONGS:
+# the index goes to -1 and the song just ends.
+
+
+def test_jukebox_song_past_the_loaded_songs_just_ends(booted_world, discord):
+    assert len(music.song_table) < music.MAX_SONGS
+    room = _room(ROOM_VNUM)
+    juke = spawn_item(JUKEBOX_VNUM, room)
+    try:
+        juke.value[0] = -1
+        juke.value[1] = len(music.song_table)
+
+        music.song_update()
+
+        assert juke.value[1] == -1
+        assert discord.drain() == []
+    finally:
+        juke.extract()
+
+
+def test_global_song_past_the_loaded_songs_just_ends(booted_world, monkeypatch, discord):
+    assert len(music.song_table) < music.MAX_SONGS
+    queue = [-1] * (music.MAX_GLOBAL + 1)
+    queue[1] = len(music.song_table)
+    monkeypatch.setattr(music, "channel_songs", queue)
+
+    music.song_update()
+
+    assert music.channel_songs[1] == -1
+    assert discord.drain() == []
