@@ -16,6 +16,7 @@ an empty line shows the next page, and any other input drops the rest.
 """
 import os
 import select
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -381,7 +382,7 @@ def test_switched_immortal_pages_through_the_descriptor(booted_world, add_help, 
 
 def test_note_read_pages_the_note_text(booted_world, monkeypatch, discord):
     """Stock parse_note sends the header with send_to_char and pages the text."""
-    comm.tick_clock()
+    monkeypatch.setattr(merc, "current_time", int(time.time()))
     note = notes.Note(
         notes.NOTE_NOTE,
         sender="Pagerauthor",

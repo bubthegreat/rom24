@@ -6,8 +6,19 @@ night stayed frozen and shop opening hours stuck at whatever the boot hour
 was. These tests drive ``weather_update`` directly to pin its behavior
 against stock ``update.c``.
 """
+import pytest
+
 from helpers import make_pc, _room, spawn_mob, run
 from rom24 import handler_game, instance, merc, nanny, update
+
+
+@pytest.fixture(autouse=True)
+def _restore_clock_and_weather(monkeypatch):
+    """weather_update moves the game clock and the weather. Put every field
+    of time_info and weather_info back after each test."""
+    for info in (handler_game.time_info, handler_game.weather_info):
+        for field, value in vars(info).items():
+            monkeypatch.setattr(info, field, value)
 
 
 def _set_awake_outdoors(pc):

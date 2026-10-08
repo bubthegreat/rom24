@@ -10,6 +10,7 @@ remove`` is persisted here, where stock forgets to save it.
 """
 import json
 import os
+import time
 
 import pytest
 
@@ -21,12 +22,13 @@ ROM_CLAN = "rom"
 
 
 @pytest.fixture(autouse=True)
-def _live_clock():
+def _live_clock(monkeypatch):
     """merc.current_time defaults to 0 outside the game loop. A note's
     date_stamp posted at 0 would tie a fresh reader's last_* stamp (also 0),
     making hide_note call it already-read. Stamp the clock from the wall
-    clock first, the way comm's game loop does every pass."""
-    comm.tick_clock()
+    clock first, the way comm's game loop does every pass. monkeypatch puts
+    the clock back after the test, so the stamp never leaks into others."""
+    monkeypatch.setattr(merc, "current_time", int(time.time()))
 
 
 def _post(sender, to, subject, lines, board="note"):
@@ -444,7 +446,6 @@ def test_game_loop_boot_prunes_a_400_day_old_note(booted_world, monkeypatch):
     the clock at 0, the expiry cutoff went negative, and a live server
     never pruned a note. The clock here is what a fresh process has: 0."""
     from types import SimpleNamespace
-    import time
 
     monkeypatch.setattr(merc, "current_time", 0)
     now = int(time.time())
