@@ -521,3 +521,77 @@ def test_corrupt_bans_file_is_set_aside_and_logged(booted_world, monkeypatch, ca
     with open(_bans_file() + ".corrupt-1234567890") as fp:
         assert fp.read() == content
     assert any("bans.json.corrupt-1234567890" in r.getMessage() for r in caplog.records)
+
+
+# --- Final fix wave: IP bans behind a proxy. ----------------------------------
+# The port bans on d.host, the raw peer address. Behind the k8s TCP route
+# (no PROXY protocol yet: an owner/infra decision) every player may show
+# the proxy's address, so one `ban <ip>` or `permban` could lock everyone
+# out, the immortal included, for good. Two guards (port additions, no
+# stock counterpart):
+#   (a) a ban that matches the banning immortal's own connection is refused;
+#   (b) a ban that matches an address two or more live connections share
+#       goes through with a warning.
+
+
+class _Conn:
+    """A live connection from `host`, not yet playing (wiznet skips it)."""
+
+    def __init__(self, host):
+        self.host = host
+
+    def is_connected(self, state):
+        return False
+
+
+def _admin_on(monkeypatch, name, host, level=merc.L1):
+    admin = make_pc(name=name, level=level)
+    admin.desc.host = host
+    monkeypatch.setattr(merc, "descriptor_list", [_Conn(host)])
+    return admin
+
+
+@pytest.mark.parametrize(
+    "command",
+    ["ban 10.9.8.7", "ban 10.9.8.* newbies", "ban *8.7 permit", "permban *9.8* all"],
+)
+def test_ban_matching_your_own_connection_is_refused(booted_world, monkeypatch, command):
+    admin = _admin_on(monkeypatch, "Selfbanner", "10.9.8.7")
+
+    out = run(admin, command)
+
+    assert out == "That would ban your own connection.\n"
+    assert ban.ban_list == []
+    assert not os.path.isfile(_bans_file())
+
+
+def test_ban_of_another_address_still_works(booted_world, monkeypatch):
+    admin = _admin_on(monkeypatch, "Otherbanner", "10.9.8.7")
+
+    out = run(admin, "ban 10.9.8.70")
+
+    assert out == "10.9.8.70 has been banned.\n"
+    assert [b.name for b in ban.ban_list] == ["10.9.8.70"]
+
+
+def test_ban_of_a_shared_address_warns_and_still_bans(booted_world, monkeypatch):
+    admin = _admin_on(monkeypatch, "Proxybanner", "192.168.1.2")
+    merc.descriptor_list.extend(_Conn("10.0.0.1") for _ in range(3))
+    merc.descriptor_list.append(_Conn("10.0.0.2"))
+
+    out = run(admin, "ban 10.0.0.*")
+
+    assert out == (
+        "10.0.0. has been banned.\n"  # stock prints the bare name
+        "Warning: 3 connections share that address (proxy?).\n"
+    )
+    assert [b.name for b in ban.ban_list] == ["10.0.0."]
+
+
+def test_ban_of_a_single_connection_address_does_not_warn(booted_world, monkeypatch):
+    admin = _admin_on(monkeypatch, "Singlebanner", "192.168.1.2")
+    merc.descriptor_list.append(_Conn("10.0.0.3"))
+
+    out = run(admin, "ban 10.0.0.3")
+
+    assert out == "10.0.0.3 has been banned.\n"

@@ -18,3 +18,12 @@ Task 19 compared every stock table entry with the port by a machine diff: `const
    - The other 18 are immortal tools: `apickle`, `debug`, `freset`, `mfind`, `mload`, `mset`, `mstat`, `ofind`, `oload`, `omni`, `oset`, `ostat`, `reload`, `rstat`, `slookup`, `sset`, `tabledump`, `tableload`.
    - None of them changes how a stock abbreviation resolves, because `interp.find_command` ranks them after every stock command.
    - Decide whether each one stays.
+
+## From the wave 2 whole-branch review
+
+### Owner / infra decision
+
+2. **Real client addresses behind the proxy (PROXY protocol).** The k8s TCP route does not send the PROXY protocol header. So the port likely sees the proxy's address in `d.address` / `d.host` for every player.
+   - Effect: `ban <ip>` and `permban` match on that address. One ban of the proxy address could refuse every connection, and a `permban` keeps doing it after a reboot.
+   - What the code does now (final fix wave): `ban_site` refuses a ban that matches the banning immortal's own connection ("That would ban your own connection."). A ban that matches an address two or more live connections share still goes through, with "Warning: N connections share that address (proxy?).".
+   - What is still needed: turn on the PROXY protocol at the load balancer / route, and teach the miniboa accept path to read the header, so `d.host` is the real client address. This is infra the owner controls, so the owner decides it.

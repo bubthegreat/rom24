@@ -39,6 +39,7 @@ logger = logging.getLogger(__name__)
 
 from rom24 import atomic_file
 from rom24 import game_utils
+from rom24 import merc
 from rom24 import settings
 
 BAN_ALL = "all"
@@ -63,6 +64,21 @@ class Ban:
     @classmethod
     def from_dict(cls, data):
         return cls(data.get("name", ""), data.get("level", 0), data.get("flags", []))
+
+    def matches(self, site):
+        """Does this ban's site pattern match `site`? (check_ban's test,
+        with the stock matching bugs fixed: see the module docstring.)"""
+        host = (site or "").lower()
+        name = self.name.lower()
+        prefix = "prefix" in self.flags
+        suffix = "suffix" in self.flags
+        if prefix and suffix:
+            return name in host
+        if prefix:
+            return host.endswith(name)
+        if suffix:
+            return host.startswith(name)
+        return host == name
 
 
 def _bans_path():
@@ -101,29 +117,7 @@ def check_ban(site, ban_type):
     docstring): an exact ban (no wildcard) matches the host exactly, and a
     `*name*` ban (both wildcards) matches when the host contains the
     name, not the reverse."""
-    host = (site or "").lower()
-    for ban in ban_list:
-        if ban_type not in ban.flags:
-            continue
-
-        name = ban.name.lower()
-        prefix = "prefix" in ban.flags
-        suffix = "suffix" in ban.flags
-
-        if prefix and suffix:
-            if name in host:
-                return True
-        elif prefix:
-            if host.endswith(name):
-                return True
-        elif suffix:
-            if host.startswith(name):
-                return True
-        else:
-            if host == name:
-                return True
-
-    return False
+    return any(ban_type in ban.flags and ban.matches(site) for ban in ban_list)
 
 
 def _ban_type_from_arg(arg):
@@ -197,13 +191,6 @@ def ban_site(ch, argument, perm):
         ch.send("You have to ban SOMETHING.\n")
         return
 
-    for existing in list(ban_list):
-        if existing.name.lower() == name.lower():
-            if existing.level > ch.trust:
-                ch.send("That ban was set by a higher power.\n")
-                return
-            ban_list.remove(existing)
-
     flags = {ban_type}
     if prefix:
         flags.add("prefix")
@@ -211,10 +198,40 @@ def ban_site(ch, argument, perm):
         flags.add("suffix")
     if perm:
         flags.add("permanent")
+    new_ban = Ban(name, ch.trust, flags)
 
-    ban_list.insert(0, Ban(name, ch.trust, flags))
+    # Port guard (no stock counterpart): the port bans on the raw peer
+    # address, and behind a proxy every connection may share one. Never
+    # let an immortal ban their own connection and lock themselves out.
+    own_host = getattr(ch.desc, "host", None) if ch.desc else None
+    if own_host and new_ban.matches(own_host):
+        ch.send("That would ban your own connection.\n")
+        return
+
+    for existing in list(ban_list):
+        if existing.name.lower() == name.lower():
+            if existing.level > ch.trust:
+                ch.send("That ban was set by a higher power.\n")
+                return
+            ban_list.remove(existing)
+
+    ban_list.insert(0, new_ban)
     save_bans()
     ch.send("%s has been banned.\n" % name)
+    _warn_shared_addresses(ch, new_ban)
+
+
+def _warn_shared_addresses(ch, new_ban):
+    """Port guard: warn when the new ban matches an address that two or
+    more live connections share, as every player behind a proxy does."""
+    counts = {}
+    for d in merc.descriptor_list:
+        host = getattr(d, "host", None)
+        if host:
+            counts[host] = counts.get(host, 0) + 1
+    for host, count in counts.items():
+        if count >= 2 and new_ban.matches(host):
+            ch.send("Warning: %d connections share that address (proxy?).\n" % count)
 
 
 def allow(ch, argument):
