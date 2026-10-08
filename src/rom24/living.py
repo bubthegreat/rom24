@@ -1019,7 +1019,7 @@ class Living(
         if item.flags.light and item.value[2] != 0 and self.in_room:
             self.in_room.available_light += 1
 
-    def can_equip(self, item, loc, should_replace=False):
+    def can_equip(self, item, loc):
         # if item.environment:
         #     logger.debug("item.environment: %s", item.environment)
         #     try:
@@ -1031,9 +1031,6 @@ class Living(
         #         logger.exception("Encountered an exception trying to get the item from the environment.")
         #         return
 
-        if should_replace:
-            if not self.unequip(loc):
-                return False
         # Stock wear_obj: below SIZE_LARGE a shield can't go on beside a
         # two-handed weapon. This side has no IS_NPC test. Stock sends this
         # with a plain, unconditional send_to_char - not gated by fReplace,
@@ -1103,7 +1100,7 @@ class Living(
             return
 
         if to_loc:
-            success = self.can_equip(item, to_loc, False)
+            success = self.can_equip(item, to_loc)
             if not success:
                 return
             self.raw_equip(item, to_loc)
@@ -1122,7 +1119,7 @@ class Living(
             ]
             if len(possible_slots) > 0:
                 location = possible_slots[0]
-                success = self.can_equip(item, location, False)
+                success = self.can_equip(item, location)
                 if not success:
                     return
                 else:
@@ -1156,7 +1153,7 @@ class Living(
                                 break
                         if location is None:
                             return
-                        success = self.can_equip(item, location, False)
+                        success = self.can_equip(item, location)
                         if not success:
                             return
                         else:

@@ -80,9 +80,9 @@ def test_wear_replace_shows_the_refusal_when_the_new_item_cannot_go_on(
     booted_world, discord
 ):
     """A medium PC already wielding a dagger (so main_hand is occupied,
-    forcing equip()'s replace branch -- can_equip(..., should_replace=True))
-    and wearing a shield tries to wield a two-hander instead: the
-    two-hand/shield conflict must be reported, not swallowed.
+    forcing equip()'s replace branch, which unequips the dagger and then
+    calls can_equip) and wearing a shield tries to wield a two-hander
+    instead: the two-hand/shield conflict must be reported, not swallowed.
 
     Stock wear_obj's wield branch removes the old weapon first
     (remove_obj with fReplace TRUE succeeds unconditionally before the
@@ -314,3 +314,20 @@ def test_look_shows_using_header_once_something_is_worn(booted_world, discord):
     finally:
         _gone(viewer)
         _gone(pc)
+
+
+# --- Final fix wave: can_equip has no replace branch. -------------------------
+
+
+def test_can_equip_takes_no_should_replace_flag(booted_world):
+    """equip() unequips the old item itself (stock wear_obj calls remove_obj
+    with fReplace before the checks); no caller asks can_equip to do it."""
+    import inspect
+
+    from rom24 import living
+
+    assert list(inspect.signature(living.Living.can_equip).parameters) == [
+        "self",
+        "item",
+        "loc",
+    ]
