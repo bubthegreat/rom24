@@ -100,3 +100,75 @@ def test_load_repairs_none_bit_fields(booted_world):
         assert loaded.comm.is_set(merc.COMM_PROMPT), "repaired comm lost COMM_PROMPT default"
     finally:
         settings.PLAYER_DIR = orig_dir
+
+
+# --- Final fix wave: pfile writes are atomic. --------------------------------
+# Pc.save_stub and Pc.save wrote login.json and player.json with
+# open(path, "w"): the file is truncated first, so a crash or a full disk
+# mid-write left a half-written pfile and the character could not load.
+# They now write a temp file in the same folder and os.replace it over the
+# real one (as the note and ban boards do).
+
+import builtins
+
+import pytest
+
+
+def _fail_mid_write(monkeypatch, target_name):
+    """Every open() for writing a file named `target_name`, or its temp
+    file, writes half the text and then raises, like a full disk."""
+    real_open = builtins.open
+
+    class _HalfWriter:
+        def __init__(self, fp):
+            self._fp = fp
+
+        def write(self, text):
+            self._fp.write(text[: len(text) // 2])
+            self._fp.flush()
+            raise OSError(28, "No space left on device")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            self._fp.close()
+            return False
+
+        def __getattr__(self, name):
+            return getattr(self._fp, name)
+
+    def fake_open(path, mode="r", *args, **kwargs):
+        fp = real_open(path, mode, *args, **kwargs)
+        name = os.path.basename(str(path))
+        if "w" in mode and name.startswith(target_name):
+            return _HalfWriter(fp)
+        return fp
+
+    monkeypatch.setattr(builtins, "open", fake_open)
+
+
+@pytest.mark.parametrize("target_name", ["login.json", "player.json"])
+def test_failed_pfile_write_leaves_the_old_file_intact(booted_world, target_name):
+    pc = make_pc(name="Atomicsaver" + target_name[0])
+    pc.save(force=True)
+    folder = handler_pc.pfile_dir(pc.name)
+    path = os.path.join(folder, target_name)
+    with open(path) as fp:
+        before = fp.read()
+
+    pc.level += 1  # the next save writes different text
+    pc.pwd = "changed"
+    # Its own MonkeyPatch: the test's one also holds the conftest's
+    # PLAYER_DIR redirect, which must stay in place.
+    with pytest.MonkeyPatch.context() as mp:
+        _fail_mid_write(mp, target_name)
+        with pytest.raises(OSError):
+            pc.save(force=True)
+
+    with open(path) as fp:
+        assert fp.read() == before
+    json.loads(before)  # still a whole pfile
+    assert sorted(os.listdir(folder)) == sorted(
+        n for n in os.listdir(folder) if not n.endswith(".tmp")
+    )

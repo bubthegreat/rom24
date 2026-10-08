@@ -31,6 +31,7 @@ import os
 
 logger = logging.getLogger(__name__)
 
+from rom24 import atomic_file
 from rom24 import game_utils
 from rom24 import merc
 from rom24 import settings
@@ -118,15 +119,6 @@ def _board_path(type):
     return os.path.join(_board_dir(), filename)
 
 
-def _atomic_write(path, payload):
-    directory = os.path.dirname(path)
-    os.makedirs(directory, exist_ok=True)
-    tmp_path = path + ".tmp"
-    with open(tmp_path, "w") as fp:
-        json.dump(payload, fp, indent=2)
-    os.replace(tmp_path, path)
-
-
 def load_board(type):
     """Load one board's JSON file into `boards[type]`, pruning expired notes.
 
@@ -157,7 +149,7 @@ def load_notes():
 
 
 def save_board(type):
-    _atomic_write(_board_path(type), [n.to_dict() for n in boards[type]])
+    atomic_file.write_json(_board_path(type), [n.to_dict() for n in boards[type]])
 
 
 def append_note(note):

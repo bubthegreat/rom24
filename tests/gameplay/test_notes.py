@@ -15,7 +15,7 @@ import time
 import pytest
 
 from helpers import make_pc, run
-from rom24 import comm, merc, notes, settings
+from rom24 import atomic_file, comm, merc, notes, settings
 
 
 ROM_CLAN = "rom"
@@ -451,7 +451,7 @@ def test_game_loop_boot_prunes_a_400_day_old_note(booted_world, monkeypatch):
     now = int(time.time())
     old = notes.Note(notes.NOTE_NOTE, sender="X", date_stamp=now - 400 * 24 * 60 * 60, to_list="all", subject="old", text="t")
     fresh = notes.Note(notes.NOTE_NOTE, sender="X", date_stamp=now, to_list="all", subject="fresh", text="t")
-    notes._atomic_write(notes._board_path(notes.NOTE_NOTE), [old.to_dict(), fresh.to_dict()])
+    atomic_file.write_json(notes._board_path(notes.NOTE_NOTE), [old.to_dict(), fresh.to_dict()])
 
     # boot_db is not idempotent: stand in its note load, the step under
     # test. The loop itself never runs (done), and nothing writes outside

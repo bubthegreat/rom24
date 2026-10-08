@@ -9,6 +9,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+from rom24 import atomic_file
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import handler_game
@@ -884,8 +885,7 @@ class Pc(living.Living):
         stub["last_logout"] = self._last_logout
         stub["room"] = self._saved_room_vnum
         js = json.dumps(stub, default=instance.to_json, indent=4, sort_keys=True)
-        with open(filename, "w") as fp:
-            fp.write(js)
+        atomic_file.write_text(filename, js)
 
     @classmethod
     def load_stub(cls, player_name: str = None):
@@ -923,9 +923,8 @@ class Pc(living.Living):
         js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
         md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
         if self._md5 != md5:
+            atomic_file.write_text(filename, js)
             self._md5 = md5
-            with open(filename, "w") as fp:
-                fp.write(js)
 
         if self.inventory:
             for item_id in self.inventory[:]:

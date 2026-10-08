@@ -38,6 +38,7 @@ import os
 
 logger = logging.getLogger(__name__)
 
+from rom24 import atomic_file
 from rom24 import game_utils
 from rom24 import settings
 
@@ -71,16 +72,6 @@ def _bans_path():
     return os.path.join(settings.SYSTEM_DIR, "bans.json")
 
 
-def _atomic_write(path, payload):
-    directory = os.path.dirname(path)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    tmp_path = path + ".tmp"
-    with open(tmp_path, "w") as fp:
-        json.dump(payload, fp, indent=2)
-    os.replace(tmp_path, path)
-
-
 def load_bans():
     """Stock load_bans. Only permanent bans were ever written, so every
     ban this loads is permanent; temporary bans are lost at reboot
@@ -107,7 +98,7 @@ def save_bans():
         except OSError:
             pass
         return
-    _atomic_write(path, [b.to_dict() for b in permanent])
+    atomic_file.write_json(path, [b.to_dict() for b in permanent])
 
 
 def check_ban(site, ban_type):
