@@ -377,14 +377,17 @@ def test_changes_write_requires_creator_trust(booted_world):
 # ---------------------------------------------------------------------------
 
 
-def test_penalty_command_requires_angel_level(booted_world):
+def test_penalty_command_requires_angel_level(booted_world, monkeypatch):
     mortal = make_pc(name="Penaltymortal", level=10)
     angel = make_pc(name="Penaltyangel", level=merc.L7)
+    # Stock's plain refusal; the port's detailed one is a setting.
+    monkeypatch.setattr(settings, "DETAILED_INVALID_COMMANDS", False)
 
     out = run(mortal, "penalty Penaltymortal")
     # Below the command's own registered level: the interpreter itself
-    # refuses it before parse_note ever runs.
-    assert "Huh?" in out or "arcane gestures" in out
+    # refuses it before parse_note ever runs (stock interp.c: no command
+    # found, no social, send_to_char("Huh?\n\r")).
+    assert out == "Huh?\n"
 
     out = run(angel, "penalty to Penaltymortal")
     assert "Ok." in out
