@@ -2,53 +2,52 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-from rom24 import interp
 from rom24 import merc
 from rom24 import game_utils
+from rom24 import state_checks
 from rom24 import tables
 from rom24 import api
 
 __author__ = "venom"
 
-# int flag_lookup args( ( const char *name, const struct flag_type *flag_table) );
+# Stock reference: flags.c do_flag. Fields, in stock's exact lookup order,
+# each as (field name, victim attribute, flag table, npc_requirement):
+#   npc_requirement is True/False to require/forbid IS_NPC, or None for
+#   fields that apply to both mobs and PCs.
+_FIELDS = (
+    ("act", "act", lambda: tables.act_flags, True, "Use plr for PCs.\n"),
+    ("plr", "act", lambda: tables.plr_flags, False, "Use act for NPCs.\n"),
+    ("aff", "affected_by", lambda: tables.affect_flags, None, None),
+    ("immunity", "imm_flags", lambda: tables.imm_flags, None, None),
+    ("resist", "res_flags", lambda: tables.imm_flags, None, None),
+    ("vuln", "vuln_flags", lambda: tables.imm_flags, None, None),
+    ("form", "form", lambda: tables.form_flags, True, "Form can't be set on PCs.\n"),
+    ("parts", "parts", lambda: tables.part_flags, True, "Parts can't be set on PCs.\n"),
+    ("comm", "comm", lambda: tables.comm_flags, False, "Comm can't be set on NPCs.\n"),
+)
 
 
 def do_flags(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    fadd = None
-    frem = None
-    fequals = None
 
-    victim = None
-
-    f_argument, arg1 = game_utils.read_word(argument)
-    f_argument, arg2 = game_utils.read_word(f_argument)
-    f_argument, arg3 = game_utils.read_word(f_argument)
+    argument, arg1 = game_utils.read_word(argument)
+    argument, arg2 = game_utils.read_word(argument)
+    argument, arg3 = game_utils.read_word(argument)
 
     # The operator (+/-/=) is the first character of whatever is left after
-    # the mob/char, name and field words are pulled off, e.g. "+holylight".
+    # the mob/char, name and field words are pulled off, eg. "+holylight".
     # read_word() leaves the separating space on the front of what it hands
-    # back, so strip it before looking at the first character.
-    f_argument = f_argument.lstrip()
-    if f_argument.startswith("+"):
-        fadd = True
-        f_argument = f_argument[1:].lstrip()
-    elif f_argument.startswith("-"):
-        frem = True
-        f_argument = f_argument[1:].lstrip()
-    elif f_argument.startswith("="):
-        fequals = True
-        f_argument = f_argument[1:].lstrip()
+    # back, so strip it before looking at the first character. Both the
+    # attached form ("+holylight") and the stock spaced form ("+ holylight")
+    # are supported by only stripping the single operator character here,
+    # not a whole word.
+    argument = argument.lstrip()
+    op = argument[0] if argument else ""
+    if op in ("+", "-", "="):
+        argument = argument[1:].lstrip()
 
-    in_flags = set()
-
-    while f_argument:
-        f_argument, aflag = game_utils.read_word(f_argument)
-        if aflag:
-            in_flags.add(aflag)
-
-    if not argument:
+    if not arg1:
         ch.send("Syntax:\n")
         ch.send("  flag mob  <name> <field> <flags>\n")
         ch.send("  flag char <name> <field> <flags>\n")
@@ -66,237 +65,77 @@ def do_flags(ctx):
         ch.send("You need to specify a flag to set.\n")
         return
 
-    if not in_flags:
+    if not argument:
         ch.send("Which flags do you wish to change?\n")
         return
 
-    if arg1 in ("mob", "npc", "character", "char"):
+    if "mob".startswith(arg1) or "char".startswith(arg1):
         victim = ch.get_char_world(arg2)
         if not victim:
             ch.send("You can't find them.\n")
             return
     else:
-        ch.send("You cannot find them.")
         return
 
-    if arg3.startswith("act"):
-        if not victim.is_npc():
-            ch.send("Use plr for PCs.\n")
+    # Select a flag field. Stock checks str_prefix(arg3, "<field>"): the
+    # typed word must be a PREFIX of the field name (so "res" matches
+    # "resist", "imm" matches "immunity"), not the other way around.
+    selected = None
+    for name, attr, table_fn, npc_required, wrong_target_msg in _FIELDS:
+        if not name.startswith(arg3):
+            continue
+        if npc_required is True and not victim.is_npc():
+            ch.send(wrong_target_msg)
             return
-        for comp_flag in tables.act_flags.values():
-            if not in_flags:
-                ch.send("No flags to set.")
-                return
-            if not comp_flag.name in in_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
-                continue
-            else:
-                if fequals:
-                    for old_flag in victim.act.flags:
-                        victim.act.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.act.set_bit(comp_flag.bit)
-                elif frem:
-                    victim.act.rem_bit(comp_flag.bit)
-        ch.send(
-            "Act flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
-            )
-        )
-
-    if arg3.startswith("plr"):
-        if victim.is_npc():
-            ch.send("Use act for NPCs.\n")
+        if npc_required is False and victim.is_npc():
+            ch.send(wrong_target_msg)
             return
-        for comp_flag in list(in_flags):
-            if comp_flag not in tables.plr_flags:
-                ch.send("Flag %s does not exist" % comp_flag)
-                in_flags.discard(comp_flag)
-                continue
-            else:
-                if fequals:
-                    for old_flag in victim.affected:
-                        victim.act.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.act.set_bit(tables.plr_flags[comp_flag].bit)
-                elif frem:
-                    victim.act.rem_bit(tables.plr_flags[comp_flag].bit)
-        ch.send(
-            "Plr flags: {disp_flags}\n Have been set.".format(
-                disp_flags=", ".join(in_flags)
-            )
-        )
+        selected = (attr, table_fn())
+        break
 
-    if arg3.startswith("aff"):
-        for comp_flag in tables.affect_flags.values():
-            if not in_flags:
-                ch.send("No flags to set.")
-                return
-            if not comp_flag.name in in_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
-                continue
-            else:
-                if fequals:
-                    for old_flag in victim.affected_by.flags:
-                        victim.affected_by.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.affected_by.set_bit(comp_flag.bit)
-                elif frem:
-                    victim.affected_by.rem_bit(comp_flag.bit)
-        ch.send(
-            "Affect flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
-            )
-        )
+    if selected is None:
+        ch.send("That's not an acceptable flag.\n")
+        return
 
-    if arg3.startswith("vuln"):
-        for comp_flag in tables.imm_flags.values():
-            if not in_flags:
-                ch.send("No flags to set.")
-                return
-            if not comp_flag.name in in_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
-                continue
-            else:
-                if fequals:
-                    for old_flag in victim.vuln_flags.flags:
-                        victim.vuln_flags.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.vuln_flags.set_bit(comp_flag.bit)
-                elif frem:
-                    victim.vuln_flags.rem_bit(comp_flag.bit)
-        ch.send(
-            "Vuln flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
-            )
-        )
+    attr_name, flag_table = selected
 
-    if arg3.startswith("immunity"):
-        for comp_flag in tables.imm_flags.values():
-            if not in_flags:
-                ch.send("No flags to set.")
-                return
-            if not comp_flag.name in in_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
-                continue
-            else:
-                if fequals:
-                    for old_flag in victim.imm_flags.flags:
-                        victim.imm_flags.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.imm_flags.set_bit(comp_flag.bit)
-                elif frem:
-                    victim.imm_flags.rem_bit(comp_flag.bit)
-        ch.send(
-            "Immunity flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
-            )
-        )
+    flag_obj = getattr(victim, attr_name)
+    old = flag_obj.bits
+    victim.zone = None
 
-    if arg3.startswith("resist"):
-        for comp_flag in tables.imm_flags.values():
-            if not in_flags:
-                ch.send("No flags to set.")
-                return
-            if not comp_flag.name in in_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
-                continue
-            else:
-                if fequals:
-                    for old_flag in victim.res_flags.flags:
-                        victim.res_flags.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.res_flags.set_bit(comp_flag.bit)
-                elif frem:
-                    victim.res_flags.rem_bit(comp_flag.bit)
-        ch.send(
-            "Resist flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
-            )
-        )
+    new = old if op != "=" else 0
 
-    if arg3.startswith("form"):
-        if not victim.is_npc():
-            ch.send("Form can't be set on PCs.\n")
+    # Mark the words: each one must prefix-match a name in the chosen
+    # table (stock flag_lookup -> str_prefix(word, flag_name)).
+    marked = 0
+    remaining = argument
+    while remaining:
+        remaining, word = game_utils.read_word(remaining)
+        if not word:
+            break
+        entry = state_checks.prefix_lookup(flag_table, word)
+        if entry is None:
+            ch.send("That flag doesn't exist!\n")
             return
-        for comp_flag in tables.form_flags.values():
-            if not in_flags:
-                ch.send("No flags to set.")
-                return
-            if not comp_flag.name in in_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
-                continue
-            else:
-                if fequals:
-                    for old_flag in victim.form.flags:
-                        victim.form_flags.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.form_flags.set_bit(comp_flag.bit)
-                elif frem:
-                    victim.form_flags.rem_bit(comp_flag.bit)
-        ch.send(
-            "Form flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
-            )
-        )
+        marked |= entry.bit
 
-    if arg3.startswith("parts"):
-        if not victim.is_npc():
-            ch.send("Parts can't be set on PCs.\n")
-            return
-        for comp_flag in tables.part_flags.values():
-            if not in_flags:
-                ch.send("No flags to set.")
-                return
-            if not comp_flag.name in in_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
-                continue
-            else:
-                if fequals:
-                    for old_flag in victim.parts.flags:
-                        victim.parts.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.parts.set_bit(comp_flag.bit)
-                elif frem:
-                    victim.parts.rem_bit(comp_flag.bit)
-        ch.send(
-            "Parts flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
-            )
-        )
+    for entry in flag_table.values():
+        if not entry.settable and (old & entry.bit):
+            new |= entry.bit
+            continue
 
-    if arg3.startswith("comm"):
-        if victim.is_npc():
-            ch.send("Comm can't be set on NPCs.\n")
-            return
-        for comp_flag in tables.comm_flags.values():
-            if not in_flags:
-                ch.send("No flags to set.")
-                return
-            if not comp_flag.name in in_flags:
-                ch.send("Flag %s does not exist" % comp_flag.name)
-                in_flags.discard(comp_flag.name)
-                continue
+        if marked & entry.bit:
+            if op in ("=", "+"):
+                new |= entry.bit
+            elif op == "-":
+                new &= ~entry.bit
             else:
-                if fequals:
-                    for old_flag in victim.comm.flags:
-                        victim.comm.rem_bit(old_flag.bit)
-                if fadd or fequals:
-                    victim.comm.set_bit(comp_flag.bit)
-                elif frem:
-                    victim.comm.rem_bit(comp_flag.bit)
-        ch.send(
-            "Comm flags: {disp_flags}\n Have been set.".format(
-                disp_flags=(item for item in in_flags)
-            )
-        )
+                if new & entry.bit:
+                    new &= ~entry.bit
+                else:
+                    new |= entry.bit
+
+    flag_obj.bits = new
 
 
 api.register("flag", do_flags, pos=merc.POS_DEAD, level=merc.L4, log=merc.LOG_ALWAYS, show=1)

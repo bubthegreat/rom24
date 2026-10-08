@@ -189,7 +189,14 @@ def test_get_furniture_guard_blocks_only_the_occupied_item(booted_world):
 def test_flag_plr_sets_and_removes(booted_world):
     """do_flags: registered at POS_RESTING/LOG_NORMAL (stock is
     POS_DEAD/LOG_ALWAYS); the plr branch's double-negative existence check
-    meant every known flag was reported as nonexistent."""
+    meant every known flag was reported as nonexistent.
+
+    PLR_HOLYLIGHT is settable=FALSE in stock's plr_flags table (tables.c).
+    do_flag's non-settable-preserve rule (flags.c do_flag: a flag whose
+    table entry has settable==FALSE, once already set, is force-kept and
+    the requested operation is skipped for it) makes it a one-way sticky
+    flag: "+holylight" can add it, but "-holylight" cannot remove it
+    afterwards. That is stock behavior (Task 5), not a bug."""
     target = make_pc(name="Flaggable")
     wizard = make_pc(name="Flagwizard", level=merc.L4)
 
@@ -201,7 +208,7 @@ def test_flag_plr_sets_and_removes(booted_world):
     assert target.act.is_set(merc.PLR_HOLYLIGHT)
 
     run(wizard, "flag char flaggable plr -holylight")
-    assert not target.act.is_set(merc.PLR_HOLYLIGHT)
+    assert target.act.is_set(merc.PLR_HOLYLIGHT)  # sticky: settable=FALSE
 
 
 def test_flag_plr_sets_and_removes_spaced_operator(booted_world):
@@ -209,15 +216,20 @@ def test_flag_plr_sets_and_removes_spaced_operator(booted_world):
     SEPARATE token ("flag char <pc> plr + holylight"); an attached
     "+holylight" is a no-op in stock (one_argument reads it as a single
     throwaway word). The port additionally supports the attached form as a
-    harmless immortal superset, but the stock spaced form must also work."""
+    harmless immortal superset, but the stock spaced form must also work.
+
+    Uses "permit", the one plr_flags entry with settable=TRUE in stock's
+    table (tables.c), since (see test_flag_plr_sets_and_removes) most plr
+    flags -- including holylight -- are one-way sticky and cannot be
+    removed via `flag` once set."""
     target = make_pc(name="Flaggable2")
     wizard = make_pc(name="Flagwizard2", level=merc.L4)
 
-    run(wizard, "flag char flaggable2 plr + holylight")
-    assert target.act.is_set(merc.PLR_HOLYLIGHT)
+    run(wizard, "flag char flaggable2 plr + permit")
+    assert target.act.is_set(merc.PLR_PERMIT)
 
-    run(wizard, "flag char flaggable2 plr - holylight")
-    assert not target.act.is_set(merc.PLR_HOLYLIGHT)
+    run(wizard, "flag char flaggable2 plr - permit")
+    assert not target.act.is_set(merc.PLR_PERMIT)
 
 
 def test_new_pc_condition_not_drunk_or_starving(booted_world):
