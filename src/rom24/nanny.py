@@ -157,6 +157,12 @@ def con_confirm_new_name(self):
         self.set_connected(con_get_new_password)
     elif argument == "n":
         ch_dummy.send("Ok, what IS it, then? ")
+        # Stock: free_char(d->character); d->character = NULL. The new Pc
+        # con_get_name made is already registered, so unregister it too.
+        if getattr(ch_dummy, "instance_id", None) in instance.characters:
+            comm._free_unplaced_character(ch_dummy)
+        ch_dummy.desc = None
+        self.character = None
         self.set_connected(con_get_name)
     else:
         ch_dummy.send("Please type Yes or No? ")
@@ -194,12 +200,11 @@ def con_confirm_new_password(self):
         ch_dummy.desc.password_mode_on()
         self.set_connected(con_get_new_password)
         return
-    ch = handler_pc.Pc(ch_dummy.name)
-    ch.pwd = ch_dummy.pwd
-    del ch_dummy
-    ch.desc = self
-    ch.send = self.send
-    self.character = ch
+    # Stock keeps using the one character load_char_obj made in
+    # CON_GET_NAME (here save.legacy_load_char_obj, which already bound it
+    # to this descriptor). Building a second Pc left the first registered,
+    # with this live descriptor as its desc.
+    ch = ch_dummy
     ch.desc.password_mode_off()
     ch.send("The following races are available:\n  ")
     for race in const.pc_race_table:
