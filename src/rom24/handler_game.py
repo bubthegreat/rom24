@@ -293,15 +293,18 @@ def substitute_alias(d, argument):
         or low.startswith("una")
         or low.startswith("prefix")
     ):
-        ch.interpret(argument)
+        # Stock: interpret(d->character,argument) -- always the ACTIVE
+        # body, not `ch` (which is the original while switched). `ch` is
+        # only for alias lookup/ownership and the messages above.
+        d.character.interpret(argument)
         return
     remains, sub = game_utils.read_word(argument)
     if sub not in ch.alias:
-        ch.interpret(argument)
+        d.character.interpret(argument)
         return
     buf = "%s %s" % (ch.alias[sub], remains)
     # Stock: if (strlen(buf) > MAX_INPUT_LENGTH - 1) { warn; truncate }
     if len(buf) > merc.MAX_INPUT_LENGTH - 1:
         ch.send("Alias substitution too long. Truncated.\r\n")
         buf = buf[: merc.MAX_INPUT_LENGTH - 1]
-    ch.interpret(buf)
+    d.character.interpret(buf)

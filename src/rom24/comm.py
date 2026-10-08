@@ -135,6 +135,14 @@ def is_connected(self, state):
 
 
 def process_output(self):
+    # Stock uses TWO different characters here: ch = d->character for the
+    # battle prompt and bust_a_prompt (the body actually fighting, with the
+    # live desc bust_a_prompt needs for send_ga()); ch = d->original ?
+    # d->original : d->character only for the surrounding comm settings
+    # (COMPACT/PROMPT). The port used CH(self) (the original, while
+    # switched) everywhere, so bust_a_prompt(ch) crashed on
+    # ch.desc.send_ga() -- the original has no desc while switched.
+    body = self.character
     ch = handler_ch.CH(self)
     # A broken prompt reaches only this player; their queued output still goes out.
     with boundary.guard("output", ch=ch, trips=False):
@@ -144,11 +152,11 @@ def process_output(self):
         # "[H" would turn into the cursor-home code.
         if _paging(self) and self.send_buffer:
             self.send("[[Hit Return to continue]]\n")
-        elif ch and self.is_connected(nanny.con_playing) and self.send_buffer:
+        elif body and self.is_connected(nanny.con_playing) and self.send_buffer:
             # /* battle prompt */
-            if ch.fighting:
-                victim = ch.fighting
-                if victim and ch.can_see(victim):
+            if body.fighting:
+                victim = body.fighting
+                if victim and body.can_see(victim):
                     if victim.max_hit > 0:
                         percent = victim.hit * 100 / victim.max_hit
                     else:
@@ -169,12 +177,13 @@ def process_output(self):
                         wound = "is in awful condition."
                     else:
                         wound = "is bleeding to death."
-                    wound = "%s %s \n" % (state_checks.PERS(victim, ch), wound)
+                    wound = "%s %s \n" % (state_checks.PERS(victim, body), wound)
                     wound = wound.capitalize()
-                    ch.send(wound)
+                    body.send(wound)
             if not ch.comm.is_set(merc.COMM_COMPACT):
                 self.send("\n")
-            bust_a_prompt(ch)
+            if ch.comm.is_set(merc.COMM_PROMPT):
+                bust_a_prompt(body)
     self.miniboa_send()
 
 
@@ -521,7 +530,12 @@ def bust_a_prompt(ch):
     prompt = game_utils.mass_replace(prompt, replace)
 
     ch.send(prompt)
-    if ch.prefix:
+    # Stock: every CHAR_DATA has a prefix field (NULL unless set). `ch` can
+    # now be a switched-into mob (process_output passes d->character), and
+    # Npc never gets a `.prefix` attribute at all (only Pc.__init__ sets
+    # one) -- do_switch doesn't copy it over the way it does prompt/comm/
+    # lines, since stock's prefix lives on pcdata, not the shared struct.
+    if getattr(ch, "prefix", None):
         ch.send(ch.prefix)
 
     ch.desc.send_ga()

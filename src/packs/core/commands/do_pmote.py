@@ -6,8 +6,61 @@ from rom24 import api
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import interp
-from rom24 import game_utils
 from rom24 import instance
+
+
+def _pmote_splice(argument, name):
+    """Stock act_comm.c do_pmote's character-by-character splice.
+
+    Finds the first occurrence of `name` in `argument` and replaces it with
+    "you"; a following "'s" becomes "r" (apostrophe) plus a dropped "s" --
+    "Bob's" -> "your". Ported literally, stock quirks included: it matches
+    `name` as a bare substring with no word-boundary check, so a name that
+    is a prefix of a longer word (e.g. "Bob" inside "Bobby") still gets
+    spliced mid-word. Returns None if `name` does not occur in `argument`
+    at all (the caller falls back to the plain, unspliced act()).
+    """
+    idx = argument.find(name)
+    if idx == -1:
+        return None
+    name_len = len(name)
+    temp = argument[:idx]
+    last = ""
+    matches = 0
+    name_ptr = 0
+    i = idx
+    n = len(argument)
+    while i < n:
+        letter = argument[i]
+        if letter == "'" and matches == name_len:
+            temp += "r"
+            i += 1
+            continue
+        if letter == "s" and matches == name_len:
+            matches = 0
+            i += 1
+            continue
+        if matches == name_len:
+            matches = 0
+        if letter == name[name_ptr]:
+            matches += 1
+            name_ptr += 1
+            if matches == name_len:
+                temp += "you"
+                last = ""
+                name_ptr = 0
+                i += 1
+                continue
+            last += letter
+            i += 1
+            continue
+        matches = 0
+        temp += last
+        temp += letter
+        last = ""
+        name_ptr = 0
+        i += 1
+    return temp
 
 
 def do_pmote(ctx):
@@ -24,13 +77,10 @@ def do_pmote(ctx):
         vch = instance.characters[vch_id]
         if vch.desc is None or vch == ch:
             continue
-        if vch.name not in argument:
+        temp = _pmote_splice(argument, vch.name)
+        if temp is None:
             handler_game.act("$N $t", vch, argument, ch, merc.TO_CHAR)
             continue
-        # mass_replace(pstr, pdict): the string comes first, the
-        # substitution map second -- these were swapped, so pdict.items()
-        # ran on `argument` (a str) and crashed with AttributeError.
-        temp = game_utils.mass_replace(argument, {vch.name: " you "})
         handler_game.act("$N $t", vch, temp, ch, merc.TO_CHAR)
     return
 

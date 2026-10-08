@@ -386,6 +386,62 @@ def test_sockets_prints_descriptor_number_matching_disconnect(
     assert discord.drain() == []
 
 
+# --- Fix round 2, item 1: do_sockets visibility + d.original name ----------
+
+
+def test_sockets_hides_invisible_connection_even_when_original_name_matches(
+    booted_world, discord, monkeypatch
+):
+    """Visibility must gate the WHOLE entry, including the d.original
+    name-match branch -- stock is one chain, `A and B and (C or D or E)`,
+    not `(A and B and C) or E`, which would let a name match on the
+    switched-from original bypass the can_see check on the active body."""
+    # Needs enough trust to run `sockets` (level L4) at all, but still
+    # lower trust than the wizinvis target below.
+    viewer = make_pc(name="SocketsMortalViewer", level=merc.L4)
+    original = make_pc(name="SocketsSwitchedOriginal", level=merc.MAX_LEVEL)
+    mob = spawn_mob(3068, original.in_room, level=10)
+    try:
+        # The active body (the mob, while switched) is wizinvis to a
+        # mortal -- same mechanism do_invis uses (Living.can_see checks
+        # self.trust < victim.invis_level).
+        mob.invis_level = merc.MAX_LEVEL
+
+        d = _SocketedDesc(mob, 11)
+        d.original = original
+        monkeypatch.setattr(merc, "descriptor_list", [d])
+
+        out = run(viewer, "sockets SocketsSwitchedOriginal")
+
+        assert "SocketsSwitchedOriginal" not in out, out
+        assert "No one by that name is connected." in out, out
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
+
+
+def test_sockets_switched_connection_shows_original_name(
+    booted_world, discord, monkeypatch
+):
+    """Stock act_wiz.c do_sockets: d->original ? d->original->name :
+    d->character->name -- a switched connection lists the ORIGINAL's name,
+    not the mob's."""
+    viewer = make_pc(name="SocketsLister2", level=merc.MAX_LEVEL)
+    original = make_pc(name="SocketsOriginalName", level=merc.MAX_LEVEL)
+    mob = spawn_mob(3068, original.in_room, level=10)
+    try:
+        d = _SocketedDesc(mob, 12)
+        d.original = original
+        monkeypatch.setattr(merc, "descriptor_list", [d])
+
+        out = run(viewer, "sockets")
+
+        assert "SocketsOriginalName@1.2.3.4" in out, out
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
+
+
 # --- Item 11: wiznet prefix flag --------------------------------------------
 
 
@@ -467,6 +523,50 @@ def test_pmote_does_not_crash_when_name_appears_in_text(booted_world, discord):
 
     run(pc, "pmote waves at PmoteViewer")
 
+    assert discord.drain() == []
+
+
+# --- Fix round 2, item 2: do_pmote must port stock's splice exactly -------
+
+
+def test_pmote_splices_name_to_you(booted_world, discord):
+    """Stock act_comm.c do_pmote: the viewer's own name in the text becomes
+    "you", with no extra whitespace."""
+    pc = make_pc(name="PmoteSplicer", level=10, room_vnum=3001)
+    viewer = make_pc(name="Bob", level=10, room_vnum=3001)
+
+    run(pc, "pmote pokes Bob")
+
+    out = "".join(viewer.captured)
+    assert "PmoteSplicer pokes you" in out, out
+    assert "Bob" not in out, out
+    assert discord.drain() == []
+
+
+def test_pmote_apostrophe_s_becomes_your(booted_world, discord):
+    """Stock's splice turns a name followed by "'s" into "your" (the
+    apostrophe becomes "r", and the trailing "s" is dropped)."""
+    pc = make_pc(name="PmoteSplicer2", level=10, room_vnum=3001)
+    viewer = make_pc(name="Carol", level=10, room_vnum=3001)
+
+    run(pc, "pmote pokes Carol's hat")
+
+    out = "".join(viewer.captured)
+    assert "PmoteSplicer2 pokes your hat" in out, out
+    assert "Carol" not in out, out
+    assert discord.drain() == []
+
+
+def test_pmote_plain_act_when_name_not_present(booted_world, discord):
+    """When the viewer's name is nowhere in the text, stock sends the
+    unspliced argument verbatim (plain act, no "you" substitution)."""
+    pc = make_pc(name="PmoteSplicer3", level=10, room_vnum=3001)
+    viewer = make_pc(name="Dave", level=10, room_vnum=3001)
+
+    run(pc, "pmote waves happily")
+
+    out = "".join(viewer.captured)
+    assert "PmoteSplicer3 waves happily" in out, out
     assert discord.drain() == []
 
 

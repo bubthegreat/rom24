@@ -325,7 +325,15 @@ def test_link_drop_mid_page_leaves_no_paging_after_reconnect(booted_world, add_h
 
 def test_switched_immortal_pages_through_the_descriptor(booted_world, add_help, discord):
     """Stock do_switch copies ch->lines to the mob, and show_string reads
-    d->character->lines."""
+    d->character->lines.
+
+    Task 16 fix round 2: substitute_alias now dispatches as d->character
+    (the active body), not the original, and process_output's prompt uses
+    d->character too (bust_a_prompt no longer crashes on the original's
+    missing desc). The whole exchange now drives the real input path
+    (comm.process_input -> nanny.con_playing -> substitute_alias), not
+    direct .interpret() calls.
+    """
     add_help("PAGERLONG", LONG_TEXT)
     imm = make_pc(name="Pagerswitch", level=merc.MAX_LEVEL)
     mob = spawn_mob(3068, imm.in_room, level=10)
@@ -333,24 +341,22 @@ def test_switched_immortal_pages_through_the_descriptor(booted_world, add_help, 
     try:
         d = _connect(imm)
         _type(d, "scroll 10")
-        # Commands go straight to interpret here, the way stock's
-        # substitute_alias runs them (interpret(d->character, ...)). The
-        # port's input path runs them as the original body instead, and its
-        # normal prompt raises for a switched character; both are reported
-        # as other bugs. The pager input below does use the real path.
-        imm.interpret("switch pagerswitchmob")
+
+        _type(d, "switch pagerswitchmob")
         assert d.character is mob
         assert mob.lines == 8
         d.send_buffer = ""
 
-        mob.interpret("help pagerlong")
+        out = _type(d, "help pagerlong")
 
-        assert _flush(d) == _lines(1, 8) + CONTINUE
+        assert out == _lines(1, 8) + CONTINUE, out
         assert _type(d, "") == _lines(9, 16) + CONTINUE
         assert _type(d, "q") == ""
         assert d.showstr_point is None
-        mob.interpret("return")
+
+        _type(d, "return")
         assert d.character is imm
+
         assert discord.drain() == []
     finally:
         _gone(mob)

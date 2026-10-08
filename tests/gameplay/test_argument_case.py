@@ -10,7 +10,14 @@ import hashlib
 import random
 
 from helpers import make_pc, spawn_item, spawn_mob, run
-from rom24 import game_utils, handler_game, merc, settings
+from rom24 import game_utils, handler_game, instance, merc, settings
+
+
+def _gone(ch):
+    """Extract a spawned mob so it doesn't leak into a shared room for the
+    rest of the (session-scoped) booted_world."""
+    if ch.instance_id in instance.characters:
+        ch.extract(True)
 
 
 def test_read_word_lowercases_only_the_word():
@@ -74,12 +81,15 @@ def test_cast_quoted_mixed_case_spell_resolves(booted_world, monkeypatch, discor
     pc.learned["magic missile"] = 100
     pc.mana = 100
     mob = spawn_mob(3068, pc.in_room, level=50)
-    out = run(pc, "cast 'Magic Missile' Cityguard")
-    assert "don't know any spells" not in out.lower(), out
-    assert "aren't here" not in out.lower(), out
-    assert pc.mana < 100, "the spell was not cast: %r" % out
-    assert pc.fighting is mob or mob.fighting is pc, out
-    assert discord.drain() == []
+    try:
+        out = run(pc, "cast 'Magic Missile' Cityguard")
+        assert "don't know any spells" not in out.lower(), out
+        assert "aren't here" not in out.lower(), out
+        assert pc.mana < 100, "the spell was not cast: %r" % out
+        assert pc.fighting is mob or mob.fighting is pc, out
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
 
 
 def test_uppercase_command_word_resolves(booted_world, discord):
@@ -122,13 +132,16 @@ def test_train_uppercase_stat(booted_world, discord):
 
     pc = make_pc(name="CaseTrainee", room_vnum=3001)
     trainer = spawn_mob(3068, pc.in_room)
-    trainer.act.set_bit(merc.ACT_TRAIN)
-    pc.train = 1
-    pc.perm_stat[merc.STAT_STR] = 13
-    out = run(pc, "train STR")
-    assert "Your strength increases!" in out, out
-    assert pc.perm_stat[merc.STAT_STR] == 14
-    assert discord.drain() == []
+    try:
+        trainer.act.set_bit(merc.ACT_TRAIN)
+        pc.train = 1
+        pc.perm_stat[merc.STAT_STR] = 13
+        out = run(pc, "train STR")
+        assert "Your strength increases!" in out, out
+        assert pc.perm_stat[merc.STAT_STR] == 14
+        assert discord.drain() == []
+    finally:
+        _gone(trainer)
 
 
 def test_practice_mixed_case_skill(booted_world, discord):
@@ -136,13 +149,16 @@ def test_practice_mixed_case_skill(booted_world, discord):
 
     pc = make_pc(name="CasePracticer", room_vnum=3001)
     teacher = spawn_mob(3068, pc.in_room)
-    teacher.act.set_bit(merc.ACT_PRACTICE)
-    pc.practice = 1
-    pc.learned["dagger"] = 1
-    out = run(pc, "practice Dagger")
-    assert "You practice dagger." in out, out
-    assert pc.learned["dagger"] > 1
-    assert discord.drain() == []
+    try:
+        teacher.act.set_bit(merc.ACT_PRACTICE)
+        pc.practice = 1
+        pc.learned["dagger"] = 1
+        out = run(pc, "practice Dagger")
+        assert "You practice dagger." in out, out
+        assert pc.learned["dagger"] > 1
+        assert discord.drain() == []
+    finally:
+        _gone(teacher)
 
 
 def test_exits_uppercase_auto(booted_world, discord):
@@ -166,10 +182,13 @@ def test_mwhere_mixed_case_name(booted_world, discord):
     from rom24 import merc
 
     imm = make_pc(name="CaseMwherer", level=merc.MAX_LEVEL, room_vnum=3001)
-    spawn_mob(3068, imm.in_room)
-    out = run(imm, "mwhere Cityguard")
-    assert "You didn't find any" not in out, out
-    assert discord.drain() == []
+    mob = spawn_mob(3068, imm.in_room)
+    try:
+        out = run(imm, "mwhere Cityguard")
+        assert "You didn't find any" not in out, out
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
 
 
 def test_outfit_equips_banner_vest_weapon_and_shield(booted_world, discord):
