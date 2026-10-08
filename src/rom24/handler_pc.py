@@ -107,6 +107,14 @@ class Pc(living.Living):
                     self.act = bit.Bit(flags=[tables.act_flags, tables.plr_flags])
                 if self.comm is None:
                     self.comm = bit.Bit(flags=tables.comm_flags)
+                # Stock save.c load_char_obj's "initialize race" block re-ORs
+                # the race's base affects into affected_by on every load:
+                # ch->affected_by = ch->affected_by|race_table[ch->race].aff.
+                # A pfile saved without those bits (eg. written before a
+                # race's aff bits existed, or before this fix) must pick
+                # them up on the next load; an OR is idempotent, so this is
+                # a no-op for a pfile that already has them.
+                self.affected_by.set_bit(self.race.aff)
                 # Stock never persists master/leader, and saves pets through
                 # a separate fwrite_pet block (not yet ported - Wave 2). The
                 # ids we do persist are stale the moment this player logs
