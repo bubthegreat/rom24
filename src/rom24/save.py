@@ -5,6 +5,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+from rom24 import const
 from rom24 import object_creator
 from rom24 import instance
 from rom24.merc import *
@@ -24,6 +25,10 @@ def legacy_load_char_obj(d, name):
     # ch = handler_ch.CHAR_DATA()
     # ch.pcdata = handler_ch.PC_DATA()
     ch = handler_pc.Pc(name)
+    # Stock's new character is a human (load_char_obj) of class 0, the mage
+    # (new_char zeroes it). CON_GET_NEW_RACE / CON_GET_NEW_CLASS replace
+    # both; a blank character that enters without them keeps these.
+    ch.guild = const.guild_table["mage"]
     found = False
     pfile = os.path.join(settings.LEGACY_PLAYER_DIR, name + ".json")
     if os.path.isfile(pfile):

@@ -255,7 +255,10 @@ def init_descriptor(d):
     # Gain control over process output without messing with miniboa.
     d.miniboa_send = d.socket_send
     d.socket_send = MethodType(process_output, d)
-    merc.descriptor_list.append(d)
+    # Stock new_descriptor: dnew->next = descriptor_list; descriptor_list =
+    # dnew. Every walk of the list (input, output, reboot's saves, who, ...)
+    # goes newest first.
+    merc.descriptor_list.insert(0, d)
     d.request_terminal_type()
     d.request_naws()
 

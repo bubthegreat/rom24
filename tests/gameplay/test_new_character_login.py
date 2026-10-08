@@ -704,15 +704,18 @@ def test_text_typed_at_the_motd_is_not_run_as_a_command(new_login, discord):
     d = new_login
     try:
         _create_to(d, "Nlmotdsay", "con_read_motd")
-        out = _type(d, "say hello from the motd")
+        start = len(d.sock.sent)
+        _type(d, "say hello from the motd")
         assert d.is_connected(nanny.con_playing)
 
         for _ in range(3):  # later passes of the game loop, no new input
             comm.process_input()
-            out += b"".join(d.sock.sent).decode("cp1252")
+            d.socket_send()  # the output pass: what a line printed goes out
 
+        out = b"".join(d.sock.sent[start:]).decode("cp1252")
         assert not d.cmd_ready
         assert "hello from the motd" not in out
+        assert "You say" not in out
         assert discord.drain() == []
     finally:
         _gone(d.character)
@@ -1060,3 +1063,150 @@ def test_one_wrong_password_closes_the_connection(new_login, discord):
     assert _closed(d)
     assert _held("Nlwrongpw") == []
     assert discord.drain() == []
+
+
+# --- Task 20 fix round 2. -----------------------------------------------------
+#
+# Stock CON_GET_OLD_PASSWORD, once check_playing and check_reconnect find
+# nobody, enters the game with d->character: the character load_char_obj
+# made at CON_GET_NAME. For a name with no pfile that is a blank new one
+# (check_reconnect(FALSE) gave it the password). The port loads the pfile
+# only after the password, so a name whose character left the game unsaved
+# between the name and the password has no pfile to load.
+
+
+def _purge(name):
+    """An immortal purges `name` from the game. Stock do_purge saves a
+    player only above level 1, so a new character leaves no pfile."""
+    from helpers import make_pc, run
+
+    imm = make_pc(name="Nlpurger", level=merc.MAX_LEVEL)
+    imm.trust = merc.MAX_LEVEL
+    try:
+        run(imm, "purge %s" % name)
+    finally:
+        _gone(imm)
+
+
+def test_password_after_an_unsaved_character_left_enters_with_the_blank_one(
+    new_login, discord
+):
+    d1 = new_login
+    d2 = None
+    try:
+        gone = _enter_game(d1, "Nlpurged")
+        d2 = _connect()
+        _type(d2, "Nlpurged")
+        assert d2.is_connected(nanny.con_get_old_password)
+        blank = d2.character
+        assert isinstance(blank, handler_pc.Pc) and blank is not gone
+
+        _purge("Nlpurged")
+        assert _closed(d1) and _pfiles("Nlpurged") == {}
+
+        _type(d2, "secret1")
+        assert d2.is_connected(nanny.con_read_motd)
+        assert d2.character is blank
+        _type(d2, "")
+
+        assert d2.is_connected(nanny.con_playing)
+        assert d2.character is blank
+        assert blank.level == 1  # CON_READ_MOTD's level 0 block ran
+        assert _registered("Nlpurged") == ([blank], [blank.instance_id])
+        assert _held("Nlpurged") == [blank]
+        assert discord.drain() == []
+    finally:
+        if d2 is not None:
+            _gone(d2.character)
+            comm.close_socket(d2)
+
+
+def test_password_after_the_pfile_vanished_goes_back_to_the_name_prompt(
+    new_login, discord
+):
+    d = new_login
+    _create_and_quit(d, "Nlvanished")
+    d = _connect()
+    _type(d, "Nlvanished")
+    assert isinstance(d.character, nanny.CharDummy)
+    os.remove(os.path.join(_pfile_dir("Nlvanished"), "player.json"))
+
+    out = _type(d, "secret1")
+
+    assert "Reconnect attempt failed." in out
+    assert out.rstrip().endswith("Name:")
+    assert d.active and d.is_connected(nanny.con_get_name)
+    assert d.character is None
+    assert _held("Nlvanished") == []
+    assert discord.drain() == []
+    comm.close_socket(d)
+
+
+# Stock new_descriptor puts each new connection at the FRONT of
+# descriptor_list (comm.c: dnew->next = descriptor_list; descriptor_list =
+# dnew), so every walk of it - input, output, reboot's saves, who, ... -
+# goes newest first.
+
+
+def test_a_new_connection_goes_to_the_front_of_the_descriptor_list(new_login):
+    d1 = new_login
+    d2 = _connect()
+    d3 = _connect()
+    try:
+        assert merc.descriptor_list == [d3, d2, d1]
+    finally:
+        for d in (d1, d2, d3):
+            comm.close_socket(d)
+
+
+def test_reboot_keeps_the_real_character_over_a_blank_one_at_its_password(
+    new_login, monkeypatch, discord
+):
+    """A blank character waits at the password prompt for an unsaved name.
+    Reboot saves both under that one name; the real one, on the older
+    connection, is saved last, so its pfile is the one that stays."""
+    from helpers import make_pc, run
+
+    monkeypatch.setattr(comm, "done", comm.done)
+    monkeypatch.setattr(comm, "shutdown_reason", comm.shutdown_reason)
+    d1 = new_login
+    real = _enter_game(d1, "Nlkeeper", race="dwarf", guild="warrior", weapon="axe")
+    d2 = _connect()
+    _type(d2, "Nlkeeper")
+    assert d2.is_connected(nanny.con_get_old_password)
+    assert d2.character is not real
+    imm = make_pc(name="Nlrebooter", level=merc.MAX_LEVEL)
+    imm.trust = merc.MAX_LEVEL
+    try:
+        run(imm, "reboot")
+
+        path = os.path.join(_pfile_dir("Nlkeeper"), "player.json")
+        with open(path) as fp:
+            saved = json.load(fp)["__class__/rom24.handler_pc.Pc"]
+        assert saved["instance_id"] == real.instance_id
+        assert saved["level"] == 1
+        assert (saved["_race"], saved["_guild"]) == ("dwarf", "warrior")
+        assert discord.drain() == []
+    finally:
+        _gone(real)
+        _gone(imm)
+
+
+def test_who_lists_the_newest_connection_first(new_login, discord):
+    """Stock do_who walks descriptor_list, so it lists newest first."""
+    d1 = new_login
+    d2 = _connect()
+    first = second = None
+    try:
+        first = _enter_game(d1, "Nlwhoolder")
+        second = _enter_game(d2, "Nlwhonewer")
+
+        out = _play(d1, "who")
+
+        listed = [line.split("] ")[1].split()[0] for line in out.splitlines()
+                  if line.startswith("[")]
+        assert listed == ["Nlwhonewer", "Nlwhoolder"]
+        assert discord.drain() == []
+    finally:
+        _gone(first)
+        _gone(second)

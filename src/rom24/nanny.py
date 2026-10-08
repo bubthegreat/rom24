@@ -149,7 +149,7 @@ def con_get_name(self):
 
     if found:
         ch_dummy.send("Password: ")
-        ch_dummy.desc.password_mode_on()
+        self.password_mode_on()
         self.set_connected(con_get_old_password)
         return
     else:
@@ -494,13 +494,27 @@ def _password_accepted(self, ch_dummy):
 
     if comm.check_reconnect(self, ch_dummy.name, True):
         return
+    # Stock enters with the character load_char_obj made at CON_GET_NAME.
+    # The port reads the pfile only now.
     ch = handler_pc.Pc.load(ch_dummy.name)
-    # Stock keeps the character load_char_obj made at CON_GET_NAME. The
-    # port loads the pfile only now: free what CON_GET_NAME made instead (a
-    # CharDummy, or the blank Pc of a character that had no pfile yet).
-    comm._free_unplaced_character(ch_dummy)
+    if ch is not None:
+        # Free what CON_GET_NAME made instead: a CharDummy, or the blank Pc
+        # of a name whose character had no pfile yet.
+        comm._free_unplaced_character(ch_dummy)
+        ch.remove_from_char_list()  # until CON_READ_MOTD, as for a new character
+    elif isinstance(ch_dummy, handler_pc.Pc):
+        # No pfile: the in-game character this name matched left unsaved
+        # (eg. purged at level 1). Stock enters with the blank character
+        # CON_GET_NAME made; it is already off the char list.
+        ch = ch_dummy
+    else:
+        # The pfile behind the login stub is gone: nothing to enter with.
+        self.send("Reconnect attempt failed.\nName: ")
+        comm._free_unplaced_character(ch_dummy)
+        self.character = None
+        self.set_connected(con_get_name)
+        return
     del ch_dummy
-    ch.remove_from_char_list()  # until CON_READ_MOTD, as for a new character
     ch.send = self.send
     ch.desc = self
     self.character = ch
@@ -585,7 +599,9 @@ def con_read_motd(self):
         ch.move = ch.max_move
         ch.train = 3
         ch.practice = 5
-        buf = "the %s" % const.title_table[ch.guild.name][ch.level][ch.sex - 1]
+        buf = "the %s" % const.title_table[ch.guild.name][ch.level][
+            1 if ch.sex == merc.SEX_FEMALE else 0
+        ]
         ch.title = buf
         # ch.prompt = "<%hhp %mm %vmv> "
         # Stock do_outfit("") takes the weapon the character knows best:
