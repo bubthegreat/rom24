@@ -389,12 +389,16 @@ def show_char_to_char_1(victim, ch):
         buf += " is bleeding to death.\n"
     buf = buf.capitalize()
     ch.send(buf)
-    handler_game.act("$N is using:", ch, None, victim, merc.TO_CHAR)
+    found = False
     for location, instance_id in victim.equipped.items():
         if not instance_id:
             continue
         item = instance.items[instance_id]
         if item and ch.can_see_item(item):
+            if not found:
+                ch.send("\n")
+                handler_game.act("$N is using:", ch, None, victim, merc.TO_CHAR)
+                found = True
             ch.send(merc.eq_slot_strings[location])
             ch.send(handler_item.format_item_to_char(item, ch, True) + "\n")
     if (

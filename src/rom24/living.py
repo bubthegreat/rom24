@@ -1054,8 +1054,6 @@ class Living(
         #         logger.exception("Encountered an exception trying to get the item from the environment.")
         #         return
 
-        if self.zapped_by(item):
-            return False
         if should_replace:
             if not self.unequip(loc):
                 return False
@@ -1067,17 +1065,20 @@ class Living(
                 if wverbose:
                     self.send("Your hands are tied up with your weapon!\n")
                 return False
-        if self.is_npc() or loc != "main_hand":
-            return True
-        if item.get_weight() > (const.str_app[self.stat(merc.STAT_STR)].wield * 10):
-            if wverbose:
-                self.send("That weapon is too heavy for you to wield.\n")
-            return False
-        # Stock wear_obj: a PC below SIZE_LARGE can't wield a two-handed
-        # weapon while wearing a shield.
-        if item.flags.two_handed and self.slots.off_hand and self.size < merc.SIZE_LARGE:
-            if wverbose:
-                self.send("You need two hands free for that weapon.\n")
+        if not (self.is_npc() or loc != "main_hand"):
+            if item.get_weight() > (const.str_app[self.stat(merc.STAT_STR)].wield * 10):
+                if wverbose:
+                    self.send("It is too heavy for you to wield.\n")
+                return False
+            # Stock wear_obj: a PC below SIZE_LARGE can't wield a two-handed
+            # weapon while wearing a shield.
+            if item.flags.two_handed and self.slots.off_hand and self.size < merc.SIZE_LARGE:
+                if wverbose:
+                    self.send("You need two hands free for that weapon.\n")
+                return False
+        # Stock equip_char: the anti-alignment zap is the last check, after
+        # every other refusal; a refused wear never zaps.
+        if self.zapped_by(item):
             return False
         return True
 
@@ -1160,7 +1161,7 @@ class Living(
                             )
                         else:
                             success = self.can_equip(
-                                item, [k for k in overlap][0], True, False
+                                item, [k for k in overlap][0], True, True
                             )
                         if not success:
                             return

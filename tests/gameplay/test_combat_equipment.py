@@ -269,3 +269,90 @@ def test_heat_metal_does_not_crash_on_an_empty_equipment_slot(booted_world, disc
     finally:
         _gone(caster)
         _gone(victim)
+
+
+# --- 9. Task 17: check_parry / check_shield_block audited against fight.c -------
+
+
+def test_check_shield_block_uses_the_victims_shield_not_the_attackers(
+    booted_world, discord, monkeypatch
+):
+    """fight.c check_shield_block: get_eq_char(victim, WEAR_SHIELD). The
+    port read ch (the attacker)'s shield instead."""
+    attacker = spawn_mob(FIDO, _room(3001), level=20)
+    victim = spawn_mob(FIDO, _room(3001), level=20)
+    shield = spawn_item(SHIELD, attacker)
+    attacker.equip(shield, to_loc="off_hand")
+    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    try:
+        assert fight.check_shield_block(attacker, victim) is False
+        assert discord.drain() == []
+    finally:
+        _gone(attacker)
+        _gone(victim)
+
+
+def test_check_shield_block_blocks_when_the_victim_has_a_shield(
+    booted_world, discord, monkeypatch
+):
+    attacker = spawn_mob(FIDO, _room(3001), level=20)
+    victim = spawn_mob(FIDO, _room(3001), level=20)
+    shield = spawn_item(SHIELD, victim)
+    victim.equip(shield, to_loc="off_hand")
+    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    try:
+        assert fight.check_shield_block(attacker, victim) is True
+        assert discord.drain() == []
+    finally:
+        _gone(attacker)
+        _gone(victim)
+
+
+def test_check_parry_requires_an_awake_victim(booted_world, discord, monkeypatch):
+    """fight.c check_parry: `if (!IS_AWAKE(victim)) return FALSE;`. The port
+    had this inverted, so an awake victim could never parry and a sleeping
+    one always could."""
+    attacker = spawn_mob(FIDO, _room(3001), level=1)
+    victim = spawn_mob(FIDO, _room(3001), level=50)
+    sword = spawn_item(SWORD, victim)
+    victim.equip(sword, to_loc="main_hand")
+    victim.position = merc.POS_SLEEPING
+    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    try:
+        assert fight.check_parry(attacker, victim) is False
+        assert discord.drain() == []
+    finally:
+        _gone(attacker)
+        _gone(victim)
+
+
+def test_check_parry_allows_an_awake_victim_to_parry(booted_world, discord, monkeypatch):
+    attacker = spawn_mob(FIDO, _room(3001), level=1)
+    victim = spawn_mob(FIDO, _room(3001), level=50)
+    sword = spawn_item(SWORD, victim)
+    victim.equip(sword, to_loc="main_hand")
+    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    try:
+        assert fight.check_parry(attacker, victim) is True
+        assert discord.drain() == []
+    finally:
+        _gone(attacker)
+        _gone(victim)
+
+
+def test_check_parry_checks_the_victims_weapon_not_the_attackers(
+    booted_world, discord, monkeypatch
+):
+    """fight.c check_parry: get_eq_char(victim, WEAR_WIELD). The port read
+    ch (the attacker)'s weapon instead."""
+    attacker = spawn_mob(FIDO, _room(3001), level=1)
+    sword = spawn_item(SWORD, attacker)
+    attacker.equip(sword, to_loc="main_hand")
+    victim = make_pc(name="Parryvictim", room_vnum=3001, level=50)
+    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    try:
+        assert fight.check_parry(attacker, victim) is False
+        assert discord.drain() == []
+    finally:
+        _gone(attacker)
+        _gone(victim)

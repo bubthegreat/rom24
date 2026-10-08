@@ -158,8 +158,11 @@ def test_large_pc_wields_a_two_hander_and_wears_a_shield(booted_world, discord, 
 
 
 def test_medium_npc_wielding_a_two_hander_cannot_wear_a_shield(booted_world, discord):
-    """wear_obj's shield side has no IS_NPC test (its wield side does)."""
-    mob = spawn_mob(FIDO, _room(ROOM), level=5)
+    """wear_obj's shield side has no IS_NPC test (its wield side does).
+
+    Level 25, not FIDO's usual 5: wear_obj's level gate (Task 17) has no
+    IS_NPC exception either, and the claymore requires level 19."""
+    mob = spawn_mob(FIDO, _room(ROOM), level=25)
     mob.size = merc.SIZE_MEDIUM
     claymore, shield = _gear(mob, "twohnpcw")
     try:
@@ -175,7 +178,9 @@ def test_medium_npc_wielding_a_two_hander_cannot_wear_a_shield(booted_world, dis
 
 
 def test_medium_npc_wearing_a_shield_can_wield_a_two_hander(booted_world, discord):
-    mob = spawn_mob(FIDO, _room(ROOM), level=5)
+    # Level 25: the claymore requires level 19, and wear_obj's level gate
+    # (Task 17) applies to NPCs too.
+    mob = spawn_mob(FIDO, _room(ROOM), level=25)
     mob.size = merc.SIZE_MEDIUM
     claymore, shield = _gear(mob, "twohnpcs")
     try:
@@ -293,3 +298,37 @@ def test_old_pfile_with_a_two_hander_in_both_slots_loads_wielded_once(
         assert discord.drain() == []
     finally:
         _gone(loaded)
+
+
+# --- do_remove: unequipping the two-hander leaves the shield untouched -------
+
+
+def test_removing_a_two_hander_keeps_a_large_pcs_shield_worn_once(booted_world, discord):
+    """A two-hander occupies only main_hand (Task 4). Removing it must not
+    touch off_hand: the shield stays worn, with its AC and affects applied
+    exactly once (not doubled, not dropped)."""
+    pc = make_pc(name="Twohremove", room_vnum=ROOM, level=20)
+    pc.size = merc.SIZE_LARGE
+    claymore, shield = _gear(pc, "twohrm")
+    baseline_armor = list(pc.armor)
+    try:
+        run(pc, "wield twohrmblade")
+        run(pc, "wear twohrmguard")
+        shield_delta = [shield.apply_ac(i) for i in range(4)]
+        assert any(shield_delta)  # the shield actually grants AC
+        assert _worn(pc) == {
+            "main_hand": claymore.instance_id,
+            "off_hand": shield.instance_id,
+        }
+
+        out = run(pc, "remove twohrmblade")
+
+        assert "stop using" in out
+        assert _worn(pc) == {"off_hand": shield.instance_id}
+        assert claymore.instance_id in pc.inventory
+        # The shield's AC is still applied exactly once: unwielding the
+        # claymore (which carries no AC of its own) must not change it.
+        assert pc.armor == [baseline_armor[i] - shield_delta[i] for i in range(4)]
+        assert discord.drain() == []
+    finally:
+        _gone(pc)

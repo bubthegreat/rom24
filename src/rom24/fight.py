@@ -927,11 +927,11 @@ def check_killer(ch, victim):
 
 # Check for parry.
 def check_parry(ch, victim):
-    if state_checks.IS_AWAKE(victim):
+    if not state_checks.IS_AWAKE(victim):
         return False
     chance = victim.get_skill("parry") // 2
 
-    if not ch.get_eq("main_hand"):
+    if not victim.get_eq("main_hand"):
         if victim.is_npc():
             chance //= 2
         else:
@@ -953,7 +953,7 @@ def check_shield_block(ch, victim):
     if not state_checks.IS_AWAKE(victim):
         return False
     chance = victim.get_skill("shield block") // 5 + 3
-    if not ch.get_eq("off_hand"):
+    if not victim.get_eq("off_hand"):
         return False
     if random.randint(1, 100) >= chance + victim.level - ch.level:
         return False

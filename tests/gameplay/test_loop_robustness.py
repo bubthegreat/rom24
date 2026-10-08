@@ -260,13 +260,16 @@ def test_earthquake_survives_a_pet_owner_dying_mid_loop(booted_world, monkeypatc
                 instance.characters.pop(ch.instance_id, None)
 
 
-# --- 2. living.py raw_equip: equipped_to equality, not substring -----------
+# --- 2. living.py raw_equip: a two-hander holds only its one wear slot -----
 
 
 def test_raw_equip_two_handed_check_survives_an_unresolved_equipper(booted_world):
-    """living.py Living.raw_equip (~1026) used `"main_hand" in
-    item.equipped_to`. Once equipped_to can be None (the equipper not yet in
-    instance.global_instances), `in` raises TypeError; `==` does not."""
+    """Task 4 changed the two-hand model: a two-handed weapon occupies only
+    the wield slot (``main_hand``), never the shield slot too, matching
+    stock handler.c equip_char. raw_equip no longer branches on
+    ``item.equipped_to`` at all, so this also pins that it tolerates
+    ``item.equipped_to`` resolving to None (the equipper not yet in
+    instance.global_instances) without raising."""
     pc = make_pc(name="Eqrobust", room_vnum=ROOM, level=20)
     sword = spawn_item(SWORD, pc)
     sword.flags.two_handed = True
