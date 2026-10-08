@@ -34,13 +34,16 @@ def spell_calm(ctx):
     high_level = 0
     for vch_id in ch.in_room.people:
         vch = instance.characters[vch_id]
+        # Stock only sums count/mlevel/high_level over characters who are
+        # actually fighting (magic.c spell_calm: the whole body is inside
+        # `if (vch->position == POS_FIGHTING)`), not every room occupant.
         if vch.position == merc.POS_FIGHTING:
             count = count + 1
-        if vch.is_npc():
-            mlevel += vch.level
-        else:
-            mlevel += vch.level // 2
-        high_level = max(high_level, vch.level)
+            if vch.is_npc():
+                mlevel += vch.level
+            else:
+                mlevel += vch.level // 2
+            high_level = max(high_level, vch.level)
 
     # compute chance of stopping combat */
     chance = 4 * level - high_level + 2 * count

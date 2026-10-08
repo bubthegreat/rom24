@@ -191,7 +191,12 @@ def spec_nasty(ch):
     # okay, we must be fighting.... steal some coins and flee */
     if not ch.fighting:
         return False  # let's be paranoid.... */
-    victim = instance.characters[ch.fighting]
+    # Living.fighting's getter already resolves the stored id to the live
+    # character (instance.characters.get(self._fighting)); indexing
+    # instance.characters by it again used the object as a dict key, which
+    # KeyErrors for every real victim. spec_poison (below) already does
+    # this correctly with a plain `victim = ch.fighting`.
+    victim = ch.fighting
     # Stock switches on number_bits(2) (0..3): case 0 steal, case 1 flee,
     # default (2 and 3) do nothing. randint(0, 2) only ever produced 0..2,
     # so "do nothing" fired 1/3 of the time instead of stock's 2/4 (1/2).
