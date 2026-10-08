@@ -186,7 +186,10 @@ def ban_site(ch, argument, perm):
         if not ban_list:
             ch.send("No sites banned at this time.\n")
             return
-        ch.send(list_bans())
+        # comm imports this module at load time, so import it here.
+        from rom24 import comm
+
+        comm.page_to_char(list_bans(), ch)
         return
 
     ban_type = _ban_type_from_arg(arg2)

@@ -2,6 +2,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+from rom24 import comm
 from rom24 import merc
 from rom24 import game_utils
 from rom24 import instance
@@ -43,7 +44,7 @@ def _do_list(ch, juke, remainder):
                     row = ""
         if row:
             out += row + "\n"
-    ch.send(out)
+    comm.page_to_char(out, ch)
 
 
 def do_play(ctx):

@@ -10,9 +10,12 @@ from rom24 import handler_pc, const, merc, instance, object_creator
 class _Desc:
     """Descriptor stand-in with the surface commands read off ch.desc."""
 
-    def __init__(self):
+    def __init__(self, character=None, captured=None):
+        self.character = character
+        self.captured = captured
         self.original = None
         self.snoop_by = None
+        self.showstr_point = None  # comm.page_to_char's waiting text
         self.terminal_type = "ANSI"
         self.ansi = True
         self.connected = None
@@ -24,7 +27,11 @@ class _Desc:
         return False
 
     def send(self, text):
-        pass
+        # A live descriptor and its character share one output (every login
+        # path binds ch.send = d.send), so text the pager writes to the
+        # descriptor lands in the character's capture too.
+        if self.captured is not None:
+            self.captured.append(text)
 
     def __bool__(self):
         return True
@@ -37,7 +44,7 @@ def make_pc(name="Tester", guild="warrior", race="human",
     pc.is_pc = True
     pc.captured = []
     pc.send = lambda text: pc.captured.append(text)
-    pc.desc = _Desc()
+    pc.desc = _Desc(pc, pc.captured)
 
     pc.race = const.race_table[race]
     pc._race = race

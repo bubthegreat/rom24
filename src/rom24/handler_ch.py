@@ -235,12 +235,17 @@ def show_list_to_char(clist, ch, fShort, fShowNothing):
         ch.send("Nothing.\n")
 
         # * Output the formatted list.
+    # comm imports this module at load time, so import it here.
+    from rom24 import comm
+
+    output = ""
     for desc, count in item_dict.items():
         if ch.is_npc() or ch.comm.is_set(merc.COMM_COMBINE) and count > 1:
-            ch.send("(%2d) %s\n" % (count, desc))
+            output += "(%2d) %s\n" % (count, desc)
         else:
             for i in range(count):
-                ch.send("     %s\n" % desc)
+                output += "     %s\n" % desc
+    comm.page_to_char(output, ch)
 
 
 def show_char_to_char_0(victim, ch):

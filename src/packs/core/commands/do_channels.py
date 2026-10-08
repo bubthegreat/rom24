@@ -72,7 +72,7 @@ def do_channels(ctx):
         ch.send("You are immune to snooping.\n")
     if ch.lines != merc.PAGELEN:
         if ch.lines:
-            ch.send("You display %d lines of scroll.\n" % ch.lines + 2)
+            ch.send("You display %d lines of scroll.\n" % (ch.lines + 2))
         else:
             ch.send("Scroll buffering is off.\n")
     if ch.prompt:

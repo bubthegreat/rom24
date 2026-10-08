@@ -4,6 +4,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import comm
 from rom24 import merc
 from rom24 import interp
 from rom24 import const
@@ -88,9 +89,8 @@ def do_skills(ctx):
         ch.send("No skills found.\n")
         return
 
-    for level, buf in skill_list.items():
-        ch.send(buf)
-    ch.send("\n")
+    output = "".join(skill_list.values()) + "\n"
+    comm.page_to_char(output, ch)
 
 
 api.register("skills", do_skills, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

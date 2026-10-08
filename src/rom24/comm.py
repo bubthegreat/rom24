@@ -59,7 +59,12 @@ def _process_descriptor(d):
     else:
         cmd = LOGIN_REDACTED  # never post login input (passwords)
     with boundary.guard("command", ch=ch, cmd=cmd, room=room, trips=False) as g:
-        d.connected()
+        # Stock game_loop: while paged text is waiting, the line goes to the
+        # pager (show_string), not to the interpreter or nanny.
+        if _paging(d):
+            show_string(d, d.get_command())
+        else:
+            d.connected()
         if d.is_connected(nanny.con_playing):
             ch = handler_ch.CH(d)
             if ch:
@@ -133,7 +138,13 @@ def process_output(self):
     ch = handler_ch.CH(self)
     # A broken prompt reaches only this player; their queued output still goes out.
     with boundary.guard("output", ch=ch, trips=False):
-        if ch and self.is_connected(nanny.con_playing) and self.send_buffer:
+        # Stock process_output: while paged text is waiting, this line
+        # replaces the battle prompt, the blank line and the prompt.
+        # "[[" and "]]" are the color-code escapes for "[" and "]"; a bare
+        # "[H" would turn into the cursor-home code.
+        if _paging(self) and self.send_buffer:
+            self.send("[[Hit Return to continue]]\n")
+        elif ch and self.is_connected(nanny.con_playing) and self.send_buffer:
             # /* battle prompt */
             if ch.fighting:
                 victim = ch.fighting
@@ -186,6 +197,7 @@ def init_descriptor(d):
     d.character = None
     d.original = None
     d.snoop_by = None
+    d.showstr_point = None
 
     # Stock comm.c new_descriptor: a BAN_ALL site is refused before the
     # greeting is ever sent, and never joins descriptor_list.
@@ -369,6 +381,65 @@ def close_socket(d):
         if d in merc.descriptor_list:
             merc.descriptor_list.remove(d)
         d.active = False
+        # Stock frees the descriptor, paged text included.
+        d.showstr_point = None
+
+
+def _paging(d):
+    """True while d has paged text waiting (stock: d->showstr_point).
+    Test descriptor stand-ins may not have the field; they never page."""
+    return getattr(d, "showstr_point", None) is not None
+
+
+def page_to_char(txt, ch):
+    """Stock page_to_char: send long text to ch one page at a time.
+
+    The text waits on ch's descriptor, and show_string sends the first
+    page now. Each later input line goes to show_string too (see
+    _process_descriptor): an empty line shows the next page, and anything
+    else drops the rest. A character with no descriptor gets nothing, like
+    send_to_char. With ch.lines == 0 (`scroll 0`) all of it goes at once.
+    """
+    d = ch.desc
+    if not txt or not d:
+        return
+    if ch.lines == 0:
+        ch.send(txt)
+        return
+    d.showstr_point = txt
+    show_string(d, "")
+
+
+def show_string(d, input):
+    r"""Stock show_string: the pager.
+
+    Non-empty input drops the waiting text. Otherwise send the next
+    d.character.lines lines and keep the rest; the paging ends once only
+    whitespace is left. Stock keeps a head pointer only to free the buffer,
+    so the port keeps just the unsent text in d.showstr_point.
+
+    Stock text ends its lines with "\n\r" and counts each pair as one
+    line. Port text ends them with "\n" alone, so each "\n" is one line.
+    """
+    _, arg = game_utils.read_word(input)
+    if arg:
+        d.showstr_point = None
+        return
+
+    show_lines = d.character.lines if d.character else 0
+    text = d.showstr_point
+    end = len(text)
+    if show_lines > 0:
+        end = 0
+        for _ in range(show_lines):
+            newline = text.find("\n", end)
+            if newline == -1:
+                end = len(text)
+                break
+            end = newline + 1
+    d.send(text[:end])
+    rest = text[end:]
+    d.showstr_point = rest if rest.strip() else None
 
 
 # * Bust a prompt (player settable prompt)

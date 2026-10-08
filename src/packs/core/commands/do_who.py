@@ -2,6 +2,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+from rom24 import comm
 from rom24 import game_utils
 from rom24 import merc
 from rom24 import const
@@ -67,6 +68,7 @@ def do_who(ctx):
 
     # Now show matching chars.
     nMatch = 0
+    output = ""
     for d in merc.descriptor_list:
         # Check for match against restrictions.
         # Don't use trust as that exposes trusted mortals.
@@ -112,7 +114,7 @@ def do_who(ctx):
         elif wch.level == merc.MAX_LEVEL - 8:
             guild = "AVA"
         # a little formatting
-        ch.send(
+        output += (
             "[[%2d %6s %s]] %s%s%s%s%s%s%s%s\n"
             % (
                 wch.level,
@@ -130,7 +132,8 @@ def do_who(ctx):
                 "" if wch.is_npc() else wch.title,
             )
         )
-    ch.send("\nPlayers found: %d\n" % nMatch)
+    output += "\nPlayers found: %d\n" % nMatch
+    comm.page_to_char(output, ch)
     return
 
 

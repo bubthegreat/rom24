@@ -8,8 +8,8 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
 
-# Note: this command is correct per stock ROM 2.4; the pager subsystem that
-# consumes ch.lines is separate and out of scope here.
+# Stock keeps the setting minus 2 in ch.lines (room for the "[Hit Return to
+# continue]" line and the prompt); comm.page_to_char pages by ch.lines.
 def do_scroll(ctx):
     ch = ctx.ch
     argument = ctx.arg

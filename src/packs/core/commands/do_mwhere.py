@@ -3,6 +3,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import comm
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import interp
@@ -15,6 +16,7 @@ def do_mwhere(ctx):
     ch = ctx.ch
     argument = ctx.arg
     count = 0
+    output = ""
     if not argument:
         # show characters logged
         for d in merc.descriptor_list:
@@ -32,7 +34,7 @@ def do_mwhere(ctx):
                 victim = d.character
                 count += 1
                 if d.original:
-                    ch.send(
+                    output += (
                         "%3d) %s (in the body of %s) is in %s [[%d]]\n"
                         % (
                             count,
@@ -43,17 +45,18 @@ def do_mwhere(ctx):
                         )
                     )
                 else:
-                    ch.send(
+                    output += (
                         "%3d) %s is in %s [[%d]]\n"
                         % (count, victim.name, victim.in_room.name, victim.in_room.vnum)
                     )
+        comm.page_to_char(output, ch)
         return
     found = False
     for victim in instance.characters.values():
         if victim.in_room and game_utils.is_name(argument, victim.name):
             found = True
             count += 1
-            ch.send(
+            output += (
                 "%3d) [[%5d]] %-28s [[%5d]] %s\n"
                 % (
                     count,
@@ -65,6 +68,8 @@ def do_mwhere(ctx):
             )
     if not found:
         handler_game.act("You didn't find any $T.", ch, None, argument, merc.TO_CHAR)
+    else:
+        comm.page_to_char(output, ch)
 
 
 api.register("mwhere", do_mwhere, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, show=1)

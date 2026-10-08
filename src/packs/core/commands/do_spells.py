@@ -3,6 +3,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import comm
 from rom24 import merc
 from rom24 import const
 from rom24 import interp
@@ -86,9 +87,8 @@ def do_spells(ctx):
         ch.send("No spells found.\n")
         return
 
-    for level, buf in spell_list.items():
-        ch.send(buf)
-    ch.send("\n")
+    output = "".join(spell_list.values()) + "\n"
+    comm.page_to_char(output, ch)
 
 
 api.register("spells", do_spells, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

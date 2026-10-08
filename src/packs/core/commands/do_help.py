@@ -2,43 +2,61 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import nanny
 from rom24 import api
+from rom24 import comm
+from rom24 import game_utils
+from rom24 import merc
+from rom24 import nanny
+
+
+SEPARATOR = "\n============================================================\n\n"
 
 
 def do_help(ctx):
+    """Stock do_help: show every help whose keyword list is_name-matches the
+    whole argument, a separator line between them, a page at a time."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
         argument = "summary"
 
-    found = [
-        h
-        for h in merc.help_list
-        if h.level <= ch.trust and argument.lower() in h.keyword.lower()
-    ]
+    # this parts handles help a b so that it returns help 'a b'
+    words = []
+    while argument:
+        argument, word = game_utils.read_word(argument)
+        words.append(word)
+    argall = " ".join(words)
 
-    for pHelp in found:
-        if ch.desc.is_connected(nanny.con_playing):
-            ch.send("\n============================================================\n")
-            ch.send(pHelp.keyword)
-            ch.send("\n")
-        text = pHelp.text
-        if pHelp.text[0] == ".":
-            text = pHelp.text[1:]
-        ch.send(text + "\n")
+    output = ""
+    found = False
+    for pHelp in merc.help_list:
+        level = -pHelp.level - 1 if pHelp.level < 0 else pHelp.level
+        if level > ch.trust:
+            continue
+        if not game_utils.is_name(argall, pHelp.keyword):
+            continue
+        # add seperator if found
+        if found:
+            output += SEPARATOR
+        if pHelp.level >= 0 and argall != "imotd":
+            output += pHelp.keyword + "\n"
+        # Strip leading '.' to allow initial blanks. Stock help text ends in
+        # a newline; the port's help files drop it, so add it back.
+        text = pHelp.text[1:] if pHelp.text.startswith(".") else pHelp.text
+        output += text + "\n"
+        found = True
         # small hack :)
         if (
             ch.desc
-            and ch.desc.connected != nanny.con_playing
-            and ch.desc.connected != nanny.con_gen_groups
+            and not ch.desc.is_connected(nanny.con_playing)
+            and not ch.desc.is_connected(nanny.con_gen_groups)
         ):
             break
 
     if not found:
         ch.send("No help on that word.\n")
+    else:
+        comm.page_to_char(output, ch)
 
 
 api.register("help", do_help, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

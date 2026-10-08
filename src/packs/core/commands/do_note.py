@@ -16,6 +16,7 @@ parity; it is a cosmetic stock bug, not a behavior difference.
 import time
 
 from rom24 import api
+from rom24 import comm
 from rom24 import game_utils
 from rom24 import merc
 from rom24 import notes
@@ -49,7 +50,7 @@ def _send_note(ch, note, index):
     ch.send(
         "[%3d] %s: %s\n%s\nTo: %s\n" % (index, note.sender, note.subject, note.date, note.to_list)
     )
-    ch.send(note.text)
+    comm.page_to_char(note.text, ch)
 
 
 def _attach(ch, type):

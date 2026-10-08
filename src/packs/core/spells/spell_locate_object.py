@@ -1,5 +1,6 @@
 import random
 from rom24 import api
+from rom24 import comm
 from rom24 import const
 from rom24 import game_utils
 from rom24 import handler_magic
@@ -30,6 +31,7 @@ def spell_locate_object(ctx):
     found = False
     number = 0
     max_found = 200 if ch.is_immortal() else 2 * level
+    output = ""
 
     for item in instance.items.values():
         if (
@@ -48,17 +50,16 @@ def spell_locate_object(ctx):
             in_item = in_item.in_item
 
         if in_item.in_living and ch.can_see(in_item.in_living):
-            ch.send("one is carried by %s\n" % state_checks.PERS(in_item.in_living, ch))
+            output += "one is carried by %s\n" % state_checks.PERS(in_item.in_living, ch)
         else:
             if ch.is_immortal() and in_item.in_room is not None:
-                ch.send(
-                    "one is in %s [[Room %d]]\n"
-                    % (in_item.in_room.name, in_item.in_room.instance_id)
+                output += "one is in %s [[Room %d]]\n" % (
+                    in_item.in_room.name,
+                    in_item.in_room.instance_id,
                 )
             else:
-                ch.send(
-                    "one is in %s\n"
-                    % ("somewhere" if not in_item.in_room else in_item.in_room.name)
+                output += "one is in %s\n" % (
+                    "somewhere" if not in_item.in_room else in_item.in_room.name
                 )
 
         if number >= max_found:
@@ -66,3 +67,5 @@ def spell_locate_object(ctx):
 
     if not found:
         ch.send("Nothing like that in heaven or earth.\n")
+    else:
+        comm.page_to_char(output, ch)

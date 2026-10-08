@@ -3,6 +3,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import comm
 from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
@@ -20,6 +21,7 @@ def do_owhere(ctx):
     if not argument:
         ch.send("Find what?\n")
         return
+    output = ""
     for item in instance.items.values():
         if (
             not ch.can_see_item(item)
@@ -48,7 +50,7 @@ def do_owhere(ctx):
             and ch.can_see(content.in_living)
             and content.in_living.in_room
         ):
-            ch.send(
+            output += (
                 "%3d) %s (%s) is carried by %s [[Room %d]]\n"
                 % (
                     number,
@@ -59,7 +61,7 @@ def do_owhere(ctx):
                 )
             )
         elif content.in_room and ch.can_see_room(content.in_room.instance_id):
-            ch.send(
+            output += (
                 "%3d) %s (%s) is in %s [[Room %d]]\n"
                 % (
                     number,
@@ -70,15 +72,15 @@ def do_owhere(ctx):
                 )
             )
         else:
-            ch.send(
-                "%3d) %s (%s) is somewhere\n" % (number, item.short_descr, item.vnum)
-            )
+            output += "%3d) %s (%s) is somewhere\n" % (number, item.short_descr, item.vnum)
 
         if number >= max_found:
             break
 
     if not found:
         ch.send("Nothing like that in heaven or earth.\n")
+    else:
+        comm.page_to_char(output, ch)
 
 
 api.register("owhere", do_owhere, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, show=1)

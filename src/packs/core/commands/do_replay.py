@@ -2,6 +2,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+from rom24 import comm
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
@@ -16,7 +17,7 @@ def do_replay(ctx):
     if not ch.buffer:
         ch.send("You have no tells to replay.\n")
         return
-    [ch.send(tell) for tell in ch.buffer]
+    comm.page_to_char("".join(ch.buffer), ch)
     ch.buffer = []
 
 

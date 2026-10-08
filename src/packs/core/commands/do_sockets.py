@@ -3,6 +3,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import api
+from rom24 import comm
 from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
@@ -68,8 +69,8 @@ def do_sockets(ctx):
     if count == 0:
         ch.send("No one by that name is connected.\n")
         return
-    ch.send("".join(lines))
-    ch.send("%d user%s\n" % (count, "" if count == 1 else "s"))
+    lines.append("%d user%s\n" % (count, "" if count == 1 else "s"))
+    comm.page_to_char("".join(lines), ch)
     return
 
 
