@@ -211,7 +211,10 @@ class Pc(living.Living):
             self._title = " " + title
 
     def get_age(self):
-        return 17 + (self.played + int(time.time() - self.logon)) // 72000
+        # Stock merc.h GET_AGE: (int) (17 + (played + current_time - logon) / 72000).
+        # merc.current_time is the live game clock (set once per game-loop pass,
+        # or by tests); time.time() is the wall clock and must not drive this.
+        return 17 + game_utils.c_div(self.played + merc.current_time - self.logon, 72000)
 
     # command for returning max training score
     def get_max_train(self, stat):

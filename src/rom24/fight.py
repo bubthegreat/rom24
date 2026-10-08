@@ -1184,7 +1184,10 @@ def raw_kill(victim):
     victim.extract(False)
     for af in victim.affected[:]:
         victim.affect_remove(af)
-    victim.affected_by.set_bit(victim.race.aff)
+    # Stock: victim->affected_by = race_table[victim->race].aff - a straight
+    # assignment, not an OR. Any affect bit outside the race's base set must
+    # be cleared at death, not kept alongside it.
+    victim.affected_by.bits = victim.race.aff
     victim.armor = [100 for i in range(4)]
     victim.position = POS_RESTING
     victim.hit = max(1, victim.hit)

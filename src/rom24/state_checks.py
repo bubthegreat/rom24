@@ -1,10 +1,10 @@
 __author__ = "syn"
-import time
 import logging
 
 logger = logging.getLogger(__name__)
 
 from rom24 import merc
+from rom24 import game_utils
 
 
 def IS_SET(flag, bit):
@@ -85,7 +85,10 @@ def IS_AFFECTED(ch, bit):
 
 
 def GET_AGE(ch):
-    return int((17 + (ch.played + time.time() - ch.logon) / 72000))
+    # Stock merc.h: (int) (17 + (ch->played + current_time - ch->logon) / 72000).
+    # Read merc.current_time live (not time.time()): age tracks played time on
+    # the game clock, not the wall clock. c_div matches C's truncating `/`.
+    return 17 + game_utils.c_div(ch.played + merc.current_time - ch.logon, 72000)
 
 
 def IS_GOOD(ch):
