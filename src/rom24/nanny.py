@@ -35,10 +35,6 @@ class CharDummy:
         pass
 
 
-ch_selections: dict = {}
-retries = 0
-
-
 def licheck(c):
     if c.lower() == "l":
         return False
@@ -79,16 +75,16 @@ def check_parse_name(name):
 
 
 def con_get_name(self):
-    global retries
     argument = self.get_command()
     name = argument.title()
 
     if not check_parse_name(name):
         self.send("Illegal name, try another.\nName:")
-        retries += 1
-        if retries > 3:
+        # Port addition (stock has no limit): counted per connection, so
+        # one connection's typos never close another.
+        self.name_retries += 1
+        if self.name_retries > 3:
             self.send("Please come back when you think of a name.")
-            retries = 0
             comm.close_socket(self)
         return
 
@@ -125,6 +121,11 @@ def con_get_name(self):
             found = True
     else:
         found, ch_dummy = save.legacy_load_char_obj(self, name)
+        # Stock load_char_obj makes the character, but only CON_READ_MOTD
+        # puts it on char_list. Until then no update loop, autosave or world
+        # search may reach it (a half-made character was saved and kept its
+        # name taken).
+        ch_dummy.remove_from_char_list()
         ch_dummy.send = self.send
         ch_dummy.desc = self
         self.character = ch_dummy
@@ -158,8 +159,8 @@ def con_confirm_new_name(self):
     elif argument == "n":
         ch_dummy.send("Ok, what IS it, then? ")
         # Stock: free_char(d->character); d->character = NULL. The new Pc
-        # con_get_name made is already registered, so unregister it too.
-        if getattr(ch_dummy, "instance_id", None) in instance.characters:
+        # con_get_name made still holds an instance id, so release it too.
+        if getattr(ch_dummy, "instance_id", None) in instance.global_instances:
             comm._free_unplaced_character(ch_dummy)
         ch_dummy.desc = None
         self.character = None
@@ -215,7 +216,6 @@ def con_confirm_new_password(self):
 
 
 def con_get_new_race(self):
-    global ch_selections
     argument = self.get_command().lower()
     ch = self.character
     if argument.startswith("help"):
@@ -238,7 +238,6 @@ def con_get_new_race(self):
         return
 
     ch.race = const.race_table[race.name]
-    ch_selections["race"] = race.name
     # initialize stats */
     for i in range(merc.MAX_STATS):
         ch.perm_stat[i] = race.stats[i]
@@ -296,7 +295,6 @@ def con_get_new_class(self):
         return
 
     ch.guild = guild
-    ch_selections["guild"] = guild
 
     log_buf = "%s@%s new player." % (ch.name, self.addrport())
     logger.info(log_buf)
@@ -379,7 +377,6 @@ def con_pick_weapon(self):
         return
 
     ch.learned[weapon.gsn] = 40
-    ch_selections["weapon"] = weapon.gsn
     ch.do_help("motd")
     self.set_connected(con_read_motd)
 
@@ -458,6 +455,7 @@ def con_get_old_password(self):
         return
     ch = handler_pc.Pc.load(ch_dummy.name)
     del ch_dummy
+    ch.remove_from_char_list()  # until CON_READ_MOTD, as for a new character
     ch.send = self.send
     ch.desc = self
     self.character = ch
@@ -495,6 +493,7 @@ def con_get_timecode(self):
         return
     ch = handler_pc.Pc.load(ch_dummy.name)
     del ch_dummy
+    ch.remove_from_char_list()  # until CON_READ_MOTD, as for a new character
     ch.send = self.send
     ch.desc = self
     self.character = ch
@@ -559,6 +558,9 @@ def con_read_motd(self):
         ch.send("Type 'password null <new password>' to fix.\n")
 
     ch.send("\nWelcome to ROM 2.4.  Please do not feed the mobiles.\n")
+    # Stock: ch->next = char_list; char_list = ch. The world's loops see the
+    # character from here on, not while it was still in the nanny.
+    ch.add_to_char_list()
     ch.reset()
     self.set_connected(con_playing)
 
@@ -578,7 +580,9 @@ def con_read_motd(self):
         buf = "the %s" % const.title_table[ch.guild.name][ch.level][ch.sex - 1]
         ch.title = buf
         # ch.prompt = "<%hhp %mm %vmv> "
-        ch.do_outfit(ch_selections["weapon"])
+        # Stock do_outfit("") takes the weapon the character knows best:
+        # CON_PICK_WEAPON set the picked one to 40.
+        ch.do_outfit("")
         ch.put(
             object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_MAP], 0)
         )

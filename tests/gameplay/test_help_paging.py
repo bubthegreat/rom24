@@ -534,7 +534,6 @@ def test_new_character_login_shows_the_newbie_help(booted_world, monkeypatch, di
     pc = make_pc(name="Pagernewbie", level=0)
     pc.in_room.get(pc)  # con_read_motd places a new character itself
     pc.pwd = "x"
-    monkeypatch.setitem(nanny.ch_selections, "weapon", "sword")
     # Not the first player ever, so no promotion to implementor.
     open(os.path.join(settings.PLAYER_DIR, "someone"), "w").close()
     try:

@@ -218,6 +218,7 @@ def init_descriptor(d):
     d.is_connected = MethodType(is_connected, d)
     d.set_connected(nanny.con_get_name)
     d.host = d.address
+    d.name_retries = 0  # illegal names typed at "Name:" (nanny.con_get_name)
 
     # These must exist before ANY early return below. TelnetServer.poll()
     # (miniboa) already added this client to server.clients before calling
@@ -315,19 +316,20 @@ def _free_unplaced_character(ch):
     """Stock free_char (recycle.c) for a descriptor's character that never
     reached CON_PLAYING.
 
-    handler_pc.Pc.load() registers the character into instance.characters/
-    players immediately (Pc.__init__ -> instance_setup()) - well before
-    con_read_motd ever places it in a room. If this player quit and is
-    relogging in without a reboot (Task 15 fix round 1), `ch._environment`
-    still points at the room they were in before: `ch.in_room` resolves to
-    a real, live Room, but this character's id was never added to that
-    room's `inventory` (that only happens inside con_read_motd, which has
-    not run yet). Living.extract()'s unconditional `self.in_room.get(self)`
-    would raise KeyError there. Stock's free_char never touches a room at
-    all (an unplaced character was never in one, in stock either) - it
-    only frees the carried objects/affects and the struct itself. Mirror
-    that: extract every carried item, remove the character from its room
-    ONLY if it is really a member there, then unregister it.
+    Such a character is off the char_list (nanny takes it off right after
+    loading it; con_read_motd puts it on), but it still holds its instance
+    id in global_instances, and so do the items it carries. If this player
+    quit and is relogging in without a reboot (Task 15 fix round 1),
+    `ch._environment` still points at the room they were in before:
+    `ch.in_room` resolves to a real, live Room, but this character's id was
+    never added to that room's `inventory` (that only happens inside
+    con_read_motd, which has not run yet). Living.extract()'s
+    unconditional `self.in_room.get(self)` would raise KeyError there.
+    Stock's free_char never touches a room at all (an unplaced character
+    was never in one, in stock either) - it only frees the carried
+    objects/affects and the struct itself. Mirror that: extract every
+    carried item, remove the character from its room ONLY if it is really
+    a member there, then unregister it.
     """
     for item_id in ch.inventory[:]:
         item = instance.global_instances.get(item_id)
@@ -339,7 +341,7 @@ def _free_unplaced_character(ch):
     if room is not None and ch.instance_id in room.inventory:
         room.get(ch)
 
-    if ch.instance_id in instance.characters:
+    if ch.instance_id in instance.global_instances:
         ch.instance_destructor()
 
 
@@ -407,7 +409,7 @@ def close_socket(d):
                 # `original` over `character` if switched, as stock's
                 # free_char(dclose->original ? ... : ...) does.
                 target = d.original if d.original else ch
-                if getattr(target, "instance_id", None) in instance.characters:
+                if getattr(target, "instance_id", None) in instance.global_instances:
                     _free_unplaced_character(target)
             d.character = None
             d.original = None

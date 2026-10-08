@@ -253,17 +253,31 @@ class Pc(living.Living):
 
     def instance_setup(self):
         instance.global_instances[self.instance_id] = self
+        self.add_to_char_list()
+
+    def add_to_char_list(self):
+        """Stock CON_READ_MOTD: `ch->next = char_list; char_list = ch`.
+
+        instance.characters / players (and the by-name index) are the port's
+        char_list: every update loop, autosave and world search walks them.
+        """
         instance.characters[self.instance_id] = self
         instance.players[self.instance_id] = self
-        if self.name not in instance.instances_by_player.keys():
-            instance.instances_by_player[self.name] = [self.instance_id]
-        else:
-            instance.instances_by_player[self.name] += [self.instance_id]
+        ids = instance.instances_by_player.setdefault(self.name, [])
+        if self.instance_id not in ids:
+            ids.append(self.instance_id)
+
+    def remove_from_char_list(self):
+        """Take the character off the port's char_list, where stock's
+        load_char_obj leaves a character until CON_READ_MOTD. It stays in
+        global_instances, so the objects it carries still resolve to it."""
+        if instance.players.pop(self.instance_id, None) is None:
+            return  # not on it (still in the nanny)
+        del instance.characters[self.instance_id]
+        instance.instances_by_player[self.name].remove(self.instance_id)
 
     def instance_destructor(self):
-        instance.instances_by_player[self.name].remove(self.instance_id)
-        del instance.players[self.instance_id]
-        del instance.characters[self.instance_id]
+        self.remove_from_char_list()
         del instance.global_instances[self.instance_id]
 
     def absorb(self, *args):

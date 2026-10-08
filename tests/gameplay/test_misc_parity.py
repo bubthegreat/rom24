@@ -50,6 +50,7 @@ def test_nanny_timecode_login_does_not_crash(monkeypatch):
     loaded = SimpleNamespace(name="Miscbug14", trust=0)
     loaded.is_immortal = lambda: False
     loaded.do_help = lambda *_args: None
+    loaded.remove_from_char_list = lambda: None
 
     monkeypatch.setattr(handler_pc.Pc, "load", classmethod(lambda cls, name: loaded))
     monkeypatch.setattr(comm, "check_playing", lambda d, name: False)

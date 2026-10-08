@@ -383,11 +383,15 @@ def test_drop_while_waiting_for_motd_after_relogin_does_not_crash(monkeypatch, b
     loaded = d.character
     assert loaded.name == "Motdwaiter"
     loaded_id = loaded.instance_id
-    assert loaded_id in instance.characters, "Pc.load() did not register the character"
+    # Task 20: off the char_list until CON_READ_MOTD (stock), but it still
+    # holds its instance id.
+    assert loaded_id not in instance.characters
+    assert instance.global_instances.get(loaded_id) is loaded
 
     comm.close_socket(d)  # the drop, right here - this is what crashed
 
-    assert loaded_id not in instance.characters, "a half-loaded Pc was left behind"
+    assert loaded_id not in instance.global_instances, "a half-loaded Pc was left behind"
+    assert loaded_id not in instance.characters
     assert loaded_id not in instance.players
     assert d.character is None
     assert d not in merc.descriptor_list
