@@ -87,7 +87,7 @@ def con_get_name(self):
         if retries > 3:
             self.send("Please come back when you think of a name.")
             retries = 0
-            self.deactivate()
+            comm.close_socket(self)
         return
 
     found = False
@@ -107,11 +107,11 @@ def con_get_name(self):
                 "Denying access to %s@%s" % (ch_dummy.stub["name"], self.addrport())
             )
             self.send("You have been denied access.")
-            self.deactivate()
+            comm.close_socket(self)
             return
         if settings.WIZLOCK and not ch_dummy.stub["is_immortal"]:
             self.send("Game is Wizlocked. Try again later.")
-            self.deactivate()
+            comm.close_socket(self)
             return
         if comm.is_reconnecting(self, name):
             found = True
@@ -129,7 +129,7 @@ def con_get_name(self):
     else:
         if settings.NEWLOCK:
             ch_dummy.send("Game is newlocked")
-            self.deactivate()
+            comm.close_socket(self)
             return
         ch_dummy.send("Did I get that right, %s (Y/N)? " % ch_dummy.name)
         self.set_connected(con_confirm_new_name)

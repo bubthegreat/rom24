@@ -163,6 +163,7 @@ def init_descriptor(d):
     d.set_connected = MethodType(set_connected, d)
     d.is_connected = MethodType(is_connected, d)
     d.set_connected(nanny.con_get_name)
+    d.host = d.address
     greeting = random.choice(merc.greeting_list)
     d.send(greeting.text)
     d.active = True
@@ -223,6 +224,13 @@ def check_reconnect(d, name, fConn):
 
 
 def close_socket(d):
+    # Stock flushes outbuf with write_to_descriptor before closing, so
+    # anything queued right before a disconnect (deny, wizlock, quit, ...)
+    # still reaches the client. The raw sender (not the patched
+    # process_output) matches write_to_descriptor's no-prompt flush. Test
+    # descriptor stand-ins may have neither attribute; skip the flush then.
+    if getattr(d, "send_buffer", "") and hasattr(d, "miniboa_send"):
+        d.miniboa_send()
     if d in merc.descriptor_list:
         merc.descriptor_list.remove(d)
     d.active = False
