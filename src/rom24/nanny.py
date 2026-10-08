@@ -503,7 +503,9 @@ def con_break_connect(self):
         for d_old in merc.descriptor_list[:]:
             if d_old == self or not d_old.character:
                 continue
-            chname = d_old.original if d_old.original else d_old.character
+            chname = (
+                d_old.original.name if d_old.original else d_old.character.name
+            )
             if ch.name != chname:
                 continue
             comm.close_socket(d_old)

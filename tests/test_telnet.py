@@ -1,4 +1,7 @@
 """Telnet client byte handling: odd bytes from one player must not raise. No real sockets."""
+import select
+
+from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 
 
@@ -37,3 +40,53 @@ def test_unencodable_character_does_not_raise():
     client.socket_send()
     assert sock.sent == [b"hi ??"]
     assert client.send_buffer == ""
+
+
+class _FakeClientSock:
+    """Just enough of a socket for poll()'s disconnect path: close()."""
+
+    def __init__(self):
+        self.closed = False
+
+    def close(self):
+        self.closed = True
+
+
+class _FakeClient:
+    def __init__(self, fileno, active):
+        self.fileno = fileno
+        self.active = active
+        self.sock = _FakeClientSock()
+        self.send_pending = False
+
+
+def test_on_disconnect_crash_does_not_stall_other_clients(monkeypatch):
+    """Task 15 fix round 3, defense in depth: on_disconnect (wired to
+    comm.close_socket) runs game logic this layer doesn't control. If it
+    raises, poll() must still remove/close the dead client and must not
+    abort before building recv_list/send_list for everyone else - or one
+    bad disconnect stalls every connected player's I/O, pass after pass,
+    until the circuit breaker finally halts the whole server.
+
+    No real socket: TelnetServer is built with __new__ (skips __init__,
+    which binds a real listening socket), and select.select is
+    monkeypatched out.
+    """
+    server = TelnetServer.__new__(TelnetServer)
+    dead = _FakeClient(fileno=1, active=False)
+    alive = _FakeClient(fileno=2, active=True)
+    server.clients = {1: dead, 2: alive}
+    server.server_fileno = 99
+    server.timeout = 0.01
+
+    def boom(client):
+        raise KeyError("boom - stands in for close_socket's KeyError")
+
+    server.on_disconnect = boom
+    monkeypatch.setattr(select, "select", lambda *a, **kw: ([], [], []))
+
+    server.poll()  # before the fix: the KeyError propagated straight out
+
+    assert 1 not in server.clients, "the dead client was never removed"
+    assert 2 in server.clients, "the other client was wrongly dropped too"
+    assert dead.sock.closed is True

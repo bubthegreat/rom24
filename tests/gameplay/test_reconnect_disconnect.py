@@ -16,7 +16,7 @@ from types import MethodType, SimpleNamespace
 
 from helpers import make_pc, run, spawn_mob
 
-from rom24 import comm, handler_pc, instance, merc, nanny
+from rom24 import comm, handler_pc, instance, merc, nanny, settings
 from rom24.miniboa.telnet import TelnetClient
 
 
@@ -56,7 +56,13 @@ def test_link_dead_pc_reconnects_without_raising(monkeypatch, booted_world):
     assert result is True
     assert d.character is pc
     assert pc.desc is d
-    assert pc.captured[-1] == "Reconnecting. Type replay to see missed tells.\n"
+    # Fix round 3: check_reconnect now rebinds ch.send to the new
+    # descriptor's send too, so this reaches d's buffer, not pc.captured
+    # (make_pc's original send, which nothing drives any more).
+    assert pc.send == d.send
+    # TelnetClient.send() turns "\n" into "\r\n"; match without the
+    # trailing newline so the line ending doesn't matter here.
+    assert "Reconnecting. Type replay to see missed tells." in d.send_buffer
 
 
 def test_denied_character_receives_message_before_close(monkeypatch, booted_world):
@@ -279,7 +285,8 @@ def test_relogin_after_real_drop_reconnects_same_pc_no_duplicate(monkeypatch, bo
     assert comm.check_reconnect(d2, "Dropper", True) is True
     assert d2.character is pc, "a second Pc.load() ran instead of reusing this one"
     assert pc.desc is d2
-    assert pc.captured[-1] == "Reconnecting. Type replay to see missed tells.\n"
+    assert pc.send == d2.send
+    assert "Reconnecting. Type replay to see missed tells." in d2.send_buffer
 
     # No second Pc, and (since con_read_motd/restore_pet never ran again)
     # no second pet either.
@@ -325,3 +332,132 @@ def test_quit_still_extracts_and_closes_cleanly(monkeypatch, booted_world):
     assert "lost" not in witness_text, "close_socket double-handled an already-extracted quit"
     assert pc_id not in instance.characters
     assert pc_id not in instance.players
+
+
+# --- Fix round 3 (task review): two CRITICAL regressions from round 2, ---
+# --- plus con_break_connect's broken duplicate-name check. ---
+
+
+def test_drop_while_waiting_for_motd_after_relogin_does_not_crash(monkeypatch, booted_world):
+    """(CRITICAL) A real quit-then-relogin without a reboot, driven through
+    the real nanny.con_get_old_password -> handler_pc.Pc.load() path (not
+    make_pc), dropped while still waiting at the MOTD (not yet CON_PLAYING).
+
+    ch._environment still points at the live room from before the quit
+    (Task 15 fix round 1's fix made that room.put() happen - but only
+    inside con_read_motd, which has not run yet here). So `ch.in_room`
+    resolves to a real Room, even though this ch's id was never added to
+    its `inventory`. Before this fix, close_socket's `extract(True)` call
+    raised KeyError there (Living.extract -> self.in_room.get(self)).
+    """
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
+    pc = make_pc(name="Motdwaiter", room_vnum=3001)
+    run(pc, "quit")  # saves while still in room 3001, then extracts; the
+    # room survives (no reboot) with the same instance id.
+
+    d = TelnetClient(_FakeSock(), ("127.0.0.1", 4000))
+    comm.init_descriptor(d)
+    d.character = SimpleNamespace(
+        name="Motdwaiter",
+        stub={"pwd": "rightpwd", "auth": None},
+        desc=d,
+        failed_attempts=0,
+        send=d.send,
+    )
+    d.command_list = ["rightpwd"]
+    d.cmd_ready = True
+
+    nanny.con_get_old_password(d)  # the real relogin path: handler_pc.Pc.load() runs here
+
+    assert d.is_connected(nanny.con_read_motd), "did not reach the MOTD step"
+    loaded = d.character
+    assert loaded.name == "Motdwaiter"
+    loaded_id = loaded.instance_id
+    assert loaded_id in instance.characters, "Pc.load() did not register the character"
+
+    comm.close_socket(d)  # the drop, right here - this is what crashed
+
+    assert loaded_id not in instance.characters, "a half-loaded Pc was left behind"
+    assert loaded_id not in instance.players
+    assert d.character is None
+    assert d not in merc.descriptor_list
+    assert d.active is False
+
+
+def test_reconnect_rebinds_send_to_the_new_socket(monkeypatch, booted_world):
+    """(CRITICAL) check_reconnect rebound ch.desc but not ch.send, so every
+    line sent to a reconnected player went to the dead old descriptor's
+    buffer - one nanny login path (nanny.py/save.py) always binds
+    ch.send = <that descriptor>.send, and check_reconnect must too."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Silentdropper")
+
+    old_sock = _FakeSock()
+    d_old = TelnetClient(old_sock, ("127.0.0.1", 4000))
+    comm.init_descriptor(d_old)
+    d_old.character = pc
+    pc.desc = d_old
+    pc.send = d_old.send  # the real binding every login path makes
+    d_old.set_connected(nanny.con_playing)
+
+    comm.close_socket(d_old)  # the real drop
+    assert pc.desc is None
+
+    new_sock = _FakeSock()
+    d_new = TelnetClient(new_sock, ("127.0.0.1", 4001))
+    comm.init_descriptor(d_new)
+    d_new.send_buffer = ""  # drop the greeting
+    d_new.character = SimpleNamespace(name="Silentdropper")
+
+    assert comm.check_reconnect(d_new, "Silentdropper", True) is True
+    assert pc.desc is d_new
+    assert pc.send == d_new.send, "ch.send still points at the dead descriptor"
+
+    assert "Reconnecting." in d_new.send_buffer
+    d_new.miniboa_send()
+    assert b"Reconnecting." in b"".join(new_sock.sent)
+
+    old_buffer_before = d_old.send_buffer
+    pc.send("test output\n")
+    assert "test output" in d_new.send_buffer
+    assert d_old.send_buffer == old_buffer_before, "output kept going to the dead old buffer"
+
+
+def test_second_login_of_playing_character_can_kick_and_reconnect(monkeypatch, booted_world):
+    """(Ruled in) con_break_connect's duplicate-name check compared a
+    string to a character object (`ch.name != chname` where `chname` was
+    the object itself), so it never matched and the old session was never
+    kicked. check_playing's own "already playing" / Y-or-N prompt already
+    worked; con_break_connect's "Y" branch is what was broken."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Doubled")
+
+    old_sock = _FakeSock()
+    d_old = TelnetClient(old_sock, ("127.0.0.1", 4000))
+    comm.init_descriptor(d_old)
+    d_old.character = pc
+    pc.desc = d_old
+    pc.send = d_old.send
+    d_old.set_connected(nanny.con_playing)
+
+    new_sock = _FakeSock()
+    d_new = TelnetClient(new_sock, ("127.0.0.1", 4001))
+    comm.init_descriptor(d_new)
+
+    assert comm.check_playing(d_new, "Doubled") is True
+    assert d_new.is_connected(nanny.con_break_connect)
+    assert "already playing" in d_new.send_buffer.lower()
+    assert "do you wish to connect anyway" in d_new.send_buffer.lower()
+
+    d_new.send_buffer = ""
+    d_new.character = SimpleNamespace(name="Doubled")
+    d_new.command_list = ["y"]
+    d_new.cmd_ready = True
+
+    nanny.con_break_connect(d_new)
+
+    assert pc.desc is d_new, "the old session was not kicked and reconnected"
+    assert d_new.is_connected(nanny.con_playing)
+    assert "Reconnecting." in d_new.send_buffer
+    assert pc.send == d_new.send

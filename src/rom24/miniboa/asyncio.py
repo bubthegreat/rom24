@@ -165,7 +165,20 @@ class TelnetServer(object):
             if client.active:
                 recv_list.append(client.fileno)
             else:
-                self.on_disconnect(client)
+                # Defense in depth: on_disconnect (comm.close_socket) runs
+                # game logic we don't control from here. If it raises, the
+                # dead client must still be removed and closed, and every
+                # other client's recv/send this pass must not be skipped -
+                # otherwise one bad disconnect stalls every connected
+                # player's I/O, pass after pass, until the circuit breaker
+                # finally halts the whole server.
+                try:
+                    self.on_disconnect(client)
+                except Exception:
+                    logger.exception(
+                        "on_disconnect raised for client %s; removing it anyway.",
+                        client.fileno,
+                    )
                 del_list.append(client.fileno)
                 client.sock.close()
 

@@ -218,6 +218,13 @@ def check_reconnect(d, name, fConn):
                 del d.character
                 d.character = ch
                 ch.desc = d
+                # Every nanny login path rebinds ch.send to the live
+                # descriptor's send (nanny.py con_get_name/con_get_old_
+                # password/con_get_timecode, save.py's loader). Without
+                # this, a reconnect left ch.send pointing at the dead old
+                # descriptor's send: "Reconnecting." and everything after
+                # it went to a buffer nobody will ever flush.
+                ch.send = d.send
                 ch.timer = 0
                 ch.send("Reconnecting. Type replay to see missed tells.\n")
                 handler_game.act("$n has reconnected.", ch, None, None, merc.TO_ROOM)
@@ -228,6 +235,40 @@ def check_reconnect(d, name, fConn):
                 d.set_connected(nanny.con_playing)
             return True
     return False
+
+
+def _free_unplaced_character(ch):
+    """Stock free_char (recycle.c) for a descriptor's character that never
+    reached CON_PLAYING.
+
+    handler_pc.Pc.load() registers the character into instance.characters/
+    players immediately (Pc.__init__ -> instance_setup()) - well before
+    con_read_motd ever places it in a room. If this player quit and is
+    relogging in without a reboot (Task 15 fix round 1), `ch._environment`
+    still points at the room they were in before: `ch.in_room` resolves to
+    a real, live Room, but this character's id was never added to that
+    room's `inventory` (that only happens inside con_read_motd, which has
+    not run yet). Living.extract()'s unconditional `self.in_room.get(self)`
+    would raise KeyError there. Stock's free_char never touches a room at
+    all (an unplaced character was never in one, in stock either) - it
+    only frees the carried objects/affects and the struct itself. Mirror
+    that: extract every carried item, remove the character from its room
+    ONLY if it is really a member there, then unregister it.
+    """
+    for item_id in ch.inventory[:]:
+        item = instance.global_instances.get(item_id)
+        if item is None:
+            continue
+        item.extract()
+
+    room = ch.in_room
+    if room is not None and ch.instance_id in room.inventory:
+        room.get(ch)
+
+    if ch.instance_id in instance.characters:
+        ch.instance_destructor()
+    if ch.desc:
+        ch.desc.character = None
 
 
 def close_socket(d):
@@ -270,7 +311,7 @@ def close_socket(d):
             # as stock's free_char(dclose->original ? ... : ...) does.
             target = d.original if d.original else ch
             if getattr(target, "instance_id", None) in instance.characters:
-                target.extract(True)
+                _free_unplaced_character(target)
 
     if d in merc.descriptor_list:
         merc.descriptor_list.remove(d)
