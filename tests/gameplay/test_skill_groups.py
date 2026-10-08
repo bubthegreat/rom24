@@ -175,6 +175,25 @@ def test_gain_uses_the_first_trainer_in_the_room(booted_world, discord):
     assert discord.drain() == []
 
 
+def test_one_check_improve_and_a_pc_dodge_uses_it(booted_world, monkeypatch, discord):
+    """Stock has one check_improve (skills.c). The port kept a copy on Pc
+    and one in skills; fight's parry, shield block and dodge used the
+    skills copy. Pc.check_improve is now the only one."""
+    from rom24 import fight, game_utils, skills
+
+    assert not hasattr(skills, "check_improve")
+    attacker = spawn_mob(3020, make_pc(name="Sgdodgeroom").in_room)
+    pc = make_pc(name="Sgdodger", guild="warrior", level=30)
+    pc.learned["dodge"] = 100
+    calls = []
+    monkeypatch.setattr(pc, "check_improve", lambda *args: calls.append(args))
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+
+    assert fight.check_dodge(attacker, pc) is True
+    assert calls == [("dodge", True, 6)]
+    assert discord.drain() == []
+
+
 def test_groups_takes_a_prefix_group_name(booted_world, discord):
     pc = make_pc(name="Sggroups")
 

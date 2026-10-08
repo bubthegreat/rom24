@@ -14,7 +14,6 @@ from rom24 import update
 from rom24 import const
 from rom24 import effects
 from rom24 import handler_magic
-from rom24 import skills
 from rom24 import state_checks
 from rom24 import settings
 from rom24 import instance
@@ -960,7 +959,8 @@ def check_parry(ch, victim):
 
     handler_game.act("You parry $n's attack.", ch, None, victim, TO_VICT)
     handler_game.act("$N parries your attack.", ch, None, victim, TO_CHAR)
-    skills.check_improve(victim, "parry", True, 6)
+    if victim.is_pc:
+        victim.check_improve("parry", True, 6)
     return True
 
 
@@ -977,7 +977,8 @@ def check_shield_block(ch, victim):
         "You block $n's attack with your shield.", ch, None, victim, TO_VICT
     )
     handler_game.act("$N blocks your attack with a shield.", ch, None, victim, TO_CHAR)
-    skills.check_improve(victim, "shield block", True, 6)
+    if victim.is_pc:
+        victim.check_improve("shield block", True, 6)
     return True
 
 
@@ -992,7 +993,8 @@ def check_dodge(ch, victim):
         return False
     handler_game.act("You dodge $n's attack.", ch, None, victim, TO_VICT)
     handler_game.act("$N dodges your attack.", ch, None, victim, TO_CHAR)
-    skills.check_improve(victim, "dodge", True, 6)
+    if victim.is_pc:
+        victim.check_improve("dodge", True, 6)
     return True
 
 
