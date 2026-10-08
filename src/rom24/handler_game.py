@@ -215,8 +215,13 @@ def act(
             act_trans["$P"] = state_checks.OPERS(to, obj2)
         act_trans["$d"] = arg2 if not arg2 else "door"
 
-        format = game_utils.mass_replace(format, act_trans)
-        to.send(format + "\n")
+        # Stock act_new builds buf for each recipient from the untouched
+        # format. Writing the result back into format left no $ codes for
+        # the next recipient, so everyone got the first viewer's text.
+        buf = game_utils.mass_replace(format, act_trans)
+        # Stock: buf[0] = UPPER(buf[0]), per recipient ("someone" -> "Someone").
+        buf = buf[:1].upper() + buf[1:]
+        to.send(buf + "\n")
     return
 
 
