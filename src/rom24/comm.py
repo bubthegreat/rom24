@@ -599,6 +599,10 @@ def game_loop(server):
     # import sysutils
     global done, shutdown_reason
 
+    # Stock main() stamps current_time before boot_db (comm.c: gettimeofday,
+    # current_time = now_time.tv_sec, then boot_db). Boot reads the clock:
+    # load_notes prunes expired notes against it.
+    tick_clock()
     db.boot_db()
 
     boot_time = time.time()

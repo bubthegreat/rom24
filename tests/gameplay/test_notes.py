@@ -435,6 +435,34 @@ def test_expiry_pruned_at_load_for_note_and_idea_but_never_for_others(booted_wor
     assert len(notes.boards[notes.NOTE_NEWS]) == 1  # news never expires
 
 
+def test_game_loop_boot_prunes_a_400_day_old_note(booted_world, monkeypatch):
+    """Stock main() stamps current_time (comm.c gettimeofday) before
+    boot_db. The port's game_loop called boot_db first, so load_notes saw
+    the clock at 0, the expiry cutoff went negative, and a live server
+    never pruned a note. The clock here is what a fresh process has: 0."""
+    from types import SimpleNamespace
+    import time
+
+    monkeypatch.setattr(merc, "current_time", 0)
+    now = int(time.time())
+    old = notes.Note(notes.NOTE_NOTE, sender="X", date_stamp=now - 400 * 24 * 60 * 60, to_list="all", subject="old", text="t")
+    fresh = notes.Note(notes.NOTE_NOTE, sender="X", date_stamp=now, to_list="all", subject="fresh", text="t")
+    notes._atomic_write(notes._board_path(notes.NOTE_NOTE), [old.to_dict(), fresh.to_dict()])
+
+    # boot_db is not idempotent: stand in its note load, the step under
+    # test. The loop itself never runs (done), and nothing writes outside
+    # the test's tmp dirs.
+    monkeypatch.setattr(comm.db, "boot_db", notes.load_notes)
+    monkeypatch.setattr(comm, "done", True)
+    monkeypatch.setattr(comm.instance, "save", lambda: None)
+    monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: None)
+    monkeypatch.setattr(comm.lifecycle, "on_shutdown", lambda *a, **k: None)
+
+    comm.game_loop(SimpleNamespace(port=4000))
+
+    assert [n.subject for n in notes.boards[notes.NOTE_NOTE]] == ["fresh"]
+
+
 # ---------------------------------------------------------------------------
 # JSON round trip, atomic rewrite
 # ---------------------------------------------------------------------------
