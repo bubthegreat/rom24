@@ -593,7 +593,7 @@ class Pc(living.Living):
                 self.learned[sn.name] += 1
                 update.gain_exp(self, 2 * sn.rating[self.guild.name])
         else:
-            chance = max(5, min(self.learned[sn.name] / 2, 30))
+            chance = max(5, min(self.learned[sn.name] // 2, 30))
             if random.randint(1, 100) < chance:
                 self.send(
                     "You learn from your mistakes, and your %s skill improves.\n"
@@ -651,7 +651,11 @@ class Pc(living.Living):
                 and state_checks.IS_AWAKE(victim)
                 and victim.desc is None
             ):
-                num = random.randint(0, 12)
+                # Stock switches on number_bits(4) (0..15): cases 0-8 echo
+                # the found message, 9-12 slap, and 13-15 fall through to no
+                # default (do nothing). randint(0, 12) dropped the 13-15
+                # no-op outcomes, making this always do something.
+                num = random.getrandbits(4)
                 if num in [0, 1, 2, 3, 4, 5, 6, 7, 8]:
                     handler_game.act(
                         cmd.others_found, victim, None, ch, merc.TO_NOTVICT

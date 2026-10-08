@@ -48,7 +48,12 @@ def spell_calm(ctx):
     if ch.is_immortal():  # always works */
         mlevel = 0
 
-    if random.randint(0, chance) >= mlevel:  # hard to stop large fights */
+    # Stock number_range(0, chance) returns 0 outright when chance <= 0
+    # (its "to - from + 1 <= 1" guard), instead of raising like
+    # random.randint(0, chance) would for a negative chance (a weak caster
+    # facing a much higher-level fight drives chance negative).
+    roll = random.randint(0, chance) if chance > 0 else 0
+    if roll >= mlevel:  # hard to stop large fights */
         for vch_id in ch.in_room.people:
             vch = instance.characters[vch_id]
             if vch.is_npc() and (

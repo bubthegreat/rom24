@@ -302,7 +302,7 @@ def check_improve(ch, sn, success, multiplier):
 
     # check to see if the character has a chance to learn */
     chance = 10 * const.int_app[ch.stat(STAT_INT)].learn
-    chance /= multiplier * sn.rating[ch.guild.name] * 4
+    chance //= multiplier * sn.rating[ch.guild.name] * 4
     chance += ch.level
 
     if random.randint(1, 1000) > chance:
@@ -317,7 +317,7 @@ def check_improve(ch, sn, success, multiplier):
             ch.learned[sn.name] += 1
             update.gain_exp(ch, 2 * sn.rating[ch.guild.name])
     else:
-        chance = max(5, min(ch.learned[sn.name] / 2, 30))
+        chance = max(5, min(ch.learned[sn.name] // 2, 30))
         if random.randint(1, 100) < chance:
             ch.send(
                 "You learn from your mistakes, and your %s skill improves.\n" % sn.name

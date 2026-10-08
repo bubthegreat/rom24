@@ -222,3 +222,36 @@ def test_fire_effect_gain_condition_uses_int_division(monkeypatch, booted_world)
 
     assert victim.condition[merc.COND_THIRST] == 12, "must add stock's int amount (2)"
     assert isinstance(victim.condition[merc.COND_THIRST], int)
+
+
+def test_fire_effect_container_recursion_uses_int_division(monkeypatch, booted_world):
+    """Task 8 carry-in B: fire_effect's TARGET_ITEM dump-contents branch
+    recursed with ``level / 2, dam / 2`` (float division). Stock passes
+    plain truncated ints (``level/2, dam/2`` in C), so the recursive call's
+    level/dam must be ints, and must equal the truncated (not rounded)
+    halves -- not Python floats."""
+    _pin_rolls(monkeypatch)
+    room = _room(3001)
+    bag = spawn_item(3032, room)  # a container (ITEM_CONTAINER)
+    spawn_item(614, bag)  # trash, nested inside the bag
+
+    calls = []
+    original = effects.fire_effect
+
+    def spy(vo, level, dam, target):
+        calls.append((vo, level, dam, target))
+        return original(vo, level, dam, target)
+
+    monkeypatch.setattr(effects, "fire_effect", spy)
+
+    effects.fire_effect(bag, 21, 101, merc.TARGET_ITEM)
+
+    assert len(calls) == 2, "expected the outer call plus one recursive call"
+    _, rec_level, rec_dam, rec_target = calls[1]
+    assert (rec_level, rec_dam) == (10, 50), "must be the C-truncated halves"
+    assert isinstance(rec_level, int) and isinstance(rec_dam, int), (
+        "must not be Python floats (10.5 would never equal the int 10 in "
+        "later comparisons the way a float contaminates every downstream "
+        "use of these values)"
+    )
+    assert rec_target == merc.TARGET_ITEM

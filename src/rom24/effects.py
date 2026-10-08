@@ -159,7 +159,7 @@ def cold_effect(vo, level, dam, target):
     if target == merc.TARGET_CHAR:  # whack a character */
         victim = vo
         # chill touch effect */
-        if not handler_magic.saves_spell(level / 4 + dam / 20, victim, merc.DAM_COLD):
+        if not handler_magic.saves_spell(level // 4 + dam // 20, victim, merc.DAM_COLD):
             af = handler_game.AFFECT_DATA()
             handler_game.act(
                 "$n turns blue and shivers.", victim, None, None, merc.TO_ROOM
@@ -229,7 +229,7 @@ def fire_effect(vo, level, dam, target):
         victim = vo
         # chance of blindness */
         if not victim.is_affected(merc.AFF_BLIND) and not handler_magic.saves_spell(
-            level / 4 + dam / 20, victim, merc.DAM_FIRE
+            level // 4 + dam // 20, victim, merc.DAM_FIRE
         ):
             handler_game.act(
                 "$n is blinded by smoke!", victim, None, None, merc.TO_ROOM
@@ -315,7 +315,7 @@ def fire_effect(vo, level, dam, target):
                 else:
                     t_item.extract()
                     continue
-                fire_effect(t_item, level / 2, dam / 2, merc.TARGET_ITEM)
+                fire_effect(t_item, level // 2, dam // 2, merc.TARGET_ITEM)
         item.extract()
         return
 
@@ -396,7 +396,7 @@ def shock_effect(vo, level, dam, target):
             level // 4 + dam // 20, victim, merc.DAM_LIGHTNING
         ):
             victim.send("Your muscles stop responding.\n\r")
-            state_checks.DAZE_STATE(victim, max(12, level // 4 + dam / 20))
+            state_checks.DAZE_STATE(victim, max(12, level // 4 + dam // 20))
         # toast some gear */
         for item_id in victim.items:
             item = instance.items[item_id]

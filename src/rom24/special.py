@@ -192,7 +192,10 @@ def spec_nasty(ch):
     if not ch.fighting:
         return False  # let's be paranoid.... */
     victim = instance.characters[ch.fighting]
-    num = random.randint(0, 2)
+    # Stock switches on number_bits(2) (0..3): case 0 steal, case 1 flee,
+    # default (2 and 3) do nothing. randint(0, 2) only ever produced 0..2,
+    # so "do nothing" fired 1/3 of the time instead of stock's 2/4 (1/2).
+    num = random.getrandbits(2)
     if num == 0:
         handler_game.act(
             "$n rips apart your coin purse, spilling your gold!",
@@ -211,7 +214,7 @@ def spec_nasty(ch):
         handler_game.act(
             "$N's coin purse is ripped apart!", ch, None, victim, merc.TO_NOTVICT
         )
-        gold = victim.gold / 10  # steal 10% of his gold */
+        gold = victim.gold // 10  # steal 10% of his gold */
         victim.gold -= gold
         ch.gold += gold
         return True
@@ -219,7 +222,7 @@ def spec_nasty(ch):
         ch.do_flee("")
         return True
 
-    else:
+    else:  # 2 and 3: do nothing, matching stock's switch default
         return False
 
 
@@ -231,7 +234,8 @@ def dragon(ch, spell_name):
     victim = None
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
-        if vch.fighting == ch and random.randint(0, 3) == 0:
+        # Stock: number_bits(3) == 0 (1/8 chance), not number_bits(2).
+        if vch.fighting == ch and random.getrandbits(3) == 0:
             victim = vch
             break
 
@@ -250,17 +254,20 @@ def spec_breath_any(ch):
     if ch.position != merc.POS_FIGHTING:
         return False
 
-    breaths = [
-        spec_breath_fire,
-        spec_breath_lightning,
-        spec_breath_gas,
-        spec_breath_acid,
-        spec_breath_frost,
-    ]
-    breath = random.randint(0, len(breaths) + 3)
-    if breath < len(breaths):
-        return breaths[breath](ch)
-    return False
+    # Stock switches on number_bits(3) (0..7) with a weighted mapping, not a
+    # uniform pick over the 5 breath types: 0->fire, 1-2->lightning,
+    # 3->gas, 4->acid, 5-7->frost.
+    bits = random.getrandbits(3)
+    if bits == 0:
+        return spec_breath_fire(ch)
+    elif bits in (1, 2):
+        return spec_breath_lightning(ch)
+    elif bits == 3:
+        return spec_breath_gas(ch)
+    elif bits == 4:
+        return spec_breath_acid(ch)
+    else:  # 5, 6, 7
+        return spec_breath_frost(ch)
 
 
 def spec_breath_acid(ch):
@@ -377,7 +384,8 @@ def spec_cast_cleric(ch):
         return False
 
     while True:
-        num = random.randint(0, 16)
+        # Stock switches on number_bits(4) (0..15); randint(0, 16) added a 17th outcome.
+        num = random.getrandbits(4)
         if num == 0:
             min_level = 0
             spell = "blindness"
@@ -448,7 +456,8 @@ def spec_cast_mage(ch):
     victim = None
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
-        if vch.fighting == ch and random.randint(0, 2) == 0:
+        # Stock: number_bits(2) == 0 (1/4 chance), not number_bits(1).
+        if vch.fighting == ch and random.randint(0, 3) == 0:
             victim = vch
             break
 
@@ -456,7 +465,8 @@ def spec_cast_mage(ch):
         return False
 
     while True:
-        num = random.randint(0, 16)
+        # Stock switches on number_bits(4) (0..15); randint(0, 16) added a 17th outcome.
+        num = random.getrandbits(4)
         if num == 0:
             min_level = 0
             spell = "blindness"
@@ -511,7 +521,8 @@ def spec_cast_undead(ch):
         return False
 
     while True:
-        num = random.randint(0, 16)
+        # Stock switches on number_bits(4) (0..15); randint(0, 16) added a 17th outcome.
+        num = random.getrandbits(4)
         if num == 0:
             min_level = 0
             spell = "curse"
@@ -790,11 +801,11 @@ def spec_thief(ch):
             )
             return True
         else:
-            gold = victim.gold * min(random.randint(1, 20), ch.level / 2) / 100
+            gold = victim.gold * min(random.randint(1, 20), ch.level // 2) // 100
             gold = min(gold, ch.level * ch.level * 10)
             ch.gold += gold
             victim.gold -= gold
-            silver = victim.silver * min(random.randint(1, 20), ch.level / 2) / 100
+            silver = victim.silver * min(random.randint(1, 20), ch.level // 2) // 100
             silver = min(silver, ch.level * ch.level * 25)
             ch.silver += silver
             victim.silver -= silver

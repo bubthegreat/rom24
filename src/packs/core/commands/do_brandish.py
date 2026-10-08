@@ -33,7 +33,7 @@ def do_brandish(ctx):
         handler_game.act("You brandish $p.", ch, staff, None, merc.TO_CHAR)
         if (
             ch.level < staff.level
-            or random.randint(1, 100) >= 20 + ch.get_skill("staves") * 4 / 5
+            or random.randint(1, 100) >= 20 + ch.get_skill("staves") * 4 // 5
         ):
             handler_game.act("You fail to invoke $p.", ch, staff, None, merc.TO_CHAR)
             handler_game.act("...and nothing happens.", ch, None, None, merc.TO_ROOM)

@@ -175,7 +175,10 @@ def process_output(self):
                 victim = body.fighting
                 if victim and body.can_see(victim):
                     if victim.max_hit > 0:
-                        percent = victim.hit * 100 / victim.max_hit
+                        # victim.hit can be negative (mortally wounded);
+                        # c_div truncates toward zero like stock's `/`
+                        # instead of floating-point/floor division.
+                        percent = game_utils.c_div(victim.hit * 100, victim.max_hit)
                     else:
                         percent = -1
                     if percent >= 100:

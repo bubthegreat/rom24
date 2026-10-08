@@ -10,6 +10,7 @@ from rom24 import const
 from rom24 import interp
 from rom24 import fight
 from rom24 import api
+from rom24 import game_utils
 
 
 def do_disarm(ctx):
@@ -50,7 +51,9 @@ def do_disarm(ctx):
     else:
         chance = chance * ch_weapon // 100
 
-    chance += (ch_vict_weapon // 2 - vict_weapon) // 2
+    # ch_vict_weapon // 2 - vict_weapon can go negative; c_div matches
+    # stock's truncating `/` instead of Python's floor `//`.
+    chance += game_utils.c_div(ch_vict_weapon // 2 - vict_weapon, 2)
 
     # dex vs. strength
     chance += ch.stat(merc.STAT_DEX)

@@ -319,29 +319,36 @@ def one_hit(ch, victim, dt):
 
     thac0 = game_utils.interpolate(ch.level, thac0_00, thac0_32)
 
+    # thac0 and victim_ac can both be negative (good thac0/AC are negative in
+    # stock), and GET_HITROLL/GET_AC/GET_DAMROLL can return negative values
+    # (cursed gear, racial penalties). C's `/` truncates toward zero while
+    # Python's `//` floors, so use c_div wherever the dividend can go
+    # negative (stock fight.c one_hit, lines ~464-485, 577).
     if thac0 < 0:
-        thac0 //= 2
+        thac0 = game_utils.c_div(thac0, 2)
 
     if thac0 < -5:
-        thac0 = -5 + (thac0 + 5) // 2
+        thac0 = -5 + game_utils.c_div(thac0 + 5, 2)
 
-    thac0 -= state_checks.GET_HITROLL(ch) * skill // 100
-    thac0 += 5 * (100 - skill) // 100
+    thac0 -= game_utils.c_div(state_checks.GET_HITROLL(ch) * skill, 100)
+    # skill is 20 + weapon skill (weapon skill clamps at 100), so it can
+    # reach 120 and (100 - skill) can go negative; c_div matches stock.
+    thac0 += game_utils.c_div(5 * (100 - skill), 100)
 
     if dt == "backstab":
         thac0 -= 10 * (100 - ch.get_skill("backstab"))
 
     if dam_type == DAM_PIERCE:
-        victim_ac = state_checks.GET_AC(victim, AC_PIERCE) // 10
+        victim_ac = game_utils.c_div(state_checks.GET_AC(victim, AC_PIERCE), 10)
     elif dam_type == DAM_BASH:
-        victim_ac = state_checks.GET_AC(victim, AC_BASH) // 10
+        victim_ac = game_utils.c_div(state_checks.GET_AC(victim, AC_BASH), 10)
     elif dam_type == DAM_SLASH:
-        victim_ac = state_checks.GET_AC(victim, AC_SLASH) // 10
+        victim_ac = game_utils.c_div(state_checks.GET_AC(victim, AC_SLASH), 10)
     else:
-        victim_ac = state_checks.GET_AC(victim, AC_EXOTIC) // 10
+        victim_ac = game_utils.c_div(state_checks.GET_AC(victim, AC_EXOTIC), 10)
 
     if victim_ac < -15:
-        victim_ac = (victim_ac + 15) // 5 - 15
+        victim_ac = game_utils.c_div(victim_ac + 15, 5) - 15
 
     if not ch.can_see(victim):
         victim_ac -= 4
@@ -411,7 +418,8 @@ def one_hit(ch, victim, dt):
             dam *= 2 + (ch.level // 10)
         else:
             dam *= 2 + (ch.level // 8)
-    dam += state_checks.GET_DAMROLL(ch) * min(100, skill) // 100
+    # GET_DAMROLL can be negative; c_div stays truncating like stock's `/`.
+    dam += game_utils.c_div(state_checks.GET_DAMROLL(ch) * min(100, skill), 100)
 
     if dam <= 0:
         dam = 1
@@ -628,15 +636,18 @@ def damage(ch, victim, dam, dt, dam_type, show):
             # Dying penalty:
             # 2/3 way back to previous level.
             if victim.exp > victim.exp_per_level(victim.points) * victim.level:
+                # threshold - victim.exp is negative here (victim.exp is
+                # always above the threshold in this branch); c_div matches
+                # stock's truncating `/` instead of Python's floor `//`.
                 update.gain_exp(
                     victim,
-                    (
+                    game_utils.c_div(
                         2
                         * (
                             victim.exp_per_level(victim.points) * victim.level
                             - victim.exp
-                        )
-                        // 3
+                        ),
+                        3,
                     )
                     + 50,
                 )

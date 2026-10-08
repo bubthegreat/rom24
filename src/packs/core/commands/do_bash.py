@@ -6,6 +6,7 @@ check are not first-class ctx helpers yet, so they go through ctx.engine.
 import random
 
 from rom24 import api
+from rom24 import game_utils
 
 
 @api.command("bash", pos=api.POS_FIGHTING, level=0)
@@ -57,7 +58,8 @@ def do_bash(ctx):
     # stats
     chance += ch.stat(api.STAT_STR)
     chance -= (victim.stat(api.STAT_DEX) * 4) // 3
-    chance -= ctx.engine.state_checks.GET_AC(victim, api.AC_BASH) // 25
+    # GET_AC can be negative (good armor); c_div matches stock's truncating `/`.
+    chance -= game_utils.c_div(ctx.engine.state_checks.GET_AC(victim, api.AC_BASH), 25)
     # speed
     if (ch.is_npc() and ch.off_flags.is_set(api.OFF_FAST)) or ch.is_affected(api.AFF_HASTE):
         chance += 10

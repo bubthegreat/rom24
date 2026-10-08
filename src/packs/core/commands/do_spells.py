@@ -70,7 +70,7 @@ def do_spells(ctx):
             if ch.level < level:
                 buf = "%-18s  n/a      " % skill.name
             else:
-                mana = max(skill.min_mana, 100 / (2 + ch.level - level))
+                mana = max(skill.min_mana, 100 // (2 + ch.level - level))
                 buf = "%-18s  %3d mana  " % (skill.name, mana)
 
             if level not in spell_list:

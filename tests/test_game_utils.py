@@ -35,3 +35,16 @@ def test_c_div_exact_mixed_sign_division_has_no_remainder_to_round():
 def test_c_div_zero_numerator():
     assert game_utils.c_div(0, 5) == 0
     assert game_utils.c_div(0, -5) == 0
+
+
+def test_interpolate_truncates_toward_zero_for_negative_slope():
+    # Task 8: stock interpolate() is
+    # ``value_00 + level * (value_32 - value_00) / 32`` with a truncating
+    # `/`. value_32 is below value_00 at almost every call site (e.g. thac0
+    # improves below 0 as level rises), so level * (value_32 - value_00) is
+    # usually negative, and Python's floor `//` used to disagree with it.
+    # level=10, value_00=20, value_32=-4: level * (value_32 - value_00)
+    # == 10 * -24 == -240. -240 / 32 truncates to -7 (240 // 32 == 7),
+    # but -240 // 32 floors to -8.
+    assert game_utils.interpolate(10, 20, -4) == 20 + -7
+    assert 10 * (-4 - 20) // 32 == -8, "sanity check: Python // floors here"

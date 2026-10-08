@@ -578,7 +578,12 @@ def mult_argument(argument):
 
 # * Simple linear interpolation.
 def interpolate(level, value_00, value_32):
-    return value_00 + level * (value_32 - value_00) // 32
+    # value_32 - value_00 is negative at nearly every call site (e.g. thac0
+    # improves toward 0 and below as level rises, AC improves toward
+    # negative), so level * (value_32 - value_00) is usually negative.
+    # Stock's `/` truncates toward zero; c_div matches that instead of
+    # Python's floor `//`.
+    return value_00 + c_div(level * (value_32 - value_00), 32)
 
 
 def mass_replace(pstr, pdict):

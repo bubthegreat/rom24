@@ -960,7 +960,7 @@ class Living(
             elif sn == "hand to hand":
                 skill = 40 + 2 * self.level
             else:
-                skill = 40 + 5 * self.level / 2
+                skill = 40 + 5 * self.level // 2
         elif sn in self.learned:
             if sn == -1:
                 skill = 3 * self.level
