@@ -124,6 +124,18 @@ def _reset_music_state():
 
 
 @pytest.fixture(autouse=True)
+def _reset_ban_state():
+    """``ban.ban_list`` is module-level in-memory ban-list state. Reset it
+    before and after every test so one test's ban cannot leak into the
+    next."""
+    from rom24 import ban
+
+    ban.ban_list.clear()
+    yield
+    ban.ban_list.clear()
+
+
+@pytest.fixture(autouse=True)
 def _isolate_reporting(monkeypatch):
     """No test may post to a real Discord webhook, even if the shell exports one,
     and no test inherits another test's circuit-breaker count."""

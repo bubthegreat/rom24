@@ -16,6 +16,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24.database.read import read_tables as read
 from rom24 import instance
+from rom24 import ban
 from rom24 import music
 from rom24 import notes
 
@@ -33,6 +34,7 @@ def boot_db():
     area_update()
     object_creator.setup_exits()
     notes.load_notes()
+    ban.load_bans()
     music.load_songs()
     update.instance_number_save()
 

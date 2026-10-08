@@ -5,6 +5,7 @@ from typing import *
 
 logger = logging.getLogger(__name__)
 
+from rom24 import ban
 from rom24 import const
 from rom24 import object_creator
 from rom24 import game_utils
@@ -110,6 +111,12 @@ def con_get_name(self):
             self.send("You have been denied access.")
             comm.close_socket(self)
             return
+        if ban.check_ban(self.host, ban.BAN_PERMIT) and not ch_dummy.stub.get(
+            "is_permit", False
+        ):
+            self.send("Your site has been banned from this mud.\n")
+            comm.close_socket(self)
+            return
         if settings.WIZLOCK and not ch_dummy.stub["is_immortal"]:
             self.send("Game is Wizlocked. Try again later.")
             comm.close_socket(self)
@@ -130,6 +137,10 @@ def con_get_name(self):
     else:
         if settings.NEWLOCK:
             ch_dummy.send("Game is newlocked")
+            comm.close_socket(self)
+            return
+        if ban.check_ban(self.host, ban.BAN_NEWBIES):
+            ch_dummy.send("New players are not allowed from your site.\n")
             comm.close_socket(self)
             return
         ch_dummy.send("Did I get that right, %s (Y/N)? " % ch_dummy.name)

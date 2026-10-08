@@ -1,0 +1,436 @@
+"""Wave 2 Task 13: site bans (stock ban.c, comm.c).
+
+Owner decisions (docs/superpowers/specs/2026-10-07-wave2-new-systems-design.md
+section 3): bans match on IP only (``d.host = d.address`` -- no reverse DNS);
+stock's check_ban matching bugs are fixed, not kept (an exact ban with no
+``*`` matches exactly, and a ``*x*`` ban is a substring test the right way
+round); ``is_permit`` lives in ``login.json`` (the save_stub) so BAN_PERMIT
+can be checked before the full pfile loads; ``ban``/``allow`` are L2,
+``permban`` is L1.
+"""
+import json
+import os
+
+from helpers import make_pc, run
+
+from rom24 import ban, comm, handler_pc, merc, nanny, settings
+from rom24.miniboa.telnet import TelnetClient
+
+
+class _FakeSock:
+    """Just enough of a socket for TelnetClient: captures what gets sent."""
+
+    def __init__(self, fileno=-1):
+        self.sent = []
+        self.closed = False
+        self._fileno = fileno
+
+    def fileno(self):
+        return self._fileno
+
+    def send(self, data):
+        self.sent.append(data)
+        return len(data)
+
+    def close(self):
+        self.closed = True
+
+
+def _raw_client():
+    """A real TelnetClient over a fake socket, NOT yet run through
+    comm.init_descriptor (used for the accept-time BAN_ALL hook, which
+    runs inside init_descriptor itself)."""
+    return TelnetClient(_FakeSock(), ("127.0.0.1", 4000))
+
+
+def _client(monkeypatch):
+    """A real TelnetClient, wired up by init_descriptor, over a fake
+    socket (same pattern as test_reconnect_disconnect.py's _client)."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    d = TelnetClient(_FakeSock(), ("127.0.0.1", 4000))
+    comm.init_descriptor(d)
+    d.send_buffer = ""  # drop the random greeting
+    return d
+
+
+# ---------------------------------------------------------------------------
+# check_ban matching, including the fixed stock bugs
+# ---------------------------------------------------------------------------
+
+
+def test_prefix_wildcard_matches_host_ending_in_name():
+    # "*.evil.com" -> prefix flag, bare name ".evil.com"
+    ban.ban_list.append(ban.Ban(".evil.com", 10, {"prefix", ban.BAN_ALL}))
+    assert ban.check_ban("dial.evil.com", ban.BAN_ALL) is True
+    assert ban.check_ban("evil.com.au", ban.BAN_ALL) is False
+
+
+def test_suffix_wildcard_matches_host_starting_with_name():
+    # "10.0.*" -> suffix flag, bare name "10.0."
+    ban.ban_list.append(ban.Ban("10.0.", 10, {"suffix", ban.BAN_ALL}))
+    assert ban.check_ban("10.0.3.4", ban.BAN_ALL) is True
+    assert ban.check_ban("11.0.3.4", ban.BAN_ALL) is False
+
+
+def test_both_wildcards_fixed_bug_matches_name_inside_host():
+    """Stock bug: both-wildcard check_ban tests strstr(name, host) -- is
+    the HOST a substring of the (short) ban NAME -- the reverse of what it
+    should be. This port fixes it: the ban name must be a substring of the
+    host."""
+    ban.ban_list.append(ban.Ban("evil", 10, {"prefix", "suffix", ban.BAN_ALL}))
+    assert ban.check_ban("dial.evil.com", ban.BAN_ALL) is True
+    assert ban.check_ban("fine.com", ban.BAN_ALL) is False
+
+
+def test_exact_ban_fixed_bug_matches_exactly():
+    """Stock bug: an exact ban (no `*` at all, neither BAN_PREFIX nor
+    BAN_SUFFIX set) never matches anything -- none of check_ban's three
+    IS_SET branches fire. This port fixes it: no wildcard means an exact
+    match."""
+    ban.ban_list.append(ban.Ban("1.2.3.4", 10, {ban.BAN_ALL}))
+    assert ban.check_ban("1.2.3.4", ban.BAN_ALL) is True
+    assert ban.check_ban("1.2.3.40", ban.BAN_ALL) is False
+
+
+def test_check_ban_only_matches_its_own_type():
+    ban.ban_list.append(ban.Ban("1.2.3.4", 10, {ban.BAN_NEWBIES}))
+    assert ban.check_ban("1.2.3.4", ban.BAN_NEWBIES) is True
+    assert ban.check_ban("1.2.3.4", ban.BAN_ALL) is False
+    assert ban.check_ban("1.2.3.4", ban.BAN_PERMIT) is False
+
+
+def test_check_ban_is_case_insensitive():
+    ban.ban_list.append(ban.Ban("evil.com", 10, {ban.BAN_ALL}))
+    assert ban.check_ban("EVIL.COM", ban.BAN_ALL) is True
+
+
+# ---------------------------------------------------------------------------
+# BAN_ALL at accept (comm.init_descriptor)
+# ---------------------------------------------------------------------------
+
+
+def test_ban_all_refuses_connection_before_greeting(monkeypatch, booted_world):
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    ban.ban_list.append(ban.Ban("1.2.3.4", 10, {ban.BAN_ALL}))
+
+    d = _raw_client()
+    d.address = "1.2.3.4"
+    comm.init_descriptor(d)
+
+    assert d.active is False
+    assert d not in merc.descriptor_list
+    sent = b"".join(d.sock.sent).decode("cp1252")
+    assert "Your site has been banned from this mud." in sent
+
+
+def test_non_banned_site_still_gets_the_greeting(monkeypatch, booted_world):
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    ban.ban_list.append(ban.Ban("1.2.3.4", 10, {ban.BAN_ALL}))
+
+    d = _raw_client()
+    d.address = "9.9.9.9"
+    comm.init_descriptor(d)
+
+    assert d.active is True
+    assert d in merc.descriptor_list
+    assert d.host == "9.9.9.9"
+
+
+def test_newbies_ban_does_not_trip_the_all_check_at_accept(monkeypatch, booted_world):
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    ban.ban_list.append(ban.Ban("1.2.3.4", 10, {ban.BAN_NEWBIES}))
+
+    d = _raw_client()
+    d.address = "1.2.3.4"
+    comm.init_descriptor(d)
+
+    assert d.active is True
+    assert d in merc.descriptor_list
+
+
+# ---------------------------------------------------------------------------
+# BAN_NEWBIES at new-character creation only
+# ---------------------------------------------------------------------------
+
+
+def test_newbie_ban_refuses_a_brand_new_name(monkeypatch, booted_world):
+    monkeypatch.setattr(handler_pc.Pc, "load_stub", classmethod(lambda cls, name: None))
+    ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_NEWBIES}))
+
+    d = _client(monkeypatch)
+    d.command_list = ["Newarrival"]
+    d.cmd_ready = True
+
+    nanny.con_get_name(d)
+
+    assert d.active is False
+    assert d not in merc.descriptor_list
+    sent = b"".join(d.sock.sent).decode("cp1252")
+    assert "New players are not allowed from your site." in sent
+
+
+def test_newbie_ban_does_not_block_an_existing_character(monkeypatch, booted_world):
+    """BAN_NEWBIES only gates NEW names -- an existing character (a stub
+    is found) goes straight to the password prompt."""
+    monkeypatch.setattr(
+        handler_pc.Pc,
+        "load_stub",
+        classmethod(
+            lambda cls, name: {
+                "name": name,
+                "is_banned": False,
+                "is_immortal": False,
+                "is_permit": False,
+            }
+        ),
+    )
+    ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_NEWBIES}))
+
+    d = _client(monkeypatch)
+    d.command_list = ["Oldtimer"]
+    d.cmd_ready = True
+
+    nanny.con_get_name(d)
+
+    assert d.active is True
+    assert d in merc.descriptor_list
+    assert "Password:" in d.send_buffer
+
+
+# ---------------------------------------------------------------------------
+# BAN_PERMIT, with and without is_permit from login.json
+# ---------------------------------------------------------------------------
+
+
+def _stub(name, is_permit):
+    return {
+        "name": name,
+        "is_banned": False,
+        "is_immortal": False,
+        "is_permit": is_permit,
+    }
+
+
+def test_permit_ban_refuses_character_without_plr_permit(monkeypatch, booted_world):
+    monkeypatch.setattr(
+        handler_pc.Pc, "load_stub", classmethod(lambda cls, name: _stub(name, False))
+    )
+    ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_PERMIT}))
+
+    d = _client(monkeypatch)
+    d.command_list = ["Grounded"]
+    d.cmd_ready = True
+
+    nanny.con_get_name(d)
+
+    assert d.active is False
+    assert d not in merc.descriptor_list
+    sent = b"".join(d.sock.sent).decode("cp1252")
+    assert "Your site has been banned from this mud." in sent
+
+
+def test_permit_ban_allows_character_with_plr_permit(monkeypatch, booted_world):
+    monkeypatch.setattr(
+        handler_pc.Pc, "load_stub", classmethod(lambda cls, name: _stub(name, True))
+    )
+    ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_PERMIT}))
+
+    d = _client(monkeypatch)
+    d.command_list = ["Permitted"]
+    d.cmd_ready = True
+
+    nanny.con_get_name(d)
+
+    assert d.active is True
+    assert d in merc.descriptor_list
+    assert "Password:" in d.send_buffer
+
+
+def test_old_stub_without_is_permit_key_treated_as_not_permitted(monkeypatch, booted_world):
+    """An old stub saved before this task has no "is_permit" key at all --
+    must read as not-permitted (False), not crash with a KeyError."""
+    stub_without_key = {"name": "Legacystub", "is_banned": False, "is_immortal": False}
+    monkeypatch.setattr(
+        handler_pc.Pc, "load_stub", classmethod(lambda cls, name: dict(stub_without_key))
+    )
+    ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_PERMIT}))
+
+    d = _client(monkeypatch)
+    d.command_list = ["Legacystub"]
+    d.cmd_ready = True
+
+    nanny.con_get_name(d)
+
+    assert d.active is False
+    assert d not in merc.descriptor_list
+    sent = b"".join(d.sock.sent).decode("cp1252")
+    assert "Your site has been banned from this mud." in sent
+
+
+def test_save_stub_persists_is_permit_from_plr_permit_bit(booted_world):
+    pc = make_pc(name="Permitholder")
+    pc.act.set_bit(merc.PLR_PERMIT)
+    pc.save_stub()
+
+    pathname = os.path.join(settings.PLAYER_DIR, "p", "Permitholder")
+    with open(os.path.join(pathname, "login.json")) as fp:
+        stub = json.load(fp)
+    assert stub["is_permit"] is True
+
+
+def test_save_stub_is_permit_false_without_the_bit(booted_world):
+    pc = make_pc(name="Unpermitted")
+    pc.save_stub()
+
+    pathname = os.path.join(settings.PLAYER_DIR, "u", "Unpermitted")
+    with open(os.path.join(pathname, "login.json")) as fp:
+        stub = json.load(fp)
+    assert stub["is_permit"] is False
+
+
+# ---------------------------------------------------------------------------
+# ban / permban / allow commands: listing, duplicates, trust override
+# ---------------------------------------------------------------------------
+
+
+def test_ban_with_no_sites_banned_says_so(booted_world):
+    admin = make_pc(name="Warden1", level=merc.L2)
+    out = run(admin, "ban")
+    assert "No sites banned at this time." in out
+
+
+def test_ban_lists_every_site_with_wildcards_and_type(booted_world):
+    # L1 trust satisfies both the L2 "ban" gate and the L1 "permban" gate.
+    admin = make_pc(name="Warden2", level=merc.L1)
+    run(admin, "ban *.evil.com newbies")
+    run(admin, "permban 1.2.3.4 permit")
+
+    out = run(admin, "ban")
+    assert "*.evil.com" in out
+    assert "newbies" in out
+    assert "temp" in out
+    assert "1.2.3.4" in out
+    assert "permit" in out
+    assert "perm" in out
+
+
+def test_ban_rejects_unknown_type(booted_world):
+    admin = make_pc(name="Warden3", level=merc.L2)
+    out = run(admin, "ban 1.2.3.4 bogus")
+    assert "Acceptable ban types are all, newbies, and permit." in out
+    assert ban.ban_list == []
+
+
+def test_ban_replaces_same_name_ban(booted_world):
+    admin = make_pc(name="Warden5", level=merc.L2)
+    run(admin, "ban 1.2.3.4 all")
+    assert len(ban.ban_list) == 1
+    run(admin, "ban 1.2.3.4 newbies")
+    assert len(ban.ban_list) == 1
+    assert ban.BAN_NEWBIES in ban.ban_list[0].flags
+    assert ban.BAN_ALL not in ban.ban_list[0].flags
+
+
+def test_ban_by_lower_trust_than_existing_ban_is_refused(booted_world):
+    high = make_pc(name="Archban", level=merc.L1)
+    run(high, "ban 1.2.3.4 all")
+
+    low = make_pc(name="Lowban", level=merc.L2)
+    out = run(low, "ban 1.2.3.4 newbies")
+
+    assert "That ban was set by a higher power." in out
+    assert len(ban.ban_list) == 1
+    assert ban.BAN_ALL in ban.ban_list[0].flags
+
+
+def test_allow_lifts_a_ban(booted_world):
+    admin = make_pc(name="Warden6", level=merc.L2)
+    run(admin, "ban 1.2.3.4 all")
+    out = run(admin, "allow 1.2.3.4")
+    assert "Ban on 1.2.3.4 lifted." in out
+    assert ban.ban_list == []
+
+
+def test_allow_unknown_site_says_not_banned(booted_world):
+    admin = make_pc(name="Warden7", level=merc.L2)
+    out = run(admin, "allow 9.9.9.9")
+    assert "Site is not banned." in out
+
+
+def test_allow_by_lower_trust_than_existing_ban_is_refused(booted_world):
+    high = make_pc(name="Archallow", level=merc.L1)
+    run(high, "ban 1.2.3.4 all")
+
+    low = make_pc(name="Lowallow", level=merc.L2)
+    out = run(low, "allow 1.2.3.4")
+
+    assert "You are not powerful enough to lift that ban." in out
+    assert len(ban.ban_list) == 1
+
+
+# ---------------------------------------------------------------------------
+# Persistence: permanent-only, file removed when empty, round trip
+# ---------------------------------------------------------------------------
+
+
+def _bans_file():
+    return os.path.join(settings.SYSTEM_DIR, "bans.json")
+
+
+def test_permban_writes_bans_file(booted_world):
+    admin = make_pc(name="Warden8", level=merc.L1)
+    run(admin, "permban 1.2.3.4 all")
+
+    assert os.path.isfile(_bans_file())
+    with open(_bans_file()) as fp:
+        data = json.load(fp)
+    assert data == [{"name": "1.2.3.4", "level": merc.L1, "flags": ["all", "permanent"]}]
+
+
+def test_plain_ban_does_not_write_bans_file(booted_world):
+    admin = make_pc(name="Warden9", level=merc.L2)
+    run(admin, "ban 1.2.3.4 all")
+
+    assert not os.path.isfile(_bans_file())
+
+
+def test_allow_rewrites_file_and_removes_it_when_empty(booted_world):
+    admin = make_pc(name="Warden10", level=merc.L1)
+    run(admin, "permban 1.2.3.4 all")
+    assert os.path.isfile(_bans_file())
+
+    run(admin, "allow 1.2.3.4")
+    assert not os.path.isfile(_bans_file())
+
+
+def test_allow_rewrites_file_keeping_other_permanent_bans(booted_world):
+    admin = make_pc(name="Warden11", level=merc.L1)
+    run(admin, "permban 1.2.3.4 all")
+    run(admin, "permban 5.6.7.8 newbies")
+    run(admin, "allow 1.2.3.4")
+
+    assert os.path.isfile(_bans_file())
+    with open(_bans_file()) as fp:
+        data = json.load(fp)
+    assert len(data) == 1
+    assert data[0]["name"] == "5.6.7.8"
+
+
+def test_load_bans_round_trips(booted_world):
+    ban.ban_list.append(ban.Ban("1.2.3.4", merc.L1, {ban.BAN_ALL, "permanent"}))
+    ban.save_bans()
+
+    ban.ban_list.clear()
+    ban.load_bans()
+
+    assert len(ban.ban_list) == 1
+    loaded = ban.ban_list[0]
+    assert loaded.name == "1.2.3.4"
+    assert loaded.level == merc.L1
+    assert loaded.flags == {ban.BAN_ALL, "permanent"}
+
+
+def test_load_bans_with_no_file_leaves_list_empty(booted_world):
+    assert not os.path.isfile(_bans_file())
+    ban.load_bans()
+    assert ban.ban_list == []

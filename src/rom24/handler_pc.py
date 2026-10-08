@@ -803,6 +803,10 @@ class Pc(living.Living):
         stub["auth"] = self.auth
         stub["is_immortal"] = self.is_immortal()
         stub["is_banned"] = self.act.is_set(merc.PLR_DENY)
+        # PLR_PERMIT (BAN_PERMIT's exemption) must be readable before the
+        # full pfile loads, at con_get_name's password-gate point -- so it
+        # goes in the save_stub, not the player.json-only path.
+        stub["is_permit"] = bool(self.act.is_set(merc.PLR_PERMIT))
         stub["instance_id"] = self.instance_id
         stub["last_login"] = self._last_login
         stub["last_logout"] = self._last_logout

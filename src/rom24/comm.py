@@ -6,6 +6,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+from rom24 import ban
 from rom24 import db
 from rom24 import game_utils
 from rom24 import handler_game
@@ -171,6 +172,20 @@ def init_descriptor(d):
     d.is_connected = MethodType(is_connected, d)
     d.set_connected(nanny.con_get_name)
     d.host = d.address
+
+    # Stock comm.c new_descriptor: a BAN_ALL site is refused before the
+    # greeting is ever sent, and never joins descriptor_list.
+    if ban.check_ban(d.host, ban.BAN_ALL):
+        d.send("Your site has been banned from this mud.\n")
+        # Flush right now: miniboa's poll() drops a deactivated client's
+        # pending output instead of sending it (see close_socket), and
+        # this descriptor never reaches the main loop that would normally
+        # flush it. d.socket_send is still the raw TelnetClient method
+        # here -- the process_output patch below hasn't run yet.
+        d.socket_send()
+        d.deactivate()
+        return
+
     greeting = random.choice(merc.greeting_list)
     d.send(greeting.text)
     d.active = True
