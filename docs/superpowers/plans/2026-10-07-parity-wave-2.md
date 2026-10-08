@@ -332,3 +332,18 @@ Also, a connection at the password prompt holds a `nanny.CharDummy`, which has n
 - Ids are unique across two new characters created in the same second.
 - An id survives save and load.
 - An existing id-0 pfile gets a nonzero id on load, and keeps it after it is saved again.
+
+---
+
+### Task 22: Authenticator login lockout (P1, found during the Task 20 fix round)
+
+**Bug.** `auth.TwoFactorAuth.time_code` (src/rom24/auth.py ~96) runs `moment // 30` on a float, which leaves a float. Then it calls `struct.pack(">q", moment)`, which raises `struct.error` every time. Result: every login with the authenticator turned on fails, the error goes to Discord, and the player is locked out.
+
+This is a port feature with no stock equivalent. The correct behavior is RFC 6238 TOTP: 30-second steps, an 8-byte big-endian integer counter, HMAC-SHA1, dynamic truncation, and 6 digits.
+
+**Fix.** Turn the counter into an int (`int(moment // 30)`). Check that the rest of time_code and verify match RFC 6238, including any accepted window of nearby time steps.
+
+**Tests:**
+- The RFC 6238 Appendix B SHA1 test vectors. Use the secret `12345678901234567890`. For each time, check the last 6 digits: 59 → 287082, 1111111109 → 081804, 1111111111 → 050471, 1234567890 → 005924, 2000000000 → 279052.
+- A real login through the nanny with the authenticator turned on. The `con_get_timecode` step accepts the right code and refuses a wrong one. Do NOT pin `verify`, and assert discord is empty.
+- Remove the `verify` pins that Task 20's tests use to dodge this bug.
