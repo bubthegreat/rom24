@@ -46,6 +46,12 @@ def do_sockets(ctx):
     count = 0
     lines = []
     for d in merc.descriptor_list:
+        # Stock lists every real d->character (stock loads the pfile at
+        # CON_GET_NAME). The port's password, authenticator and
+        # break-connect prompts hold a nanny.CharDummy, only the login stub:
+        # not a real character, so it is skipped like a NULL one.
+        if isinstance(d.character, nanny.CharDummy):
+            continue
         if d.character is not None and ch.can_see(d.character) and (
             not arg
             or game_utils.is_name(arg, d.character.name)

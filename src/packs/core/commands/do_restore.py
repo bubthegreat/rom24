@@ -9,6 +9,7 @@ from rom24 import fight
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
+from rom24 import nanny
 
 
 def do_restore(ctx):
@@ -43,7 +44,12 @@ def do_restore(ctx):
         # cure all
         for d in merc.descriptor_list:
             victim = d.character
-            if victim is None or victim.is_npc():
+            # Stock restores every real d->character. A nanny.CharDummy (the
+            # port's password, authenticator and break-connect prompts) is
+            # only the login stub, not a character: skip it like a NULL one.
+            if victim is None or isinstance(victim, nanny.CharDummy):
+                continue
+            if victim.is_npc():
                 continue
             victim.affect_strip("plague")
             victim.affect_strip("poison")
