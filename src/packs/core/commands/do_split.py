@@ -43,9 +43,9 @@ def do_split(ctx):
     if members < 2:
         ch.send("Just keep it all.\n")
         return
-    share_silver = amount_silver // members
+    share_silver = game_utils.c_div(amount_silver, members)
     extra_silver = amount_silver % members
-    share_gold = amount_gold // members
+    share_gold = game_utils.c_div(amount_gold, members)
     extra_gold = amount_gold % members
     if share_gold == 0 and share_silver == 0:
         ch.send("Don't even bother, cheapskate.\n")

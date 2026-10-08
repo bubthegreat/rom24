@@ -1,4 +1,3 @@
-import random
 import copy
 import os
 import json
@@ -383,7 +382,7 @@ def get_random_room(ch):
 
 
 def number_door(self=None):
-    return random.randint(0, 5)
+    return game_utils.number_range(0, 5)
 
 
 def find_door(ch, arg):

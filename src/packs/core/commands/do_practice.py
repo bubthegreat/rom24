@@ -73,8 +73,7 @@ def do_practice(ctx):
         else:
             ch.practice -= 1
             ch.learned[skill.name] += (
-                const.int_app[ch.stat(merc.STAT_INT)].learn
-                // skill.rating[ch.guild.name]
+                game_utils.c_div(const.int_app[ch.stat(merc.STAT_INT)].learn, skill.rating[ch.guild.name])
             )
             if ch.learned[skill.name] < adept:
                 handler_game.act("You practice $T.", ch, None, skill.name, merc.TO_CHAR)

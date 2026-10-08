@@ -1,7 +1,6 @@
-import random
-
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import merc
@@ -63,10 +62,10 @@ def spell_enchant_armor(ctx):
 
     fail = max(5, min(fail, 85))
 
-    result = random.randint(1, 100)
+    result = game_utils.number_range(1, 100)
 
     # the moment of truth */
-    if result < (fail // 5):  # item destroyed */
+    if result < game_utils.c_div(fail, 5):  # item destroyed */
         handler_game.act(
             "$p flares blindingly... and evaporates! ", ch, obj, None, merc.TO_CHAR
         )
@@ -76,7 +75,7 @@ def spell_enchant_armor(ctx):
         obj.extract()
         return
 
-    if result < (fail // 3):  # item disenchanted */
+    if result < game_utils.c_div(fail, 3):  # item disenchanted */
         handler_game.act(
             "$p glows brightly, then fades...oops.", ch, obj, None, merc.TO_CHAR
         )
@@ -111,7 +110,7 @@ def spell_enchant_armor(ctx):
             af_new.bitvector = paf.bitvector
             obj.affected.append(af_new)
 
-    if result <= (90 - level // 5):  # success!  */
+    if result <= (90 - game_utils.c_div(level, 5)):  # success!  */
         handler_game.act("$p shimmers with a gold aura.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p shimmers with a gold aura.", ch, obj, None, merc.TO_ROOM)
         obj.flags.magic = True

@@ -7,6 +7,7 @@ from rom24 import api
 from rom24 import state_checks
 from rom24 import merc
 from rom24 import interp
+from rom24 import game_utils
 
 
 def do_score(ctx):
@@ -19,7 +20,7 @@ def do_score(ctx):
             "" if ch.is_npc() else ch.title,
             ch.level,
             ch.get_age(),
-            (ch.played + (int)(time.time() - ch.logon)) // 3600,
+            game_utils.c_div(ch.played + (int)(time.time() - ch.logon), 3600),
         )
     )
 
@@ -45,8 +46,8 @@ def do_score(ctx):
         % (
             ch.carry_number,
             ch.can_carry_n(),
-            state_checks.get_carry_weight(ch) // 10,
-            ch.can_carry_w() // 10,
+            game_utils.c_div(state_checks.get_carry_weight(ch), 10),
+            game_utils.c_div(ch.can_carry_w(), 10),
         )
     )
     ch.send(

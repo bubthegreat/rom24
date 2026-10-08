@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -38,7 +37,7 @@ def do_steal(ctx):
         )
         return
     state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats)
-    percent = random.randint(1, 100)
+    percent = game_utils.number_range(1, 100)
 
     if not state_checks.IS_AWAKE(victim):
         percent -= 10
@@ -66,7 +65,7 @@ def do_steal(ctx):
         handler_game.act(
             "$n tried to steal from $N.\n", ch, None, victim, merc.TO_NOTVICT
         )
-        outcome = random.randint(0, 3)
+        outcome = game_utils.number_range(0, 3)
         buf = ""
         if outcome == 0:
             buf = "%s is a lousy thief!" % ch.name
@@ -104,8 +103,8 @@ def do_steal(ctx):
         return
     currency = ["coins", "coin", "gold", "silver"]
     if arg1 in currency:
-        gold = victim.gold * random.randint(1, ch.level) // merc.MAX_LEVEL
-        silver = victim.silver * random.randint(1, ch.level) // merc.MAX_LEVEL
+        gold = game_utils.c_div(victim.gold * game_utils.number_range(1, ch.level), merc.MAX_LEVEL)
+        silver = game_utils.c_div(victim.silver * game_utils.number_range(1, ch.level), merc.MAX_LEVEL)
         if gold <= 0 and silver <= 0:
             ch.send("You couldn't get any coins.\n")
             return

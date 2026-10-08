@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -55,7 +56,7 @@ def spell_slow(ctx):
     af.where = merc.TO_AFFECTS
     af.type = sn
     af.level = level
-    af.duration = level // 2
+    af.duration = game_utils.c_div(level, 2)
     af.location = merc.APPLY_DEX
     af.modifier = -1 - (level >= 18) - (level >= 25) - (level >= 32)
     af.bitvector = merc.AFF_SLOW

@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
 
@@ -36,7 +37,7 @@ def spell_sanctuary(ctx):
     af.where = merc.TO_AFFECTS
     af.type = sn
     af.level = level
-    af.duration = level // 6
+    af.duration = game_utils.c_div(level, 6)
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = merc.AFF_SANCTUARY

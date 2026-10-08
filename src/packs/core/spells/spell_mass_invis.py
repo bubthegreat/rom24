@@ -4,6 +4,7 @@ from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import game_utils
 
 
 @api.spell(
@@ -36,7 +37,7 @@ def spell_mass_invis(ctx):
         af = handler_game.AFFECT_DATA()
         af.where = merc.TO_AFFECTS
         af.type = sn
-        af.level = level // 2
+        af.level = game_utils.c_div(level, 2)
         af.duration = 24
         af.location = merc.APPLY_NONE
         af.modifier = 0

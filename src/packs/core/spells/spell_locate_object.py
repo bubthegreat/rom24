@@ -1,4 +1,3 @@
-import random
 from rom24 import api
 from rom24 import comm
 from rom24 import const
@@ -38,7 +37,7 @@ def spell_locate_object(ctx):
             not ch.can_see_item(item)
             or not game_utils.is_name(handler_magic.target_name, item.name)
             or item.flags.no_locate
-            or random.randint(1, 100) > 2 * level
+            or game_utils.number_range(1, 100) > 2 * level
             or ch.level < item.level
         ):
             continue

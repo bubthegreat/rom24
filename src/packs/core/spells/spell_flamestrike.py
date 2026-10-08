@@ -25,7 +25,7 @@ def spell_flamestrike(ctx):
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    dam = game_utils.dice(6 + level // 2, 8)
+    dam = game_utils.dice(6 + game_utils.c_div(level, 2), 8)
     if handler_magic.saves_spell(level, victim, merc.DAM_FIRE):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_FIRE, True)

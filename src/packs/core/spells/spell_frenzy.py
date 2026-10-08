@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
@@ -60,8 +61,8 @@ def spell_frenzy(ctx):
     af.where = merc.TO_AFFECTS
     af.type = sn
     af.level = level
-    af.duration = level // 3
-    af.modifier = level // 6
+    af.duration = game_utils.c_div(level, 3)
+    af.modifier = game_utils.c_div(level, 6)
     af.bitvector = 0
 
     af.location = merc.APPLY_HITROLL
@@ -70,7 +71,7 @@ def spell_frenzy(ctx):
     af.location = merc.APPLY_DAMROLL
     victim.affect_add(af)
 
-    af.modifier = 10 * (level // 12)
+    af.modifier = 10 * game_utils.c_div(level, 12)
     af.location = merc.APPLY_AC
     victim.affect_add(af)
 

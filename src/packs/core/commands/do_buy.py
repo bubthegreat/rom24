@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -60,9 +59,9 @@ def do_buy(ctx):
             ch.send("You're not powerful enough to master this pet.\n")
             return
         # haggle
-        roll = random.randint(1, 100)
+        roll = game_utils.number_range(1, 100)
         if roll < ch.get_skill("haggle"):
-            cost -= cost // 2 * roll // 100
+            cost -= game_utils.c_div(game_utils.c_div(cost, 2) * roll, 100)
             ch.send("You haggle the price down to %d coins.\n" % cost)
             if ch.is_pc:
                 ch.check_improve("haggle", True, 4)
@@ -156,9 +155,9 @@ def do_buy(ctx):
             ch.send("You can't carry that much weight.\n")
             return
         # haggle
-        roll = random.randint(1, 100)
+        roll = game_utils.number_range(1, 100)
         if not obj.flags.sell_extract and roll < ch.get_skill("haggle"):
-            cost -= obj.cost // 2 * roll // 100
+            cost -= game_utils.c_div(game_utils.c_div(obj.cost, 2) * roll, 100)
             handler_game.act("You haggle with $N.", ch, None, keeper, merc.TO_CHAR)
             if ch.is_pc:
                 ch.check_improve("haggle", True, 4)
@@ -179,8 +178,8 @@ def do_buy(ctx):
             )
 
         ch.deduct_cost(cost * number)
-        keeper.gold += cost * number // 100
-        keeper.silver += cost * number - (cost * number // 100) * 100
+        keeper.gold += game_utils.c_div(cost * number, 100)
+        keeper.silver += cost * number - game_utils.c_div(cost * number, 100) * 100
         t_obj = None
         if obj.flags.shop_inventory:
             items = []

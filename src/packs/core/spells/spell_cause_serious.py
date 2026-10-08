@@ -25,6 +25,6 @@ def spell_cause_serious(ctx):
     victim = ctx.target
     target = ctx.target_type
     fight.damage(
-        ch, victim, game_utils.dice(2, 8) + level // 2, sn, merc.DAM_HARM, True
+        ch, victim, game_utils.dice(2, 8) + game_utils.c_div(level, 2), sn, merc.DAM_HARM, True
     )
     return

@@ -125,14 +125,14 @@ def do_mstat(ctx):
         )
     ch.send(
         "Carry number: %d  Carry weight: %ld\n"
-        % (victim.carry_number, state_checks.get_carry_weight(victim) // 10)
+        % (victim.carry_number, game_utils.c_div(state_checks.get_carry_weight(victim), 10))
     )
     if not victim.is_npc():
         ch.send(
             "Age: %d  Played: %d  Last Level: %d  Timer: %d\n"
             % (
                 victim.get_age(),
-                (int)(victim.played + time.time() - victim.logon) // 3600,
+                game_utils.c_div((int)(victim.played + time.time() - victim.logon), 3600),
                 victim.last_level,
                 victim.timer,
             )

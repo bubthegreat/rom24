@@ -153,19 +153,15 @@ def test_spell_calm_ignores_idle_bystanders_level(monkeypatch, booted_world):
     """Round 2: spell_calm's chance-of-success loop (count/mlevel/high_level)
     must only sum characters who are actually fighting (magic.c spell_calm:
     the whole body sits inside ``if (vch->position == POS_FIGHTING)``), not
-    every room occupant. A room with one low-level fighter and several idle
-    high-level bystanders must compute mlevel from the fighter alone.
+    every room occupant. A room with two level-10 fighters and three idle
+    level-100 bystanders must compute mlevel from the fighters alone.
 
-    ``in_room`` is a read-only property (no setter), so this test can't
-    swap in a fake room to dodge whatever else is already in the real,
-    session-shared Limbo room. Instead it replicates stock's
-    position-gated sum, by hand, over whatever is actually in the room
-    right now (this test's own idle bystanders plus any pre-existing
-    residue), and pins the roll to exactly that value. A fixed
-    implementation's own mlevel then equals the roll (``roll >= mlevel``
-    trivially holds); a buggy one that also counts idle bystanders
-    computes a strictly larger mlevel than this roll, so the fighter would
-    stay locked in combat.
+    Limbo holds only this test's own characters (the root conftest
+    extracts every test's leftovers), so the stock value comes straight
+    from the two fighters: the NPC adds its level (10) and the PC adds
+    half its level (10 / 2 = 5). The roll is pinned to exactly that value.
+    A fixed spell_calm then sees ``roll >= mlevel``; a buggy one that also
+    counts the bystanders gets a far larger mlevel and the fight goes on.
     """
     from rom24 import handler_magic
 
@@ -174,20 +170,16 @@ def test_spell_calm_ignores_idle_bystanders_level(monkeypatch, booted_world):
     fighter_a = make_pc(name="Calmfightera", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)
     fighter_b = spawn_mob(MOB_VNUM, room, level=10)
     bystanders = [spawn_mob(MOB_VNUM, room, level=100) for _ in range(3)]
+    own = [caster, fighter_a, fighter_b, *bystanders]
 
     fight.set_fighting(fighter_a, fighter_b)
     fight.set_fighting(fighter_b, fighter_a)
-
-    count = 0
-    mlevel = 0
-    for vch_id in room.people:
-        vch = instance.characters[vch_id]
-        if vch.position == merc.POS_FIGHTING:
-            count += 1
-            mlevel += vch.level if vch.is_npc() else vch.level // 2
+    mlevel = fighter_b.level + fighter_a.level // 2  # NPC full, PC half
     monkeypatch.setattr(random, "randint", lambda a, b: mlevel)
 
     try:
+        assert sorted(room.people) == sorted(ch.instance_id for ch in own)
+
         handler_magic.obj_cast_spell("calm", caster.level, caster, None, None)
 
         assert fighter_a.fighting is None, (
@@ -203,8 +195,5 @@ def test_spell_calm_ignores_idle_bystanders_level(monkeypatch, booted_world):
     finally:
         fight.stop_fighting(fighter_a, True)
         fight.stop_fighting(fighter_b, True)
-        caster.extract(True)
-        fighter_a.extract(True)
-        fighter_b.extract(True)
-        for bystander in bystanders:
-            bystander.extract(True)
+        for ch in own:
+            ch.extract(True)

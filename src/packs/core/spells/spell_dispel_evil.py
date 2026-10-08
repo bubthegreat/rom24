@@ -45,5 +45,5 @@ def spell_dispel_evil(ctx):
     else:
         dam = max(victim.hit, game_utils.dice(level, 4))
     if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_HOLY, True)

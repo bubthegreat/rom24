@@ -1,5 +1,3 @@
-import random
-
 from rom24 import api
 from rom24 import const
 from rom24 import effects
@@ -40,14 +38,14 @@ def spell_lightning_breath(ctx):
     )
 
     hpch = max(10, ch.hit)
-    hp_dam = random.randint(hpch // 9 + 1, hpch // 5)
+    hp_dam = game_utils.number_range(game_utils.c_div(hpch, 9) + 1, game_utils.c_div(hpch, 5))
     dice_dam = game_utils.dice(level, 20)
 
-    dam = max(hp_dam + dice_dam // 10, dice_dam + hp_dam // 10)
+    dam = max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
 
     if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
-        effects.shock_effect(victim, level // 2, dam // 4, merc.TARGET_CHAR)
-        fight.damage(ch, victim, dam // 2, sn, merc.DAM_LIGHTNING, True)
+        effects.shock_effect(victim, game_utils.c_div(level, 2), game_utils.c_div(dam, 4), merc.TARGET_CHAR)
+        fight.damage(ch, victim, game_utils.c_div(dam, 2), sn, merc.DAM_LIGHTNING, True)
     else:
         effects.shock_effect(victim, level, dam, merc.TARGET_CHAR)
         fight.damage(ch, victim, dam, sn, merc.DAM_LIGHTNING, True)

@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import game_utils
 
 
 @api.spell(
@@ -69,7 +70,7 @@ def spell_portal(ctx):
     portal = object_creator.create_item(
         instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
     )
-    portal.timer = 2 + level // 25
+    portal.timer = 2 + game_utils.c_div(level, 25)
     portal.value[3] = victim.in_room.instance_id
 
     ch.in_room.put(portal)

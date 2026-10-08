@@ -23,7 +23,7 @@ from rom24 import music
 
 # Advancement stuff.
 def advance_level(ch, hide):
-    ch.last_level = (ch.played + (int)(merc.current_time - ch.logon)) // 3600
+    ch.last_level = game_utils.c_div(ch.played + (int)(merc.current_time - ch.logon), 3600)
 
     buf = "the %s" % (
         const.title_table[ch.guild.name][ch.level][
@@ -32,7 +32,7 @@ def advance_level(ch, hide):
     )
     game_utils.set_title(ch, buf)
 
-    add_hp = const.con_app[ch.stat(merc.STAT_CON)].hitp + random.randint(
+    add_hp = const.con_app[ch.stat(merc.STAT_CON)].hitp + game_utils.number_range(
         ch.guild.hp_min, ch.guild.hp_max
     )
     # Stock number_range(2, (2*INT+WIS)/5) and number_range(1, (CON+DEX)/6):
@@ -40,18 +40,18 @@ def advance_level(ch, hide):
     # bound, which random.randint raises on; number_range returns the
     # lower bound outright instead.
     add_mana = game_utils.number_range(
-        2, (2 * ch.stat(merc.STAT_INT) + ch.stat(merc.STAT_WIS)) // 5
+        2, game_utils.c_div(2 * ch.stat(merc.STAT_INT) + ch.stat(merc.STAT_WIS), 5)
     )
     if not ch.guild.fMana:
-        add_mana //= 2
+        add_mana = game_utils.c_div(add_mana, 2)
     add_move = game_utils.number_range(
-        1, (ch.stat(merc.STAT_CON) + ch.stat(merc.STAT_DEX)) // 6
+        1, game_utils.c_div(ch.stat(merc.STAT_CON) + ch.stat(merc.STAT_DEX), 6)
     )
     add_prac = const.wis_app[ch.stat(merc.STAT_WIS)].practice
 
-    add_hp = add_hp * 9 // 10
-    add_mana = add_mana * 9 // 10
-    add_move = add_move * 9 // 10
+    add_hp = game_utils.c_div(add_hp * 9, 10)
+    add_mana = game_utils.c_div(add_mana * 9, 10)
+    add_move = game_utils.c_div(add_move * 9, 10)
 
     add_hp = max(2, add_hp)
     add_mana = max(2, add_mana)
@@ -110,19 +110,19 @@ def hit_gain(ch):
             gain *= 2
 
         if ch.position == merc.POS_SLEEPING:
-            gain = 3 * gain // 2
+            gain = game_utils.c_div(3 * gain, 2)
         elif ch.position == merc.POS_RESTING:
             pass
         elif ch.position == merc.POS_FIGHTING:
-            gain //= 3
+            gain = game_utils.c_div(gain, 3)
         else:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
     else:
-        gain = max(3, ch.stat(merc.STAT_CON) - 3 + ch.level // 2)
+        gain = max(3, ch.stat(merc.STAT_CON) - 3 + game_utils.c_div(ch.level, 2))
         gain += ch.guild.hp_max - 10
-        number = random.randint(1, 100)
+        number = game_utils.number_range(1, 100)
         if number < ch.get_skill("fast healing"):
-            gain += number * gain // 100
+            gain += game_utils.c_div(number * gain, 100)
             if ch.hit < ch.max_hit:
                 if ch.is_pc:
                     ch.check_improve("fast healing", True, 8)
@@ -130,32 +130,32 @@ def hit_gain(ch):
         if ch.position == merc.POS_SLEEPING:
             pass
         elif ch.position == merc.POS_RESTING:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
         elif ch.position == merc.POS_FIGHTING:
-            gain //= 6
+            gain = game_utils.c_div(gain, 6)
         else:
-            gain //= 4
+            gain = game_utils.c_div(gain, 4)
 
         if not ch.condition[merc.COND_HUNGER]:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
 
         if not ch.condition[merc.COND_THIRST]:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
 
-    gain = gain * ch.in_room.heal_rate // 100
+    gain = game_utils.c_div(gain * ch.in_room.heal_rate, 100)
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = gain * furniture.value[3] // 100
+        gain = game_utils.c_div(gain * furniture.value[3], 100)
 
     if ch.is_affected(merc.AFF_POISON):
-        gain //= 4
+        gain = game_utils.c_div(gain, 4)
 
     if ch.is_affected(merc.AFF_PLAGUE):
-        gain //= 8
+        gain = game_utils.c_div(gain, 8)
 
     if ch.is_affected(merc.AFF_HASTE) or ch.is_affected(merc.AFF_SLOW):
-        gain //= 2
+        gain = game_utils.c_div(gain, 2)
 
     return int(min(gain, ch.max_hit - ch.hit))
 
@@ -167,53 +167,53 @@ def mana_gain(ch):
     if ch.is_npc():
         gain = 5 + ch.level
         if ch.position == merc.POS_SLEEPING:
-            gain = 3 * gain // 2
+            gain = game_utils.c_div(3 * gain, 2)
         elif ch.position == merc.POS_RESTING:
             pass
         elif ch.position == merc.POS_FIGHTING:
-            gain //= 3
+            gain = game_utils.c_div(gain, 3)
         else:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
     else:
-        gain = (ch.stat(merc.STAT_WIS) + ch.stat(merc.STAT_INT) + ch.level) // 2
-        number = random.randint(1, 100)
+        gain = game_utils.c_div(ch.stat(merc.STAT_WIS) + ch.stat(merc.STAT_INT) + ch.level, 2)
+        number = game_utils.number_range(1, 100)
         if number < ch.get_skill("meditation"):
-            gain += number * gain // 100
+            gain += game_utils.c_div(number * gain, 100)
             if ch.mana < ch.max_mana:
                 if ch.is_pc:
                     ch.check_improve("meditation", True, 8)
 
         if not ch.guild.fMana:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
         if ch.position == merc.POS_SLEEPING:
             pass
         elif ch.position == merc.POS_RESTING:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
         elif ch.position == merc.POS_FIGHTING:
-            gain //= 6
+            gain = game_utils.c_div(gain, 6)
         else:
-            gain //= 4
+            gain = game_utils.c_div(gain, 4)
 
         if not ch.condition[merc.COND_HUNGER]:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
 
         if not ch.condition[merc.COND_THIRST]:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
 
-    gain = gain * ch.in_room.mana_rate // 100
+    gain = game_utils.c_div(gain * ch.in_room.mana_rate, 100)
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = gain * furniture.value[4] // 100
+        gain = game_utils.c_div(gain * furniture.value[4], 100)
 
     if ch.is_affected(merc.AFF_POISON):
-        gain //= 4
+        gain = game_utils.c_div(gain, 4)
 
     if ch.is_affected(merc.AFF_PLAGUE):
-        gain //= 8
+        gain = game_utils.c_div(gain, 8)
 
     if ch.is_affected(merc.AFF_HASTE) or ch.is_affected(merc.AFF_SLOW):
-        gain //= 2
+        gain = game_utils.c_div(gain, 2)
 
     return int(min(gain, ch.max_mana - ch.mana))
 
@@ -230,28 +230,28 @@ def move_gain(ch):
         if ch.position == merc.POS_SLEEPING:
             gain += ch.stat(merc.STAT_DEX)
         elif ch.position == merc.POS_RESTING:
-            gain += ch.stat(merc.STAT_DEX) // 2
+            gain += game_utils.c_div(ch.stat(merc.STAT_DEX), 2)
 
         if not ch.condition[merc.COND_HUNGER]:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
 
         if not ch.condition[merc.COND_THIRST]:
-            gain //= 2
+            gain = game_utils.c_div(gain, 2)
 
-    gain = gain * ch.in_room.heal_rate // 100
+    gain = game_utils.c_div(gain * ch.in_room.heal_rate, 100)
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = gain * furniture.value[3] // 100
+        gain = game_utils.c_div(gain * furniture.value[3], 100)
 
     if ch.is_affected(merc.AFF_POISON):
-        gain //= 4
+        gain = game_utils.c_div(gain, 4)
 
     if ch.is_affected(merc.AFF_PLAGUE):
-        gain //= 8
+        gain = game_utils.c_div(gain, 8)
 
     if ch.is_affected(merc.AFF_HASTE) or ch.is_affected(merc.AFF_SLOW):
-        gain //= 2
+        gain = game_utils.c_div(gain, 2)
 
     return int(min(gain, ch.max_move - ch.move))
 
@@ -301,8 +301,8 @@ def npc_update():
 
             if npc.pShop:  # give him some gold */
                 if (npc.gold * 100 + npc.silver) < npc.wealth:
-                    npc.gold += npc.wealth * random.randint(1, 20) // 5000000
-                    npc.silver += npc.wealth * random.randint(1, 20) // 50000
+                    npc.gold += game_utils.c_div(npc.wealth * game_utils.number_range(1, 20), 5000000)
+                    npc.silver += game_utils.c_div(npc.wealth * game_utils.number_range(1, 20), 50000)
 
             # That's all for sleeping / busy monster, and empty zones */
             if npc.position != merc.POS_STANDING:
@@ -485,7 +485,7 @@ def char_update():
                     and not ch.desc
                     and not ch.fighting
                     and not ch.is_affected(merc.AFF_CHARM)
-                    and random.randint(1, 100) < 5
+                    and game_utils.number_range(1, 100) < 5
                 ):
                     handler_game.act("$n wanders on home.", ch, None, None, merc.TO_ROOM)
                     ch.extract(True)
@@ -552,7 +552,7 @@ def char_update():
             for paf in ch.affected[:]:
                 if paf.duration > 0:
                     paf.duration -= 1
-                    if random.randint(0, 4) == 0 and paf.level > 0:
+                    if game_utils.number_range(0, 4) == 0 and paf.level > 0:
                         paf.level -= 1  # spell strength fades with time */
                 elif paf.duration < 0:
                     pass
@@ -595,7 +595,7 @@ def char_update():
                 plague.where = merc.TO_AFFECTS
                 plague.type = "plague"
                 plague.level = af.level - 1
-                plague.duration = random.randint(1, 2 * plague.level)
+                plague.duration = game_utils.number_range(1, 2 * plague.level)
                 plague.location = merc.APPLY_STR
                 plague.modifier = -5
                 plague.bitvector = merc.AFF_PLAGUE
@@ -616,7 +616,7 @@ def char_update():
                             "$n shivers and looks very ill.", vch, None, None, merc.TO_ROOM
                         )
                         vch.affect_join(plague)
-                dam = min(ch.level, af.level // 5 + 1)
+                dam = min(ch.level, game_utils.c_div(af.level, 5) + 1)
                 ch.mana -= dam
                 ch.move -= dam
                 fight.damage(ch, ch, dam, "plague", merc.DAM_DISEASE, False)
@@ -630,9 +630,9 @@ def char_update():
                     )
                     ch.send("You shiver and suffer.\n")
                     fight.damage(
-                        ch, ch, poison.level // 10 + 1, "poison", merc.DAM_POISON, False
+                        ch, ch, game_utils.c_div(poison.level, 10) + 1, "poison", merc.DAM_POISON, False
                     )
-            elif ch.position == merc.POS_INCAP and random.randint(0, 1) == 0:
+            elif ch.position == merc.POS_INCAP and game_utils.number_range(0, 1) == 0:
                 fight.damage(ch, ch, 1, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
             elif ch.position == merc.POS_MORTAL:
                 fight.damage(ch, ch, 1, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
@@ -661,7 +661,7 @@ def item_update():
             for paf in item.affected[:]:
                 if paf.duration > 0:
                     paf.duration -= 1
-                    if random.randint(0, 4) == 0 and paf.level > 0:
+                    if game_utils.number_range(0, 4) == 0 and paf.level > 0:
                         paf.level -= 1  # spell strength fades with time */
                 elif paf.duration < 0:
                     pass
@@ -735,7 +735,7 @@ def item_update():
                 pass
             elif item.in_living:
                 if state_checks.IS_NPC(item.in_living) and item.in_living.pShop:
-                    item.in_living.silver += item.cost // 5
+                    item.in_living.silver += game_utils.c_div(item.cost, 5)
                 else:
                     handler_game.act(
                         message,
@@ -832,7 +832,7 @@ def aggr_update():
                     or not ch.is_awake()
                     or (ch.act.is_set(merc.ACT_WIMPY) and wch.is_awake())
                     or not ch.can_see(wch)
-                    or random.randint(0, 1) == 0
+                    or game_utils.number_range(0, 1) == 0
                 ):
                     continue
 
@@ -851,7 +851,7 @@ def aggr_update():
                         and (not ch.act.is_set(merc.ACT_WIMPY) or not vch.is_awake())
                         and ch.can_see(vch)
                     ):
-                        if random.randint(0, count) == 0:
+                        if game_utils.number_range(0, count) == 0:
                             victim = vch
                         count += 1
 

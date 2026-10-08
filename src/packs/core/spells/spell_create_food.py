@@ -4,6 +4,7 @@ from rom24 import handler_game
 from rom24 import merc
 from rom24 import object_creator
 from rom24 import instance
+from rom24 import game_utils
 
 
 @api.spell(
@@ -28,7 +29,7 @@ def spell_create_food(ctx):
     mushroom = object_creator.create_item(
         instance.item_templates[merc.OBJ_VNUM_MUSHROOM], 0
     )
-    mushroom.value[0] = level // 2
+    mushroom.value[0] = game_utils.c_div(level, 2)
     mushroom.value[1] = level
     ch.in_room.put(mushroom)
     handler_game.act("$p suddenly appears.", ch, mushroom, None, merc.TO_ROOM)

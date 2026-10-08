@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -33,9 +34,9 @@ def spell_weaken(ctx):
     af.where = merc.TO_AFFECTS
     af.type = sn
     af.level = level
-    af.duration = level // 2
+    af.duration = game_utils.c_div(level, 2)
     af.location = merc.APPLY_STR
-    af.modifier = -1 * (level // 5)
+    af.modifier = -1 * game_utils.c_div(level, 5)
     af.bitvector = merc.AFF_WEAKEN
     victim.affect_add(af)
     victim.send("You feel your strength slip away.\n")

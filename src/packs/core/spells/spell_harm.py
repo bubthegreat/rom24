@@ -27,6 +27,6 @@ def spell_harm(ctx):
     target = ctx.target_type
     dam = max(20, victim.hit - game_utils.dice(1, 4))
     if handler_magic.saves_spell(level, victim, merc.DAM_HARM):
-        dam = min(50, dam // 2)
+        dam = min(50, game_utils.c_div(dam, 2))
     dam = min(100, dam)
     fight.damage(ch, victim, dam, sn, merc.DAM_HARM, True)

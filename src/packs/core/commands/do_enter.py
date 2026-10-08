@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -10,6 +9,7 @@ from rom24 import handler_room
 from rom24 import state_checks
 from rom24 import instance
 from rom24 import api
+from rom24 import game_utils
 
 
 # RT Enter portals
@@ -49,7 +49,7 @@ def do_enter(ctx):
             location = handler_room.get_random_room(ch)
             portal.value[3] = location.vnum  # for record keeping :)
         elif state_checks.IS_SET(portal.value[2], merc.GATE_BUGGY) and (
-            random.randint(1, 100) < 5
+            game_utils.number_range(1, 100) < 5
         ):
             location = handler_room.get_random_room(ch)
         else:

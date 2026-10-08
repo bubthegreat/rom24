@@ -102,7 +102,7 @@ def check_assist(ch, victim):
                     and rch.off_flags.is_set(ASSIST_VNUM)
                 )
             ):
-                if random.randint(0, 1) == 0:
+                if game_utils.number_range(0, 1) == 0:
                     continue
 
                 target = None
@@ -112,7 +112,7 @@ def check_assist(ch, victim):
                     if (
                         rch.can_see(vch)
                         and vch.is_same_group(victim)
-                        and random.randint(0, number) == 0
+                        and game_utils.number_range(0, number) == 0
                     ):
                         target = vch
                         number += 1
@@ -142,24 +142,24 @@ def multi_hit(ch, victim, dt):
     if ch.fighting != victim or dt == "backstab":
         return
 
-    chance = ch.get_skill("second attack") // 2
+    chance = game_utils.c_div(ch.get_skill("second attack"), 2)
 
     if ch.is_affected(AFF_SLOW):
-        chance //= 2
+        chance = game_utils.c_div(chance, 2)
 
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         one_hit(ch, victim, dt)
         if ch.is_pc:
             ch.check_improve("second attack", True, 5)
         if ch.fighting != victim:
             return
 
-    chance = ch.get_skill("third attack") // 4
+    chance = game_utils.c_div(ch.get_skill("third attack"), 4)
 
     if ch.is_affected(AFF_SLOW):
         chance = 0
 
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         one_hit(ch, victim, dt)
         if ch.is_pc:
             ch.check_improve("third attack", True, 6)
@@ -190,21 +190,21 @@ def mob_hit(ch, victim, dt):
     if ch.fighting != victim or dt == "backstab":
         return
 
-    chance = ch.get_skill("second attack") // 2
+    chance = game_utils.c_div(ch.get_skill("second attack"), 2)
 
     if ch.is_affected(AFF_SLOW) and not ch.off_flags.is_set(OFF_FAST):
-        chance //= 2
+        chance = game_utils.c_div(chance, 2)
 
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         one_hit(ch, victim, dt)
         if ch.fighting != victim:
             return
-    chance = ch.get_skill("third attack") // 4
+    chance = game_utils.c_div(ch.get_skill("third attack"), 4)
 
     if ch.is_affected(AFF_SLOW) and not ch.off_flags.is_set(OFF_FAST):
         chance = 0
 
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         one_hit(ch, victim, dt)
         if ch.fighting != victim:
             return
@@ -213,7 +213,7 @@ def mob_hit(ch, victim, dt):
     if ch.wait > 0:
         return
 
-    number = random.randint(0, 2)
+    number = game_utils.number_range(0, 2)
 
     if number == 1 and ch.act.is_set(ACT_MAGE):
         pass
@@ -225,7 +225,7 @@ def mob_hit(ch, victim, dt):
 
     # now for the skills */
 
-    number = random.randint(0, 8)
+    number = game_utils.number_range(0, 8)
 
     if number == 0:
         if ch.off_flags.is_set(OFF_BASH):
@@ -360,7 +360,7 @@ def one_hit(ch, victim, dt):
         victim_ac += 6
 
     # * The moment of excitement!
-    diceroll = random.randint(0, 19)
+    diceroll = game_utils.number_range(0, 19)
     if diceroll == 0 or (diceroll != 19 and diceroll < thac0 - victim_ac):
         # Miss. */
         damage(ch, victim, 0, dt, dam_type, True)
@@ -369,9 +369,9 @@ def one_hit(ch, victim, dt):
         # Calc damage.
     if ch.is_npc() and (not ch.new_format or wield is None):
         if not ch.new_format:
-            dam = random.randint(ch.level // 2, ch.level * 3 // 2)
+            dam = game_utils.number_range(game_utils.c_div(ch.level, 2), game_utils.c_div(ch.level * 3, 2))
             if wield is not None:
-                dam += dam // 2
+                dam += game_utils.c_div(dam, 2)
         else:
             dam = game_utils.dice(ch.damage[DICE_NUMBER], ch.damage[DICE_TYPE])
     else:
@@ -380,44 +380,44 @@ def one_hit(ch, victim, dt):
                 ch.check_improve(sn, True, 5)
         if wield:
             if wield.new_format:
-                dam = game_utils.dice(wield.value[1], wield.value[2]) * skill // 100
+                dam = game_utils.c_div(game_utils.dice(wield.value[1], wield.value[2]) * skill, 100)
             else:
-                dam = random.randint(
-                    wield.value[1] * skill // 100, wield.value[2] * skill // 100
+                dam = game_utils.number_range(
+                    game_utils.c_div(wield.value[1] * skill, 100), game_utils.c_div(wield.value[2] * skill, 100)
                 )
 
             if not ch.get_eq("off_hand"):  # no shield = more */
-                dam = dam * 11 // 10
+                dam = game_utils.c_div(dam * 11, 10)
             # sharpness! */
             if wield.flags.sharp:
-                percent = random.randint(1, 100)
-                if percent <= (skill // 8):
-                    dam = 2 * dam + (dam * 2 * percent // 100)
+                percent = game_utils.number_range(1, 100)
+                if percent <= game_utils.c_div(skill, 8):
+                    dam = 2 * dam + game_utils.c_div(dam * 2 * percent, 100)
         else:
-            low = 1 + 4 * skill // 100
-            high = 2 * ch.level // 3 * skill // 100
+            low = 1 + game_utils.c_div(4 * skill, 100)
+            high = game_utils.c_div(game_utils.c_div(2 * ch.level, 3) * skill, 100)
             if low <= high:
-                dam = random.randint(low, high)
+                dam = game_utils.number_range(low, high)
             else:
                 dam = low
     #
     # * Bonuses.
     if ch.get_skill("enhanced damage") > 0:
-        diceroll = random.randint(1, 100)
+        diceroll = game_utils.number_range(1, 100)
         if diceroll <= ch.get_skill("enhanced damage"):
             if ch.is_pc:
                 ch.check_improve("enhanced damage", True, 6)
-            dam += 2 * (dam * diceroll // 300)
+            dam += 2 * game_utils.c_div(dam * diceroll, 300)
     if not state_checks.IS_AWAKE(victim):
         dam *= 2
     elif victim.position < POS_FIGHTING:
-        dam = dam * 3 // 2
+        dam = game_utils.c_div(dam * 3, 2)
 
     if dt == "backstab" and wield:
         if wield.value[0] != 2:
-            dam *= 2 + (ch.level // 10)
+            dam *= 2 + game_utils.c_div(ch.level, 10)
         else:
-            dam *= 2 + (ch.level // 8)
+            dam *= 2 + game_utils.c_div(ch.level, 8)
     # GET_DAMROLL can be negative; c_div stays truncating like stock's `/`.
     dam += game_utils.c_div(state_checks.GET_DAMROLL(ch) * min(100, skill), 100)
 
@@ -439,7 +439,7 @@ def one_hit(ch, victim, dt):
                 level = poison.level
             else:
                 level = wield.level
-            if not handler_magic.saves_spell(level // 2, victim, DAM_POISON):
+            if not handler_magic.saves_spell(game_utils.c_div(level, 2), victim, DAM_POISON):
                 victim.send("You feel poison coursing through your veins.")
                 handler_game.act(
                     "$n is poisoned by the venom on $p.", victim, wield, None, TO_ROOM
@@ -447,8 +447,8 @@ def one_hit(ch, victim, dt):
                 af = handler_game.AFFECT_DATA()
                 af.where = TO_AFFECTS
                 af.type = "poison"
-                af.level = level * 3 // 4
-                af.duration = level // 2
+                af.level = game_utils.c_div(level * 3, 4)
+                af.duration = game_utils.c_div(level, 2)
                 af.location = APPLY_STR
                 af.modifier = -1
                 af.bitvector = AFF_POISON
@@ -464,22 +464,22 @@ def one_hit(ch, victim, dt):
                     )
 
             if ch.fighting == victim and wield.flags.vampiric:
-                dam = random.randint(1, wield.level // 5 + 1)
+                dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 1)
                 handler_game.act("$p draws life from $n.", victim, wield, None, TO_ROOM)
                 handler_game.act(
                     "You feel $p drawing your life away.", victim, wield, None, TO_CHAR
                 )
                 damage(ch, victim, dam, 0, DAM_NEGATIVE, False)
                 ch.alignment = max(-1000, ch.alignment - 1)
-                ch.hit += dam // 2
+                ch.hit += game_utils.c_div(dam, 2)
             if ch.fighting == victim and wield.flags.flaming:
-                dam = random.randint(1, wield.level // 4 + 1)
+                dam = game_utils.number_range(1, game_utils.c_div(wield.level, 4) + 1)
                 handler_game.act("$n is burned by $p.", victim, wield, None, TO_ROOM)
                 handler_game.act("$p sears your flesh.", victim, wield, None, TO_CHAR)
-                effects.fire_effect(victim, wield.level // 2, dam, TARGET_CHAR)
+                effects.fire_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
                 damage(ch, victim, dam, 0, DAM_FIRE, False)
             if ch.fighting == victim and wield.flags.frost:
-                dam = random.randint(1, wield.level // 6 + 2)
+                dam = game_utils.number_range(1, game_utils.c_div(wield.level, 6) + 2)
                 handler_game.act("$p freezes $n.", victim, wield, None, TO_ROOM)
                 handler_game.act(
                     "The cold touch of $p surrounds you with ice.",
@@ -488,15 +488,15 @@ def one_hit(ch, victim, dt):
                     None,
                     TO_CHAR,
                 )
-                effects.cold_effect(victim, wield.level // 2, dam, TARGET_CHAR)
+                effects.cold_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
                 damage(ch, victim, dam, 0, DAM_COLD, False)
             if ch.fighting == victim and wield.flags.shocking:
-                dam = random.randint(1, wield.level // 5 + 2)
+                dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 2)
                 handler_game.act(
                     "$n is struck by lightning from $p.", victim, wield, None, TO_ROOM
                 )
                 handler_game.act("You are shocked by $p.", victim, wield, None, TO_CHAR)
-                effects.shock_effect(victim, wield.level // 2, dam, TARGET_CHAR)
+                effects.shock_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
                 damage(ch, victim, dam, 0, DAM_LIGHTNING, False)
     return
 
@@ -518,9 +518,9 @@ def damage(ch, victim, dam, dt, dam_type, show):
 
     # damage reduction */
     if dam > 35:
-        dam = (dam - 35) // 2 + 35
+        dam = game_utils.c_div(dam - 35, 2) + 35
     if dam > 80:
-        dam = (dam - 80) // 2 + 80
+        dam = game_utils.c_div(dam - 80, 2) + 80
 
     if victim != ch:
         # Certain attacks are forbidden.
@@ -550,15 +550,15 @@ def damage(ch, victim, dam, dt, dam_type, show):
 
         # Damage modifiers.
     if dam > 1 and not victim.is_npc() and victim.condition[COND_DRUNK] > 10:
-        dam = 9 * dam // 10
+        dam = game_utils.c_div(9 * dam, 10)
     if dam > 1 and victim.is_affected(AFF_SANCTUARY):
-        dam //= 2
+        dam = game_utils.c_div(dam, 2)
 
     if dam > 1 and (
         (victim.is_affected(AFF_PROTECT_EVIL) and ch.is_evil())
         or (victim.is_affected(AFF_PROTECT_GOOD) and ch.is_good())
     ):
-        dam -= dam // 4
+        dam -= game_utils.c_div(dam, 4)
 
     immune = False
     # Check for parry, and dodge.
@@ -575,9 +575,9 @@ def damage(ch, victim, dam, dt, dam_type, show):
         immune = True
         dam = 0
     elif imm == IS_RESISTANT:
-        dam -= dam // 3
+        dam -= game_utils.c_div(dam, 3)
     elif imm == IS_VULNERABLE:
-        dam += dam // 2
+        dam += game_utils.c_div(dam, 2)
     dam = int(dam)
     if show:
         dam_message(ch, victim, dam, dt, immune)
@@ -618,9 +618,9 @@ def damage(ch, victim, dam, dt, dam_type, show):
         handler_game.act("$n is DEAD!!", victim, 0, 0, TO_ROOM)
         victim.send("You have been KILLED!!\n\r\n\r")
     else:
-        if dam > victim.max_hit // 4:
+        if dam > game_utils.c_div(victim.max_hit, 4):
             victim.send("That really did HURT!\n")
-        if victim.hit < victim.max_hit // 4:
+        if victim.hit < game_utils.c_div(victim.max_hit, 4):
             victim.send("You sure are BLEEDING!\n")
     # Sleep spells and extremely wounded folks.
     if not state_checks.IS_AWAKE(victim):
@@ -715,7 +715,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
 
         # * Take care of link dead people.
     if not victim.is_npc() and victim.desc is None:
-        if random.randint(0, victim.wait) == 0:
+        if game_utils.number_range(0, victim.wait) == 0:
             victim.do_recall("")
             return True
 
@@ -725,7 +725,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
             victim.act.is_set(ACT_WIMPY)
             # Stock: number_bits(2) == 0 (1/4), not randint(0, 4) == 0 (1/5).
             and random.getrandbits(2) == 0
-            and victim.hit < victim.max_hit // 5
+            and victim.hit < game_utils.c_div(victim.max_hit, 5)
         ) or (
             victim.is_affected(AFF_CHARM)
             and victim.master
@@ -945,17 +945,17 @@ def check_killer(ch, victim):
 def check_parry(ch, victim):
     if not state_checks.IS_AWAKE(victim):
         return False
-    chance = victim.get_skill("parry") // 2
+    chance = game_utils.c_div(victim.get_skill("parry"), 2)
 
     if not victim.get_eq("main_hand"):
         if victim.is_npc():
-            chance //= 2
+            chance = game_utils.c_div(chance, 2)
         else:
             return False
     if not ch.can_see(victim):
-        chance //= 2
+        chance = game_utils.c_div(chance, 2)
 
-    if random.randint(1, 100) >= chance + victim.level - ch.level:
+    if game_utils.number_range(1, 100) >= chance + victim.level - ch.level:
         return False
 
     handler_game.act("You parry $n's attack.", ch, None, victim, TO_VICT)
@@ -968,10 +968,10 @@ def check_parry(ch, victim):
 def check_shield_block(ch, victim):
     if not state_checks.IS_AWAKE(victim):
         return False
-    chance = victim.get_skill("shield block") // 5 + 3
+    chance = game_utils.c_div(victim.get_skill("shield block"), 5) + 3
     if not victim.get_eq("off_hand"):
         return False
-    if random.randint(1, 100) >= chance + victim.level - ch.level:
+    if game_utils.number_range(1, 100) >= chance + victim.level - ch.level:
         return False
     handler_game.act(
         "You block $n's attack with your shield.", ch, None, victim, TO_VICT
@@ -985,10 +985,10 @@ def check_shield_block(ch, victim):
 def check_dodge(ch, victim):
     if not state_checks.IS_AWAKE(victim):
         return False
-    chance = victim.get_skill("dodge") // 2
+    chance = game_utils.c_div(victim.get_skill("dodge"), 2)
     if not victim.can_see(ch):
-        chance //= 2
-    if random.randint(1, 100) >= chance + victim.level - ch.level:
+        chance = game_utils.c_div(chance, 2)
+    if game_utils.number_range(1, 100) >= chance + victim.level - ch.level:
         return False
     handler_game.act("You dodge $n's attack.", ch, None, victim, TO_VICT)
     handler_game.act("$N dodges your attack.", ch, None, victim, TO_CHAR)
@@ -1048,7 +1048,7 @@ def make_corpse(ch):
         corpse = object_creator.create_item(
             instance.item_templates[OBJ_VNUM_CORPSE_NPC], 0
         )
-        corpse.timer = random.randint(3, 6)
+        corpse.timer = game_utils.number_range(3, 6)
         if ch.gold > 0:
             corpse.put(object_creator.create_money(ch.gold, ch.silver))
             ch.gold = 0
@@ -1059,16 +1059,16 @@ def make_corpse(ch):
         corpse = object_creator.create_item(
             instance.item_templates[OBJ_VNUM_CORPSE_PC], 0
         )
-        corpse.timer = random.randint(25, 40)
+        corpse.timer = game_utils.number_range(25, 40)
         ch.act.rem_bit(PLR_CANLOOT)
         if not ch.is_clan():
             corpse.owner = ch.name
         else:
             corpse.owner = ""
             if ch.gold > 1 or ch.silver > 1:
-                corpse.put(object_creator.create_money(ch.gold // 2, ch.silver // 2))
-                ch.gold -= ch.gold // 2
-                ch.silver -= ch.silver // 2
+                corpse.put(object_creator.create_money(game_utils.c_div(ch.gold, 2), game_utils.c_div(ch.silver, 2)))
+                ch.gold -= game_utils.c_div(ch.gold, 2)
+                ch.silver -= game_utils.c_div(ch.silver, 2)
         corpse.cost = 0
     corpse.level = ch.level
     corpse.short_descr = corpse.short_descr % name
@@ -1083,11 +1083,11 @@ def make_corpse(ch):
         floating = item.equipped_to == "float"
         ch.get(item)
         if item.item_type == ITEM_POTION:
-            item.timer = random.randint(500, 1000)
+            item.timer = game_utils.number_range(500, 1000)
         if item.item_type == ITEM_SCROLL:
-            item.timer = random.randint(1000, 2500)
+            item.timer = game_utils.number_range(1000, 2500)
         if item.flags.rot_death and not floating:
-            item.timer = random.randint(5, 10)
+            item.timer = game_utils.number_range(5, 10)
             item.flags.rot_death = False
         item.flags.vis_death = False
 
@@ -1124,7 +1124,7 @@ def make_corpse(ch):
 def death_cry(ch):
     vnum = 0
     msg = "You hear $n's death cry."
-    num = random.randint(0, 7)
+    num = game_utils.number_range(0, 7)
     if num == 0:
         msg = "$n hits the ground ... DEAD."
     elif num == 1:
@@ -1158,7 +1158,7 @@ def death_cry(ch):
     if vnum != 0:
         name = ch.short_descr if ch.is_npc() else ch.name
         item = object_creator.create_item(instance.item_templates[vnum], 0)
-        item.timer = random.randint(4, 7)
+        item.timer = game_utils.number_range(4, 7)
 
         item.short_descr = item.short_descr % name
         item.description = item.description % name
@@ -1225,7 +1225,7 @@ def group_gain(ch, victim):
         gch = instance.characters[gch_id]
         if gch.is_same_group(ch):
             members += 1
-            group_levels += gch.level // 2 if gch.is_npc() else gch.level
+            group_levels += game_utils.c_div(gch.level, 2) if gch.is_npc() else gch.level
 
     if members == 0:
         logger.warn("BUG: Group_gain: members. %s", members)
@@ -1311,11 +1311,11 @@ def xp_compute(gch, victim, total_levels):
     if victim.act.is_set(ACT_NOALIGN):
         pass  # no change */
     elif align > 500:  # monster is more good than slayer */
-        change = (align - 500) * base_exp // 500 * gch.level // total_levels
+        change = game_utils.c_div(game_utils.c_div((align - 500) * base_exp, 500) * gch.level, total_levels)
         change = max(1, change)
         gch.alignment = max(-1000, gch.alignment - change)
     elif align < -500:  # monster is more evil than slayer */
-        change = (-1 * align - 500) * base_exp // 500 * gch.level // total_levels
+        change = game_utils.c_div(game_utils.c_div((-1 * align - 500) * base_exp, 500) * gch.level, total_levels)
         change = max(1, change)
         gch.alignment = min(1000, gch.alignment + change)
     else:  # improve this someday */
@@ -1332,62 +1332,62 @@ def xp_compute(gch, victim, total_levels):
         xp = base_exp
     elif gch.alignment > 500:  # for goodie two shoes */
         if victim.alignment < -750:
-            xp = (base_exp * 4) // 3
+            xp = game_utils.c_div(base_exp * 4, 3)
         elif victim.alignment < -500:
-            xp = (base_exp * 5) // 4
+            xp = game_utils.c_div(base_exp * 5, 4)
         elif victim.alignment > 750:
-            xp = base_exp // 4
+            xp = game_utils.c_div(base_exp, 4)
         elif victim.alignment > 500:
-            xp = base_exp // 2
+            xp = game_utils.c_div(base_exp, 2)
         elif victim.alignment > 250:
-            xp = (base_exp * 3) // 4
+            xp = game_utils.c_div(base_exp * 3, 4)
         else:
             xp = base_exp
     elif gch.alignment < -500:  # for baddies */
         if victim.alignment > 750:
-            xp = (base_exp * 5) // 4
+            xp = game_utils.c_div(base_exp * 5, 4)
         elif victim.alignment > 500:
-            xp = (base_exp * 11) // 10
+            xp = game_utils.c_div(base_exp * 11, 10)
         elif victim.alignment < -750:
-            xp = base_exp // 2
+            xp = game_utils.c_div(base_exp, 2)
         elif victim.alignment < -500:
-            xp = (base_exp * 3) // 4
+            xp = game_utils.c_div(base_exp * 3, 4)
         elif victim.alignment < -250:
-            xp = (base_exp * 9) // 10
+            xp = game_utils.c_div(base_exp * 9, 10)
         else:
             xp = base_exp
     elif gch.alignment > 200:  # a little good */
         if victim.alignment < -500:
-            xp = (base_exp * 6) // 5
+            xp = game_utils.c_div(base_exp * 6, 5)
         elif victim.alignment > 750:
-            xp = base_exp // 2
+            xp = game_utils.c_div(base_exp, 2)
         elif victim.alignment > 0:
-            xp = (base_exp * 3) // 4
+            xp = game_utils.c_div(base_exp * 3, 4)
         else:
             xp = base_exp
     elif gch.alignment < -200:  # a little bad */
         if victim.alignment > 500:
-            xp = (base_exp * 6) // 5
+            xp = game_utils.c_div(base_exp * 6, 5)
         elif victim.alignment < -750:
-            xp = base_exp // 2
+            xp = game_utils.c_div(base_exp, 2)
         elif victim.alignment < 0:
-            xp = (base_exp * 3) // 4
+            xp = game_utils.c_div(base_exp * 3, 4)
         else:
             xp = base_exp
     else:  # neutral */
         if victim.alignment > 500 or victim.alignment < -500:
-            xp = (base_exp * 4) // 3
+            xp = game_utils.c_div(base_exp * 4, 3)
         elif 200 > victim.alignment > -200:
-            xp = base_exp // 2
+            xp = game_utils.c_div(base_exp, 2)
         else:
             xp = base_exp
     # more exp at the low levels */
     if gch.level < 6:
-        xp = 10 * xp // (gch.level + 4)
+        xp = game_utils.c_div(10 * xp, gch.level + 4)
 
     # less at high */
     if gch.level > 35:
-        xp = 15 * xp // (gch.level - 25)
+        xp = game_utils.c_div(15 * xp, gch.level - 25)
     # reduce for playing time */
     # compute quarter-hours per level */
     # Read merc.current_time live through the module: `from rom24.merc
@@ -1405,11 +1405,11 @@ def xp_compute(gch, victim, total_levels):
     time_per_level = max(2, min(time_per_level, 12))
     if gch.level < 15:  # make it a curve */
         time_per_level = max(time_per_level, (15 - gch.level))
-    xp = xp * time_per_level // 12
+    xp = game_utils.c_div(xp * time_per_level, 12)
     # randomize the rewards */
-    xp = random.randint(int(xp * 3 // 4), int(xp * 5 // 4))
+    xp = game_utils.number_range(int(game_utils.c_div(xp * 3, 4)), int(game_utils.c_div(xp * 5, 4)))
     # adjust for grouping */
-    xp = xp * gch.level // (max(1, total_levels - 1))
+    xp = game_utils.c_div(xp * gch.level, max(1, total_levels - 1))
     return xp
 
 

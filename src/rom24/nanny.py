@@ -404,7 +404,7 @@ def con_gen_groups(self):
             "Experience per level: %d\n" % ch.exp_per_level(ch.gen_data.points_chosen)
         )
         if ch.points < 40:
-            ch.train = (40 - ch.points + 1) // 2
+            ch.train = game_utils.c_div(40 - ch.points + 1, 2)
         del ch.gen_data
         ch.gen_data = None
         ch.send("Please pick a weapon from the following choices:\n")

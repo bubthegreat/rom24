@@ -1,7 +1,6 @@
-import random
-
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import merc
@@ -60,7 +59,7 @@ def spell_enchant_weapon(ctx):
             fail += 25
 
     # apply other modifiers */
-    fail -= 3 * level // 2
+    fail -= game_utils.c_div(3 * level, 2)
 
     if obj.flags.bless:
         fail -= 15
@@ -69,10 +68,10 @@ def spell_enchant_weapon(ctx):
 
     fail = max(5, min(fail, 95))
 
-    result = random.randint(1, 100)
+    result = game_utils.number_range(1, 100)
 
     # the moment of truth */
-    if result < (fail // 5):  # item destroyed */
+    if result < game_utils.c_div(fail, 5):  # item destroyed */
         handler_game.act(
             "$p shivers violently and explodes! ", ch, obj, None, merc.TO_CHAR
         )
@@ -82,7 +81,7 @@ def spell_enchant_weapon(ctx):
         obj.extract()
         return
 
-    if result < (fail // 2):  # item disenchanted */
+    if result < game_utils.c_div(fail, 2):  # item disenchanted */
         handler_game.act(
             "$p glows brightly, then fades...oops.", ch, obj, None, merc.TO_CHAR
         )
@@ -115,7 +114,7 @@ def spell_enchant_weapon(ctx):
             af_new.modifier = paf.modifier
             af_new.bitvector = paf.bitvector
             obj.affected.append(af_new)
-    if result <= (100 - level // 5):  # success!  */
+    if result <= (100 - game_utils.c_div(level, 5)):  # success!  */
         handler_game.act("$p glows blue.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows blue.", ch, obj, None, merc.TO_ROOM)
         obj.flags.magic = True

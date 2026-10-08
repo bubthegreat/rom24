@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -6,6 +5,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import game_utils
 
 
 def do_hide(ctx):
@@ -16,7 +16,7 @@ def do_hide(ctx):
     if ch.is_affected(merc.AFF_HIDE):
         ch.affected_by.rem_bit(merc.AFF_HIDE)
 
-    if random.randint(1, 100) < ch.get_skill("hide"):
+    if game_utils.number_range(1, 100) < ch.get_skill("hide"):
         ch.affected_by.set_bit(merc.AFF_HIDE)
         if ch.is_pc:
             ch.check_improve("hide", True, 3)

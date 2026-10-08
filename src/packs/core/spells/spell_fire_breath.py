@@ -1,5 +1,3 @@
-import random
-
 from rom24 import api
 from rom24 import const
 from rom24 import effects
@@ -39,11 +37,11 @@ def spell_fire_breath(ctx):
     handler_game.act("You breath forth a cone of fire.", ch, None, None, merc.TO_CHAR)
 
     hpch = max(10, ch.hit)
-    hp_dam = random.randint(hpch // 9 + 1, hpch // 5)
+    hp_dam = game_utils.number_range(game_utils.c_div(hpch, 9) + 1, game_utils.c_div(hpch, 5))
     dice_dam = game_utils.dice(level, 20)
 
-    dam = max(hp_dam + dice_dam // 10, dice_dam + hp_dam // 10)
-    effects.fire_effect(victim.in_room, level, dam // 2, merc.TARGET_ROOM)
+    dam = max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
+    effects.fire_effect(victim.in_room, level, game_utils.c_div(dam, 2), merc.TARGET_ROOM)
 
     for vch_id in victim.in_room.people[:]:
         vch = instance.characters.get(vch_id)
@@ -56,15 +54,15 @@ def spell_fire_breath(ctx):
 
         if vch == victim:  # full damage */
             if handler_magic.saves_spell(level, vch, merc.DAM_FIRE):
-                effects.fire_effect(vch, level // 2, dam // 4, merc.TARGET_CHAR)
-                fight.damage(ch, vch, dam // 2, sn, merc.DAM_FIRE, True)
+                effects.fire_effect(vch, game_utils.c_div(level, 2), game_utils.c_div(dam, 4), merc.TARGET_CHAR)
+                fight.damage(ch, vch, game_utils.c_div(dam, 2), sn, merc.DAM_FIRE, True)
             else:
                 effects.fire_effect(vch, level, dam, merc.TARGET_CHAR)
                 fight.damage(ch, vch, dam, sn, merc.DAM_FIRE, True)
         else:  # partial damage */
             if handler_magic.saves_spell(level - 2, vch, merc.DAM_FIRE):
-                effects.fire_effect(vch, level // 4, dam // 8, merc.TARGET_CHAR)
-                fight.damage(ch, vch, dam // 4, sn, merc.DAM_FIRE, True)
+                effects.fire_effect(vch, game_utils.c_div(level, 4), game_utils.c_div(dam, 8), merc.TARGET_CHAR)
+                fight.damage(ch, vch, game_utils.c_div(dam, 4), sn, merc.DAM_FIRE, True)
             else:
-                effects.fire_effect(vch, level // 2, dam // 4, merc.TARGET_CHAR)
-                fight.damage(ch, vch, dam // 2, sn, merc.DAM_FIRE, True)
+                effects.fire_effect(vch, game_utils.c_div(level, 2), game_utils.c_div(dam, 4), merc.TARGET_CHAR)
+                fight.damage(ch, vch, game_utils.c_div(dam, 2), sn, merc.DAM_FIRE, True)

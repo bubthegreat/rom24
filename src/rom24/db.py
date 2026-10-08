@@ -1,5 +1,4 @@
 import os
-import random
 import time
 import logging
 
@@ -130,7 +129,7 @@ def area_update():
                 "%s has just been reset." % area.name, None, None, merc.WIZ_RESETS, 0, 0
             )
 
-            area.age = random.randint(0, 3)
+            area.age = game_utils.number_range(0, 3)
             school_instance_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
             school_instance = instance.rooms[school_instance_id]
             if school_instance and school_instance.in_area is area:
@@ -263,7 +262,7 @@ def p_reset(pArea, pReset, last, level, npc):
         pArea.player_count > 0
         or not item_to
         or (not item_to.in_room and not last)
-        or (item_count(itemTemplate.vnum) >= limit and random.randint(0, 4) != 0)
+        or (item_count(itemTemplate.vnum) >= limit and game_utils.number_range(0, 4) != 0)
         or handler_item.count_obj_list(itemTemplate, item_to.inventory) > pReset.arg4
     ):
         last = False
@@ -315,7 +314,7 @@ def g_e_reset(pReset, last, level, npc):
         else:
             limit = pReset.arg2
 
-        if item_count(itemTemplate.vnum) < limit or random.randint(0, 4) == 0:
+        if item_count(itemTemplate.vnum) < limit or game_utils.number_range(0, 4) == 0:
             item = object_creator.create_item(
                 itemTemplate, min(game_utils.number_fuzzy(level), merc.LEVEL_HERO - 1)
             )
@@ -370,7 +369,7 @@ def r_reset(pReset, last, level, npc):
         roomInstance_id = instance.instances_by_room[pReset.arg1][0]
         roomInstance = instance.global_instances[roomInstance_id]
     for d0 in range(pReset.arg2 - 1):
-        d1 = random.randint(d0, pReset.arg2 - 1)
+        d1 = game_utils.number_range(d0, pReset.arg2 - 1)
         pexit = roomInstance.exit[d0]
         roomInstance.exit[d0] = roomInstance.exit[d1]
         roomInstance.exit[d1] = pexit
@@ -453,9 +452,9 @@ def init_time():
     handler_game.weather_info.change = 0
     handler_game.weather_info.mmhg = 960
     if 7 <= handler_game.time_info.month <= 12:
-        handler_game.weather_info.mmhg += random.randint(1, 50)
+        handler_game.weather_info.mmhg += game_utils.number_range(1, 50)
     else:
-        handler_game.weather_info.mmhg += random.randint(1, 80)
+        handler_game.weather_info.mmhg += game_utils.number_range(1, 80)
 
     if handler_game.weather_info.mmhg <= 980:
         handler_game.weather_info.sky = merc.SKY_LIGHTNING

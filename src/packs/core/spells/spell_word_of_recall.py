@@ -1,6 +1,7 @@
 from rom24 import api
 from rom24 import const
 from rom24 import fight
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_room
 from rom24 import merc
@@ -44,7 +45,7 @@ def spell_word_of_recall(ctx):
     if victim.fighting:
         fight.stop_fighting(victim, True)
 
-    ch.move //= 2
+    ch.move = game_utils.c_div(ch.move, 2)
     handler_game.act("$n disappears.", victim, None, None, merc.TO_ROOM)
     victim.in_room.get(victim)
     location.put(victim)

@@ -2,7 +2,6 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-import random
 from rom24 import merc
 from rom24 import handler_game
 from rom24 import handler_magic
@@ -11,6 +10,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import game_utils
 
 
 def do_brandish(ctx):
@@ -33,7 +33,7 @@ def do_brandish(ctx):
         handler_game.act("You brandish $p.", ch, staff, None, merc.TO_CHAR)
         if (
             ch.level < staff.level
-            or random.randint(1, 100) >= 20 + ch.get_skill("staves") * 4 // 5
+            or game_utils.number_range(1, 100) >= 20 + game_utils.c_div(ch.get_skill("staves") * 4, 5)
         ):
             handler_game.act("You fail to invoke $p.", ch, staff, None, merc.TO_CHAR)
             handler_game.act("...and nothing happens.", ch, None, None, merc.TO_ROOM)

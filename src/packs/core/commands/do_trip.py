@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -67,7 +66,7 @@ def do_trip(ctx):
 
     # dex */
     chance += ch.stat(merc.STAT_DEX)
-    chance -= victim.stat(merc.STAT_DEX) * 3 // 2
+    chance -= game_utils.c_div(victim.stat(merc.STAT_DEX) * 3, 2)
 
     # speed */
     if (ch.is_npc() and ch.off_flags.is_set(merc.OFF_FAST)) or ch.is_affected(
@@ -81,7 +80,7 @@ def do_trip(ctx):
     # level */
     chance += (ch.level - victim.level) * 2
     # now the attack */
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         handler_game.act(
             "$n trips you and you go down!", ch, None, victim, merc.TO_VICT
         )
@@ -99,14 +98,14 @@ def do_trip(ctx):
         fight.damage(
             ch,
             victim,
-            random.randint(2, 2 + 2 * victim.size),
+            game_utils.number_range(2, 2 + 2 * victim.size),
             "trip",
             merc.DAM_BASH,
             True,
         )
     else:
         fight.damage(ch, victim, 0, "trip", merc.DAM_BASH, True)
-        state_checks.WAIT_STATE(ch, const.skill_table["trip"].beats * 2 // 3)
+        state_checks.WAIT_STATE(ch, game_utils.c_div(const.skill_table["trip"].beats * 2, 3))
         if ch.is_pc:
             ch.check_improve("trip", False, 1)
     fight.check_killer(ch, victim)

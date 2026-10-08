@@ -50,7 +50,7 @@ def get_cost(keeper, item, fBuy):
         return 0
     pShop = instance.npc_templates[keeper.vnum].pShop
     if fBuy:
-        cost = item.cost * pShop.profit_buy // 100
+        cost = game_utils.c_div(item.cost * pShop.profit_buy, 100)
     else:
         cost = 0
         # buy_type holds legacy numeric item-type codes; item_type is a string.
@@ -59,7 +59,7 @@ def get_cost(keeper, item, fBuy):
         for itype in pShop.buy_type.values():
             wanted = merc.item_type_number.get(itype, itype)
             if item.item_type == wanted:
-                cost = item.cost * pShop.profit_sell // 100
+                cost = game_utils.c_div(item.cost * pShop.profit_sell, 100)
                 break
 
         if not item.flags.sell_extract:
@@ -70,14 +70,14 @@ def get_cost(keeper, item, fBuy):
                     and item.short_descr == item2.short_descr
                 ):
                     if item2.cost <= 0 or item2.flags.shop_inventory:
-                        cost //= 2
+                        cost = game_utils.c_div(cost, 2)
                     else:
-                        cost = cost * 3 // 4
+                        cost = game_utils.c_div(cost * 3, 4)
     if item.item_type == merc.ITEM_STAFF or item.item_type == merc.ITEM_WAND:
         if item.value[1] == 0:
-            cost //= 4
+            cost = game_utils.c_div(cost, 4)
         else:
-            cost = cost * item.value[2] // item.value[1]
+            cost = game_utils.c_div(cost * item.value[2], item.value[1])
     return cost
 
 

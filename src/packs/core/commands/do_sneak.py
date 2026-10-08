@@ -3,11 +3,11 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-import random
 from rom24 import api
 from rom24 import handler_game
 from rom24 import merc
 from rom24 import interp
+from rom24 import game_utils
 
 
 def do_sneak(ctx):
@@ -19,7 +19,7 @@ def do_sneak(ctx):
     if ch.is_affected(merc.AFF_SNEAK):
         return
 
-    if random.randint(1, 100) < ch.get_skill("sneak"):
+    if game_utils.number_range(1, 100) < ch.get_skill("sneak"):
         if ch.is_pc:
             ch.check_improve("sneak", True, 3)
         af = handler_game.AFFECT_DATA()

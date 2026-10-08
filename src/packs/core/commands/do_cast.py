@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -51,7 +50,7 @@ def do_cast(ctx):
     if ch.level + 2 == sn.skill_level[ch.guild.name]:
         mana = 50
     else:
-        mana = max(sn.min_mana, 100 // (2 + ch.level - sn.skill_level[ch.guild.name]))
+        mana = max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - sn.skill_level[ch.guild.name]))
     # Locate targets.
     victim = None
     obj = None
@@ -169,18 +168,18 @@ def do_cast(ctx):
         handler_magic.say_spell(ch, sn)
     state_checks.WAIT_STATE(ch, sn.beats)
 
-    if random.randint(1, 100) > ch.get_skill(sn.name):
+    if game_utils.number_range(1, 100) > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")
         if ch.is_pc:
             ch.check_improve(sn, False, 1)
-        ch.mana -= mana // 2
+        ch.mana -= game_utils.c_div(mana, 2)
     else:
         ch.mana -= mana
         if ch.is_npc() or ch.guild.fMana:
             # class has spells
             sn.spell_fun(sn.name, ch.level, ch, vo, target)
         else:
-            sn.spell_fun(sn.name, 3 * ch.level // 4, ch, vo, target)
+            sn.spell_fun(sn.name, game_utils.c_div(3 * ch.level, 4), ch, vo, target)
         if ch.is_pc:
             ch.check_improve(sn, True, 1)
 

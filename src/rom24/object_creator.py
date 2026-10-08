@@ -1,6 +1,5 @@
 __author__ = "syn"
 
-import random
 import sys
 import logging
 
@@ -85,8 +84,8 @@ def create_mobile(npc_template):
         npc.silver = 0
         npc.gold = 0
     else:
-        wealth = random.randint(npc_template.wealth // 2, 3 * npc_template.wealth // 2)
-        npc.gold = random.randint(wealth // 200, wealth // 100)
+        wealth = game_utils.number_range(game_utils.c_div(npc_template.wealth, 2), game_utils.c_div(3 * npc_template.wealth, 2))
+        npc.gold = game_utils.number_range(game_utils.c_div(wealth, 200), game_utils.c_div(wealth, 100))
         npc.silver = wealth - (npc.gold * 100)
 
     if npc_template.new_format:
@@ -120,7 +119,7 @@ def create_mobile(npc_template):
         npc.damage[merc.DICE_TYPE] = npc_template.dam_dice[merc.DICE_TYPE]
         # npc.dam_type = npc_template.dam_type
         if npc.dam_type == 0:
-            num = random.randint(1, 3)
+            num = game_utils.number_range(1, 3)
             if num == 1:
                 npc.dam_type = 3  # slash */
             elif num == 2:
@@ -137,7 +136,7 @@ def create_mobile(npc_template):
         # npc.default_pos = npc_template.default_pos
         # npc.sex = npc_template.sex
         if type(npc_template.sex) != int or npc.sex == 3:  # random sex */
-            npc.sex = random.randint(1, 2)
+            npc.sex = game_utils.number_range(1, 2)
         # npc.race = npc_template.race
         # npc.form.bits = npc_template.form.bits
         # npc.parts.bits = npc_template.parts.bits
@@ -146,7 +145,7 @@ def create_mobile(npc_template):
 
         # computed on the spot */
         for i in range(merc.MAX_STATS):
-            npc.perm_stat[i] = min(25, 11 + npc.level // 4)
+            npc.perm_stat[i] = min(25, 11 + game_utils.c_div(npc.level, 4))
 
         if npc.act.is_set(merc.ACT_WARRIOR):
             npc.perm_stat[merc.STAT_STR] += 3
@@ -225,8 +224,8 @@ def create_mobile(npc_template):
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
         npc.damroll = 0
-        npc.max_hit = npc.level * 8 + random.randint(
-            npc.level * npc.level // 4, npc.level * npc.level
+        npc.max_hit = npc.level * 8 + game_utils.number_range(
+            game_utils.c_div(npc.level * npc.level, 4), npc.level * npc.level
         )
         # Stock assigns a float multiply back into an int field
         # (mob->max_hit *= .9), which truncates toward zero on assignment;
@@ -235,7 +234,7 @@ def create_mobile(npc_template):
         npc.hit = npc.max_hit
         npc.max_mana = 100 + game_utils.dice(npc.level, 10)
         npc.mana = npc.max_mana
-        num = random.randint(1, 3)
+        num = game_utils.number_range(1, 3)
         if num == 1:
             npc.dam_type = 3  # slash */
         elif num == 2:
@@ -259,7 +258,7 @@ def create_mobile(npc_template):
         npc.material = ""
 
         for i in range(merc.MAX_STATS):
-            npc.perm_stat[i] = 11 + npc.level // 4
+            npc.perm_stat[i] = 11 + game_utils.c_div(npc.level, 4)
     npc.position = npc.start_pos
 
     # link the mob to the world list */
@@ -378,7 +377,7 @@ def create_item(item_template, level, prev_instance_id: int = None):
         or item.item_type == merc.ITEM_PORTAL
     ):
         if not item_template.new_format:
-            item.cost //= 5
+            item.cost = game_utils.c_div(item.cost, 5)
     elif (
         item.item_type == merc.ITEM_TREASURE
         or item.item_type == merc.ITEM_WARP_STONE
@@ -402,16 +401,16 @@ def create_item(item_template, level, prev_instance_id: int = None):
     elif item.item_type == merc.ITEM_WEAPON:
         if level != -1 and not item_template.new_format:
             item.value[1] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(1 * level // 4 + 2)
+                game_utils.number_fuzzy(game_utils.c_div(1 * level, 4) + 2)
             )
             item.value[2] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(3 * level // 4 + 6)
+                game_utils.number_fuzzy(game_utils.c_div(3 * level, 4) + 6)
             )
     elif item.item_type == merc.ITEM_ARMOR:
         if level != -1 and not item_template.new_format:
-            item.value[0] = game_utils.number_fuzzy(level // 5 + 3)
-            item.value[1] = game_utils.number_fuzzy(level // 5 + 3)
-            item.value[2] = game_utils.number_fuzzy(level // 5 + 3)
+            item.value[0] = game_utils.number_fuzzy(game_utils.c_div(level, 5) + 3)
+            item.value[1] = game_utils.number_fuzzy(game_utils.c_div(level, 5) + 3)
+            item.value[2] = game_utils.number_fuzzy(game_utils.c_div(level, 5) + 3)
     elif item.item_type == merc.ITEM_POTION or item.item_type == merc.ITEM_PILL:
         if level != -1 and not item_template.new_format:
             item.value[0] = game_utils.number_fuzzy(
@@ -458,18 +457,18 @@ def create_money(gold, silver):
         item.short_descr = item.short_descr % gold
         item.value[1] = gold
         item.cost = gold
-        item.weight = gold // 5
+        item.weight = game_utils.c_div(gold, 5)
     elif gold == 0:
         item = create_item(instance.item_templates[merc.OBJ_VNUM_SILVER_SOME], 0)
         item.short_descr = item.short_descr % silver
         item.value[0] = silver
         item.cost = silver
-        item.weight = silver // 20
+        item.weight = game_utils.c_div(silver, 20)
     else:
         item = create_item(instance.item_templates[merc.OBJ_VNUM_COINS], 0)
         item.short_descr = item.short_descr % (gold, silver)
         item.value[0] = silver
         item.value[1] = gold
         item.cost = 100 * gold + silver
-        item.weight = gold // 5 + silver // 20
+        item.weight = game_utils.c_div(gold, 5) + game_utils.c_div(silver, 20)
     return item

@@ -140,7 +140,7 @@ def DAZE_STATE(ch, npulse):
 
 
 def get_carry_weight(ch):
-    return ch.carry_weight + (ch.silver // 10 + (ch.gold * 2 // 5))
+    return ch.carry_weight + (game_utils.c_div(ch.silver, 10) + game_utils.c_div(ch.gold * 2, 5))
 
 
 # Object macros.

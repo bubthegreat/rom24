@@ -585,28 +585,28 @@ class Pc(living.Living):
 
         # check to see if the character has a chance to learn */
         chance = 10 * const.int_app[self.stat(merc.STAT_INT)].learn
-        chance //= multiplier * sn.rating[self.guild.name] * 4
+        chance = game_utils.c_div(chance, multiplier * sn.rating[self.guild.name] * 4)
         chance += self.level
 
-        if random.randint(1, 1000) > chance:
+        if game_utils.number_range(1, 1000) > chance:
             return
 
         # now that the character has a CHANCE to learn, see if they really have */
 
         if success:
             chance = max(5, min(100 - self.learned[sn.name], 95))
-            if random.randint(1, 100) < chance:
+            if game_utils.number_range(1, 100) < chance:
                 self.send("You have become better at %s!\n" % sn.name)
                 self.learned[sn.name] += 1
                 update.gain_exp(self, 2 * sn.rating[self.guild.name])
         else:
-            chance = max(5, min(self.learned[sn.name] // 2, 30))
-            if random.randint(1, 100) < chance:
+            chance = max(5, min(game_utils.c_div(self.learned[sn.name], 2), 30))
+            if game_utils.number_range(1, 100) < chance:
                 self.send(
                     "You learn from your mistakes, and your %s skill improves.\n"
                     % sn.name
                 )
-                self.learned[sn.name] += random.randint(1, 3)
+                self.learned[sn.name] += game_utils.number_range(1, 3)
                 self.learned[sn.name] = min(self.learned[sn.name], 100)
                 update.gain_exp(self, 2 * sn.rating[self.guild.name])
 

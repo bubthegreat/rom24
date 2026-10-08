@@ -1,5 +1,4 @@
 import collections
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -81,10 +80,10 @@ def move_char(ch, door, follow):
             merc.movement_loss[min(merc.SECT_MAX - 1, in_room.sector_type)]
             + merc.movement_loss[min(merc.SECT_MAX - 1, to_room.sector_type)]
         )
-        move //= 2  # i.e. the average */ (movement_loss entries are non-negative)
+        move = game_utils.c_div(move, 2)  # i.e. the average */ (movement_loss entries are non-negative)
         # conditional effects */
         if ch.is_affected(merc.AFF_FLYING) or ch.is_affected(merc.AFF_HASTE):
-            move //= 2
+            move = game_utils.c_div(move, 2)
         if ch.is_affected(merc.AFF_SLOW):
             move *= 2
         if ch.move < move:
@@ -412,7 +411,7 @@ def show_char_to_char_1(victim, ch):
     if (
         victim != ch
         and not ch.is_npc()
-        and random.randint(1, 100) < ch.get_skill("peek")
+        and game_utils.number_range(1, 100) < ch.get_skill("peek")
     ):
         ch.send("\nYou peek at the inventory:\n")
         if ch.is_pc:

@@ -1,6 +1,5 @@
 __author__ = "syn"
 
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -77,7 +76,7 @@ def say_spell(ch, spell):
 def saves_spell(level, victim, dam_type):
     save = 50 + (victim.level - level) * 5 - victim.saving_throw * 2
     if victim.is_affected(merc.AFF_BERSERK):
-        save += victim.level // 2
+        save += game_utils.c_div(victim.level, 2)
 
     immunity = victim.check_immune(dam_type)
     if immunity == merc.IS_IMMUNE:
@@ -96,7 +95,7 @@ def saves_spell(level, victim, dam_type):
         save = game_utils.c_div(9 * save, 10)
     save = max(5, min(save, 95))
 
-    return random.randint(1, 100) < save
+    return game_utils.number_range(1, 100) < save
 
 
 def saves_dispel(dis_level, spell_level, duration):
@@ -106,7 +105,7 @@ def saves_dispel(dis_level, spell_level, duration):
 
     save = 50 + (spell_level - dis_level) * 5
     save = max(5, min(save, 95))
-    return random.randint(1, 100) < save
+    return game_utils.number_range(1, 100) < save
 
 
 def check_dispel(dis_level, victim, sn):
@@ -132,7 +131,7 @@ fLogAll = False
 def mana_cost(ch, min_mana, level):
     if ch.level + 2 == level:
         return 1000
-    return max(min_mana, (100 // (2 + ch.level - level)))
+    return max(min_mana, game_utils.c_div(100, 2 + ch.level - level))
 
 
 def skill_lookup(name):

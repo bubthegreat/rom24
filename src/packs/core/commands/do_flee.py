@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -13,6 +12,7 @@ from rom24 import fight
 from rom24 import update
 from rom24 import instance
 from rom24 import api
+from rom24 import game_utils
 
 
 def do_flee(ctx):
@@ -33,7 +33,7 @@ def do_flee(ctx):
             not pexit
             or not pexit.to_room
             or pexit.exit_info.is_set(merc.EX_CLOSED)
-            or random.randint(0, ch.daze) != 0
+            or game_utils.number_range(0, ch.daze) != 0
             or (
                 ch.is_npc()
                 and state_checks.IS_SET(
@@ -54,7 +54,7 @@ def do_flee(ctx):
         if not ch.is_npc():
             ch.send("You flee from combat!\n")
             if ch.guild.name == "thief" and (
-                random.randint(1, 100) < 3 * (ch.level // 2)
+                game_utils.number_range(1, 100) < 3 * game_utils.c_div(ch.level, 2)
             ):
                 ch.send("You snuck away safely.\n")
             else:

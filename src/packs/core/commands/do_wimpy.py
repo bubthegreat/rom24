@@ -13,7 +13,7 @@ def do_wimpy(ctx):
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
     if not arg:
-        wimpy = ch.max_hit // 5
+        wimpy = game_utils.c_div(ch.max_hit, 5)
     elif arg.lstrip("-").isdigit():
         wimpy = int(arg)
     else:
@@ -22,7 +22,7 @@ def do_wimpy(ctx):
     if wimpy < 0:
         ch.send("Your courage exceeds your wisdom.\n")
         return
-    if wimpy > ch.max_hit // 2:
+    if wimpy > game_utils.c_div(ch.max_hit, 2):
         ch.send("Such cowardice ill becomes you.\n")
         return
     ch.wimpy = wimpy

@@ -1,7 +1,6 @@
-import random
-
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -46,7 +45,7 @@ def spell_change_sex(ctx):
     af.location = merc.APPLY_SEX
 
     while af.modifier == 0:
-        af.modifier = random.randint(0, 2) - victim.sex
+        af.modifier = game_utils.number_range(0, 2) - victim.sex
 
     af.bitvector = 0
     victim.affect_add(af)

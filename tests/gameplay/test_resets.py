@@ -160,7 +160,7 @@ def test_r_reset_shuffles_every_exit(booted_world, monkeypatch, discord):
     monkeypatch.setattr(room, "exit", list(original))
     # number_range(d0, 5) always picks 5: every exit moves up one slot and the
     # last exit wraps to slot 0.
-    monkeypatch.setattr(db.random, "randint", lambda a, b: b)
+    monkeypatch.setattr(random, "randint", lambda a, b: b)
 
     db.reset_area(SimpleNamespace(reset_list=[rand], player_count=0))
 
@@ -398,7 +398,7 @@ def test_m_reset_replaces_an_extracted_mob_exactly_once(booted_world, discord):
 def test_g_reset_respects_the_item_world_limit(booted_world, monkeypatch, discord):
     mob_vnum, item_vnum = _unused_mob_vnum(), _unused_item_vnum()
     elsewhere = spawn_item(item_vnum, _room(3014))  # the one copy the limit allows
-    monkeypatch.setattr(db.random, "randint", lambda a, b: b)  # number_range(0,4) != 0
+    monkeypatch.setattr(random, "randint", lambda a, b: b)  # number_range(0,4) != 0
     area = SimpleNamespace(
         reset_list=[_reset("M", mob_vnum, 1, 3001, 1), _reset("G", item_vnum, 1)],
         player_count=0,
@@ -454,7 +454,7 @@ def test_p_reset_fills_a_container_up_to_arg4(chest, discord):
 def test_p_reset_respects_the_item_world_limit(chest, monkeypatch, discord):
     item_vnum = _unused_item_vnum()
     elsewhere = spawn_item(item_vnum, _room(3014))
-    monkeypatch.setattr(db.random, "randint", lambda a, b: b)  # number_range(0,4) != 0
+    monkeypatch.setattr(random, "randint", lambda a, b: b)  # number_range(0,4) != 0
     try:
         db.reset_area(_p_reset(chest, item_vnum, 1, 2))
 

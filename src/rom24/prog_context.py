@@ -5,9 +5,8 @@ guardrail: progs act through these helpers rather than reaching into engine
 internals. Keep additions deliberate and safe.
 """
 import logging
-import random
 
-from rom24 import merc, handler_game
+from rom24 import merc, handler_game, game_utils
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +40,7 @@ class Ctx:
 
     # --- helpers ----------------------------------------------------------
     def rand(self, low, high):
-        return random.randint(low, high)
+        return game_utils.number_range(low, high)
 
     def cast(self, spell_name, target=None):
         """Best-effort cast of a named spell from the mob at a target."""

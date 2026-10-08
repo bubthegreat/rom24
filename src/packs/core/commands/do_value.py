@@ -41,7 +41,7 @@ def do_value(ctx):
         return
     handler_game.act(
         "$n tells you 'I'll give you %d silver and %d gold coins for $p'."
-        % (cost - (cost // 100) * 100, cost // 100),
+        % (cost - game_utils.c_div(cost, 100) * 100, game_utils.c_div(cost, 100)),
         keeper,
         obj,
         ch,

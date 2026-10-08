@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -46,7 +45,7 @@ def do_backstab(ctx):
         if not item:
             ch.send("You need to wield a weapon to backstab.\n")
             return
-        if victim.hit < victim.max_hit // 3:
+        if victim.hit < game_utils.c_div(victim.max_hit, 3):
             handler_game.act(
                 "$N is hurt and suspicious ... you can't sneak up.",
                 ch,
@@ -57,7 +56,7 @@ def do_backstab(ctx):
             return
         fight.check_killer(ch, victim)
         state_checks.WAIT_STATE(ch, const.skill_table["backstab"].beats)
-        if random.randint(1, 100) < ch.get_skill("backstab") or (
+        if game_utils.number_range(1, 100) < ch.get_skill("backstab") or (
             ch.get_skill("backstab") >= 2 and not state_checks.IS_AWAKE(victim)
         ):
             if ch.is_pc:

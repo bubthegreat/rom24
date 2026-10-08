@@ -24,7 +24,7 @@ def spell_cure_light(ctx):
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    heal = game_utils.dice(1, 8) + level // 3
+    heal = game_utils.dice(1, 8) + game_utils.c_div(level, 3)
     victim.hit = min(victim.hit + heal, victim.max_hit)
     fight.update_pos(victim)
     victim.send("You feel better! \n")

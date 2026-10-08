@@ -27,5 +27,5 @@ def spell_acid_blast(ctx):
     target = ctx.target_type
     dam = game_utils.dice(level, 12)
     if handler_magic.saves_spell(level, victim, merc.DAM_ACID):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_ACID, True)

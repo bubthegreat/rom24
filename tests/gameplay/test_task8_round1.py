@@ -4,8 +4,10 @@ Each test reproduces one stock-parity bug the review found and the
 implementer missed, pinned against the cited stock C line. See
 task-8-round1-findings.md for the full list and
 .superpowers/sdd/2026-10-07-parity-wave-2/task-8-report.md's "Fix round 1"
-section for the itemized RNG/division audit tables.
+section. Fix round 2 made several of these tests deterministic or bounded;
+its "Fix round 2" section lists the RNG/division conversion per file.
 """
+import inspect
 import random
 
 import pytest
@@ -19,6 +21,7 @@ from rom24 import (
     handler_magic,
     handler_room,
     instance,
+    interp,
     merc,
     object_creator,
     special,
@@ -87,16 +90,111 @@ def test_spell_heat_metal_handles_a_level_zero_item_without_crashing(
 # --- 3. handler_room.get_random_room: random.choice on a dict_values ----------
 
 
-def test_get_random_room_does_not_crash(booted_world):
+def _open_rooms(count):
+    """`count` empty rooms that pass every get_random_room filter as booted
+    (no flags, no owner, no clan), lowest vnums first."""
+    found = []
+    for vnum in sorted(instance.instances_by_room):
+        room = instance.rooms.get(instance.instances_by_room[vnum][0])
+        if room is None or room.room_flags or room.owner or room.clan or room.people:
+            continue
+        found.append(room)
+        if len(found) == count:
+            return found
+    raise AssertionError("not enough open rooms in the booted world")
+
+
+def _draw_vnums(monkeypatch, vnums):
+    """Make get_random_room's number_range(0, 65535) draw `vnums` in order.
+    Running out fails the test, so a broken filter cannot loop forever."""
+    planned = list(vnums)
+
+    def draw(a, b):
+        assert (a, b) == (0, 65535)
+        assert planned, "get_random_room kept drawing past the planned vnums"
+        return planned.pop(0)
+
+    monkeypatch.setattr(handler_room.game_utils, "number_range", draw)
+
+
+def _pick_after(monkeypatch, ch, rejected, accepted):
+    """Draw `rejected` first, then `accepted`; return the room picked."""
+    _draw_vnums(monkeypatch, [rejected.vnum, accepted.vnum])
+    return handler_room.get_random_room(ch)
+
+
+def test_get_random_room_retries_a_vnum_with_no_room(monkeypatch, booted_world):
     """random.choice(instance.rooms.values()) always raised TypeError
     (dict_values isn't indexable); spell_teleport and do_enter's random
-    portals crashed outright."""
+    portals crashed outright. Stock draws vnums until one exists."""
     ch = make_pc(name="Teleportee3", room_vnum=3001, level=10)
+    (accepted,) = _open_rooms(1)
+    missing = next(v for v in range(65535, 0, -1) if v not in instance.instances_by_room)
+    _draw_vnums(monkeypatch, [missing, accepted.vnum])
     try:
-        room = handler_room.get_random_room(ch)
-        assert room is not None
+        assert handler_room.get_random_room(ch) is accepted
     finally:
         _gone(ch)
+
+
+def test_get_random_room_skips_a_room_the_char_cannot_see(monkeypatch, booted_world):
+    ch = make_pc(name="Teleportee3a", room_vnum=3001, level=10)
+    rejected, accepted = _open_rooms(2)
+    rejected.room_flags |= merc.ROOM_GODS_ONLY  # can_see_room: mortals can't
+    try:
+        assert _pick_after(monkeypatch, ch, rejected, accepted) is accepted
+    finally:
+        rejected.room_flags &= ~merc.ROOM_GODS_ONLY
+        _gone(ch)
+
+
+def test_get_random_room_skips_a_private_room(monkeypatch, booted_world):
+    ch = make_pc(name="Teleportee3b", room_vnum=3001, level=10)
+    rejected, accepted = _open_rooms(2)
+    rejected.owner = "Somebodyelse"  # room_is_private: an owned room
+    try:
+        assert _pick_after(monkeypatch, ch, rejected, accepted) is accepted
+    finally:
+        rejected.owner = ""
+        _gone(ch)
+
+
+@pytest.mark.parametrize(
+    "flag", [merc.ROOM_PRIVATE, merc.ROOM_SOLITARY, merc.ROOM_SAFE]
+)
+def test_get_random_room_skips_a_flagged_room(monkeypatch, booted_world, flag):
+    """An empty PRIVATE or SOLITARY room is not room_is_private (that needs
+    two or one occupants), so only the flag check itself can reject it."""
+    ch = make_pc(name="Teleportee3c", room_vnum=3001, level=10)
+    rejected, accepted = _open_rooms(2)
+    rejected.room_flags |= flag
+    try:
+        assert _pick_after(monkeypatch, ch, rejected, accepted) is accepted
+    finally:
+        rejected.room_flags &= ~flag
+        _gone(ch)
+
+
+def test_get_random_room_law_room_rejects_only_a_plain_pc(
+    monkeypatch, limbo, booted_world
+):
+    """Stock: IS_NPC(ch) || IS_SET(ch->act, ACT_AGGRESSIVE) ||
+    !IS_SET(room_flags, ROOM_LAW). For a PC that act bit is PLR_AUTOSAC."""
+    pc = make_pc(name="Teleportee3d", room_vnum=3001, level=10)
+    autosac = make_pc(name="Teleportee3e", room_vnum=3001, level=10)
+    autosac.act.set_bit(merc.ACT_AGGRESSIVE)
+    npc = spawn_mob(MOB_VNUM, limbo, level=10)
+    law_room, accepted = _open_rooms(2)
+    law_room.room_flags |= merc.ROOM_LAW
+    try:
+        assert _pick_after(monkeypatch, pc, law_room, accepted) is accepted
+        assert _pick_after(monkeypatch, npc, law_room, accepted) is law_room
+        assert _pick_after(monkeypatch, autosac, law_room, accepted) is law_room
+    finally:
+        law_room.room_flags &= ~merc.ROOM_LAW
+        _gone(pc)
+        _gone(autosac)
+        _gone(npc)
 
 
 # --- 4. fight.one_hit: poison level branch was inverted ------------------------
@@ -214,6 +312,7 @@ def test_char_update_plague_spread_uses_number_bits_four(
         bitvector=merc.AFF_PLAGUE,
     )
     host.affect_add(plague)
+    real_characters = instance.characters
     monkeypatch.setattr(
         instance,
         "characters",
@@ -221,12 +320,18 @@ def test_char_update_plague_spread_uses_number_bits_four(
     )
     monkeypatch.setattr(update, "save_number", 0)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
-    # Not forbidding randint(0, 4) here: char_update's generic affect-decay
-    # ("spell strength fades with time") legitimately rolls
-    # number_range(0, 4) == randint(0, 4) for every affect with positive
-    # duration (update.c:713), including this test's own plague affect, so
-    # that exact call shape is expected elsewhere in the same tick and
-    # isn't the bug under test.
+    # char_update's generic affect-decay ("spell strength fades with time")
+    # legitimately rolls number_range(0, 4) == 0 for every affect with
+    # positive duration (update.c:713). Pin every (0, 4) draw to 4: the
+    # plague does not decay, and the old randint(0, 4) == 0 spread roll
+    # can never pass, so a regression to it fails every run instead of
+    # passing by luck.
+    real_randint = update.random.randint
+    monkeypatch.setattr(
+        update.random,
+        "randint",
+        lambda a, b: 4 if (a, b) == (0, 4) else real_randint(a, b),
+    )
     monkeypatch.setattr(update.random, "getrandbits", lambda bits: 0)
 
     try:
@@ -235,6 +340,9 @@ def test_char_update_plague_spread_uses_number_bits_four(
         assert discord.drain() == []
         assert victim.is_affected(merc.AFF_PLAGUE)
     finally:
+        # Restore the real instance.characters first, so extract() removes
+        # the two characters from it and not just from the stand-in dict.
+        monkeypatch.setattr(instance, "characters", real_characters)
         _gone(host)
         _gone(victim)
 
@@ -284,8 +392,6 @@ def test_spread_plague_uses_number_bits_six(monkeypatch, booted_world):
 
 
 def test_do_kick_number_percent_uses_the_full_1_100_range(monkeypatch, booted_world):
-    from rom24 import api
-
     ch = make_pc(name="Kickertester", room_vnum=3001, level=10)
     victim = spawn_mob(MOB_VNUM, ch.in_room, level=10)
     victim.max_hit = victim.hit = 1000
@@ -296,7 +402,7 @@ def test_do_kick_number_percent_uses_the_full_1_100_range(monkeypatch, booted_wo
     # possible roll from the old ctx.rand(1, 99) (max 99), so it always
     # "hit"; the fixed ctx.rand(1, 100) can draw 100, and skill(100) >
     # roll(100) is False, so it must miss.
-    monkeypatch.setattr(api.random, "randint", lambda a, b: b)
+    monkeypatch.setattr(game_utils.random, "randint", lambda a, b: b)
 
     try:
         run(ch, "kick")
@@ -320,15 +426,23 @@ def test_spec_troll_member_counts_every_qualifying_candidate(limbo, monkeypatch)
 
     calls = []
 
-    def fake_randint(a, b):
+    def spy_number_range(a, b):
+        # Draw the upper bound. Stock number_range(0, 0) is always 0, so
+        # the first candidate is picked and no later one is.
         calls.append((a, b))
-        return 999  # never 0: victim is never (re-)selected by this roll
+        return b
 
-    monkeypatch.setattr(special.random, "randint", fake_randint)
+    monkeypatch.setattr(special.game_utils, "number_range", spy_number_range)
+    attacked = []
+    monkeypatch.setattr(
+        special.fight, "multi_hit", lambda ch, victim, dt: attacked.append(victim)
+    )
 
     try:
-        assert special.spec_troll_member(ch) is False  # victim stayed None
-        assert calls == [(0, 0), (0, 1), (0, 2)], (
+        assert special.spec_troll_member(ch) is True
+        assert attacked == [ogres[0]]
+        # three reservoir rolls, then the 7-message pick (0..6)
+        assert calls == [(0, 0), (0, 1), (0, 2), (0, 6)], (
             "count must increment for every qualifying candidate, not "
             "only the ones the roll happens to pick"
         )
@@ -348,11 +462,13 @@ def test_spec_patrolman_counts_every_qualifying_candidate(limbo, monkeypatch):
 
     calls = []
 
-    def fake_randint(a, b):
+    def spy_number_range(a, b):
+        # Draw the upper bound; see the troll test above.
         calls.append((a, b))
-        return 999
+        return b
 
-    monkeypatch.setattr(special.random, "randint", fake_randint)
+    monkeypatch.setattr(special.game_utils, "number_range", spy_number_range)
+    monkeypatch.setattr(special.fight, "multi_hit", lambda ch, victim, dt: None)
 
     try:
         special.spec_patrolman(ch)
@@ -378,10 +494,21 @@ def test_spec_patrolman_counts_every_qualifying_candidate(limbo, monkeypatch):
 # --- 10. do_pose used a "band" formula that didn't match stock at all --------
 
 
+def _registered_pose_table():
+    """The pose_table of the do_pose the pack loader registered. Importing
+    packs.core.commands.do_pose would run that file a second time and
+    re-register "pose" for the rest of the session. The api shim closes over
+    the real command function, whose globals hold the table."""
+    shim = interp.cmd_table["pose"].do_fun
+    do_pose = inspect.getclosurevars(shim).nonlocals["func"]
+    return do_pose.__globals__["pose_table"]
+
+
 def test_do_pose_uses_min_level_and_pose_table_size_minus_one(
     monkeypatch, booted_world
 ):
-    from packs.core.commands import do_pose
+    registered = interp.cmd_table["pose"]
+    pose_table = _registered_pose_table()
 
     # level=10 is chosen to discriminate the fix from the old "band"
     # formula: fixed -> min(10, 16) == 10; old band math (LEVEL_HERO(51)
@@ -390,11 +517,12 @@ def test_do_pose_uses_min_level_and_pose_table_size_minus_one(
     # Always draw the requested upper bound (number_range(0, level)'s
     # "level" arg).
     monkeypatch.setattr(game_utils.random, "randint", lambda a, b: b)
-    poses = do_pose.pose_table["to_ch"]["mage"]
+    poses = pose_table["to_ch"]["mage"]
     try:
         out = run(pc, "pose")
         assert poses[10] in out, "level=10 must clamp to index 10, not 3"
         assert len(poses) == 17
+        assert interp.cmd_table["pose"] is registered, "pose was re-registered"
     finally:
         _gone(pc)
 
@@ -421,19 +549,34 @@ def test_advance_level_handles_minimum_stats_without_crashing(booted_world):
 # --- 12. game_utils.dice: missing stock's size == 0 / size == 1 shortcuts ----
 
 
-def test_dice_size_zero_returns_zero_without_drawing():
+def _forbid_draws(monkeypatch):
+    """Make any random draw fail the test, so "without drawing" is checked,
+    not just the returned value."""
+
+    def no_draw(*args):
+        raise AssertionError("must not draw: %r" % (args,))
+
+    monkeypatch.setattr(game_utils.random, "randint", no_draw)
+    monkeypatch.setattr(game_utils.random, "getrandbits", no_draw)
+
+
+def test_dice_size_zero_returns_zero_without_drawing(monkeypatch):
+    _forbid_draws(monkeypatch)
     assert game_utils.dice(5, 0) == 0
 
 
-def test_dice_size_one_returns_number_without_drawing():
+def test_dice_size_one_returns_number_without_drawing(monkeypatch):
+    _forbid_draws(monkeypatch)
     assert game_utils.dice(7, 1) == 7
 
 
-def test_number_range_returns_the_low_bound_for_a_reversed_range():
+def test_number_range_returns_the_low_bound_for_a_reversed_range(monkeypatch):
+    _forbid_draws(monkeypatch)
     assert game_utils.number_range(5, 2) == 5
 
 
-def test_number_range_returns_zero_for_zero_zero():
+def test_number_range_returns_zero_for_zero_zero(monkeypatch):
+    _forbid_draws(monkeypatch)
     assert game_utils.number_range(0, 0) == 0
 
 

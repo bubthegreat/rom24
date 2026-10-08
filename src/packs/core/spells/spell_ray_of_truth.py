@@ -49,7 +49,7 @@ def spell_ray_of_truth(ctx):
 
     dam = game_utils.dice(level, 10)
     if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
 
     align = victim.alignment
     align -= 350
@@ -59,9 +59,9 @@ def spell_ray_of_truth(ctx):
         # toward zero like stock's `/` instead of floor `//`.
         align = -1000 + game_utils.c_div(align + 1000, 3)
 
-    dam = (dam * align * align) // 1000000
+    dam = game_utils.c_div(dam * align * align, 1000000)
 
     fight.damage(ch, victim, dam, sn, merc.DAM_HOLY, True)
     const.skill_table["blindness"].spell_fun(
-        "blindness", 3 * level // 4, ch, victim, merc.TARGET_CHAR
+        "blindness", game_utils.c_div(3 * level, 4), ch, victim, merc.TARGET_CHAR
     )

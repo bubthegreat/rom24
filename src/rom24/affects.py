@@ -10,6 +10,7 @@ from rom24 import handler_game
 from rom24 import merc
 from rom24 import tables
 from rom24 import instance
+from rom24 import game_utils
 
 
 class Affects:
@@ -65,7 +66,7 @@ class Affects:
     def affect_join(self, paf):
         for paf_old in self.affected:
             if paf_old.type == paf.type:
-                paf.level = (paf.level + paf_old.level) // 2
+                paf.level = game_utils.c_div(paf.level + paf_old.level, 2)
                 paf.duration += paf_old.duration
                 paf.modifier += paf_old.modifier
                 self.affect_remove(paf_old)

@@ -13,8 +13,6 @@ against — engine internals can change behind it.
 - ``ctx.engine`` is an explicit ESCAPE HATCH exposing raw engine modules for
   anything not yet wrapped. It is deliberately UNSTABLE; prefer ``ctx`` methods.
 """
-import random
-
 from rom24 import (
     merc,
     interp,
@@ -146,7 +144,7 @@ class BaseCtx:
 
     # --- rng ---
     def rand(self, low, high):
-        return random.randint(low, high)
+        return game_utils.number_range(low, high)
 
     def dice(self, number, size):
         return game_utils.dice(number, size)

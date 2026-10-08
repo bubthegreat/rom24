@@ -25,7 +25,7 @@ def spell_cause_light(ctx):
     victim = ctx.target
     target = ctx.target_type
     fight.damage(
-        ch, victim, game_utils.dice(1, 8) + level // 3, sn, merc.DAM_HARM, True
+        ch, victim, game_utils.dice(1, 8) + game_utils.c_div(level, 3), sn, merc.DAM_HARM, True
     )
     fight.check_killer
     return

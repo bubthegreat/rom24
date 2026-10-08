@@ -25,9 +25,9 @@ def spell_control_weather(ctx):
     victim = ctx.target
     target = ctx.target_type
     if victim.lower() == "better":
-        handler_game.weather_info.change += game_utils.dice(level // 3, 4)
+        handler_game.weather_info.change += game_utils.dice(game_utils.c_div(level, 3), 4)
     elif victim.lower() == "worse":
-        handler_game.weather_info.change -= game_utils.dice(level // 3, 4)
+        handler_game.weather_info.change -= game_utils.dice(game_utils.c_div(level, 3), 4)
     else:
         ch.send("Do you want it to get better or worse?\n")
 

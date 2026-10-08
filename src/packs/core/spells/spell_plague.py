@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -39,7 +40,7 @@ def spell_plague(ctx):
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
     af.type = sn
-    af.level = level * 3 // 4
+    af.level = game_utils.c_div(level * 3, 4)
     af.duration = level
     af.location = merc.APPLY_STR
     af.modifier = -5

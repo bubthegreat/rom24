@@ -23,7 +23,7 @@ DAM_EACH = [
 )
 def spell_fireball(ctx):
     level = max(0, min(ctx.level, len(DAM_EACH) - 1))
-    dam = ctx.rand(DAM_EACH[level] // 2, DAM_EACH[level] * 2)
+    dam = ctx.rand(ctx.engine.game_utils.c_div(DAM_EACH[level], 2), DAM_EACH[level] * 2)
     if ctx.engine.handler_magic.saves_spell(level, ctx.target, api.DAM_FIRE):
-        dam //= 2
+        dam = ctx.engine.game_utils.c_div(dam, 2)
     ctx.damage(ctx.target, dam, ctx.sn, api.DAM_FIRE, True)

@@ -1,4 +1,3 @@
-import random
 from rom24 import api
 from rom24 import const
 from rom24 import fight
@@ -38,9 +37,9 @@ def spell_energy_drain(ctx):
     if victim.level <= 2:
         dam = ch.hit + 1
     else:
-        update.gain_exp(victim, 0 - random.randint(level // 2, 3 * level // 2))
-        victim.mana //= 2
-        victim.move //= 2
+        update.gain_exp(victim, 0 - game_utils.number_range(game_utils.c_div(level, 2), game_utils.c_div(3 * level, 2)))
+        victim.mana = game_utils.c_div(victim.mana, 2)
+        victim.move = game_utils.c_div(victim.move, 2)
         dam = game_utils.dice(1, level)
         ch.hit += dam
 

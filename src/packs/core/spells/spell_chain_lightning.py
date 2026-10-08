@@ -52,7 +52,7 @@ def spell_chain_lightning(ctx):
 
     dam = game_utils.dice(level, 6)
     if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
-        dam = dam // 3
+        dam = game_utils.c_div(dam, 3)
     fight.damage(ch, victim, dam, sn, merc.DAM_LIGHTNING, True)
     last_vict = victim
     level = level - 4  # decrement damage */
@@ -78,7 +78,7 @@ def spell_chain_lightning(ctx):
                 )
                 dam = game_utils.dice(level, 6)
                 if handler_magic.saves_spell(level, tmp_vict, merc.DAM_LIGHTNING):
-                    dam = dam // 3
+                    dam = game_utils.c_div(dam, 3)
                 fight.damage(ch, tmp_vict, dam, sn, merc.DAM_LIGHTNING, True)
                 level = level - 4  # decrement damage */
 
@@ -106,7 +106,7 @@ def spell_chain_lightning(ctx):
             ch.send("You are struck by your own lightning! \n")
             dam = game_utils.dice(level, 6)
             if handler_magic.saves_spell(level, ch, merc.DAM_LIGHTNING):
-                dam = dam // 3
+                dam = game_utils.c_div(dam, 3)
             fight.damage(ch, ch, dam, sn, merc.DAM_LIGHTNING, True)
             level = level - 4  # decrement damage */
             if ch == None:

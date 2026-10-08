@@ -2,13 +2,13 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-import random
 from rom24 import merc
 from rom24 import interp
 from rom24 import const
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import api
+from rom24 import game_utils
 
 
 # for poisoning weapons and food/drink
@@ -31,7 +31,7 @@ def do_envenom(ctx):
         if item.flags.bless or item.flags.burn_proof:
             handler_game.act("You fail to poison $p.", ch, item, None, merc.TO_CHAR)
             return
-        if random.randint(1, 100) < skill:  # success!
+        if game_utils.number_range(1, 100) < skill:  # success!
             handler_game.act(
                 "$n treats $p with deadly poison.", ch, item, None, merc.TO_ROOM
             )
@@ -74,13 +74,13 @@ def do_envenom(ctx):
         if state_checks.IS_WEAPON_STAT(item, merc.WEAPON_POISON):
             handler_game.act("$p is already envenomed.", ch, item, None, merc.TO_CHAR)
             return
-        percent = random.randint(1, 100)
+        percent = game_utils.number_range(1, 100)
         if percent < skill:
             af = handler_game.AFFECT_DATA()
             af.where = merc.TO_WEAPON
             af.type = "poison"
-            af.level = ch.level * percent // 100
-            af.duration = ch.level // 2 * percent // 100
+            af.level = game_utils.c_div(ch.level * percent, 100)
+            af.duration = game_utils.c_div(game_utils.c_div(ch.level, 2) * percent, 100)
             af.location = 0
             af.modifier = 0
             af.bitvector = merc.WEAPON_POISON

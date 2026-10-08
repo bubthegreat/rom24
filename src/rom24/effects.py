@@ -31,7 +31,6 @@
  * Now using Python 3 version https://code.google.com/p/miniboa-py3/
  ************/
 """
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -42,6 +41,7 @@ from rom24 import handler_magic
 from rom24 import state_checks
 from rom24 import update
 from rom24 import instance
+from rom24 import game_utils
 
 
 def _act_item_effect(msg, item):
@@ -69,13 +69,13 @@ def acid_effect(vo, level, dam, target):
         return
     if target == merc.TARGET_ITEM:  # toast an object */
         item = vo
-        if item.flags.burn_proof or item.flags.no_purge or random.randint(0, 4) == 0:
+        if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
             return
-        chance = level // 4 + dam // 10
+        chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
         if chance > 25:
-            chance = (chance - 25) // 2 + 25
+            chance = game_utils.c_div(chance - 25, 2) + 25
         if chance > 50:
-            chance = (chance - 50) // 2 + 50
+            chance = game_utils.c_div(chance - 50, 2) + 50
 
         if item.flags.bless:
             chance -= 5
@@ -103,7 +103,7 @@ def acid_effect(vo, level, dam, target):
 
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 100) > chance:
+        if game_utils.number_range(1, 100) > chance:
             return
         _act_item_effect(msg, item)
         if item.item_type == merc.ITEM_ARMOR:  # etch it */
@@ -144,7 +144,7 @@ def acid_effect(vo, level, dam, target):
                 else:
                     t_item.extract()
                     continue
-                acid_effect(t_item, level // 2, dam // 2, merc.TARGET_ITEM)
+                acid_effect(t_item, game_utils.c_div(level, 2), game_utils.c_div(dam, 2), merc.TARGET_ITEM)
         item.extract()
         return
 
@@ -159,7 +159,7 @@ def cold_effect(vo, level, dam, target):
     if target == merc.TARGET_CHAR:  # whack a character */
         victim = vo
         # chill touch effect */
-        if not handler_magic.saves_spell(level // 4 + dam // 20, victim, merc.DAM_COLD):
+        if not handler_magic.saves_spell(game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_COLD):
             af = handler_game.AFFECT_DATA()
             handler_game.act(
                 "$n turns blue and shivers.", victim, None, None, merc.TO_ROOM
@@ -178,7 +178,7 @@ def cold_effect(vo, level, dam, target):
 
         # hunger! (warmth sucked out */
         if not victim.is_npc():
-            update.gain_condition(victim, merc.COND_HUNGER, dam // 20)
+            update.gain_condition(victim, merc.COND_HUNGER, game_utils.c_div(dam, 20))
 
         # let's toast some gear */
         for item_id in victim.items:
@@ -187,13 +187,13 @@ def cold_effect(vo, level, dam, target):
         return
     if target == merc.TARGET_ITEM:  # toast an object */
         item = vo
-        if item.flags.burn_proof or item.flags.no_purge or random.randint(0, 4) == 0:
+        if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
             return
-        chance = level // 4 + dam // 10
+        chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
         if chance > 25:
-            chance = (chance - 25) // 2 + 25
+            chance = game_utils.c_div(chance - 25, 2) + 25
         if chance > 50:
-            chance = (chance - 50) // 2 + 50
+            chance = game_utils.c_div(chance - 50, 2) + 50
 
         if item.flags.bless:
             chance -= 5
@@ -210,7 +210,7 @@ def cold_effect(vo, level, dam, target):
 
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 100) > chance:
+        if game_utils.number_range(1, 100) > chance:
             return
 
         _act_item_effect(msg, item)
@@ -229,7 +229,7 @@ def fire_effect(vo, level, dam, target):
         victim = vo
         # chance of blindness */
         if not victim.is_affected(merc.AFF_BLIND) and not handler_magic.saves_spell(
-            level // 4 + dam // 20, victim, merc.DAM_FIRE
+            game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_FIRE
         ):
             handler_game.act(
                 "$n is blinded by smoke!", victim, None, None, merc.TO_ROOM
@@ -245,14 +245,14 @@ def fire_effect(vo, level, dam, target):
             af.where = merc.TO_AFFECTS
             af.type = "fire breath"
             af.level = level
-            af.duration = random.randint(0, level // 10)
+            af.duration = game_utils.number_range(0, game_utils.c_div(level, 10))
             af.location = merc.APPLY_HITROLL
             af.modifier = -4
             af.bitvector = merc.AFF_BLIND
             victim.affect_add(af)
         # getting thirsty */
         if not victim.is_npc():
-            update.gain_condition(victim, merc.COND_THIRST, dam // 20)
+            update.gain_condition(victim, merc.COND_THIRST, game_utils.c_div(dam, 20))
 
         # let's toast some gear! */
         for item_id in victim.items:
@@ -263,15 +263,15 @@ def fire_effect(vo, level, dam, target):
     if target == merc.TARGET_ITEM:  # toast an object */
         item = vo
 
-        if item.flags.burn_proof or item.flags.no_purge or random.randint(0, 4) == 0:
+        if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
             return
 
-        chance = level // 4 + dam // 10
+        chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
 
         if chance > 25:
-            chance = (chance - 25) // 2 + 25
+            chance = game_utils.c_div(chance - 25, 2) + 25
         if chance > 50:
-            chance = (chance - 50) // 2 + 50
+            chance = game_utils.c_div(chance - 50, 2) + 50
 
         if item.flags.bless:
             chance -= 5
@@ -298,7 +298,7 @@ def fire_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 100) > chance:
+        if game_utils.number_range(1, 100) > chance:
             return
 
         _act_item_effect(msg, item)
@@ -315,7 +315,7 @@ def fire_effect(vo, level, dam, target):
                 else:
                     t_item.extract()
                     continue
-                fire_effect(t_item, level // 2, dam // 2, merc.TARGET_ITEM)
+                fire_effect(t_item, game_utils.c_div(level, 2), game_utils.c_div(dam, 2), merc.TARGET_ITEM)
         item.extract()
         return
 
@@ -332,7 +332,7 @@ def poison_effect(vo, level, dam, target):
         victim = vo
         # chance of poisoning */
         if not handler_magic.saves_spell(
-            level // 4 + dam // 20, victim, merc.DAM_POISON
+            game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_POISON
         ):
             af = handler_game.AFFECT_DATA()
 
@@ -342,7 +342,7 @@ def poison_effect(vo, level, dam, target):
             af.where = merc.TO_AFFECTS
             af.type = "poison"
             af.level = level
-            af.duration = level // 2
+            af.duration = game_utils.c_div(level, 2)
             af.location = merc.APPLY_STR
             af.modifier = -1
             af.bitvector = merc.AFF_POISON
@@ -354,14 +354,14 @@ def poison_effect(vo, level, dam, target):
         return
     if target == merc.TARGET_ITEM:  # do some poisoning */
         item = vo
-        if item.flags.burn_proof or item.flags.bless or random.randint(0, 4) == 0:
+        if item.flags.burn_proof or item.flags.bless or game_utils.number_range(0, 4) == 0:
             return
 
-        chance = level // 4 + dam // 10
+        chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
         if chance > 25:
-            chance = (chance - 25) // 2 + 25
+            chance = game_utils.c_div(chance - 25, 2) + 25
         if chance > 50:
-            chance = (chance - 50) // 2 + 50
+            chance = game_utils.c_div(chance - 50, 2) + 50
 
         chance -= item.level * 2
 
@@ -374,7 +374,7 @@ def poison_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 100) > chance:
+        if game_utils.number_range(1, 100) > chance:
             return
 
         item.value[3] = 1
@@ -393,10 +393,10 @@ def shock_effect(vo, level, dam, target):
         victim = vo
         # daze and confused? */
         if not handler_magic.saves_spell(
-            level // 4 + dam // 20, victim, merc.DAM_LIGHTNING
+            game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_LIGHTNING
         ):
             victim.send("Your muscles stop responding.\n\r")
-            state_checks.DAZE_STATE(victim, max(12, level // 4 + dam // 20))
+            state_checks.DAZE_STATE(victim, max(12, game_utils.c_div(level, 4) + game_utils.c_div(dam, 20)))
         # toast some gear */
         for item_id in victim.items:
             item = instance.items[item_id]
@@ -404,15 +404,15 @@ def shock_effect(vo, level, dam, target):
         return
     if target == merc.TARGET_ITEM:
         item = vo
-        if item.flags.burn_proof or item.flags.no_purge or random.randint(0, 4) == 0:
+        if item.flags.burn_proof or item.flags.no_purge or game_utils.number_range(0, 4) == 0:
             return
 
-        chance = level // 4 + dam // 10
+        chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
 
         if chance > 25:
-            chance = (chance - 25) // 2 + 25
+            chance = game_utils.c_div(chance - 25, 2) + 25
         if chance > 50:
-            chance = (chance - 50) // 2 + 50
+            chance = game_utils.c_div(chance - 50, 2) + 50
 
         if item.flags.bless:
             chance -= 5
@@ -429,7 +429,7 @@ def shock_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if random.randint(1, 100) > chance:
+        if game_utils.number_range(1, 100) > chance:
             return
 
         _act_item_effect(msg, item)

@@ -325,7 +325,7 @@ class Items(
             self.inventory.remove(instance_object.instance_id)
             self.carry_number -= instance_object.get_number()
             self.carry_weight -= (
-                instance_object.get_weight() * state_checks.WEIGHT_MULT(self) // 100
+                game_utils.c_div(instance_object.get_weight() * state_checks.WEIGHT_MULT(self), 100)
             )
             instance_object.environment = None
             return instance_object
@@ -342,7 +342,7 @@ class Items(
         ):
             self.inventory += [instance_object.instance_id]
             self.carry_weight += (
-                instance_object.get_weight() * state_checks.WEIGHT_MULT(self) // 100
+                game_utils.c_div(instance_object.get_weight() * state_checks.WEIGHT_MULT(self), 100)
             )
             self.carry_number += instance_object.get_number()
             instance_object.environment = self.instance_id

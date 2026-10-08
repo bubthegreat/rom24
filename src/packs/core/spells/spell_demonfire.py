@@ -51,8 +51,8 @@ def spell_demonfire(ctx):
         ch.send("You conjure forth the demons of hell! \n")
     dam = game_utils.dice(level, 10)
     if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_NEGATIVE, True)
     const.skill_table["curse"].spell_fun(
-        "curse", 3 * level // 4, ch, victim, merc.TARGET_CHAR
+        "curse", game_utils.c_div(3 * level, 4), ch, victim, merc.TARGET_CHAR
     )

@@ -1,5 +1,4 @@
 # RT calm spell stops all fighting in the room */
-import random
 from rom24 import api
 from rom24 import const
 from rom24 import fight
@@ -7,6 +6,7 @@ from rom24 import handler_game
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import game_utils
 
 
 @api.spell(
@@ -42,7 +42,7 @@ def spell_calm(ctx):
             if vch.is_npc():
                 mlevel += vch.level
             else:
-                mlevel += vch.level // 2
+                mlevel += game_utils.c_div(vch.level, 2)
             high_level = max(high_level, vch.level)
 
     # compute chance of stopping combat */
@@ -55,7 +55,7 @@ def spell_calm(ctx):
     # (its "to - from + 1 <= 1" guard), instead of raising like
     # random.randint(0, chance) would for a negative chance (a weak caster
     # facing a much higher-level fight drives chance negative).
-    roll = random.randint(0, chance) if chance > 0 else 0
+    roll = game_utils.number_range(0, chance)
     if roll >= mlevel:  # hard to stop large fights */
         for vch_id in ch.in_room.people:
             vch = instance.characters[vch_id]
@@ -79,7 +79,7 @@ def spell_calm(ctx):
             af.where = merc.TO_AFFECTS
             af.type = sn
             af.level = level
-            af.duration = level // 4
+            af.duration = game_utils.c_div(level, 4)
             af.location = merc.APPLY_HITROLL
             if not vch.is_npc():
                 af.modifier = -5

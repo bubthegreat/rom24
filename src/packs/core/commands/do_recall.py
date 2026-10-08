@@ -6,7 +6,7 @@ from rom24 import handler_game
 from rom24 import interp
 from rom24 import api
 from rom24 import merc
-import random
+from rom24 import game_utils
 from rom24 import fight
 from rom24 import handler_room
 from rom24 import state_checks
@@ -35,7 +35,7 @@ def do_recall(ctx):
     victim = ch.fighting
     if victim:
         skill = ch.get_skill("recall")
-        if random.randint(1, 100) < 80 * skill // 100:
+        if game_utils.number_range(1, 100) < game_utils.c_div(80 * skill, 100):
             if ch.is_pc:
                 ch.check_improve("recall", False, 6)
             state_checks.WAIT_STATE(ch, 4)
@@ -47,7 +47,7 @@ def do_recall(ctx):
             ch.check_improve("recall", True, 4)
         ch.send("You recall from combat!  You lose %d exps.\n" % lose)
         fight.stop_fighting(ch, True)
-    ch.move //= 2
+    ch.move = game_utils.c_div(ch.move, 2)
     handler_game.act("$n disappears.", ch, None, None, merc.TO_ROOM)
     ch.in_room.get(ch)
     location.put(ch)

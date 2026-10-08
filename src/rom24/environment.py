@@ -89,7 +89,7 @@ class Environment:
         plague.where = merc.TO_AFFECTS
         plague.type = "plague"
         plague.level = af.level - 1
-        plague.duration = random.randint(1, 2 * plague.level)
+        plague.duration = game_utils.number_range(1, 2 * plague.level)
         plague.location = merc.APPLY_STR
         plague.modifier = -5
         plague.bitvector = merc.AFF_PLAGUE
@@ -191,7 +191,7 @@ class Environment:
             counted.append(content)
             contents.extend(content.inventory)
             try:  # For items in containers
-                weight += content.weight * state_checks.WEIGHT_MULT(item) // 100
+                weight += game_utils.c_div(content.weight * state_checks.WEIGHT_MULT(item), 100)
             except AttributeError:
                 pass
 

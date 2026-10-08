@@ -114,12 +114,12 @@ def do_heal(ctx):
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
 
     ch.deduct_cost(cost)
-    mob.gold += cost // 100
+    mob.gold += game_utils.c_div(cost, 100)
     mob.silver += cost % 100
     handler_game.act("$n utters the words '$T'.", mob, None, words, merc.TO_ROOM)
 
     if spell is None:  # restore mana trap... kinda hackish... kinda?
-        ch.mana += game_utils.dice(2, 8) + mob.level // 3
+        ch.mana += game_utils.dice(2, 8) + game_utils.c_div(mob.level, 3)
         ch.mana = min(ch.mana, ch.max_mana)
         ch.send("A warm glow passes through you.\n")
         return

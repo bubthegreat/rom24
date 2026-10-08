@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -60,7 +59,7 @@ def do_put(ctx):
             if item.timer:
                 item.flags.had_timer = True
             else:
-                item.timer = random.randint(100, 200)
+                item.timer = game_utils.number_range(100, 200)
         ch.get(item)
         container.put(item)
 
@@ -89,7 +88,7 @@ def do_put(ctx):
                     if item.timer:
                         item.flags.had_timer = True
                     else:
-                        item.timer = random.randint(100, 200)
+                        item.timer = game_utils.number_range(100, 200)
                 ch.get(item)
                 container.put(item)
                 if state_checks.IS_SET(container.value[1], merc.CONT_PUT_ON):

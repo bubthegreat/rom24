@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -81,12 +82,12 @@ def spell_bless(ctx):
     af.level = level
     af.duration = 6 + level
     af.location = merc.APPLY_HITROLL
-    af.modifier = level // 8
+    af.modifier = game_utils.c_div(level, 8)
     af.bitvector = 0
     victim.affect_add(af)
 
     af.location = merc.APPLY_SAVING_SPELL
-    af.modifier = 0 - level // 8
+    af.modifier = 0 - game_utils.c_div(level, 8)
     victim.affect_add(af)
     victim.send("You feel righteous.\n")
     if ch is not victim:

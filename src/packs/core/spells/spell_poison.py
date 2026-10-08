@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -62,8 +63,8 @@ def spell_poison(ctx):
             af = handler_game.AFFECT_DATA()
             af.where = merc.TO_WEAPON
             af.type = sn
-            af.level = level // 2
-            af.duration = level // 8
+            af.level = game_utils.c_div(level, 2)
+            af.duration = game_utils.c_div(level, 8)
             af.location = 0
             af.modifier = 0
             af.bitvector = merc.WEAPON_POISON

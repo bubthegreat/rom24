@@ -103,12 +103,12 @@ def do_ostat(ctx):
         if obj.new_format:
             ch.send(
                 "Damage is %dd%d (average %d)\n"
-                % (obj.value[1], obj.value[2], (1 + obj.value[2]) * obj.value[1] // 2)
+                % (obj.value[1], obj.value[2], game_utils.c_div((1 + obj.value[2]) * obj.value[1], 2))
             )
         else:
             ch.send(
                 "Damage is %d to %d (average %d)\n"
-                % (obj.value[1], obj.value[2], (obj.value[1] + obj.value[2]) // 2)
+                % (obj.value[1], obj.value[2], game_utils.c_div(obj.value[1] + obj.value[2], 2))
             )
         ch.send(
             "Damage noun is %s.\n"

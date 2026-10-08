@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import instance
 from rom24 import merc
 from rom24.merc import (
@@ -35,7 +36,7 @@ def spell_identify(ctx):
         item = instance.items[item]
     ch.send(
         "Item '{item.name}' is type {item.item_type}, "
-        "weight is {weight}\n".format(item=item, weight=(item.weight // 10))
+        "weight is {weight}\n".format(item=item, weight=game_utils.c_div(item.weight, 10))
     )
     ch.send("Equips to: {item.equips_to_names}\n".format(item=item))
     ch.send("Item Attribute Flags: {item.item_attribute_names}\n".format(item=item))
@@ -97,7 +98,7 @@ def spell_identify(ctx):
             ch.send(
                 "Damage is {item.value[1]}d{item.value[2]} "
                 "(average {average}).\n".format(
-                    item=item, average=((1 + item.value[2]) * item.value[1] // 2)
+                    item=item, average=game_utils.c_div((1 + item.value[2]) * item.value[1], 2)
                 )
             )
 
@@ -105,7 +106,7 @@ def spell_identify(ctx):
             ch.send(
                 "Damage is {item.value[1]} to {item.value[2]} "
                 "(average {average}).\n".format(
-                    item=item, average=((item.value[2] + item.value[1]) // 2)
+                    item=item, average=game_utils.c_div(item.value[2] + item.value[1], 2)
                 )
             )
 

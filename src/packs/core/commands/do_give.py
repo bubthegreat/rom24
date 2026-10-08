@@ -63,7 +63,7 @@ def do_give(ctx):
         )
 
         if victim.is_npc() and victim.act.is_set(merc.ACT_IS_CHANGER):
-            change = 95 * amount // 100 // 100 if silver else 95 * amount
+            change = game_utils.c_div(game_utils.c_div(95 * amount, 100), 100) if silver else 95 * amount
             if not silver and change > victim.silver:
                 victim.silver += change
             if silver and change > victim.gold:
@@ -86,7 +86,7 @@ def do_give(ctx):
                 )
                 if silver:
                     victim.do_give(
-                        "%d silver %s" % ((95 * amount // 100 - change * 100), ch.name)
+                        "%d silver %s" % ((game_utils.c_div(95 * amount, 100) - change * 100), ch.name)
                     )
                 handler_game.act(
                     "$n tells you 'Thank you, come again.'",

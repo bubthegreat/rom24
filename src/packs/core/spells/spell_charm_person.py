@@ -56,7 +56,7 @@ def spell_charm_person(ctx):
     af.where = merc.TO_AFFECTS
     af.type = sn
     af.level = level
-    af.duration = game_utils.number_fuzzy(level // 4)
+    af.duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
     af.location = 0
     af.modifier = 0
     af.bitvector = merc.AFF_CHARM

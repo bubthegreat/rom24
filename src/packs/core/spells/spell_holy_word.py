@@ -61,7 +61,7 @@ def spell_holy_word(ctx):
         elif state_checks.IS_NEUTRAL(ch):
             if not fight.is_safe_spell(ch, vch, True):
                 const.skill_table["curse"].spell_fun(
-                    "curse", level // 2, ch, vch, merc.TARGET_CHAR
+                    "curse", game_utils.c_div(level, 2), ch, vch, merc.TARGET_CHAR
                 )
                 vch.send("You are struck down! \n")
                 dam = game_utils.dice(level, 4)

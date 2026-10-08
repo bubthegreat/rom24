@@ -36,7 +36,7 @@ def spell_call_lightning(ctx):
         ch.send("You need bad weather.\n")
         return
 
-    dam = game_utils.dice(level // 2, 8)
+    dam = game_utils.dice(game_utils.c_div(level, 2), 8)
 
     ch.send("Mota's lightning strikes your foes! \n")
     handler_game.act(
@@ -51,7 +51,7 @@ def spell_call_lightning(ctx):
                 fight.damage(
                     ch,
                     vch,
-                    dam // 2
+                    game_utils.c_div(dam, 2)
                     if handler_magic.saves_spell(level, vch, merc.DAM_LIGHTNING)
                     else dam,
                     sn,

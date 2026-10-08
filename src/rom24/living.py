@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -373,9 +372,9 @@ class Living(
 
         if points < 40:
             return (
-                1000
-                * const.pc_race_table[self.race.name].class_mult[self.guild.name]
-                // 100
+                game_utils.c_div(
+                    1000 * const.pc_race_table[self.race.name].class_mult[self.guild.name], 100
+                )
                 if const.pc_race_table[self.race.name].class_mult[self.guild.name]
                 else 1
             )
@@ -389,11 +388,11 @@ class Living(
                 expl += inc
                 inc *= 2
                 points -= 10
-        expl += points * inc // 10
+        expl += game_utils.c_div(points * inc, 10)
         return (
-            expl
-            * const.pc_race_table[self.race.name].class_mult[self.guild.name]
-            // 100
+            game_utils.c_div(
+                expl * const.pc_race_table[self.race.name].class_mult[self.guild.name], 100
+            )
         )
 
     def reset(self):
@@ -432,7 +431,7 @@ class Living(
             self.perm_hit = self.max_hit
             self.perm_mana = self.max_mana
             self.perm_move = self.max_move
-            self.last_level = self.played // 3600
+            self.last_level = game_utils.c_div(self.played, 3600)
             if self.true_sex < 0 or self.true_sex > 2:
                 if 0 < self.sex < 3:
                     self.true_sex = self.sex
@@ -578,11 +577,11 @@ class Living(
             and victim.fighting is None
         ):
             chance = victim.get_skill("sneak")
-            chance += victim.stat(merc.STAT_DEX) * 3 // 2
+            chance += game_utils.c_div(victim.stat(merc.STAT_DEX) * 3, 2)
             chance -= self.stat(merc.STAT_INT) * 2
-            chance -= self.level - victim.level * 3 // 2
+            chance -= self.level - game_utils.c_div(victim.level * 3, 2)
 
-            if random.randint(1, 100) < chance:
+            if game_utils.number_range(1, 100) < chance:
                 return False
 
         if (
@@ -846,7 +845,7 @@ class Living(
 
     def get_skill(self, sn):
         if sn == -1:  # shorthand for level based skills */
-            skill = self.level * 5 // 2
+            skill = game_utils.c_div(self.level * 5, 2)
         elif sn not in const.skill_table:
             logger.error("BUG: Bad sn %s in get_skill." % sn)
             skill = 0
@@ -907,16 +906,16 @@ class Living(
                 "whip",
                 "polearm",
             ]:
-                skill = 40 + 5 * self.level // 2
+                skill = 40 + game_utils.c_div(5 * self.level, 2)
             else:
                 skill = 0
         if self.daze > 0:
             if const.skill_table[sn].spell_fun is not None:
-                skill //= 2
+                skill = game_utils.c_div(skill, 2)
             else:
-                skill = 2 * skill // 3
+                skill = game_utils.c_div(2 * skill, 3)
         if self.is_pc and self.condition[merc.COND_DRUNK] > 10:
-            skill = 9 * skill // 10
+            skill = game_utils.c_div(9 * skill, 10)
 
         return max(0, min(skill, 100))
 
@@ -938,7 +937,7 @@ class Living(
             elif sn == "hand to hand":
                 skill = 40 + 2 * self.level
             else:
-                skill = 40 + 5 * self.level // 2
+                skill = 40 + game_utils.c_div(5 * self.level, 2)
         elif sn in self.learned:
             if sn == -1:
                 skill = 3 * self.level
@@ -957,7 +956,7 @@ class Living(
         silver = min(self.silver, cost)
         gold = 0
         if silver < cost:
-            gold = (cost - silver + 99) // 100
+            gold = game_utils.c_div(cost - silver + 99, 100)
             silver = cost - 100 * gold
         self.gold -= gold
         self.silver -= silver

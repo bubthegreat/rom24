@@ -1,7 +1,7 @@
-import random
 from rom24 import api
 from rom24 import const
 from rom24 import fight
+from rom24 import game_utils
 from rom24 import handler_magic
 from rom24 import merc
 
@@ -25,7 +25,7 @@ def spell_high_explosive(ctx):
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    dam = random.randint(30, 120)
+    dam = game_utils.number_range(30, 120)
     if handler_magic.saves_spell(level, victim, merc.DAM_PIERCE):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_PIERCE, True)

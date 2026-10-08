@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -51,24 +50,24 @@ def do_sell(ctx):
         return
     handler_game.act("$n sells $p.", ch, item, None, merc.TO_ROOM)
     # haggle
-    roll = random.randint(1, 100)
+    roll = game_utils.number_range(1, 100)
     if not item.flags.sell_extract and roll < ch.get_skill("haggle"):
         ch.send("You haggle with the shopkeeper.\n")
-        cost += item.cost // 2 * roll // 100
-        cost = min(cost, 95 * shop_utils.get_cost(keeper, item, True) // 100)
+        cost += game_utils.c_div(game_utils.c_div(item.cost, 2) * roll, 100)
+        cost = min(cost, game_utils.c_div(95 * shop_utils.get_cost(keeper, item, True), 100))
         cost = min(cost, (keeper.silver + 100 * keeper.gold))
         if ch.is_pc:
             ch.check_improve("haggle", True, 4)
     handler_game.act(
         "You sell $p for %d silver and %d gold piece%s."
-        % (cost - (cost // 100) * 100, cost // 100, ("" if cost == 1 else "s")),
+        % (cost - game_utils.c_div(cost, 100) * 100, game_utils.c_div(cost, 100), ("" if cost == 1 else "s")),
         ch,
         item,
         None,
         merc.TO_CHAR,
     )
-    ch.gold += cost // 100
-    ch.silver += cost - (cost // 100) * 100
+    ch.gold += game_utils.c_div(cost, 100)
+    ch.silver += cost - game_utils.c_div(cost, 100) * 100
 
     keeper.deduct_cost(cost)
     if keeper.gold < 0:
@@ -82,7 +81,7 @@ def do_sell(ctx):
         if item.timer:
             item.flags.had_timer = True
         else:
-            item.timer = random.randint(50, 100)
+            item.timer = game_utils.number_range(50, 100)
         shop_utils.obj_to_keeper(item, keeper)
     return
 

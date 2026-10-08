@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -97,13 +96,13 @@ def do_dirt(ctx):
         ch.send("There isn't any dirt to kick.\n")
         return
     # now the attack
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         handler_game.act(
             "$n is blinded by the dirt in $s eyes!", victim, None, None, merc.TO_ROOM
         )
         handler_game.act("$n kicks dirt in your eyes!", ch, None, victim, merc.TO_VICT)
         fight.damage(
-            ch, victim, random.randint(2, 5), "dirt kicking", merc.DAM_NONE, False
+            ch, victim, game_utils.number_range(2, 5), "dirt kicking", merc.DAM_NONE, False
         )
         victim.send("You can't see a thing!\n")
         if ch.is_pc:

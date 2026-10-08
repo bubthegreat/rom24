@@ -25,9 +25,9 @@ def _show_container(ch, item):
         if item.value[1] <= 0:
             ch.send("It is empty.\n")
             return True
-        if item.value[1] < item.value[0] // 4:
+        if item.value[1] < game_utils.c_div(item.value[0], 4):
             amnt = "less than half-"
-        elif item.value[1] < 3 * item.value[0] // 4:
+        elif item.value[1] < game_utils.c_div(3 * item.value[0], 4):
             amnt = "abount half-"
         else:
             amnt = "more than half-"

@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -55,9 +56,9 @@ def spell_haste(ctx):
     af.type = sn
     af.level = level
     if victim == ch:
-        af.duration = level // 2
+        af.duration = game_utils.c_div(level, 2)
     else:
-        af.duration = level // 4
+        af.duration = game_utils.c_div(level, 4)
     af.location = merc.APPLY_DEX
     af.modifier = 1 + (level >= 18) + (level >= 25) + (level >= 32)
     af.bitvector = merc.AFF_HASTE

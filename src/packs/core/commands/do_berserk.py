@@ -2,7 +2,6 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-import random
 from rom24 import merc
 from rom24 import game_utils
 from rom24 import handler_game
@@ -52,10 +51,10 @@ def do_berserk(ctx):
     # hp_percent can likewise be negative here; same c_div reasoning.
     chance += 25 - game_utils.c_div(hp_percent, 2)
 
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         ch.mana -= 50
-        ch.move //= 2
+        ch.move = game_utils.c_div(ch.move, 2)
         # heal a little damage
         ch.hit += ch.level * 2
         ch.hit = min(ch.hit, ch.max_hit)
@@ -70,8 +69,8 @@ def do_berserk(ctx):
         af.where = merc.TO_AFFECTS
         af.type = "berserk"
         af.level = ch.level
-        af.duration = game_utils.number_fuzzy(ch.level // 8)
-        af.modifier = max(1, ch.level // 5)
+        af.duration = game_utils.number_fuzzy(game_utils.c_div(ch.level, 8))
+        af.modifier = max(1, game_utils.c_div(ch.level, 5))
         af.bitvector = merc.AFF_BERSERK
 
         af.location = merc.APPLY_HITROLL
@@ -80,13 +79,13 @@ def do_berserk(ctx):
         af.location = merc.APPLY_DAMROLL
         ch.affect_add(af)
 
-        af.modifier = max(10, 10 * (ch.level // 5))
+        af.modifier = max(10, 10 * game_utils.c_div(ch.level, 5))
         af.location = merc.APPLY_AC
         ch.affect_add(af)
     else:
         state_checks.WAIT_STATE(ch, 3 * merc.PULSE_VIOLENCE)
         ch.mana -= 25
-        ch.move //= 2
+        ch.move = game_utils.c_div(ch.move, 2)
 
         ch.send("Your pulse speeds up, but nothing happens.\n")
         if not ch.is_npc():

@@ -35,7 +35,7 @@ def spell_fireproof(ctx):
     af.where = merc.TO_OBJECT
     af.type = sn
     af.level = level
-    af.duration = game_utils.number_fuzzy(level // 4)
+    af.duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
     af.location = merc.APPLY_NONE
     af.modifier = 0
     af.bitvector = merc.ITEM_BURN_PROOF

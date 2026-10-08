@@ -1,8 +1,7 @@
-import random
-
 from rom24 import api
 from rom24 import const
 from rom24 import fight
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -83,7 +82,7 @@ def spell_chill_touch(ctx):
 
     level = min(level, len(dam_each) - 1)
     level = max(0, level)
-    dam = random.randint(dam_each[level] // 2, dam_each[level] * 2)
+    dam = game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
     if not handler_magic.saves_spell(level, victim, merc.DAM_COLD):
         handler_game.act("$n turns blue and shivers.", victim, None, None, merc.TO_ROOM)
         af = handler_game.AFFECT_DATA()
@@ -96,5 +95,5 @@ def spell_chill_touch(ctx):
         af.bitvector = 0
         victim.affect_join(af)
     else:
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_COLD, True)

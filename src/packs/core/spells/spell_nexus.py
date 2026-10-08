@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import game_utils
 
 
 @api.spell(
@@ -74,7 +75,7 @@ def spell_nexus(ctx):
     portal = object_creator.create_item(
         instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
     )
-    portal.timer = 1 + level // 10
+    portal.timer = 1 + game_utils.c_div(level, 10)
     portal.value[3] = to_room.instance_id
 
     from_room.put(portal)
@@ -90,7 +91,7 @@ def spell_nexus(ctx):
     portal = object_creator.create_item(
         instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
     )
-    portal.timer = 1 + level // 10
+    portal.timer = 1 + game_utils.c_div(level, 10)
     portal.value[3] = from_room.instance_id
 
     to_room.put(portal)

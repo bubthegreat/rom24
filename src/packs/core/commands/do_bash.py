@@ -3,7 +3,6 @@
 A heavier command that shows the ctx.engine escape hatch: GET_AC and the group
 check are not first-class ctx helpers yet, so they go through ctx.engine.
 """
-import random
 
 from rom24 import api
 from rom24 import game_utils
@@ -49,15 +48,15 @@ def do_bash(ctx):
         return
 
     # modifiers: size and weight
-    chance += ch.carry_weight // 250
-    chance -= victim.carry_weight // 200
+    chance += game_utils.c_div(ch.carry_weight, 250)
+    chance -= game_utils.c_div(victim.carry_weight, 200)
     if ch.size < victim.size:
         chance += (ch.size - victim.size) * 15
     else:
         chance += (ch.size - victim.size) * 10
     # stats
     chance += ch.stat(api.STAT_STR)
-    chance -= (victim.stat(api.STAT_DEX) * 4) // 3
+    chance -= game_utils.c_div(victim.stat(api.STAT_DEX) * 4, 3)
     # GET_AC can be negative (good armor); c_div matches stock's truncating `/`.
     chance -= game_utils.c_div(ctx.engine.state_checks.GET_AC(victim, api.AC_BASH), 25)
     # speed
@@ -71,7 +70,7 @@ def do_bash(ctx):
         chance -= 3 * (victim.get_skill("dodge") - chance)
 
     # the attack
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         ctx.act("$n sends you sprawling with a powerful bash!", None, victim, to=api.TO_VICT)
         ctx.act("You slam into $N, and send $M flying!", None, victim, to=api.TO_CHAR)
         ctx.act("$n sends $N sprawling with a powerful bash.", None, victim, to=api.TO_NOTVICT)
@@ -79,7 +78,7 @@ def do_bash(ctx):
         ctx.daze(victim, 3 * api.PULSE_VIOLENCE)
         ctx.wait(ctx.skill_beats("bash"))
         victim.position = api.POS_RESTING
-        ctx.damage(victim, random.randint(2, 2 + 2 * ch.size + chance // 20), "bash", api.DAM_BASH, False)
+        ctx.damage(victim, game_utils.number_range(2, 2 + 2 * ch.size + game_utils.c_div(chance, 20)), "bash", api.DAM_BASH, False)
     else:
         ctx.damage(victim, 0, "bash", api.DAM_BASH, False)
         ctx.act("You fall flat on your face!", None, victim, to=api.TO_CHAR)
@@ -87,5 +86,5 @@ def do_bash(ctx):
         ctx.act("You evade $n's bash, causing $m to fall flat on $s face.", None, victim, to=api.TO_VICT)
         ctx.improve("bash", False, 1)
         ch.position = api.POS_RESTING
-        ctx.wait(ctx.skill_beats("bash") * 3 // 2)
+        ctx.wait(game_utils.c_div(ctx.skill_beats("bash") * 3, 2))
     ctx.check_killer(victim)

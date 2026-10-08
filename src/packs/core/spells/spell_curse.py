@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
@@ -82,12 +83,12 @@ def spell_curse(ctx):
     af.level = level
     af.duration = 2 * level
     af.location = merc.APPLY_HITROLL
-    af.modifier = -1 * (level // 8)
+    af.modifier = -1 * game_utils.c_div(level, 8)
     af.bitvector = merc.AFF_CURSE
     victim.affect_add(af)
 
     af.location = merc.APPLY_SAVING_SPELL
-    af.modifier = level // 8
+    af.modifier = game_utils.c_div(level, 8)
     victim.affect_add(af)
 
     victim.send("You feel unclean.\n")

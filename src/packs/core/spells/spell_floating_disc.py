@@ -1,5 +1,3 @@
-import random
-
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
@@ -7,6 +5,7 @@ from rom24 import merc
 from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import game_utils
 
 
 @api.spell(
@@ -36,7 +35,7 @@ def spell_floating_disc(ctx):
     disc = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_DISC], 0)
     disc.value[0] = ch.level * 10  # 10 pounds per level capacity */
     disc.value[3] = ch.level * 5  # 5 pounds per level max per item */
-    disc.timer = ch.level * 2 - random.randint(0, level // 2)
+    disc.timer = ch.level * 2 - game_utils.number_range(0, game_utils.c_div(level, 2))
 
     handler_game.act(
         "$n has created a floating black disc.", ch, None, None, merc.TO_ROOM

@@ -66,9 +66,9 @@ def do_drink(ctx):
         "You drink $T from $p.", ch, obj, const.liq_table[liquid].name, merc.TO_CHAR
     )
     update.gain_condition(
-        ch, merc.COND_DRUNK, amount * const.liq_table[liquid].proof // 36
+        ch, merc.COND_DRUNK, game_utils.c_div(amount * const.liq_table[liquid].proof, 36)
     )
-    update.gain_condition(ch, merc.COND_FULL, amount * const.liq_table[liquid].full // 4)
+    update.gain_condition(ch, merc.COND_FULL, game_utils.c_div(amount * const.liq_table[liquid].full, 4))
     # thirst can be negative (e.g. "slime mold juice", "blood", "salt
     # water"), so this dividend is not provably non-negative; use c_div to
     # stay bit-for-bit faithful to stock's truncating `/`.
@@ -78,7 +78,7 @@ def do_drink(ctx):
         game_utils.c_div(amount * const.liq_table[liquid].thirst, 10),
     )
     update.gain_condition(
-        ch, merc.COND_HUNGER, amount * const.liq_table[liquid].food // 2
+        ch, merc.COND_HUNGER, game_utils.c_div(amount * const.liq_table[liquid].food, 2)
     )
     if not ch.is_npc() and ch.condition[merc.COND_DRUNK] > 10:
         ch.send("You feel drunk.\n")

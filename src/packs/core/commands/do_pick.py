@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -38,7 +37,7 @@ def do_pick(ctx):
                 "$N is standing too close to the lock.", ch, None, gch, merc.TO_CHAR
             )
             return
-        if not ch.is_npc() and random.randint(1, 100) > ch.get_skill("pick lock"):
+        if not ch.is_npc() and game_utils.number_range(1, 100) > ch.get_skill("pick lock"):
             ch.send("You failed.\n")
             if ch.is_pc:
                 ch.check_improve("pick lock", False, 2)

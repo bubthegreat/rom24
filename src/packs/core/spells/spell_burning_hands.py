@@ -1,7 +1,7 @@
-import random
 from rom24 import api
 from rom24 import const
 from rom24 import fight
+from rom24 import game_utils
 from rom24 import handler_magic
 from rom24 import merc
 
@@ -81,7 +81,7 @@ def spell_burning_hands(ctx):
 
     level = min(level, len(dam_each) - 1)
     level = max(0, level)
-    dam = random.randint(dam_each[level] // 2, dam_each[level] * 2)
+    dam = game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
     if handler_magic.saves_spell(level, victim, merc.DAM_FIRE):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_FIRE, True)

@@ -26,7 +26,8 @@ from rom24 import effects, handler_magic, instance, merc
 
 
 def _pin_rolls(monkeypatch):
-    """Pin effects.py's two random.randint call sites to deterministic values."""
+    """Pin effects.py's two number_range call sites (which draw through
+    random.randint) to deterministic values."""
 
     def fake_randint(a, b):
         if (a, b) == (0, 4):
@@ -35,7 +36,7 @@ def _pin_rolls(monkeypatch):
             return 1  # always beats the stock chance clamp (min 5)
         return a
 
-    monkeypatch.setattr(effects.random, "randint", fake_randint)
+    monkeypatch.setattr(effects.game_utils.random, "randint", fake_randint)
 
 
 def test_acid_destroys_floor_scroll(monkeypatch, booted_world):
@@ -173,7 +174,7 @@ def test_acid_chance_uses_stock_integer_division(monkeypatch, booted_world):
             return 17  # strictly between the int (16) and float (19.65) chance
         return a
 
-    monkeypatch.setattr(effects.random, "randint", fake_randint)
+    monkeypatch.setattr(effects.game_utils.random, "randint", fake_randint)
     room = _room(3001)
     scroll = spawn_item(1362, room)  # "an old scroll", level 0, no special flags
     scroll_id = scroll.instance_id

@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -47,13 +46,13 @@ def do_disarm(ctx):
 
     # skill
     if not ch.get_eq("main_hand"):
-        chance = chance * hth // 150
+        chance = game_utils.c_div(chance * hth, 150)
     else:
-        chance = chance * ch_weapon // 100
+        chance = game_utils.c_div(chance * ch_weapon, 100)
 
     # ch_vict_weapon // 2 - vict_weapon can go negative; c_div matches
     # stock's truncating `/` instead of Python's floor `//`.
-    chance += game_utils.c_div(ch_vict_weapon // 2 - vict_weapon, 2)
+    chance += game_utils.c_div(game_utils.c_div(ch_vict_weapon, 2) - vict_weapon, 2)
 
     # dex vs. strength
     chance += ch.stat(merc.STAT_DEX)
@@ -63,7 +62,7 @@ def do_disarm(ctx):
     chance += (ch.level - victim.level) * 2
 
     # and now the attack
-    if random.randint(1, 100) < chance:
+    if game_utils.number_range(1, 100) < chance:
         state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats)
         fight.disarm(ch, victim)
         if ch.is_pc:

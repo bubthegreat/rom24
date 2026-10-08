@@ -10,6 +10,7 @@ from rom24 import handler_game
 from rom24 import instance
 from rom24 import merc
 from rom24 import state_checks
+from rom24 import game_utils
 
 
 def spec_troll_member(ch):
@@ -40,7 +41,7 @@ def spec_troll_member(ch):
             # Stock's count++ runs for every qualifying candidate, not
             # only the ones the roll picks (special.c:148-151); doing it
             # only on a hit breaks the reservoir-sampling uniformity.
-            if random.randint(0, count) == 0:
+            if game_utils.number_range(0, count) == 0:
                 victim = vch
             count += 1
 
@@ -57,7 +58,7 @@ def spec_troll_member(ch):
         "$n says 'Time to join your brother, spud.'",
         "$n says 'Let's rock.'",
     ]
-    message = random.choice(messages)
+    message = messages[game_utils.number_range(0, len(messages) - 1)]
     handler_game.act(message, ch, None, victim, merc.TO_ALL)
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return True
@@ -88,7 +89,7 @@ def spec_ogre_member(ch):
             and ch.level > vch.level - 2
             and not fight.is_safe(ch, vch)
         ):
-            if random.randint(0, count) == 0:
+            if game_utils.number_range(0, count) == 0:
                 victim = vch
             count += 1
 
@@ -104,7 +105,7 @@ def spec_ogre_member(ch):
         "$n says 'Time to join your brother, spud.'",
         "$n says 'Let's rock.'",
     ]
-    message = random.choice(messages)
+    message = messages[game_utils.number_range(0, len(messages) - 1)]
     handler_game.act(message, ch, None, victim, merc.TO_ALL)
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return True
@@ -131,7 +132,7 @@ def spec_patrolman(ch):
             # Stock's count++ runs for every qualifying candidate, not
             # only the ones the roll picks (special.c:263-266); doing it
             # only on a hit breaks the reservoir-sampling uniformity.
-            if random.randint(0, count) == 0:
+            if game_utils.number_range(0, count) == 0:
                 victim = vch if (vch.level > vch.fighting.level) else vch.fighting
             count += 1
 
@@ -166,7 +167,7 @@ def spec_patrolman(ch):
         "$n sighs in resignation and proceeds to break up the fight.",
         "$n says 'Settle down, you hooligans!'",
     ]
-    message = random.choice(messages)
+    message = messages[game_utils.number_range(0, len(messages) - 1)]
     handler_game.act(message, ch, None, None, merc.TO_ALL)
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return True
@@ -225,7 +226,7 @@ def spec_nasty(ch):
         handler_game.act(
             "$N's coin purse is ripped apart!", ch, None, victim, merc.TO_NOTVICT
         )
-        gold = victim.gold // 10  # steal 10% of his gold */
+        gold = game_utils.c_div(victim.gold, 10)  # steal 10% of his gold */
         victim.gold -= gold
         ch.gold += gold
         return True
@@ -316,7 +317,7 @@ def spec_cast_adept(ch):
         if (
             vch != ch
             and ch.can_see(vch)
-            and random.randint(0, 1) == 0
+            and game_utils.number_range(0, 1) == 0
             and not vch.is_npc()
             and vch.level < 11
         ):
@@ -326,7 +327,7 @@ def spec_cast_adept(ch):
     if victim is None:
         return False
 
-    num = random.randint(0, 15)  # number_bits(4): 0-15, so case 0 (armor) can fire
+    num = game_utils.number_range(0, 15)  # number_bits(4): 0-15, so case 0 (armor) can fire
     if num == 0:
         handler_game.act("$n utters the word 'abrazak'.", ch, None, None, merc.TO_ROOM)
         const.skill_table["armor"].spell_fun(
@@ -387,7 +388,7 @@ def spec_cast_cleric(ch):
     victim = None
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
-        if vch.fighting == ch and random.randint(0, 3) == 0:
+        if vch.fighting == ch and game_utils.number_range(0, 3) == 0:
             victim = vch
             break
 
@@ -447,7 +448,7 @@ def spec_cast_judge(ch):
     victim = None
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
-        if vch.fighting == ch and random.randint(0, 3) == 0:
+        if vch.fighting == ch and game_utils.number_range(0, 3) == 0:
             victim = vch
             break
 
@@ -468,7 +469,7 @@ def spec_cast_mage(ch):
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
         # Stock: number_bits(2) == 0 (1/4 chance), not number_bits(1).
-        if vch.fighting == ch and random.randint(0, 3) == 0:
+        if vch.fighting == ch and game_utils.number_range(0, 3) == 0:
             victim = vch
             break
 
@@ -525,7 +526,7 @@ def spec_cast_undead(ch):
     for vch_id in ch.in_room.people[:]:
 
         vch = instance.characters[vch_id]
-        if vch.fighting == ch and random.randint(0, 3) == 0:
+        if vch.fighting == ch and game_utils.number_range(0, 3) == 0:
             victim = vch
             break
     if victim is None:
@@ -767,7 +768,7 @@ def spec_poison(ch):
     if (
         ch.position != merc.POS_FIGHTING
         or not ch.fighting
-        or random.randint(1, 100) > 2 * ch.level
+        or game_utils.number_range(1, 100) > 2 * ch.level
     ):
         return False
     victim = ch.fighting
@@ -790,12 +791,12 @@ def spec_thief(ch):
         if (
             victim.is_npc()
             or victim.level >= merc.LEVEL_IMMORTAL
-            or random.randint(0, 31) != 0
+            or game_utils.number_range(0, 31) != 0
             or not ch.can_see(victim)
         ):
             continue
 
-        if state_checks.IS_AWAKE(victim) and random.randint(0, ch.level) == 0:
+        if state_checks.IS_AWAKE(victim) and game_utils.number_range(0, ch.level) == 0:
             handler_game.act(
                 "You discover $n's hands in your wallet!",
                 ch,
@@ -812,11 +813,11 @@ def spec_thief(ch):
             )
             return True
         else:
-            gold = victim.gold * min(random.randint(1, 20), ch.level // 2) // 100
+            gold = game_utils.c_div(victim.gold * min(game_utils.number_range(1, 20), game_utils.c_div(ch.level, 2)), 100)
             gold = min(gold, ch.level * ch.level * 10)
             ch.gold += gold
             victim.gold -= gold
-            silver = victim.silver * min(random.randint(1, 20), ch.level // 2) // 100
+            silver = game_utils.c_div(victim.silver * min(game_utils.number_range(1, 20), game_utils.c_div(ch.level, 2)), 100)
             silver = min(silver, ch.level * ch.level * 25)
             ch.silver += silver
             victim.silver -= silver
