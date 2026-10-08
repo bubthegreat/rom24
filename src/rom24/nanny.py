@@ -105,7 +105,7 @@ def con_get_name(self):
         found = True
         if ch_dummy.stub["is_banned"]:
             logger.info(
-                "Denying access to %s@%s" % (ch_dummy.stub["name"], self.addrport())
+                "Denying access to %s@%s" % (ch_dummy.stub["name"], self.host)
             )
             self.send("You have been denied access.")
             comm.close_socket(self)
@@ -582,8 +582,14 @@ def con_read_motd(self):
             )
 
     if ch._environment in instance.global_instances.keys() and not ch.level == 0:
+        # Stock: else if (ch->in_room != NULL) char_to_room(ch, ch->in_room).
+        # A valid saved room id only means the room object still exists
+        # (eg. no reboot since this player quit); the player's own id was
+        # never re-added to its people list, so always put() them in,
+        # unconditionally (the room object fetched by this exact id can
+        # never fail `!= room.instance_id`, so that check never ran).
         room = instance.global_instances.get(ch._environment, None)
-        if room and ch._environment != room.instance_id:
+        if room:
             room.put(ch)
     elif ch.is_immortal() and not ch.level == 0:
         to_instance_id = instance.instances_by_room[merc.ROOM_VNUM_CHAT][0]

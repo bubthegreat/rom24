@@ -28,8 +28,15 @@ ARGS_REDACTED = "<args redacted>"
 
 
 def process_input():
-    for d in merc.descriptor_list:
-        if d.active and d.cmd_ready and d.connected:
+    # Stock's game_loop walks descriptor_list with an explicit d_next
+    # pointer so close_socket (which removes its descriptor from the list)
+    # mid-pass can't skip the next one. We iterate a snapshot instead, and
+    # skip any descriptor this same pass already closed or removed -
+    # equivalent coverage without needing a lookahead pointer.
+    for d in list(merc.descriptor_list):
+        if not d.active or d not in merc.descriptor_list:
+            continue
+        if d.cmd_ready and d.connected:
             _process_descriptor(d)
 
 
