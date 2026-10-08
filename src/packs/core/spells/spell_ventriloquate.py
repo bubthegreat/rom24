@@ -1,3 +1,5 @@
+from rom24 import api
+from rom24 import const
 from rom24 import game_utils
 from rom24 import handler_magic
 from rom24 import merc
@@ -5,20 +7,33 @@ from rom24 import state_checks
 from rom24 import instance
 
 
+@api.spell(
+    "ventriloquate",
+    skill_level={"mage": 1, "cleric": 53, "thief": 2, "warrior": 53},
+    rating={"mage": 1, "cleric": 1, "thief": 2, "warrior": 2},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=const.SLOT(41),
+    min_mana=5,
+    beats=12,
+    noun_damage="",
+    msg_off="!Ventriloquate!",
+    msg_obj="",
+)
 def spell_ventriloquate(ctx):
-    sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     # Stock reads the extern target_name global (the whole remainder do_cast
     # left behind), not vo/target -- ventriloquate is TAR_IGNORE, so ctx has
     # no real victim/target to offer.
     target_name, speaker = game_utils.read_word(handler_magic.target_name)
-    buf1 = "%s says '%s'.\n" % (speaker.capitalize(), target_name)
+    buf1 = "%s says '%s'.\n" % (speaker, target_name)
     buf2 = "Someone makes %s say '%s'.\n" % (speaker, target_name)
+    buf1 = buf1[:1].upper() + buf1[1:]  # stock: buf1[0] = UPPER(buf1[0])
 
     for vch_id in ch.in_room.people:
         vch = instance.characters[vch_id]
-        if not game_utils.is_name(speaker, vch.name) and state_checks.IS_AWAKE(vch):
+        if not game_utils.is_exact_name(speaker, vch.name) and state_checks.IS_AWAKE(vch):
             vch.send(
                 buf2 if handler_magic.saves_spell(level, vch, merc.DAM_OTHER) else buf1
             )

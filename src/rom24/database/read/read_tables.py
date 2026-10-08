@@ -2,7 +2,7 @@ import json
 import logging
 import os
 
-from rom24 import settings
+from rom24 import const, settings
 from rom24.database.tracker import tables
 
 logger = logging.getLogger(__name__)
@@ -62,3 +62,7 @@ def read_tables(listener=None, locs=None, extn=settings.DATA_EXTN):
                     logger.info("Table '%s' key %r overridden by %s", tok.name, k, loc)
                 tok.table[k] = tok.tupletype._make(v) if tok.tupletype else v
                 seen_source[k] = loc
+
+    # Spells registered at import; table skills were just (re)added after
+    # them. Put skill_table back into stock const.c order for prefix lookups.
+    const.sort_skill_table()

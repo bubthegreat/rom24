@@ -14,8 +14,11 @@ from rom24 import merc
     slot=const.SLOT(507),
     min_mana=20,
     beats=12,
-    noun_damage="",
-    msg_off="!cancellation!",
+    # Stock const.c writes `""  "!cancellation!",  ""` with no comma after
+    # the first "": C joins the two literals, so the noun is "!cancellation!"
+    # and msg_off is the trailing "".
+    noun_damage="!cancellation!",
+    msg_off="",
     msg_obj="",
 )
 def spell_cancellation(ctx):

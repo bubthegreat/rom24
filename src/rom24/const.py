@@ -38,6 +38,53 @@ def register_spell(entry: skill_type):
     logger.debug("    %s registered in skill table.", entry.name)
 
 
+# Stock const.c skill_table order (ROM 2.4b6), skill names only. Stock
+# skill_lookup and find_spell return the first prefix match in this order
+# ("fire" is fireball, not fire breath). This port fills skill_table in two
+# passes (spells register when their pack code is imported, table skills
+# load from skill_table.json), so `sort_skill_table` puts it back into
+# stock order after the tables load.
+SKILL_ORDER = (
+    "reserved", "acid blast", "armor", "bless", "blindness",
+    "burning hands", "call lightning", "calm", "cancellation",
+    "cause critical", "cause light", "cause serious", "chain lightning",
+    "change sex", "charm person", "chill touch", "colour spray",
+    "continual light", "control weather", "create food", "create rose",
+    "create spring", "create water", "cure blindness", "cure critical",
+    "cure disease", "cure light", "cure poison", "cure serious", "curse",
+    "demonfire", "detect evil", "detect good", "detect hidden",
+    "detect invis", "detect magic", "detect poison", "dispel evil",
+    "dispel good", "dispel magic", "earthquake", "enchant armor",
+    "enchant weapon", "energy drain", "faerie fire", "faerie fog",
+    "farsight", "fireball", "fireproof", "flamestrike", "fly",
+    "floating disc", "frenzy", "gate", "giant strength", "harm", "haste",
+    "heal", "heat metal", "holy word", "identify", "infravision",
+    "invisibility", "know alignment", "lightning bolt", "locate object",
+    "magic missile", "mass healing", "mass invis", "nexus", "pass door",
+    "plague", "poison", "portal", "protection evil", "protection good",
+    "ray of truth", "recharge", "refresh", "remove curse", "sanctuary",
+    "shield", "shocking grasp", "sleep", "slow", "stone skin", "summon",
+    "teleport", "ventriloquate", "weaken", "word of recall", "acid breath",
+    "fire breath", "frost breath", "gas breath", "lightning breath",
+    "general purpose", "high explosive", "axe", "dagger", "flail", "mace",
+    "polearm", "shield block", "spear", "sword", "whip", "backstab", "bash",
+    "berserk", "dirt kicking", "disarm", "dodge", "enhanced damage",
+    "envenom", "hand to hand", "kick", "parry", "rescue", "trip",
+    "second attack", "third attack", "fast healing", "haggle", "hide",
+    "lore", "meditation", "peek", "pick lock", "sneak", "steal", "scrolls",
+    "staves", "wands", "recall",
+)
+
+
+def sort_skill_table():
+    """Reorder `skill_table` in place: stock skills in `SKILL_ORDER`, then
+    any skill stock does not have, in its current (load) order."""
+    rank = {name: i for i, name in enumerate(SKILL_ORDER)}
+    unranked = len(SKILL_ORDER)
+    for name in sorted(skill_table, key=lambda name: rank.get(name, unranked)):
+        skill_table.move_to_end(name)
+
+
 group_type = namedtuple("group_type", "name, rating, spells")
 group_table: Dict[str, Any] = OrderedDict()
 

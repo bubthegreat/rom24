@@ -12,11 +12,13 @@ logger = logging.getLogger(__name__)
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import handler_game
+from rom24 import handler_magic
 from rom24 import merc
 from rom24 import const
 from rom24 import interp
 from rom24 import living
 from rom24 import settings
+from rom24 import skills
 from rom24 import state_checks
 from rom24 import update
 from rom24 import handler_item
@@ -320,8 +322,11 @@ class Pc(living.Living):
         if self.is_npc():  # NPCs do not have skills */
             return
 
-        if name in const.skill_table:
-            sn = const.skill_table[name]
+        # Stock looks both up by prefix: group "illusion" lists "invis",
+        # which is the skill "invisibility".
+        sn = handler_magic.skill_lookup(name)
+        if sn is not None:
+            sn = const.skill_table[sn]
             if sn.name not in self.learned:  # i.e. not known */
                 self.learned[sn.name] = 1
             if deduct:
@@ -330,8 +335,8 @@ class Pc(living.Living):
 
         # now check groups */
 
-        if name in const.group_table:
-            gn = const.group_table[name]
+        gn = skills.group_lookup(name)
+        if gn is not None:
             if gn.name not in self.group_known:
                 self.group_known[gn.name] = True
             if deduct:
@@ -341,15 +346,16 @@ class Pc(living.Living):
 
     # used for processing a skill or group for deletion -- no points back! */
     def group_remove(self, name):
-        if name in const.skill_table:
-            sn = const.skill_table[name]
+        sn = handler_magic.skill_lookup(name)  # stock: prefix lookups, as in group_add
+        if sn is not None:
+            sn = const.skill_table[sn]
             if sn.name in self.learned:
                 del self.learned[sn.name]
                 return
 
         # now check groups */
-        if name in const.group_table:
-            gn = const.group_table[name]
+        gn = skills.group_lookup(name)
+        if gn is not None:
 
             if gn.name in self.group_known:
                 del self.group_known[gn.name]

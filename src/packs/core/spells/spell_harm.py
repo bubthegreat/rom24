@@ -16,7 +16,9 @@ from rom24 import merc
     min_mana=35,
     beats=12,
     noun_damage="harm spell",
-    msg_off="!Harm!",
+    # Stock const.c: "!Harm!,\t\t""" -- the comma and two tabs sit inside the
+    # string, and the empty literal after it joins on.
+    msg_off="!Harm!,\t\t",
     msg_obj="",
 )
 def spell_harm(ctx):

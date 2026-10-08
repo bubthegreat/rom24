@@ -65,4 +65,5 @@ api.register("imotd", do_help, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NO
 api.register("rules", do_help, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1, default_arg="rules")
 api.register("story", do_help, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1, default_arg="story")
 api.register("wizlist", do_help, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1, default_arg="wizlist")
-api.register("credits", do_help, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1, default_arg="credits")
+# Stock do_credits is do_help(ch, "diku"): the DIKU help, not the CREDITS one.
+api.register("credits", do_help, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1, default_arg="diku")

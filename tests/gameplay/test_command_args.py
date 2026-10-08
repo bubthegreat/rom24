@@ -138,13 +138,12 @@ def test_spell_ventriloquate_reads_target_name_not_ctx_target(
     fields do_cast leaves it (None / TARGET_NONE) for a TAR_IGNORE spell
     like this one.
 
-    "ventriloquate" is not wired into skill_table (see report, "Other bugs
-    found"), so this calls the spell function directly rather than through
-    `cast`.
+    This calls the registered spell function with no victim and
+    TARGET_NONE, as do_cast does for TAR_IGNORE. Task 19 registered the
+    spell; `cast ventriloquate` itself is covered in test_stock_tables.py.
+    Importing the spell module here would register it a second time.
     """
-    from types import SimpleNamespace
-    from rom24 import handler_magic
-    from packs.core.spells.spell_ventriloquate import spell_ventriloquate
+    from rom24 import const, handler_magic
 
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
 
@@ -153,12 +152,13 @@ def test_spell_ventriloquate_reads_target_name_not_ctx_target(
     try:
         speaker = mob.name.split()[0]
         handler_magic.target_name = "%s Hello there friend" % speaker
+        spell_fun = const.skill_table["ventriloquate"].spell_fun
 
-        spell_ventriloquate(SimpleNamespace(sn="ventriloquate", level=30, ch=caster))
+        spell_fun("ventriloquate", 30, caster, None, merc.TARGET_NONE)
 
         out = "".join(caster.captured)
         assert "Hello there friend" in out, out
-        assert speaker.capitalize() in out, out
+        assert speaker[:1].upper() + speaker[1:] in out, out
         assert discord.drain() == []
     finally:
         _gone(mob)

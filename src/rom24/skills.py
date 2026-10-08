@@ -5,7 +5,15 @@ logger = logging.getLogger(__name__)
 from rom24.merc import *
 from rom24 import const
 from rom24 import game_utils
+from rom24 import handler_magic
 from rom24 import magic
+from rom24 import state_checks
+
+
+def group_lookup(name):
+    # Stock skills.c group_lookup: the first group, in group_table order,
+    # whose name starts with `name` (str_prefix, so case-insensitive).
+    return state_checks.prefix_lookup(const.group_table, name)
 
 
 # recursively adds a group given its number -- uses group_add */
@@ -33,8 +41,11 @@ def group_add(ch, name, deduct):
     if ch.is_npc():  # NPCs do not have skills */
         return
 
-    if name in const.skill_table:
-        sn = const.skill_table[name]
+    # Stock looks both up by prefix: group "illusion" lists "invis", which
+    # is the skill "invisibility".
+    sn = handler_magic.skill_lookup(name)
+    if sn is not None:
+        sn = const.skill_table[sn]
         if sn.name not in ch.learned:  # i.e. not known */
             ch.learned[sn.name] = 1
         if deduct:
@@ -43,8 +54,8 @@ def group_add(ch, name, deduct):
 
     # now check groups */
 
-    if name in const.group_table:
-        gn = const.group_table[name]
+    gn = group_lookup(name)
+    if gn is not None:
         if gn.name not in ch.group_known:
             ch.group_known[gn.name] = True
         if deduct:
@@ -58,15 +69,16 @@ def group_add(ch, name, deduct):
 
 def group_remove(ch, name):
 
-    if name in const.skill_table:
-        sn = const.skill_table[name]
+    sn = handler_magic.skill_lookup(name)  # stock: prefix lookups, as in group_add
+    if sn is not None:
+        sn = const.skill_table[sn]
         if sn.name in ch.learned:
             del ch.learned[sn.name]
             return
 
     # now check groups */
-    if name in const.group_table:
-        gn = const.group_table[name]
+    gn = group_lookup(name)
+    if gn is not None:
 
         if gn.name in ch.group_known:
             del ch.group_known[gn.name]
