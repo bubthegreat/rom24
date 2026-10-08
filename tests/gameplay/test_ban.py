@@ -11,6 +11,9 @@ can be checked before the full pfile loads; ``ban``/``allow`` are L2,
 import json
 import os
 import select
+import time
+
+import pytest
 
 from helpers import make_pc, run
 
@@ -495,3 +498,26 @@ def test_load_bans_with_no_file_leaves_list_empty(booted_world):
     assert not os.path.isfile(_bans_file())
     ban.load_bans()
     assert ban.ban_list == []
+
+
+# --- Final fix wave: a corrupt bans file is set aside, not overwritten. -------
+# load_bans treated a file it could not parse like a missing one, and the
+# next save overwrote it, so every permanent ban in it was lost for good.
+# It now logs an error and renames the bad file to
+# bans.json.corrupt-<epoch>, then continues with no bans.
+
+
+@pytest.mark.parametrize("content", ["{not json", '{"a": 1}'])
+def test_corrupt_bans_file_is_set_aside_and_logged(booted_world, monkeypatch, caplog, content):
+    monkeypatch.setattr(time, "time", lambda: 1234567890.5)
+    with open(_bans_file(), "w") as fp:
+        fp.write(content)
+
+    with caplog.at_level("ERROR", logger="rom24.ban"):
+        ban.load_bans()
+
+    assert ban.ban_list == []
+    assert not os.path.exists(_bans_file())
+    with open(_bans_file() + ".corrupt-1234567890") as fp:
+        assert fp.read() == content
+    assert any("bans.json.corrupt-1234567890" in r.getMessage() for r in caplog.records)

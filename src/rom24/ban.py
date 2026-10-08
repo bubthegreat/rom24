@@ -32,7 +32,6 @@ written atomically (a temp file, then ``os.replace`` over the real file).
 Only permanent bans are written (stock ``save_bans``); the file is removed
 when none are left.
 """
-import json
 import logging
 import os
 
@@ -76,13 +75,9 @@ def load_bans():
     """Stock load_bans. Only permanent bans were ever written, so every
     ban this loads is permanent; temporary bans are lost at reboot
     (stock)."""
-    path = _bans_path()
-    try:
-        with open(path, "r") as fp:
-            raw = json.load(fp)
-    except (OSError, ValueError):
-        ban_list.clear()
-        return
+    # A missing file means no bans. A corrupt one is logged and set aside,
+    # so the next save cannot overwrite the bans in it.
+    raw = atomic_file.load_json_list(_bans_path(), logger)
     ban_list.clear()
     ban_list.extend(Ban.from_dict(entry) for entry in raw)
 

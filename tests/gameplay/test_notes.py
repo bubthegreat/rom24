@@ -521,3 +521,41 @@ def test_case_preserved_in_subject_and_text(booted_world):
     posted = notes.boards[notes.NOTE_NOTE][0]
     assert posted.subject == "My Subject"
     assert posted.text == "Hello World\n"
+
+
+# ---------------------------------------------------------------------------
+# a corrupt board file is set aside, not overwritten
+# ---------------------------------------------------------------------------
+# load_board treated a file it could not parse like a missing one, and the
+# next post overwrote it, so every note in it was lost for good. It now
+# logs an error and renames the bad file to <name>.corrupt-<epoch>, then
+# continues with an empty board.
+
+
+@pytest.mark.parametrize("content", ["[{not json", '{"a": 1}'])
+def test_corrupt_board_file_is_set_aside_and_logged(booted_world, monkeypatch, caplog, content):
+    monkeypatch.setattr(time, "time", lambda: 1234567890.5)
+    path = notes._board_path(notes.NOTE_IDEA)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as fp:
+        fp.write(content)
+
+    with caplog.at_level("ERROR", logger="rom24.notes"):
+        notes.load_board(notes.NOTE_IDEA)
+
+    assert notes.boards[notes.NOTE_IDEA] == []
+    assert not os.path.exists(path)
+    with open(path + ".corrupt-1234567890") as fp:
+        assert fp.read() == content
+    assert any("ideas.json.corrupt-1234567890" in r.getMessage() for r in caplog.records)
+
+
+def test_missing_board_file_is_just_empty(booted_world, caplog):
+    path = notes._board_path(notes.NOTE_NEWS)
+    assert not os.path.exists(path)
+
+    with caplog.at_level("ERROR", logger="rom24.notes"):
+        notes.load_board(notes.NOTE_NEWS)
+
+    assert notes.boards[notes.NOTE_NEWS] == []
+    assert not [r for r in caplog.records if r.levelname == "ERROR"]

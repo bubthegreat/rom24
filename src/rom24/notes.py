@@ -25,7 +25,6 @@ both the "strip one name" and the "delete the whole note" branches.
 ``note forward`` (not part of stock 2.4b6; a KBK pack feature) is out of
 scope here, left for a later pack.
 """
-import json
 import logging
 import os
 
@@ -128,13 +127,9 @@ def load_board(type):
     path = _board_path(type)
     _, expire_seconds, _ = _BOARD_SPECS[type]
 
-    try:
-        with open(path, "r") as fp:
-            raw = json.load(fp)
-    except (OSError, ValueError):
-        boards[type] = []
-        return
-
+    # A missing file is an empty board. A corrupt one is logged and set
+    # aside, so the next post cannot overwrite the notes in it.
+    raw = atomic_file.load_json_list(path, logger)
     notes = [Note.from_dict(type, entry) for entry in raw]
     if expire_seconds:
         cutoff = merc.current_time - expire_seconds
