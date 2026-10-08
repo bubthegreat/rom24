@@ -3,6 +3,7 @@ __author__ = "syn"
 import copy
 import json
 import logging
+import re
 
 logger = logging.getLogger(__name__)
 
@@ -152,77 +153,100 @@ time_info = time_info_data()
 weather_info = weather_data()
 
 
+# Stock act_new's pronoun tables, indexed by URANGE(0, sex, 2).
+_PRONOUNS = {
+    "e": ("it", "he", "she"),
+    "m": ("it", "him", "her"),
+    "s": ("its", "his", "her"),
+}
+# What stock prints for a code it cannot fill.
+_ACT_BAD = " <@@@> "
+# One "$" and the code letter after it ("" when the "$" ends the format).
+_ACT_CODE = re.compile(r"\$(.?)", re.DOTALL)
+
+
+def _pronoun(code, ch):
+    return _PRONOUNS[code][max(0, min(ch.sex, 2))]
+
+
+def _act_code(code, ch, arg1, arg2, to):
+    """The text for one $ code, as `to` sees it (stock act_new's switch)."""
+    if arg2 is None and "A" <= code <= "Z":
+        logger.error("BUG: Act: missing arg2 for code $%s.", code)
+        return _ACT_BAD
+    if code in ("t", "T"):
+        text = arg1 if code == "t" else arg2
+        if isinstance(text, str):
+            return text
+    elif code == "n":
+        return state_checks.PERS(ch, to)
+    elif code in ("e", "m", "s"):
+        return _pronoun(code, ch)
+    elif code in ("N", "E", "M", "S"):
+        if isinstance(arg2, living.Living):
+            if code == "N":
+                return state_checks.PERS(arg2, to)
+            return _pronoun(code.lower(), arg2)
+    elif code in ("p", "P"):
+        item = arg1 if code == "p" else arg2
+        if isinstance(item, handler_item.Items):
+            return state_checks.OPERS(to, item)
+    elif code == "d":
+        # Stock: "door" for a NULL or empty arg2, else one_argument(arg2).
+        if not arg2:
+            return "door"
+        if isinstance(arg2, str):
+            return game_utils.read_word(arg2)[1]
+    logger.error("BUG: Act: bad code $%s, or a bad argument for it.", code)
+    return _ACT_BAD
+
+
+def _act_buf(format, ch, arg1, arg2, to):
+    """One recipient's text: a single pass over format, like stock act_new.
+    Substituted text is copied as-is and never scanned again, so player
+    text passed as $t / $T cannot inject codes."""
+    return _ACT_CODE.sub(lambda m: _act_code(m.group(1), ch, arg1, arg2, to), format)
+
+
 def act(
     format, ch, arg1=None, arg2=None, send_to=merc.TO_ROOM, min_pos=merc.POS_RESTING
 ):
+    # Discard null and zero-length messages.
     if not format:
         return
+    # Discard null rooms and chars.
     if not ch or not ch.in_room:
         return
 
     vch = arg2
-    obj1 = arg1
-    obj2 = arg2
-
-    he_she = ["it", "he", "she"]
-    him_her = ["it", "him", "her"]
-    his_her = ["its", "his", "her"]
-
-    to_players = [
-        instance.characters[instance_id] for instance_id in ch.in_room.people[:]
-    ]
-
-    if send_to is merc.TO_VICT:
+    room = ch.in_room
+    if send_to == merc.TO_VICT:
         if not vch:
-            print("Act: null vict with TO_VICT: " + format)
+            logger.error("BUG: Act: null vch with TO_VICT.")
             return
         if not vch.in_room:
             return
-        to_players = [
-            instance.characters[instance_id] for instance_id in ch.in_room.people[:]
-        ]
+        # Stock: to = vch->in_room->people. The victim may be in another
+        # room (tells, channels, transfer).
+        room = vch.in_room
 
-    for to in to_players:
+    for to in [instance.characters[instance_id] for instance_id in room.people]:
         if not to.desc or to.position < min_pos:
             continue
-        if send_to is merc.TO_CHAR and to is not ch:
+        if send_to == merc.TO_CHAR and to is not ch:
             continue
-        if send_to is merc.TO_VICT and (to is not vch or to is ch):
+        if send_to == merc.TO_VICT and (to is not vch or to is ch):
             continue
-        if send_to is merc.TO_ROOM and to is ch:
+        if send_to == merc.TO_ROOM and to is ch:
             continue
-        if send_to is merc.TO_NOTVICT and (to is ch or to is vch):
+        if send_to == merc.TO_NOTVICT and (to is ch or to is vch):
             continue
 
-        act_trans = {}
-        if arg1:
-            act_trans["$t"] = str(arg1)
-        if arg2 and type(arg2) == str:
-            act_trans["$T"] = str(arg2)
-        if ch:
-            act_trans["$n"] = state_checks.PERS(ch, to)
-            act_trans["$e"] = he_she[ch.sex]
-            act_trans["$m"] = him_her[ch.sex]
-            act_trans["$s"] = his_her[ch.sex]
-        if vch and isinstance(vch, living.Living):
-            act_trans["$N"] = state_checks.PERS(vch, to)
-            act_trans["$E"] = he_she[vch.sex]
-            act_trans["$M"] = him_her[vch.sex]
-            act_trans["$S"] = his_her[vch.sex]
-        if obj1 and obj1.__class__ == handler_item.Items:
-            act_trans["$p"] = state_checks.OPERS(to, obj1)
-        if obj2 and obj2.__class__ == handler_item.Items:
-            act_trans["$P"] = state_checks.OPERS(to, obj2)
-        act_trans["$d"] = arg2 if not arg2 else "door"
-
-        # Stock act_new builds buf for each recipient from the untouched
-        # format. Writing the result back into format left no $ codes for
-        # the next recipient, so everyone got the first viewer's text.
-        buf = game_utils.mass_replace(format, act_trans)
+        # Stock builds buf for each recipient from the untouched format.
+        buf = _act_buf(format, ch, arg1, arg2, to)
         # Stock: buf[0] = UPPER(buf[0]), per recipient ("someone" -> "Someone").
         buf = buf[:1].upper() + buf[1:]
         to.send(buf + "\n")
-    return
 
 
 def wiznet(string, ch, obj, flag, flag_skip, min_level):
