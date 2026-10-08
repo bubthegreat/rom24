@@ -7,6 +7,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import nanny
 from rom24 import state_checks
+from rom24 import handler_game
 
 
 # clan channels
@@ -38,7 +39,10 @@ def do_clantalk(ctx):
             and not state_checks.IS_SET(d.character.comm, merc.COMM_NOCLAN)
             and not state_checks.IS_SET(d.character.comm, merc.COMM_QUIET)
         ):
-            merc.act(
+            # merc has no `act` function -- it lives in handler_game and
+            # always has (this crashed with AttributeError whenever another
+            # clan member was online to receive the message).
+            handler_game.act(
                 "$n clans '$t'", ch, argument, d.character, merc.TO_VICT, merc.POS_DEAD
             )
 

@@ -274,12 +274,11 @@ def wiznet(string, ch, obj, flag, flag_skip, min_level):
 # does aliasing and other fun stuff */
 def substitute_alias(d, argument):
     ch = handler_ch.CH(d)
-    MAX_INPUT_LENGTH = 500
     low = argument.lower()
     # check for prefix: stock is str_prefix("prefix",argument), i.e. argument
     # does NOT start with "prefix".
     if ch.prefix and not low.startswith("prefix"):
-        if len(ch.prefix) + len(argument) > MAX_INPUT_LENGTH:
+        if len(ch.prefix) + len(argument) > merc.MAX_INPUT_LENGTH:
             ch.send("Line to long, prefix not processed.\r\n")
         else:
             argument = "%s %s" % (ch.prefix, argument)
@@ -301,4 +300,8 @@ def substitute_alias(d, argument):
         ch.interpret(argument)
         return
     buf = "%s %s" % (ch.alias[sub], remains)
+    # Stock: if (strlen(buf) > MAX_INPUT_LENGTH - 1) { warn; truncate }
+    if len(buf) > merc.MAX_INPUT_LENGTH - 1:
+        ch.send("Alias substitution too long. Truncated.\r\n")
+        buf = buf[: merc.MAX_INPUT_LENGTH - 1]
     ch.interpret(buf)

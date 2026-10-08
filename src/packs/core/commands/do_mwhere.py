@@ -18,6 +18,10 @@ def do_mwhere(ctx):
     if not argument:
         # show characters logged
         for d in merc.descriptor_list:
+            # Stock nests the "in the body of"/plain line INSIDE this check
+            # (act_wiz.c:1942-1960) -- it used to run for every descriptor,
+            # printing a line (or crashing on a stale `victim`) for ones
+            # that failed the visibility/connected check.
             if (
                 d.character
                 and d.is_connected(nanny.con_playing)
@@ -27,22 +31,22 @@ def do_mwhere(ctx):
             ):
                 victim = d.character
                 count += 1
-            if d.original:
-                ch.send(
-                    "%3d) %s (in the body of %s) is in %s [[%d]]\n"
-                    % (
-                        count,
-                        d.original.name,
-                        victim.short_descr,
-                        victim.in_room.name,
-                        victim.in_room.vnum,
+                if d.original:
+                    ch.send(
+                        "%3d) %s (in the body of %s) is in %s [[%d]]\n"
+                        % (
+                            count,
+                            d.original.name,
+                            victim.short_descr,
+                            victim.in_room.name,
+                            victim.in_room.vnum,
+                        )
                     )
-                )
-            else:
-                ch.send(
-                    "%3d) %s is in %s [[%d]]\n"
-                    % (count, victim.name, victim.in_room.name, victim.in_room.vnum)
-                )
+                else:
+                    ch.send(
+                        "%3d) %s is in %s [[%d]]\n"
+                        % (count, victim.name, victim.in_room.name, victim.in_room.vnum)
+                    )
         return
     found = False
     for victim in instance.characters.values():

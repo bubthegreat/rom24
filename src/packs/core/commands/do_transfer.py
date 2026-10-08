@@ -27,7 +27,13 @@ def do_transfer(ctx):
                 and d.character.in_room
                 and ch.can_see(d.character)
             ):
-                ch.do_transfer("%s %s" % d.character.name, arg2)
+                # Stock: sprintf(buf,"%s %s",name,arg2);
+                # do_function(ch,&do_transfer,buf) -- ONE combined argument
+                # string, re-split by the recursive call itself. The old
+                # code fed a 1-tuple to a 2-placeholder format (TypeError:
+                # not enough arguments for format string) and passed two
+                # separate args to a command that takes one.
+                ch.do_transfer("%s %s" % (d.character.name, arg2))
         return
     # Thanks to Grodyn for the optional location parameter.
     if not arg2:

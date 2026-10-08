@@ -6,10 +6,20 @@ substitute_alias), magic.c (do_cast / spell_ventriloquate), act_wiz.c
 handler.c (wiznet).
 """
 import random
+import re
+from types import MethodType
 
-from helpers import make_pc, run, spawn_item, spawn_mob
+from helpers import make_pc, run, spawn_mob
 
-from rom24 import comm, handler_game, merc
+from rom24 import comm, handler_game, instance, merc, nanny
+
+
+def _gone(ch):
+    """Extract a spawned mob so it doesn't leak into a shared room for the
+    rest of the (session-scoped) booted_world -- see "Fix round 1" in the
+    task report."""
+    if ch.instance_id in instance.characters:
+        ch.extract(True)
 
 
 # --- Item 1: set_title doubled the leading space ---------------------------
@@ -97,6 +107,26 @@ def test_alias_end_to_end_define_and_run(booted_world, discord):
     assert discord.drain() == []
 
 
+# --- Fix round 1, item 3: substitute_alias length guard ---------------------
+
+
+def test_substitute_alias_truncates_long_expansion(booted_world, discord):
+    """Stock: an expansion longer than MAX_INPUT_LENGTH-1 (255) chars gets a
+    warning and is truncated. The port used a hardcoded 500 instead of
+    merc.MAX_INPUT_LENGTH (256), so a ~285-char expansion slipped through
+    untruncated and unwarned."""
+    pc = make_pc(name="AliasTruncater")
+    pc.desc.character = pc
+    pc.alias = {"x": "say " + "a" * 280}
+
+    start = len(pc.captured)
+    handler_game.substitute_alias(pc.desc, "x")
+    out = "".join(pc.captured[start:])
+
+    assert "Alias substitution too long. Truncated." in out, out
+    assert discord.drain() == []
+
+
 # --- Item 4: do_cast target_name / spell_ventriloquate ----------------------
 
 
@@ -120,15 +150,18 @@ def test_spell_ventriloquate_reads_target_name_not_ctx_target(
 
     caster = make_pc(name="VentriloquistDirect", level=30, room_vnum=3001)
     mob = spawn_mob(3068, caster.in_room, level=10)
-    speaker = mob.name.split()[0]
-    handler_magic.target_name = "%s Hello there friend" % speaker
+    try:
+        speaker = mob.name.split()[0]
+        handler_magic.target_name = "%s Hello there friend" % speaker
 
-    spell_ventriloquate(SimpleNamespace(sn="ventriloquate", level=30, ch=caster))
+        spell_ventriloquate(SimpleNamespace(sn="ventriloquate", level=30, ch=caster))
 
-    out = "".join(caster.captured)
-    assert "Hello there friend" in out, out
-    assert speaker.capitalize() in out, out
-    assert discord.drain() == []
+        out = "".join(caster.captured)
+        assert "Hello there friend" in out, out
+        assert speaker.capitalize() in out, out
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
 
 
 def test_cast_sets_target_name_to_whole_remainder(booted_world, monkeypatch, discord):
@@ -206,11 +239,31 @@ def test_outfit_equips_directly_bypassing_can_equip_refusals(
 
 def test_mwhere_uses_prefix_matching_not_substring(booted_world, discord):
     imm = make_pc(name="MwhererPrefix", level=merc.MAX_LEVEL, room_vnum=3001)
-    spawn_mob(3068, imm.in_room)  # name: "cityguard guard"
+    mob = spawn_mob(3068, imm.in_room)  # name: "cityguard guard"
+    try:
+        out = run(imm, "mwhere ard")
 
-    out = run(imm, "mwhere ard")
+        assert "You didn't find any" in out, out
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
 
-    assert "You didn't find any" in out, out
+
+def test_mwhere_no_argument_skips_unmatched_descriptors(booted_world, discord, monkeypatch):
+    """Fix round 1, item 4: the "in the body of"/plain line must be nested
+    inside the visibility/connected check, not run for every descriptor."""
+    imm = make_pc(name="MwhererLister", level=merc.MAX_LEVEL)
+    visible = make_pc(name="MwhererVisible", level=1)
+
+    d_unmatched = _SocketedDesc(None, 1)  # no character -> fails the check
+    d_visible = _SocketedDesc(visible, 2)
+
+    monkeypatch.setattr(merc, "descriptor_list", [d_unmatched, d_visible])
+
+    out = run(imm, "mwhere")
+
+    assert out.count("is in") == 1, out
+    assert "MwhererVisible" in out, out
     assert discord.drain() == []
 
 
@@ -238,28 +291,30 @@ class _FakeDesc:
 def test_switch_binds_output_and_return_restores_it(booted_world, discord):
     imm = make_pc(name="Switcher", level=merc.MAX_LEVEL)
     mob = spawn_mob(3068, imm.in_room, level=10)
+    try:
+        d = _FakeDesc(imm)
+        imm.desc = d
 
-    d = _FakeDesc(imm)
-    imm.desc = d
+        run(imm, "switch %s" % mob.name.split()[0])
 
-    run(imm, "switch %s" % mob.name.split()[0])
+        assert d.character is mob
+        assert d.original is imm
+        assert mob.send == d.send
+        assert "send" not in vars(imm)
+        assert "Ok.\n" in d.sent
 
-    assert d.character is mob
-    assert d.original is imm
-    assert mob.send == d.send
-    assert "send" not in vars(imm)
-    assert "Ok.\n" in d.sent
+        # The switched mob runs 'return' through its own interpret, the way
+        # the real nanny loop dispatches interpret(d->character, ...).
+        mob.interpret("return")
 
-    # The switched mob runs 'return' through its own interpret, the way the
-    # real nanny loop dispatches interpret(d->character, ...).
-    mob.interpret("return")
-
-    assert d.character is imm
-    assert d.original is None
-    assert imm.send == d.send
-    assert "send" not in vars(mob)
-    assert any("return to your original body" in s for s in d.sent)
-    assert discord.drain() == []
+        assert d.character is imm
+        assert d.original is None
+        assert imm.send == d.send
+        assert "send" not in vars(mob)
+        assert any("return to your original body" in s for s in d.sent)
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
 
 
 # --- Item 10: do_disconnect <number> ----------------------------------------
@@ -288,6 +343,46 @@ def test_disconnect_by_descriptor_number(booted_world, discord, monkeypatch):
 
     assert closed == [target]
     assert "Ok." in out, out
+    assert discord.drain() == []
+
+
+# --- Fix round 1, item 2: do_sockets never printed the descriptor number ---
+
+
+class _SocketedDesc:
+    def __init__(self, character, fileno):
+        self.character = character
+        self.original = None
+        self.snoop_by = None
+        self.fileno = fileno
+        self.host = "1.2.3.4"
+        self.connected = MethodType(nanny.con_playing, self)
+
+    def is_connected(self, state):
+        return self.connected == MethodType(state, self)
+
+
+def test_sockets_prints_descriptor_number_matching_disconnect(
+    booted_world, discord, monkeypatch
+):
+    """The number `sockets` prints for a connection must be the same number
+    `disconnect <n>` compares against (d.fileno)."""
+    imm = make_pc(name="SocketsLister", level=merc.MAX_LEVEL)
+    victim = make_pc(name="SocketsVictim", level=1)
+    d = _SocketedDesc(victim, 77)
+    victim.desc = d
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    out = run(imm, "sockets")
+    match = re.search(r"\[\s*(\d+)\s+\d+\]", out)
+    assert match, out
+    assert int(match.group(1)) == 77, out
+    assert "1 user" in out, out
+
+    out2 = run(imm, "disconnect %d" % int(match.group(1)))
+
+    assert "Ok." in out2, out2
+    assert d not in merc.descriptor_list
     assert discord.drain() == []
 
 
@@ -357,4 +452,57 @@ def test_bamfout_keeps_mixed_case(booted_world, discord):
     out = run(pc, "poofout BamfoutCaser Vanishes In A Puff Of Smoke")
     assert "BamfoutCaser Vanishes In A Puff Of Smoke" in out, out
     assert pc.bamfout == "BamfoutCaser Vanishes In A Puff Of Smoke"
+    assert discord.drain() == []
+
+
+# --- Fix round 1, item 5: three crash bugs found during Task 18 ------------
+
+
+def test_pmote_does_not_crash_when_name_appears_in_text(booted_world, discord):
+    """do_pmote called mass_replace(pstr, pdict) with its arguments
+    swapped -- pdict.items() ran on a str and crashed whenever a viewer's
+    name appeared in the pmote text."""
+    pc = make_pc(name="Pmoter", level=10, room_vnum=3001)
+    make_pc(name="PmoteViewer", level=10, room_vnum=3001)
+
+    run(pc, "pmote waves at PmoteViewer")
+
+    assert discord.drain() == []
+
+
+def test_clantalk_does_not_crash_with_another_clan_member_online(
+    booted_world, discord, monkeypatch
+):
+    """do_clantalk called merc.act, which does not exist -- AttributeError
+    whenever another clan member was online to receive the message."""
+    sender = make_pc(name="ClanTalkerA", level=10)
+    listener = make_pc(name="ClanTalkerB", level=10)
+    sender.clan = "rom"
+    listener.clan = "rom"
+
+    d = _SocketedDesc(listener, 9)
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    out = run(sender, "clan Hello clanmates")
+
+    assert "You clan 'Hello clanmates'" in out, out
+    assert discord.drain() == []
+
+
+def test_transfer_all_does_not_crash_and_moves_everyone(
+    booted_world, discord, monkeypatch
+):
+    """`transfer all` built a 1-tuple against a 2-placeholder format string
+    (TypeError) and, separately, called the recursive do_transfer with two
+    positional arguments instead of the one combined string stock builds."""
+    imm = make_pc(name="TransferAll", level=merc.MAX_LEVEL)
+    victim = make_pc(name="TransferVictim", level=1, room_vnum=3001)
+    assert victim.in_room is not imm.in_room
+
+    d = _SocketedDesc(victim, 5)
+    monkeypatch.setattr(merc, "descriptor_list", [d])
+
+    run(imm, "transfer all")
+
+    assert victim.in_room is imm.in_room
     assert discord.drain() == []

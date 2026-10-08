@@ -27,7 +27,10 @@ def do_pmote(ctx):
         if vch.name not in argument:
             handler_game.act("$N $t", vch, argument, ch, merc.TO_CHAR)
             continue
-        temp = game_utils.mass_replace({vch.name: " you "}, argument)
+        # mass_replace(pstr, pdict): the string comes first, the
+        # substitution map second -- these were swapped, so pdict.items()
+        # ran on `argument` (a str) and crashed with AttributeError.
+        temp = game_utils.mass_replace(argument, {vch.name: " you "})
         handler_game.act("$N $t", vch, temp, ch, merc.TO_CHAR)
     return
 
