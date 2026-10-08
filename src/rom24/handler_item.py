@@ -655,10 +655,25 @@ class Items(
 
     def load_inventory(self, player_name: str = None):
         for number in self.inventory[:]:
-            if self.instance_id:
-                obj = Items.load(instance_id=number, player_name=player_name)
-            else:
-                obj = Items.load(vnum=number, player_name=player_name)
+            try:
+                if self.instance_id:
+                    obj = Items.load(instance_id=number, player_name=player_name)
+                else:
+                    obj = Items.load(vnum=number, player_name=player_name)
+            except ValueError:
+                # A nested item's save file is gone. Letting this raise
+                # (Task 7's original fix) propagated out of Items.load and
+                # made the caller drop the whole container, blaming the
+                # container's id instead of the real stale one. Drop just
+                # this id from the container so it - and the rest of its
+                # contents - still loads.
+                logger.warning(
+                    "Items.load_inventory: item %d in container %d has no save file; dropping it.",
+                    number,
+                    self.instance_id,
+                )
+                self.inventory.remove(number)
+                continue
             if not isinstance(obj, Items):
                 raise TypeError("Could not load instance %r!" % number)
 

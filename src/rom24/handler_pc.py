@@ -184,6 +184,22 @@ class Pc(living.Living):
                                     self.equipped[slot] = None
                             continue
                         self._carry_worn_item(instance.items[item_id])
+                # A dropped stale id (above) never shrank carry_number /
+                # carry_weight, and an orphaned equipped item grew them
+                # without a prior total to diff safely against. Recompute
+                # both from the inventory that actually loaded, the same
+                # per-item rule Living.put/Items.put use (get_number() and
+                # get_weight(), which already count a container's contents
+                # recursively), instead of trying to patch the saved totals
+                # - that way a dropped item's own weight never has to be
+                # known to undo it.
+                self.carry_number = 0
+                self.carry_weight = 0
+                for item_id in self.inventory:
+                    item = instance.items.get(item_id)
+                    if item is not None:
+                        self.carry_number += item.get_number()
+                        self.carry_weight += item.get_weight()
             self.instance_setup()
         if self.instance_id:
             Pc.instance_count += 1

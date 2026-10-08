@@ -17,13 +17,16 @@ port's fix degrades the same way: skip the id, log a warning, and keep going.
   out of ``Pc.__init__`` when a worn or carried item's save file was gone,
   which crashed the whole login instead of leaving that slot empty.
 """
+import json
 import logging
 import os
 
 from helpers import _room, make_pc, spawn_item
-from rom24 import handler_pc, instance, settings
+from rom24 import handler_pc, instance, merc, settings
 
 LONGSWORD = 3022
+DAGGER = merc.OBJ_VNUM_SCHOOL_DAGGER
+BAG = 3032  # a container ("bag")
 ROOM = 3001
 
 
@@ -79,6 +82,140 @@ def test_pfile_with_a_missing_worn_item_file_loads_with_an_empty_slot(
         _room(ROOM).put(loaded)  # as nanny does after the load
         assert loaded.equipped[slot] is None
         assert sword_id not in loaded.inventory
+        assert str(sword_id) in caplog.text
+        assert discord.drain() == []
+    finally:
+        _gone(loaded)
+
+
+# --- Fix round 1 --------------------------------------------------------------
+
+
+def test_pfile_with_a_missing_item_inside_a_container_drops_only_that_item(
+    booted_world, discord, caplog
+):
+    """A stale id nested inside a container must not drop the whole
+    container. ``Items.load_inventory`` used to let the nested
+    ``Items.load`` call raise straight out, which ``Pc.__init__``'s
+    inventory loop caught - but that loop only knows the container's id,
+    so it dropped the (loadable) bag and blamed the wrong id in the log."""
+    pc = make_pc(name="Stalebag", room_vnum=ROOM, level=10)
+    bag = spawn_item(BAG, pc)
+    sword = spawn_item(LONGSWORD, bag)
+    dagger = spawn_item(DAGGER, bag)
+    bag_id = bag.instance_id
+    sword_id = sword.instance_id
+    dagger_id = dagger.instance_id
+    pc.save(force=True)
+    _gone(pc)
+
+    sword_file = os.path.join(
+        settings.PLAYER_DIR, "s", "Stalebag", "inventory", "%d-item.json" % sword_id
+    )
+    assert os.path.isfile(sword_file)
+    os.remove(sword_file)
+
+    with caplog.at_level(logging.WARNING, logger="rom24.handler_item"):
+        loaded = handler_pc.Pc.load("Stalebag")
+
+    try:
+        assert loaded is not None
+        _room(ROOM).put(loaded)  # as nanny does after the load
+        assert loaded.inventory == [bag_id]
+        loaded_bag = instance.items[bag_id]
+        assert loaded_bag.inventory == [dagger_id]
+        assert str(sword_id) in caplog.text
+        assert discord.drain() == []
+    finally:
+        _gone(loaded)
+
+
+def test_pfile_with_a_deleted_equipped_item_loads_with_carry_totals_at_zero(
+    booted_world, discord
+):
+    pc = make_pc(name="Carryzero", room_vnum=ROOM, level=10)
+    sword = spawn_item(LONGSWORD, pc)
+    pc.equip(sword, True)
+    sword_id = sword.instance_id
+    pc.save(force=True)
+    _gone(pc)
+
+    item_file = os.path.join(
+        settings.PLAYER_DIR, "c", "Carryzero", "inventory", "%d-item.json" % sword_id
+    )
+    assert os.path.isfile(item_file)
+    os.remove(item_file)
+
+    loaded = handler_pc.Pc.load("Carryzero")
+    try:
+        assert loaded is not None
+        _room(ROOM).put(loaded)  # as nanny does after the load
+        assert loaded.inventory == []
+        assert (loaded.carry_number, loaded.carry_weight) == (0, 0)
+        assert discord.drain() == []
+    finally:
+        _gone(loaded)
+
+
+def test_pfile_with_intact_items_loads_with_the_same_carry_totals_it_saved(
+    booted_world, discord
+):
+    pc = make_pc(name="Carryintact", room_vnum=ROOM, level=10)
+    spawn_item(DAGGER, pc)
+    sword = spawn_item(LONGSWORD, pc)
+    pc.equip(sword, True)
+    pc.save(force=True)
+    saved_number, saved_weight = pc.carry_number, pc.carry_weight
+    _gone(pc)
+
+    loaded = handler_pc.Pc.load("Carryintact")
+    try:
+        assert loaded is not None
+        _room(ROOM).put(loaded)  # as nanny does after the load
+        assert (loaded.carry_number, loaded.carry_weight) == (
+            saved_number,
+            saved_weight,
+        )
+        assert discord.drain() == []
+    finally:
+        _gone(loaded)
+
+
+def test_old_pfile_shape_with_a_missing_equipped_only_item_clears_the_slot(
+    booted_world, discord, caplog
+):
+    """The pre-Wave-1 pfile shape: a worn item's id lived only in the slot,
+    never duplicated into inventory. If that item's save file is gone too,
+    login must still succeed with the slot cleared (Wave 1's "append an
+    orphaned worn id to inventory" loop is the one that hits this id)."""
+    pc = make_pc(name="Oldstale", room_vnum=ROOM, level=10)
+    sword = spawn_item(LONGSWORD, pc)
+    pc.equip(sword, True)
+    slot = next(s for s, i in pc.equipped.items() if i == sword.instance_id)
+    sword_id = sword.instance_id
+    pc.save(force=True)
+    _gone(pc)
+
+    pdir = os.path.join(settings.PLAYER_DIR, "o", "Oldstale")
+    pfile = os.path.join(pdir, "player.json")
+    with open(pfile) as fp:
+        raw = json.load(fp)
+    raw["__class__/rom24.handler_pc.Pc"]["inventory"] = []
+    with open(pfile, "w") as fp:
+        json.dump(raw, fp)
+    item_file = os.path.join(pdir, "inventory", "%d-item.json" % sword_id)
+    assert os.path.isfile(item_file)
+    os.remove(item_file)
+
+    with caplog.at_level(logging.WARNING, logger="rom24.handler_pc"):
+        loaded = handler_pc.Pc.load("Oldstale")
+
+    try:
+        assert loaded is not None
+        _room(ROOM).put(loaded)  # as nanny does after the load
+        assert loaded.equipped[slot] is None
+        assert sword_id not in loaded.inventory
+        assert (loaded.carry_number, loaded.carry_weight) == (0, 0)
         assert str(sword_id) in caplog.text
         assert discord.drain() == []
     finally:
