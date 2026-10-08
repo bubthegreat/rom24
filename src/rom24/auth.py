@@ -93,7 +93,7 @@ class TwoFactorAuth:
         :return: A 6-digit authentication token
         :rtype: str
         """
-        moment = moment // 30
+        moment = int(moment // 30)
         time_bytes = struct.pack(">q", moment)
         hash_digest = hmac.HMAC(self._secret, time_bytes, hashlib.sha1).digest()
         offset = hash_digest[-1] & 0x0F

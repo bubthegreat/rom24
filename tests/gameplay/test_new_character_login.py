@@ -25,6 +25,7 @@ number), shared by every connection.
 """
 import json
 import os
+import time
 
 import pytest
 
@@ -774,19 +775,21 @@ def test_a_connection_at_the_password_prompt_is_not_already_playing(new_login, d
 # the password check).
 
 
-_TIMECODE = "424242"
+_FROZEN_TIME = 1234567890.0  # any fixed instant; just needs to hold still
 
 
 def _with_authenticator(d, name, monkeypatch):
-    """A saved, logged-out character with the authenticator on. The code
-    _TIMECODE is the one that verifies. (TwoFactorAuth.time_code itself
-    raises struct.error on a float time; see the Task 20 report.)"""
-    monkeypatch.setattr(
-        auth.TwoFactorAuth, "verify", lambda self, token: token == _TIMECODE
-    )
+    """A saved, logged-out character with the authenticator on, using a real
+    secret. Time is frozen (for both this helper and con_get_timecode's own
+    time.time() calls) so a caller can compute the TOTP code that will
+    verify. Returns ch.auth. (TwoFactorAuth.time_code used to raise
+    struct.error on a float time; see the Task 22 brief -- this no longer
+    pins verify() to dodge that bug.)"""
+    monkeypatch.setattr(time, "time", lambda: _FROZEN_TIME)
     ch = _enter_game(d, name)
     ch.auth = auth.TwoFactorAuth(auth.random_base32_token())
     _play(d, "quit")
+    return ch.auth
 
 
 def test_authenticator_login_is_off_the_char_list_until_the_motd(
@@ -794,13 +797,21 @@ def test_authenticator_login_is_off_the_char_list_until_the_motd(
 ):
     d = new_login
     try:
-        _with_authenticator(d, "Nltwofactor", monkeypatch)
+        char_auth = _with_authenticator(d, "Nltwofactor", monkeypatch)
+        timecode = char_auth.time_code(_FROZEN_TIME)
         d = _connect()
         _type(d, "Nltwofactor")
         assert "Authenticator code:" in _type(d, "secret1")
         assert d.is_connected(nanny.con_get_timecode)
 
-        _type(d, _TIMECODE)
+        # A code from a different 30-second step than any of verify()'s
+        # three trials (frozen time -30/0/+30), so it is reliably wrong.
+        wrong = char_auth.time_code(_FROZEN_TIME + 60)
+        out = _type(d, wrong)
+        assert "Wrong timecode." in out
+        assert d.is_connected(nanny.con_get_timecode)
+
+        _type(d, timecode)
 
         assert d.is_connected(nanny.con_read_motd)
         ch = d.character
@@ -826,7 +837,8 @@ def test_a_connection_at_the_authenticator_prompt_is_not_already_playing(
     d1 = new_login
     d2 = None
     try:
-        _with_authenticator(d1, "Nltfawait", monkeypatch)
+        char_auth = _with_authenticator(d1, "Nltfawait", monkeypatch)
+        timecode = char_auth.time_code(_FROZEN_TIME)
         d1 = _connect()
         _type(d1, "Nltfawait")
         _type(d1, "secret1")
@@ -835,7 +847,7 @@ def test_a_connection_at_the_authenticator_prompt_is_not_already_playing(
         d2 = _connect()
         _type(d2, "Nltfawait")
         _type(d2, "secret1")
-        out = _type(d2, _TIMECODE)
+        out = _type(d2, timecode)
 
         assert "already playing" not in out
         assert d2.is_connected(nanny.con_read_motd)
