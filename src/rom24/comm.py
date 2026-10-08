@@ -306,15 +306,22 @@ def close_socket(d):
                 # them unreconnectable and re-login created a second Pc (and
                 # a second pet) while the first stayed in the world as a
                 # ghost.
-                handler_game.act("$n has lost $s link.", ch, None, None, merc.TO_ROOM)
-                handler_game.wiznet(
-                    "Net death has claimed $N.", ch, None, merc.WIZ_LINKS, 0, 0
-                )
+                #
+                # Stock clears ch->desc after act/wiznet. The port unbinds
+                # first, so a raise in act or wiznet cannot leave ch bound
+                # to this dead descriptor (unlisted by the finally below):
+                # check_reconnect would never match ch again, and relogin
+                # would load a duplicate Pc. Nobody can see the difference:
+                # act TO_ROOM never sends to ch, and wiznet skips ch.
                 ch.desc = None
                 # Stock send_to_char writes nothing while ch->desc is NULL.
                 # Drop the binding to this descriptor's send, so Living.send
                 # (a no-op) applies again; check_reconnect rebinds it.
                 vars(ch).pop("send", None)
+                handler_game.act("$n has lost $s link.", ch, None, None, merc.TO_ROOM)
+                handler_game.wiznet(
+                    "Net death has claimed $N.", ch, None, merc.WIZ_LINKS, 0, 0
+                )
             else:
                 # Not playing yet (still in nanny): this login never
                 # finished, so discard the half-loaded character instead of

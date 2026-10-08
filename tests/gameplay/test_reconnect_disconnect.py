@@ -19,7 +19,7 @@ from types import MethodType, SimpleNamespace
 import pytest
 from helpers import make_pc, run, spawn_item, spawn_mob
 
-from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, settings
+from rom24 import comm, handler_game, handler_pc, instance, merc, nanny, pyom, settings
 from rom24.miniboa.asyncio import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 
@@ -491,15 +491,22 @@ def _playing_client(pc, fileno):
 
 def _server(monkeypatch, *clients):
     """A real TelnetServer, wired as pyom wires it (on_disconnect =
-    comm.close_socket). No real socket: it is built with __new__ (which
-    skips the listening-socket bind) and select.select is replaced. The fake
-    select reports every client with pending output as writable, and records
-    what poll() asked it to watch."""
+    pyom.on_disconnect, which runs comm.close_socket inside a boundary
+    guard). No real socket: it is built with __new__ (which skips the
+    listening-socket bind) and select.select is replaced. The fake select
+    reports every client with pending output as writable, and records what
+    poll() asked it to watch.
+
+    Fix round 5: this used to wire comm.close_socket directly. Then a raise
+    in close_socket during poll() reached only miniboa's last-resort except,
+    which logs it and nothing more, so a test's `discord.drain() == []`
+    could never see it. Through pyom.on_disconnect the guard reports it to
+    Discord, the same as on the live server."""
     server = TelnetServer.__new__(TelnetServer)
     server.clients = {c.fileno: c for c in clients}
     server.server_fileno = 99
     server.timeout = 0.0
-    server.on_disconnect = comm.close_socket
+    server.on_disconnect = pyom.on_disconnect
     calls = []
 
     def fake_select(recv, send, err, timeout):
@@ -519,19 +526,31 @@ def test_break_connect_then_next_poll_keeps_the_new_session(
     real TelnetServer.poll() calls on_disconnect (close_socket) for every
     inactive client, so the playing branch ran again and set pc.desc = None,
     undoing the reconnect. Stock frees the descriptor (free_descriptor), so
-    its close_socket can never run twice."""
+    its close_socket can never run twice.
+
+    Fix round 5: the second login now runs the real nanny steps
+    (con_get_name, con_get_old_password -> check_playing ->
+    CON_BREAK_CONNECT) instead of a stubbed character and a direct
+    check_playing call."""
     monkeypatch.setattr(merc, "descriptor_list", [])
+    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
     pc = make_pc(name="Pollkept", room_vnum=3001)
+    pc.pwd = "rightpwd"
+    pc.save(force=True)  # the pfile con_get_name reads the login stub from
     witness = make_pc(name="Pollwitness", room_vnum=3001)
     d_old = _playing_client(pc, fileno=1)
     d_new = TelnetClient(_FakeSock(2), ("127.0.0.1", 4002))
     comm.init_descriptor(d_new)
 
-    assert comm.check_playing(d_new, "Pollkept") is True
-    d_new.character = SimpleNamespace(name="Pollkept")
+    for line in ("Pollkept", "rightpwd"):
+        d_new.command_list = [line]
+        d_new.cmd_ready = True
+        d_new.connected()  # con_get_name, then con_get_old_password
+    assert d_new.is_connected(nanny.con_break_connect)
+    assert "already playing" in d_new.send_buffer.lower()
     d_new.command_list = ["y"]
     d_new.cmd_ready = True
-    nanny.con_break_connect(d_new)
+    d_new.connected()  # con_break_connect
     assert pc.desc is d_new
 
     server, _ = _server(monkeypatch, d_old, d_new)
@@ -725,8 +744,6 @@ def test_disconnect_failure_is_reported_to_discord(monkeypatch, booted_world, di
     only logged by miniboa's last-resort except, never reported. Guarded at
     the wiring site, it reaches Discord like every other contained failure,
     and the descriptor is still dropped."""
-    from rom24 import pyom
-
     servers = []
 
     class _NoSocketServer:
@@ -757,3 +774,74 @@ def test_disconnect_failure_is_reported_to_discord(monkeypatch, booted_world, di
     assert "close_socket" in posts[0]
     assert d not in merc.descriptor_list
     assert d.active is False
+
+
+# --- Fix round 5 (round-4 re-review): a raise in close_socket's playing ---
+# --- branch locked the player out until reboot. ---
+
+
+def test_drop_failure_in_playing_branch_still_lets_the_player_reconnect(
+    monkeypatch, booted_world, discord
+):
+    """close_socket's playing branch cleared ch.desc only AFTER act and
+    wiznet. If either raised, the finally still unlisted d, but pc.desc
+    stayed bound to the dead d. Then on relogin check_playing found no
+    listed session, and check_reconnect skipped pc because pc.desc was not
+    None. The relogin fell through to Pc.load, which made a second Pc with
+    the same instance id; con_read_motd then raised "Instance already
+    present in room inventory" on every input until a reboot.
+
+    Here act raises once, on the real drop path (pyom.on_disconnect inside
+    a real poll()). The player then relogs through the real con_get_name and
+    con_get_old_password, and must get the original character back."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
+    pc = make_pc(name="Lockedout", room_vnum=3001)
+    pc.pwd = "rightpwd"
+    pc.save(force=True)  # the pfile con_get_name reads the login stub from
+    room = pc.in_room
+    d_old = _playing_client(pc, fileno=1)
+
+    real_act = handler_game.act
+    broke = []
+
+    def act_breaks_once(*args, **kwargs):
+        if not broke:
+            broke.append(args[0])
+            raise RuntimeError("act broke once")
+        return real_act(*args, **kwargs)
+
+    monkeypatch.setattr(handler_game, "act", act_breaks_once)
+
+    d_old.active = False  # miniboa saw the socket die
+    server, _ = _server(monkeypatch, d_old)
+    server.poll()  # on_disconnect(d_old): the guard contains the raise
+
+    assert broke == ["$n has lost $s link."]
+    posts = discord.drain()
+    assert len(posts) == 1, posts
+    assert "RuntimeError: act broke once" in posts[0]
+    assert "close_socket" in posts[0]
+    assert d_old not in merc.descriptor_list
+    assert d_old.fileno not in server.clients
+
+    d_new = TelnetClient(_FakeSock(2), ("127.0.0.1", 4002))
+    comm.init_descriptor(d_new)
+    server.clients[d_new.fileno] = d_new
+    d_new.command_list = ["Lockedout"]
+    d_new.cmd_ready = True
+    nanny.con_get_name(d_new)
+    assert d_new.is_connected(nanny.con_get_old_password)
+    d_new.command_list = ["rightpwd"]
+    d_new.cmd_ready = True
+    nanny.con_get_old_password(d_new)
+
+    assert d_new.character is pc, "relogin loaded a second Pc instead of reconnecting"
+    assert d_new.is_connected(nanny.con_playing)
+    assert pc.desc is d_new
+    assert instance.characters[pc.instance_id] is pc
+    assert [p for p in instance.players.values() if p.name == "Lockedout"] == [pc]
+    assert room.inventory.count(pc.instance_id) == 1
+    server.poll()
+    assert b"Reconnecting." in b"".join(d_new.sock.sent)
+    assert discord.drain() == posts, "a second failure was reported"
