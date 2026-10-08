@@ -18,12 +18,14 @@ def do_gain(ctx):
     argument = ctx.arg
     if ch.is_npc():
         return
-    # find a trainer
+    # find a trainer: stock breaks out at the first ACT_GAIN mob, and then
+    # refuses if ch cannot see that one.
     trainer = None
     for t_id in ch.in_room.people[:]:
         t = instance.characters[t_id]
         if t.is_npc() and t.act.is_set(merc.ACT_GAIN):
             trainer = t
+            break
     if not trainer or not ch.can_see(trainer):
         ch.send("You can't do that here.\n")
         return
@@ -116,7 +118,7 @@ def do_gain(ctx):
     # else add a group/skill. Stock finds both by prefix, and takes a group
     # only when `gn > 0`: group 0, "rom basics", is never gained.
     gn = skills.group_lookup(argument)
-    if gn is not None and gn is not next(iter(const.group_table.values())):
+    if gn is not None and gn.name != "rom basics":
         if gn.name in ch.group_known:
             handler_game.act(
                 "$N tells you 'You already know that group!'",

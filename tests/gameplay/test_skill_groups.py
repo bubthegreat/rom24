@@ -12,7 +12,7 @@ import json
 from helpers import make_pc, run, spawn_mob
 from test_new_character_login import _creation, _type, new_login  # noqa: F401
 
-from rom24 import comm, const, handler_pc, merc, nanny
+from rom24 import comm, const, handler_pc, instance, merc, nanny
 from rom24.database.tracker import tables
 from rom24.database.write import write_tables
 
@@ -145,6 +145,33 @@ def test_gain_never_offers_rom_basics_or_reserved(booted_world, discord):
     assert "You must learn the full group" in run(pc, "gain reserved")
     assert "reserved" not in pc.learned
     assert "reserved" not in run(pc, "gain list")
+    assert discord.drain() == []
+
+
+def test_gain_uses_the_first_trainer_in_the_room(booted_world, discord):
+    """Stock do_gain breaks out of the people loop at the FIRST ACT_GAIN
+    mob, then refuses when ch cannot see that one. The port kept looping and
+    used the last trainer."""
+    pc = make_pc(name="Sgfirstgain", guild="warrior", room_vnum=merc.ROOM_VNUM_LIMBO)
+    room = pc.in_room
+    assert not [
+        i for i in room.people
+        if instance.characters[i].is_npc()
+        and instance.characters[i].act.is_set(merc.ACT_GAIN)
+    ]
+    hidden = spawn_mob(3020, room)
+    hidden.act.set_bit(merc.ACT_GAIN)
+    hidden.affected_by.set_bit(merc.AFF_INVISIBLE)
+    seen = spawn_mob(3020, room)
+    seen.act.set_bit(merc.ACT_GAIN)
+    trainers = [
+        i for i in room.people
+        if instance.characters[i].is_npc()
+        and instance.characters[i].act.is_set(merc.ACT_GAIN)
+    ]
+    assert trainers == [hidden.instance_id, seen.instance_id]
+
+    assert run(pc, "gain list") == "You can't do that here.\n"
     assert discord.drain() == []
 
 
