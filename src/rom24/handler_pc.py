@@ -133,18 +133,48 @@ class Pc(living.Living):
                         worn.add(item_id)
                 if self.inventory:
                     for instance_id in self.inventory[:]:
-                        handler_item.Items.load(
-                            instance_id=instance_id, player_name=self.name
-                        )
+                        try:
+                            handler_item.Items.load(
+                                instance_id=instance_id, player_name=self.name
+                            )
+                        except ValueError:
+                            # The item's save file is gone (hand-deleted, a
+                            # pruned area, or a save cut short). Stock has no
+                            # equivalent: a pfile load either builds the real
+                            # OBJ_DATA or, on a bad vnum, bugs a warning and
+                            # substitutes a blank one (save.c fread_obj) -
+                            # never crashing the whole load. Drop the stale
+                            # id instead, so the rest of the pfile still
+                            # loads and the player can still log in.
+                            logger.warning(
+                                "Pc.__init__: %s's item %d has no save file; dropping it.",
+                                self.name,
+                                instance_id,
+                            )
+                            self.inventory.remove(instance_id)
+                            for slot, slot_item_id in list(self.equipped.items()):
+                                if slot_item_id == instance_id:
+                                    self.equipped[slot] = None
                 # Stock wears only what it carries. The old drop/put/sell of
                 # a worn item saved a slot whose item had left the inventory;
                 # carry it again, so the worn armor and affects the pfile
                 # still counts stay matched and extract frees it.
                 for item_id in dict.fromkeys(self.equipped.values()):
                     if item_id and item_id not in self.inventory:
-                        handler_item.Items.load(
-                            instance_id=item_id, player_name=self.name
-                        )
+                        try:
+                            handler_item.Items.load(
+                                instance_id=item_id, player_name=self.name
+                            )
+                        except ValueError:
+                            logger.warning(
+                                "Pc.__init__: %s's equipped item %d has no save file; clearing the slot.",
+                                self.name,
+                                item_id,
+                            )
+                            for slot, slot_item_id in list(self.equipped.items()):
+                                if slot_item_id == item_id:
+                                    self.equipped[slot] = None
+                            continue
                         self._carry_worn_item(instance.items[item_id])
             self.instance_setup()
         if self.instance_id:

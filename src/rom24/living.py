@@ -687,7 +687,18 @@ class Living(
         # Stock extract_char: extract each carried object once. A worn item
         # is carried too, and leaving the inventory unequips it.
         for item_id in self.inventory[:]:
-            item = instance.global_instances[item_id]
+            item = instance.global_instances.get(item_id)
+            if item is None:
+                # A stale id: no live object answers to it any more (eg. a
+                # pfile that still lists an id whose save file is gone).
+                # Stock has no equivalent - a live char's carrying list only
+                # ever holds real OBJ_DATA pointers. Skip it and keep going.
+                logger.warning(
+                    "Living.extract: %s's item %d is not a live object; skipping.",
+                    self.name,
+                    item_id,
+                )
+                continue
             item.extract()
 
         if self.in_room:
