@@ -79,22 +79,35 @@ def test_wield_too_heavy_uses_stock_wording(booted_world, discord):
 def test_wear_replace_shows_the_refusal_when_the_new_item_cannot_go_on(
     booted_world, discord
 ):
-    """A medium PC wearing a shield tries to wield a two-hander: the
-    two-hand/shield conflict must be reported, not swallowed, because this
-    wear goes through the replace branch of equip()."""
+    """A medium PC already wielding a dagger (so main_hand is occupied,
+    forcing equip()'s replace branch -- can_equip(..., should_replace=True))
+    and wearing a shield tries to wield a two-hander instead: the
+    two-hand/shield conflict must be reported, not swallowed.
+
+    Stock wear_obj's wield branch removes the old weapon first
+    (remove_obj with fReplace TRUE succeeds unconditionally before the
+    weapon-specific checks run), so the dagger ends up unequipped even
+    though the claymore is refused -- that is accurate stock parity, not
+    a bug; see act_obj.c 1595-1612."""
     pc = make_pc(name="Wearreplacerefuse", room_vnum=3001, level=20)
     pc.size = merc.SIZE_MEDIUM
     shield = spawn_item(SHIELD, pc)
     shield.name = "wrrguard shield"
+    dagger = spawn_item(DAGGER, pc)
+    dagger.name = "wrrstick dagger"
     claymore = spawn_item(630, pc)  # two-handed claymore, as test_two_handed.py
     claymore.name = "wrrblade claymore"
     run(pc, "wear wrrguard")
+    run(pc, "wield wrrstick")
+    assert pc.equipped["main_hand"] == dagger.instance_id
     try:
         out = run(pc, "wield wrrblade")
 
         assert "You need two hands free for that weapon." in out
         assert pc.equipped["off_hand"] == shield.instance_id
         assert pc.equipped["main_hand"] is None
+        assert dagger.instance_id in pc.inventory
+        assert claymore.instance_id in pc.inventory
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -113,6 +126,110 @@ def test_wear_replace_shows_cannot_remove_on_a_no_remove_item(booted_world, disc
 
         assert "You can't remove" in out
         assert pc.equipped["body"] == old.instance_id
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+# --- 1 (fix round 1). wear_obj's always-vocal checks speak on "wear all" ----
+#
+# Stock act_obj.c sends these three with a plain, unconditional
+# send_to_char - never gated by fReplace: "Your hands are tied up with
+# your weapon!" (~1581), "It is too heavy for you to wield." (~1602), "You
+# need two hands free for that weapon." (~1610). Only remove_obj's own
+# refusal (plus its NOREMOVE message) and the final "You can't wear,
+# wield, or hold that." are gated by fReplace, which "wear all" passes as
+# FALSE.
+
+
+def test_wear_all_shows_too_heavy_message(booted_world, discord):
+    pc = make_pc(name="Wearalltooheavy", room_vnum=3001, level=20)
+    sword = spawn_item(SWORD, pc)
+    sword.name = "watooheavy sword"
+    sword.weight = 999999
+    try:
+        out = run(pc, "wear all")
+
+        assert "It is too heavy for you to wield." in out
+        assert pc.equipped["main_hand"] is None
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_wear_all_shows_need_two_hands_free_message(booted_world, discord):
+    """A small PC holding a shield, with a two-hander in inventory."""
+    pc = make_pc(name="Wearalltwohandsfree", room_vnum=3001, level=20)
+    pc.size = merc.SIZE_MEDIUM
+    shield = spawn_item(SHIELD, pc)
+    shield.name = "watwohguard shield"
+    claymore = spawn_item(630, pc)
+    claymore.name = "watwohblade claymore"
+    run(pc, "wear watwohguard")
+    try:
+        out = run(pc, "wear all")
+
+        assert "You need two hands free for that weapon." in out
+        assert pc.equipped["off_hand"] == shield.instance_id
+        assert pc.equipped["main_hand"] is None
+        assert claymore.instance_id in pc.inventory
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_wear_all_shows_hands_tied_up_message(booted_world, discord):
+    """A small PC wielding a two-hander, with a shield in inventory."""
+    pc = make_pc(name="Wearalltiedup", room_vnum=3001, level=20)
+    pc.size = merc.SIZE_MEDIUM
+    claymore = spawn_item(630, pc)
+    claymore.name = "watiedblade claymore"
+    shield = spawn_item(SHIELD, pc)
+    shield.name = "watiedguard shield"
+    run(pc, "wield watiedblade")
+    try:
+        out = run(pc, "wear all")
+
+        assert "Your hands are tied up with your weapon!" in out
+        assert pc.equipped["main_hand"] == claymore.instance_id
+        assert pc.equipped["off_hand"] is None
+        assert shield.instance_id in pc.inventory
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_wear_all_stays_silent_for_an_already_occupied_slot(booted_world, discord):
+    """Stock: remove_obj(ch, iWear, FALSE) returns FALSE with no message at
+    all when the slot is occupied and fReplace is FALSE."""
+    pc = make_pc(name="Wearallsilentslot", room_vnum=3001, level=20)
+    first = spawn_item(VEST, pc)
+    first.name = "wassone vest"
+    second = spawn_item(VEST, pc)
+    second.name = "wasstwo vest"
+    run(pc, "wear wassone")
+    try:
+        out = run(pc, "wear all")
+
+        assert out == ""
+        assert pc.equipped["body"] == first.instance_id
+        assert second.instance_id in pc.inventory
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_wear_all_stays_silent_for_an_unwearable_item(booted_world, discord):
+    """Stock: the final "You can't wear, wield, or hold that." is only
+    sent when fReplace is TRUE; "wear all" passes FALSE."""
+    pc = make_pc(name="Wearallsilentcant", room_vnum=3001, level=20)
+    mushroom = spawn_item(merc.OBJ_VNUM_MUSHROOM, pc)
+    mushroom.name = "wasmushroom mushroom"
+    try:
+        out = run(pc, "wear all")
+
+        assert out == ""
+        assert mushroom.instance_id in pc.inventory
         assert discord.drain() == []
     finally:
         _gone(pc)

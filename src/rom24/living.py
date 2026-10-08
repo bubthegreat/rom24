@@ -1042,7 +1042,7 @@ class Living(
         if item.flags.light and item.value[2] != 0 and self.in_room:
             self.in_room.available_light += 1
 
-    def can_equip(self, item, loc, should_replace=False, wverbose=False):
+    def can_equip(self, item, loc, should_replace=False):
         # if item.environment:
         #     logger.debug("item.environment: %s", item.environment)
         #     try:
@@ -1058,23 +1058,23 @@ class Living(
             if not self.unequip(loc):
                 return False
         # Stock wear_obj: below SIZE_LARGE a shield can't go on beside a
-        # two-handed weapon. This side has no IS_NPC test.
+        # two-handed weapon. This side has no IS_NPC test. Stock sends this
+        # with a plain, unconditional send_to_char - not gated by fReplace,
+        # so it speaks on "wear all" too.
         if loc == "off_hand":
             weapon = self.slots.main_hand
             if weapon and weapon.flags.two_handed and self.size < merc.SIZE_LARGE:
-                if wverbose:
-                    self.send("Your hands are tied up with your weapon!\n")
+                self.send("Your hands are tied up with your weapon!\n")
                 return False
         if not (self.is_npc() or loc != "main_hand"):
+            # Also an unconditional send_to_char in stock.
             if item.get_weight() > (const.str_app[self.stat(merc.STAT_STR)].wield * 10):
-                if wverbose:
-                    self.send("It is too heavy for you to wield.\n")
+                self.send("It is too heavy for you to wield.\n")
                 return False
             # Stock wear_obj: a PC below SIZE_LARGE can't wield a two-handed
-            # weapon while wearing a shield.
+            # weapon while wearing a shield. Also unconditional in stock.
             if item.flags.two_handed and self.slots.off_hand and self.size < merc.SIZE_LARGE:
-                if wverbose:
-                    self.send("You need two hands free for that weapon.\n")
+                self.send("You need two hands free for that weapon.\n")
                 return False
         # Stock equip_char: the anti-alignment zap is the last check, after
         # every other refusal; a refused wear never zaps.
@@ -1126,7 +1126,7 @@ class Living(
             return
 
         if to_loc:
-            success = self.can_equip(item, to_loc, False, False)
+            success = self.can_equip(item, to_loc, False)
             if not success:
                 return
             self.raw_equip(item, to_loc)
@@ -1134,14 +1134,7 @@ class Living(
         else:
             possible_slots = item.equips_to & self.slots.available
             if len(possible_slots) > 0:
-                if not verbose:
-                    success = self.can_equip(
-                        item, [k for k in possible_slots][0], False, False
-                    )
-                else:
-                    success = self.can_equip(
-                        item, [k for k in possible_slots][0], False, True
-                    )
+                success = self.can_equip(item, [k for k in possible_slots][0], False)
                 if not success:
                     return
                 else:
@@ -1155,14 +1148,7 @@ class Living(
                     all_slots = {k for k in self.equipped.keys()}
                     overlap = item.equips_to & all_slots
                     if len(overlap) > 0:
-                        if not verbose:
-                            success = self.can_equip(
-                                item, [k for k in overlap][0], True, False
-                            )
-                        else:
-                            success = self.can_equip(
-                                item, [k for k in overlap][0], True, True
-                            )
+                        success = self.can_equip(item, [k for k in overlap][0], True)
                         if not success:
                             return
                         else:
