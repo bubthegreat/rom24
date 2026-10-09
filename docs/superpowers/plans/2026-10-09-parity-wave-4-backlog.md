@@ -17,6 +17,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Decide: keep the prog on a stock mob, move it to a port-only mob, or drop it. The hook itself only matters while some prog uses it.
    - Size: a few lines in progs.py (and its area test), or none.
    - Task 10 (act_obj.c `do_give`) found the same feature's give hook: after an object is given to a mob, do_give.py calls `prog_triggers.fire_give`. Stock `do_give` (act_obj.c 653-820) has no hook. The only give prog is the wizard's (`progs.py:21-24`, "Ah, a gift! You have my thanks."), and the wizard is a shopkeeper, so do_give refuses him first ("Sorry, you'll have to sell that."). Today it never fires. Decide it with the death prog.
+   - Task 11 (act_comm.c `do_say`, act_move.c `move_char`) found the same feature's speech, entry and greet hooks. do_say.py calls `prog_triggers.fire_speech` for each mob that heard the line, and handler_ch.move_char calls `fire_entry` and `fire_greet` after "$n has arrived." and before do_look. Stock `do_say` (act_comm.c 746-757) and `move_char` (act_move.c 65-235) have no hooks. These two do fire today: "say hello" beside the Midgaard wizard (3000) makes him answer "Greetings, traveller. ...", and walking into his room shows "The wizard eyes you with arcane curiosity." before the room description. Decide them with the death prog.
 
 6. **A bare "look <container>" shows what is inside** (Task 9, act_info.c `do_look`; numbered by arrival).
    - Stock `do_look` (act_info.c 1111-1198) checks for a character, then walks the carried and room objects for an extra description or a name match, and prints that text or the object's long description. Only "look in <x>" (1056-1109) lists contents.
@@ -34,6 +35,16 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port's do_remove.py removes every worn object for "remove all" (each through `unequip`, so a NOREMOVE object still says "You can't remove $p."). It came from the original 2014 port (commit 5e08e84, "Added do_remove all"). It is not one of the Global Constraints, so it is a divergence, but it was a deliberate addition.
    - Decide: keep it, or delete the branch for stock behavior.
    - Size: delete 5 lines in do_remove.py, plus a test.
+11. **"wake <victim>" stands the victim up** (Task 11, act_move.c `do_wake`; numbered by arrival).
+   - Stock `do_wake` (act_move.c 1307-1331) sends "$n wakes you." to the victim and then runs `do_function(ch, &do_stand, "")`: the waker stands, not the victim. So in stock the victim sees "X wakes you." and stays asleep, and the waker (already awake) gets "You are already standing." or stands up from a rest. It is a stock bug.
+   - The port's do_wake.py calls `victim.do_stand("")`, so the victim really wakes. It has done so since the original port. It is not one of the Global Constraints, so it is a divergence, but copying stock would make "wake <name>" useless in live play.
+   - Decide: keep the port's fix (and list it in the Global Constraints), or call `ch.do_stand("")` for stock behavior.
+   - Size: one line in do_wake.py, plus a test.
+12. **"auction" with no argument broadcasts an empty auction** (Task 11, act_comm.c `do_auction`; numbered by arrival).
+   - Stock `do_auction` (act_comm.c 269-321) toggles COMM_NOAUCTION when the argument is empty, and then has no return: it falls through to "You auction ''" and sends "$n auctions ''" to every player with the channel on. Every other channel returns after the toggle. It is a stock bug.
+   - The port's do_auction.py stops after the toggle message, as the other channels do.
+   - Decide: keep the port's behavior (and list it in the Global Constraints), or fall through for stock behavior.
+   - Size: dedent about 15 lines in do_auction.py, plus a test.
 
 ## Found by the magic.c Part 1 audit (Task 7)
 
