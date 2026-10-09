@@ -104,20 +104,36 @@ def test_spell_null_text(discord, booted_world):
 
 
 def test_obj_cast_spell_runs_spell_null_for_a_skill(discord, booted_world):
-    """magic.c obj_cast_spell (590-594, 691-692) bugs out only when
-    `spell_fun == 0` (stock's "reserved"). A skill such as "axe" has
-    spell_fun == spell_null and target TAR_IGNORE, so a potion, scroll,
-    pill, wand or staff that holds a skill runs spell_null, which prints
-    "That's not a spell!". The port stores spell_null as None and treated it
-    like 0: it logged a bug and the user saw nothing."""
+    """magic.c obj_cast_spell (587-594, 691-692) returns at `sn <= 0`, and
+    its bad-sn bug fires only for `spell_fun == 0`, which only "reserved"
+    (sn 0) has. A skill such as "axe" has spell_fun == spell_null and target
+    TAR_IGNORE, so a potion, scroll, pill, wand or staff that holds a skill
+    runs spell_null, which prints "That's not a spell!". The port stores
+    spell_null as None and treated it like 0: it logged a bug and the user
+    saw nothing."""
     pc = _pc("Skillpotter")
     try:
         _clear(pc)
         handler_magic.obj_cast_spell("axe", 10, pc, None, None)
         assert "".join(pc.captured) == "That's not a spell!\n", pc.captured
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+@pytest.mark.parametrize("sn", ["reserved", "nosuchspell", ""])
+def test_obj_cast_spell_ignores_sn_zero_and_unknown_silently(capsys, discord, booted_world, sn):
+    """magic.c obj_cast_spell (587-588): `if ( sn <= 0 ) return;` with no
+    bug line. "reserved" is sn 0, and an unknown spell loads as
+    skill_lookup's -1 (db2.c), so both return silently. The port printed
+    "BUG: Obj_cast_spell: bad sn ..." for them."""
+    pc = _pc("Skillpotter")
+    try:
+        capsys.readouterr()
         _clear(pc)
-        handler_magic.obj_cast_spell("reserved", 10, pc, None, None)
+        handler_magic.obj_cast_spell(sn, 10, pc, None, None)
         assert pc.captured == []
+        assert "BUG" not in capsys.readouterr().out
         assert discord.drain() == []
     finally:
         _gone(pc)

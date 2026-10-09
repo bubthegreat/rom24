@@ -186,14 +186,18 @@ def obj_cast_spell(sn, level, ch, victim, obj):
 
     target = merc.TARGET_NONE
     vo = None
-    if not sn:
-        return
-    # Stock magic.c obj_cast_spell (590-594) refuses only `spell_fun == 0`
-    # (SPELL_FUN_NULL, stock's "reserved"). A skill's spell_fun is
-    # spell_null, which the port stores as None: it runs below and prints
-    # "That's not a spell!" (magic.c spell_null 3718-3722).
-    if sn not in const.skill_table or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL:
-        print("BUG: Obj_cast_spell: bad sn %s." % sn)
+    # Stock magic.c obj_cast_spell (587-588): `if ( sn <= 0 ) return;`,
+    # silently. That covers an empty slot, an unknown spell (skill_lookup's
+    # -1) and "reserved" (sn 0, the only entry whose spell_fun is 0, the
+    # port's SPELL_FUN_NULL), so the bad-sn bug at 590-594 never fires for a
+    # name. A skill's spell_fun is spell_null, which the port stores as
+    # None: it runs below and prints "That's not a spell!" (magic.c
+    # spell_null 3718-3722).
+    if (
+        not sn
+        or sn not in const.skill_table
+        or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL
+    ):
         return
     skill = const.skill_table[sn]
     from rom24 import magic

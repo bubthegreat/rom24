@@ -7,6 +7,12 @@ wand and a staff), and once more with no target while fighting a mob.
 `cast` itself also runs with the audit protocol's argument set. Every line
 goes through the same boundary.guard("command") the live comm loop uses,
 so a crash anywhere reaches discord. The test asserts discord stays empty.
+
+The world is booted once per session, so each test also checks that it
+left the world alone: no character it did not make moved or vanished, and
+room 3008 holds only characters the test made. summon is the one spell
+here that reaches across the world (get_char_world), so its targets are
+limited to ones that cannot name a boot mob.
 """
 import pytest
 
@@ -53,6 +59,60 @@ def _reset(pc, room):
     pc.alignment = 0
 
 
+def _world():
+    """{id: room id} for every character alive now (the boot mobs, and
+    anything earlier tests left)."""
+    return {
+        cid: (ch.in_room.instance_id if ch.in_room is not None else None)
+        for cid, ch in instance.characters.items()
+    }
+
+
+def _world_changes(before):
+    """Characters from `before` that vanished or changed room, and the
+    characters in ROOM that the test did not make."""
+    changed = sorted(
+        cid
+        for cid, room_id in before.items()
+        if cid not in instance.characters
+        or (
+            instance.characters[cid].in_room.instance_id
+            if instance.characters[cid].in_room is not None
+            else None
+        )
+        != room_id
+    )
+    strangers = sorted(cid for cid in _room(ROOM).people if cid in before)
+    return changed, strangers
+
+
+def _restore_world(before):
+    """Put back any character from `before` that a spell moved, so a
+    failing run cannot leak into later tests."""
+    for cid, room_id in before.items():
+        ch = instance.characters.get(cid)
+        if ch is None or room_id is None:
+            continue
+        if ch.in_room is not None and ch.in_room.instance_id == room_id:
+            continue
+        fight.stop_fighting(ch, True)
+        if ch.in_room is not None:
+            ch.in_room.get(ch)
+        instance.global_instances[room_id].put(ch)
+
+
+def _summon_targets(pc, targets, before):
+    """summon pulls get_char_world(target_name) into the caster's room.
+    Keep only targets that cannot reach a character the test did not make
+    (at level 60, "guard" and "all" reached boot mobs 3176 and 6525)."""
+    keep = []
+    for target in targets:
+        victim = pc.get_char_world(target) if target else None
+        if victim is None or victim.instance_id not in before:
+            keep.append(target)
+    return keep
+
+
 def _guarded(pc, line):
     with boundary.guard("command", ch=pc, cmd=line[:40], room=ROOM, trips=False):
         pc.interpret(line)
@@ -86,6 +146,7 @@ def _restock(pc):
 @pytest.mark.parametrize("level", [1, 60])
 def test_cast_survives_odd_input(discord, booted_world, level):
     room = _room(ROOM)
+    before = _world()
     pc = make_pc(name="Fuzzcastz%d" % level, guild="mage", room_vnum=ROOM, level=level)
     pc.learned = {name: 100 for name in SPELLS}
     try:
@@ -93,7 +154,9 @@ def test_cast_survives_odd_input(discord, booted_world, level):
             _reset(pc, room)
             _guarded(pc, ("cast " + arg).strip())
         assert discord.drain() == []
+        assert _world_changes(before) == ([], [])
     finally:
+        _restore_world(before)
         _reset(pc, room)
         _gone(pc)
 
@@ -102,6 +165,7 @@ def test_cast_survives_odd_input(discord, booted_world, level):
 @pytest.mark.parametrize("spell", SPELLS)
 def test_cast_spell_survives_every_target(discord, booted_world, spell, level):
     room = _room(ROOM)
+    before = _world()
     name = "Fuzzm%s%d" % ("".join(w.capitalize() for w in spell.split()), level)
     pc = make_pc(name=name, guild="mage", room_vnum=ROOM, level=level)
     pc.learned = {spell: 100}
@@ -112,6 +176,8 @@ def test_cast_spell_survives_every_target(discord, booted_world, spell, level):
             "fuzzscroll", "fuzzwand", "fuzzstaff", "guard",
         ]
         targets += ARGS
+        if spell == "summon":
+            targets = _summon_targets(pc, targets, before)
         for alignment in (0, -1000, 1000):
             for target in targets:
                 _reset(pc, room)
@@ -134,8 +200,10 @@ def test_cast_spell_survives_every_target(discord, booted_world, spell, level):
         mob.hit = mob.max_hit = 1
         _guarded(pc, "cast '%s' guard" % spell)
         assert discord.drain() == []
+        assert _world_changes(before) == ([], [])
     finally:
         handler_magic.target_name = ""
+        _restore_world(before)
         _gone(mob)
         _reset(pc, room)
         _gone(pc)
@@ -147,6 +215,7 @@ def test_obj_cast_spell_survives_every_caster(discord, booted_world, spell):
     pc and by a mob (special.c's casters call the spell with a victim, as
     obj_cast_spell does), at a pc, at a mob, at nobody and at an object."""
     room = _room(ROOM)
+    before = _world()
     name = "Fuzzo%s" % "".join(w.capitalize() for w in spell.split())
     pc = make_pc(name=name, guild="mage", room_vnum=ROOM, level=50)
     caster_mob = mob = None
@@ -179,8 +248,10 @@ def test_obj_cast_spell_survives_every_caster(discord, booted_world, spell):
                 _gone(mob)
                 mob = None
         assert discord.drain() == []
+        assert _world_changes(before) == ([], [])
     finally:
         handler_magic.target_name = ""
+        _restore_world(before)
         _gone(mob)
         _gone(caster_mob)
         _reset(pc, room)
