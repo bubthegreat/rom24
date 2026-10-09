@@ -14,26 +14,36 @@ from rom24 import state_checks
 from rom24 import instance
 
 
+# Stock tables.c 64-71 sex_table names. The port's sex table names sex 0
+# "either" (its area loader's mapping), so mstat keeps stock's own list.
+STOCK_SEX_NAMES = ("none", "male", "female", "either")
+
+
 def do_mstat(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    _, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Stat whom?\n")
         return
-    victim = ch.get_char_world(arg)
+    # Stock act_wiz.c 1539: get_char_world(ch, argument), the whole line.
+    victim = ch.get_char_world(argument)
     if not victim:
         ch.send("They aren't here.\n")
         return
     ch.send("Name: %s\n" % victim.name)
+    # Stock pIndexData->new_format. Every JSON area mob is new format.
+    new_format = victim.is_npc() and getattr(
+        instance.npc_templates.get(victim.vnum), "new_format", True
+    )
     ch.send(
         "Vnum: %d  Format: %s  Race: %s  Group: %d  Sex: %s  Room: %d\n"
         % (
             0 if not victim.is_npc() else victim.vnum,
-            "pc" if not victim.is_npc() else "new",
+            "pc" if not victim.is_npc() else ("new" if new_format else "old"),
             victim.race.name,
             0 if not victim.is_npc() else victim.group,
-            tables.sex_table[victim.sex],
+            STOCK_SEX_NAMES[victim.sex],
             0 if not victim.in_room else victim.in_room.vnum,
         )
     )
@@ -69,7 +79,9 @@ def do_mstat(ctx):
             victim.max_mana,
             victim.move,
             victim.max_move,
-            0 if victim.is_npc() else victim.practice,
+            # Stock act_wiz.c 1584: IS_NPC(ch), the viewer, not the victim. A mob
+            # has a practice count too (0 unless mset gave it one).
+            0 if ch.is_npc() else getattr(victim, "practice", 0),
         )
     )
     ch.send(
@@ -103,7 +115,7 @@ def do_mstat(ctx):
             victim.wimpy,
         )
     )
-    if victim.is_npc():
+    if victim.is_npc() and new_format:
         ch.send(
             "Damage: %dd%d  Message:  %s\n"
             % (
@@ -137,20 +149,26 @@ def do_mstat(ctx):
                 victim.timer,
             )
         )
-    ch.send("Act: %s\n" % repr(victim.act))
+    # Stock act_wiz.c 1645-1686: the handler.c *_bit_name helpers. repr() of a Bit
+    # names a player's PLR_ bits from the mob flag table, and uses the
+    # port's own flag names.
+    ch.send("Act: %s\n" % merc.act_bit_name(victim.act))
     if victim.comm:
-        ch.send("Comm: %s\n" % repr(victim.comm))
+        ch.send("Comm: %s\n" % merc.comm_bit_name(victim.comm))
     if victim.is_npc() and victim.off_flags:
-        ch.send("Offense: %s\n" % repr(victim.off_flags))
+        ch.send("Offense: %s\n" % merc.off_bit_name(victim.off_flags))
     if victim.imm_flags:
-        ch.send("Immune: %s\n" % repr(victim.imm_flags))
+        ch.send("Immune: %s\n" % merc.imm_bit_name(victim.imm_flags))
     if victim.res_flags:
-        ch.send("Resist: %s\n" % repr(victim.res_flags))
+        ch.send("Resist: %s\n" % merc.imm_bit_name(victim.res_flags))
     if victim.vuln_flags:
-        ch.send("Vulnerable: %s\n" % repr(victim.vuln_flags))
-    ch.send("Form: %s\nParts: %s\n" % (repr(victim.form), repr(victim.parts)))
+        ch.send("Vulnerable: %s\n" % merc.imm_bit_name(victim.vuln_flags))
+    ch.send(
+        "Form: %s\nParts: %s\n"
+        % (merc.form_bit_name(victim.form), merc.part_bit_name(victim.parts))
+    )
     if victim.affected_by:
-        ch.send("Affected by %s\n" % repr(victim.affected_by))
+        ch.send("Affected by %s\n" % merc.affect_bit_name(victim.affected_by))
     ch.send(
         "Master: %s  Leader: %s  Pet: %s\n"
         % (
@@ -159,12 +177,18 @@ def do_mstat(ctx):
             instance.characters[victim.pet].name if victim.pet else "(none)",
         )
     )
+    # Stock act_wiz.c 1695-1697 prints the long description as it is: in a stock
+    # area it ends in a newline. The JSON areas drop it (wave-4 backlog
+    # item 8), so add it back when it is missing.
+    long_descr = victim.long_descr
+    if long_descr and not long_descr.endswith("\n"):
+        long_descr += "\n"
     ch.send(
         "Short description: %s\nLong  description: %s"
-        % (victim.short_descr, victim.long_descr if victim.long_descr else "(none)\n")
+        % (victim.short_descr, long_descr if long_descr else "(none)\n")
     )
     if victim.is_npc() and victim.spec_fun is not None:
-        ch.send("Npc has special procedure %s.\n" % victim.spec_fun.__name__)
+        ch.send("Mobile has special procedure %s.\n" % victim.spec_fun.__name__)
 
     for paf in victim.affected:
         ch.send(

@@ -52,7 +52,9 @@ def do_mwhere(ctx):
         comm.page_to_char(output, ch)
         return
     found = False
-    for victim in instance.characters.values():
+    # Stock walks char_list, newest first; instance.characters is oldest
+    # first.
+    for victim in reversed(list(instance.characters.values())):
         if victim.in_room and game_utils.is_name(argument, victim.name):
             found = True
             count += 1

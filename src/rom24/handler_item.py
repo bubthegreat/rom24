@@ -797,13 +797,14 @@ def get_item(ch, item, this_container):
 
 # trust levels for load and clone
 def item_check(ch, obj):
-    # TODO add real values, just guessed for now
+    # Stock act_wiz.c obj_check (2281-2291): GOD, IMMORTAL, DEMI, ANGEL and
+    # AVATAR are merc.h MAX_LEVEL - 4 .. MAX_LEVEL - 8 (L4 .. L8).
     if (
-        state_checks.IS_TRUSTED(ch, 60)
-        or (state_checks.IS_TRUSTED(ch, 55) and obj.level <= 20 and obj.cost <= 1000)
-        or (state_checks.IS_TRUSTED(ch, 53) and obj.level <= 10 and obj.cost <= 500)
-        or (state_checks.IS_TRUSTED(ch, 52) and obj.level <= 5 and obj.cost <= 250)
-        or (state_checks.IS_TRUSTED(ch, 51) and obj.level == 0 and obj.cost <= 100)
+        state_checks.IS_TRUSTED(ch, merc.L4)
+        or (state_checks.IS_TRUSTED(ch, merc.L5) and obj.level <= 20 and obj.cost <= 1000)
+        or (state_checks.IS_TRUSTED(ch, merc.L6) and obj.level <= 10 and obj.cost <= 500)
+        or (state_checks.IS_TRUSTED(ch, merc.L7) and obj.level <= 5 and obj.cost <= 250)
+        or (state_checks.IS_TRUSTED(ch, merc.L8) and obj.level == 0 and obj.cost <= 100)
     ):
         return True
     else:

@@ -12,7 +12,7 @@ from rom24 import instance
 def do_mfind(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    _, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Find whom?\n")
         return
@@ -23,8 +23,11 @@ def do_mfind(ctx):
     # Get_mob_index is fast, and I don't feel like threading another link.
     # Do you?
     # -- Furey
-    for pMobIndex in instance.npc_templates.values():
-        if fAll or game_utils.is_name(arg, pMobIndex.name):
+    # Stock walks the vnums upward from 0 and matches the whole argument
+    # (is_name(argument, ...)), not just its first word.
+    for vnum in sorted(instance.npc_templates):
+        pMobIndex = instance.npc_templates[vnum]
+        if fAll or game_utils.is_name(argument, pMobIndex.name):
             found = True
             ch.send("[[%5d]] %s\n" % (pMobIndex.vnum, pMobIndex.short_descr))
     if not found:

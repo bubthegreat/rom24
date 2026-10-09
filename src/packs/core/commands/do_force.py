@@ -11,6 +11,15 @@ from rom24 import state_checks
 from rom24 import instance
 
 
+def _char_list():
+    """Stock's char_list walk with vch_next read before interpret: newest
+    first, over a copy, so a forced quit cannot break the walk. A character
+    an earlier command extracted is skipped."""
+    for vch in reversed(list(instance.characters.values())):
+        if vch.instance_id in instance.characters:
+            yield vch
+
+
 # Thanks to Grodyn for pointing out bugs in this function.
 def do_force(ctx):
     ch = ctx.ch
@@ -29,7 +38,7 @@ def do_force(ctx):
         if ch.trust < merc.MAX_LEVEL - 3:
             ch.send("Not at your level!\n")
             return
-        for vch in instance.characters.values():
+        for vch in _char_list():
             if not vch.is_npc() and vch.trust < ch.trust:
                 handler_game.act(buf, ch, None, vch, merc.TO_VICT)
                 vch.interpret(argument)
@@ -37,7 +46,7 @@ def do_force(ctx):
         if ch.trust < merc.MAX_LEVEL - 2:
             ch.send("Not at your level!\n")
             return
-        for vch in instance.characters.values():
+        for vch in _char_list():
             if (
                 not vch.is_npc()
                 and vch.trust < ch.trust
@@ -49,7 +58,7 @@ def do_force(ctx):
         if ch.trust < merc.MAX_LEVEL - 2:
             ch.send("Not at your level!\n")
             return
-        for vch in instance.characters.values():
+        for vch in _char_list():
             if (
                 not vch.is_npc()
                 and vch.trust < ch.trust
@@ -73,7 +82,9 @@ def do_force(ctx):
         ):
             ch.send("That character is in a private room.\n")
             return
-        if victim.is_pc and victim.trust >= ch.trust:
+        # Stock act_wiz.c 4206: any victim, mob or player (a switched immortal's
+        # body has its player's trust).
+        if victim.trust >= ch.trust:
             ch.send("Do it yourself!\n")
             return
         if not victim.is_npc() and ch.trust < merc.MAX_LEVEL - 3:

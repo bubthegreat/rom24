@@ -1,5 +1,6 @@
 __author__ = "syn"
 
+import copy
 import sys
 import logging
 
@@ -433,12 +434,43 @@ def create_item(item_template, level, prev_instance_id: int = None):
 
 # duplicate an object exactly -- except contents */
 def clone_item(parent, clone):
+    """Stock db.c clone_object (1969-2011): fill `clone` in place with the
+    parent's values. It used to build a new Items(parent) and return it,
+    and every caller threw that away: the clone kept its template's
+    values, and the copy stayed registered as an orphan item."""
     if not parent or not clone:
         return
 
     # start fixing the object */
-    clone = handler_item.Items(parent)
-    return clone
+    clone.name = parent.name
+    clone.short_descr = parent.short_descr
+    clone.description = parent.description
+    clone.item_type = parent.item_type
+    # extra_flags and wear_flags. The port keeps them, and the weapon flags
+    # stock keeps in value[4], as names in item.flags.
+    clone.flags = copy.deepcopy(parent.flags)
+    clone.weight = parent.weight
+    clone.cost = parent.cost
+    clone.level = parent.level
+    clone.condition = parent.condition
+    clone.material = parent.material
+    clone.timer = parent.timer
+    clone.value = list(parent.value)
+
+    # affects */
+    clone.enchanted = parent.enchanted
+    # Stock: affect_to_obj(clone, paf) for each of the parent's affects, on
+    # a clone that holds none. The port copies an object's index affects
+    # into its own list when it is made, so start the clone empty too.
+    clone.affected = []
+    for paf in parent.affected:
+        clone.affect_add(paf)
+
+    # extended desc */
+    clone.extra_descr = [
+        world_classes.ExtraDescrData(keyword=ed.keyword, description=ed.description)
+        for ed in parent.extra_descr
+    ]
 
 
 # * Create a 'money' obj.
