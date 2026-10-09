@@ -539,3 +539,32 @@ def test_get_item_world_skips_an_invisible_newer_match(discord, booted_world):
 
     assert found is visible, found
     assert discord.drain() == []
+
+
+def test_spec_executioner_picks_the_first_criminal_in_room_order(
+    discord, booted_world, monkeypatch
+):
+    """special.c spec_executioner: `{ crime = "KILLER"; break; }` and
+    `{ crime = "THIEF"; break; }` each break on the FIRST match found
+    walking the room, so a killer stops the scan before a later thief is
+    ever checked. The port had no breaks, so the loop kept scanning and
+    the LAST criminal in the room overwrote every earlier one."""
+    from rom24 import fight, special
+
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    executioner = spawn_mob(3068, room)
+    killer = make_pc(name="Firstcrim", room_vnum=merc.ROOM_VNUM_SCHOOL)  # older
+    killer.act.set_bit(merc.PLR_KILLER)
+    thief = make_pc(name="Secondcrim", room_vnum=merc.ROOM_VNUM_SCHOOL)  # newer
+    thief.act.set_bit(merc.PLR_THIEF)
+    # room.people is newest-first (Task 2): thief, then killer, then
+    # executioner. Stock's break means the FIRST one found (thief) wins.
+
+    hits = []
+    monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dtype: hits.append(victim))
+
+    result = special.spec_executioner(executioner)
+
+    assert result is True
+    assert hits == [thief], hits
+    assert discord.drain() == []

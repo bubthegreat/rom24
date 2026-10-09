@@ -578,6 +578,10 @@ def spec_executioner(ch):
     if not ch.is_awake() or ch.fighting is not None:
         return False
 
+    # Stock special.c spec_executioner: each check `{ crime = "..."; break;
+    # }` on its first match -- the FIRST killer/thief in room order, not
+    # the last. The port never broke, so the loop kept scanning and the
+    # LAST match in the room overwrote every earlier one.
     crime = ""
     victim = None
     for vch_id in ch.in_room.people[:]:
@@ -585,10 +589,12 @@ def spec_executioner(ch):
         if not vch.is_npc() and vch.act.is_set(merc.PLR_KILLER) and ch.can_see(vch):
             victim = vch
             crime = "KILLER"
+            break
 
         if not vch.is_npc() and vch.act.is_set(merc.PLR_THIEF) and ch.can_see(vch):
             victim = vch
             crime = "THIEF"
+            break
 
     if victim is None:
         return False
