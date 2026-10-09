@@ -19,13 +19,12 @@ def do_split(ctx):
     if not arg1:
         ch.send("Split how much?\n")
         return
+    # Stock act_comm.c do_split (1806-1809): atoi, so a sign counts and the
+    # digits stop at the first non-digit.
     amount_gold = 0
-    amount_silver = 0
-
-    if arg1.isdigit():
-        amount_silver = int(arg1)
-    if arg2.isdigit():
-        amount_gold = int(arg2)
+    amount_silver = game_utils.atoi(arg1)
+    if arg2:
+        amount_gold = game_utils.atoi(arg2)
     if amount_gold < 0 or amount_silver < 0:
         ch.send("Your group wouldn't like that.\n")
         return

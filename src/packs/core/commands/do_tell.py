@@ -43,7 +43,8 @@ def do_tell(ctx):
             merc.TO_CHAR,
         )
         buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), argument)
-        victim.buffer.append(buf)
+        # Stock act_comm.c do_tell: buf[0] = UPPER(buf[0]) ("Someone").
+        victim.buffer.append(buf[:1].upper() + buf[1:])
         return
 
     if not (
@@ -73,7 +74,8 @@ def do_tell(ctx):
             merc.TO_CHAR,
         )
         buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), argument)
-        victim.buffer.append(buf)
+        # Stock act_comm.c do_tell: buf[0] = UPPER(buf[0]) ("Someone").
+        victim.buffer.append(buf[:1].upper() + buf[1:])
         return
     handler_game.act("You tell $N '$t'", ch, argument, victim, merc.TO_CHAR)
     handler_game.act(

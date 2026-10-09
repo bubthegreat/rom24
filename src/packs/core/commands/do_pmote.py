@@ -9,7 +9,7 @@ from rom24 import interp
 from rom24 import instance
 
 
-def _pmote_splice(argument, name):
+def _pmote_splice(argument, name, matches=0):
     """Stock act_comm.c do_pmote's character-by-character splice.
 
     Finds the first occurrence of `name` in `argument` and replaces it with
@@ -17,16 +17,20 @@ def _pmote_splice(argument, name):
     "Bob's" -> "your". Ported literally, stock quirks included: it matches
     `name` as a bare substring with no word-boundary check, so a name that
     is a prefix of a longer word (e.g. "Bob" inside "Bobby") still gets
-    spliced mid-word. Returns None if `name` does not occur in `argument`
-    at all (the caller falls back to the plain, unspliced act()).
+    spliced mid-word. And stock declares `matches` once for the whole
+    command (act_comm.c 1032), so the count left by one listener carries
+    into the next: the caller passes it in and gets it back.
+
+    Returns (temp, matches). temp is None if `name` does not occur in
+    `argument` at all (the caller falls back to the plain, unspliced
+    act()); matches is then unchanged.
     """
     idx = argument.find(name)
     if idx == -1:
-        return None
+        return None, matches
     name_len = len(name)
     temp = argument[:idx]
     last = ""
-    matches = 0
     name_ptr = 0
     i = idx
     n = len(argument)
@@ -42,7 +46,9 @@ def _pmote_splice(argument, name):
             continue
         if matches == name_len:
             matches = 0
-        if letter == name[name_ptr]:
+        # Past the end of the name, stock's *name is the '\0' that ends
+        # it, which matches no letter (a carried count can get there).
+        if name_ptr < name_len and letter == name[name_ptr]:
             matches += 1
             name_ptr += 1
             if matches == name_len:
@@ -60,7 +66,7 @@ def _pmote_splice(argument, name):
         last = ""
         name_ptr = 0
         i += 1
-    return temp
+    return temp, matches
 
 
 def do_pmote(ctx):
@@ -73,11 +79,12 @@ def do_pmote(ctx):
         ch.send("Emote what?\n")
         return
     handler_game.act("$n $t", ch, argument, None, merc.TO_CHAR)
+    matches = 0
     for vch_id in ch.in_room.people:
         vch = instance.characters[vch_id]
         if vch.desc is None or vch == ch:
             continue
-        temp = _pmote_splice(argument, vch.name)
+        temp, matches = _pmote_splice(argument, vch.name, matches)
         if temp is None:
             handler_game.act("$N $t", vch, argument, ch, merc.TO_CHAR)
             continue

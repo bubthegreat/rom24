@@ -16,17 +16,19 @@ def do_group(ctx):
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
     if not arg:
-        leader = instance.characters[ch.leader] if ch.leader else ch
+        leader = instance.characters.get(ch.leader, ch) if ch.leader else ch
         ch.send("%s's group:\n" % state_checks.PERS(leader, ch))
 
-        for gch in instance.characters.values():
+        # Stock act_comm.c do_group (1713-1727) walks char_list, newest
+        # first, and prints capitalize(PERS(gch, ch)).
+        for gch in reversed(list(instance.characters.values())):
             if gch.is_same_group(ch):
                 ch.send(
                     "[[%2d %s]] %-16s %4d/%4d hp %4d/%4d mana %4d/%4d mv %5d xp\n"
                     % (
                         gch.level,
                         "Mob" if state_checks.IS_NPC(gch) else gch.guild.who_name,
-                        state_checks.PERS(gch, ch),
+                        state_checks.PERS(gch, ch).capitalize(),
                         gch.hit,
                         gch.max_hit,
                         gch.mana,
@@ -42,7 +44,7 @@ def do_group(ctx):
         ch.send("They aren't here.\n")
         return
     if ch.master or (ch.leader and ch.leader != ch.instance_id):
-        ch.send("But you are following someone else:!\n")
+        ch.send("But you are following someone else!\n")
         return
     if victim.master != ch.instance_id and ch != victim:
         handler_game.act(

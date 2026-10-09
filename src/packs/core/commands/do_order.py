@@ -43,13 +43,17 @@ def do_order(ctx):
         if (
             not victim.is_affected(merc.AFF_CHARM)
             or victim.master != ch.instance_id
-            or (state_checks.IS_IMMORTAL(victim) and victim.trust >= ch.trust)
+            # Stock act_comm.c do_order (1662-1663) compares the raw trust
+            # fields (victim->trust >= ch->trust), not get_trust.
+            or (state_checks.IS_IMMORTAL(victim) and victim._trust >= ch._trust)
         ):
             ch.send("Do it yourself!\n")
             return
     found = False
     for och_id in ch.in_room.people[:]:
-        och = instance.characters[och_id]
+        och = instance.characters.get(och_id)
+        if och is None:
+            continue  # an earlier order's command extracted it
         if (
             state_checks.IS_AFFECTED(och, merc.AFF_CHARM)
             and och.master == ch.instance_id

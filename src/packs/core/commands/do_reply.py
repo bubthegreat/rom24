@@ -15,10 +15,12 @@ def do_reply(ctx):
     if ch.comm.is_set(merc.COMM_NOTELL):
         ch.send("Your message didn't get through.\n")
         return
-    if not ch.reply:
+    # Stock act_comm.c do_reply (912-916): victim = ch->reply, the last
+    # character to tell ch something. The port replied to ch itself.
+    victim = ch.reply
+    if not victim:
         ch.send("They aren't here.\n")
         return
-    victim = ch
     if not victim.desc and not victim.is_npc():
         handler_game.act(
             "$N seems to have misplaced $S link...try again later.",
@@ -28,7 +30,8 @@ def do_reply(ctx):
             merc.TO_CHAR,
         )
         buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), argument)
-        victim.buffer.append(buf)
+        # Stock: buf[0] = UPPER(buf[0]) ("Someone").
+        victim.buffer.append(buf[:1].upper() + buf[1:])
         return
     if not ch.is_immortal() and not state_checks.IS_AWAKE(victim):
         handler_game.act("$E can't hear you.", ch, 0, victim, merc.TO_CHAR)
@@ -66,7 +69,8 @@ def do_reply(ctx):
             merc.POS_DEAD,
         )
         buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), argument)
-        victim.buffer.append(buf)
+        # Stock: buf[0] = UPPER(buf[0]) ("Someone").
+        victim.buffer.append(buf[:1].upper() + buf[1:])
         return
     handler_game.act(
         "You tell $N '$t'", ch, argument, victim, merc.TO_CHAR, merc.POS_DEAD

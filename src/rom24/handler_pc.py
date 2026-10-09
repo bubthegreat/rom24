@@ -137,6 +137,10 @@ class Pc(living.Living):
                 ):
                     stale_on.instance_destructor()
                 self._pet_save = kwargs.pop("pet_save", None)
+                # A pfile saved before reply was left out holds the whole
+                # character it pointed at. Stock never saves reply, so a
+                # loaded character has none.
+                kwargs.pop("reply", None)
                 # A pfile with no marker was written oldest-first.
                 oldest_first = kwargs.pop("list_order", None) != LIST_ORDER
                 [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
@@ -875,6 +879,11 @@ class Pc(living.Living):
                 "_pet_save",
                 "pnote",
                 "_char_list_name",
+                # Stock save.c fwrite_char never writes ch->reply: it is a
+                # pointer to a live character. Writing it inlined that whole
+                # character into the pfile, and two players who had traded
+                # tells recursed until RecursionError.
+                "reply",
             ):
                 continue
             else:
@@ -1010,7 +1019,15 @@ class Pc(living.Living):
         if os.path.isfile(filename):
             logger.info("Loading %s player data", player_name)
             with open(filename, "r") as fp:
-                obj = json.load(fp, object_hook=instance.from_json)
+                raw = json.load(fp)
+            # A pfile saved before to_json left reply out holds the whole
+            # character it pointed at. Decoding that would build (and, for a
+            # mob, register) a copy of it, so drop it first. Stock never
+            # saves ch->reply.
+            for fields in raw.values() if isinstance(raw, dict) else ():
+                if isinstance(fields, dict):
+                    fields.pop("reply", None)
+            obj = json.loads(json.dumps(raw), object_hook=instance.from_json)
             if isinstance(obj, Pc):
                 obj._last_login = time.time()
                 obj._last_logout = None

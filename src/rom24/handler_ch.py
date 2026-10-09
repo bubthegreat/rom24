@@ -172,7 +172,9 @@ def die_follower(ch):
         stop_follower(ch)
     ch.leader = None
 
-    for fch in instance.characters.values():
+    # Stock act_comm.c die_follower walks char_list, newest first (new
+    # characters go to its head); instance.characters is oldest first.
+    for fch in reversed(list(instance.characters.values())):
         if fch.master == ch.instance_id:
             stop_follower(fch)
         if fch.leader == ch.instance_id:

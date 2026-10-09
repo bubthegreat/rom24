@@ -457,7 +457,12 @@ def find_location(ch, arg):
 
 
 def append_file(ch, fp, pstr):
-    pstr = "[%5d] %s: %s" % (ch.in_room.vnum, ch.name, pstr)
+    """Stock db.c append_file: nothing for an NPC or an empty string, else
+    "[%5d] %s: %s\n" with the room vnum (0 for no room)."""
+    if ch.is_npc() or not pstr:
+        return
+    vnum = ch.in_room.vnum if ch.in_room else 0
+    pstr = "[%5d] %s: %s" % (vnum, ch.name, pstr)
     with open(fp, "a") as f:
         f.write(pstr + "\n")
 

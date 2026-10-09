@@ -27,7 +27,7 @@ def do_question(ctx):
             ch.send("You must turn off quiet mode first.\n")
             return
         if ch.comm.is_set(merc.COMM_NOCHANNELS):
-            ch.send("The gods have revoked your channel privileges.\n")
+            ch.send("The gods have revoked your channel priviliges.\n")
             return
         ch.comm.rem_bit(merc.COMM_NOQUESTION)
 
