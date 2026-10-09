@@ -122,6 +122,17 @@ def check_assist(ch, victim):
 
 # * Do one group of attacks.
 def multi_hit(ch, victim, dt):
+    # Stock fight.c multi_hit (~191-196): `if (ch->desc == NULL) ch->wait
+    # = UMAX(0,ch->wait - PULSE_VIOLENCE); if (ch->desc == NULL) ch->daze
+    # = UMAX(0,ch->daze - PULSE_VIOLENCE);`. comm.c game_loop's countdown
+    # only reaches a character that HAS a descriptor; an NPC or a
+    # link-dead PC (desc None) gets its wait/daze decremented here
+    # instead, every violence pulse it fights.
+    if ch.desc is None:
+        ch.wait = max(0, ch.wait - PULSE_VIOLENCE)
+    if ch.desc is None:
+        ch.daze = max(0, ch.daze - PULSE_VIOLENCE)
+
     # no attacks for stunnies -- just a check */
     if ch.position < POS_RESTING:
         return

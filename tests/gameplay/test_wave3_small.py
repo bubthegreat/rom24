@@ -8,6 +8,8 @@ from types import MethodType
 from rom24 import (
     comm,
     const,
+    fight,
+    game_utils,
     handler_game,
     handler_magic,
     instance,
@@ -668,4 +670,73 @@ def test_buy_more_than_keeper_has_gives_nothing(discord, booted_world):
     bought_after = sum(1 for i in pc.inventory if instance.items[i].vnum == LANTERN)
     assert bought_after == bought_before, "a failed buy must give nothing"
     assert len(_matching(keeper)) == 2, "keeper's stock must be untouched"
+    assert discord.drain() == []
+
+
+# --- Fix round 1, Critical item 1: multi_hit's own wait/daze countdown ---
+# --- for a desc==NULL character, lost when item 4 (comm.c game_loop's ---
+# --- descriptor walk) was fixed. ---
+
+
+def test_multi_hit_decrements_an_npcs_wait_and_daze(discord, booted_world):
+    """fight.c multi_hit (~191-196): `if (ch->desc == NULL) ch->wait =
+    UMAX(0,ch->wait - PULSE_VIOLENCE);` (same for daze). comm.c
+    game_loop's countdown only reaches a character with a descriptor; an
+    NPC never has one, so without this line in multi_hit an NPC's
+    wait/daze never counted down at all (the fix round 1 regression)."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    mob = spawn_mob(3068, room)
+    mob.position = merc.POS_DEAD  # multi_hit returns right after the
+    # decrement, below the stunned check -- no combat setup needed.
+    mob.wait = merc.PULSE_VIOLENCE + 5
+    mob.daze = merc.PULSE_VIOLENCE + 3
+
+    fight.multi_hit(mob, mob, merc.TYPE_UNDEFINED)
+
+    assert mob.wait == 5
+    assert mob.daze == 3
+    assert discord.drain() == []
+
+
+def test_multi_hit_decrements_a_link_dead_pcs_wait_and_daze(discord, booted_world):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Linkdeadwaiter", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    pc.desc = None  # link-dead
+    pc.position = merc.POS_DEAD
+    pc.wait = merc.PULSE_VIOLENCE + 2
+    pc.daze = merc.PULSE_VIOLENCE + 1
+
+    fight.multi_hit(pc, pc, merc.TYPE_UNDEFINED)
+
+    assert pc.wait == 2
+    assert pc.daze == 1
+    assert discord.drain() == []
+
+
+def test_multi_hit_wait_drop_lets_a_mob_bash_again(discord, booted_world, monkeypatch):
+    """Without multi_hit's own decrement, a mob that just bashed (wait >
+    0, no descriptor) could never reach 0 again through the
+    descriptor-based game_loop countdown alone -- mob_hit's `if (ch->wait
+    > 0) return;` bash gate (fight.py, same pulse) would stay shut
+    forever. One case: wait drops to 0 in multi_hit, then mob_hit's own
+    gate lets a forced bash roll through in the SAME call."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    mob = spawn_mob(3068, room)
+    mob.off_flags.set_bit(merc.OFF_BASH)
+    mob.position = merc.POS_FIGHTING
+    mob.wait = merc.PULSE_VIOLENCE  # "just bashed" last round
+    victim = make_pc(name="Bashtarget", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    victim.position = merc.POS_FIGHTING
+    mob.fighting = victim
+    victim.fighting = mob
+
+    monkeypatch.setattr(fight, "one_hit", lambda ch, v, dt: None)
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: 0)
+    bashed = []
+    monkeypatch.setattr(mob, "do_bash", lambda arg: bashed.append(arg))
+
+    fight.multi_hit(mob, victim, merc.TYPE_UNDEFINED)
+
+    assert mob.wait == 0, "multi_hit must decrement wait before mob_hit's gate"
+    assert bashed == [""], "mob_hit's bash gate was still blocked"
     assert discord.drain() == []
