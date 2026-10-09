@@ -3,9 +3,16 @@
 Each test cites the stock function it protects. Stock source lives under
 .superpowers/ref/rom24b6/src/.
 """
-from rom24 import comm, const, handler_magic, instance, merc
+from rom24 import comm, const, handler_magic, instance, merc, nanny, update
 
 from helpers import make_pc, spawn_mob, _room
+from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
+    _connect,
+    _create_and_quit,
+    _gone,
+    _type,
+    new_login,
+)
 
 
 def test_say_spell_npc_caster_matches_mage_pc(discord, booted_world):
@@ -78,3 +85,39 @@ def test_check_reconnect_binds_the_newer_link_dead_pc(discord, booted_world):
         for pc in (older, newer):
             if pc.instance_id in instance.characters:
                 pc.extract(True)
+
+
+def test_wait_decrements_for_a_character_still_in_the_nanny(
+    new_login, discord, monkeypatch
+):
+    """comm.c game_loop: `if (d->character != NULL && d->character->wait >
+    0) --d->character->wait;` walked over descriptor_list, every pulse,
+    for every connection with a character -- including one still in the
+    nanny (CON_READ_MOTD here hasn't run yet, so it isn't on char_list /
+    instance.characters). The port's countdown walked instance.characters
+    only, so a character waiting at the MOTD never had wait or daze
+    decremented until after it logged all the way in."""
+    d = new_login
+    try:
+        name = "Nlwaiter"
+        _create_and_quit(d, name)
+        d2 = _connect()
+        _type(d2, name)
+        _type(d2, "secret1")
+        assert d2.is_connected(nanny.con_read_motd)
+        ch = d2.character
+        assert ch.instance_id not in instance.characters
+
+        ch.wait = 5
+        monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)
+        monkeypatch.setattr(
+            update, "previous_pulse", 10_000 - merc.MILLISECONDS_PER_PULSE
+        )
+
+        update.update_handler()
+
+        assert ch.wait == 4
+        assert discord.drain() == []
+    finally:
+        _type(d2, "")  # finish login so teardown can find/extract ch normally
+        _gone(d2.character)

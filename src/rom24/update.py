@@ -909,7 +909,19 @@ def update_handler():
         pulse_point -= 1
         pulse_music -= 1
 
-        for ch in instance.characters.values():
+        # Stock comm.c game_loop: `if (d->character != NULL && d->character
+        # ->daze > 0) --d->character->daze;` (same for wait), walked over
+        # descriptor_list. That includes a character still in the nanny
+        # (eg. waiting at CON_READ_MOTD): a Pc there is not yet on
+        # instance.characters (add_to_char_list runs only once CON_READ_MOTD
+        # processes its input), so it must be reached through the
+        # descriptor instead. A nanny.CharDummy at the password prompt has
+        # no daze/wait fields and is skipped, same as stock's d->character
+        # == NULL case never applies to it in the first place.
+        for d in merc.descriptor_list:
+            ch = d.character
+            if ch is None or not hasattr(ch, "daze"):
+                continue
             if ch.daze > 0:
                 ch.daze -= 1
             if ch.wait > 0:
