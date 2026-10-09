@@ -27,6 +27,13 @@ from rom24 import tables
 from rom24 import bit
 from rom24 import pet_persist
 
+# The order the pfile's item lists are saved in. Stock char_to_room and
+# obj_to_char/obj_to_obj prepend, so every list is newest-first (Task 2).
+# Pfiles written before that appended and carry no marker: their carried
+# list and every container's list are oldest-first, and load reverses
+# them once (see Pc.__init__). Every save writes the marker.
+LIST_ORDER = "newest_first"
+
 
 def pfile_dir(player_name):
     """The folder that holds one character's pfile: login.json (the login
@@ -130,6 +137,8 @@ class Pc(living.Living):
                 ):
                     stale_on.instance_destructor()
                 self._pet_save = kwargs.pop("pet_save", None)
+                # A pfile with no marker was written oldest-first.
+                oldest_first = kwargs.pop("list_order", None) != LIST_ORDER
                 [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
                 if self._fighting:
                     self._fighting = None
@@ -182,6 +191,8 @@ class Pc(living.Living):
                 # carrying list). Pfiles saved before Task 20 can list a
                 # removed item twice; drop the repeats.
                 self.inventory = list(dict.fromkeys(self.inventory))
+                if oldest_first:
+                    self.inventory.reverse()
                 # A worn item holds one slot (stock's single wear_loc).
                 # Pfiles saved before Wave 2 put a two-handed weapon in
                 # off_hand too; main_hand comes first, so it is kept.
@@ -195,7 +206,9 @@ class Pc(living.Living):
                     for instance_id in self.inventory[:]:
                         try:
                             handler_item.Items.load(
-                                instance_id=instance_id, player_name=self.name
+                                instance_id=instance_id,
+                                player_name=self.name,
+                                oldest_first=oldest_first,
                             )
                         except ValueError:
                             # The item's save file is gone (hand-deleted, a
@@ -223,7 +236,9 @@ class Pc(living.Living):
                     if item_id and item_id not in self.inventory:
                         try:
                             handler_item.Items.load(
-                                instance_id=item_id, player_name=self.name
+                                instance_id=item_id,
+                                player_name=self.name,
+                                oldest_first=oldest_first,
                             )
                         except ValueError:
                             logger.warning(
@@ -876,6 +891,8 @@ class Pc(living.Living):
             pet_save = self._pet_save
         if pet_save is not None:
             tmp_dict["pet_save"] = pet_save
+        # Every list this save writes is newest-first (see LIST_ORDER).
+        tmp_dict["list_order"] = LIST_ORDER
 
         cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
         return {cls_name: outer_encoder(tmp_dict)}

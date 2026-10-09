@@ -355,53 +355,149 @@ def test_pfile_round_trip_keeps_carried_container_and_worn_order(booted_world, d
         _gone(loaded)
 
 
-def test_a_pfile_written_oldest_first_loads_in_its_saved_order_and_plays(
-    booted_world, discord
-):
-    """Wave 2 code appended, so the pfiles it wrote list each carried item
-    and each container's contents oldest-first. Nothing in the file says
-    which order it holds, so load keeps the saved order exactly (as stock
-    fread_obj rebuilds whatever order fwrite_obj wrote). The player still
-    loads, sees the saved order, and plays; new arrivals go to the front."""
-    pc, gear = _packed_pc("Orderoldpfile")
+def _player_json(name):
+    return os.path.join(settings.PLAYER_DIR, name[0].lower(), name, "player.json")
+
+
+def _item_json(name, item):
+    return os.path.join(
+        settings.PLAYER_DIR, name[0].lower(), name, "inventory", "%d-item.json" % item.instance_id
+    )
+
+
+def test_a_saved_pfile_carries_the_newest_first_marker(booted_world, discord):
+    pc, _ = _packed_pc("Ordermarker")
+    try:
+        pc.save(force=True)
+        with open(_player_json("Ordermarker")) as fp:
+            raw = json.load(fp)
+        assert raw["__class__/rom24.handler_pc.Pc"]["list_order"] == "newest_first"
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_pre_task_2_pfile_is_reversed_once_into_stock_order(booted_world, discord):
+    """Code before Task 2 appended, so the pfiles it wrote list the carried
+    items and every container's contents oldest-first, with no list_order
+    marker. Load reverses each of those lists once into stock's newest-first
+    order and leaves every worn slot alone. The next save writes the marker,
+    so a second load does not reverse again."""
+    name = "Orderoldpfile"
+    pc, gear = _packed_pc(name)
+    bag = gear["bag"]
+    gear["box"] = spawn_item(3033, bag)  # a box inside the bag
+    gear["bread"] = spawn_item(3011, gear["box"])
+    gear["roll"] = spawn_item(3012, gear["box"])
+    inventory = _ids(gear, "vest", "sword", "torch", "club", "bag", "dagger")
+    bag_order = _ids(gear, "box", "long", "small")
+    box_order = _ids(gear, "roll", "bread")
+    assert (pc.inventory, bag.inventory, gear["box"].inventory) == (
+        inventory, bag_order, box_order
+    )
+    worn = {"main_hand": gear["sword"].instance_id, "body": gear["vest"].instance_id}
     pc.save(force=True)
     pc.extract(True)
-    pdir = os.path.join(settings.PLAYER_DIR, "o", "Orderoldpfile")
-    old_inventory = _ids(gear, "dagger", "bag", "club", "torch", "sword", "vest")
-    old_bag = _ids(gear, "small", "long")
-    _rewrite(os.path.join(pdir, "player.json"), "rom24.handler_pc.Pc", old_inventory)
-    _rewrite(
-        os.path.join(pdir, "inventory", "%d-item.json" % gear["bag"].instance_id),
-        "rom24.handler_item.Items",
-        old_bag,
-    )
+    # What pre-Task-2 code wrote: oldest-first lists and no marker.
+    _rewrite(_player_json(name), "rom24.handler_pc.Pc", inventory[::-1], drop="list_order")
+    _rewrite(_item_json(name, bag), "rom24.handler_item.Items", bag_order[::-1])
+    _rewrite(_item_json(name, gear["box"]), "rom24.handler_item.Items", box_order[::-1])
 
     loaded = _load(pc)
     try:
-        assert loaded.inventory == old_inventory
-        assert instance.items[gear["bag"].instance_id].inventory == old_bag
-        assert {s: i for s, i in loaded.equipped.items() if i} == {
-            "main_hand": gear["sword"].instance_id,
-            "body": gear["vest"].instance_id,
-        }
+        assert loaded.inventory == inventory
+        assert instance.items[bag.instance_id].inventory == bag_order
+        assert instance.items[gear["box"].instance_id].inventory == box_order
+        assert {s: i for s, i in loaded.equipped.items() if i} == worn
         out = run(loaded, "inventory")
-        assert _in_order(out, *(gear[n].short_descr for n in ("dagger", "bag", "club", "torch")))
+        assert _in_order(out, *(gear[n].short_descr for n in ("torch", "club", "bag", "dagger")))
         out = run(loaded, "look in bag")
-        assert _in_order(out, gear["small"].short_descr, gear["long"].short_descr)
+        assert _in_order(out, *(gear[n].short_descr for n in ("box", "long", "small")))
 
-        run(loaded, "get all bag")
-        assert loaded.inventory[:2] == _ids(gear, "long", "small")
-        assert instance.items[gear["bag"].instance_id].inventory == []
-        run(loaded, "remove vest")
-        assert loaded.equipped["body"] is None
+        # Save, load again: the marker is written and nothing flips back.
+        loaded.save(force=True)
+        with open(_player_json(name)) as fp:
+            raw = json.load(fp)
+        assert raw["__class__/rom24.handler_pc.Pc"]["list_order"] == "newest_first"
+        loaded.extract(True)
+        reloaded = _load(pc)
+        try:
+            assert reloaded.inventory == inventory
+            assert instance.items[bag.instance_id].inventory == bag_order
+            assert instance.items[gear["box"].instance_id].inventory == box_order
+            assert {s: i for s, i in reloaded.equipped.items() if i} == worn
+        finally:
+            _gone(reloaded)
         assert discord.drain() == []
     finally:
         _gone(loaded)
 
 
-def _rewrite(path, cls, inventory):
+def _rewrite(path, cls, inventory, drop=None):
     with open(path) as fp:
         raw = json.load(fp)
     raw["__class__/" + cls]["inventory"] = inventory
+    if drop is not None:
+        raw["__class__/" + cls].pop(drop, None)
     with open(path, "w") as fp:
         json.dump(raw, fp)
+
+
+# --- worn items: stock get_obj_wear walks ch->carrying -----------------------------
+
+RING = 3043  # "ring protection"; fits either finger
+
+
+def _two_worn_rings(name):
+    """The older ring sits in left_finger, the first finger slot in the
+    port's equipped dict, so a slot-order walk would find it first."""
+    pc = make_pc(name, room_vnum=ROOM, level=20)
+    older = spawn_item(RING, pc)
+    newer = spawn_item(RING, pc)
+    pc.equip(older, to_loc="left_finger")
+    pc.equip(newer, to_loc="right_finger")
+    assert pc.inventory == [newer.instance_id, older.instance_id]
+    return pc, older, newer
+
+
+def test_remove_with_two_worn_same_name_rings_removes_the_newest(booted_world, discord):
+    pc, older, newer = _two_worn_rings("Orderring")
+    try:
+        assert pc.get_item_wear("ring") is newer
+        run(pc, "remove ring")
+        assert pc.equipped["right_finger"] is None
+        assert pc.equipped["left_finger"] == older.instance_id
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_remove_2_dot_ring_removes_the_older_worn_ring(booted_world, discord):
+    pc, older, newer = _two_worn_rings("Orderringtwo")
+    try:
+        assert pc.get_item_wear("2.ring") is older
+        run(pc, "remove 2.ring")
+        assert pc.equipped["left_finger"] is None
+        assert pc.equipped["right_finger"] == newer.instance_id
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_get_item_wear_skips_carried_unseen_and_bad_numbers(booted_world, discord):
+    """Stock get_obj_wear counts only worn (wear_loc != WEAR_NONE), visible,
+    name-matching items; 0.x never matches."""
+    pc, older, newer = _two_worn_rings("Orderringskip")
+    carried = spawn_item(RING, pc)  # newest of all, but not worn
+    try:
+        assert pc.inventory[0] == carried.instance_id
+        assert pc.get_item_wear("ring") is newer
+        assert pc.get_item_wear("3.ring") is None
+        assert pc.get_item_wear("0.ring") is None
+        newer.flags.vis_death = True  # can_see_obj fails on a VIS_DEATH item
+        assert not pc.can_see_item(newer)
+        assert pc.get_item_wear("ring") is older
+        assert pc.get_item_wear("2.ring") is None
+        assert discord.drain() == []
+    finally:
+        _gone(pc)

@@ -603,7 +603,16 @@ class Items(
                 )
 
     @classmethod
-    def load(cls, instance_id: int = None, vnum: int = None, player_name: str = None):
+    def load(
+        cls,
+        instance_id: int = None,
+        vnum: int = None,
+        player_name: str = None,
+        oldest_first: bool = False,
+    ):
+        """Load an item and its contents. ``oldest_first`` marks a pfile
+        written before Task 2 (handler_pc.LIST_ORDER): its contents lists
+        are reversed once into stock's newest-first order."""
         if not vnum and not instance_id:
             raise ValueError("You must provide either a vnum or an instance_id!")
         if vnum and instance_id:
@@ -653,7 +662,9 @@ class Items(
         if not isinstance(obj, Items):
             raise TypeError("Could not load instance %r!" % number)
         if obj.inventory:
-            obj.load_inventory(player_name)
+            if oldest_first:
+                obj.inventory.reverse()
+            obj.load_inventory(player_name, oldest_first)
         if obj.environment:
             if (
                 obj.environment.is_room
@@ -662,13 +673,19 @@ class Items(
                 obj.environment.put(obj)
         return obj
 
-    def load_inventory(self, player_name: str = None):
+    def load_inventory(self, player_name: str = None, oldest_first: bool = False):
         for number in self.inventory[:]:
             try:
                 if self.instance_id:
-                    obj = Items.load(instance_id=number, player_name=player_name)
+                    obj = Items.load(
+                        instance_id=number,
+                        player_name=player_name,
+                        oldest_first=oldest_first,
+                    )
                 else:
-                    obj = Items.load(vnum=number, player_name=player_name)
+                    obj = Items.load(
+                        vnum=number, player_name=player_name, oldest_first=oldest_first
+                    )
             except ValueError:
                 # A nested item's save file is gone. Letting this raise
                 # (Task 7's original fix) propagated out of Items.load and

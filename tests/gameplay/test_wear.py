@@ -286,11 +286,14 @@ def test_successful_wear_still_zaps_an_anti_aligned_item(booted_world, discord):
 
 
 def test_look_omits_using_header_when_nothing_is_worn(booted_world, discord):
-    pc = make_pc(name="Lookbare", room_vnum=3001, level=20)
+    # "lookbare" also prefixes the viewer's own name. Stock get_char_room
+    # takes the newest match, so the viewer arrives first.
     viewer = make_pc(name="Lookbareviewer", room_vnum=3001, level=20)
+    pc = make_pc(name="Lookbare", room_vnum=3001, level=20)
     try:
         out = run(viewer, "look lookbare")
 
+        assert "Lookbare is in" in out  # the viewer looked at Lookbare
         assert "is using:" not in out
         assert discord.drain() == []
     finally:

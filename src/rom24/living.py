@@ -801,21 +801,24 @@ class Living(
 
     # * Find an obj in player's equipment.
     def get_item_wear(ch, argument):
+        # Stock handler.c get_obj_wear walks ch->carrying (newest first) and
+        # counts only worn (wear_loc != WEAR_NONE), visible, name-matching
+        # items: `if (++count == number) return obj;`. The port walked the
+        # equipped dict in slot order instead, so of two worn rings it took
+        # the left-finger one, not the newest.
         number, arg = game_utils.number_argument(argument)
+        arg = arg.lower()
+        worn = {item_id for item_id in ch.equipped.values() if item_id}
         count = 0
-        for loc, item_id in ch.equipped.items():
-            if item_id:
-                item = instance.items[item_id]
-                if ch.can_see_item(item) and game_utils.is_name(arg, item.name.lower()):
-                    # print('inside')
-                    count += 1
-                    if count == number:
-                        # print(item.name, '\n')
-                        # print(item.instance_id, '\n')
-                        # print(ch.equipped['main_hand'])
-                        return item
-            else:
+        for item_id in ch.items:
+            if item_id not in worn:
                 continue
+            item = instance.items[item_id]
+            if not ch.can_see_item(item) or not game_utils.is_name(arg, item.name):
+                continue
+            count += 1
+            if count == number:
+                return item
         return None
 
     # * Find an obj in the room or in inventory.
