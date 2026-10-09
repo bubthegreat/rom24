@@ -101,8 +101,9 @@ def do_cast(ctx):
         vo = victim
         target = merc.TARGET_CHAR
     elif sn.target == merc.TAR_CHAR_SELF:
-        if arg2 and handler_magic.target_name not in ch.name.lower():
-            ch.send("You can't cast this spell on another.\n")
+        # Stock: arg2[0] != '\0' && !is_name(target_name, ch->name).
+        if arg2 and not game_utils.is_name(handler_magic.target_name, ch.name):
+            ch.send("You cannot cast this spell on another.\n")
             return
 
         vo = ch
@@ -118,6 +119,8 @@ def do_cast(ctx):
         vo = obj
         target = merc.TARGET_ITEM
     elif sn.target == merc.TAR_OBJ_CHAR_OFF:
+        # Stock: with no argument the victim is ch->fighting; either way a
+        # char target then runs the one sanity block below and sets vo.
         if not arg2:
             victim = ch.fighting
             if not victim:
@@ -126,20 +129,22 @@ def do_cast(ctx):
             target = merc.TARGET_CHAR
         else:
             victim = ch.get_char_room(handler_magic.target_name)
-            obj = ch.get_item_here(handler_magic.target_name)
             if victim:
                 target = merc.TARGET_CHAR
-                # check the sanity of the attack
-                if fight.is_safe_spell(ch, victim, False) and victim != ch:
-                    ch.send("Not on that target.\n")
-                    return
-                if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
-                    ch.send("You can't do that on your own follower.\n")
-                    return
-                if not ch.is_npc():
-                    fight.check_killer(ch, victim)
-                vo = victim
-            elif obj:
+        if target == merc.TARGET_CHAR:
+            # check the sanity of the attack
+            if fight.is_safe_spell(ch, victim, False) and victim != ch:
+                ch.send("Not on that target.\n")
+                return
+            if ch.is_affected(merc.AFF_CHARM) and ch.master == victim.instance_id:
+                ch.send("You can't do that on your own follower.\n")
+                return
+            if not ch.is_npc():
+                fight.check_killer(ch, victim)
+            vo = victim
+        else:
+            obj = ch.get_item_here(handler_magic.target_name)
+            if obj:
                 vo = obj
                 target = merc.TARGET_ITEM
             else:

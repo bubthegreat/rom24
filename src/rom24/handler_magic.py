@@ -11,59 +11,64 @@ from rom24 import game_utils
 from rom24 import instance
 from rom24 import const
 
+# Stock magic.c say_spell syl_table, in stock order (the first entry that
+# prefixes the rest of the name wins).
+_SYL_TABLE = (
+    (" ", " "),
+    ("ar", "abra"),
+    ("au", "kada"),
+    ("bless", "fido"),
+    ("blind", "nose"),
+    ("bur", "mosa"),
+    ("cu", "judi"),
+    ("de", "oculo"),
+    ("en", "unso"),
+    ("light", "dies"),
+    ("lo", "hi"),
+    ("mor", "zak"),
+    ("move", "sido"),
+    ("ness", "lacri"),
+    ("ning", "illa"),
+    ("per", "duda"),
+    ("ra", "gru"),
+    ("fresh", "ima"),
+    ("re", "candus"),
+    ("son", "sabru"),
+    ("tect", "infra"),
+    ("tri", "cula"),
+    ("ven", "nofo"),
+    ("a", "a"), ("b", "b"), ("c", "q"), ("d", "e"),
+    ("e", "z"), ("f", "y"), ("g", "o"), ("h", "p"),
+    ("i", "u"), ("j", "y"), ("k", "t"), ("l", "r"),
+    ("m", "w"), ("n", "i"), ("o", "a"), ("p", "s"),
+    ("q", "d"), ("r", "f"), ("s", "g"), ("t", "h"),
+    ("u", "j"), ("v", "z"), ("w", "x"), ("x", "n"),
+    ("y", "l"), ("z", "k"),
+)
+
+
+def _incantation(name):
+    """Stock say_spell: walk the name left to right. At each point append
+    the `new` of the first syl_table entry whose `old` prefixes the rest
+    (str_prefix ignores case) and skip that `old`. A character no entry
+    matches is skipped with nothing appended."""
+    buf = ""
+    pos = 0
+    lowered = name.lower()
+    while pos < len(name):
+        for old, new in _SYL_TABLE:
+            if lowered.startswith(old, pos):
+                buf += new
+                pos += len(old)
+                break
+        else:
+            pos += 1
+    return buf
+
+
 # Magic functions
 def say_spell(ch, spell):
-    syl_dict = {
-        "ar": "abra",
-        "au": "kada",
-        "bless": "fido",
-        "blind": "nose",
-        "bur": "mosa",
-        "cu": "judi",
-        "de": "oculo",
-        "en": "unso",
-        "light": "dies",
-        "lo": "hi",
-        "mor": "zak",
-        "move": "sido",
-        "ness": "lacri",
-        "ning": "illa",
-        "per": "duda",
-        "ra": "gru",
-        "fresh": "ima",
-        "re": "candus",
-        "son": "sabru",
-        "tect": "infra",
-        "tri": "cula",
-        "ven": "nofo",
-        "a": "a",
-        "b": "b",
-        "c": "q",
-        "d": "e",
-        "e": "z",
-        "f": "y",
-        "g": "o",
-        "h": "p",
-        "i": "u",
-        "j": "y",
-        "k": "t",
-        "l": "r",
-        "m": "w",
-        "n": "i",
-        "o": "a",
-        "p": "s",
-        "q": "d",
-        "r": "f",
-        "s": "g",
-        "t": "h",
-        "u": "j",
-        "v": "z",
-        "w": "x",
-        "x": "n",
-        "y": "l",
-        "z": "k",
-    }
-    incantation = game_utils.mass_replace(spell.name, syl_dict)
+    incantation = _incantation(spell.name)
 
     buf = "$n utters the words, '%s'." % incantation
     buf2 = "$n utters the words, '%s'." % spell.name
@@ -168,7 +173,8 @@ def find_spell(ch, name):
         if key.startswith(name.lower()):
             if found == None:
                 found = sn
-            if ch.level >= sn.skill_level[ch.guild.name] and key in ch.learned:
+            # Stock: ch->pcdata->learned[sn] > 0 (an sset to 0 is skipped).
+            if ch.level >= sn.skill_level[ch.guild.name] and ch.learned.get(key, 0) > 0:
                 return sn
     return found
 
@@ -239,6 +245,9 @@ def obj_cast_spell(sn, level, ch, victim, obj):
     else:
         print("BUG: Obj_cast_spell: bad target for sn %s." % sn)
         return
+    # Stock magic.c obj_cast_spell: `target_name = "";` sets the global
+    # do_cast fills, so a scroll or wand never sees the last cast's argument.
+    global target_name
     target_name = ""
     skill.spell_fun(sn, level, ch, vo, target)
     if (
