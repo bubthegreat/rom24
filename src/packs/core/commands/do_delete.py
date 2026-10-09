@@ -30,10 +30,22 @@ def do_delete(ctx):
             # player.json and inventory/. The stub goes first, as it alone
             # makes the name an old player at con_get_name. Stock ignores a
             # failed unlink, so a missing file is no error here either.
-            pfile = handler_pc.pfile_dir(ch.name)
+            name = ch.name
             handler_game.wiznet("$N turns $Mself into line noise.", ch, None, 0, 0, 0)
             fight.stop_fighting(ch, True)
             ch.do_quit("")
+            # Defense in depth (not stock): pfile_dir raises ValueError if
+            # the resolved path would land outside PLAYER_DIR. The quit (and
+            # its pfile save) has already happened, as in stock; just skip
+            # the rmtree rather than delete outside PLAYER_DIR.
+            try:
+                pfile = handler_pc.pfile_dir(name)
+            except ValueError:
+                logger.error(
+                    "do_delete: refusing to remove pfile for %r: path escapes PLAYER_DIR",
+                    name,
+                )
+                return
             try:
                 os.remove(os.path.join(pfile, "login.json"))
             except FileNotFoundError:

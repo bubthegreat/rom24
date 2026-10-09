@@ -1,0 +1,64 @@
+"""Task 1 (wave 3 backlog item 3): pfile_dir must stay inside PLAYER_DIR.
+
+Why: handler_pc.pfile_dir(name) (src/rom24/handler_pc.py) joins `name` into
+settings.PLAYER_DIR with no check, and do_delete (act_comm.c do_delete's
+unlink() becomes shutil.rmtree in the port, src/packs/core/commands/
+do_delete.py) rmtree's the result. Today every name passes
+nanny.check_parse_name (isalpha, 2-12 chars), so this path cannot be
+reached yet. This is defense in depth against a future caller with an
+unchecked name deleting outside PLAYER_DIR.
+"""
+import os
+import shutil
+
+import pytest
+
+from rom24 import handler_pc, settings
+
+from helpers import make_pc, run
+
+
+@pytest.mark.parametrize("bad", ["../evil", "a/../../x", "/abs", "..", "b/Bub"])
+def test_pfile_dir_refuses_names_that_escape_player_dir(bad):
+    with pytest.raises(ValueError):
+        handler_pc.pfile_dir(bad)
+
+
+def test_pfile_dir_accepts_a_normal_name():
+    path = handler_pc.pfile_dir("Bub")
+    assert os.path.realpath(path).startswith(
+        os.path.realpath(settings.PLAYER_DIR) + os.sep
+    )
+
+
+def test_do_delete_skips_rmtree_when_pfile_dir_refuses_the_path(booted_world, monkeypatch, discord):
+    """A refused pfile_dir must not stop the quit, and must not rmtree.
+
+    do_quit's own ch.save(logout=True, force=True) calls the module-global
+    pfile_dir twice (save_stub, then save) before do_delete makes its own
+    post-quit lookup to find the folder to remove. Let the quit's own calls
+    through so the save (stock's do_quit via do_delete) really happens, and
+    raise only on do_delete's later lookup -- the one this task guards.
+    """
+    pc = make_pc(name="Dlescape")
+    real_pfile_dir = handler_pc.pfile_dir
+    calls = {"n": 0}
+
+    def _flaky(name):
+        calls["n"] += 1
+        if calls["n"] <= 2:
+            return real_pfile_dir(name)
+        raise ValueError("pfile path escapes PLAYER_DIR: %r" % name)
+
+    monkeypatch.setattr(handler_pc, "pfile_dir", _flaky)
+
+    rmtree_calls = []
+    monkeypatch.setattr(shutil, "rmtree", lambda *a, **k: rmtree_calls.append((a, k)))
+
+    out = run(pc, "delete")
+    assert "Type delete again to confirm this command." in out
+
+    out = run(pc, "delete")
+    assert "Alas, all good things must come to an end." in out
+    assert rmtree_calls == []
+    assert discord.drain() == []

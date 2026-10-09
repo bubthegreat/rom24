@@ -31,10 +31,23 @@ from rom24 import pet_persist
 def pfile_dir(player_name):
     """The folder that holds one character's pfile: login.json (the login
     stub), player.json and inventory/. Stock keeps one file,
-    PLAYER_DIR/<Name>."""
-    return os.path.join(
-        settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize()
+    PLAYER_DIR/<Name>.
+
+    Defense in depth: do_delete (src/packs/core/commands/do_delete.py) runs
+    shutil.rmtree on this path. Every name reaching here today already
+    passed nanny.check_parse_name (isalpha, 2-12 chars), so this cannot be
+    reached yet, but raise rather than hand back a path that resolves
+    outside PLAYER_DIR, or that uses a path separator to land somewhere
+    other than this character's own <initial>/<Name> folder."""
+    if os.sep in player_name or (os.altsep and os.altsep in player_name):
+        raise ValueError("pfile path escapes PLAYER_DIR: %r" % player_name)
+    root = os.path.realpath(settings.PLAYER_DIR)
+    path = os.path.realpath(
+        os.path.join(settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize())
     )
+    if not path.startswith(root + os.sep):
+        raise ValueError("pfile path escapes PLAYER_DIR: %r" % player_name)
+    return path
 
 
 class Pc(living.Living):
