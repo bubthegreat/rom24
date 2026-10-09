@@ -23,7 +23,7 @@ def do_remove(ctx):
     else:
         item = ch.get_item_wear(arg)
         if not item:
-            ch.send("You are not wearing %s.\n" % arg)
+            ch.send("You do not have that item.\n")  # stock act_obj.c do_remove 1728
             return
         ch.unequip(item.equipped_to, True)
         return

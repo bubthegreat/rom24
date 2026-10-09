@@ -1106,91 +1106,140 @@ class Living(
         verbose_all: bool = False,
         to_loc: str = None,
     ):
-        """
+        """With `to_loc`, put the item straight into that slot (after the
+        can_equip checks): a test and setup helper, not a stock path.
 
-        :type item: int or Items
-        :type replace: bool
-        :type verbose: bool
-        :param verbose_all:
-        :type to_loc: builtins.NoneType
-        :return: :rtype:
+        Without it, this is stock act_obj.c wear_obj(ch, obj, fReplace) with
+        fReplace = `replace` (see wear_obj). Stock's messages depend on
+        fReplace alone, so `verbose` and `verbose_all` are not read.
         """
-        location = None
-        if not item.equips_to:
-            if verbose:
+        if to_loc:
+            if not item.equips_to:
+                return
+            if self.can_equip(item, to_loc):
+                self.raw_equip(item, to_loc)
+            return
+        self.wear_obj(item, replace)
+
+    def remove_obj(self, slot, fReplace):
+        """Stock act_obj.c remove_obj (1346-1366): an empty slot is TRUE;
+        an occupied one is FALSE unless fReplace, and then unequip_char
+        with "You stop using $p." unless the item is NOREMOVE."""
+        if self.get_eq(slot) is None:
+            return True
+        if not fReplace:
+            return False
+        return self.unequip(slot, True)
+
+    def _equip_char(self, item, slot):
+        """Stock handler.c equip_char: the anti-alignment zap comes first;
+        a zapped item is dropped and never worn."""
+        if not self.zapped_by(item):
+            self.raw_equip(item, slot)
+
+    # Stock act_obj.c wear_obj tests the wear flags in this order (after
+    # ITEM_LIGHT, which is tested by item type). A pair is a two-slot
+    # category: left before right, NECK_1 ("neck") before NECK_2 ("collar").
+    _WEAR_ORDER = (
+        ("left_finger", "right_finger"),
+        ("neck", "collar"),
+        ("body",),
+        ("head",),
+        ("legs",),
+        ("feet",),
+        ("hands",),
+        ("arms",),
+        ("about_body",),
+        ("waist",),
+        ("left_wrist", "right_wrist"),
+        ("off_hand",),
+        ("main_hand",),
+        ("held",),
+        ("float",),
+    )
+    _PAIR_FULL = {
+        "left_finger": ("finger", "You already wear two rings.\n"),
+        "neck": ("neck", "You already wear two neck items.\n"),
+        "left_wrist": ("wrist", "You already wear two wrist items.\n"),
+    }
+
+    def wear_obj(self, item, fReplace):
+        """Stock act_obj.c wear_obj (1375-1668).
+
+        The level gate comes first. Then the item goes by the FIRST wear
+        category it has, in stock's order, even when that slot is full: a
+        full slot is freed with remove_obj(slot, fReplace), so "wear all"
+        (fReplace FALSE) leaves the item alone, silently. The wear message
+        is sent before equip_char, so an anti-aligned item's zap follows
+        it. A wield's skill line comes after equip_char.
+        """
+        if self.level < item.level:
+            self.send("You must be level %d to use this object.\n" % item.level)
+            handler_game.act(
+                "$n tries to use $p, but is too inexperienced.",
+                self, item, None, merc.TO_ROOM,
+            )
+            return
+        if item.item_type == merc.ITEM_LIGHT:
+            category = ("light",)
+        else:
+            category = next(
+                (
+                    slots
+                    for slots in self._WEAR_ORDER
+                    if any(slot in item.equips_to for slot in slots)
+                ),
+                None,
+            )
+        if category is None:
+            if fReplace:
                 self.send("You can't wear, wield, or hold that.\n")
             return
-
-        if to_loc:
-            success = self.can_equip(item, to_loc)
-            if not success:
+        if len(category) == 2:
+            first, second = category
+            if (
+                self.get_eq(first) is not None
+                and self.get_eq(second) is not None
+                and not self.remove_obj(first, fReplace)
+                and not self.remove_obj(second, fReplace)
+            ):
                 return
-            self.raw_equip(item, to_loc)
+            for slot in category:
+                if self.get_eq(slot) is None:
+                    self.verbose_wear_strings(item, slot)
+                    self._equip_char(item, slot)
+                    return
+            where, text = self._PAIR_FULL[first]
+            logger.error("BUG: Wear_obj: no free %s.", where)
+            self.send(text)
             return
-        else:
-            # Fix round 1, item 2: stock wear_obj fills the first EMPTY
-            # slot in left-then-right order (eg. CAN_WEAR(ITEM_WEAR_FINGER)
-            # checks WEAR_FINGER_L before WEAR_FINGER_R). self.equipped is
-            # an OrderedDict in that same order; `item.equips_to &
-            # self.slots.available` routed through two unordered `set`s
-            # instead, whose iteration order does not match stock's.
-            possible_slots = [
-                slot
-                for slot in self.equipped.keys()
-                if slot in item.equips_to and not self.equipped[slot]
-            ]
-            if len(possible_slots) > 0:
-                location = possible_slots[0]
-                success = self.can_equip(item, location)
-                if not success:
-                    return
-                else:
-                    self.raw_equip(item, location)
-                    if verbose_all:
-                        self.verbose_wear_strings(item, location)
-                    return
-            else:
-                if replace:
-                    # Stock wear_obj picks the slot to bump in a fixed
-                    # left-then-right order (remove_obj(L, fReplace) is
-                    # tried before remove_obj(R, fReplace)). self.equipped
-                    # is an OrderedDict in that same L-then-R order; keep
-                    # it instead of routing through an unordered set,
-                    # whose iteration order does not match stock's.
-                    overlap = [
-                        slot for slot in self.equipped.keys() if slot in item.equips_to
-                    ]
-                    if len(overlap) > 0:
-                        # Fix round 1, item 3: stock's full guard is
-                        # `!remove_obj(ch, L, fReplace) &&
-                        # !remove_obj(ch, R, fReplace)` -- if removing L
-                        # fails (eg. NOREMOVE; self.unequip already sends
-                        # "You can't remove $p." for it), stock falls
-                        # through and tries R, only aborting once every
-                        # candidate has refused removal.
-                        location = None
-                        for candidate in overlap:
-                            if self.unequip(candidate):
-                                location = candidate
-                                break
-                        if location is None:
-                            return
-                        success = self.can_equip(item, location)
-                        if not success:
-                            return
-                        else:
-                            self.raw_equip(item, location)
-                            if verbose_all:
-                                self.verbose_wear_strings(item, location)
-                            return
-                    else:
-                        if verbose:
-                            self.send("You can't wear, wield, or hold that.\n")
-                        return
-                else:
-                    if verbose:
-                        self.send("You are already wearing something like that!\n")
-                    return
+        slot = category[0]
+        if not self.remove_obj(slot, fReplace):
+            return
+        if slot == "off_hand":
+            weapon = self.get_eq("main_hand")
+            if (
+                weapon is not None
+                and self.size < merc.SIZE_LARGE
+                and weapon.flags.two_handed
+            ):
+                self.send("Your hands are tied up with your weapon!\n")
+                return
+        elif slot == "main_hand" and not self.is_npc():
+            if item.get_weight() > const.str_app[self.stat(merc.STAT_STR)].wield * 10:
+                self.send("It is too heavy for you to wield.\n")
+                return
+            if (
+                self.size < merc.SIZE_LARGE
+                and item.flags.two_handed
+                and self.get_eq("off_hand") is not None
+            ):
+                self.send("You need two hands free for that weapon.\n")
+                return
+        self.verbose_wear_strings(item, slot)
+        self._equip_char(item, slot)
+        if slot == "main_hand":
+            self.weapon_skill_message(item)
 
     def remove_affect(self, aff_object):
         """
@@ -1413,46 +1462,6 @@ class Living(
         elif slot == "main_hand":
             handler_game.act("$n wields $p.", self, item, None, merc.TO_ROOM)
             handler_game.act("You wield $p.", self, item, None, merc.TO_CHAR)
-            sn = self.get_weapon_sn()
-            if sn == "hand to hand":
-                return
-            skill = self.get_weapon_skill(sn)
-            if skill >= 100:
-                handler_game.act(
-                    "$p feels like a part of you!", self, item, None, merc.TO_CHAR
-                )
-            elif skill > 85:
-                handler_game.act(
-                    "You feel quite confident with $p.", self, item, None, merc.TO_CHAR
-                )
-            elif skill > 70:
-                handler_game.act(
-                    "You are skilled with $p.", self, item, None, merc.TO_CHAR
-                )
-            elif skill > 50:
-                handler_game.act(
-                    "Your skill with $p is adequate.", self, item, None, merc.TO_CHAR
-                )
-            elif skill > 25:
-                handler_game.act(
-                    "$p feels a little clumsy in your hands.",
-                    self,
-                    item,
-                    None,
-                    merc.TO_CHAR,
-                )
-            elif skill > 1:
-                handler_game.act(
-                    "You fumble and almost drop $p.", self, item, None, merc.TO_CHAR
-                )
-            else:
-                handler_game.act(
-                    "You don't even know which end is up on $p.",
-                    self,
-                    item,
-                    None,
-                    merc.TO_CHAR,
-                )
             return
         elif slot == "held":
             handler_game.act("$n holds $p in $s hand.", self, item, None, merc.TO_ROOM)
@@ -1474,3 +1483,48 @@ class Living(
             return
         else:
             raise LookupError("Unable to find verbose wear string for %s" % slot)
+
+    def weapon_skill_message(self, item):
+        """Stock act_obj.c wear_obj 1618-1639, after equip_char: the skill
+        line for the wielded weapon. A zapped weapon left the hand empty,
+        so get_weapon_sn is hand to hand and nothing is said."""
+        sn = self.get_weapon_sn()
+        if sn == "hand to hand":
+            return
+        skill = self.get_weapon_skill(sn)
+        if skill >= 100:
+            handler_game.act(
+                "$p feels like a part of you!", self, item, None, merc.TO_CHAR
+            )
+        elif skill > 85:
+            handler_game.act(
+                "You feel quite confident with $p.", self, item, None, merc.TO_CHAR
+            )
+        elif skill > 70:
+            handler_game.act(
+                "You are skilled with $p.", self, item, None, merc.TO_CHAR
+            )
+        elif skill > 50:
+            handler_game.act(
+                "Your skill with $p is adequate.", self, item, None, merc.TO_CHAR
+            )
+        elif skill > 25:
+            handler_game.act(
+                "$p feels a little clumsy in your hands.",
+                self,
+                item,
+                None,
+                merc.TO_CHAR,
+            )
+        elif skill > 1:
+            handler_game.act(
+                "You fumble and almost drop $p.", self, item, None, merc.TO_CHAR
+            )
+        else:
+            handler_game.act(
+                "You don't even know which end is up on $p.",
+                self,
+                item,
+                None,
+                merc.TO_CHAR,
+            )

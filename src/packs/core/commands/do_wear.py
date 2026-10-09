@@ -10,19 +10,6 @@ from rom24 import api
 from rom24 import handler_game
 
 
-def _check_wear_level(ch, item):
-    """Stock act_obj.c wear_obj: the level gate is the first thing checked,
-    for every item, in both "wear <item>" and "wear all"."""
-    if ch.level < item.level:
-        ch.send("You must be level %d to use this object.\n" % item.level)
-        handler_game.act(
-            "$n tries to use $p, but is too inexperienced.",
-            ch, item, None, merc.TO_ROOM,
-        )
-        return False
-    return True
-
-
 def do_wear(ctx):
     ch = ctx.ch
     argument = ctx.arg
@@ -34,18 +21,14 @@ def do_wear(ctx):
         for item_id in ch.items:
             item = instance.items[item_id]
             if not item.equipped_to and ch.can_see_item(item):
-                if not _check_wear_level(ch, item):
-                    continue
-                ch.equip(item, False, verbose_all=True)
+                ch.wear_obj(item, False)  # stock act_obj.c do_wear 1693
         return
     else:
         item = ch.get_item_carry(arg, ch)
         if not item:
             ch.send("You do not have that item.\n")
             return
-        if not _check_wear_level(ch, item):
-            return
-        ch.equip(item, True, verbose=True, verbose_all=True)
+        ch.wear_obj(item, True)  # stock act_obj.c do_wear 1705
     return
 
 
