@@ -17,7 +17,7 @@ def do_oload(ctx):
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
 
-    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 2501-2524).
+    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 2503-2526).
     if not arg1 or not game_utils.is_number(arg1):
         ch.send("Syntax: load obj <vnum> <level>.\n")
         return

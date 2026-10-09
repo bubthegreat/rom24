@@ -11,7 +11,7 @@ from rom24 import const
 from rom24 import interp
 
 
-# Stock's weapon-type switch (act_wiz.c 1318-1349). The port stores the
+# Stock's weapon-type switch (act_wiz.c 1332-1365). The port stores the
 # weapon class by name; "staff" is stock's WEAPON_SPEAR (const.c
 # weapon_table). An int class (an unknown number) is "unknown".
 _WEAPON_TYPES = {
@@ -77,7 +77,7 @@ def _bit_line(paf, weapon_case=True):
 
 
 def do_ostat(ctx):
-    """Stock act_wiz.c do_ostat (1204-1522)."""
+    """Stock act_wiz.c do_ostat (1204-1520)."""
     ch = ctx.ch
     argument = ctx.arg
     _, arg = game_utils.read_word(argument)

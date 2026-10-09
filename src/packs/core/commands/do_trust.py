@@ -14,7 +14,7 @@ def do_trust(ctx):
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
 
-    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 2724-2737).
+    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 2725-2741).
     if not arg1 or not arg2 or not game_utils.is_number(arg2):
         ch.send("Syntax: trust <char> <level>.\n")
         return

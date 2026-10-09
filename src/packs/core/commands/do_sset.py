@@ -59,7 +59,7 @@ def do_sset(ctx):
         return
 
     # Snarf the value.
-    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 3290-3297).
+    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 3294-3300).
     if not game_utils.is_number(arg3):
         ch.send("Value must be numeric.\n")
         return

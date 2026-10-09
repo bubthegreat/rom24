@@ -15,7 +15,7 @@ def _with_newline(text):
 
 
 def do_rstat(ctx):
-    """Stock act_wiz.c do_rstat (1101-1202)."""
+    """Stock act_wiz.c do_rstat (1101-1200)."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

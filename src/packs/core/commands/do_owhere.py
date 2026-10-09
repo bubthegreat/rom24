@@ -22,7 +22,7 @@ def do_owhere(ctx):
         ch.send("Find what?\n")
         return
     output = ""
-    # Stock walks object_list, newest first (act_wiz.c 1883). The port's
+    # Stock walks object_list, newest first (act_wiz.c 1887). The port's
     # instance.items is oldest first.
     for item in reversed(list(instance.items.values())):
         if (

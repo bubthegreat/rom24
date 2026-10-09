@@ -15,7 +15,7 @@ from rom24 import interp
 def do_shutdown(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    # Stock act_wiz.c 2045-2051: the line goes to SHUTDOWN_FILE, then
+    # Stock act_wiz.c 2044-2051: the line goes to SHUTDOWN_FILE, then
     # "\n\r" is added and it is echoed, so do_echo's own newline leaves a
     # blank line. (Stock fills buf only when invis_level < LEVEL_HERO and
     # writes whatever buf holds either way; the port writes the line.)

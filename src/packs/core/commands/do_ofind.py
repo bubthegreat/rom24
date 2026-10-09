@@ -28,7 +28,7 @@ def do_ofind(ctx):
     # Get_obj_index is fast, and I don't feel like threading another link.
     # Do you?
     # -- Furey
-    # Stock walks vnum 0 upward and prints "[%5d] %s" (act_wiz.c 1846-1856).
+    # Stock walks vnum 0 upward and prints "[%5d] %s" (act_wiz.c 1844-1855).
     for vnum, objTemplate in sorted(instance.item_templates.items()):
         if fAll or game_utils.is_name(argument, objTemplate.name):
             found = True

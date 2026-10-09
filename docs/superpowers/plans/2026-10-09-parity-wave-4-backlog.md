@@ -53,12 +53,12 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Size: one line in do_guild.py, plus a test.
 
 14. **"prefix <text>" says "Prefix set to ..."** (Task 13, act_wiz.c `do_prefix`; numbered by arrival).
-   - Stock `do_prefix` (act_wiz.c 4349-4378) builds "Prefix changed to %s." or "Prefix set to %s." into `buf` (4367, 4372) and never sends it. Only clearing the prefix gives a message. It is a stock bug.
+   - Stock `do_prefix` (act_wiz.c 4349-4378) builds "Prefix changed to %s." or "Prefix set to %s." into `buf` (4369, 4374) and never sends it. Only clearing the prefix gives a message. It is a stock bug.
    - The port's do_prefix.py sends the line. It is not one of the Global Constraints, so it is a divergence, but copying stock would leave the immortal untold.
    - Decide: keep the port's line (and list it in the Global Constraints), or drop both sends for stock behavior.
    - Size: two lines in do_prefix.py, plus a test.
 15. **"smote" keeps its match count from one listener to the next** (Task 13, act_wiz.c `do_smote`; numbered by arrival).
-   - Stock `do_smote` (act_wiz.c 343-434) sets `matches = 0` once, before the listener loop (347), and only the letter loop resets it. When the text ends with one listener's name, the next listener's pass starts with that count. If the next name has another length, it is never turned into "you". Example: "smote Amy hugs Cy and Bob" with Bob before Cy in the room: Bob sees "... and you", and Cy sees the text as typed. It is a stock bug.
+   - Stock `do_smote` (act_wiz.c 343-434) sets `matches = 0` once, before the listener loop (348), and only the letter loop resets it. When the text ends with one listener's name, the next listener's pass starts with that count. If the next name has another length, it is never turned into "you". Example: "smote Amy hugs Cy and Bob" with Bob before Cy in the room: Bob sees "... and you", and Cy sees the text as typed. It is a stock bug.
    - Task 13 ported the function letter for letter, this quirk included (the port's old version crashed on any listener named in the text). Test: `test_smote_keeps_the_match_count_from_one_listener_to_the_next`.
    - Decide: keep stock's behavior, or reset `matches` for each listener (and list that in the Global Constraints).
    - Size: one line in do_smote.py, plus that test.

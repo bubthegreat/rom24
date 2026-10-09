@@ -69,7 +69,7 @@ def do_switch(ctx):
     # change communications to match
     if ch.prompt:
         victim.prompt = ch.prompt
-    # Stock copies the bits (act_wiz.c 2240); a shared Bit would let the
+    # Stock copies the bits (act_wiz.c 2241); a shared Bit would let the
     # switched body's channel toggles change the player's own flags.
     victim.comm = copy.copy(ch.comm)
     victim.lines = ch.lines

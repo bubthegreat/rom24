@@ -10,7 +10,7 @@ from rom24 import handler_item
 
 
 def do_oset(ctx):
-    """Stock act_wiz.c do_oset (3864-3974)."""
+    """Stock act_wiz.c do_oset (3864-3972)."""
     ch = ctx.ch
     argument = game_utils.smash_tilde(ctx.arg)
     argument, arg1 = game_utils.read_word(argument)

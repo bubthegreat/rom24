@@ -10,7 +10,7 @@ from rom24 import state_checks
 
 
 def do_rset(ctx):
-    """Stock act_wiz.c do_rset (3976-4043). Stock has no "rset" command
+    """Stock act_wiz.c do_rset (3976-4041). Stock has no "rset" command
     word: only do_set reaches it, so it is not registered."""
     ch = ctx.ch
     argument = game_utils.smash_tilde(ctx.arg)

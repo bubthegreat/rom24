@@ -67,7 +67,7 @@ class _PlayingDesc:
 
 
 def test_smote_turns_the_listener_name_into_you(discord, booted_world):
-    """act_wiz.c do_smote 366-430: each listener with a descriptor whose
+    """act_wiz.c do_smote 371-431: each listener with a descriptor whose
     name is in the text gets it with that name as "you" ("Name's" as
     "your"); a listener whose name is not in it gets it as typed. The port
     called game_utils.mass_replace with one argument: TypeError for any
@@ -87,7 +87,7 @@ def test_smote_turns_the_listener_name_into_you(discord, booted_world):
 
 
 def test_smote_keeps_the_match_count_from_one_listener_to_the_next(discord, booted_world):
-    """act_wiz.c do_smote 347: `matches` is set to 0 once, before the
+    """act_wiz.c do_smote 348: `matches` is set to 0 once, before the
     listener loop, and only the letter loop resets it. When the text ends
     with one listener's name, the next listener's pass starts with that
     count, so a name of another length is not matched. (Stock behavior;
@@ -108,7 +108,7 @@ def test_smote_keeps_the_match_count_from_one_listener_to_the_next(discord, boot
 
 
 def test_shutdown_appends_to_the_shutdown_file(discord, booted_world, monkeypatch, tmp_path):
-    """act_wiz.c do_shutdown 2045-2051: "Shutdown by %s." goes to
+    """act_wiz.c do_shutdown 2044-2051: "Shutdown by %s." goes to
     append_file(ch, SHUTDOWN_FILE, buf) (merc.h 2057, "shutdown.txt"), then
     "\\n\\r" is added and the result is echoed: do_echo adds its own
     newline, so a blank line follows. The port wrote no file and echoed one
@@ -132,11 +132,11 @@ def test_shutdown_appends_to_the_shutdown_file(discord, booted_world, monkeypatc
         _gone(imm)
 
 
-# --- do_switch (act_wiz.c 2178-2247) ----------------------------------------
+# --- do_switch (act_wiz.c 2178-2245) ----------------------------------------
 
 
 def test_switch_copies_the_comm_flags(discord, booted_world):
-    """act_wiz.c do_switch 2240: `victim->comm = ch->comm` copies the bits.
+    """act_wiz.c do_switch 2241: `victim->comm = ch->comm` copies the bits.
     The port shared one Bit object, so a channel the switched body turned
     off in place ("deaf") turned off for the player too."""
     imm = make_pc(name="Switchimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -157,7 +157,7 @@ def test_switch_copies_the_comm_flags(discord, booted_world):
         _gone(imm, mob)
 
 
-# --- do_oload (act_wiz.c 2493-2543) -----------------------------------------
+# --- do_oload (act_wiz.c 2493-2541) -----------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -170,7 +170,7 @@ def test_switch_copies_the_comm_flags(discord, booted_world):
     ],
 )
 def test_oload_reads_signed_numbers(discord, booted_world, line, expected, loads):
-    """act_wiz.c do_oload 2501-2524: is_number allows a sign, and atoi
+    """act_wiz.c do_oload 2503-2526: is_number allows a sign, and atoi
     reads it. "+3702" is vnum 3702, "-1" is no vnum, and a level of -1 is
     out of range. The port used isdigit() and gave the syntax line."""
     imm = make_pc(name="Oloadimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -184,11 +184,11 @@ def test_oload_reads_signed_numbers(discord, booted_world, line, expected, loads
         _gone(imm)
 
 
-# --- do_trust (act_wiz.c 2714-2754) -----------------------------------------
+# --- do_trust (act_wiz.c 2714-2752) -----------------------------------------
 
 
 def test_trust_reads_a_signed_level(discord, booted_world):
-    """act_wiz.c do_trust 2724-2737: is_number allows a sign, so "-1"
+    """act_wiz.c do_trust 2725-2741: is_number allows a sign, so "-1"
     reaches "Level must be 0 (reset) or 1 to 60." and "+5" is 5. The port
     used isdigit() and gave the syntax line for both."""
     imm = make_pc(name="Trustimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -202,11 +202,11 @@ def test_trust_reads_a_signed_level(discord, booted_world):
         _gone(imm, victim)
 
 
-# --- do_restore (act_wiz.c 2756-2841) ---------------------------------------
+# --- do_restore (act_wiz.c 2756-2840) ---------------------------------------
 
 
 def test_restore_sends_the_wiznet_line(discord, booted_world, monkeypatch):
-    """act_wiz.c do_restore 2836-2838: wiznet("$N restored %s") with the
+    """act_wiz.c do_restore 2835-2837: wiznet("$N restored %s") with the
     victim's name. The port passed a (format, name) tuple to wiznet, so a
     listener with WIZ_RESTORE on crashed the command."""
     imm = make_pc(name="Restoreimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -225,11 +225,11 @@ def test_restore_sends_the_wiznet_line(discord, booted_world, monkeypatch):
         _gone(imm, victim, listener)
 
 
-# --- do_slookup (act_wiz.c 3162-3202) ---------------------------------------
+# --- do_slookup (act_wiz.c 3162-3200) ---------------------------------------
 
 
 def test_slookup_prints_the_sn_number(discord, booted_world):
-    """act_wiz.c do_slookup 3176-3198: "Sn: %3d  Slot: %3d  Skill/spell:
+    """act_wiz.c do_slookup 3175-3197: "Sn: %3d  Slot: %3d  Skill/spell:
     '%s'" with the skill's number. The port printed the name in a 15-wide
     field."""
     imm = make_pc(name="Slookupimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -245,12 +245,12 @@ def test_slookup_prints_the_sn_number(discord, booted_world):
         _gone(imm)
 
 
-# --- do_set / do_rset (act_wiz.c 3204-3246, 3976-4043) ---------------------
+# --- do_set / do_rset (act_wiz.c 3204-3245, 3976-4041) ---------------------
 
 
 def test_set_room_runs_stock_rset(discord, booted_world):
-    """act_wiz.c do_set 3239-3243 runs do_rset for "room"; do_rset
-    (3976-4043) was missing, so "set room ..." raised AttributeError.
+    """act_wiz.c do_set 3238-3242 runs do_rset for "room"; do_rset
+    (3976-4041) was missing, so "set room ..." raised AttributeError.
     do_rset: the syntax lines; find_location and "No such location.";
     is_number and "Value must be numeric."; flags and sector by
     str_prefix, set with no message; anything else gives the syntax."""
@@ -280,7 +280,7 @@ def test_set_room_runs_stock_rset(discord, booted_world):
 
 
 def test_rset_refuses_a_private_room(discord, booted_world):
-    """act_wiz.c do_rset 4005-4010: not the owner, not in the room, the
+    """act_wiz.c do_rset 4004-4009: not the owner, not in the room, the
     room is private, and trust below IMPLEMENTOR: "That room is private
     right now."."""
     imm = make_pc(name="Rsetpriv", level=merc.MAX_LEVEL - 1, room_vnum=ROOM)
@@ -295,11 +295,11 @@ def test_rset_refuses_a_private_room(discord, booted_world):
         _gone(imm)
 
 
-# --- do_sset (act_wiz.c 3248-3322) ------------------------------------------
+# --- do_sset (act_wiz.c 3248-3321) ------------------------------------------
 
 
 def test_sset_reads_a_signed_value_and_says_nothing(discord, booted_world):
-    """act_wiz.c do_sset 3290-3320: is_number allows a sign, so "-1"
+    """act_wiz.c do_sset 3294-3320: is_number allows a sign, so "-1"
     reaches "Value range is 0 to 100.", and "+50" is 50. A value that is
     set returns with no message. The port used isdigit() ("Value must be
     numeric.") and said "Skill set."."""
@@ -316,7 +316,7 @@ def test_sset_reads_a_signed_value_and_says_nothing(discord, booted_world):
         _gone(imm, victim)
 
 
-# --- do_string (act_wiz.c 3700-3862) ----------------------------------------
+# --- do_string (act_wiz.c 3700-3860) ----------------------------------------
 
 
 def test_string_smashes_tildes(discord, booted_world):
@@ -352,7 +352,7 @@ def test_string_spec_sets_it_with_no_message(discord, booted_world):
 
 
 def test_string_ed_puts_the_new_description_first(discord, booted_world):
-    """act_wiz.c do_string 3846-3851: the new extra description goes at
+    """act_wiz.c do_string 3851-3852: the new extra description goes at
     the head of obj->extra_descr, so the newest one is found first. The
     port appended it."""
     imm = make_pc(name="Stringed", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -368,11 +368,11 @@ def test_string_ed_puts_the_new_description_first(discord, booted_world):
         _gone(imm, item)
 
 
-# --- do_oset (act_wiz.c 3864-3974) ------------------------------------------
+# --- do_oset (act_wiz.c 3864-3972) ------------------------------------------
 
 
 def test_oset_takes_any_value_with_atoi(discord, booted_world):
-    """act_wiz.c do_oset 3890-3897: value = atoi(arg3), which "need not be
+    """act_wiz.c do_oset 3894-3896: value = atoi(arg3), which "need not be
     numeric": "abc" is 0 and "-5" is -5, and the field is set with no
     message. The port used isdigit(): it printed the syntax and set -1."""
     imm = make_pc(name="Osetimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -396,7 +396,7 @@ def test_oset_takes_any_value_with_atoi(discord, booted_world):
 
 
 def test_oset_values_use_the_stock_numbers(discord, booted_world):
-    """act_wiz.c do_oset 3902-3930: value0..value4 take stock's numbers:
+    """act_wiz.c do_oset 3901-3929: value0..value4 take stock's numbers:
     a weapon's class (merc.h WEAPON_*), a potion's spell (an sn), a drink's
     liquid (a liq_table index). The port keeps those as names, and stored
     the raw number, which nothing reads."""
@@ -424,7 +424,7 @@ def test_oset_values_use_the_stock_numbers(discord, booted_world):
 
 
 def test_oset_extra_and_wear_set_the_flags(discord, booted_world):
-    """act_wiz.c do_oset 3932-3942: "extra" sets obj->extra_flags and
+    """act_wiz.c do_oset 3931-3941: "extra" sets obj->extra_flags and
     "wear" sets obj->wear_flags to the number. The port set attributes
     nothing reads; it keeps the flags as names in item.flags."""
     imm = make_pc(name="Osetflags", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -446,7 +446,7 @@ def test_oset_extra_and_wear_set_the_flags(discord, booted_world):
         _gone(imm, item)
 
 
-# --- do_ostat (act_wiz.c 1204-1522) -----------------------------------------
+# --- do_ostat (act_wiz.c 1204-1520) -----------------------------------------
 
 
 def test_ostat_finds_the_object_by_the_whole_argument(discord, booted_world):
@@ -466,7 +466,7 @@ def test_ostat_finds_the_object_by_the_whole_argument(discord, booted_world):
 
 
 def test_ostat_prints_the_stock_lines_for_a_weapon(discord, booted_world):
-    """act_wiz.c do_ostat 1225-1257, 1316-1374: item_name for the type;
+    """act_wiz.c do_ostat 1229-1264, 1331-1388: item_name for the type;
     wear_bit_name and extra_bit_name; "Wear_loc: %d"; "Values: %d %d %d %d
     %d"; the weapon type by name. The port printed its own flag names,
     no Wear_loc, a Python list for the values, and crashed adding a
@@ -501,7 +501,7 @@ def test_ostat_prints_the_stock_lines_for_a_weapon(discord, booted_world):
 
 
 def test_ostat_shows_where_a_contained_object_is(discord, booted_world):
-    """act_wiz.c do_ostat 1250-1257: obj->in_room, obj->in_obj and
+    """act_wiz.c do_ostat 1251-1258: obj->in_room, obj->in_obj and
     obj->carried_by are the object's own holders: an object in a carried
     bag is in no room and carried by no one. The port walked up to the
     bag's carrier and room, and wrote "(noone)" for no carrier."""
@@ -522,7 +522,7 @@ def test_ostat_shows_where_a_contained_object_is(discord, booted_world):
 
 
 def test_ostat_prints_a_potion_without_crashing(discord, booted_world):
-    """act_wiz.c do_ostat 1267-1302: "Level %d spells of:" and each of
+    """act_wiz.c do_ostat 1270-1305: "Level %d spells of:" and each of
     value[1..4] that is a skill. The port passed two arguments to send
     (TypeError), and its loop would have read value[0] too."""
     imm = make_pc(name="Ostatpotion", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -538,9 +538,9 @@ def test_ostat_prints_a_potion_without_crashing(discord, booted_world):
 
 
 def test_ostat_extra_descriptions_and_unknown_affect(discord, booted_world):
-    """act_wiz.c do_ostat 1385-1404: the object's own keywords, then the
+    """act_wiz.c do_ostat 1410-1431: the object's own keywords, then the
     index's, each list with a space between keywords and none after the
-    last, then "'\\n\\r". 1406-1478: the object's own affects (with the
+    last, then "'\\n\\r". 1433-1518: the object's own affects (with the
     duration; an unknown kind prints "Unknown bit %d: %d"), then the
     index's affects when the object is not enchanted. The port put a space
     after every keyword and listed the object's list twice, printed the
@@ -575,11 +575,11 @@ def test_ostat_extra_descriptions_and_unknown_affect(discord, booted_world):
         _gone(imm, item)
 
 
-# --- do_rstat (act_wiz.c 1101-1202) -----------------------------------------
+# --- do_rstat (act_wiz.c 1101-1200) -----------------------------------------
 
 
 def test_rstat_lists_first_names_and_only_objects(discord, booted_world):
-    """act_wiz.c do_rstat 1158-1175: " " and one_argument(name) for each
+    """act_wiz.c do_rstat 1159-1177: " " and one_argument(name) for each
     visible character (the first word, lowercased), then " " and the first
     word of each object's name. The port printed a mob's short description
     and a player's whole name, and listed the characters again under
@@ -599,7 +599,7 @@ def test_rstat_lists_first_names_and_only_objects(discord, booted_world):
 
 
 def test_rstat_keywords_and_text_lines(discord, booted_world):
-    """act_wiz.c do_rstat 1144-1155: the keywords with a space between
+    """act_wiz.c do_rstat 1145-1157: the keywords with a space between
     them and none after the last. The area text ends in a newline in a
     stock area file, so the next line starts on its own line; the JSON
     areas lost it (wave-4 backlog item 8), so it is added back when
@@ -618,11 +618,11 @@ def test_rstat_keywords_and_text_lines(discord, booted_world):
         _gone(imm)
 
 
-# --- do_ofind (act_wiz.c 1816-1864) -----------------------------------------
+# --- do_ofind (act_wiz.c 1816-1863) -----------------------------------------
 
 
 def test_ofind_walks_the_vnums_and_prints_the_stock_line(discord, booted_world):
-    """act_wiz.c do_ofind 1846-1856: the loop runs vnum 0 upward, and each
+    """act_wiz.c do_ofind 1844-1855: the loop runs vnum 0 upward, and each
     match prints "[%5d] %s". The port walked the templates in area load
     order and added "(name)"."""
     imm = make_pc(name="Ofindimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
@@ -640,11 +640,11 @@ def test_ofind_walks_the_vnums_and_prints_the_stock_line(discord, booted_world):
         _gone(imm)
 
 
-# --- do_owhere (act_wiz.c 1866-1925) ----------------------------------------
+# --- do_owhere (act_wiz.c 1866-1924) ----------------------------------------
 
 
 def test_owhere_walks_newest_first_and_hides_an_unseen_carrier(discord, booted_world):
-    """act_wiz.c do_owhere 1883-1913: the walk is over object_list, newest
+    """act_wiz.c do_owhere 1887-1915: the walk is over object_list, newest
     first; "%3d) %s is carried by %s [Room %d]" (no vnum); and when the
     carrier cannot be seen, in_obj->in_room is NULL for a carried object,
     so it "is somewhere". The port walked oldest first, added the vnum,
@@ -673,7 +673,7 @@ def test_owhere_walks_newest_first_and_hides_an_unseen_carrier(discord, booted_w
 
 def test_prefix_works_for_a_mob(discord, booted_world):
     """recycle.c new_char 320 gives every character, a mob too, an empty
-    prefix, so act_wiz.c do_prefix (4353-4377) runs for a mob (a switched
+    prefix, so act_wiz.c do_prefix (4349-4378) runs for a mob (a switched
     immortal's body, or one forced). The port's Npc has no prefix:
     AttributeError."""
     mob = spawn_mob(CITYGUARD, _room(ROOM))
