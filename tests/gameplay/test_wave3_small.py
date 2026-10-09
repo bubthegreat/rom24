@@ -277,6 +277,56 @@ def test_do_prompt_suffix_space_rule(discord, booted_world):
     assert pc.prompt == "<%h>%C", repr(pc.prompt)  # unchanged: already ends in %C (case-insensitive)
 
 
+def test_command_source_resolves_the_real_command_file(
+    command, command_source, booted_world, monkeypatch
+):
+    """Fix round 2, item D (found by Task 5): tests/conftest.py's
+    command_source called inspect.getsourcefile on a command's do_fun.
+    That function is api._command_shim's ctx-shim closure, so it always
+    resolves to src/rom24/api.py -- never the command's real file. The
+    5 `"Known broken" not in command_source(name)` checks in
+    tests/test_info_cmds.py could never fail. Fixed by pulling the real
+    function back out of the shim's closure cell first (same technique
+    tools/stock_audit/function_inventory.py uses for this exact shim)."""
+    import inspect
+    import os
+    import tempfile
+
+    src = command_source("time")
+    assert "def do_time" in src, "must be do_time.py's own source, not api.py's"
+    assert "Known broken" not in src  # sanity: the real check, unmutated
+
+    # Prove the check can actually fail: splice the marker into the
+    # resolved file's content, in a scratch copy (tempfile, never the
+    # tracked do_time.py) that monkeypatched inspect.getsourcefile
+    # redirects to for THIS ONE path.
+    fn = command("time")
+    real_fn = fn.__closure__[fn.__code__.co_freevars.index("func")].cell_contents
+    real_path = inspect.getsourcefile(real_fn)
+    with open(real_path) as f:
+        real_text = f.read()
+
+    with tempfile.NamedTemporaryFile(
+        mode="w", suffix="_do_time_mutated.py", delete=False
+    ) as tmp:
+        tmp.write(real_text + "\n# Known broken: marker spliced in for this RED proof\n")
+        mutated_path = tmp.name
+
+    real_getsourcefile = inspect.getsourcefile
+
+    def _redirect(obj):
+        path = real_getsourcefile(obj)
+        return mutated_path if path == real_path else path
+
+    monkeypatch.setattr(inspect, "getsourcefile", _redirect)
+    try:
+        assert "Known broken" in command_source("time"), (
+            "the fixture must reflect the real file's content, not a cached/wrong one"
+        )
+    finally:
+        os.remove(mutated_path)
+
+
 def test_char_update_quits_only_the_oldest_idle_character(discord, booted_world):
     """update.c char_update: `if (ch->timer > 30) ch_quit = ch;` inside a
     for-loop over char_list (newest-first), with no break -- the LAST

@@ -22,12 +22,27 @@ def command(booted_world):
 
 @pytest.fixture
 def command_source(booted_world):
-    """Return the full source file text of a command (for marker regression checks)."""
+    """Return the full source file text of a command (for marker regression checks).
+
+    A command's do_fun is api._command_shim's ctx-shim closure: `inspect.
+    getsourcefile` on it always resolves to api.py, where the shim itself
+    is defined, never the command's real file in src/packs/core/commands.
+    The shim closes over the real function (its one freevar, "func");
+    pull that back out through the closure cell and resolve the real
+    file from THAT instead -- the same technique
+    tools/stock_audit/function_inventory.py uses for this exact shim.
+    """
     import inspect
     from rom24 import interp
 
+    def _unwrap(fn):
+        freevars = fn.__code__.co_freevars
+        if fn.__closure__ and "func" in freevars:
+            return fn.__closure__[freevars.index("func")].cell_contents
+        return fn
+
     def _get(name):
-        fn = interp.cmd_table[name].do_fun
+        fn = _unwrap(interp.cmd_table[name].do_fun)
         with open(inspect.getsourcefile(fn)) as fp:
             return fp.read()
 
