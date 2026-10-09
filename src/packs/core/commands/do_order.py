@@ -43,7 +43,7 @@ def do_order(ctx):
         if (
             not victim.is_affected(merc.AFF_CHARM)
             or victim.master != ch.instance_id
-            # Stock act_comm.c do_order (1662-1663) compares the raw trust
+            # Stock act_comm.c do_order (1660-1661) compares the raw trust
             # fields (victim->trust >= ch->trust), not get_trust.
             or (state_checks.IS_IMMORTAL(victim) and victim._trust >= ch._trust)
         ):

@@ -51,7 +51,7 @@ def do_close(ctx):
         handler_game.act("You close $p.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n closes $p.", ch, obj, None, merc.TO_ROOM)
         return
-    # Stock act_move.c do_close (467) calls find_door once.
+    # Stock act_move.c do_close (476) calls find_door once.
     door = handler_room.find_door(ch, arg)
     if door >= 0:
         # 'close door'

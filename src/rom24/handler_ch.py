@@ -90,7 +90,7 @@ def move_char(ch, door, follow):
             return
         state_checks.WAIT_STATE(ch, 1)
         ch.move -= move
-    # Stock act_move.c move_char (191-200): every character without
+    # Stock act_move.c move_char (192-200): every character without
     # AFF_SNEAK and below invis level LEVEL_HERO is seen leaving and
     # arriving, mobs included.
     if not ch.is_affected(merc.AFF_SNEAK) and ch.invis_level < merc.LEVEL_HERO:

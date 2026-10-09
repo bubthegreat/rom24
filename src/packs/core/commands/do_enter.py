@@ -53,7 +53,7 @@ def do_enter(ctx):
         ):
             location = handler_room.get_random_room(ch)
         else:
-            # Stock act_enter.c do_enter (115-116): get_room_index(value[3]),
+            # Stock act_enter.c do_enter (111): get_room_index(value[3]),
             # a room vnum (NULL when no such room). spell_portal and
             # spell_nexus store the vnum too.
             room_ids = instance.instances_by_room.get(portal.value[3])

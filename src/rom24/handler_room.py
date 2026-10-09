@@ -404,7 +404,7 @@ def find_door(ch, arg):
     elif arg == "d" or arg == "down":
         door = 5
     else:
-        # Stock act_move.c find_door (306-313): doors 0 through 5, and
+        # Stock act_move.c find_door (300-305): doors 0 through 5, and
         # is_name(arg, pexit->keyword), a prefix of a keyword word.
         for door in range(0, 6):
             pexit = ch.in_room.exit[door]
