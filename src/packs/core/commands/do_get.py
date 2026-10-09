@@ -46,9 +46,13 @@ def do_get(ctx):
             handler_item.get_item(ch, item, None)
         else:
             # 'get all' or 'get all.obj'
+            # Stock act_obj.c do_get 235: `is_name(&arg1[4], obj->name)`, a
+            # word-prefix match (is_name of "" is FALSE), not a substring.
             for item_id in ch.in_room.items:
                 item = instance.items[item_id]
-                if (len(arg1) == 3 or arg1[4:] in item.name) and ch.can_see_item(item):
+                if (
+                    len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)
+                ) and ch.can_see_item(item):
                     found = True
                     handler_item.get_item(ch, item, None)
             if not found:
@@ -100,7 +104,10 @@ def do_get(ctx):
             found = False
             for item_id in container.inventory[:]:
                 item = instance.items[item_id]
-                if (len(arg1) == 3 or arg1[4:] in item.name) and ch.can_see_item(item):
+                # Stock act_obj.c do_get 313: is_name, as above.
+                if (
+                    len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)
+                ) and ch.can_see_item(item):
                     found = True
                     if container.vnum == merc.OBJ_VNUM_PIT and not ch.is_immortal():
                         ch.send("Don't be so greedy!\n")

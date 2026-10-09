@@ -22,7 +22,9 @@ def do_put(ctx):
     if not arg1 or not arg2:
         ch.send("Put what in what?\n")
         return
-    if arg2.startswith("all") or "all" == arg2:
+    # Stock act_obj.c do_put 364: `!str_cmp(arg2,"all") ||
+    # !str_prefix("all.",arg2)`. A container named "allsorts" is a name.
+    if arg2 == "all" or arg2.startswith("all."):
         ch.send("You can't do that.\n")
         return
     container = ch.get_item_here(arg2)
@@ -74,7 +76,8 @@ def do_put(ctx):
         for item_id in ch.inventory[:]:
             item = instance.items[item_id]
             if (
-                (len(arg1) == 3 or arg1[4:] in item.name)
+                # Stock act_obj.c do_put 451: is_name, not a substring.
+                (len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name))
                 and ch.can_see_item(item)
                 and state_checks.WEIGHT_MULT(item) == 100
                 and not item.equipped_to

@@ -155,7 +155,10 @@ def IS_WEAPON_STAT(item, stat):
 
 
 def WEIGHT_MULT(item):
-    return item.value[4] if item.item_type is merc.ITEM_CONTAINER else 100
+    # merc.h WEIGHT_MULT: a container's value[4], else 100. Compare the type
+    # with ==: a type string read from an area file is not the same object
+    # as merc.ITEM_CONTAINER, so `is` made every container 100.
+    return item.value[4] if item.item_type == merc.ITEM_CONTAINER else 100
 
 
 def check_blind(ch):

@@ -20,11 +20,12 @@ def do_drop(ctx):
     if not arg:
         ch.send("Drop what?\n")
         return
-    if arg.isdigit():
+    # Stock act_obj.c do_drop 504-509: is_number (an optional sign) and atoi.
+    if game_utils.is_number(arg):
         # 'drop NNNN coins'
         gold = 0
         silver = 0
-        amount = int(arg)
+        amount = game_utils.atoi(arg)
         argument, arg = game_utils.read_word(argument)
         if amount <= 0 or (
             arg != "coins" and arg != "coin" and arg != "gold" and arg != "silver"
@@ -61,11 +62,13 @@ def do_drop(ctx):
                 silver += item.value[0]
                 gold += item.value[1]
                 item.extract()
-        object_creator.create_money(gold, silver).to_room(ch.in_room)
+        # Stock act_obj.c do_drop 578: obj_to_room(create_money(...)).
+        ch.in_room.put(object_creator.create_money(gold, silver))
         handler_game.act("$n drops some coins.", ch, None, None, merc.TO_ROOM)
         ch.send("OK.\n")
         return
-    if not arg.startswith("all"):
+    # Stock act_obj.c do_drop 584: only "all" or "all.<x>" is the all form.
+    if arg != "all" and not arg.startswith("all."):
         # 'drop obj'
         item = ch.get_item_carry(arg, ch)
         if not item:
@@ -88,7 +91,8 @@ def do_drop(ctx):
         for item_id in ch.inventory[:]:
             item = instance.items[item_id]
             if (
-                (len(arg) == 3 or arg[4:] in item.name)
+                # Stock act_obj.c do_drop 618: is_name, not a substring.
+                (len(arg) == 3 or game_utils.is_name(arg[4:], item.name))
                 and ch.can_see_item(item)
                 and not item.equipped_to
                 and ch.can_drop_item(item)

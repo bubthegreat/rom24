@@ -718,23 +718,28 @@ def get_item(ch, item, this_container):
             "$d: you can't carry that many items.", ch, None, item.name, merc.TO_CHAR
         )
         return
+    # Stock act_obj.c get_obj 109-115: `(!obj->in_obj ||
+    # obj->in_obj->carried_by != ch) && get_carry_weight(ch) +
+    # get_obj_weight(obj) > can_carry_w(ch)`, before can_loot. An object on
+    # the floor has no in_obj, so its weight counts; only an object in a
+    # container the character carries (directly) is already carried.
+    in_obj = item.in_item
+    if (in_obj is None or in_obj._environment != ch.instance_id) and (
+        state_checks.get_carry_weight(ch) + item.get_weight() > ch.can_carry_w()
+    ):
+        handler_game.act(
+            "$d: you can't carry that much weight.",
+            ch,
+            None,
+            item.name,
+            merc.TO_CHAR,
+        )
+        return
     if not ch.can_loot(item):
         handler_game.act(
             "Corpse looting is not permitted.", ch, None, None, merc.TO_CHAR
         )
         return
-    if item.in_living:
-        if (not item.in_item or (item.in_living.instance_id != ch.instance_id)) and (
-            state_checks.get_carry_weight(ch) + item.get_weight() > ch.can_carry_w()
-        ):
-            handler_game.act(
-                "$d: you can't carry that much weight.",
-                ch,
-                None,
-                item.name,
-                merc.TO_CHAR,
-            )
-            return
 
     # Make sure nobody is using the item before we allow someone to get it.
     if item.in_room:
@@ -750,10 +755,12 @@ def get_item(ch, item, this_container):
         if this_container.vnum == merc.OBJ_VNUM_PIT and ch.trust < item.level:
             ch.send("You are not powerful enough to use it.\n")
             return
+        # Stock act_obj.c get_obj 144-150: the pit (which cannot be taken)
+        # gave the object its timer unless it already had one (HAD_TIMER).
         elif (
             this_container.vnum == merc.OBJ_VNUM_PIT
-            and item.flags.take
-            and item.flags.had_timer
+            and not this_container.flags.take
+            and not item.flags.had_timer
         ):
             item.timer = 0
         handler_game.act("You get $p from $P.", ch, item, this_container, merc.TO_CHAR)

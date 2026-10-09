@@ -72,13 +72,14 @@ class Grouping:
             return True
         if not item.owner or item.owner is None:
             return True
+        # Stock act_obj.c can_loot 68-77: str_cmp, which ignores case.
         owner = None
         for wch in instance.characters.values():
-            if wch.name == item.owner:
+            if wch.name.lower() == item.owner.lower():
                 owner = wch
         if owner is None:
             return True
-        if ch.name == owner.name:
+        if ch.name.lower() == owner.name.lower():
             return True
         if not owner.is_npc() and owner.act.is_set(merc.PLR_CANLOOT):
             return True

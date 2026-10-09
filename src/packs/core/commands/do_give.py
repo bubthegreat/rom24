@@ -19,9 +19,10 @@ def do_give(ctx):
     if not arg1 or not arg2:
         ch.send("Give what to whom?\n")
         return
-    if arg1.isdigit():
+    # Stock act_obj.c do_give 670-676: is_number (an optional sign) and atoi.
+    if game_utils.is_number(arg1):
         # 'give NNNN coins victim'
-        amount = int(arg1)
+        amount = game_utils.atoi(arg1)
         if amount <= 0 or (
             arg2 != "coins" and arg2 != "coin" and arg2 != "gold" and arg2 != "silver"
         ):
