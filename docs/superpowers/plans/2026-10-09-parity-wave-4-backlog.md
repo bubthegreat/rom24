@@ -16,6 +16,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The stock world shows it: `src/areas/midgaard/progs.py:27-30` registers `@on_death(mob=3000)` on the Midgaard wizard, which acts "$n whispers, 'The magic... fades...' as $e falls." Stock never prints that line.
    - Decide: keep the prog on a stock mob, move it to a port-only mob, or drop it. The hook itself only matters while some prog uses it.
    - Size: a few lines in progs.py (and its area test), or none.
+   - Task 10 (act_obj.c `do_give`) found the same feature's give hook: after an object is given to a mob, do_give.py calls `prog_triggers.fire_give`. Stock `do_give` (act_obj.c 653-820) has no hook. The only give prog is the wizard's (`progs.py:21-24`, "Ah, a gift! You have my thanks."), and the wizard is a shopkeeper, so do_give refuses him first ("Sorry, you'll have to sell that."). Today it never fires. Decide it with the death prog.
 
 6. **A bare "look <container>" shows what is inside** (Task 9, act_info.c `do_look`; numbered by arrival).
    - Stock `do_look` (act_info.c 1111-1198) checks for a character, then walks the carried and room objects for an extra description or a name match, and prints that text or the object's long description. Only "look in <x>" (1056-1109) lists contents.
@@ -28,6 +29,11 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - It is opt-in and immortal-only, so with it off every output is stock. Task 9 kept it, and moved the holylight room tag back to stock's " [Room %d]" (the omni tag is printed after it).
    - Decide: keep it as a port tool (and list it in the Global Constraints), or remove it.
    - Size: a few lines in each of 6 files, plus do_omni.py.
+10. **"remove all" takes off everything** (Task 10, act_obj.c `do_remove`; numbered by arrival).
+   - Stock `do_remove` (act_obj.c 1713-1734) has no all form. "remove all" looks for a worn object named "all" (`get_obj_wear`), and without one it prints "You do not have that item.".
+   - The port's do_remove.py removes every worn object for "remove all" (each through `unequip`, so a NOREMOVE object still says "You can't remove $p."). It came from the original 2014 port (commit 5e08e84, "Added do_remove all"). It is not one of the Global Constraints, so it is a divergence, but it was a deliberate addition.
+   - Decide: keep it, or delete the branch for stock behavior.
+   - Size: delete 5 lines in do_remove.py, plus a test.
 
 ## Found by the magic.c Part 1 audit (Task 7)
 
@@ -50,6 +56,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - `state_checks.IS_WEAPON_STAT` still reads `value[4]`. Task 8 moved spell_poison to `item.flags` (9a8af67). The one reader left is `do_envenom.py:74` (`WEAPON_POISON`), so a weapon can be envenomed twice. That command belongs to the act_obj.c audit (Task 10); if Task 10 has not fixed it, it is open here.
    - Fix: make `IS_WEAPON_STAT` read `item.flags` (map the bit to its flag name), or keep `value[4]` in step inside `Items.affect_add` / `affect_remove`. Check that pfile save and load keep one answer.
    - Size: about 15 lines plus a test (envenom twice; a flaming affect blocks envenom).
+   - Task 10 moved do_envenom to `item.flags.poison` (commit 53b55f6; test `test_envenom_refuses_a_weapon_poisoned_by_an_affect`). No caller of `state_checks.IS_WEAPON_STAT` is left, so nothing reads the stale bits today. Keeping one copy of the flags is still open.
 
 ## Found by the act_info.c audit (Task 9)
 
