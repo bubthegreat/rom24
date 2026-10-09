@@ -95,7 +95,10 @@ def do_train(ctx):
             ch.send(" dex")
         if ch.perm_stat[merc.STAT_CON] < ch.get_max_train(merc.STAT_CON):
             ch.send(" con")
-        ch.send(" hp mana")
+        # Stock act_move.c do_train (1542-1557): strcat(buf, ".\n\r"). The
+        # buffer always ends in "mana", so stock's "nothing left to train"
+        # branch never runs.
+        ch.send(" hp mana.\n")
         return
     if ch.perm_stat[stat] >= ch.get_max_train(stat):
         handler_game.act(

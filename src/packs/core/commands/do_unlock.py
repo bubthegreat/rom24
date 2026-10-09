@@ -73,10 +73,12 @@ def do_unlock(ctx):
         if not pexit.exit_info.is_set(merc.EX_CLOSED):
             ch.send("It's not closed.\n")
             return
-        if pexit.key < 0:
+        # An exit built with no key has None; stock's is a number.
+        key = -1 if pexit.key is None else pexit.key
+        if key < 0:
             ch.send("It can't be unlocked.\n")
             return
-        if not ch.has_key(pexit.key):
+        if not ch.has_key(key):
             ch.send("You lack the key.\n")
             return
         if not pexit.exit_info.is_set(merc.EX_LOCKED):

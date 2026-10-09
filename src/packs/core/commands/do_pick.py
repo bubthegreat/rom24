@@ -105,7 +105,9 @@ def do_pick(ctx):
         if not pexit.exit_info.is_set(merc.EX_CLOSED) and not ch.is_immortal():
             ch.send("It's not closed.\n")
             return
-        if pexit.key < 0 and not ch.is_immortal():
+        # An exit built with no key has None; stock's is a number.
+        key = -1 if pexit.key is None else pexit.key
+        if key < 0 and not ch.is_immortal():
             ch.send("It can't be picked.\n")
             return
         if not pexit.exit_info.is_set(merc.EX_LOCKED):

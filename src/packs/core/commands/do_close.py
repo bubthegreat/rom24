@@ -51,8 +51,9 @@ def do_close(ctx):
         handler_game.act("You close $p.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n closes $p.", ch, obj, None, merc.TO_ROOM)
         return
+    # Stock act_move.c do_close (467) calls find_door once.
     door = handler_room.find_door(ch, arg)
-    if handler_room.find_door(ch, arg) >= 0:
+    if door >= 0:
         # 'close door'
         pexit = ch.in_room.exit[door]
         if pexit.exit_info.is_set(merc.EX_CLOSED):
@@ -63,8 +64,9 @@ def do_close(ctx):
         ch.send("Ok.\n")
 
         # close the other side
-        to_room = instance.rooms[pexit.to_room]
-        pexit_rev = to_room.exit[merc.rev_dir[door]] if pexit.to_room else None
+        # Stock: the other side only when pexit->u1.to_room is not NULL.
+        to_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
+        pexit_rev = to_room.exit[merc.rev_dir[door]] if to_room else None
         if to_room and pexit_rev and pexit_rev.to_room == ch.in_room.instance_id:
             pexit_rev.exit_info.set_bit(merc.EX_CLOSED)
             for rch_id in to_room.people[:]:

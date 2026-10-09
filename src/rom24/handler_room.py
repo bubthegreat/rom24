@@ -404,13 +404,15 @@ def find_door(ch, arg):
     elif arg == "d" or arg == "down":
         door = 5
     else:
-        for door in range(0, 5):
+        # Stock act_move.c find_door (306-313): doors 0 through 5, and
+        # is_name(arg, pexit->keyword), a prefix of a keyword word.
+        for door in range(0, 6):
             pexit = ch.in_room.exit[door]
             if (
                 pexit
                 and pexit.exit_info.is_set(merc.EX_ISDOOR)
                 and pexit.keyword
-                and arg in pexit.keyword
+                and game_utils.is_name(arg, pexit.keyword)
             ):
                 return door
         handler_game.act("I see no $T here.", ch, None, arg, merc.TO_CHAR)

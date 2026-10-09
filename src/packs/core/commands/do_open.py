@@ -70,8 +70,9 @@ def do_open(ctx):
         ch.send("Ok.\n")
 
         # open the other side
-        to_room = instance.rooms[pexit.to_room]
-        pexit_rev = to_room.exit[merc.rev_dir[door]] if pexit.to_room else None
+        # Stock: the other side only when pexit->u1.to_room is not NULL.
+        to_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
+        pexit_rev = to_room.exit[merc.rev_dir[door]] if to_room else None
         if to_room and pexit_rev and pexit_rev.to_room == ch.in_room.instance_id:
             pexit_rev.exit_info.rem_bit(merc.EX_CLOSED)
             for rch_id in to_room.people[:]:

@@ -90,15 +90,14 @@ def move_char(ch, door, follow):
             return
         state_checks.WAIT_STATE(ch, 1)
         ch.move -= move
-    if not ch.is_affected(merc.AFF_SNEAK) and (
-        not ch.is_npc() and ch.invis_level < merc.LEVEL_HERO
-    ):
+    # Stock act_move.c move_char (191-200): every character without
+    # AFF_SNEAK and below invis level LEVEL_HERO is seen leaving and
+    # arriving, mobs included.
+    if not ch.is_affected(merc.AFF_SNEAK) and ch.invis_level < merc.LEVEL_HERO:
         handler_game.act("$n leaves $T.", ch, None, merc.dir_name[door], merc.TO_ROOM)
     ch.in_room.get(ch)
     to_room.put(ch)
-    if not ch.is_affected(merc.AFF_SNEAK) and (
-        not ch.is_npc() and ch.invis_level < merc.LEVEL_HERO
-    ):
+    if not ch.is_affected(merc.AFF_SNEAK) and ch.invis_level < merc.LEVEL_HERO:
         handler_game.act("$n has arrived.", ch, None, None, merc.TO_ROOM)
     # Fire entry/greet progs for the room the character just entered.
     from rom24 import prog_triggers
@@ -113,7 +112,9 @@ def move_char(ch, door, follow):
         return
 
     for fch_id in in_room.people[:]:
-        fch = instance.characters[fch_id]
+        fch = instance.characters.get(fch_id)
+        if fch is None:
+            continue  # extracted while an earlier follower moved
         if (
             fch.master == ch.instance_id
             and fch.is_affected(merc.AFF_CHARM)

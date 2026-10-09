@@ -288,8 +288,9 @@ class Exit:
                 logger.error("Exit(): bad to_room_vnum %d.", self.to_room_vnum)
             else:
                 self.to_room = None
-            if self.key is not None and self.key <= 0:
-                self.key = None
+            # The key stays as the area file has it (stock db.c load_rooms:
+            # pexit->key = fread_number). act_move.c tells -1 ("It can't be
+            # locked.") from 0 (has_key(ch, 0) fails: "You lack the key.").
         if kwargs:
             import copy
 
