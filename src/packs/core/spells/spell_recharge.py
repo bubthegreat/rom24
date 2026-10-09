@@ -6,6 +6,21 @@ from rom24 import handler_game
 from rom24 import merc
 
 
+def _stock_sn(spell):
+    """The stock sn (skill_table index) of a wand's or staff's spell.
+
+    Stock value[3] holds the sn (db2.c load_objects: skill_lookup, -1 when
+    unknown). The port holds the spell's name. skill_table is in stock
+    order (const.sort_skill_table), so a name's index is its stock sn.
+    """
+    if isinstance(spell, int):
+        return spell
+    try:
+        return list(const.skill_table).index(spell)
+    except ValueError:
+        return -1
+
+
 @api.spell(
     "recharge",
     skill_level={"mage": 9, "cleric": 53, "thief": 53, "warrior": 53},
@@ -30,7 +45,10 @@ def spell_recharge(ctx):
         ch.send("That item does not carry charges.\n")
         return
 
-    if obj.value[3] >= game_utils.c_div(3 * level, 2):
+    # Stock magic.c spell_recharge (3984, 3998) compares and subtracts
+    # value[3], the spell's sn.
+    spell_sn = _stock_sn(obj.value[3])
+    if spell_sn >= game_utils.c_div(3 * level, 2):
         ch.send("Your skills are not great enough for that.\n")
         return
     if obj.value[1] == 0:
@@ -39,7 +57,7 @@ def spell_recharge(ctx):
 
     chance = 40 + 2 * level
 
-    chance -= obj.value[3]  # harder to do high-level spells */
+    chance -= spell_sn  # harder to do high-level spells */
     chance -= (obj.value[1] - obj.value[2]) * (obj.value[1] - obj.value[2])
 
     chance = max(game_utils.c_div(level, 2), chance)

@@ -188,10 +188,17 @@ def obj_cast_spell(sn, level, ch, victim, obj):
     vo = None
     if not sn:
         return
-    if sn not in const.skill_table or not const.skill_table[sn].spell_fun:
+    # Stock magic.c obj_cast_spell (590-594) refuses only `spell_fun == 0`
+    # (SPELL_FUN_NULL, stock's "reserved"). A skill's spell_fun is
+    # spell_null, which the port stores as None: it runs below and prints
+    # "That's not a spell!" (magic.c spell_null 3718-3722).
+    if sn not in const.skill_table or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL:
         print("BUG: Obj_cast_spell: bad sn %s." % sn)
         return
     skill = const.skill_table[sn]
+    from rom24 import magic
+
+    spell_fun = skill.spell_fun or magic.spell_null
     if skill.target == merc.TAR_IGNORE:
         vo = None
     elif skill.target == merc.TAR_CHAR_OFFENSIVE:
@@ -249,7 +256,7 @@ def obj_cast_spell(sn, level, ch, victim, obj):
     # do_cast fills, so a scroll or wand never sees the last cast's argument.
     global target_name
     target_name = ""
-    skill.spell_fun(sn, level, ch, vo, target)
+    spell_fun(sn, level, ch, vo, target)
     if (
         (
             skill.target == merc.TAR_CHAR_OFFENSIVE

@@ -4,7 +4,6 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import handler_magic
 from rom24 import merc
-from rom24 import state_checks
 
 
 @api.spell(
@@ -41,13 +40,17 @@ def spell_poison(ctx):
             )
             return
         if obj.item_type == merc.ITEM_WEAPON:
+            # Stock magic.c spell_poison (3810-3826) tests IS_WEAPON_STAT, the
+            # value[4] bits that affect_to_obj keeps current. The port keeps
+            # the live weapon flags in obj.flags (Items.affect_add sets them);
+            # its value[4] holds only the area file's bits.
             if (
-                state_checks.IS_WEAPON_STAT(obj, merc.WEAPON_FLAMING)
-                or state_checks.IS_WEAPON_STAT(obj, merc.WEAPON_FROST)
-                or state_checks.IS_WEAPON_STAT(obj, merc.WEAPON_VAMPIRIC)
-                or state_checks.IS_WEAPON_STAT(obj, merc.WEAPON_SHARP)
-                or state_checks.IS_WEAPON_STAT(obj, merc.WEAPON_VORPAL)
-                or state_checks.IS_WEAPON_STAT(obj, merc.WEAPON_SHOCKING)
+                obj.flags.flaming
+                or obj.flags.frost
+                or obj.flags.vampiric
+                or obj.flags.sharp
+                or obj.flags.vorpal
+                or obj.flags.shocking
                 or obj.flags.bless
                 or obj.flags.burn_proof
             ):
@@ -55,7 +58,7 @@ def spell_poison(ctx):
                     "You can't seem to envenom $p.", ch, obj, None, merc.TO_CHAR
                 )
                 return
-            if state_checks.IS_WEAPON_STAT(obj, merc.WEAPON_POISON):
+            if obj.flags.poison:
                 handler_game.act(
                     "$p is already envenomed.", ch, obj, None, merc.TO_CHAR
                 )
