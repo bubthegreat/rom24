@@ -11,6 +11,7 @@ from helpers import make_pc, spawn_item, spawn_mob, run
 from rom24 import (
     const,
     fight,
+    game_utils,
     handler_game,
     handler_magic,
     handler_pc,
@@ -99,9 +100,16 @@ def test_quaffed_potion_stores_spell_name(booted_world, discord):
     assert discord.drain() == []
 
 
-def test_recited_scroll_stores_spell_name(booted_world, discord):
+def test_recited_scroll_stores_spell_name(booted_world, discord, monkeypatch):
     pc = _sober_cleric("Reciter")
-    pc.learned["scrolls"] = 100  # the recite roll cannot fail
+    pc.learned["scrolls"] = 100
+    # Stock do_recite fails when number_percent() >= 20 + skill * 4/5, so at
+    # 100% a roll of 100 still fails. Pin the roll: the session RNG state
+    # here depends on test order.
+    real = game_utils.number_range
+    monkeypatch.setattr(
+        game_utils, "number_range", lambda a, b: 1 if (a, b) == (1, 100) else real(a, b)
+    )
     spawn_item(SCROLL_DETECT_EVIL, pc)
 
     run(pc, "recite scroll")

@@ -137,15 +137,16 @@ def test_damage_over_1200_with_spell_dt_does_not_raise():
     assert result is not None  # did not raise
 
 
-def test_obj_cast_spell_unknown_sn_logs_not_raises(capsys):
-    """An item that names an unknown spell must log, not crash with %d on a
-    name string."""
+def test_obj_cast_spell_unknown_sn_is_silent_not_raises(capsys):
+    """An item that names an unknown spell must not crash with %d on a name
+    string. Stock loads an unknown spell as skill_lookup's -1, and
+    obj_cast_spell returns silently at `sn <= 0` (magic.c 587-588)."""
     pc = make_pc(name="Badscroll", level=10)
 
     handler_magic.obj_cast_spell("not a real spell", 10, pc, pc, None)
 
     out = capsys.readouterr().out
-    assert "bad sn" in out
+    assert "bad sn" not in out
 
 
 def test_spec_cast_adept_can_cast_armor_with_pinned_randomness(booted_world, monkeypatch):
