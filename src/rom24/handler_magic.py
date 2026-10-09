@@ -9,6 +9,7 @@ from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import game_utils
 from rom24 import instance
+from rom24 import const
 
 # Magic functions
 def say_spell(ch, spell):
@@ -67,9 +68,17 @@ def say_spell(ch, spell):
     buf = "$n utters the words, '%s'." % incantation
     buf2 = "$n utters the words, '%s'." % spell.name
 
+    # Stock magic.c say_spell: act((!IS_NPC(rch) && ch->class==rch->class)
+    # ? buf : buf2, ...). buf there holds the real spell name, buf2 the
+    # disguised incantation (the port's buf/buf2 are the same strings but
+    # swapped names). An NPC's class field is never set, so it reads as 0
+    # (mage); match that for an NPC caster or listener (e.g. a switched mob).
+    mage = const.guild_table["mage"]
+    ch_class = mage if ch.is_npc() else ch.guild
     for rch_id in ch.in_room.people[:]:
         rch = instance.characters[rch_id]
-        send = buf2 if ch.guild == rch.guild else buf
+        rch_class = mage if rch.is_npc() else rch.guild
+        send = buf2 if (not rch.is_npc() and ch_class == rch_class) else buf
         handler_game.act(send, ch, None, rch, merc.TO_VICT)
 
 
