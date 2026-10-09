@@ -17,10 +17,11 @@ def do_slookup(ctx):
     if not arg:
         ch.send("Lookup which skill or spell?\n")
         return
+    # Stock prints each skill's sn: its index in skill_table (const.c order).
     if arg == "all":
-        for sn, skill in const.skill_table.items():
+        for sn, skill in enumerate(const.skill_table.values()):
             ch.send(
-                "Sn: %15s  Slot: %3d  Skill/spell: '%s'\n"
+                "Sn: %3d  Slot: %3d  Skill/spell: '%s'\n"
                 % (sn, skill.slot, skill.name)
             )
     else:
@@ -28,10 +29,10 @@ def do_slookup(ctx):
         if not skill:
             ch.send("No such skill or spell.\n")
             return
-
+        sn = list(const.skill_table.values()).index(skill)
         ch.send(
-            "Sn: %15s  Slot: %3d  Skill/spell: '%s'\n"
-            % (skill.name, skill.slot, skill.name)
+            "Sn: %3d  Slot: %3d  Skill/spell: '%s'\n"
+            % (sn, skill.slot, skill.name)
         )
 
 

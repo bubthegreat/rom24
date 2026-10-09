@@ -17,6 +17,7 @@ MAX_ITERATIONS = 300
 AREA_LIST = "area.lst"
 BUG_FILE = "bug.txt"
 TYPO_FILE = "typo.txt"
+SHUTDOWN_FILE = "shutdown.txt"  # merc.h SHUTDOWN_FILE: "For 'shutdown'"
 SOCIAL_LIST = "social.lst"
 HELP_FILE = "help_files"
 

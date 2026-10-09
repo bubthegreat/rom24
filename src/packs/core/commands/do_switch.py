@@ -1,3 +1,4 @@
+import copy
 import logging
 
 logger = logging.getLogger(__name__)
@@ -68,7 +69,9 @@ def do_switch(ctx):
     # change communications to match
     if ch.prompt:
         victim.prompt = ch.prompt
-    victim.comm = ch.comm
+    # Stock copies the bits (act_wiz.c 2240); a shared Bit would let the
+    # switched body's channel toggles change the player's own flags.
+    victim.comm = copy.copy(ch.comm)
     victim.lines = ch.lines
     victim.send("Ok.\n")
     return

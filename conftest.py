@@ -100,6 +100,7 @@ def _redirect_repo_writes(monkeypatch, tmp_path):
     monkeypatch.setattr(settings, "PLAYER_DIR", str(player_dir))
     monkeypatch.setattr(settings, "BUG_FILE", str(tmp_path / "bug.txt"))
     monkeypatch.setattr(settings, "TYPO_FILE", str(tmp_path / "typo.txt"))
+    monkeypatch.setattr(settings, "SHUTDOWN_FILE", str(tmp_path / "shutdown.txt"))
     monkeypatch.setattr(settings, "INSTANCE_NUM_FILE", str(tmp_path / "instance_tracker.txt"))
     system_dir = tmp_path / "system"
     system_dir.mkdir(parents=True, exist_ok=True)

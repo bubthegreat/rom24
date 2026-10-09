@@ -13,7 +13,8 @@ from rom24 import special
 
 def do_string(ctx):
     ch = ctx.ch
-    argument = ctx.arg
+    # Stock act_wiz.c 3709: smash_tilde(argument) first.
+    argument = game_utils.smash_tilde(ctx.arg)
     argument, type = game_utils.read_word(argument)
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
@@ -59,12 +60,12 @@ def do_string(ctx):
             if not victim.is_npc():
                 ch.send("Not on PC's.\n")
                 return
-            spec = state_checks.prefix_lookup(special.spec_table, arg3)
-            if not spec:
+            # Stock assigns before it tests (act_wiz.c 3792): a name that
+            # matches no spec fun clears the mob's spec_fun.
+            victim.spec_fun = state_checks.prefix_lookup(special.spec_table, arg3)
+            if not victim.spec_fun:
                 ch.send("No such spec fun.\n")
                 return
-            victim.spec_fun = spec
-            ch.send("spec_fun set.\n")
             return
     if "object".startswith(type):
         # string an obj
@@ -90,7 +91,8 @@ def do_string(ctx):
             ed = world_classes.ExtraDescrData()
             ed.keyword = arg3
             ed.description = argument
-            obj.extra_descr.append(ed)
+            # Stock puts the new one at the head of obj->extra_descr.
+            obj.extra_descr.insert(0, ed)
             return
     # echo bad use message
     ch.do_string("")

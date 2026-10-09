@@ -28,13 +28,11 @@ def do_ofind(ctx):
     # Get_obj_index is fast, and I don't feel like threading another link.
     # Do you?
     # -- Furey
-    for objTemplate in instance.item_templates.values():
+    # Stock walks vnum 0 upward and prints "[%5d] %s" (act_wiz.c 1846-1856).
+    for vnum, objTemplate in sorted(instance.item_templates.items()):
         if fAll or game_utils.is_name(argument, objTemplate.name):
             found = True
-            ch.send(
-                "[[%5d]] %s(%s)\n"
-                % (objTemplate.vnum, objTemplate.short_descr, objTemplate.name)
-            )
+            ch.send("[[%5d]] %s\n" % (objTemplate.vnum, objTemplate.short_descr))
     if not found:
         ch.send("No objects by that name.\n")
     return

@@ -10,14 +10,17 @@ from rom24 import api
 def do_prefix(ctx):
     ch = ctx.ch
     argument = ctx.arg
+    # Stock new_char (recycle.c 320) gives every character, a mob too, an
+    # empty prefix. The port's Npc has no prefix until one is set.
+    prefix = getattr(ch, "prefix", "")
     if not argument:
-        if not ch.prefix:
+        if not prefix:
             ch.send("You have no prefix to clear.\n")
             return
         ch.send("Prefix removed.\n")
         ch.prefix = ""
         return
-    if ch.prefix:
+    if prefix:
         ch.send("Prefix changed to %s.\n" % argument)
         ch.prefix = ""
     else:

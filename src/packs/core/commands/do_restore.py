@@ -78,7 +78,7 @@ def do_restore(ctx):
     victim.move = victim.max_move
     fight.update_pos(victim)
     handler_game.act("$n has restored you.", ch, None, victim, merc.TO_VICT)
-    buf = "$N restored %s", (victim.short_descr if victim.is_npc() else victim.name)
+    buf = "$N restored %s" % (victim.short_descr if victim.is_npc() else victim.name)
     handler_game.wiznet(buf, ch, None, merc.WIZ_RESTORE, merc.WIZ_SECURE, ch.trust)
     ch.send("Ok.\n")
     return

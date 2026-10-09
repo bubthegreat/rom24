@@ -4,6 +4,8 @@ logger = logging.getLogger(__name__)
 
 from rom24 import api
 from rom24 import comm
+from rom24 import game_utils
+from rom24 import settings
 from rom24 import handler_ch
 from rom24 import handler_pc
 from rom24 import merc
@@ -13,8 +15,15 @@ from rom24 import interp
 def do_shutdown(ctx):
     ch = ctx.ch
     argument = ctx.arg
+    # Stock act_wiz.c 2045-2051: the line goes to SHUTDOWN_FILE, then
+    # "\n\r" is added and it is echoed, so do_echo's own newline leaves a
+    # blank line. (Stock fills buf only when invis_level < LEVEL_HERO and
+    # writes whatever buf holds either way; the port writes the line.)
+    buf = "Shutdown by %s." % ch.name
+    game_utils.append_file(ch, settings.SHUTDOWN_FILE, buf)
+    buf += "\n"
     if ch.invis_level < merc.LEVEL_HERO:
-        ch.do_echo("Shutdown by %s." % ch.name)
+        ch.do_echo(buf)
     comm.done = True
     comm.shutdown_reason = "shutdown by %s" % ch.name
     # Stock: save every descriptor's character, then close every socket. A

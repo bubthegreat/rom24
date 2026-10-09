@@ -59,10 +59,11 @@ def do_sset(ctx):
         return
 
     # Snarf the value.
-    if not arg3.isdigit():
+    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 3290-3297).
+    if not game_utils.is_number(arg3):
         ch.send("Value must be numeric.\n")
         return
-    value = int(arg3)
+    value = game_utils.atoi(arg3)
     if value < 0 or value > 100:
         ch.send("Value range is 0 to 100.\n")
         return
@@ -72,7 +73,7 @@ def do_sset(ctx):
             victim.learned[sn] = value
     else:
         victim.learned[sn.name] = value
-    ch.send("Skill set.\n")
+    # Stock returns with no message.
 
 
 api.register("sset", do_sset, pos=merc.POS_DEAD, level=merc.L2, log=merc.LOG_ALWAYS, show=1)

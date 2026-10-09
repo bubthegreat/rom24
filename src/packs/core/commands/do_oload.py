@@ -17,20 +17,21 @@ def do_oload(ctx):
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
 
-    if not arg1 or not arg1.isdigit():
+    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 2501-2524).
+    if not arg1 or not game_utils.is_number(arg1):
         ch.send("Syntax: load obj <vnum> <level>.\n")
         return
     level = ch.trust  # default
 
     if arg2:  # load with a level
-        if not arg2.isdigit():
+        if not game_utils.is_number(arg2):
             ch.send("Syntax: oload <vnum> <level>.\n")
             return
-        level = int(arg2)
+        level = game_utils.atoi(arg2)
         if level < 0 or level > ch.trust:
             ch.send("Level must be be between 0 and your level.\n")
             return
-    vnum = int(arg1)
+    vnum = game_utils.atoi(arg1)
     if vnum not in instance.item_templates:
         ch.send("No object has that vnum.\n")
         return
