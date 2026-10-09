@@ -2,7 +2,6 @@ __author__ = "syn"
 
 import os
 import re
-import time
 import collections
 import random
 import logging
