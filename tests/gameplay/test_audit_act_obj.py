@@ -62,6 +62,22 @@ def _cap(text):
     return text[0].upper() + text[1:]
 
 
+@pytest.fixture(autouse=True)
+def _keeper_wealth(booted_world):
+    """The shopkeepers are boot mobs that outlive each test, and buy and
+    sell move coins into and out of them. Stock do_sell (act_obj.c
+    2887-2892) reads a keeper's wealth, so put every keeper's gold and
+    silver back after each test; later tests must not depend on order."""
+    saved = [
+        (ch, ch.gold, ch.silver)
+        for ch in instance.characters.values()
+        if ch.is_npc() and instance.npc_templates[ch.vnum].pShop
+    ]
+    yield
+    for ch, gold, silver in saved:
+        ch.gold, ch.silver = gold, silver
+
+
 def _grocer():
     return next(
         instance.characters[c] for c in _room(SHOP).people
@@ -226,7 +242,9 @@ def test_put_refuses_a_container_with_a_weight_multiplier(discord, booted_world)
     feeling that would be a bad idea." (merc.h WEIGHT_MULT: value[4] of a
     container, else 100). The port's helper compared item_type with `is`,
     which a type string read from the area file never passes, so every
-    container counted as 100 and a backpack (value[4] 50) went in."""
+    container counted as 100. The backpack (value[4] 50) passed this test
+    and reached the capacity test, which printed "It won't fit." (it is
+    too big for the bag), not stock's refusal."""
     pc = make_pc(name="Aoputmult", room_vnum=ROOM, level=10)
     bag = _item(BAG, pc, "aomultbag bag")
     backpack = _item(BACKPACK, pc, "aobackpack backpack")

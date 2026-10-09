@@ -119,7 +119,7 @@ def do_buy(ctx):
                 if len(items) >= number:
                     break
                 t_obj = instance.items[t_obj_id]
-                if shop_utils._twins(t_obj, obj):
+                if shop_utils.is_twin(t_obj, obj):
                     items.append(t_obj)
                 else:
                     break

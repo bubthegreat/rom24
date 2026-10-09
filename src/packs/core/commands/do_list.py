@@ -74,7 +74,7 @@ def do_list(ctx):
                 count = "--"
             else:
                 count = 1
-                while index < len(carrying) and shop_utils._twins(
+                while index < len(carrying) and shop_utils.is_twin(
                     item, instance.items[carrying[index]]
                 ):
                     item = instance.items[carrying[index]]

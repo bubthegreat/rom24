@@ -9,7 +9,7 @@ from rom24 import game_utils
 from rom24 import instance
 
 
-def _twins(a, b):
+def is_twin(a, b):
     """Stock's test for two copies of one stock item: the same index
     (pIndexData, here the vnum) and `!str_cmp(short_descr)` (any case)."""
     return a.vnum == b.vnum and a.short_descr.lower() == b.short_descr.lower()
@@ -35,7 +35,7 @@ def get_obj_keeper(ch, keeper, argument):
             count += 1
             if count == number:
                 return obj
-            while index + 1 < len(carrying) and _twins(
+            while index + 1 < len(carrying) and is_twin(
                 obj, instance.items[carrying[index + 1]]
             ):
                 index += 1
@@ -54,7 +54,7 @@ def obj_to_keeper(item, ch):
     twin = None
     for t_item_id in ch.inventory:
         t_item = instance.items[t_item_id]
-        if _twins(item, t_item):
+        if is_twin(item, t_item):
             if t_item.flags.shop_inventory:
                 item.extract()
                 return
@@ -89,7 +89,7 @@ def get_cost(keeper, item, fBuy):
                 item2 = instance.items[item2_id]
                 # Stock act_obj.c get_cost 2477-2486: each twin halves the
                 # price if it is ITEM_INVENTORY, else takes a quarter off.
-                if _twins(item, item2):
+                if is_twin(item, item2):
                     if item2.flags.shop_inventory:
                         cost = game_utils.c_div(cost, 2)
                     else:
