@@ -114,6 +114,35 @@ def test_a_renamed_live_pc_extracts_cleanly(booted_world, caplog):
     assert live_ids() == before
 
 
+def test_a_pc_whose_extract_raises_is_removed_by_hand(booted_world, caplog):
+    """Fix round 1, minor item 4: the item 9 rewrite of this file dropped
+    the only test of the guard's fallback for a Living (not just an
+    Items) whose extract fails. A broken Pc.extract must still be caught,
+    logged, and removed from every registry _remove_by_hand touches --
+    including instance.players, which the Items case never had to
+    clean up."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    before = live_ids()
+    pc = make_pc(name="Isolbroken")
+    pc.add_to_char_list()  # the real CON_READ_MOTD registration path
+
+    def broken_extract(fPull):
+        raise RuntimeError("pc extract broke")
+
+    pc.extract = broken_extract
+
+    with caplog.at_level(logging.WARNING):
+        removed = extract_new_objects(before)
+
+    assert removed == [pc.instance_id]
+    assert not _registered(pc.instance_id)
+    assert pc.instance_id not in instance.players
+    assert pc.instance_id not in room.inventory
+    assert pc.instance_id not in instance.instances_by_player.get("Isolbroken", [])
+    assert "pc extract broke" in caplog.text
+    assert live_ids() == before
+
+
 def test_an_object_whose_extract_raises_is_removed_by_hand(booted_world, caplog):
     room = _room(merc.ROOM_VNUM_SCHOOL)
     before = live_ids()

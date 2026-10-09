@@ -12,6 +12,8 @@ from rom24 import (
     game_utils,
     handler_game,
     handler_magic,
+    handler_pc,
+    hotfix,
     instance,
     merc,
     nanny,
@@ -126,10 +128,25 @@ def test_wait_decrements_for_a_character_still_in_the_nanny(
         assert ch.instance_id not in instance.characters
 
         ch.wait = 5
+        # Pin every pulse counter so this single pass fires nothing but
+        # the descriptor countdown itself: update_handler decrements the
+        # REAL module-level pulse_area/npc/violence/point/music counters,
+        # and at <= 0 each one runs a real subsystem update (area_update,
+        # npc_update, violence_update, char_update/weather_update/
+        # item_update, song_update) against the live world. aggr_update
+        # runs every pass unconditionally. Same pattern as
+        # test_error_boundaries.py's one_pulse fixture.
         monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)
         monkeypatch.setattr(
             update, "previous_pulse", 10_000 - merc.MILLISECONDS_PER_PULSE
         )
+        monkeypatch.setattr(update, "pulse_area", 999)
+        monkeypatch.setattr(update, "pulse_npc", 999)
+        monkeypatch.setattr(update, "pulse_violence", 999)
+        monkeypatch.setattr(update, "pulse_point", 999)
+        monkeypatch.setattr(update, "pulse_music", 999)
+        monkeypatch.setattr(hotfix, "poll_files", lambda: None)
+        monkeypatch.setattr(update, "aggr_update", lambda: None)
 
         update.update_handler()
 
@@ -210,7 +227,22 @@ def test_do_prompt_all_sets_the_stock_default_prompt(discord, booted_world):
 
     pc.captured.clear()
     run(pc, "prompt ALL")
-    assert pc.prompt == "ALL"
+    assert pc.prompt == "ALL ", repr(pc.prompt)
+
+
+def test_do_prompt_suffix_space_rule(discord, booted_world):
+    """act_info.c do_prompt:889-890: `if (str_suffix("%c",buf))
+    strcat(buf," ");`. str_suffix (db.c ~3223-3234) returns TRUE when
+    "%c" is NOT a (case-insensitive) suffix of buf -- so stock appends a
+    trailing space UNLESS the prompt already ends in "%c". The port had
+    this backwards (appended a space only when it DID end in "%c")."""
+    pc = make_pc(name="Promptsuffix", room_vnum=merc.ROOM_VNUM_SCHOOL)
+
+    run(pc, "prompt <%h>%c")
+    assert pc.prompt == "<%h>%c", repr(pc.prompt)  # unchanged: already ends in %c
+
+    run(pc, "prompt <%h>")
+    assert pc.prompt == "<%h> ", repr(pc.prompt)  # space appended: does not end in %c
 
 
 def test_char_update_quits_only_the_oldest_idle_character(discord, booted_world):
@@ -381,6 +413,29 @@ def test_extract_a_renamed_live_pc_does_not_raise(discord, booted_world):
     assert pc.instance_id not in instance.players
     assert instance.instances_by_player.get("Beforename", []) == []
     assert instance.instances_by_player.get("Afterrename", []) == []
+    assert discord.drain() == []
+
+
+def test_char_list_name_is_not_saved_to_the_pfile(discord, booted_world):
+    """Fix round 1, minor item 5: _char_list_name (added for item 9) is
+    port-internal bookkeeping with no stock counterpart; it must not be
+    written to player.json."""
+    pc = make_pc(name="Nosavefield", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    pc.add_to_char_list()
+
+    import os
+
+    pc.save(force=True)
+    path = os.path.join(handler_pc.pfile_dir(pc.name), "player.json")
+    try:
+        with open(path) as f:
+            js = f.read()
+        assert "_char_list_name" not in js, js
+    finally:
+        pc.extract(True)
+        import shutil
+
+        shutil.rmtree(handler_pc.pfile_dir(pc.name), ignore_errors=True)
     assert discord.drain() == []
 
 

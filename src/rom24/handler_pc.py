@@ -869,7 +869,13 @@ class Pc(living.Living):
                 continue
             elif str(k) in ("desc", "send"):
                 continue
-            elif str(k) in ("_last_saved", "_md5", "_pet_save", "pnote"):
+            elif str(k) in (
+                "_last_saved",
+                "_md5",
+                "_pet_save",
+                "pnote",
+                "_char_list_name",
+            ):
                 continue
             else:
                 tmp_dict[k] = v

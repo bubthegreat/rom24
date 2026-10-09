@@ -27,7 +27,11 @@ def do_prompt(ctx):
         if len(argument) > 50:
             argument = argument[:50]
         buf = argument
-        if buf.endswith("%c"):
+        # Stock act_info.c:889-890: `if (str_suffix("%c",buf)) strcat(buf,"
+        # ");`. str_suffix (db.c ~3223-3234) returns TRUE when astr is NOT
+        # a (case-insensitive) suffix of bstr -- so stock appends a space
+        # UNLESS buf already ends in "%c". This was backwards.
+        if not buf.lower().endswith("%c"):
             buf += " "
     ch.prompt = buf
     ch.send("Prompt set to %s\n" % ch.prompt)
