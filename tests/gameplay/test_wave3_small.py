@@ -5,7 +5,18 @@ Each test cites the stock function it protects. Stock source lives under
 """
 from types import MethodType
 
-from rom24 import comm, const, handler_game, handler_magic, instance, merc, nanny, update
+from rom24 import (
+    comm,
+    const,
+    handler_game,
+    handler_magic,
+    instance,
+    merc,
+    nanny,
+    object_creator,
+    pet_persist,
+    update,
+)
 from rom24.miniboa.telnet import TelnetClient
 
 from helpers import make_pc, run, spawn_mob, _room
@@ -290,3 +301,57 @@ def test_close_socket_skips_link_death_spam_while_rebooting(
         for pc in (imm, victim):
             if pc.instance_id in instance.characters:
                 pc.extract(True)
+
+
+def test_pet_round_trip_matches_stocks_duplicate_innate_affect(
+    discord, booted_world, monkeypatch
+):
+    """Investigated, no fix: save.c fwrite_pet writes every valid-skill
+    affect on pet->affected (no filter distinguishing the auto ones
+    create_mobile adds for an innate AFF_HASTE/SANCTUARY/PROTECT_EVIL/
+    PROTECT_GOOD flag, db.c ~1643-1689). fread_pet's AffD/Affc case links
+    each saved affect straight onto pet->affected with no dedupe (no
+    affect_join, no IS_AFFECTED guard, handler.c affect_to_char is never
+    called for it). A pet whose TEMPLATE carries one of those innate
+    flags genuinely gets a doubled affect LIST entry after one save/load
+    round trip in real stock -- a stock quirk, not a port bug. The
+    port's pet_persist.restore_pet reproduces the same net result:
+    create_mobile adds one entry (via affect_add, which does call
+    affect_modify and so applies the stat bonus once), then
+    `pet.affected.extend(saved)` appends the saved duplicate with no
+    affect_modify call -- a second list entry, but no second stat
+    application. This test locks in that parity; it is not expected to
+    fail against the current code."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    owner = make_pc(name="Pettamer", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    template = instance.npc_templates[3068]
+    monkeypatch.setattr(
+        template.affected_by, "bits", template.affected_by.bits | merc.AFF_HASTE
+    )
+
+    pet = object_creator.create_mobile(template)
+    room.put(pet)
+    assert sum(1 for a in pet.affected if a.type == "haste") == 1
+    dex_after_create = pet.mod_stat[merc.STAT_DEX]
+
+    owner.pet = pet.instance_id
+    block = pet_persist.pet_block(owner)
+    assert any(a.type == "haste" for a in block["affected"])
+
+    pet.extract(True)  # simulate quit: the old live pet goes away
+    owner._pet_save = block
+    pet_persist.restore_pet(owner)
+    new_pet = instance.characters[owner.pet]
+
+    try:
+        haste_entries = [a for a in new_pet.affected if a.type == "haste"]
+        assert len(haste_entries) == 2, haste_entries
+        # The duplicate list entry is a raw copy, never passed back through
+        # affect_modify (stock's fread_pet link does the same), so the dex
+        # bonus is not doubled.
+        assert new_pet.mod_stat[merc.STAT_DEX] == dex_after_create
+        assert discord.drain() == []
+    finally:
+        new_pet.extract(True)
+        if owner.instance_id in instance.characters:
+            run(owner, "quit")
