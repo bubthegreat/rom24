@@ -87,7 +87,7 @@ def _plain_mob(room, level=10):
     ],
 )
 def test_say_spell_scans_syllables_left_to_right(discord, booted_world, spell, words):
-    """magic.c say_spell (131-213): walk the name left to right; at each
+    """magic.c say_spell (131-208): walk the name left to right; at each
     point take the FIRST syl_table entry that prefixes the rest, append its
     `new`, and skip its `old`. The port ran str.replace for every entry over
     the whole name, so later entries rewrote earlier output."""
@@ -106,7 +106,7 @@ def test_say_spell_scans_syllables_left_to_right(discord, booted_world, spell, w
 
 
 def test_find_spell_skips_a_spell_learned_at_zero(discord, booted_world):
-    """magic.c find_spell (72-97): a match counts only when
+    """magic.c find_spell (72-95): a match counts only when
     `ch->pcdata->learned[sn] > 0`. A spell set to 0 (sset) is skipped, so
     "fire" goes on to fireproof. The port took any key in ch.learned."""
     pc = _caster("Finder")
@@ -122,7 +122,7 @@ def test_find_spell_skips_a_spell_learned_at_zero(discord, booted_world):
 
 
 def test_do_cast_char_self_accepts_own_name_in_any_case(discord, booted_world):
-    """magic.c do_cast TAR_CHAR_SELF (433-441): `!is_name(target_name,
+    """magic.c do_cast TAR_CHAR_SELF (428-437): `!is_name(target_name,
     ch->name)` refuses. is_name is a case-insensitive word-prefix match, so
     `cast 'detect evil' Selfer` works on Selfer. The port tested a
     case-sensitive substring of the lowercased name and refused it."""
@@ -137,7 +137,7 @@ def test_do_cast_char_self_accepts_own_name_in_any_case(discord, booted_world):
 
 
 def test_do_cast_char_self_refusal_text(discord, booted_world):
-    """magic.c do_cast TAR_CHAR_SELF (435): "You cannot cast this spell on
+    """magic.c do_cast TAR_CHAR_SELF (431): "You cannot cast this spell on
     another." The port said "can't"."""
     pc = _caster("Selfrefuser", spells=["detect evil"])
     try:
@@ -149,7 +149,7 @@ def test_do_cast_char_self_refusal_text(discord, booted_world):
 
 
 def test_do_cast_obj_char_off_no_arg_uses_fighting_victim(monkeypatch, discord, booted_world):
-    """magic.c do_cast TAR_OBJ_CHAR_OFF (459-495): with no argument, victim
+    """magic.c do_cast TAR_OBJ_CHAR_OFF (456-502): with no argument, victim
     is ch->fighting and target TARGET_CHAR, then the shared sanity block
     sets `vo = victim`. The port set the target but left vo None, so
     `cast curse` in a fight handed the spell a None victim."""
@@ -169,7 +169,7 @@ def test_do_cast_obj_char_off_no_arg_uses_fighting_victim(monkeypatch, discord, 
 
 
 def test_obj_cast_spell_clears_target_name(monkeypatch, discord, booted_world):
-    """magic.c obj_cast_spell (695): `target_name = "";` sets the GLOBAL
+    """magic.c obj_cast_spell (691): `target_name = "";` sets the GLOBAL
     before the spell runs, so a scroll or wand never sees the last cast's
     argument. The port assigned a local variable instead."""
     seen = []
@@ -194,7 +194,7 @@ def test_obj_cast_spell_clears_target_name(monkeypatch, discord, booted_world):
 
 
 def test_continual_light_no_argument_makes_a_ball_of_light(discord, booted_world):
-    """magic.c spell_continual_light (1431-1462): with no target_name it
+    """magic.c spell_continual_light (1431-1461, 1456): with no target_name it
     creates OBJ_VNUM_LIGHT_BALL in the room. The port called a missing
     object_creator.create_object."""
     pc = _caster("Lighter", spells=["continual light"])
@@ -214,7 +214,7 @@ def test_continual_light_no_argument_makes_a_ball_of_light(discord, booted_world
 
 
 def test_continual_light_on_a_carried_item_makes_it_glow(discord, booted_world):
-    """magic.c spell_continual_light (1435-1452): a target_name glows the
+    """magic.c spell_continual_light (1435-1453): a target_name glows the
     carried object found by get_obj_carry. The port read the TAR_IGNORE vo
     (always None) instead of target_name, so it never glowed anything."""
     pc = _caster("Glower", spells=["continual light"])
@@ -231,7 +231,7 @@ def test_continual_light_on_a_carried_item_makes_it_glow(discord, booted_world):
 
 @pytest.mark.parametrize("word, sign", [("better", 1), ("WORSE", -1)])
 def test_control_weather_reads_target_name(monkeypatch, discord, booted_world, word, sign):
-    """magic.c spell_control_weather (1465-1476): `!str_cmp(target_name,
+    """magic.c spell_control_weather (1465-1476, 1467): `!str_cmp(target_name,
     "better")` (case-insensitive) moves weather_info.change. The port called
     .lower() on the TAR_IGNORE vo, which is None, and crashed."""
     monkeypatch.setattr(handler_game.weather_info, "change", 0)
@@ -246,7 +246,7 @@ def test_control_weather_reads_target_name(monkeypatch, discord, booted_world, w
 
 
 def test_create_water_fills_a_container_already_holding_water(discord, booted_world):
-    """magic.c spell_create_water (1530-1556): it refuses only when
+    """magic.c spell_create_water (1517-1555, 1528): it refuses only when
     `value[2] != LIQ_WATER && value[1] != 0`. The port stores the liquid by
     name ("water"), but compared value[2] with 0, so a part-full water
     container read as "some other liquid". It also appended " water" to the
@@ -268,7 +268,7 @@ def test_create_water_fills_a_container_already_holding_water(discord, booted_wo
 
 
 def test_create_water_keeps_a_name_that_has_water(discord, booted_world):
-    """magic.c spell_create_water (1545-1551): `if (!is_name("water",
+    """magic.c spell_create_water (1543-1550): `if (!is_name("water",
     obj->name))` appends " water". A name that already has the word keeps
     it. The port appended in exactly that case."""
     pc = _caster("Waterer2", level=20, spells=["create water"])
@@ -286,7 +286,7 @@ def test_create_water_keeps_a_name_that_has_water(discord, booted_world):
 
 
 def test_floating_disc_wears_with_the_wear_message(discord, booted_world):
-    """magic.c spell_floating_disc (2774-2795): wear_obj(ch, disc, TRUE)
+    """magic.c spell_floating_disc (2774-2795, 2793): wear_obj(ch, disc, TRUE)
     prints "You release $p and it floats next to you." The port equipped
     it with verbose_all off, so the wear lines never printed."""
     pc = _caster("Discer", spells=["floating disc"])
@@ -324,7 +324,7 @@ def _obj_affect(location, modifier):
 
 
 def test_enchant_armor_counts_object_affects_when_not_enchanted(monkeypatch, discord, booted_world):
-    """magic.c spell_enchant_armor (2241-2264): an unenchanted item counts
+    """magic.c spell_enchant_armor (2244-2268): an unenchanted item counts
     its index affects AND then always its own obj->affected. The port
     counted only the index affects, so a non-AC object affect (+20 fail)
     was ignored. Level 20, one hit-roll affect: stock fail 25, roll 10 ->
@@ -347,7 +347,7 @@ def test_enchant_armor_counts_object_affects_when_not_enchanted(monkeypatch, dis
 
 
 def test_enchant_weapon_counts_object_affects_when_not_enchanted(monkeypatch, discord, booted_world):
-    """magic.c spell_enchant_weapon (2424-2463): the same two loops as
+    """magic.c spell_enchant_weapon (2423-2460): the same two loops as
     enchant armor. Level 20, one AC object affect (+25): stock fail 20, roll
     10 -> "Nothing seemed to happen." The port's fail of 5 enchanted it."""
     pc = _caster("Weaponer", spells=["enchant weapon"])
@@ -368,7 +368,7 @@ def test_enchant_weapon_counts_object_affects_when_not_enchanted(monkeypatch, di
 
 
 def test_locate_object_walks_object_list_newest_first(monkeypatch, discord, booted_world):
-    """magic.c spell_locate_object (3596-3635): walks object_list, which is
+    """magic.c spell_locate_object (3599-3635, 3628): walks object_list, which is
     newest first (create_object prepends), and capitalises each line
     (`buf[0] = UPPER(buf[0])`). The port walked oldest first and printed
     "one is ..."."""
@@ -389,7 +389,7 @@ def test_locate_object_walks_object_list_newest_first(monkeypatch, discord, boot
 
 
 def test_locate_object_immortal_sees_the_room_vnum(monkeypatch, discord, booted_world):
-    """magic.c spell_locate_object (3616-3618): an immortal sees
+    """magic.c spell_locate_object (3618-3620): an immortal sees
     "one is in %s [Room %d]" with in_room->vnum. The port printed the room's
     instance id. ("[[" / "]]" are the port's colour escapes for "[" / "]".)"""
     _pin_percent(monkeypatch, 1)
@@ -408,7 +408,7 @@ def test_locate_object_immortal_sees_the_room_vnum(monkeypatch, discord, booted_
 
 
 def test_nexus_with_no_such_target_fails(discord, booted_world):
-    """magic2.c spell_nexus (113-132): get_char_world returning NULL is the
+    """magic2.c spell_nexus (113-130): get_char_world returning NULL is the
     first failure test, "You failed." The port read victim.in_room before
     that test and crashed."""
     pc = _caster("Nexuser", level=45, spells=["nexus"])
@@ -422,7 +422,7 @@ def test_nexus_with_no_such_target_fails(discord, booted_world):
 
 @pytest.mark.parametrize("spell", ["portal", "nexus"])
 def test_portal_spells_extract_the_warp_stone_silently(monkeypatch, discord, booted_world, spell):
-    """magic2.c spell_portal (85-90) and spell_nexus (142-147): the held
+    """magic2.c spell_portal (89-93) and spell_nexus (142-146): the held
     warp stone goes through extract_obj, which unequips it with no message.
     The port called ch.unequip first, which printed "You stop using ...".
     The flare line is "It flares brightly and vanishes!" with no trailing
@@ -453,7 +453,7 @@ def test_portal_spells_extract_the_warp_stone_silently(monkeypatch, discord, boo
 
 
 def test_dispel_magic_strips_a_permanent_sanctuary_bit(monkeypatch, discord, booted_world):
-    """magic.c spell_dispel_magic (2144-2152): a sanctuary bit with no
+    """magic.c spell_dispel_magic (2144-2152, 2148): a sanctuary bit with no
     sanctuary affect (a mob's permanent one) is cleared with
     REMOVE_BIT(victim->affected_by, AFF_SANCTUARY), in place. The port called
     state_checks.REMOVE_BIT, which returns a new value, and threw it away,
@@ -496,7 +496,7 @@ def _outdoor_rain(monkeypatch, room):
 
 
 def test_earthquake_walks_char_list_newest_first(monkeypatch, discord, booted_world):
-    """magic.c spell_earthquake (2188-2215): `for (vch = char_list; ...)`.
+    """magic.c spell_earthquake (2196-2213): `for (vch = char_list; ...)`.
     Stock char_list is newest first, so the newer of two mobs is hit first.
     The port walked instance.characters oldest first."""
     hits = _record_damage(monkeypatch)
@@ -513,7 +513,7 @@ def test_earthquake_walks_char_list_newest_first(monkeypatch, discord, booted_wo
 
 
 def test_call_lightning_walks_char_list_newest_first(monkeypatch, discord, booted_world):
-    """magic.c spell_call_lightning (902-946): `for (vch = char_list; ...)`,
+    """magic.c spell_call_lightning (926-944): `for (vch = char_list; ...)`,
     newest first. The port walked instance.characters oldest first."""
     hits = _record_damage(monkeypatch)
     room = _room(ROOM)
@@ -530,7 +530,7 @@ def test_call_lightning_walks_char_list_newest_first(monkeypatch, discord, boote
 
 
 def test_call_lightning_survives_killing_a_mob(monkeypatch, discord, booted_world):
-    """magic.c spell_call_lightning (927-929): stock saves vch_next before
+    """magic.c spell_call_lightning (926-928): stock saves vch_next before
     damage(), so a kill does not break the walk. The port iterated the live
     instance.characters dict, and a kill (extract) changed its size mid-walk
     (RuntimeError)."""
@@ -584,7 +584,7 @@ def _affect(where, location, modifier, duration=-1, bitvector=0):
 
 
 def test_identify_scroll(discord, booted_world):
-    """magic.c spell_identify (3233-3281): the header is "Object '%s' is
+    """magic.c spell_identify (3234-3283): the header is "Object '%s' is
     type %s, extra flags %s." then "Weight is %d, value is %d, level is %d.",
     and a scroll lists " '<spell>'" for each set slot. The port printed a
     different header, and `0 <= value < MAX_SKILL` on a spell NAME raised
@@ -606,7 +606,7 @@ def test_identify_scroll(discord, booted_world):
 
 
 def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
-    """magic.c spell_identify (3315-3449): "Weapon type is spear/staff." for
+    """magic.c spell_identify (3320-3449): "Weapon type is spear/staff." for
     WEAPON_SPEAR (the port's "staff"), "Weapons flags: %s" from
     weapon_bit_name, then the index affects (when not enchanted) as "Affects
     %s by %d.", then the object's own affects with ", %d hours." and their
@@ -661,7 +661,7 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
     ],
 )
 def test_identify_type_lines(discord, booted_world, item_type, value, expected):
-    """magic.c spell_identify (3284-3313, 3366-3371): the wand line is
+    """magic.c spell_identify (3285-3300, 3314-3316): the wand line is
     " '<spell>'" (the port printed "' <spell>'"), and the container's weight
     multiplier is "%d%%" -> "50%" (the port's .format printed "50%%")."""
     pc = _caster("Typeidentifier")
@@ -953,13 +953,13 @@ MESSAGE_CASES = {
 @pytest.mark.parametrize("case", list(MESSAGE_CASES))
 def test_spell_message_text_matches_stock(monkeypatch, discord, booted_world, case):
     """Stock magic.c message text, line for line:
-    blindness 868; call lightning 925-927; chain lightning 1216, 1238-1239,
-    1263-1264; charm person 1322; cure light/serious/critical 1590, 1629,
-    1667; demonfire 1763, 1771-1774; earthquake 2193; enchant armor 2296-2297,
-    2353-2354; enchant weapon 2481-2482, 2538-2539; energy drain 2651-2652;
-    faerie fog 2767-2768; frenzy 2878-2879; giant strength 2940, 2954;
-    haste 2982; heat metal 3060, 3071, 3086, 3106-3107, 3114, 3122;
-    holy word 3184, 3204, 3215; know alignment 3552."""
+    blindness 870; call lightning 922-923; chain lightning 1217, 1240-1241,
+    1264-1265; charm person 1322; cure critical/light/serious 1591, 1630,
+    1668; demonfire 1763, 1770-1774; earthquake 2193; enchant armor
+    2286-2287, 2352-2353; enchant weapon 2479-2480, 2545-2546; energy drain
+    2650-2651; faerie fog 2767-2768; frenzy 2876-2877; giant strength 2939,
+    2953; haste 2984; heat metal 3065, 3076, 3087, 3098, 3117, 3126, 3136,
+    3147; holy word 3183, 3205, 3216; know alignment 3551."""
     _never_saves(monkeypatch)
     things, expected = MESSAGE_CASES[case](monkeypatch)
     try:
@@ -987,8 +987,8 @@ DISPEL_CASES = [
 @pytest.mark.parametrize("dispel", ["cancellation", "dispel magic"])
 @pytest.mark.parametrize("spell, line", DISPEL_CASES)
 def test_dispel_room_messages_match_stock(monkeypatch, discord, booted_world, dispel, spell, line):
-    """magic.c spell_cancellation (1015-1179) and spell_dispel_magic
-    (2014-2185): the room line for each stripped spell. The port dropped the
+    """magic.c spell_cancellation (1043-1151) and spell_dispel_magic
+    (2037-2156): the room line for each stripped spell. The port dropped the
     period on several, put a space after "ground!", and wrote "existence"
     where stock says "existance"."""
     _never_saves(monkeypatch)
