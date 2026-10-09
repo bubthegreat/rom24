@@ -20,10 +20,36 @@ from rom24 import instance
 from rom24 import boundary
 
 
+def _char_list_ids():
+    """Stock char_list order: newest first. instance.characters keeps
+    insertion order, and create_mobile / CON_READ_MOTD insert where stock
+    prepends, so the stock order is that dict reversed."""
+    return list(reversed(list(instance.characters.keys())))
+
+
+def _char_list_from_room_head(room):
+    """Stock `for (vch = room->people; vch; vch = vch->next)`: the loop
+    starts at the room's first person but follows vch->next, the char_list
+    link, not next_in_room. So it visits that person and then every OLDER
+    character in the world, in any room. fight.c check_assist and mob_hit
+    both walk this way."""
+    if not room.people:
+        return []
+    char_list = _char_list_ids()
+    head = room.people[0]
+    if head not in instance.characters:
+        return []
+    return char_list[char_list.index(head):]
+
+
 # Control the fights going on.
 # Called periodically by update_handler.
 def violence_update():
-    ch_list = [ch_id for ch_id in instance.characters.keys()]
+    # Stock fight.c violence_update walks char_list, which is newest first
+    # (create_mobile and the nanny prepend). instance.characters is in
+    # insertion order (oldest first), so walk it backward: in each round the
+    # newer of two fighters swings first, as in stock.
+    ch_list = _char_list_ids()
     for character in ch_list:
         ch = instance.characters.get(character, None)
         if ch:
@@ -52,17 +78,23 @@ def check_assist(ch, victim):
         rch = instance.characters.get(rch_id)
         if rch is None:  # extracted by an earlier kill in this loop
             continue
-        if state_checks.IS_AWAKE(rch) and rch.fighting is None:
-            # quick check for ASSIST_PLAYER */
-            if (
-                not ch.is_npc()
-                and rch.is_npc()
-                and rch.off_flags.is_set(ASSIST_PLAYERS)
-                and rch.level + 6 > victim.level
-            ):
-                rch.do_emote("screams and attacks!")
-                multi_hit(rch, victim, TYPE_UNDEFINED)
-                continue
+        # Stock fight.c check_assist: every branch below sits inside
+        # `if (IS_AWAKE(rch) && rch->fighting == NULL)`. Without it, a
+        # character that is already fighting (the autoassisting fighter
+        # itself, or a busy group member) got a second round each pulse.
+        if not (state_checks.IS_AWAKE(rch) and rch.fighting is None):
+            continue
+        # quick check for ASSIST_PLAYER */
+        if (
+            not ch.is_npc()
+            and rch.is_npc()
+            and rch.off_flags.is_set(ASSIST_PLAYERS)
+            and rch.level + 6 > victim.level
+        ):
+            rch.do_emote("screams and attacks!")
+            multi_hit(rch, victim, TYPE_UNDEFINED)
+            continue
+
         # PCs next */
         if not ch.is_npc() or ch.is_affected(AFF_CHARM):
             if (
@@ -74,7 +106,7 @@ def check_assist(ch, victim):
                 and not is_safe(rch, victim)
             ):
                 multi_hit(rch, victim, TYPE_UNDEFINED)
-                continue
+            continue
 
         # now check the NPC cases */
         if ch.is_npc() and not ch.is_affected(AFF_CHARM):
@@ -101,13 +133,22 @@ def check_assist(ch, victim):
                     and rch.off_flags.is_set(ASSIST_VNUM)
                 )
             ):
+                # number_bits(1) == 0
                 if game_utils.number_range(0, 1) == 0:
                     continue
 
                 target = None
                 number = 0
-                for vch_id in ch.in_room.people[:]:
-                    vch = instance.characters[vch_id]
+                # Stock: `for (vch = ch->in_room->people; vch; vch =
+                # vch->next)` - vch->next is the char_list link, so this
+                # walks from the room's first person through every older
+                # character in the world. A group member of the victim in
+                # another room can win; multi_hit then does nothing
+                # (one_hit returns on the room mismatch).
+                for vch_id in _char_list_from_room_head(ch.in_room):
+                    vch = instance.characters.get(vch_id)
+                    if vch is None:
+                        continue
                     if (
                         rch.can_see(vch)
                         and vch.is_same_group(victim)
@@ -185,7 +226,11 @@ def mob_hit(ch, victim, dt):
         return
     # Area attack -- BALLS nasty! */
     if ch.off_flags.is_set(OFF_AREA_ATTACK):
-        for vch_id in ch.in_room.people[:]:
+        # Stock: `for (vch = ch->in_room->people; vch; vch = vch_next)
+        # vch_next = vch->next` - the char_list link, not next_in_room. The
+        # loop starts at the room's first person and walks only OLDER
+        # characters, so an attacker newer than that person is skipped.
+        for vch_id in _char_list_from_room_head(ch.in_room):
             vch = instance.characters.get(vch_id)
             if vch is None:  # extracted by an earlier hit in this loop
                 continue

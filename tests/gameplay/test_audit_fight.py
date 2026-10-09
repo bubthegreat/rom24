@@ -1,0 +1,188 @@
+"""Wave 3, Task 6: function-by-function audit of stock fight.c.
+
+Each test pins one divergence the audit found, against the stock C under
+.superpowers/ref/rom24b6/src/fight.c. The audit table is
+docs/superpowers/audits/2026-10-09-fight-audit.md.
+
+RNG is pinned by monkeypatching game_utils.number_range (stock
+number_range / number_percent) or random.getrandbits (stock number_bits).
+"""
+import random
+
+import pytest
+
+from helpers import _room, make_pc, spawn_item, spawn_mob
+from rom24 import (
+    const,
+    effects,
+    fight,
+    game_utils,
+    handler_game,
+    handler_magic,
+    instance,
+    merc,
+)
+
+CITYGUARD = 3068
+SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
+VEST = merc.OBJ_VNUM_SCHOOL_VEST
+FIGHT_ROOM = 3008  # The Defunct Reception: empty, lit, not safe; one exit (down)
+FAR_ROOM = 3005  # The Temple Square
+
+
+def _gone(*chars):
+    for ch in chars:
+        if ch is None or ch.instance_id not in instance.characters:
+            continue
+        ch.fighting = None
+        ch.extract(True)
+
+
+def _fight(a, b):
+    a.fighting = b
+    b.fighting = a
+    a.position = b.position = merc.POS_FIGHTING
+
+
+def _plain_mob(room, level=10):
+    """A cityguard with no off_flags, so no assist or skill branch fires
+    unless a test sets one."""
+    mob = spawn_mob(CITYGUARD, room, level=level)
+    mob.off_flags.bits = 0
+    return mob
+
+
+# --- violence_update -----------------------------------------------------------
+
+
+def test_violence_update_walks_char_list_newest_first(monkeypatch, discord, booted_world):
+    """fight.c violence_update (67-95): `for (ch = char_list; ...)`. Stock
+    char_list is newest first (create_mobile and the nanny prepend), so in
+    each round the newer of two fighters swings first."""
+    room = _room(FIGHT_ROOM)
+    older = _plain_mob(room)
+    newer = _plain_mob(room)
+    _fight(older, newer)
+    order = []
+    monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: order.append(ch.instance_id))
+    monkeypatch.setattr(fight, "check_assist", lambda ch, victim: None)
+    try:
+        fight.violence_update()
+        ours = [i for i in order if i in (older.instance_id, newer.instance_id)]
+        assert ours == [newer.instance_id, older.instance_id]
+        assert discord.drain() == []
+    finally:
+        _gone(older, newer)
+
+
+# --- check_assist --------------------------------------------------------------
+
+
+@pytest.mark.parametrize("who", ["self", "busy_member"])
+def test_check_assist_only_awake_idle_rch_assist(monkeypatch, discord, booted_world, who):
+    """fight.c check_assist (98-183): every branch sits inside
+    `if (IS_AWAKE(rch) && rch->fighting == NULL)`. A character that is
+    already fighting - the fighter itself, or an autoassisting group member
+    busy with another foe - must not get a second round on the victim."""
+    room = _room(FIGHT_ROOM)
+    pc = make_pc(name="Auditassist%s" % who.capitalize(), room_vnum=FIGHT_ROOM, level=20)
+    pc.act.set_bit(merc.PLR_AUTOASSIST)
+    mob = _plain_mob(room)
+    _fight(pc, mob)
+    member = other = None
+    if who == "busy_member":
+        member = make_pc(name="Auditassistmember", room_vnum=FIGHT_ROOM, level=20)
+        member.act.set_bit(merc.PLR_AUTOASSIST)
+        member.leader = pc.instance_id
+        other = _plain_mob(room)
+        _fight(member, other)
+    calls = []
+    monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: calls.append(ch.instance_id))
+    try:
+        fight.check_assist(pc, mob)
+        assert calls == []
+        assert discord.drain() == []
+    finally:
+        _gone(pc, mob, member, other)
+
+
+def test_check_assist_npc_target_walks_char_list_from_room_head(monkeypatch, discord, booted_world):
+    """fight.c check_assist (158): the NPC target loop is
+    `for (vch = ch->in_room->people; vch; vch = vch->next)`. It follows
+    vch->next (char_list), not next_in_room: it starts at the room's first
+    person and walks every older character in the world. A group member of
+    the victim in another room is a candidate. If it wins the draw, the
+    assister screams and calls multi_hit, which does nothing (one_hit
+    returns: different room)."""
+    room = _room(FIGHT_ROOM)
+    far = make_pc(name="Auditassistfar", room_vnum=FAR_ROOM, level=10)  # oldest of ours
+    victim = make_pc(name="Auditassistvictim", room_vnum=FIGHT_ROOM, level=10)
+    far.leader = victim.instance_id
+    ch = _plain_mob(room)
+    rch = _plain_mob(room)  # newest: the room's first person
+    rch.off_flags.set_bit(merc.ASSIST_ALL)
+    _fight(ch, victim)
+    draws = []
+
+    def fake_range(low, high):
+        draws.append((low, high))
+        # First draw is number_bits(1): 1 means "assist". Every
+        # number_range(0, number) after it returns 0, so the last eligible
+        # character in the walk is the target.
+        return 1 if len(draws) == 1 else 0
+
+    monkeypatch.setattr(game_utils, "number_range", fake_range)
+    victim.captured.clear()
+    try:
+        fight.check_assist(ch, victim)
+        assert "screams and attacks!" in "".join(victim.captured)
+        assert rch.fighting is None  # the target was `far`, in another room
+        assert discord.drain() == []
+    finally:
+        _gone(rch, ch, victim, far)
+
+
+# --- mob_hit -------------------------------------------------------------------
+
+
+def test_mob_hit_area_attack_walks_char_list_from_room_head(monkeypatch, discord, booted_world):
+    """fight.c mob_hit (262-269): the area attack loop is
+    `for (vch = ch->in_room->people; vch; vch = vch_next) vch_next = vch->next`
+    - char_list order from the room's first person on. An attacker that is
+    newer in char_list than the room's first person is never reached."""
+    room = _room(FIGHT_ROOM)
+    a_old = _plain_mob(room)
+    ch = _plain_mob(room)
+    victim = _plain_mob(room)
+    a_new = _plain_mob(room)  # newest in char_list
+    room.get(victim)
+    room.put(victim)  # victim is now the room's first person, a_new second
+    ch.off_flags.set_bit(merc.OFF_AREA_ATTACK)
+    ch.wait = 1  # skip the special-attack roll at the end of mob_hit
+    ch.fighting = victim
+    a_old.fighting = ch
+    a_new.fighting = ch
+    hit = []
+    monkeypatch.setattr(fight, "one_hit", lambda c, v, dt: hit.append(v.instance_id))
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: high)  # no extra attacks
+    try:
+        fight.mob_hit(ch, victim, merc.TYPE_UNDEFINED)
+        assert a_old.instance_id in hit
+        assert a_new.instance_id not in hit
+        assert discord.drain() == []
+    finally:
+        _gone(a_old, ch, victim, a_new)
+
+
+# --- one_hit -------------------------------------------------------------------
+
+
+# --- death_cry -----------------------------------------------------------------
+
+
+# --- disarm / do_disarm ----------------------------------------------------------
+
+
+# --- group_gain ----------------------------------------------------------------
+
+

@@ -111,10 +111,13 @@ def test_check_assist_survives_an_assister_killing_a_pet_owner_mid_loop(
         "multi_hit",
         lambda ch, v, dt: fight.raw_kill(v) if ch is helper else None,
     )
+    # Creation (insertion) order, as the live dict has it: stock char_list
+    # is this reversed, and check_assist's target loop walks char_list from
+    # the room's first person (fight.c check_assist: vch = vch->next).
     monkeypatch.setattr(
         instance,
         "characters",
-        {c.instance_id: c for c in (attacker, helper, victim, pet)},
+        {c.instance_id: c for c in (pet, victim, helper, attacker)},
     )
     try:
         fight.violence_update()
@@ -223,10 +226,13 @@ def test_mob_hit_area_attack_survives_a_victim_dying_mid_loop(booted_world, monk
         "one_hit",
         lambda ch, v, dt: fight.raw_kill(v) if v is side_target else None,
     )
+    # Creation (insertion) order, as the live dict has it: stock char_list
+    # is this reversed, and the area attack walks char_list from the room's
+    # first person (fight.c mob_hit: vch_next = vch->next).
     monkeypatch.setattr(
         instance,
         "characters",
-        {c.instance_id: c for c in (brute, main_target, side_target, pet)},
+        {c.instance_id: c for c in (pet, side_target, main_target, brute)},
     )
     try:
         fight.mob_hit(brute, main_target, merc.TYPE_UNDEFINED)
