@@ -9,7 +9,13 @@ from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import instance
 
+
+def _with_newline(text):
+    return text if text.endswith("\n") else text + "\n"
+
+
 def do_rstat(ctx):
+    """Stock act_wiz.c do_rstat (1101-1202)."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -37,24 +43,29 @@ def do_rstat(ctx):
             location.mana_rate,
         )
     )
+    # Stock area text ends in a newline; the JSON areas lost it (wave-4
+    # backlog item 8), so it is added back when missing, as act_info does.
     ch.send(
         "Room flags: %d.\nDescription:\n%s"
-        % (location.room_flags, location.description)
+        % (location.room_flags, _with_newline(location.description))
     )
     if location.extra_descr:
+        # Stock: a space between the keywords, none after the last.
         ch.send("Extra description keywords: '")
-        [ch.send(ed.keyword + " ") for ed in location.extra_descr]
+        ch.send(" ".join(ed.keyword for ed in location.extra_descr))
         ch.send("'.\n")
 
+    # Stock: " " and one_argument(name) -- the first word, lowercased --
+    # for each visible character, then for each object in the room.
     ch.send("Characters:")
     for rch_id in location.people:
         rch = instance.characters[rch_id]
         if ch.can_see(rch):
-            ch.send("%s " % rch.name if not rch.is_npc() else rch.short_descr)
+            ch.send(" " + game_utils.read_word(rch.name)[1])
     ch.send(".\nObjects:   ")
-    for obj_id in location.inventory[:]:
-        obj = instance.global_instances[obj_id]
-        ch.send("'%s' " % obj.name)
+    for obj_id in location.items:
+        obj = instance.items[obj_id]
+        ch.send(" " + game_utils.read_word(obj.name)[1])
     ch.send(".\n")
     for door, pexit in enumerate(location.exit):
         if pexit:
@@ -66,7 +77,7 @@ def do_rstat(ctx):
                     -1 if pexit.key is None else pexit.key,
                     pexit.exit_info,
                     pexit.keyword,
-                    pexit.description if pexit.description else "(none).\n",
+                    _with_newline(pexit.description) if pexit.description else "(none).\n",
                 )
             )
     return

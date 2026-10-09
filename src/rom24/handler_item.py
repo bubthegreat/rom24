@@ -811,6 +811,235 @@ def item_check(ch, obj):
         return False
 
 
+# --- Stock numbers for the port's named item data ---------------------------
+# Stock keeps an object's extra_flags and wear_flags, and a weapon's flags
+# (value[4]), as bit vectors, and every value[] as a number. The port keeps
+# the flags as names in item.flags, and some values as names: a weapon's
+# class (value[0]), the spells of a scroll, potion or pill (value[1..4]) and
+# of a wand or staff (value[3]), and the liquid of a drink container or
+# fountain (value[2]). act_wiz.c do_ostat prints stock's numbers and do_oset
+# takes them; these helpers convert both ways.
+
+_EXTRA_FLAG_NAMES = (
+    ("glow", merc.ITEM_GLOW),
+    ("hum", merc.ITEM_HUM),
+    ("dark", merc.ITEM_DARK),
+    ("lock", merc.ITEM_LOCK),
+    ("evil", merc.ITEM_EVIL),
+    ("invis", merc.ITEM_INVIS),
+    ("magic", merc.ITEM_MAGIC),
+    ("no_drop", merc.ITEM_NODROP),
+    ("bless", merc.ITEM_BLESS),
+    ("anti_good", merc.ITEM_ANTI_GOOD),
+    ("anti_evil", merc.ITEM_ANTI_EVIL),
+    ("anti_neutral", merc.ITEM_ANTI_NEUTRAL),
+    ("no_remove", merc.ITEM_NOREMOVE),
+    ("inventory", merc.ITEM_INVENTORY),
+    ("no_purge", merc.ITEM_NOPURGE),
+    ("rot_death", merc.ITEM_ROT_DEATH),
+    ("vis_death", merc.ITEM_VIS_DEATH),
+    ("non_metal", merc.ITEM_NONMETAL),
+    ("no_locate", merc.ITEM_NOLOCATE),
+    ("melt_drop", merc.ITEM_MELT_DROP),
+    ("had_timer", merc.ITEM_HAD_TIMER),
+    ("sell_extract", merc.ITEM_SELL_EXTRACT),
+    ("burn_proof", merc.ITEM_BURN_PROOF),
+    ("no_uncurse", merc.ITEM_NOUNCURSE),
+)
+# Each stock wear bit and the port slots it opens (game_utils
+# item_flags_from_bits). ITEM_TAKE is the "take" attribute and ITEM_NO_SAC
+# the "no_sac" restriction. The port's "light" slot comes from the item
+# type (stock wears a light in WEAR_LIGHT by type), not from a wear bit.
+_WEAR_FLAG_SLOTS = (
+    (merc.ITEM_WEAR_FINGER, ("left_finger", "right_finger")),
+    (merc.ITEM_WEAR_NECK, ("neck", "collar")),
+    (merc.ITEM_WEAR_BODY, ("body",)),
+    (merc.ITEM_WEAR_HEAD, ("head",)),
+    (merc.ITEM_WEAR_LEGS, ("legs",)),
+    (merc.ITEM_WEAR_FEET, ("feet",)),
+    (merc.ITEM_WEAR_HANDS, ("hands",)),
+    (merc.ITEM_WEAR_ARMS, ("arms",)),
+    (merc.ITEM_WEAR_SHIELD, ("off_hand",)),
+    (merc.ITEM_WEAR_ABOUT, ("about_body",)),
+    (merc.ITEM_WEAR_WAIST, ("waist",)),
+    (merc.ITEM_WEAR_WRIST, ("left_wrist", "right_wrist")),
+    (merc.ITEM_WIELD, ("main_hand",)),
+    (merc.ITEM_HOLD, ("held",)),
+    (merc.ITEM_WEAR_FLOAT, ("float",)),
+)
+_WEAPON_FLAG_NAMES = (
+    ("flaming", merc.WEAPON_FLAMING),
+    ("frost", merc.WEAPON_FROST),
+    ("vampiric", merc.WEAPON_VAMPIRIC),
+    ("sharp", merc.WEAPON_SHARP),
+    ("vorpal", merc.WEAPON_VORPAL),
+    ("two_handed", merc.WEAPON_TWO_HANDS),
+    ("shocking", merc.WEAPON_SHOCKING),
+    ("poison", merc.WEAPON_POISON),
+)
+# merc.h WEAPON_*. The areas name the spear class "staff" (const.c
+# weapon_table: "staff" is WEAPON_SPEAR), so both names read as 3.
+_WEAPON_CLASSES = {
+    "exotic": merc.WEAPON_EXOTIC,
+    "sword": merc.WEAPON_SWORD,
+    "dagger": merc.WEAPON_DAGGER,
+    "staff": merc.WEAPON_SPEAR,
+    "spear": merc.WEAPON_SPEAR,
+    "mace": merc.WEAPON_MACE,
+    "axe": merc.WEAPON_AXE,
+    "flail": merc.WEAPON_FLAIL,
+    "whip": merc.WEAPON_WHIP,
+    "polearm": merc.WEAPON_POLEARM,
+}
+_WEAPON_CLASS_NAMES = {
+    merc.WEAPON_EXOTIC: "exotic",
+    merc.WEAPON_SWORD: "sword",
+    merc.WEAPON_DAGGER: "dagger",
+    merc.WEAPON_SPEAR: "staff",
+    merc.WEAPON_MACE: "mace",
+    merc.WEAPON_AXE: "axe",
+    merc.WEAPON_FLAIL: "flail",
+    merc.WEAPON_WHIP: "whip",
+    merc.WEAPON_POLEARM: "polearm",
+}
+_SPELL_VALUES = {
+    merc.ITEM_SCROLL: (1, 2, 3, 4),
+    merc.ITEM_POTION: (1, 2, 3, 4),
+    merc.ITEM_PILL: (1, 2, 3, 4),
+    merc.ITEM_WAND: (3,),
+    merc.ITEM_STAFF: (3,),
+}
+_LIQUID_TYPES = (merc.ITEM_DRINK_CON, merc.ITEM_FOUNTAIN)
+
+
+def _flag_sets():
+    return types.SimpleNamespace(
+        attributes=set(), restrictions=set(), weapon=set(), slots=set()
+    )
+
+
+def stock_extra_flags(item):
+    """Stock obj->extra_flags for the port's named flags."""
+    names = item.item_attributes | item.item_restrictions
+    bits = 0
+    for name, bit in _EXTRA_FLAG_NAMES:
+        if name in names:
+            bits |= bit
+    return bits
+
+
+def stock_wear_flags(item):
+    """Stock obj->wear_flags for the port's take, no_sac and slot names."""
+    bits = 0
+    if "take" in item.item_attributes:
+        bits |= merc.ITEM_TAKE
+    if "no_sac" in item.item_restrictions:
+        bits |= merc.ITEM_NO_SAC
+    for bit, slots in _WEAR_FLAG_SLOTS:
+        if any(slot in item.equips_to for slot in slots):
+            bits |= bit
+    return bits
+
+
+def stock_weapon_flags(item):
+    """Stock weapon flags (value[4]) for the port's named weapon flags."""
+    bits = 0
+    for name, bit in _WEAPON_FLAG_NAMES:
+        if name in item.weapon_attributes:
+            bits |= bit
+    return bits
+
+
+def set_stock_extra_flags(item, bits):
+    """Stock `obj->extra_flags = bits`: the extra flag names become exactly
+    those of `bits`. Wear flags ("take", "no_sac") are left alone."""
+    names = {name for name, _ in _EXTRA_FLAG_NAMES}
+    item.flags._item_attributes -= names
+    item.flags._item_restrictions -= names
+    out = _flag_sets()
+    game_utils.item_flags_from_bits(bits, out, "extra flags")
+    item.flags._item_attributes |= out.attributes
+    item.flags._item_restrictions |= out.restrictions
+
+
+def set_stock_wear_flags(item, bits):
+    """Stock `obj->wear_flags = bits`: take, no_sac and the wear slots
+    become exactly those of `bits`. Extra flags are left alone."""
+    item.flags._item_attributes.discard("take")
+    item.flags._item_restrictions.discard("no_sac")
+    keep = item.flags._equips_to & {"light"}
+    item.flags._equips_to.clear()
+    item.flags._equips_to |= keep
+    out = _flag_sets()
+    game_utils.item_flags_from_bits(bits, out, "wear flags")
+    item.flags._item_attributes |= out.attributes
+    item.flags._item_restrictions |= out.restrictions
+    item.flags._equips_to |= out.slots
+
+
+def set_stock_weapon_flags(item, bits):
+    """Stock `obj->value[4] = bits` on a weapon. The port reads a weapon's
+    flags from item.flags, so set those; value[4] is kept in step."""
+    item.flags._weapon_attributes.clear()
+    out = _flag_sets()
+    game_utils.item_flags_from_bits(bits, out, "weapon flags")
+    item.flags._weapon_attributes |= out.weapon
+    item.value[4] = bits
+
+
+def stock_value(item, index):
+    """Stock obj->value[index] as a number. A spell is its sn (its index in
+    skill_table, -1 for none), a liquid its liq_table index, and a weapon's
+    class its merc.h WEAPON_* number."""
+    value = item.value[index]
+    if item.item_type == merc.ITEM_WEAPON and index == 0:
+        if isinstance(value, int):
+            return value
+        # const.c weapon_type: an unknown name is WEAPON_EXOTIC.
+        return _WEAPON_CLASSES.get(value, merc.WEAPON_EXOTIC)
+    if item.item_type == merc.ITEM_WEAPON and index == 4:
+        return stock_weapon_flags(item)
+    if index in _SPELL_VALUES.get(item.item_type, ()) and isinstance(value, str):
+        from rom24 import const
+
+        names = list(const.skill_table)
+        return names.index(value) if value in const.skill_table else -1
+    if index == 2 and item.item_type in _LIQUID_TYPES and isinstance(value, str):
+        from rom24 import const
+
+        names = list(const.liq_table)
+        return names.index(value) if value in const.liq_table else 0
+    return value if isinstance(value, int) else 0
+
+
+def set_stock_value(item, index, value):
+    """Stock `obj->value[index] = value`, stored in the port's form. A
+    number with no name in the port's tables is stored as stock's own
+    fallback: a weapon class becomes "exotic" (stock get_weapon_sn treats
+    an unknown class as exotic), a spell becomes "" (stock obj_cast_spell
+    ignores a bad sn), and a liquid becomes water (stock do_drink resets a
+    bad liquid to 0)."""
+    if item.item_type == merc.ITEM_WEAPON and index == 0:
+        item.value[0] = _WEAPON_CLASS_NAMES.get(value, "exotic")
+        return
+    if item.item_type == merc.ITEM_WEAPON and index == 4:
+        set_stock_weapon_flags(item, value)
+        return
+    if index in _SPELL_VALUES.get(item.item_type, ()):
+        from rom24 import const
+
+        names = list(const.skill_table)
+        item.value[index] = names[value] if 0 <= value < len(names) else ""
+        return
+    if index == 2 and item.item_type in _LIQUID_TYPES:
+        from rom24 import const
+
+        names = list(const.liq_table)
+        item.value[index] = names[value] if 0 <= value < len(names) else names[0]
+        return
+    item.value[index] = value
+
+
 def format_item_to_char(item, ch, fShort):
     if type(item) == int:
         item = instance.items[item]
