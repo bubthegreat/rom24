@@ -568,3 +568,25 @@ def test_spec_executioner_picks_the_first_criminal_in_room_order(
     assert result is True
     assert hits == [thief], hits
     assert discord.drain() == []
+
+
+def test_do_heal_uses_the_first_healer_in_room_order(discord, booted_world):
+    """healer.c do_heal: `for (mob = ch->in_room->people; mob; mob = mob
+    ->next_in_room) if (IS_NPC(mob) && IS_SET(mob->act, ACT_IS_HEALER))
+    break;` -- the FIRST healer in room order (room.people is
+    newest-first since Task 2, so this is the NEWER-arrived healer). The
+    port had no break, so it kept the LAST healer (the older one)."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Healpatient", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    older_healer = spawn_mob(3068, room)
+    older_healer.act.set_bit(merc.ACT_IS_HEALER)
+    older_healer.short_descr = "the old healer"
+    newer_healer = spawn_mob(3068, room)  # arrives after: first in room.people
+    newer_healer.act.set_bit(merc.ACT_IS_HEALER)
+    newer_healer.short_descr = "the new healer"
+
+    out = run(pc, "heal")
+
+    assert newer_healer.short_descr in out.lower(), out
+    assert older_healer.short_descr not in out.lower(), out
+    assert discord.drain() == []

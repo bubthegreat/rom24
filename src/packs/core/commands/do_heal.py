@@ -16,12 +16,17 @@ from rom24 import instance
 def do_heal(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    # check for healer
+    # check for healer. Stock healer.c do_heal: `for (mob = ch->in_room->
+    # people; mob; mob = mob->next_in_room) if (IS_NPC(mob) && IS_SET(mob
+    # ->act, ACT_IS_HEALER)) break;` -- the FIRST healer in room order
+    # (room.people is newest-first since Task 2). The port had no break,
+    # so it kept the LAST healer instead.
     mob = None
     for mob_id in ch.in_room.people[:]:
         healer = instance.characters[mob_id]
         if healer.is_npc() and healer.act.is_set(merc.ACT_IS_HEALER):
             mob = healer
+            break
     if not mob:
         ch.send("You can't do that here.\n")
         return
