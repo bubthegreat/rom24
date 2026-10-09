@@ -289,8 +289,10 @@ def mob_hit(ch, victim, dt):
         if ch.off_flags.is_set(OFF_BERSERK) and not ch.is_affected(AFF_BERSERK):
             ch.do_berserk("")
     elif number == 2:
+        # Stock: get_weapon_sn(ch) != gsn_hand_to_hand. The port's
+        # get_weapon_sn returns the skill NAME "hand to hand".
         if ch.off_flags.is_set(OFF_DISARM) or (
-            ch.get_weapon_sn() != "hand_to_hand"
+            ch.get_weapon_sn() != "hand to hand"
             and (ch.act.is_set(ACT_WARRIOR) or ch.act.is_set(ACT_THIEF))
         ):
             ch.do_disarm("")
@@ -1320,10 +1322,13 @@ def group_gain(ch, victim):
         gch.send("You receive %d experience points.\n" % xp)
         update.gain_exp(gch, xp)
         # equipment
-        for item_id in ch.equipped.values():
-            if not item_id:
+        # Stock walks ch->carrying (newest first) and skips objects with
+        # wear_loc == WEAR_NONE, so the zaps go out in carrying order, not
+        # wear-slot order.
+        for item_id in ch.inventory[:]:
+            item = instance.items.get(item_id)
+            if item is None or not item.equipped_to:
                 continue
-            item = instance.items[item_id]
             if (
                 (item.flags.anti_evil and ch.is_evil())
                 or (item.flags.anti_good and ch.is_good())
@@ -1331,7 +1336,7 @@ def group_gain(ch, victim):
             ):
                 handler_game.act("You are zapped by $p.", ch, item, None, TO_CHAR)
                 handler_game.act("$n is zapped by $p.", ch, item, None, TO_ROOM)
-                ch.unequip(item.equipped_to, False)
+                # Stock obj_from_char: unequips and removes in one step.
                 ch.get(item)
                 ch.in_room.put(item)
 

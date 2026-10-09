@@ -174,6 +174,38 @@ def test_mob_hit_area_attack_walks_char_list_from_room_head(monkeypatch, discord
         _gone(a_old, ch, victim, a_new)
 
 
+def test_mob_hit_unarmed_warrior_does_not_try_disarm(monkeypatch, discord, booted_world):
+    """fight.c mob_hit case 2 (339-344): an NPC without OFF_DISARM calls
+    do_disarm only if `get_weapon_sn(ch) != gsn_hand_to_hand`. The port's
+    get_weapon_sn returns the skill name "hand to hand", so an unarmed
+    ACT_WARRIOR mob must not call do_disarm."""
+    room = _room(FIGHT_ROOM)
+    ch = _plain_mob(room)
+    victim = _plain_mob(room)
+    ch.act.set_bit(merc.ACT_WARRIOR)
+    assert ch.get_eq("main_hand") is None
+    ch.wait = 0
+    ch.fighting = victim
+
+    def fake_range(low, high):
+        if (low, high) == (0, 2):
+            return 0  # no mage/cleric cast
+        if (low, high) == (0, 8):
+            return 2  # the disarm case
+        return high  # number_percent: no second/third attack
+
+    monkeypatch.setattr(game_utils, "number_range", fake_range)
+    monkeypatch.setattr(fight, "one_hit", lambda c, v, dt: None)
+    tried = []
+    monkeypatch.setattr(ch, "do_disarm", lambda arg: tried.append(arg), raising=False)
+    try:
+        fight.mob_hit(ch, victim, merc.TYPE_UNDEFINED)
+        assert tried == []
+        assert discord.drain() == []
+    finally:
+        _gone(ch, victim)
+
+
 # --- one_hit -------------------------------------------------------------------
 
 
@@ -323,3 +355,31 @@ def test_do_disarm_armed_npc_without_off_disarm(monkeypatch, discord, booted_wor
 # --- group_gain ----------------------------------------------------------------
 
 
+def test_group_gain_zaps_worn_gear_in_carrying_order(monkeypatch, discord, booted_world):
+    """fight.c group_gain (1750-1765): the zap loop walks ch->carrying
+    (newest first) and skips unworn objects. Two zapped items go out in
+    carrying order, not in wear-slot order."""
+    room = _room(FIGHT_ROOM)
+    pc = make_pc(name="Auditzapper", room_vnum=FIGHT_ROOM, level=20)
+    victim = _plain_mob(room, level=20)
+    vest = spawn_item(VEST, pc)  # older: body slot comes first in slot order
+    pc.equip(vest, to_loc="body")
+    sword = spawn_item(SWORD, pc)  # newer: first in ch->carrying
+    pc.equip(sword, to_loc="main_hand")
+    vest.flags.anti_evil = True
+    sword.flags.anti_evil = True
+    pc.alignment = -1000
+    victim.alignment = -1000
+    pc.captured.clear()
+    try:
+        fight.group_gain(pc, victim)
+        out = "".join(pc.captured)
+        first = out.index("You are zapped by %s" % sword.short_descr)
+        second = out.index("You are zapped by %s" % vest.short_descr)
+        assert first < second
+        assert discord.drain() == []
+    finally:
+        for item in (sword, vest):
+            if item.instance_id in instance.items:
+                item.extract()
+        _gone(pc, victim)
