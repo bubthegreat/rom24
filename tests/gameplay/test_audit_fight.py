@@ -177,6 +177,69 @@ def test_mob_hit_area_attack_walks_char_list_from_room_head(monkeypatch, discord
 # --- one_hit -------------------------------------------------------------------
 
 
+@pytest.mark.parametrize(
+    "flag, dam_type",
+    [
+        ("vampiric", merc.DAM_NEGATIVE),
+        ("flaming", merc.DAM_FIRE),
+        ("frost", merc.DAM_COLD),
+        ("shocking", merc.DAM_LIGHTNING),
+    ],
+)
+def test_one_hit_weapon_flags_fire_without_poison(monkeypatch, discord, booted_world, flag, dam_type):
+    """fight.c one_hit (589-625): the vampiric, flaming, frost and shocking
+    blocks each sit beside the poison block, not inside it. A flaming sword
+    that is not also poisoned still burns."""
+    room = _room(FIGHT_ROOM)
+    pc = make_pc(name="Auditweapon%s" % flag.capitalize(), room_vnum=FIGHT_ROOM, level=30)
+    mob = _plain_mob(room)
+    sword = spawn_item(SWORD, pc)
+    pc.equip(sword, to_loc="main_hand")
+    setattr(sword.flags, flag, True)
+    assert not sword.flags.poison
+    _fight(pc, mob)
+    dealt = []
+
+    def fake_damage(ch, victim, dam, dt, dtype, show):
+        dealt.append(dtype)
+        return True
+
+    monkeypatch.setattr(fight, "damage", fake_damage)
+    for name in ("fire_effect", "cold_effect", "shock_effect"):
+        monkeypatch.setattr(effects, name, lambda *a, **k: None)
+    # diceroll 19 always hits; every other draw takes its low end.
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: 19 if (low, high) == (0, 19) else low)
+    try:
+        fight.one_hit(pc, mob, merc.TYPE_UNDEFINED)
+        assert dam_type in dealt
+        assert discord.drain() == []
+    finally:
+        _gone(pc, mob)
+
+
+def test_one_hit_skill_dt_unarmed_uses_own_dam_type(monkeypatch, discord, booted_world):
+    """fight.c one_hit (426-432): for dt < TYPE_HIT (a skill such as
+    backstab) with no weapon, dam_type is attack_table[ch->dam_type].damage,
+    not DAM_BASH."""
+    room = _room(FIGHT_ROOM)
+    ch = _plain_mob(room)
+    victim = _plain_mob(room)
+    slash = next(i for i, a in const.attack_table.items() if a.damage == merc.DAM_SLASH)
+    ch.dam_type = slash
+    assert ch.get_eq("main_hand") is None
+    dealt = []
+    monkeypatch.setattr(
+        fight, "damage", lambda c, v, dam, dt, dtype, show: dealt.append(dtype) or False
+    )
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)  # diceroll 0: a miss
+    try:
+        fight.one_hit(ch, victim, "backstab")
+        assert dealt == [merc.DAM_SLASH]
+        assert discord.drain() == []
+    finally:
+        _gone(ch, victim)
+
+
 # --- death_cry -----------------------------------------------------------------
 
 

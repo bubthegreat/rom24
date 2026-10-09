@@ -344,10 +344,12 @@ def one_hit(ch, victim, dt):
         else:
             dam_type = const.attack_table[dt - TYPE_HIT].damage
     else:
+        # A skill-name dt (e.g. "backstab") is stock's dt < TYPE_HIT:
+        # attack_table[wield->value[3]] or, unarmed, attack_table[ch->dam_type].
         if wield:
             dam_type = const.attack_table[wield.value[3]].damage
         else:
-            dam_type = -1
+            dam_type = const.attack_table[ch.dam_type].damage
 
     if dam_type == -1:
         dam_type = DAM_BASH
@@ -518,41 +520,43 @@ def one_hit(ch, victim, dt):
                         "The poison on $p has worn off.", ch, wield, None, TO_CHAR
                     )
 
-            if ch.fighting == victim and wield.flags.vampiric:
-                dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 1)
-                handler_game.act("$p draws life from $n.", victim, wield, None, TO_ROOM)
-                handler_game.act(
-                    "You feel $p drawing your life away.", victim, wield, None, TO_CHAR
-                )
-                damage(ch, victim, dam, 0, DAM_NEGATIVE, False)
-                ch.alignment = max(-1000, ch.alignment - 1)
-                ch.hit += game_utils.c_div(dam, 2)
-            if ch.fighting == victim and wield.flags.flaming:
-                dam = game_utils.number_range(1, game_utils.c_div(wield.level, 4) + 1)
-                handler_game.act("$n is burned by $p.", victim, wield, None, TO_ROOM)
-                handler_game.act("$p sears your flesh.", victim, wield, None, TO_CHAR)
-                effects.fire_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
-                damage(ch, victim, dam, 0, DAM_FIRE, False)
-            if ch.fighting == victim and wield.flags.frost:
-                dam = game_utils.number_range(1, game_utils.c_div(wield.level, 6) + 2)
-                handler_game.act("$p freezes $n.", victim, wield, None, TO_ROOM)
-                handler_game.act(
-                    "The cold touch of $p surrounds you with ice.",
-                    victim,
-                    wield,
-                    None,
-                    TO_CHAR,
-                )
-                effects.cold_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
-                damage(ch, victim, dam, 0, DAM_COLD, False)
-            if ch.fighting == victim and wield.flags.shocking:
-                dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 2)
-                handler_game.act(
-                    "$n is struck by lightning from $p.", victim, wield, None, TO_ROOM
-                )
-                handler_game.act("You are shocked by $p.", victim, wield, None, TO_CHAR)
-                effects.shock_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
-                damage(ch, victim, dam, 0, DAM_LIGHTNING, False)
+        # Stock: the vampiric/flaming/frost/shocking blocks sit beside the
+        # poison block, not inside it (fight.c one_hit ~589-625).
+        if ch.fighting == victim and wield.flags.vampiric:
+            dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 1)
+            handler_game.act("$p draws life from $n.", victim, wield, None, TO_ROOM)
+            handler_game.act(
+                "You feel $p drawing your life away.", victim, wield, None, TO_CHAR
+            )
+            damage(ch, victim, dam, 0, DAM_NEGATIVE, False)
+            ch.alignment = max(-1000, ch.alignment - 1)
+            ch.hit += game_utils.c_div(dam, 2)
+        if ch.fighting == victim and wield.flags.flaming:
+            dam = game_utils.number_range(1, game_utils.c_div(wield.level, 4) + 1)
+            handler_game.act("$n is burned by $p.", victim, wield, None, TO_ROOM)
+            handler_game.act("$p sears your flesh.", victim, wield, None, TO_CHAR)
+            effects.fire_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
+            damage(ch, victim, dam, 0, DAM_FIRE, False)
+        if ch.fighting == victim and wield.flags.frost:
+            dam = game_utils.number_range(1, game_utils.c_div(wield.level, 6) + 2)
+            handler_game.act("$p freezes $n.", victim, wield, None, TO_ROOM)
+            handler_game.act(
+                "The cold touch of $p surrounds you with ice.",
+                victim,
+                wield,
+                None,
+                TO_CHAR,
+            )
+            effects.cold_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
+            damage(ch, victim, dam, 0, DAM_COLD, False)
+        if ch.fighting == victim and wield.flags.shocking:
+            dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 2)
+            handler_game.act(
+                "$n is struck by lightning from $p.", victim, wield, None, TO_ROOM
+            )
+            handler_game.act("You are shocked by $p.", victim, wield, None, TO_CHAR)
+            effects.shock_effect(victim, game_utils.c_div(wield.level, 2), dam, TARGET_CHAR)
+            damage(ch, victim, dam, 0, DAM_LIGHTNING, False)
     return
 
 
