@@ -35,12 +35,16 @@ def do_zap(ctx):
             ch.send("Zap whom or what?\n")
             return
     else:
+        # Stock act_obj.c do_zap 2081-2086: a character match leaves obj
+        # NULL (get_obj_here is not called).
         victim = ch.get_char_room(arg)
-        obj = ch.get_item_here(arg)
+        if victim is None:
+            obj = ch.get_item_here(arg)
         if not victim and not obj:
             ch.send("You can't find it.\n")
             return
-        state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    # Stock act_obj.c do_zap 2089: the lag follows either target branch.
+    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
 
     if wand.value[2] > 0:
         if victim:

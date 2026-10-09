@@ -44,12 +44,14 @@ def do_envenom(ctx):
                     ch.check_improve("envenom", True, 4)
             state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
             return
+        # Stock act_obj.c do_envenom 874-878: only the improve depends on
+        # value[3]; the lag and the return always follow a failure.
         handler_game.act("You fail to poison $p.", ch, item, None, merc.TO_CHAR)
         if not item.value[3]:
             if ch.is_pc:
                 ch.check_improve("envenom", False, 4)
-            state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
-            return
+        state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
+        return
     if item.item_type == merc.ITEM_WEAPON:
         if (
             item.flags.flaming
@@ -71,7 +73,11 @@ def do_envenom(ctx):
         ):
             ch.send("You can only envenom edged weapons.\n")
             return
-        if state_checks.IS_WEAPON_STAT(item, merc.WEAPON_POISON):
+        # Stock act_obj.c do_envenom 902: IS_WEAPON_STAT(obj,
+        # WEAPON_POISON). The port keeps live weapon flags on item.flags
+        # (a TO_WEAPON affect sets them there); value[4] holds only the
+        # area file's bits and goes stale.
+        if item.flags.poison:
             handler_game.act("$p is already envenomed.", ch, item, None, merc.TO_CHAR)
             return
         percent = game_utils.number_range(1, 100)

@@ -23,8 +23,16 @@ def do_brandish(ctx):
     if staff.item_type != merc.ITEM_STAFF:
         ch.send("You can brandish only with a staff.\n")
         return
+    # Stock act_obj.c do_brandish 1970-1976: a bad sn is < 0, >= MAX_SKILL
+    # or a spell_fun of 0 ("reserved"; the port's SPELL_FUN_NULL). A skill's
+    # spell_fun is spell_null (None here), which is not bad: it runs and
+    # says "That's not a spell!".
     sn = staff.value[3]
-    if not sn or not const.skill_table[sn].spell_fun:
+    if (
+        not sn
+        or sn not in const.skill_table
+        or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL
+    ):
         logger.error("BUG: Do_brandish: bad sn %s.", sn)
         return
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)

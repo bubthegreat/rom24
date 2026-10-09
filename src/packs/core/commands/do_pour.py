@@ -14,7 +14,9 @@ def do_pour(ctx):
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
-    argument, arg2 = game_utils.read_word(argument)
+    # Stock act_obj.c do_pour 1016-1056: after the first word, the whole
+    # rest of the line is the target ("out", an object, or a character).
+    arg2 = argument
 
     if not arg or not arg2:
         ch.send("Pour what into what?\n")
@@ -26,7 +28,7 @@ def do_pour(ctx):
     if out.item_type != merc.ITEM_DRINK_CON:
         ch.send("That's not a drink container.\n")
         return
-    if arg2 == "out":
+    if arg2.lower() == "out":
         if out.value[1] == 0:
             ch.send("It's already empty.\n")
             return
@@ -59,7 +61,9 @@ def do_pour(ctx):
             return
         into = vch.get_eq("held")
         if not into:
+            # Stock act_obj.c do_pour 1068-1072: no newline, and return.
             ch.send("They aren't holding anything.")
+            return
 
     if into.item_type != merc.ITEM_DRINK_CON:
         ch.send("You can only pour into other drink containers.\n")

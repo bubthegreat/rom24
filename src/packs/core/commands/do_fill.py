@@ -22,6 +22,9 @@ def do_fill(ctx):
     if not obj:
         ch.send("You do not have that item.\n")
         return
+    # Stock act_obj.c do_fill 962-977: no fountain in the room is "There
+    # is no fountain here!" (fountain was unset here, an UnboundLocalError).
+    fountain = None
     for f_id in ch.in_room.items:
         f = instance.items[f_id]
         if f.item_type == merc.ITEM_FOUNTAIN:

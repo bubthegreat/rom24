@@ -30,8 +30,12 @@ def do_recite(ctx):
     if not arg2:
         victim = ch
     else:
+        # Stock act_obj.c do_recite 1920-1925: `(victim = get_char_room())
+        # == NULL && (obj = get_obj_here()) == NULL`; a character match
+        # leaves obj NULL.
         victim = ch.get_char_room(arg2)
-        obj = ch.get_item_here(arg2)
+        if victim is None:
+            obj = ch.get_item_here(arg2)
         if not victim and not obj:
             ch.send("You can't find it.\n")
             return
