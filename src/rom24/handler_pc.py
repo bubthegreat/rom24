@@ -141,6 +141,8 @@ class Pc(living.Living):
                 # character it pointed at. Stock never saves reply, so a
                 # loaded character has none.
                 kwargs.pop("reply", None)
+                # Nor was_in_room (stock fread_char reads only the room).
+                kwargs.pop("was_in_room", None)
                 # A pfile with no marker was written oldest-first.
                 oldest_first = kwargs.pop("list_order", None) != LIST_ORDER
                 [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
@@ -884,10 +886,23 @@ class Pc(living.Living):
                 # character into the pfile, and two players who had traded
                 # tells recursed until RecursionError.
                 "reply",
+                # Nor ch->was_in_room (a live room); see "Room" below.
+                "was_in_room",
             ):
                 continue
             else:
                 tmp_dict[k] = v
+
+        # Stock save.c fwrite_char (197-201) writes "Room": was_in_room's
+        # vnum while the character idles in limbo, else its own room. The
+        # port's room is _environment (the room's id) and _room_vnum.
+        if (
+            self.was_in_room is not None
+            and self.in_room is not None
+            and self.in_room.vnum == merc.ROOM_VNUM_LIMBO
+        ):
+            tmp_dict["_environment"] = self.was_in_room.instance_id
+            tmp_dict["_room_vnum"] = self.was_in_room.vnum
 
         # Stock writes Plyd as ch->played + (current_time - ch->logon) on
         # every save (save.c fwrite_char), without ever mutating ch->played
@@ -1020,13 +1035,14 @@ class Pc(living.Living):
             logger.info("Loading %s player data", player_name)
             with open(filename, "r") as fp:
                 raw = json.load(fp)
-            # A pfile saved before to_json left reply out holds the whole
-            # character it pointed at. Decoding that would build (and, for a
-            # mob, register) a copy of it, so drop it first. Stock never
-            # saves ch->reply.
+            # A pfile saved before to_json left reply and was_in_room out
+            # holds the whole character or room they pointed at. Decoding
+            # that would build (and register over the live one) a copy of
+            # it, so drop them first. Stock never saves either pointer.
             for fields in raw.values() if isinstance(raw, dict) else ():
                 if isinstance(fields, dict):
                     fields.pop("reply", None)
+                    fields.pop("was_in_room", None)
             obj = json.loads(json.dumps(raw), object_hook=instance.from_json)
             if isinstance(obj, Pc):
                 obj._last_login = time.time()

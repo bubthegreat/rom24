@@ -50,6 +50,27 @@ def process_input():
             _process_descriptor(d)
 
 
+def stop_idling(ch):
+    """Stock comm.c stop_idling (2315-2330): a playing character that idled
+    into limbo (update.c char_update) goes back to was_in_room."""
+    desc = getattr(ch, "desc", None)
+    was_in_room = getattr(ch, "was_in_room", None)
+    if (
+        ch is None
+        or desc is None
+        or not desc.is_connected(nanny.con_playing)
+        or was_in_room is None
+        or ch.in_room is None
+        or ch.in_room.vnum != merc.ROOM_VNUM_LIMBO
+    ):
+        return
+    ch.timer = 0
+    ch.in_room.get(ch)
+    was_in_room.put(ch)
+    ch.was_in_room = None
+    handler_game.act("$n has returned from the void.", ch, None, None, merc.TO_ROOM)
+
+
 def _process_descriptor(d):
     """Run one queued input line. A failure reaches only this descriptor."""
     head = d.command_list[0] if d.command_list else None
@@ -75,6 +96,9 @@ def _process_descriptor(d):
     d.send_pending = True
     paging = _paging(d)
     with boundary.guard("command", ch=ch, cmd=cmd, room=room, trips=False) as g:
+        # Stock comm.c game_loop (763): stop_idling(d->character) for every
+        # line read, before the pager, the interpreter or the nanny.
+        stop_idling(d.character)
         # Stock game_loop: while paged text is waiting, the line goes to the
         # pager (show_string), not to the interpreter or nanny.
         if paging:

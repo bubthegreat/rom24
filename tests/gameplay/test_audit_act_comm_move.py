@@ -19,13 +19,22 @@ import pytest
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import (
+    comm,
     game_utils,
     handler_ch,
     handler_magic,
     handler_pc,
     instance,
     merc,
+    nanny,
     settings,
+    update,
+)
+from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
+    _enter_game,
+    _log_back_in,
+    _type,
+    new_login,
 )
 
 ROOM = 3008  # The Defunct Reception: lit, not safe, one exit (down)
@@ -506,6 +515,7 @@ def test_open_and_close_a_door_that_leads_nowhere(discord, booted_world, command
 # --- act_move.c: lock, unlock, pick -------------------------------------------------
 
 
+@pytest.mark.parametrize("key", [-1, None])
 @pytest.mark.parametrize(
     "command,expected",
     [
@@ -515,16 +525,19 @@ def test_open_and_close_a_door_that_leads_nowhere(discord, booted_world, command
     ],
 )
 def test_a_keyless_door_cannot_be_locked_unlocked_or_picked(
-    monkeypatch, discord, booted_world, command, expected
+    monkeypatch, discord, booted_world, command, expected, key
 ):
     """act_move.c do_lock (607), do_unlock (715), do_pick (844): an exit
     whose key is below 0 (the area file's -1) can't be locked. The port's
-    Exit turned every key <= 0 into None, and `None < 0` raised TypeError."""
+    Exit turned every key <= 0 into None, and `None < 0` raised TypeError.
+    The Exit now keeps -1. An exit built with no key at all still has None
+    (world_classes.Exit's default), which the three commands read as -1."""
     monkeypatch.setattr(game_utils, "number_range", lambda lo, hi: lo)
     pc = make_pc(name="Keyless" + command, room_vnum=HQ, level=30)
     pc.learned["pick lock"] = 100
     try:
         with _door(HQ, merc.DIR_EAST) as pexit:
+            pexit.key = key
             _closed(pexit, locked=(command != "lock"))
             assert run(pc, "%s door" % command) == expected
         assert discord.drain() == []
@@ -783,3 +796,115 @@ def test_portal_spells_store_the_target_room_vnum(monkeypatch, discord, booted_w
     finally:
         _gone(*made)
         _gone(caster, target)
+
+
+# --- comm.c stop_idling, update.c char_update, save.c: the void (fix round 1) --
+
+
+def _limbo():
+    return _room(merc.ROOM_VNUM_LIMBO)
+
+
+def _school():
+    return _room(merc.ROOM_VNUM_SCHOOL)
+
+
+def _void(d, ch):
+    """update.c char_update (686-697): at timer 12 a mortal's room goes to
+    was_in_room, the pfile is saved (level above 1), and ch moves to limbo."""
+    ch.level = 2
+    ch.timer = 11
+    update.char_update()
+    assert ch.in_room is _limbo()
+    assert ch.was_in_room is _school()
+
+
+def test_input_brings_an_idle_player_back_from_the_void(new_login, discord):
+    """comm.c game_loop (763) calls stop_idling(d->character) for every
+    line read. stop_idling (2315-2330) puts a playing character in limbo
+    back in was_in_room, clears it, resets the timer and shows "$n has
+    returned from the void.". The port had no stop_idling, so an idle
+    player stayed in limbo for good."""
+    d = new_login
+    ch = None
+    watcher = make_pc(name="Voidwatcher", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    try:
+        ch = _enter_game(d, "Voidreturner")
+        _void(d, ch)
+        start = len(watcher.captured)
+        _type(d, "look")
+        assert ch.in_room is _school()
+        assert ch.was_in_room is None
+        assert ch.timer == 0
+        assert "".join(watcher.captured[start:]) == (
+            "Voidreturner has returned from the void.\n"
+        )
+        assert discord.drain() == []
+    finally:
+        if d.character is not None:
+            d.character.extract(True)
+        comm.close_socket(d)
+        _gone(watcher)
+
+
+def test_a_player_saved_in_the_void_logs_back_in_to_the_room_left(new_login, discord):
+    """save.c fwrite_char (197-201) writes "Room was_in_room->vnum" while
+    the character is in limbo, and never the was_in_room pointer itself
+    (fread_char reads only the room). The port wrote the live Room into the
+    pfile, and its room was limbo, so the player came back in limbo."""
+    d = new_login
+    ch = None
+    try:
+        ch = _enter_game(d, "Voidsaver")
+        _void(d, ch)
+        ch.save(force=True)  # an autosave while in limbo
+        path = os.path.join(handler_pc.pfile_dir("Voidsaver"), "player.json")
+        with open(path) as fp:
+            fields = next(iter(json.load(fp).values()))
+        assert "was_in_room" not in fields
+        assert fields["_environment"] == _school().instance_id
+        assert fields["_room_vnum"] == merc.ROOM_VNUM_SCHOOL
+        # The connection drops and the character is gone (a reboot).
+        comm.close_socket(d)
+        ch.extract(True)
+        d = _log_back_in("Voidsaver")
+        ch = d.character
+        assert ch.in_room is _school()
+        assert ch.was_in_room is None
+        assert discord.drain() == []
+    finally:
+        if d.character is not None and d.character.instance_id in instance.characters:
+            d.character.extract(True)
+        comm.close_socket(d)
+
+
+def test_an_old_pfile_with_an_inlined_room_loads_without_replacing_it(discord, booted_world):
+    """fread_char never reads was_in_room. A pfile saved while voided held
+    the whole Room; decoding it built a copy and registered it over the
+    live room, so instance.rooms[id] was replaced. Pc.load now drops it
+    before decoding."""
+    pc = make_pc(name="Roomloader", room_vnum=ROOM)
+    square = _room(SQUARE)
+    loaded = None
+    try:
+        pc.save(force=True)
+        path = os.path.join(handler_pc.pfile_dir(pc.name), "player.json")
+        with open(path) as fp:
+            data = json.load(fp)
+        next(iter(data.values()))["was_in_room"] = json.loads(
+            json.dumps(square, default=instance.to_json)
+        )
+        with open(path, "w") as fp:
+            json.dump(data, fp)
+        pc.extract(True)
+        loaded = handler_pc.Pc.load(player_name="Roomloader")
+        _room(ROOM).put(loaded)  # as nanny does after the load
+        assert loaded.was_in_room is None
+        assert instance.rooms[square.instance_id] is square
+        assert instance.global_instances[square.instance_id] is square
+        assert discord.drain() == []
+    finally:
+        # Put the live room back if a regression replaced it.
+        instance.rooms[square.instance_id] = square
+        instance.global_instances[square.instance_id] = square
+        _gone(loaded, pc)
