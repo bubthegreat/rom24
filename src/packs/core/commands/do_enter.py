@@ -53,7 +53,11 @@ def do_enter(ctx):
         ):
             location = handler_room.get_random_room(ch)
         else:
-            location = instance.rooms[portal.value[3]]
+            # Stock act_enter.c do_enter (115-116): get_room_index(value[3]),
+            # a room vnum (NULL when no such room). spell_portal and
+            # spell_nexus store the vnum too.
+            room_ids = instance.instances_by_room.get(portal.value[3])
+            location = instance.rooms.get(room_ids[0]) if room_ids else None
         if (
             not location
             or location == old_room
@@ -80,7 +84,7 @@ def do_enter(ctx):
             handler_game.act("You enter $p.", ch, portal, None, merc.TO_CHAR)
         else:
             handler_game.act(
-                "You walk through $p and find yourself somewhere else:...",
+                "You walk through $p and find yourself somewhere else...",
                 ch,
                 portal,
                 None,
@@ -90,9 +94,9 @@ def do_enter(ctx):
         location.put(ch)
         if state_checks.IS_SET(
             portal.value[2], merc.GATE_GOWITH
-        ):  # take the gate along
-            portal.get()
-            portal.put(location)
+        ):  # take the gate along (stock obj_from_room, obj_to_room)
+            old_room.get(portal)
+            location.put(portal)
         if state_checks.IS_SET(portal.value[2], merc.GATE_NORMAL_EXIT):
             handler_game.act("$n has arrived.", ch, portal, None, merc.TO_ROOM)
         else:
@@ -110,7 +114,9 @@ def do_enter(ctx):
         if old_room == location:
             return
         for fch_id in old_room.people[:]:
-            fch = instance.characters[fch_id]
+            fch = instance.characters.get(fch_id)
+            if fch is None:
+                continue  # extracted while an earlier follower entered
             if not portal or portal.value[0] == -1:
                 # no following through dead portals
                 continue
@@ -142,16 +148,18 @@ def do_enter(ctx):
                     "$p fades out of existence.", ch, portal, None, merc.TO_ROOM
                 )
             elif old_room.people:
+                # Stock acts as old_room->people, the first character there.
+                first = instance.characters[old_room.people[0]]
                 handler_game.act(
                     "$p fades out of existence.",
-                    old_room.people,
+                    first,
                     portal,
                     None,
                     merc.TO_CHAR,
                 )
                 handler_game.act(
                     "$p fades out of existence.",
-                    old_room.people,
+                    first,
                     portal,
                     None,
                     merc.TO_ROOM,

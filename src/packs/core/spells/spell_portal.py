@@ -71,7 +71,9 @@ def spell_portal(ctx):
         instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
     )
     portal.timer = 2 + game_utils.c_div(level, 25)
-    portal.value[3] = victim.in_room.instance_id
+    # Stock magic2.c spell_portal: value[3] = the room's vnum, which
+    # do_enter reads with get_room_index.
+    portal.value[3] = victim.in_room.vnum
 
     ch.in_room.put(portal)
 

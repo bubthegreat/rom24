@@ -77,7 +77,9 @@ def spell_nexus(ctx):
         instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
     )
     portal.timer = 1 + game_utils.c_div(level, 10)
-    portal.value[3] = to_room.instance_id
+    # Stock magic2.c spell_nexus: value[3] = the room's vnum (do_enter
+    # reads it with get_room_index).
+    portal.value[3] = to_room.vnum
 
     from_room.put(portal)
 
@@ -93,7 +95,7 @@ def spell_nexus(ctx):
         instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
     )
     portal.timer = 1 + game_utils.c_div(level, 10)
-    portal.value[3] = from_room.instance_id
+    portal.value[3] = from_room.vnum
 
     to_room.put(portal)
 
