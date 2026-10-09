@@ -52,6 +52,17 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Decide: keep the port's line (and list it in the Global Constraints), or drop it for stock behavior.
    - Size: one line in do_guild.py, plus a test.
 
+14. **"prefix <text>" says "Prefix set to ..."** (Task 13, act_wiz.c `do_prefix`; numbered by arrival).
+   - Stock `do_prefix` (act_wiz.c 4349-4378) builds "Prefix changed to %s." or "Prefix set to %s." into `buf` (4367, 4372) and never sends it. Only clearing the prefix gives a message. It is a stock bug.
+   - The port's do_prefix.py sends the line. It is not one of the Global Constraints, so it is a divergence, but copying stock would leave the immortal untold.
+   - Decide: keep the port's line (and list it in the Global Constraints), or drop both sends for stock behavior.
+   - Size: two lines in do_prefix.py, plus a test.
+15. **"smote" keeps its match count from one listener to the next** (Task 13, act_wiz.c `do_smote`; numbered by arrival).
+   - Stock `do_smote` (act_wiz.c 343-434) sets `matches = 0` once, before the listener loop (347), and only the letter loop resets it. When the text ends with one listener's name, the next listener's pass starts with that count. If the next name has another length, it is never turned into "you". Example: "smote Amy hugs Cy and Bob" with Bob before Cy in the room: Bob sees "... and you", and Cy sees the text as typed. It is a stock bug.
+   - Task 13 ported the function letter for letter, this quirk included (the port's old version crashed on any listener named in the text). Test: `test_smote_keeps_the_match_count_from_one_listener_to_the_next`.
+   - Decide: keep stock's behavior, or reset `matches` for each listener (and list that in the Global Constraints).
+   - Size: one line in do_smote.py, plus that test.
+
 ## Found by the magic.c Part 1 audit (Task 7)
 
 2. **Affect lists are oldest first; stock's are newest first** (Task 7, magic.c enchant spells and identify; the list code is handler.c).
@@ -82,6 +93,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The JSON areas store the text without it. Task 9 adds it back at display time where act_info shows such text: `show_char_to_char_0` (long description), `show_char_to_char_1` (description), `do_look` (extra and exit descriptions, `_with_newline`), and `do_description` (a switched mob's own text). Other files add "\n" by hand (for example do_look's room description).
    - The one case this gets wrong: stock `do_string ... desc` (act_wiz.c 3750-3755) stores the text with no newline, so in stock the condition line runs on after it. The port cannot tell that text from area text, so it prints a newline.
    - Task 12 (act_wiz.c `do_mstat`) adds it back the same way for "Long  description:", so the "Mobile has special procedure" line no longer runs on after it.
+   - Task 13 (act_wiz.c `do_rstat`) adds it back the same way for the room description and each exit description, so "Extra description keywords" and the next "Door:" line start on their own lines.
    - Fix: keep the newline in the area JSON (or add it in the loader), keep `string` as stock does, and drop the display add-backs. Check every reader of these fields.
    - Size: medium. A loader change plus about 10 display sites, and tests.
 9. **An Npc keeps no `logon` or `played`** (Task 9, act_info.c `do_score`; the mob code is db.c / recycle.c).
@@ -89,3 +101,11 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port's `Npc` has neither field, and `do_score` crashed on it. Task 9 made `do_score` read them with defaults (played 0, logon now), so a switched mob shows 17 years and 0 hours.
    - Fix: set `logon` (and `played = 0`) on a mob when it is created, without saving them with a pet.
    - Size: about 5 lines plus a test.
+
+## Found by the act_wiz.c Part 2 audit (Task 13)
+
+16. **Extra descriptions load in file order; stock loads them in reverse** (Task 13, seen in `rstat` and `ostat`; the loader is db.c, Task 16).
+   - Stock load_rooms (db.c 983-984) and load_objects (db2.c 521-522; the old format in db.c 684-685) put each extra description at the head of the list, so a room's or an object index's list runs in reverse file order.
+   - The port's JSON areas keep file order. So `rstat` and `ostat` list the keywords in the opposite order from stock, and when two descriptions share a keyword, `look` finds the other one first.
+   - `string obj <x> ed` now puts the new description at the head, as stock does (Task 13), so the order matters only for the area's own descriptions.
+   - Size: reverse the lists in the JSON area loader (rooms and objects), plus a test; check every get_extra_descr caller. Do it with item 3.
