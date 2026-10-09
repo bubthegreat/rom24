@@ -19,7 +19,9 @@ def do_prompt(ctx):
             ch.send("You will now see prompts.\n")
             ch.comm.set_bit(merc.COMM_PROMPT)
         return
-    if argument.lower() == "all":
+    # Stock: !strcmp(argument, "all") -- case-sensitive; any other case
+    # is a literal custom prompt, not the default.
+    if argument == "all":
         buf = "<%hhp %mm %vmv> "
     else:
         if len(argument) > 50:

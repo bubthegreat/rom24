@@ -7,7 +7,7 @@ from types import MethodType
 
 from rom24 import comm, const, handler_magic, instance, merc, nanny, update
 
-from helpers import make_pc, spawn_mob, _room
+from helpers import make_pc, run, spawn_mob, _room
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _connect,
     _create_and_quit,
@@ -177,3 +177,22 @@ def test_process_descriptor_resets_switched_mobs_timer(discord, booted_world):
     assert mob.timer == 0
     assert imm.timer == 7
     assert discord.drain() == []
+
+
+def test_do_prompt_all_sets_the_stock_default_prompt(discord, booted_world):
+    """act_info.c do_prompt: `if(!strcmp(argument,"all")) strcpy(buf,
+    "<%hhp %mm %vmv> ")`. strcmp is case-sensitive, so only the exact
+    word "all" sets the default; any other case is a literal custom
+    prompt. The port compared with argument.lower() == "all", so
+    `prompt ALL` wrongly set the default prompt too, instead of the
+    literal string "ALL"."""
+    pc = make_pc(name="Promptee", room_vnum=merc.ROOM_VNUM_SCHOOL)
+
+    pc.captured.clear()
+    run(pc, "prompt all")
+    assert pc.prompt == "<%hhp %mm %vmv> "
+    assert "Prompt set to <%hhp %mm %vmv> \n" in "".join(pc.captured)
+
+    pc.captured.clear()
+    run(pc, "prompt ALL")
+    assert pc.prompt == "ALL"
