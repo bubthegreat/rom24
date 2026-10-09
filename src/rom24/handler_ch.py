@@ -1,4 +1,3 @@
-import collections
 import logging
 
 logger = logging.getLogger(__name__)
@@ -216,35 +215,42 @@ def stop_follower(ch):
 
 # * Can coalesce duplicated items.
 def show_list_to_char(clist, ch, fShort, fShowNothing):
+    # Stock act_info.c show_list_to_char (127-239).
     if not ch.desc:
         return
-    item_dict = collections.OrderedDict()
+    combine = ch.is_npc() or ch.comm.is_set(merc.COMM_COMBINE)
+    # One [text, count] per line shown, in list order. Only a combining
+    # viewer folds a repeated text into the line that first showed it.
+    shown = []
     for item_id in clist:
         item = instance.items[item_id]
         if not item.equipped_to and ch.can_see_item(item):
-            # logger.trace("Showing an item")
             frmt = handler_item.format_item_to_char(item, ch, fShort)
-            if frmt not in item_dict:
-                item_dict[frmt] = 1
+            for entry in shown if combine else ():
+                if entry[0] == frmt:
+                    entry[1] += 1
+                    break
             else:
-                item_dict[frmt] += 1
+                shown.append([frmt, 1])
 
-    if not item_dict and fShowNothing:
-        if ch.is_npc() or ch.comm.is_set(merc.COMM_COMBINE):
-            ch.send("     ")
-        ch.send("Nothing.\n")
-
-        # * Output the formatted list.
+    # * Output the formatted list.
     # comm imports this module at load time, so import it here.
     from rom24 import comm
 
     output = ""
-    for desc, count in item_dict.items():
-        if ch.is_npc() or ch.comm.is_set(merc.COMM_COMBINE) and count > 1:
-            output += "(%2d) %s\n" % (count, desc)
-        else:
-            for i in range(count):
-                output += "     %s\n" % desc
+    for frmt, count in shown:
+        # An empty text (no description) is skipped, but it still counts
+        # as shown, so "Nothing." is not printed for it (stock 200-204).
+        if not frmt:
+            continue
+        if combine:
+            output += "(%2d) " % count if count != 1 else "     "
+        output += frmt + "\n"
+
+    if fShowNothing and not shown:
+        if combine:
+            ch.send("     ")
+        ch.send("Nothing.\n")
     comm.page_to_char(output, ch)
 
 
@@ -276,10 +282,15 @@ def show_char_to_char_0(victim, ch):
         buf += "(THIEF) "
 
     if victim.is_npc() and victim.position == victim.start_pos and victim.long_descr:
+        # Stock 265-270 sends the long description as it is: it ends in a
+        # newline, and stock adds none. The JSON areas drop that newline,
+        # so add it back only when it is missing.
         buf += victim.long_descr
-        ch.send(buf)
+        if not buf.endswith("\n"):
+            buf += "\n"
         if ch.act.is_set(merc.PLR_OMNI):
-            ch.send("(%d)" % victim.vnum)
+            buf = buf[:-1] + "(%d)\n" % victim.vnum
+        ch.send(buf)
         return
 
     buf += state_checks.PERS(victim, ch)
@@ -351,10 +362,12 @@ def show_char_to_char_0(victim, ch):
             buf += "%s." % state_checks.PERS(victim.fighting, ch)
         else:
             buf += "someone who left??"
-    buf = buf.capitalize()
+    # Stock 399-401: add the line end, then raise only the first letter
+    # (buf[0] = UPPER(buf[0])). str.capitalize() lower-cased the rest.
+    buf = buf[:1].upper() + buf[1:]
     if victim.is_npc() and ch.act.is_set(merc.PLR_OMNI):
         buf += "(%s)" % victim.vnum
-    ch.send(buf)
+    ch.send(buf + "\n")
     return
 
 
@@ -366,7 +379,11 @@ def show_char_to_char_1(victim, ch):
             handler_game.act("$n looks at you.", ch, None, victim, merc.TO_VICT)
             handler_game.act("$n looks at $N.", ch, None, victim, merc.TO_NOTVICT)
     if victim.description:
-        ch.send(victim.description + "\n")
+        # Stock 426-429 sends the description as it is; it ends in a
+        # newline. A player's description keeps its newline, but the JSON
+        # areas drop it, so add it back only when it is missing.
+        text = victim.description
+        ch.send(text if text.endswith("\n") else text + "\n")
     else:
         handler_game.act(
             "You see nothing special about $M.", ch, None, victim, merc.TO_CHAR
@@ -394,13 +411,14 @@ def show_char_to_char_1(victim, ch):
         buf += " is in awful condition.\n"
     else:
         buf += " is bleeding to death.\n"
-    buf = buf.capitalize()
+    # Stock 459: buf[0] = UPPER(buf[0]); the rest keeps its case.
+    buf = buf[:1].upper() + buf[1:]
     ch.send(buf)
     found = False
-    for location, instance_id in victim.equipped.items():
-        if not instance_id:
-            continue
-        item = instance.items[instance_id]
+    # Stock 463 walks iWear 0..MAX_WEAR; eq_slot_strings is that order
+    # (the equipped dict puts the shield after the weapon).
+    for location in merc.eq_slot_strings:
+        item = victim.get_eq(location)
         if item and ch.can_see_item(item):
             if not found:
                 ch.send("\n")
@@ -429,6 +447,5 @@ def show_char_to_char(plist, ch):
             continue
         if ch.can_see(character):
             show_char_to_char_0(character, ch)
-            ch.send("\n")
         elif ch.in_room.is_dark() and character.is_affected(merc.AFF_INFRARED):
             ch.send("You see glowing red eyes watching YOU!\n")

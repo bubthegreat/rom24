@@ -13,7 +13,9 @@ def do_equipment(ctx):
     argument = ctx.arg
     ch.send("You are using:\n")
     found = False
-    for slot, item_id in ch.equipped.items():
+    # Stock act_info.c 2123 walks iWear 0..MAX_WEAR; eq_slot_strings is that
+    # order (the equipped dict puts the shield after the weapon).
+    for slot in merc.eq_slot_strings:
         item = ch.get_eq(slot)
         if not item:
             continue

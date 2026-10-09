@@ -21,6 +21,10 @@ from rom24 import merc
 class Npc(living.Living):
     template_count = 0
     instance_count = 0
+    # Stock recycle.c new_char (line 322) gives every character, mobs too,
+    # lines = PAGELEN. page_to_char reads it when a switched mob looks.
+    # A class default, so it is not saved with the mob.
+    lines = merc.PAGELEN
 
     def __init__(self, template=None, **kwargs):
         super().__init__()

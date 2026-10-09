@@ -440,7 +440,9 @@ def test_inventory_list_is_paged(booted_world, discord):
         assert out.endswith(CONTINUE), out
         assert len(out.splitlines()) == 1 + 8 + 1, out  # header, one page, prompt
         last = _type(d, "")
-        assert last.startswith("     a bag\n" * 2), last  # the last two bags
+        # Stock show_list_to_char (act_info.c 206-219) indents only for a
+        # combining viewer, so a long list has no leading column.
+        assert last.startswith("a bag\n" * 2), last  # the last two bags
         assert CONTINUE not in last
         assert d.showstr_point is None
         assert discord.drain() == []
