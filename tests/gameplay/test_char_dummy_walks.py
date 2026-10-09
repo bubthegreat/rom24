@@ -50,6 +50,10 @@ def test_sockets_lists_a_connection_at_the_password_prompt_by_name(new_login, di
         out = run(imm, "sockets")
 
         assert "Cdwaiting" in out
+        # [%3d %2d]: d.fileno() (the _FakeSock default, 1) and the
+        # connected-state number for con_get_old_password (2, from
+        # do_sockets._CON_STATE_NUMBERS).
+        assert "[  1  2] Cdwaiting@" in out, out
         assert "1 user" in out
         assert "No one by that name is connected." not in out
         assert discord.drain() == []

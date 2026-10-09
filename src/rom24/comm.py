@@ -40,6 +40,13 @@ def process_input():
         # input pass; _process_descriptor sets it again for a line read now.
         d.fcommand = False
         if d.cmd_ready and d.connected:
+            # Stock comm.c:737-738: `if (d->character != NULL)
+            # d->character->timer = 0;` -- reset as soon as input arrives,
+            # at ANY connection state, not only CON_PLAYING. A
+            # nanny.CharDummy (password/authenticator/break-connect
+            # prompt) has no timer field to reset.
+            if d.character is not None and hasattr(d.character, "timer"):
+                d.character.timer = 0
             _process_descriptor(d)
 
 
@@ -169,9 +176,12 @@ def process_output(self):
         # replaces the battle prompt, the blank line and the prompt.
         # "[[" and "]]" are the color-code escapes for "[" and "]"; a bare
         # "[H" would turn into the cursor-home code.
-        if _paging(self) and prompt_due:
+        # Stock process_output (comm.c:1224, 1226): both branches are
+        # guarded by `!merc_down` -- no paging prompt and no battle
+        # prompt once the mud is rebooting.
+        if not done and _paging(self) and prompt_due:
             self.send("[[Hit Return to continue]]\n")
-        elif body and self.is_connected(nanny.con_playing) and prompt_due:
+        elif not done and body and self.is_connected(nanny.con_playing) and prompt_due:
             # /* battle prompt */
             if body.fighting:
                 victim = body.fighting
@@ -288,10 +298,11 @@ def check_playing(d, name):
 
 # Look for link-dead player to reconnect.
 def check_reconnect(d, name, fConn):
-    # Stock comm.c check_reconnect walks char_list, which char_to_room
-    # (handler.c) builds newest-first (a new character is linked at the
-    # head). instance.players is insertion-ordered (oldest-first), so
-    # walk it reversed to match.
+    # Stock comm.c check_reconnect walks char_list, which is built
+    # newest-first: a new character links at the head, in CON_READ_MOTD
+    # (comm.c:2074-2075: `ch->next = char_list; char_list = ch;`) or in
+    # create_mobile (db.c:1737-1738). instance.players is insertion-
+    # ordered (oldest-first), so walk it reversed to match.
     for ch in reversed(list(instance.players.values())):
         if (
             not ch.is_npc()

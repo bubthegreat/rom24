@@ -28,6 +28,7 @@ from helpers import make_pc, run, spawn_item, spawn_mob, _room
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _connect,
     _create_and_quit,
+    _create_to,
     _gone,
     _type,
     new_login,
@@ -76,11 +77,13 @@ class _StubDesc:
 
 
 def test_check_reconnect_binds_the_newer_link_dead_pc(discord, booted_world):
-    """comm.c check_reconnect walks char_list, which stock's char_to_room
-    builds newest-first (new characters are linked at the head). Two
-    link-dead Pcs sharing a name: stock's reconnect finds the newer one
-    first. The port walked instance.players in insertion (oldest-first)
-    order."""
+    """comm.c check_reconnect walks char_list, which is built newest-
+    first: a new character links at the head, in CON_READ_MOTD
+    (comm.c:2074-2075) or create_mobile (db.c:1737-1738) -- not in
+    char_to_room (handler.c), which only places a character in a room.
+    Two link-dead Pcs sharing a name: stock's reconnect finds the newer
+    one first. The port walked instance.players in insertion
+    (oldest-first) order."""
     older = make_pc(name="Dupe", room_vnum=merc.ROOM_VNUM_SCHOOL)
     older.desc = None  # link-dead
     instance.players[older.instance_id] = older
@@ -155,6 +158,29 @@ def test_wait_decrements_for_a_character_still_in_the_nanny(
     finally:
         _type(d2, "")  # finish login so teardown can find/extract ch normally
         _gone(d2.character)
+
+
+def test_timer_resets_for_any_connection_state_on_input(discord, booted_world, monkeypatch):
+    """Fix round 1, minor item 10: comm.c:737-738 resets
+    d->character->timer = 0 whenever input arrives, at ANY connection
+    state -- not gated to CON_PLAYING. The port reset it only inside
+    _process_descriptor's CON_PLAYING branch, after the command ran.
+    con_read_motd always finishes login in the one line it reads
+    (transitioning to CON_PLAYING before that check runs), so it cannot
+    isolate the gap; con_get_new_race -> con_get_new_sex (mid-creation,
+    never CON_PLAYING) can."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    d = _connect()
+    _create_to(d, "Nltimerrace", "con_get_new_race")
+    ch = d.character
+    ch.timer = 7
+
+    _type(d, "human")  # input arrives at con_get_new_race
+
+    assert d.is_connected(nanny.con_get_new_sex)  # still mid-creation, not playing
+    assert ch.timer == 0
+    assert discord.drain() == []
+    _gone(d.character)
 
 
 class _SwitchDesc:
@@ -338,6 +364,32 @@ def test_close_socket_skips_link_death_spam_while_rebooting(
                 pc.extract(True)
 
 
+def test_process_output_sends_no_prompt_while_rebooting(
+    discord, booted_world, monkeypatch
+):
+    """Fix round 1, minor item 11: stock process_output (comm.c:1224,
+    1226) guards BOTH the paging prompt and the battle/normal prompt
+    with `!merc_down`. The port had neither check, so a prompt could
+    still be sent while the mud is rebooting (comm.done here)."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Promptreboot", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    d = _playing_client(pc, fileno=3)
+    d.fcommand = True
+
+    monkeypatch.setattr(comm, "done", False)
+    d.socket_send()
+    assert d.sock.sent, "control case: a prompt should send while not rebooting"
+
+    d.sock.sent.clear()
+    d.fcommand = True
+    monkeypatch.setattr(comm, "done", True)
+    d.socket_send()
+
+    assert d.sock.sent == [], d.sock.sent
+    assert discord.drain() == []
+    pc.extract(True)
+
+
 def test_pet_round_trip_matches_stocks_duplicate_innate_affect(
     discord, booted_world, monkeypatch
 ):
@@ -462,6 +514,30 @@ def test_get_item_from_container_works(discord, booted_world):
     assert discord.drain() == []
 
 
+def test_get_room_treats_allworthy_as_a_literal_name_not_an_all_form(
+    discord, booted_world
+):
+    """Fix round 1, minor item 8: do_get.py's room branch (no container)
+    used `arg1.startswith("all")`, so a literal item name like
+    "allworthy" counted as an "all"/"all.x" form (act_obj.c:216's rule
+    is `str_cmp(arg1,"all") && str_prefix("all.",arg1)` -- only exactly
+    "all", or "all."-prefixed). With two identical "allworthy sword"
+    items on the ground, the broken "all" scan swept up BOTH; the fixed
+    single-item lookup takes exactly one."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Getallworthy", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    first = spawn_item(LONGSWORD, room)
+    first.name = "allworthy sword"
+    second = spawn_item(LONGSWORD, room)
+    second.name = "allworthy sword"
+
+    out = run(pc, "get allworthy")
+
+    picked_up = sum(1 for i in pc.inventory if i in (first.instance_id, second.instance_id))
+    assert picked_up == 1, out
+    assert discord.drain() == []
+
+
 def test_get_missing_item_from_container_reports_the_miss(discord, booted_world):
     room = _room(merc.ROOM_VNUM_SCHOOL)
     pc = make_pc(name="Getmiss", room_vnum=merc.ROOM_VNUM_SCHOOL)
@@ -525,7 +601,11 @@ def test_get_char_room_skips_an_invisible_newer_match(discord, booted_world):
     assert discord.drain() == []
 
 
-def test_get_char_room_zero_and_negative_number_return_none(discord, booted_world):
+def test_get_char_room_zero_number_returns_none(discord, booted_world):
+    """`0.x` returns None: the count-while-scanning loop starts at 1 and
+    only climbs, so it can never equal 0. Negative numbers are a separate
+    concern (game_utils.number_argument cannot produce one today --
+    Task 18)."""
     room = _room(merc.ROOM_VNUM_SCHOOL)
     pc = make_pc(name="Roomzero", room_vnum=merc.ROOM_VNUM_SCHOOL)
     spawn_mob(3068, room)
@@ -688,11 +768,16 @@ def test_buy_one_takes_only_one(discord, booted_world):
     pc.gold, pc.silver = 1000, 0
     keeper = shop_utils.find_keeper(pc)
     _stock_lanterns(keeper, 4)
+    obj = shop_utils.get_obj_keeper(pc, keeper, "zqxcv")
+    cost = shop_utils.get_cost(keeper, obj, True)
+    wealth_before = pc.gold * 100 + pc.silver
 
     out = run(pc, "buy zqxcv")
 
     assert "you buy" in out.lower(), out
     assert len(_matching(keeper)) == 3, "keeper should have exactly 3 left"
+    wealth_after = pc.gold * 100 + pc.silver
+    assert wealth_before - wealth_after == cost, "charge must be cost x 1"
     assert discord.drain() == []
 
 
@@ -702,6 +787,9 @@ def test_buy_n_star_item_takes_exactly_n(discord, booted_world):
     keeper = shop_utils.find_keeper(pc)
     _stock_lanterns(keeper, 4)
     bought_before = sum(1 for i in pc.inventory if instance.items[i].vnum == LANTERN)
+    obj = shop_utils.get_obj_keeper(pc, keeper, "zqxcv")
+    cost = shop_utils.get_cost(keeper, obj, True)
+    wealth_before = pc.gold * 100 + pc.silver
 
     out = run(pc, "buy 2*zqxcv")
 
@@ -709,6 +797,32 @@ def test_buy_n_star_item_takes_exactly_n(discord, booted_world):
     bought_after = sum(1 for i in pc.inventory if instance.items[i].vnum == LANTERN)
     assert bought_after - bought_before == 2, out
     assert len(_matching(keeper)) == 2, "keeper should have exactly 2 left"
+    wealth_after = pc.gold * 100 + pc.silver
+    assert wealth_before - wealth_after == cost * 2, "charge must be cost x 2"
+    assert discord.drain() == []
+
+
+def test_buy_number_cap_rejects_out_of_range_multipliers(discord, booted_world):
+    """act_obj.c do_buy: `if (number < 1 || number > 99) { act("$n tells
+    you 'Get real!", ...); return; }`. 999* and 100* are too high; 0*
+    and -3* parse to a number below 1 (game_utils.mult_argument returns
+    0 for a non-digit prefix, which a leading '-' is). Every form must
+    move nothing and take nothing."""
+    for multiplier in ("999*", "100*", "0*", "-3*"):
+        pc = make_pc(name="Buycapped", room_vnum=3010)
+        pc.gold, pc.silver = 1000, 0
+        keeper = shop_utils.find_keeper(pc)
+        _stock_lanterns(keeper, 4)
+        matching_before = len(_matching(keeper))
+        wealth_before = pc.gold * 100 + pc.silver
+
+        out = run(pc, "buy %szqxcv" % multiplier)
+
+        assert "get real" in out.lower(), (multiplier, out)
+        assert sum(1 for i in pc.inventory if instance.items[i].vnum == LANTERN) == 0, multiplier
+        assert len(_matching(keeper)) == matching_before, (multiplier, "keeper's stock must be untouched")
+        assert pc.gold * 100 + pc.silver == wealth_before, (multiplier, "no gold taken")
+        pc.extract(True)
     assert discord.drain() == []
 
 

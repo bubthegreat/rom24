@@ -36,7 +36,7 @@ def do_get(ctx):
         return
 
     if not arg2:
-        if not arg1.startswith("all"):
+        if not _is_all_form(arg1):
             # 'get obj'
             item = ch.get_item_list(arg1, ch.in_room.items)
             if not item:
