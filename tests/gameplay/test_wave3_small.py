@@ -270,6 +270,12 @@ def test_do_prompt_suffix_space_rule(discord, booted_world):
     run(pc, "prompt <%h>")
     assert pc.prompt == "<%h> ", repr(pc.prompt)  # space appended: does not end in %c
 
+    # Fix round 2, item C: do_prompt.py:34's `.lower()` had no test.
+    # Stock str_cmp (str_suffix's comparison) ignores case, so an
+    # uppercase "%C" suffix must be treated the same as "%c": unchanged.
+    run(pc, "prompt <%h>%C")
+    assert pc.prompt == "<%h>%C", repr(pc.prompt)  # unchanged: already ends in %C (case-insensitive)
+
 
 def test_char_update_quits_only_the_oldest_idle_character(discord, booted_world):
     """update.c char_update: `if (ch->timer > 30) ch_quit = ch;` inside a
@@ -386,6 +392,38 @@ def test_process_output_sends_no_prompt_while_rebooting(
     d.socket_send()
 
     assert d.sock.sent == [], d.sock.sent
+    assert discord.drain() == []
+    pc.extract(True)
+
+
+def test_process_output_sends_no_paging_prompt_while_rebooting(
+    discord, booted_world, monkeypatch
+):
+    """Fix round 2, item B: the paging-prompt guard itself (comm.py
+    ~182, `not done and`) had no test -- only the battle/normal prompt
+    branch (the `elif`) was exercised in round 1. With paged text
+    pending (d.showstr_point set, so _paging(d) is True) and comm.done
+    = True, stock's "[Hit Return to continue]" banner must not reach
+    the socket."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    pc = make_pc(name="Pagereboot", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    d = _playing_client(pc, fileno=4)
+    d.showstr_point = "pending page text"
+    d.fcommand = True
+
+    monkeypatch.setattr(comm, "done", False)
+    d.socket_send()
+    assert any(b"Hit Return" in chunk for chunk in d.sock.sent), (
+        "control case: the paging prompt should send while not rebooting"
+    )
+
+    d.sock.sent.clear()
+    d.showstr_point = "pending page text"
+    d.fcommand = True
+    monkeypatch.setattr(comm, "done", True)
+    d.socket_send()
+
+    assert not any(b"Hit Return" in chunk for chunk in d.sock.sent), d.sock.sent
     assert discord.drain() == []
     pc.extract(True)
 
@@ -880,6 +918,79 @@ def test_multi_hit_decrements_a_link_dead_pcs_wait_and_daze(discord, booted_worl
     assert pc.wait == 2
     assert pc.daze == 1
     assert discord.drain() == []
+
+
+def test_multi_hit_leaves_a_connected_pcs_wait_and_daze_alone(discord, booted_world):
+    """Fix round 2, item A.1: the `ch.desc is None` gate itself
+    (fight.py ~131-134) had no test -- making the decrement
+    unconditional still passed the whole suite. A PC with a descriptor
+    (make_pc's stub desc, same as stock's d->character != NULL) must
+    NOT be decremented here; comm.c game_loop's descriptor walk alone
+    counts it down."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Deskedwaiter", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    assert pc.desc is not None  # make_pc's stub desc -- "connected"
+    pc.position = merc.POS_DEAD  # multi_hit returns right after the
+    # decrement, below the stunned check -- no combat setup needed.
+    pc.wait = merc.PULSE_VIOLENCE + 2
+    pc.daze = merc.PULSE_VIOLENCE + 1
+
+    fight.multi_hit(pc, pc, merc.TYPE_UNDEFINED)
+
+    assert pc.wait == merc.PULSE_VIOLENCE + 2, "a connected PC must not be decremented here"
+    assert pc.daze == merc.PULSE_VIOLENCE + 1, "a connected PC must not be decremented here"
+    assert discord.drain() == []
+
+
+def test_multi_hit_gate_matters_over_a_real_violence_round(discord, booted_world, monkeypatch):
+    """Fix round 2, item A.2 (stronger): a real TelnetClient PC in
+    merc.descriptor_list, fighting an NPC, run through one real
+    update_handler violence round (12 pulses; violence_update fires
+    once, on the 12th). Each combatant must lose exactly
+    PULSE_VIOLENCE: the PC through comm.c game_loop's descriptor walk
+    (1 per pulse x 12 pulses), the NPC through multi_hit's own
+    desc==None decrement (1 x PULSE_VIOLENCE, once per violence round).
+    Removing the `ch.desc is None` gate makes multi_hit ALSO decrement
+    the PC (it attacks the NPC too, inside the same violence_update
+    call), dropping the PC's wait from 28 to 16 instead of 28."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    mob = spawn_mob(3068, room)
+    pc = make_pc(name="Violencepc", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    d = TelnetClient(_FakeSock(), ("127.0.0.1", 4000))
+    comm.init_descriptor(d)
+    d.character = pc
+    pc.desc = d
+    d.set_connected(nanny.con_playing)
+    pc.position = merc.POS_FIGHTING
+    mob.position = merc.POS_FIGHTING
+    pc.fighting = mob
+    mob.fighting = pc
+    pc.wait = pc.daze = mob.wait = mob.daze = 40
+
+    monkeypatch.setattr(fight, "one_hit", lambda ch, v, dt: None)
+    monkeypatch.setattr(fight, "check_assist", lambda ch, v: None)
+    # Pin every pulse counter so this single pass fires nothing but the
+    # descriptor countdown and one violence_update call (same pattern
+    # as the item 4 / item 3-fix-round-1 tests).
+    monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)
+    monkeypatch.setattr(
+        update, "previous_pulse", 10_000 - 12 * merc.MILLISECONDS_PER_PULSE
+    )
+    monkeypatch.setattr(update, "pulse_area", 999)
+    monkeypatch.setattr(update, "pulse_npc", 999)
+    monkeypatch.setattr(update, "pulse_violence", 12)
+    monkeypatch.setattr(update, "pulse_point", 999)
+    monkeypatch.setattr(update, "pulse_music", 999)
+    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
+    monkeypatch.setattr(update, "aggr_update", lambda: None)
+
+    update.update_handler()
+
+    assert (pc.wait, pc.daze) == (28, 28), "descriptor walk only: 12 pulses x 1"
+    assert (mob.wait, mob.daze) == (28, 28), "multi_hit only: one violence round x PULSE_VIOLENCE"
+    assert discord.drain() == []
+    pc.extract(True)
 
 
 def test_multi_hit_wait_drop_lets_a_mob_bash_again(discord, booted_world, monkeypatch):
