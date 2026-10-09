@@ -19,7 +19,7 @@ from rom24 import (
 )
 from rom24.miniboa.telnet import TelnetClient
 
-from helpers import make_pc, run, spawn_mob, _room
+from helpers import make_pc, run, spawn_item, spawn_mob, _room
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _connect,
     _create_and_quit,
@@ -378,4 +378,66 @@ def test_extract_a_renamed_live_pc_does_not_raise(discord, booted_world):
     assert pc.instance_id not in instance.players
     assert instance.instances_by_player.get("Beforename", []) == []
     assert instance.instances_by_player.get("Afterrename", []) == []
+    assert discord.drain() == []
+
+
+LONGSWORD = 3022
+BAG = 3032  # an open container
+
+
+def test_get_item_from_container_works(discord, booted_world):
+    """act_obj.c do_get's container branch: `obj = get_obj_list(ch, arg1,
+    container->contains); if (obj == NULL) { act(...); return; } get_obj
+    (ch, obj, container);`. The port's `if not item is None:` was
+    inverted: a real match raised "I see nothing like that in the
+    <container>." and returned, and a genuine miss called get_item with
+    item=None (instead of reporting the miss)."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Getter", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    bag = spawn_item(BAG, room)
+    sword = spawn_item(LONGSWORD, bag)
+
+    out = run(pc, "get sword bag")
+
+    assert sword.instance_id in pc.inventory, out
+    assert sword.instance_id not in bag.inventory
+    assert discord.drain() == []
+
+
+def test_get_missing_item_from_container_reports_the_miss(discord, booted_world):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Getmiss", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    bag = spawn_item(BAG, room)
+
+    out = run(pc, "get nonexistent bag")
+
+    assert "I see nothing like that in the bag" in out, out
+    assert discord.drain() == []
+
+
+def test_get_all_from_container_works(discord, booted_world):
+    """'get all <container>' / 'get all.obj <container>' -- act_obj.c
+    do_get's second container branch, unaffected by the inverted check
+    (which only guarded the single-item path) but exercised here for
+    full container-branch coverage, as the brief asks."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Getall", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    bag = spawn_item(BAG, room)
+    sword = spawn_item(LONGSWORD, bag)
+
+    out = run(pc, "get all bag")
+
+    assert sword.instance_id in pc.inventory, out
+    assert discord.drain() == []
+
+
+def test_get_all_dot_item_from_container_works(discord, booted_world):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Getalldot", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    bag = spawn_item(BAG, room)
+    sword = spawn_item(LONGSWORD, bag)
+
+    out = run(pc, "get all.sword bag")
+
+    assert sword.instance_id in pc.inventory, out
     assert discord.drain() == []

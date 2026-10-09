@@ -12,6 +12,15 @@ from rom24 import state_checks
 from rom24 import instance
 
 
+def _is_all_form(word):
+    # Stock act_obj.c do_get: `str_cmp(arg1,"all") && str_prefix("all.",
+    # arg1)` is the singular-item branch's guard (both true => NOT "all"
+    # and NOT "all."-prefixed). The "all"/"all.x" branch is the negation:
+    # exactly "all", or "all."-prefixed. A word that merely starts with
+    # "all" (eg. "allsorts") is a literal item name, not this form.
+    return word == "all" or word.startswith("all.")
+
+
 def do_get(ctx):
     ch = ctx.ch
     argument = ctx.arg
@@ -51,7 +60,7 @@ def do_get(ctx):
                     )
     else:
         # 'get ... container'
-        if arg2.startswith("all"):
+        if _is_all_form(arg2):
             ch.send("You can't do that.\n")
             return
         container = ch.get_item_here(arg2)
@@ -73,10 +82,14 @@ def do_get(ctx):
                 "The $d is closed.", ch, None, container.name, merc.TO_CHAR
             )
             return
-        if not arg1.startswith("all"):
+        if not _is_all_form(arg1):
             # 'get obj container'
             item = ch.get_item_list(arg1, container.inventory)
-            if not item is None:
+            # Stock: `if (obj == NULL) { act(...); return; }`. This was
+            # inverted (`if not item is None`), so a real match raised the
+            # "I see nothing like that" error and returned, and a genuine
+            # miss called get_item with item=None instead of reporting it.
+            if item is None:
                 handler_game.act(
                     "I see nothing like that in the $T.", ch, None, arg2, merc.TO_CHAR
                 )
