@@ -46,6 +46,12 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Decide: keep the port's behavior (and list it in the Global Constraints), or fall through for stock behavior.
    - Size: dedent about 15 lines in do_auction.py, plus a test.
 
+13. **"guild <char> <clan>" tells the victim about a clan that is not independent** (Task 12, act_wiz.c `do_guild`; numbered by arrival).
+   - Stock `do_guild` (act_wiz.c 177-229) builds "You are now a member of clan %s." for a clan that is not independent (224-225) and never sends it. Only the independent branch tells the victim. It is a stock bug.
+   - The port's do_guild.py sends the line to the victim. It is not one of the Global Constraints, so it is a divergence, but copying stock would leave the new member untold.
+   - Decide: keep the port's line (and list it in the Global Constraints), or drop it for stock behavior.
+   - Size: one line in do_guild.py, plus a test.
+
 ## Found by the magic.c Part 1 audit (Task 7)
 
 2. **Affect lists are oldest first; stock's are newest first** (Task 7, magic.c enchant spells and identify; the list code is handler.c).
@@ -75,6 +81,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - In a stock area file, a room, exit, extra and mob description, and a mob's long description, each end with a newline before the `~`, and fread_string keeps it. act_info.c sends that text as it is.
    - The JSON areas store the text without it. Task 9 adds it back at display time where act_info shows such text: `show_char_to_char_0` (long description), `show_char_to_char_1` (description), `do_look` (extra and exit descriptions, `_with_newline`), and `do_description` (a switched mob's own text). Other files add "\n" by hand (for example do_look's room description).
    - The one case this gets wrong: stock `do_string ... desc` (act_wiz.c 3750-3755) stores the text with no newline, so in stock the condition line runs on after it. The port cannot tell that text from area text, so it prints a newline.
+   - Task 12 (act_wiz.c `do_mstat`) adds it back the same way for "Long  description:", so the "Mobile has special procedure" line no longer runs on after it.
    - Fix: keep the newline in the area JSON (or add it in the loader), keep `string` as stock does, and drop the display add-backs. Check every reader of these fields.
    - Size: medium. A loader change plus about 10 display sites, and tests.
 9. **An Npc keeps no `logon` or `played`** (Task 9, act_info.c `do_score`; the mob code is db.c / recycle.c).
