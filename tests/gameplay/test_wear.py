@@ -299,8 +299,10 @@ def test_look_omits_using_header_when_nothing_is_worn(booted_world, discord):
 
 
 def test_look_shows_using_header_once_something_is_worn(booted_world, discord):
-    pc = make_pc(name="Lookworn", room_vnum=3001, level=20)
+    # "lookworn" also prefixes the viewer's own name. Stock get_char_room
+    # takes the newest match, so the viewer arrives first.
     viewer = make_pc(name="Lookwornviewer", room_vnum=3001, level=20)
+    pc = make_pc(name="Lookworn", room_vnum=3001, level=20)
     vest = spawn_item(VEST, pc)
     vest.name = "lwvest vest"
     run(pc, "wear lwvest")

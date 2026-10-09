@@ -134,15 +134,15 @@ def test_make_corpse_does_not_message_a_no_remove_item(booted_world, discord):
         fight.make_corpse(victim)
 
         assert "You can't remove" not in "".join(victim.captured)
-        corpse = instance.items[room.items[-1]]
+        corpse = instance.items[room.items[0]]
         assert sword.instance_id in corpse.inventory
         assert discord.drain() == []
     finally:
         _gone(victim)
         if room.items:
-            last = instance.items[room.items[-1]]
-            if last.item_type in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
-                last.extract()
+            newest = instance.items[room.items[0]]
+            if newest.item_type in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
+                newest.extract()
 
 
 def test_make_corpse_floating_means_worn_in_the_float_slot(booted_world, discord):
@@ -155,16 +155,16 @@ def test_make_corpse_floating_means_worn_in_the_float_slot(booted_world, discord
         fight.make_corpse(victim)
 
         assert "falls to the floor" not in "".join(victim.captured)
-        corpse = instance.items[room.items[-1]]
+        corpse = instance.items[room.items[0]]
         assert stone.instance_id in corpse.inventory
         assert stone.instance_id not in room.items
         assert discord.drain() == []
     finally:
         _gone(victim)
         if room.items:
-            last = instance.items[room.items[-1]]
-            if last.item_type in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
-                last.extract()
+            newest = instance.items[room.items[0]]
+            if newest.item_type in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
+                newest.extract()
 
 
 # --- 5. do_clone: put() args in the right order, cloned gear re-equipped --------

@@ -16,11 +16,14 @@ def do_train(ctx):
     pOutput = ""
     if ch.is_npc():
         return
+    # Stock act_move.c do_train breaks out of the people loop at the first
+    # ACT_TRAIN mob (the newest arrival, since char_to_room prepends).
     trainer = None
     for mob_id in ch.in_room.people:
         mob = instance.characters[mob_id]
         if mob.is_npc() and mob.act.is_set(merc.ACT_TRAIN):
             trainer = mob
+            break
 
     if not trainer:
         ch.send("You can't do that here.\n")

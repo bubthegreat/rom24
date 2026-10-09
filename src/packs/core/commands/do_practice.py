@@ -39,11 +39,14 @@ def do_practice(ctx):
         if not ch.is_awake():
             ch.send("In your dreams, or what?\n")
             return
+        # Stock act_info.c do_practice breaks out of the people loop at the
+        # first ACT_PRACTICE mob (the newest arrival: char_to_room prepends).
         practitioner = None
         for mob_id in ch.in_room.people:
             mob = instance.characters[mob_id]
             if mob.is_npc() and mob.act.is_set(merc.ACT_PRACTICE):
                 practitioner = mob
+                break
 
         if not practitioner:
             ch.send("You can't do that here.\n")

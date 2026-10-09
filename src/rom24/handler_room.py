@@ -98,7 +98,9 @@ class Room(
 
     def put(self, instance_object):
         if not instance_object.instance_id in self.inventory:
-            self.inventory += [instance_object.instance_id]
+            # Stock char_to_room / obj_to_room (handler.c) prepend to
+            # room->people / room->contents: the newest arrival is first.
+            self.inventory.insert(0, instance_object.instance_id)
             instance_object._room_vnum = self.vnum
         else:
             raise ValueError(

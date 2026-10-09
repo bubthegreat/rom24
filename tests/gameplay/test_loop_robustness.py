@@ -60,10 +60,13 @@ def _gone(ch):
         ch.extract(True)
 
 
-def _give_pet(pc):
-    """A charmed follower set as ``pc.pet``, inserted after ``pc`` in the
-    room's people list (so it sorts after anyone already in the room)."""
-    pet = spawn_mob(PET_VNUM, pc.in_room)
+def _give_pet(pc, pet=None):
+    """A charmed follower set as ``pc.pet``. Stock char_to_room prepends, so
+    a room's people list is newest-first: a new pet sorts BEFORE everyone
+    already in the room. To have the pet sort after its owner, spawn it in
+    the room before the owner arrives and pass it in as ``pet``."""
+    if pet is None:
+        pet = spawn_mob(PET_VNUM, pc.in_room)
     pet.act.set_bit(merc.ACT_PET)
     pet.affected_by.set_bit(merc.AFF_CHARM)
     handler_ch.add_follower(pet, pc)
@@ -84,11 +87,13 @@ def test_check_assist_survives_an_assister_killing_a_pet_owner_mid_loop(
     ``instance.characters[rch_id]`` must not crash. Driven through
     ``fight.violence_update()`` so the real ``boundary.guard`` is exercised."""
     room = _empty_room()
-    attacker = spawn_mob(PET_VNUM, _room(room), level=10)
+    # Newest-first people list: arrive in the reverse of the wanted order.
+    pet = spawn_mob(PET_VNUM, _room(room))
+    victim = make_pc(name="Assistvictim", room_vnum=room, level=10)
+    _give_pet(victim, pet)
     helper = spawn_mob(PET_VNUM, _room(room), level=10)
     helper.off_flags.set_bit(merc.ASSIST_ALL)
-    victim = make_pc(name="Assistvictim", room_vnum=room, level=10)
-    pet = _give_pet(victim)
+    attacker = spawn_mob(PET_VNUM, _room(room), level=10)
 
     assert list(attacker.in_room.people) == [
         attacker.instance_id,
@@ -129,10 +134,12 @@ def test_purge_room_survives_an_owner_being_purged_before_its_pet(booted_world):
     """do_purge's room branch (no argument) extracts every NPC in the room.
     If one of them owns a pet (nuke_pets on extract) that sorts later in the
     room, the loop must not crash resolving the pet's already-extracted id."""
-    purger = make_pc(name="Purgeroom", room_vnum=_empty_room(), level=merc.MAX_LEVEL)
-    owner = spawn_mob(PET_VNUM, purger.in_room)
-    pet = spawn_mob(PET_VNUM, purger.in_room)
+    room = _room(_empty_room())
+    # Newest-first people list: arrive in the reverse of the wanted order.
+    pet = spawn_mob(PET_VNUM, room)
+    owner = spawn_mob(PET_VNUM, room)
     owner.pet = pet.instance_id
+    purger = make_pc(name="Purgeroom", room_vnum=room.vnum, level=merc.MAX_LEVEL)
 
     assert list(purger.in_room.people) == [
         purger.instance_id,
@@ -154,14 +161,16 @@ def test_brandish_survives_a_target_dying_mid_loop(booted_world, monkeypatch):
     their pet, sorted later in the room), the loop must not crash resolving
     the pet's id."""
     room = _empty_room()
+    # Newest-first people list: arrive in the reverse of the wanted order.
+    pet = spawn_mob(PET_VNUM, _room(room))
+    victim = make_pc(name="Brandishvictim", room_vnum=room, level=10)
+    _give_pet(victim, pet)
     caster = make_pc(name="Brandisher", room_vnum=room, level=50)
     staff = spawn_item(SWORD, caster)
     staff.item_type = merc.ITEM_STAFF
     staff.flags.two_handed = False
     staff.value = [50, 0, 3, "armor", 0]
     caster.raw_equip(staff, "held")
-    victim = make_pc(name="Brandishvictim", room_vnum=room, level=10)
-    pet = _give_pet(victim)
 
     assert list(caster.in_room.people) == [
         caster.instance_id,
@@ -191,11 +200,13 @@ def test_mob_hit_area_attack_survives_a_victim_dying_mid_loop(booted_world, monk
     fighting the attacker. If one hit kills a victim whose pet sorts later
     in the room, the loop must not crash resolving the pet's id."""
     room = _empty_room()
+    # Newest-first people list: arrive in the reverse of the wanted order.
+    pet = spawn_mob(PET_VNUM, _room(room))
+    side_target = make_pc(name="Areaside", room_vnum=room, level=10)
+    _give_pet(side_target, pet)
+    main_target = make_pc(name="Areamain", room_vnum=room, level=10)
     brute = spawn_mob(PET_VNUM, _room(room), level=30)
     brute.off_flags.set_bit(merc.OFF_AREA_ATTACK)
-    main_target = make_pc(name="Areamain", room_vnum=room, level=10)
-    side_target = make_pc(name="Areaside", room_vnum=room, level=10)
-    pet = _give_pet(side_target)
     main_target.fighting = brute
     side_target.fighting = brute
     brute.fighting = main_target

@@ -159,11 +159,13 @@ def test_gain_uses_the_first_trainer_in_the_room(booted_world, discord):
         if instance.characters[i].is_npc()
         and instance.characters[i].act.is_set(merc.ACT_GAIN)
     ]
+    # char_to_room prepends: the hidden trainer arrives last, so it is the
+    # first one in the people list.
+    seen = spawn_mob(3020, room)
+    seen.act.set_bit(merc.ACT_GAIN)
     hidden = spawn_mob(3020, room)
     hidden.act.set_bit(merc.ACT_GAIN)
     hidden.affected_by.set_bit(merc.AFF_INVISIBLE)
-    seen = spawn_mob(3020, room)
-    seen.act.set_bit(merc.ACT_GAIN)
     trainers = [
         i for i in room.people
         if instance.characters[i].is_npc()

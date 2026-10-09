@@ -340,7 +340,9 @@ class Items(
             instance_object.is_item
             and instance_object.instance_id not in self.inventory
         ):
-            self.inventory += [instance_object.instance_id]
+            # Stock obj_to_obj (handler.c) prepends to obj_to->contains:
+            # the newest item is first.
+            self.inventory.insert(0, instance_object.instance_id)
             self.carry_weight += (
                 game_utils.c_div(instance_object.get_weight() * state_checks.WEIGHT_MULT(self), 100)
             )

@@ -127,8 +127,12 @@ def test_nuke_pets_resolves_the_pet_id(booted_world, discord):
         _gone(pc)
 
 
-def _give_pet(pc):
-    pet = spawn_mob(3062, pc.in_room)  # a fido
+def _give_pet(pc, pet=None):
+    """Stock char_to_room prepends, so a new pet sorts before everyone already
+    in the room. Pass a ``pet`` spawned before its owner arrived to have it
+    sort after the owner instead."""
+    if pet is None:
+        pet = spawn_mob(3062, pc.in_room)  # a fido
     pet.act.set_bit(merc.ACT_PET)
     pet.affected_by.set_bit(merc.AFF_CHARM)
     handler_ch.add_follower(pet, pc)
@@ -222,12 +226,15 @@ def test_aggr_update_survives_a_pet_owner_killed_mid_loop(
         and not room.people
         and not room.room_flags & merc.ROOM_SAFE
     )
-    pc = make_pc(name="Eqaggrvictim", room_vnum=empty, level=20)
-    brute = spawn_mob(3062, pc.in_room, level=30)
+    # Newest-first people list: arrive in the reverse of the wanted order,
+    # so the pet sorts after the brute.
+    pet = spawn_mob(3062, _room(empty))
+    brute = spawn_mob(3062, _room(empty), level=30)
     brute.act.set_bit(merc.ACT_AGGRESSIVE)
     brute.act.rem_bit(merc.ACT_WIMPY)
     brute.affected_by.set_bit(merc.AFF_INFRARED)  # sees in the dark too
-    pet = _give_pet(pc)  # after the brute in the room's people list
+    pc = make_pc(name="Eqaggrvictim", room_vnum=empty, level=20)
+    _give_pet(pc, pet)
     assert list(pc.in_room.people) == [pc.instance_id, brute.instance_id, pet.instance_id]
     monkeypatch.setattr(pc.in_area, "empty", False)
     monkeypatch.setattr(update.random, "randint", lambda a, b: b)  # always attack
@@ -700,7 +707,7 @@ def test_make_corpse_takes_each_worn_and_carried_item_once(booted_world, discord
     try:
         fight.make_corpse(victim)
 
-        corpse = instance.items[room.items[-1]]
+        corpse = instance.items[room.items[0]]
         assert corpse.item_type in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC)
         ids = [i.instance_id for i in worn + carried]
         assert sorted(corpse.inventory) == sorted(ids)
@@ -711,10 +718,10 @@ def test_make_corpse_takes_each_worn_and_carried_item_once(booted_world, discord
         assert discord.drain() == []
     finally:
         _gone(victim)
-        if room.items and instance.items[room.items[-1]].item_type in (
+        if room.items and instance.items[room.items[0]].item_type in (
             merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC
         ):
-            instance.items[room.items[-1]].extract()
+            instance.items[room.items[0]].extract()
 
 
 # --- Items.extract ----------------------------------------------------------------

@@ -440,7 +440,8 @@ def test_spec_troll_member_counts_every_qualifying_candidate(limbo, monkeypatch)
 
     try:
         assert special.spec_troll_member(ch) is True
-        assert attacked == [ogres[0]]
+        # char_to_room prepends, so the newest ogre is the first candidate.
+        assert attacked == [ogres[-1]]
         # three reservoir rolls, then the 7-message pick (0..6)
         assert calls == [(0, 0), (0, 1), (0, 2), (0, 6)], (
             "count must increment for every qualifying candidate, not "

@@ -198,9 +198,11 @@ def test_medium_npc_wearing_a_shield_can_wield_a_two_hander(booted_world, discor
 
 def test_equipment_and_look_list_a_two_hander_once_beside_a_shield(booted_world, discord):
     """act_info.c do_equipment / show_char_to_char_1 list get_eq_char per slot."""
+    # "twohshow" also prefixes the viewer's own name. Stock get_char_room
+    # takes the newest match, so the viewer arrives first.
+    viewer = make_pc(name="Twohshowviewer", room_vnum=ROOM, level=20)
     pc = make_pc(name="Twohshow", room_vnum=ROOM, level=20)
     pc.size = merc.SIZE_LARGE
-    viewer = make_pc(name="Twohshowviewer", room_vnum=ROOM, level=20)
     claymore, shield = _gear(pc, "twohs")
     try:
         run(pc, "wield twohsblade")

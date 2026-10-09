@@ -501,8 +501,9 @@ def test_e_reset_never_replaces_what_the_mob_already_wears(booted_world, discord
         db.reset_area(area)
 
         [mob] = _live_npcs(mob_vnum)
-        # stock: obj_to_char, then equip_char refuses an occupied slot
-        first, second = dict.fromkeys(mob.inventory)
+        # stock: obj_to_char, then equip_char refuses an occupied slot.
+        # obj_to_char prepends, so the later vest is listed first.
+        second, first = dict.fromkeys(mob.inventory)
         assert mob.equipped["body"] == first
         assert second not in mob.equipped.values()
         assert discord.drain() == []
