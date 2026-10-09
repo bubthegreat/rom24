@@ -408,10 +408,14 @@ def close_socket(d):
                 # Drop the binding to this descriptor's send, so Living.send
                 # (a no-op) applies again; check_reconnect rebinds it.
                 vars(ch).pop("send", None)
-                handler_game.act("$n has lost $s link.", ch, None, None, merc.TO_ROOM)
-                handler_game.wiznet(
-                    "Net death has claimed $N.", ch, None, merc.WIZ_LINKS, 0, 0
-                )
+                # Stock: "cut down on wiznet spam when rebooting" -- skip
+                # the link-death broadcast while merc_down (comm.done here)
+                # is set, same as its `!merc_down` guard.
+                if not done:
+                    handler_game.act("$n has lost $s link.", ch, None, None, merc.TO_ROOM)
+                    handler_game.wiznet(
+                        "Net death has claimed $N.", ch, None, merc.WIZ_LINKS, 0, 0
+                    )
             else:
                 # Not playing yet (still in nanny): this login never
                 # finished, so free the half-made character (stock

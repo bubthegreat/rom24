@@ -466,15 +466,22 @@ def char_update():
 
     if save_number > 29:
         save_number = 0
-    ch_quit = []
+    # Stock update.c char_update: `if (ch->timer > 30) ch_quit = ch;` inside
+    # the main for-loop over char_list, with no break. char_list is
+    # newest-first, so the last overwrite wins: the final ch_quit is the
+    # OLDEST-login character among the matches (the last one that
+    # newest-first walk visits). instance.characters is oldest-first, so
+    # the first match here is that same character; only it is quit, once,
+    # after the loop.
+    ch_quit = None
     id_list = [instance_id for instance_id in instance.characters.keys()]
     for character_id in id_list:
         ch = instance.characters.get(character_id)
         if ch is None:  # extracted earlier this tick (e.g. a dead owner's pet)
             continue
         with boundary.guard("char_update", entity=ch, trips=False):
-            if ch.timer > 30:
-                ch_quit.append(ch)
+            if ch.timer > 30 and ch_quit is None:
+                ch_quit = ch
 
             if ch.position >= merc.POS_STUNNED:
                 # check to see if we need to go home */
@@ -645,9 +652,9 @@ def char_update():
         if not ch.is_npc() and ch.desc and save_number == 28:
             with boundary.guard("autosave", entity=ch, trips=False):
                 ch.save()
-    for ch in ch_quit[:]:
-        with boundary.guard("autoquit", entity=ch, trips=False):
-            ch.do_quit("")
+    if ch_quit is not None:
+        with boundary.guard("autoquit", entity=ch_quit, trips=False):
+            ch_quit.do_quit("")
 
     #
     # Update all items.

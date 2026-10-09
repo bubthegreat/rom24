@@ -5,7 +5,8 @@ Each test cites the stock function it protects. Stock source lives under
 """
 from types import MethodType
 
-from rom24 import comm, const, handler_magic, instance, merc, nanny, update
+from rom24 import comm, const, handler_game, handler_magic, instance, merc, nanny, update
+from rom24.miniboa.telnet import TelnetClient
 
 from helpers import make_pc, run, spawn_mob, _room
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
@@ -196,3 +197,96 @@ def test_do_prompt_all_sets_the_stock_default_prompt(discord, booted_world):
     pc.captured.clear()
     run(pc, "prompt ALL")
     assert pc.prompt == "ALL"
+
+
+def test_char_update_quits_only_the_oldest_idle_character(discord, booted_world):
+    """update.c char_update: `if (ch->timer > 30) ch_quit = ch;` inside a
+    for-loop over char_list (newest-first), with no break -- the LAST
+    overwrite wins. Walking newest-first and overwriting at every match
+    means the final ch_quit is the OLDEST-login character among the
+    matches (the last one the loop visits). Only that one char_quit is
+    quit, once, after the loop (`if (ch == ch_quit) do_function(ch,
+    do_quit)`). The port appended every idle match to a list and quit all
+    of them."""
+    older = make_pc(name="Idleold", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    newer = make_pc(name="Idlenew", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    older.timer = 31
+    newer.timer = 31
+    try:
+        update.char_update()
+
+        assert older.instance_id not in instance.characters, "oldest idle char must quit"
+        assert newer.instance_id in instance.characters, "only the oldest idle char quits"
+        assert discord.drain() == []
+    finally:
+        for pc in (older, newer):
+            if pc.instance_id in instance.characters:
+                run(pc, "quit")
+
+
+class _FakeSock:
+    def __init__(self, fileno=-1):
+        self.sent = []
+        self._fileno = fileno
+
+    def fileno(self):
+        return self._fileno
+
+    def send(self, data):
+        self.sent.append(data)
+        return len(data)
+
+    def close(self):
+        pass
+
+
+def _playing_client(pc, fileno):
+    d = TelnetClient(_FakeSock(fileno), ("127.0.0.1", 4000 + fileno))
+    comm.init_descriptor(d)
+    d.send_buffer = ""
+    d.character = pc
+    pc.desc = d
+    pc.send = d.send
+    d.set_connected(nanny.con_playing)
+    return d
+
+
+def test_close_socket_skips_link_death_spam_while_rebooting(
+    monkeypatch, booted_world, discord
+):
+    """comm.c close_socket: `if (dclose->connected==CON_PLAYING &&
+    !merc_down) { act("$n has lost $s link."); wiznet("Net death has
+    claimed $N."); }` -- stock's own comment: "cut down on wiznet spam
+    when rebooting". comm.done is the port's merc_down (game_loop's
+    `while not done` mirrors stock's `while (!merc_down)`). The port's
+    close_socket ran act/wiznet unconditionally, so a reboot closing
+    every connection would spam every room and every WIZ_LINKS immortal
+    once per connected player."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    imm = make_pc(name="Rebootimm", room_vnum=merc.ROOM_VNUM_SCHOOL, level=merc.MAX_LEVEL)
+    victim = make_pc(name="Rebootvictim", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    # The immortal gets a real descriptor (wiznet walks descriptor_list) but
+    # keeps make_pc's capturing send, so the test can read what it saw.
+    d_imm = TelnetClient(_FakeSock(1), ("127.0.0.1", 4001))
+    comm.init_descriptor(d_imm)
+    d_imm.send_buffer = ""
+    d_imm.character = imm
+    imm.desc = d_imm
+    d_imm.set_connected(nanny.con_playing)
+    imm.wiznet.set_bit(merc.WIZ_ON)
+    imm.wiznet.set_bit(merc.WIZ_LINKS)
+    d_victim = _playing_client(victim, fileno=2)
+
+    imm.captured.clear()
+    monkeypatch.setattr(comm, "done", True)
+    try:
+        comm.close_socket(d_victim)
+
+        seen = "".join(imm.captured)
+        assert "has lost" not in seen, seen
+        assert "Net death" not in seen, seen
+        assert discord.drain() == []
+    finally:
+        for pc in (imm, victim):
+            if pc.instance_id in instance.characters:
+                pc.extract(True)
