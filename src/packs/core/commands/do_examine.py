@@ -11,7 +11,7 @@ from rom24 import api
 def do_examine(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    _rest, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Examine what?\n")
         return
@@ -46,7 +46,9 @@ def do_examine(ctx):
             or obj.item_type == merc.ITEM_CORPSE_NPC
             or obj.item_type == merc.ITEM_CORPSE_PC
         ):
-            ch.do_look("in %s" % arg)
+            # Stock act_info.c 1304: "in %s" with the whole argument, quotes
+            # and all, not just its first word.
+            ch.do_look("in %s" % argument)
 
 
 api.register("examine", do_examine, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

@@ -663,12 +663,37 @@ def get_mob_id():
 
 # * Get an extra description from a list.
 def get_extra_descr(name, edlist):
+    # Stock db.c get_extra_descr (2052-2060) matches with is_name: each word
+    # of `name` must prefix a keyword. A substring test matched "laq" to
+    # "plaque", and an empty name matched every keyword.
     if not edlist:
         return None
     for ed in edlist:
-        if name.lower() in ed.keyword:
+        if is_name(name, ed.keyword):
             return ed.description
     return None
+
+
+def is_number(arg):
+    """Stock interp.c is_number (640-656): an optional leading + or -, then
+    one or more digits only."""
+    if not arg:
+        return False
+    if arg[0] in "+-":
+        arg = arg[1:]
+    return all(c in "0123456789" for c in arg)
+
+
+def atoi(arg):
+    """C atoi: skip leading white space, read an optional sign and then the
+    digits up to the first non-digit. No digits reads as 0."""
+    match = re.match(r"\s*([+-]?\d+)", arg or "")
+    return int(match.group(1)) if match else 0
+
+
+def smash_tilde(text):
+    """Stock db.c smash_tilde (3116-3125): every '~' becomes '-'."""
+    return text.replace("~", "-")
 
 
 def argument_parser(arg_string):

@@ -28,11 +28,12 @@ def _show_container(ch, item):
         if item.value[1] < game_utils.c_div(item.value[0], 4):
             amnt = "less than half-"
         elif item.value[1] < game_utils.c_div(3 * item.value[0], 4):
-            amnt = "abount half-"
+            amnt = "about half-"
         else:
             amnt = "more than half-"
+        # Stock act_info.c 1084: "filled with  a" has two spaces.
         ch.send(
-            "It's %sfilled with a %s liquid.\n"
+            "It's %sfilled with  a %s liquid.\n"
             % (amnt, const.liq_table[item.value[2]].color)
         )
         return True
@@ -50,10 +51,24 @@ def _show_container(ch, item):
     return False
 
 
+_DIRECTIONS = {
+    "n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2,
+    "w": 3, "west": 3, "u": 4, "up": 4, "d": 5, "down": 5,
+}
+
+
+def _with_newline(text):
+    """Stock area text (extra and exit descriptions) ends in a newline; the
+    JSON areas drop it. Add it back when it is missing."""
+    return text if text.endswith("\n") else text + "\n"
+
+
 def do_look(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    if ch.is_npc() or not ch.desc:
+    # Stock 993 returns only when there is no descriptor; a switched
+    # immortal's mob looks like anyone else.
+    if not ch.desc:
         return
     if ch.position < merc.POS_SLEEPING:
         ch.send("You can't see anything but stars!\n")
@@ -79,13 +94,12 @@ def do_look(ctx):
     if not arg1 or arg1 == "auto":
         # 'look' or 'look auto'
         ch.send(room.name)
-        if ch.is_immortal() and (
-            ch.is_npc()
-            or (ch.act.is_set(merc.PLR_HOLYLIGHT) or ch.act.is_set(merc.PLR_OMNI))
-        ):
-            ch.send(
-                " Room[[{room.instance_id}]] Template[[{room.vnum}]]".format(room=room)
-            )
+        # Stock 1030-1034: " [Room %d]" for an immortal NPC or holylight.
+        if ch.is_immortal() and (ch.is_npc() or ch.act.is_set(merc.PLR_HOLYLIGHT)):
+            ch.send(" [[Room %d]]" % room.vnum)
+        # Port-only immortal omni mode: the room's instance id.
+        if ch.act.is_set(merc.PLR_OMNI):
+            ch.send(" Room[[{room.instance_id}]]".format(room=room))
         ch.send("\n")
         if not arg1 or (not ch.is_npc() and not ch.comm.is_set(merc.COMM_BRIEF)):
             ch.send("  %s\n" % room.description)
@@ -124,18 +138,23 @@ def do_look(ctx):
     ):
         _show_container(ch, citem)
         return
-    item_list = list(ch.items) + list(room.items)
-    for obj_id in item_list:
-        item = instance.items[obj_id]
-        if ch.can_see_item(item):
-            # player can see object
+    # Stock 1117-1177. An item's extra_descr is a copy of its index's (stock
+    # obj->pIndexData->extra_descr; stock obj->extra_descr is empty for an
+    # area object). The carried loop moves on after an extra description
+    # that is not the one asked for; the room loop does not (stock has no
+    # `else continue` there), so its name can count again.
+    for obj_list, carried in ((ch.items, True), (room.items, False)):
+        for obj_id in obj_list:
+            item = instance.items[obj_id]
+            if not ch.can_see_item(item):
+                continue
             pdesc = game_utils.get_extra_descr(arg3, item.extra_descr)
             if pdesc:
                 count += 1
                 if count == number:
-                    ch.send(pdesc)
+                    ch.send(_with_newline(pdesc))
                     return
-                else:
+                if carried:
                     continue
             if game_utils.is_name(arg3, item.name.lower()):
                 count += 1
@@ -146,7 +165,7 @@ def do_look(ctx):
     if pdesc:
         count += 1
         if count == number:
-            ch.send(pdesc)
+            ch.send(_with_newline(pdesc))
             return
     if count > 0 and count != number:
         if count == 1:
@@ -154,32 +173,23 @@ def do_look(ctx):
         else:
             ch.send("You only see %d of those here.\n" % count)
         return
-    if "north".startswith(arg1):
-        door = 0
-    elif "east".startswith(arg1):
-        door = 1
-    elif "south".startswith(arg1):
-        door = 2
-    elif "west".startswith(arg1):
-        door = 3
-    elif "up".startswith(arg1):
-        door = 4
-    elif "down".startswith(arg1):
-        door = 5
-    else:
+    # Stock 1200-1210: only the exact words "n"/"north" and so on.
+    door = _DIRECTIONS.get(arg1)
+    if door is None:
         ch.send("You do not see that here.\n")
         return
     # 'look direction'
-    if door not in room.exit or not room.exit[door]:
+    pexit = room.exit[door]
+    if not pexit:
         ch.send("Nothing special there.\n")
         return
-    pexit = room.exit[door]
 
     if pexit.description:
-        ch.send(pexit.description)
+        ch.send(_with_newline(pexit.description))
     else:
         ch.send("Nothing special there.\n")
-    if pexit.keyword and pexit.keyword.strip():
+    # Stock 1224-1226: no door line when the keyword starts with a space.
+    if pexit.keyword and pexit.keyword[0] != " ":
         if pexit.exit_info.is_set(merc.EX_CLOSED):
             handler_game.act("The $d is closed.", ch, None, pexit.keyword, merc.TO_CHAR)
         elif pexit.exit_info.is_set(merc.EX_ISDOOR):

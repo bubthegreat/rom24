@@ -24,10 +24,13 @@ def do_exits(ctx):
         buf += "Obvious exits:\n"
     found = False
     for door, pexit in enumerate(ch.in_room.exit):
+        # Stock act_info.c 1341-1344 skips an exit that leads nowhere
+        # (to_room NULL). Port-only omni mode shows every exit.
         if pexit and (
             ch.act.is_set(merc.PLR_OMNI)
             or (
-                ch.can_see_room(pexit.to_room)
+                pexit.to_room
+                and ch.can_see_room(pexit.to_room)
                 and not pexit.exit_info.is_set(merc.EX_CLOSED)
             )
         ):
