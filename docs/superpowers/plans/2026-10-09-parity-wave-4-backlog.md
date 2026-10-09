@@ -29,3 +29,12 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Stock load_objects (db2.c 474-475 and 509-510; the old format in db.c 672-673) puts each `A` and `F` affect at the head of `pObjIndex->affected`, so an index's affects run in reverse file order. identify (magic.c 3359) and enchant (2244, 2423) walk that list.
    - The port's item templates keep file order, so identify prints an item's index affects in the opposite order from stock.
    - Size: one line in the JSON area loader (reverse the list), plus a test; owner: the db.c audit (Task 16).
+
+## Found by the magic.c Part 2 audit (Task 8)
+
+5. **A weapon's flags live in two places, and `IS_WEAPON_STAT` reads the stale one** (Task 8, magic.c spell_poison; the helper is merc.h `IS_WEAPON_STAT`, and the affect code is handler.c).
+   - Stock keeps one set of weapon flags: the bits in `value[4]`. `affect_to_obj` and `affect_remove_obj` (handler.c) set and clear those bits for a `TO_WEAPON` affect, and `IS_WEAPON_STAT` reads them.
+   - The port loads both `value[4]` (the area file's bits) and `item.flags` (the same flags as names; they agree at load for all 262 area weapons). At run time, `Items.affect_add` and `affect_remove` change only `item.flags`, and fight.py reads only `item.flags`. So `value[4]` goes stale as soon as a weapon is poisoned or enchanted by an affect.
+   - `state_checks.IS_WEAPON_STAT` still reads `value[4]`. Task 8 moved spell_poison to `item.flags` (9a8af67). The one reader left is `do_envenom.py:74` (`WEAPON_POISON`), so a weapon can be envenomed twice. That command belongs to the act_obj.c audit (Task 10); if Task 10 has not fixed it, it is open here.
+   - Fix: make `IS_WEAPON_STAT` read `item.flags` (map the bit to its flag name), or keep `value[4]` in step inside `Items.affect_add` / `affect_remove`. Check that pfile save and load keep one answer.
+   - Size: about 15 lines plus a test (envenom twice; a flaming affect blocks envenom).
