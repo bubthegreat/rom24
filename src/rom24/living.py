@@ -20,6 +20,17 @@ from rom24 import environment
 from rom24 import state_checks
 
 
+def index_affects(item):
+    """The index affects an object gives: pIndexData->affected while the
+    object is not enchanted (stock handler.c 530, 600, 1071, 1604, 1644),
+    and none once it is (affect_enchant has copied them into its own
+    list)."""
+    if item.enchanted:
+        return []
+    template = instance.item_templates.get(item.vnum)
+    return list(template.affected) if template is not None else []
+
+
 class Grouping:
     def __init__(self):
         super().__init__()
@@ -130,7 +141,7 @@ class Fight:
         immune = -1
         defence = merc.IS_NORMAL
 
-        if dam_type is merc.DAM_NONE:
+        if dam_type == merc.DAM_NONE:
             return immune
 
         if dam_type <= 3:
@@ -172,17 +183,20 @@ class Fight:
             return defence
         bit = bit[dam_type]
 
+        # Stock handler.c check_immune 314-324: the IS_VULNERABLE `else`
+        # belongs to the vuln branch. It sat on the outer chain, so a
+        # character with no flag for the type was IS_VULNERABLE to it.
         if self.imm_flags.is_set(bit):
             immune = merc.IS_IMMUNE
-        elif self.res_flags.is_set(bit) and immune is not merc.IS_IMMUNE:
+        elif self.res_flags.is_set(bit) and immune != merc.IS_IMMUNE:
             immune = merc.IS_RESISTANT
         elif self.vuln_flags.is_set(bit):
             if immune == merc.IS_IMMUNE:
                 immune = merc.IS_RESISTANT
             elif immune == merc.IS_RESISTANT:
                 immune = merc.IS_NORMAL
-        else:
-            immune = merc.IS_VULNERABLE
+            else:
+                immune = merc.IS_VULNERABLE
 
         if immune == -1:
             return defence
@@ -413,16 +427,15 @@ class Living(
                 item = self.get_eq(loc)
                 if not item:
                     continue
-                affected = item.affected
-                # This was causing a massive bug, where items would multiply affects because json doesnt operate
-                # the way that the flat files did.
-                # if not item.enchanted: - this is unnecessary as we load all affects directly with the json
-                # affected(merc.itemTemplate[item.vnum].affected)
-                for af in affected:
+                # Stock handler.c reset_char 530-559: the index's affects
+                # while the object is not enchanted (only this loop repairs
+                # sex), then the object's own affects.
+                own = [(af, False) for af in item.affected]
+                for af, index in [(af, True) for af in index_affects(item)] + own:
                     mod = af.modifier
                     if af.location == merc.APPLY_SEX:
                         self.sex -= mod
-                        if self.sex < 0 or self.sex > 2:
+                        if index and (self.sex < 0 or self.sex > 2):
                             self.sex = 0 if self.is_npc() else self.true_sex
                     elif af.location == merc.APPLY_MANA:
                         self.max_mana -= mod
@@ -466,12 +479,9 @@ class Living(
                 continue
             for i in range(4):
                 self.armor[i] -= item.apply_ac(i)
-            affected = item.affected
-            # this is unnecessary as we load all affects directly with the json
-            # if not item.enchanted:
-            #     affected.extend(merc.itemTemplate[item.vnum].affected)
-
-            for af in affected:
+            # Stock handler.c reset_char 600-655: the index's affects while
+            # the object is not enchanted, then its own affects.
+            for af in index_affects(item) + list(item.affected):
                 mod = af.modifier
                 if af.location == merc.APPLY_STR:
                     self.mod_stat[merc.STAT_STR] += mod
@@ -617,11 +627,12 @@ class Living(
         return True
 
     def can_see_room(self, room_id):
-        if self.is_immortal():
-            return True
+        """Stock handler.c can_see_room 2411-2434. IMP_ONLY is tested
+        first and needs get_trust == MAX_LEVEL even for an immortal; the
+        port returned True for any immortal before testing it."""
         if not room_id:
             return False
-        room = instance.rooms.get(room_id)
+        room = room_id if getattr(room_id, "is_room", False) else instance.rooms.get(room_id)
         if not room:
             logger.error("No room found for room_id: %s", room_id)
             return False
@@ -699,7 +710,9 @@ class Living(
             self.do_return("")
             self.desc = None
 
-        for wch in instance.players.values():
+        # Stock handler.c extract_char 1975-1979: every character in
+        # char_list, mobs too (the port cleared players only).
+        for wch in list(instance.characters.values()):
             if wch.reply == self:
                 wch.reply = None
 
@@ -738,19 +751,18 @@ class Living(
 
     # * Find a char in the world.
     def get_char_world(ch, argument):
-        # Stock handler.c get_char_world: same count-only-visible-matches
-        # rule as get_char_room, over char_list. Iteration order here is
-        # unchanged (oldest-first by instance id, not stock's newest-first
-        # char_list) -- that ordering question belongs to the world-order
-        # audit, not this visibility fix.
+        # Stock handler.c get_char_world 2040-2066: same count-only-visible-
+        # matches rule as get_char_room, over char_list, which is newest
+        # first: create_mobile and the nanny prepend, and
+        # instance.characters keeps insertion order, so walk it reversed.
+        # The port walked sorted ids, oldest first.
         wch = ch.get_char_room(argument)
         if wch:
             return wch
         number, arg = game_utils.number_argument(argument)
         arg = arg.lower()
         count = 0
-        for wch_id in sorted(instance.characters.keys()):
-            candidate = instance.characters[wch_id]
+        for candidate in reversed(list(instance.characters.values())):
             if (
                 candidate.in_room is None
                 or not ch.can_see(candidate)
@@ -837,19 +849,17 @@ class Living(
 
     # * Find an obj in the world.
     def get_item_world(ch, argument):
-        # Stock handler.c get_obj_world: same count-only-visible-matches
-        # rule as get_obj_list, over object_list. Iteration order here is
-        # unchanged (ascending instance id, not stock's object_list order)
-        # -- that ordering question belongs to the world-order audit, not
-        # this visibility fix.
+        # Stock handler.c get_obj_world 2191-2213: same count-only-visible-
+        # matches rule as get_obj_list, over object_list, which is newest
+        # first (create_object prepends); instance.items keeps insertion
+        # order, so walk it reversed. The port walked sorted ids.
         item = ch.get_item_here(argument)
         if item:
             return item
         number, arg = game_utils.number_argument(argument)
         arg = arg.lower()
         count = 0
-        for item_id in sorted(instance.items.keys()):
-            candidate = instance.items[item_id]
+        for candidate in reversed(list(instance.items.values())):
             if not ch.can_see_item(candidate) or not game_utils.is_name(arg, candidate.name):
                 continue
             count += 1
@@ -932,7 +942,11 @@ class Living(
             else:
                 skill = 0
         if self.daze > 0:
-            if const.skill_table[sn].spell_fun is not None:
+            # Stock handler.c get_skill 438-444 reads skill_table[sn] here
+            # even for sn -1 or a bad sn (out of bounds). The port treats
+            # those as a skill, not a spell, instead of raising KeyError.
+            entry = const.skill_table.get(sn) if isinstance(sn, str) else None
+            if entry is not None and entry.spell_fun is not None:
                 skill = game_utils.c_div(skill, 2)
             else:
                 skill = game_utils.c_div(2 * skill, 3)
@@ -943,16 +957,23 @@ class Living(
 
     # for returning weapon information */
     def get_weapon_sn(self):
+        """Stock handler.c get_weapon_sn 458-478: no wield (or not a
+        weapon) is gsn_hand_to_hand; one of the eight weapon classes gives
+        its gsn; anything else, exotic included, is -1. The port keeps
+        value[0] as the weapon_table name ("staff" is WEAPON_SPEAR), and
+        weapon_table holds each class's gsn. It used to return value[0]
+        itself, so check_improve("exotic") or ("staff") raised KeyError."""
         wield = self.get_eq("main_hand")
         if not wield or wield.item_type != merc.ITEM_WEAPON:
-            sn = "hand to hand"
-            return sn
-        else:
-            return wield.value[0]
+            return "hand to hand"
+        weapon = const.weapon_table.get(wield.value[0])
+        if weapon is None:
+            return -1
+        return weapon.gsn
 
     def get_weapon_skill(self, sn):
-        # -1 is exotic */
-        skill = 0
+        """Stock handler.c get_weapon_skill 481-505. -1 is exotic: 3 *
+        level for a PC as well as an NPC."""
         if self.is_npc():
             if sn == -1:
                 skill = 3 * self.level
@@ -960,11 +981,11 @@ class Living(
                 skill = 40 + 2 * self.level
             else:
                 skill = 40 + game_utils.c_div(5 * self.level, 2)
-        elif sn in self.learned:
+        else:
             if sn == -1:
                 skill = 3 * self.level
             else:
-                skill = self.learned[sn]
+                skill = self.learned.get(sn, 0)
         return max(0, min(skill, 100))
 
     # deduct cost from a character */
@@ -1010,27 +1031,27 @@ class Living(
             return instance.items[item_id]
 
     def apply_affect(self, aff_object):
-        """
-        This was taken from the equip code, to shorten its length, checks for Affects, and applies as needed
-
-        :param aff_object:
-        :type aff_object:
-        :return: no return
-        :rtype: nothing
-        """
-        # redundant anc causes bugs!
-        # if not aff_object.enchanted:
-        #   for paf in merc.itemTemplate[aff_object.vnum].affected:
-        #      if paf.location != merc.APPLY_SPELL_AFFECT:
-        #         self.affect_modify(paf, True)
-
+        """Stock handler.c equip_char 1604-1612: an object that is not
+        enchanted gives its index's affects (all but APPLY_SPELL_AFFECT,
+        through affect_modify); then each of its own affects goes on, an
+        APPLY_SPELL_AFFECT one through affect_to_char. A new object holds
+        no copy of its index's affects (db.c create_object), so each
+        counts once."""
+        for paf in index_affects(aff_object):
+            if paf.location != merc.APPLY_SPELL_AFFECT:
+                self.affect_modify(paf, True)
         for paf in aff_object.affected:
             if paf.location == merc.APPLY_SPELL_AFFECT:
-                self.affect_add(self, paf)
+                self.affect_add(paf)
             else:
                 self.affect_modify(paf, True)
 
     def raw_equip(self, item, to_location):
+        # Stock handler.c equip_char 1580-1584: a full slot is a bug, and
+        # the object is not worn.
+        if self.get_eq(to_location) is not None:
+            logger.error("BUG: Equip_char: already equipped (%s).", to_location)
+            return
         # Stock equip_char sets the one wear_loc: a two-handed weapon holds
         # only the wield slot, never the shield slot as well.
         self.equipped[to_location] = item.instance_id
@@ -1132,8 +1153,12 @@ class Living(
         return self.unequip(slot, True)
 
     def _equip_char(self, item, slot):
-        """Stock handler.c equip_char: the anti-alignment zap comes first;
-        a zapped item is dropped and never worn."""
+        """Stock handler.c equip_char: a full slot is a bug (1580-1584);
+        then the anti-alignment zap; a zapped item is dropped and never
+        worn."""
+        if self.get_eq(slot) is not None:
+            logger.error("BUG: Equip_char: already equipped (%s).", slot)
+            return
         if not self.zapped_by(item):
             self.raw_equip(item, slot)
 
@@ -1242,41 +1267,40 @@ class Living(
             self.weapon_skill_message(item)
 
     def remove_affect(self, aff_object):
-        """
-        :param aff_object:
-        :type aff_object:
-        :return: Nothing
-        :rtype: none
-        Taken from unequip to shorten it, searches for Affects, and removes as needed
-        """
-        # if aff_object.is_item and not aff_object.enchanted:
-        # No idea why ROM was going back to the template for this one.. but to make it accurate, for now.
-        # for paf in merc.itemTemplate[aff_object.vnum].affected:
-        #       if paf.location == merc.APPLY_SPELL_AFFECT:
-        #          for lpaf in self.affected[:]:
-        #             if lpaf.type == paf.type and lpaf.level == paf.level \
-        #                    and lpaf.location == merc.APPLY_SPELL_AFFECT:
-        #               self.affect_remove(lpaf)
-        #              break
-        # else:
-        #    self.affect_modify(paf, False)
-        #   self.affect_check(paf.where, paf.bitvector)
-        for paf in aff_object.affected:
+        """Stock handler.c unequip_char 1644-1688: an object that is not
+        enchanted takes its index's affects off (an APPLY_SPELL_AFFECT one
+        removes the wearer's matching affect), then its own affects come
+        off the same way, with stock's bug lines for an own
+        APPLY_SPELL_AFFECT. Each non-spell affect is followed by
+        affect_check."""
+        for paf in index_affects(aff_object):
             if paf.location == merc.APPLY_SPELL_AFFECT:
-                logger.error("Bug: Norm-Apply")
-                for lpaf in self.affected:
-                    if (
-                        lpaf.type == paf.type
-                        and lpaf.level == paf.level
-                        and lpaf.location == merc.APPLY_SPELL_AFFECT
-                    ):
-                        logger.error("bug: location = %d" % lpaf.location)
-                        logger.error("bug: type = %d" % lpaf.type)
-                        self.affect_remove(lpaf)
-                        break
+                self._remove_spell_affect(paf)
             else:
                 self.affect_modify(paf, False)
                 self.affect_check(paf.where, paf.bitvector)
+        for paf in aff_object.affected:
+            if paf.location == merc.APPLY_SPELL_AFFECT:
+                logger.error("BUG: Norm-Apply: %d", 0)
+                self._remove_spell_affect(paf, log=True)
+            else:
+                self.affect_modify(paf, False)
+                self.affect_check(paf.where, paf.bitvector)
+
+    def _remove_spell_affect(self, paf, log=False):
+        # Stock: the first of the wearer's affects with the same type and
+        # level at APPLY_SPELL_AFFECT is removed (`lpaf_next = NULL`).
+        for lpaf in self.affected[:]:
+            if (
+                lpaf.type == paf.type
+                and lpaf.level == paf.level
+                and lpaf.location == merc.APPLY_SPELL_AFFECT
+            ):
+                if log:
+                    logger.error("BUG: location = %d", lpaf.location)
+                    logger.error("BUG: type = %s", lpaf.type)
+                self.affect_remove(lpaf)
+                break
 
     # Unequip a char with an obj.
     def unequip(self, unequip_from, forced: bool = True, silent: bool = False):
@@ -1321,6 +1345,11 @@ class Living(
 
     def raw_unequip(self, item):
         if not item or not item.is_item:
+            return None
+        # Stock handler.c unequip_char 1636-1640: an object not worn is a
+        # bug, and nothing changes.
+        if not item.equipped_to:
+            logger.error("BUG: Unequip_char: already unequipped.")
             return None
         for i in range(4):
             self.armor[i] += item.apply_ac(i)

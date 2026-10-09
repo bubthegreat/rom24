@@ -131,6 +131,13 @@ class Items(
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
             self.instancer()
+        elif kwargs and self.instance_id and not self.enchanted:
+            # A saved object (pfile or world save) written before
+            # create_item stopped copying the index's affects holds them
+            # as type -1 copies (the index's type; stock affect_enchant
+            # and every spell use another). Stock reads the index live
+            # while the object is not enchanted, so drop the copies.
+            self.affected = [paf for paf in self.affected if paf.type != -1]
         if self.instance_id:
             self.instance_setup()
             Items.instance_count += 1
@@ -321,13 +328,31 @@ class Items(
             self.flags._weapon_attributes.clear()
         self.flags._weapon_attributes |= set(weap_attr)
 
+    def _carrier_and_container(self):
+        """Stock obj_to_obj / obj_from_obj walk `for (; obj_to != NULL;
+        obj_to = obj_to->in_obj)` and charge `carried_by` where it is set:
+        only the outermost container has it, when a character carries it.
+        Return (that character, that container), or (None, None)."""
+        container = self
+        while container is not None and getattr(container, "is_item", False):
+            holder = container.environment
+            if holder is not None and getattr(holder, "is_living", False):
+                return holder, container
+            container = holder
+        return None, None
+
     def get(self, instance_object):
         if instance_object.is_item and instance_object.instance_id in self.inventory:
             self.inventory.remove(instance_object.instance_id)
-            self.carry_number -= instance_object.get_number()
-            self.carry_weight -= (
-                game_utils.c_div(instance_object.get_weight() * state_checks.WEIGHT_MULT(self), 100)
-            )
+            # Stock handler.c obj_from_obj 1855-1863: the carrier of the
+            # outermost container loses get_obj_number(obj) and
+            # get_obj_weight(obj) * WEIGHT_MULT(that container) / 100.
+            carrier, container = self._carrier_and_container()
+            if carrier is not None:
+                carrier.carry_number -= instance_object.get_number()
+                carrier.carry_weight -= game_utils.c_div(
+                    instance_object.get_weight() * state_checks.WEIGHT_MULT(container), 100
+                )
             instance_object.environment = None
             return instance_object
         else:
@@ -344,11 +369,20 @@ class Items(
             # Stock obj_to_obj (handler.c) prepends to obj_to->contains:
             # the newest item is first.
             self.inventory.insert(0, instance_object.instance_id)
-            self.carry_weight += (
-                game_utils.c_div(instance_object.get_weight() * state_checks.WEIGHT_MULT(self), 100)
-            )
-            self.carry_number += instance_object.get_number()
             instance_object.environment = self.instance_id
+            # Stock handler.c obj_to_obj 1795-1796.
+            if self.vnum == merc.OBJ_VNUM_PIT:
+                instance_object.cost = 0
+            # Stock obj_to_obj 1798-1806: the carrier of the outermost
+            # container gains get_obj_number(obj) and get_obj_weight(obj) *
+            # WEIGHT_MULT(that container) / 100. The port changed only this
+            # container's own counters, which nothing reads.
+            carrier, container = self._carrier_and_container()
+            if carrier is not None:
+                carrier.carry_number += instance_object.get_number()
+                carrier.carry_weight += game_utils.c_div(
+                    instance_object.get_weight() * state_checks.WEIGHT_MULT(container), 100
+                )
             return instance_object
         else:
             raise KeyError(
@@ -1076,10 +1110,12 @@ def format_item_to_char(item, ch, fShort):
 
 # Count occurrences of an obj in a list.
 def count_obj_list(itemInstance, contents):
+    # Stock handler.c count_obj_list 1704-1717: `obj->pIndexData ==
+    # pObjIndex`, the index (vnum), not the name.
     count = 0
     for item_id in contents:
         if item_id:
-            if instance.items[item_id].name == itemInstance.name:
+            if instance.items[item_id].vnum == itemInstance.vnum:
                 count += 1
     return count
 

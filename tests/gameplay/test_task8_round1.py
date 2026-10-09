@@ -281,9 +281,11 @@ def test_damage_wimpy_flee_uses_number_bits_two(monkeypatch, booted_world):
 
     try:
         fight.damage(ch, victim, 10, "bash", merc.DAM_BASH, False)
-        # This cityguard template is vulnerable to DAM_BASH (dam += dam //
-        # 2), so 10 becomes 15; 25 - 15 == 10, below max_hit // 5 (20).
-        assert victim.hit == 10
+        # The cityguard has no imm/res/vuln flag for DAM_BASH, so stock
+        # handler.c check_immune leaves the 10 alone (Task 14 fixed the
+        # port's IS_VULNERABLE default); 25 - 10 == 15, below max_hit // 5
+        # (20).
+        assert victim.hit == 15
         assert flee_calls["n"] == 1, (
             "getrandbits(2) == 0 must trigger the wimpy flee branch"
         )

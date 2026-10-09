@@ -12,6 +12,11 @@ from rom24 import tables
 from rom24 import instance
 from rom24 import game_utils
 
+# Stock handler.c affect_modify 985: `static int depth;`, the guard against
+# recursion when a wield grown too heavy is dropped. The port read this
+# global without defining it (NameError).
+depth = 0
+
 
 class Affects:
     def __init__(self, **kwargs):

@@ -1,0 +1,840 @@
+"""Wave 3, Task 14: function-by-function audit of stock handler.c.
+
+Each test pins one divergence the audit found, or one edge case a stock
+helper handles, against the stock C in
+.superpowers/ref/rom24b6/src/handler.c. The audit table is
+docs/superpowers/audits/2026-10-09-handler-audit.md.
+
+handler.c has no commands, so there is no odd-input fuzz. These are unit
+tests of the helpers, plus a few that drive a real command through run()
+where a helper's output reaches a player.
+
+RNG is pinned by monkeypatching game_utils.number_range (stock
+number_range / number_percent).
+"""
+import pytest
+
+from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from rom24 import (
+    const,
+    fight,
+    game_utils,
+    handler_game,
+    instance,
+    merc,
+)
+
+ROOM = 3008  # The Defunct Reception: empty, lit, not safe
+FAR_ROOM = 3005  # The Temple Square
+CITYGUARD = 3068
+SWORD = merc.OBJ_VNUM_SCHOOL_SWORD  # 3702, value[0] "sword", weight 30
+SPEAR = 3717  # "a sub issue spear": value[0] "staff" (stock WEAPON_SPEAR)
+BROOM = 666  # "a broom": value[0] "exotic", level 1, weight 80
+ICE_RING = 6601  # "a pink ice ring": index affects hp +4, strength +1
+CAPE = 3427  # "a dark black cape": index affects armor class +10, hp +10
+
+
+def _gone(*things):
+    for thing in things:
+        if thing is None:
+            continue
+        if getattr(thing, "is_item", False):
+            if thing.instance_id in instance.items:
+                thing.extract()
+        elif thing.instance_id in instance.characters:
+            thing.fighting = None
+            thing.extract(True)
+
+
+def _af(**fields):
+    paf = handler_game.AFFECT_DATA()
+    paf.where = merc.TO_AFFECTS
+    paf.level = 10
+    paf.duration = 5
+    paf.bitvector = 0
+    for k, v in fields.items():
+        setattr(paf, k, v)
+    return paf
+
+
+# --- check_immune (handler.c 255-324) ----------------------------------------
+
+
+@pytest.mark.parametrize(
+    "flags, expected",
+    [
+        ({}, merc.IS_NORMAL),
+        ({"vuln_flags": merc.VULN_SLASH}, merc.IS_VULNERABLE),
+        ({"res_flags": merc.RES_SLASH}, merc.IS_RESISTANT),
+        ({"imm_flags": merc.IMM_SLASH}, merc.IS_IMMUNE),
+        ({"imm_flags": merc.IMM_WEAPON}, merc.IS_IMMUNE),
+        ({"vuln_flags": merc.VULN_WEAPON}, merc.IS_VULNERABLE),
+        # The weapon default is overridden by the specific bit (316-324).
+        ({"imm_flags": merc.IMM_WEAPON, "vuln_flags": merc.VULN_SLASH}, merc.IS_VULNERABLE),
+        ({"res_flags": merc.RES_SLASH, "vuln_flags": merc.VULN_SLASH}, merc.IS_RESISTANT),
+    ],
+)
+def test_check_immune_follows_stock_chain(discord, booted_world, flags, expected):
+    """handler.c check_immune 314-324: imm, else res, else vuln (and the
+    vuln branch alone turns -1 into IS_VULNERABLE); with no bit for the
+    damage type, the weapon/magic default. The port's last `else` belonged
+    to the outer chain, so a character with no flag at all was
+    IS_VULNERABLE to every damage type, and a vuln flag made it normal."""
+    pc = make_pc(name="Immcheck", room_vnum=ROOM)
+    try:
+        for name, bits in flags.items():
+            getattr(pc, name).set_bit(bits)
+        assert pc.check_immune(merc.DAM_SLASH) == expected
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_check_immune_dam_none_is_minus_one(discord, booted_world):
+    """handler.c check_immune 263-264: DAM_NONE returns immune (-1)."""
+    pc = make_pc(name="Immnone", room_vnum=ROOM)
+    try:
+        assert pc.check_immune(merc.DAM_NONE) == -1
+    finally:
+        _gone(pc)
+
+
+def test_damage_is_not_raised_for_a_victim_with_no_flags(monkeypatch, discord, booted_world):
+    """fight.c damage reads check_immune; with no imm/res/vuln flag the
+    damage is not changed (handler.c 321-324 returns the default,
+    IS_NORMAL). The port's check_immune said IS_VULNERABLE, so every hit on
+    every character did half again as much (dam += dam/2)."""
+    pc = make_pc(name="Immdamage", room_vnum=ROOM, level=30)
+    mob = spawn_mob(CITYGUARD, _room(ROOM))
+    try:
+        pc.hit = pc.max_hit = 500
+        fight.damage(mob, pc, 10, merc.TYPE_UNDEFINED, merc.DAM_SLASH, False)
+        assert pc.hit == 490
+        assert discord.drain() == []
+    finally:
+        _gone(pc, mob)
+
+
+# --- get_weapon_sn / get_weapon_skill (handler.c 458-505) ----------------------
+
+
+@pytest.mark.parametrize(
+    "vnum, expected",
+    [
+        (SWORD, "sword"),
+        (SPEAR, "spear"),  # value[0] "staff": weapon_table's WEAPON_SPEAR
+        (BROOM, -1),  # exotic: stock `default: sn = -1`
+        (None, "hand to hand"),
+    ],
+)
+def test_get_weapon_sn_follows_stock_switch(discord, booted_world, vnum, expected):
+    """handler.c get_weapon_sn 458-478: no wield (or not a weapon) is
+    gsn_hand_to_hand; the eight weapon classes give their skill; anything
+    else, exotic included, is -1. The port returned value[0] itself, so an
+    exotic weapon gave "exotic" and a spear gave "staff", neither a skill."""
+    pc = make_pc(name="Weaponsn", room_vnum=ROOM, level=20)
+    weapon = None
+    try:
+        if vnum is not None:
+            weapon = spawn_item(vnum, pc)
+            pc.equip(weapon, to_loc="main_hand")
+        assert pc.get_weapon_sn() == expected
+    finally:
+        _gone(weapon, pc)
+
+
+@pytest.mark.parametrize("vnum, improves", [(BROOM, []), (SPEAR, ["spear"])])
+def test_one_hit_with_an_exotic_or_spear_class_weapon(monkeypatch, discord, booted_world, vnum, improves):
+    """fight.c one_hit 438-445: `if (sn != -1) check_improve(...)`. With the
+    port's get_weapon_sn, a PC wielding an exotic weapon called
+    check_improve("exotic") and a spear-class one check_improve("staff"):
+    a KeyError on every hit (handler.c 458-478 returns -1 and gsn_spear)."""
+    pc = make_pc(name="Exoticfoe", room_vnum=ROOM, level=20)
+    mob = spawn_mob(CITYGUARD, _room(ROOM), level=5)
+    weapon = spawn_item(vnum, pc)
+    pc.equip(weapon, to_loc="main_hand")
+    pc.fighting = mob
+    mob.fighting = pc
+    improved = []
+    monkeypatch.setattr(type(pc), "check_improve", lambda self, sn, ok, mult: improved.append(sn))
+    monkeypatch.setattr(fight, "damage", lambda *a, **k: False)
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: 19 if (low, high) == (0, 19) else low)
+    try:
+        fight.one_hit(pc, mob, merc.TYPE_UNDEFINED)
+        assert improved == improves
+        assert discord.drain() == []
+    finally:
+        _gone(weapon, pc, mob)
+
+
+@pytest.mark.parametrize("npc", [False, True])
+def test_get_weapon_skill_exotic_is_three_per_level(discord, booted_world, npc):
+    """handler.c get_weapon_skill 485-501: sn -1 (exotic) is 3 * level for
+    a PC and for an NPC. The port gave a PC 0, since -1 is never learned."""
+    if npc:
+        ch = spawn_mob(CITYGUARD, _room(ROOM), level=12)
+    else:
+        ch = make_pc(name="Exoticskill", room_vnum=ROOM, level=12)
+    try:
+        assert ch.get_weapon_skill(-1) == 36
+    finally:
+        _gone(ch)
+
+
+def test_get_weapon_skill_pc_reads_learned(discord, booted_world):
+    """handler.c get_weapon_skill 497-500: a PC's skill is learned[sn]
+    (0 when not learned), clamped to 0..100."""
+    pc = make_pc(name="Swordskill", room_vnum=ROOM, level=12)
+    try:
+        assert pc.get_weapon_skill("sword") == 0
+        pc.learned["sword"] = 75
+        assert pc.get_weapon_skill("sword") == 75
+        assert pc.get_weapon_skill("hand to hand") == 0
+    finally:
+        _gone(pc)
+
+
+def test_wielding_an_exotic_weapon_reports_three_per_level(discord, booted_world):
+    """act_obj.c wear_obj 1618-1639 reads get_weapon_skill(ch, -1) for an
+    exotic weapon: 3 * 10 = 30 is "a little clumsy" (skill > 25). The port
+    said "You don't even know which end is up on a broom.\""""
+    pc = make_pc(name="Broomer", room_vnum=ROOM, level=10)
+    broom = spawn_item(BROOM, pc)
+    try:
+        out = run(pc, "wield broom")
+        assert "A broom feels a little clumsy in your hands.\n" in out
+        assert discord.drain() == []
+    finally:
+        _gone(broom, pc)
+
+
+# --- get_skill (handler.c 352-455) ---------------------------------------------
+
+
+def test_get_skill_dazed_level_shorthand_does_not_crash(discord, booted_world):
+    """handler.c get_skill 355-358 and 438-444: sn -1 is level * 5 / 2, and
+    a dazed character's skill is cut by the daze rule. Stock indexes
+    skill_table[-1] there (out of bounds); the port raised KeyError. The
+    port now treats -1 (and a bad sn) as a skill, not a spell: 2/3."""
+    pc = make_pc(name="Dazedsn", room_vnum=ROOM, level=12)
+    try:
+        assert pc.get_skill(-1) == 30
+        pc.daze = 3
+        assert pc.get_skill(-1) == 20
+        assert pc.get_skill("no such skill") == 0
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_get_skill_mob_rules(discord, booted_world):
+    """handler.c get_skill 375-435: a mob's skill comes from its level and
+    flags. A spell is 40 + 2 * level; kick is 10 + 3 * level; dodge needs
+    OFF_DODGE; a weapon skill is 40 + 5 * level / 2; daze halves a spell."""
+    mob = spawn_mob(CITYGUARD, _room(ROOM), level=10)
+    try:
+        mob.off_flags.bits = 0
+        assert mob.get_skill("fireball") == 60
+        assert mob.get_skill("kick") == 40
+        assert mob.get_skill("dodge") == 0
+        mob.off_flags.set_bit(merc.OFF_DODGE)
+        assert mob.get_skill("dodge") == 20
+        assert mob.get_skill("sword") == 65
+        mob.daze = 2
+        assert mob.get_skill("fireball") == 30
+        assert mob.get_skill("kick") == 26
+    finally:
+        _gone(mob)
+
+
+# --- get_max_train (handler.c 753-768) ------------------------------------------
+
+
+def test_get_max_train_above_immortal_is_25(discord, booted_world):
+    """handler.c get_max_train 757-758: IS_NPC or level > LEVEL_IMMORTAL
+    returns 25. The port always used the race table."""
+    pc = make_pc(name="Maxtrain", room_vnum=ROOM, level=merc.LEVEL_IMMORTAL)
+    try:
+        race_max = const.pc_race_table["human"].max_stats[merc.STAT_INT]
+        assert pc.get_max_train(merc.STAT_INT) == min(race_max, 25)
+        # warrior's prime is strength: +3 for a human (760-764).
+        assert pc.get_max_train(merc.STAT_STR) == min(
+            const.pc_race_table["human"].max_stats[merc.STAT_STR] + 3, 25
+        )
+        pc.level = merc.LEVEL_IMMORTAL + 1
+        assert pc.get_max_train(merc.STAT_INT) == 25
+    finally:
+        _gone(pc)
+
+
+# --- affect_modify (handler.c 895-999) -------------------------------------------
+
+
+def test_affect_modify_drops_a_wield_grown_too_heavy(discord, booted_world):
+    """handler.c affect_modify 980-996: when a PC's wielded weapon now
+    weighs more than str_app[STR].wield * 10, "You drop $p." and
+    "$n drops $p.", and it goes to the room, once (the static depth guard).
+    The port read an undefined global `depth`: NameError."""
+    pc = make_pc(name="Heavywield", room_vnum=ROOM, level=10)
+    watcher = make_pc(name="Heavywatch", room_vnum=ROOM, level=10)
+    sword = spawn_item(SWORD, pc)
+    pc.equip(sword, to_loc="main_hand")
+    try:
+        sword.weight = 10 * const.str_app[pc.stat(merc.STAT_STR)].wield
+        pc.affect_add(_af(type="weaken", location=merc.APPLY_STR, modifier=-5))
+        assert "You drop a sub issue sword.\n" in pc.captured
+        assert "Heavywield drops a sub issue sword.\n" in watcher.captured
+        assert pc.get_eq("main_hand") is None
+        assert sword.instance_id in _room(ROOM).items
+        assert discord.drain() == []
+    finally:
+        _gone(sword, pc, watcher)
+
+
+# --- index affects: create_object, equip_char, unequip_char, reset_char -------
+#
+# Stock create_object (db.c 1810-1940) never copies pIndexData->affected
+# into obj->affected. An object that is not enchanted reads its index's
+# affects live: equip_char (handler.c 1604-1607), unequip_char (1644-1666),
+# reset_char (530-547, 600-627), affect_check (1071-1094), do_ostat,
+# spell_identify and the enchant spells. affect_enchant (864-890) copies
+# them into the object's own list once, when it is enchanted. The port
+# copied them into every new object AND some readers also read the index,
+# so they counted twice.
+
+
+def _cast(spell, level, ch, vo, target):
+    const.skill_table[spell].spell_fun(spell, level, ch, vo, target)
+
+
+def test_a_new_object_holds_no_copy_of_its_index_affects(discord, booted_world):
+    """db.c create_object: obj->affected starts empty; the index's affects
+    stay on the index (handler.c reads them while !obj->enchanted)."""
+    pc = make_pc(name="Freshring", room_vnum=ROOM)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        assert instance.item_templates[ICE_RING].affected
+        assert ring.affected == []
+        assert ring.enchanted is False
+    finally:
+        _gone(ring, pc)
+
+
+def test_wearing_applies_index_affects_once_and_removing_takes_them_off(discord, booted_world):
+    """handler.c equip_char 1604-1612 and unequip_char 1644-1688: hp +4
+    and strength +1 from the ring's index, once each."""
+    pc = make_pc(name="Ringwearer", room_vnum=ROOM, level=10)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        hit, strength = pc.max_hit, pc.mod_stat[merc.STAT_STR]
+        run(pc, "wear ring")
+        assert pc.get_eq("left_finger") is ring
+        assert pc.max_hit == hit + 4
+        assert pc.mod_stat[merc.STAT_STR] == strength + 1
+        run(pc, "remove ring")
+        assert pc.max_hit == hit
+        assert pc.mod_stat[merc.STAT_STR] == strength
+        assert discord.drain() == []
+    finally:
+        _gone(ring, pc)
+
+
+def test_reset_char_counts_index_affects_once(discord, booted_world):
+    """handler.c reset_char 509-702: a full reset takes the worn items'
+    index affects off max_hit before saving perm_hit, then puts them back,
+    so a worn ring's hp +4 is counted once."""
+    pc = make_pc(name="Resetring", room_vnum=ROOM, level=10)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        pc.perm_hit = 0  # force the FULL reset branch (515-519)
+        base = pc.max_hit
+        run(pc, "wear ring")
+        pc.reset()
+        assert pc.perm_hit == base
+        assert pc.max_hit == base + 4
+        assert pc.mod_stat[merc.STAT_STR] == 1
+        pc.reset()
+        assert pc.max_hit == base + 4
+    finally:
+        _gone(ring, pc)
+
+
+def test_identify_prints_each_index_affect_once(discord, booted_world):
+    """magic.c spell_identify 3359-3372: the index's affects when the
+    object is not enchanted, then the object's own. The port also had a
+    copy of each index affect in the object's own list: "Affects hp by 4."
+    came out twice."""
+    pc = make_pc(name="Identifier", room_vnum=ROOM, level=30)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        pc.captured.clear()
+        _cast("identify", 30, pc, ring, merc.TARGET_ITEM)
+        out = "".join(pc.captured)
+        assert out.count("Affects hp by 4") == 1
+        assert out.count("Affects strength by 1") == 1
+        assert discord.drain() == []
+    finally:
+        _gone(ring, pc)
+
+
+def test_ostat_prints_index_affects_once_in_the_index_format(discord, booted_world):
+    """act_wiz.c do_ostat 1480-1518: the index's affects, "level %d." with
+    no duration, when the object is not enchanted."""
+    imm = make_pc(name="Ostatring", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    ring = spawn_item(ICE_RING, imm)
+    try:
+        out = run(imm, "ostat ring")
+        index_hp = next(
+            paf for paf in instance.item_templates[ICE_RING].affected
+            if paf.location == merc.APPLY_HIT
+        )
+        assert out.count("Affects hp by 4") == 1
+        assert "Affects hp by 4, level %d.\n" % index_hp.level in out
+        assert discord.drain() == []
+    finally:
+        _gone(ring, imm)
+
+
+def test_an_enchanted_weapon_applies_its_bonuses_once(monkeypatch, discord, booted_world):
+    """magic.c spell_enchant_weapon 2423-2530 with handler.c affect_enchant:
+    the broom's index affects (hit roll +3, damage roll -3) are copied into
+    its own list once, then raised by `added`. Worn, it gives hit roll +4.
+    The port's broom already held copies, the spell added a second set,
+    and the "modify every match" loop raised both: hit roll +8."""
+    pc = make_pc(name="Enchanter", guild="mage", room_vnum=ROOM, level=30)
+    pc.learned["enchant weapon"] = 100
+    broom = spawn_item(BROOM, pc)
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: 90)
+    try:
+        _cast("enchant weapon", 30, pc, broom, merc.TARGET_ITEM)
+        assert broom.enchanted is True
+        monkeypatch.undo()
+        hitroll, damroll = pc.hitroll, pc.damroll
+        pc.equip(broom, to_loc="main_hand")
+        assert pc.hitroll == hitroll + 4
+        assert pc.damroll == damroll - 2
+        assert discord.drain() == []
+    finally:
+        _gone(broom, pc)
+
+
+def test_a_legacy_saved_object_drops_its_copied_index_affects(monkeypatch, tmp_path, discord, booted_world):
+    """A pfile or world save written before this fix holds each index
+    affect as a type -1 copy in an unenchanted object's own list. Stock
+    reads the index live, so the copies would count twice; loading drops
+    them. An enchanted object keeps its list: stock's affect_enchant made
+    those copies its own (type 0), and acid etching sets type -1 on one."""
+    import json
+    from rom24 import handler_item, settings
+
+    monkeypatch.setattr(settings, "INSTANCE_DIR", str(tmp_path))
+    pc = make_pc(name="Legacyring", room_vnum=ROOM, level=10)
+    room = _room(ROOM)
+    ring = spawn_item(ICE_RING, room)
+    etched = spawn_item(ICE_RING, room)
+    try:
+        for item in (ring, etched):
+            for paf in instance.item_templates[ICE_RING].affected:
+                item.affected.append(handler_game.AFFECT_DATA(**paf.__dict__))
+        etched.enchanted = True
+        own = handler_game.AFFECT_DATA(**_af(type="bless", location=merc.APPLY_HITROLL, modifier=1).__dict__)
+        ring.affected.append(own)
+        ids = []
+        for item in (ring, etched):
+            ids.append(item.instance_id)
+            (tmp_path / ("%d-item.json" % item.instance_id)).write_text(
+                json.dumps(item, default=instance.to_json, indent=4, sort_keys=True)
+            )
+            item.extract()
+        ring = handler_item.Items.load(instance_id=ids[0])
+        etched = handler_item.Items.load(instance_id=ids[1])
+        assert [paf.type for paf in ring.affected] == ["bless"]
+        assert [paf.type for paf in etched.affected] == [-1, -1]
+        room.get(ring)
+        pc.put(ring)
+        hit = pc.max_hit
+        pc.equip(ring, to_loc="left_finger")
+        assert pc.max_hit == hit + 4
+        assert discord.drain() == []
+    finally:
+        _gone(ring, etched, pc)
+
+
+def test_wearing_a_spell_affect_object_gives_and_takes_the_spell(discord, booted_world):
+    """handler.c equip_char 1608-1612: an object affect at
+    APPLY_SPELL_AFFECT goes on the wearer through affect_to_char; and
+    unequip_char 1667-1681 removes the wearer's matching affect (type,
+    level, APPLY_SPELL_AFFECT). The port called affect_add with an extra
+    argument (TypeError), and logged the type with %d (TypeError)."""
+    pc = make_pc(name="Sanctring", room_vnum=ROOM, level=10)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        ring.affect_add(
+            _af(type="sanctuary", duration=-1, location=merc.APPLY_SPELL_AFFECT,
+                modifier=0, bitvector=merc.AFF_SANCTUARY)
+        )
+        pc.equip(ring, to_loc="left_finger")
+        assert [paf.type for paf in pc.affected] == ["sanctuary"]
+        assert pc.is_affected(merc.AFF_SANCTUARY)
+        pc.unequip(ring, silent=True)
+        assert pc.affected == []
+        assert not pc.is_affected(merc.AFF_SANCTUARY)
+        assert discord.drain() == []
+    finally:
+        _gone(ring, pc)
+
+
+def test_equip_char_refuses_a_full_slot(discord, booted_world):
+    """handler.c equip_char 1580-1584: `if (get_eq_char(ch, iWear) !=
+    NULL) { bug(...); return; }`. The port overwrote the slot: the first
+    ring stayed in the inventory with its affects still applied."""
+    pc = make_pc(name="Fullslot", room_vnum=ROOM, level=10)
+    first = spawn_item(ICE_RING, pc)
+    second = spawn_item(ICE_RING, pc)
+    try:
+        pc.equip(first, to_loc="left_finger")
+        hit = pc.max_hit
+        pc.raw_equip(second, "left_finger")
+        assert pc.get_eq("left_finger") is first
+        assert second.equipped_to is None
+        assert pc.max_hit == hit
+    finally:
+        _gone(first, second, pc)
+
+
+def test_unequip_char_refuses_an_object_not_worn(discord, booted_world):
+    """handler.c unequip_char 1636-1640: `if (obj->wear_loc == WEAR_NONE)
+    { bug(...); return; }`. The port took the object's affects off anyway
+    and set a None slot in ch.equipped."""
+    pc = make_pc(name="Notworn", room_vnum=ROOM, level=10)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        hit, armor = pc.max_hit, list(pc.armor)
+        pc.raw_unequip(ring)
+        assert pc.max_hit == hit
+        assert pc.armor == armor
+        assert None not in pc.equipped
+    finally:
+        _gone(ring, pc)
+
+
+# --- obj_to_obj / obj_from_obj, get_obj_number, get_obj_weight ----------------
+
+BACKPACK = 1345  # "a leather backpack": weight 90, value[4] (WEIGHT_MULT) 50
+POUCH = 1364  # "a leather pouch": weight 20, value[4] 20
+GEM = 607  # "a glass trinket": a gem, counts as 0 objects
+LANTERN = 3031  # "a hooded brass lantern": a light, value[2] 250
+PIT = merc.OBJ_VNUM_PIT
+
+
+def _word(item):
+    return item.name.split()[0]
+
+
+def test_putting_into_a_carried_container_keeps_the_carriers_totals(discord, booted_world):
+    """handler.c obj_to_obj 1788-1812 and obj_from_obj 1816-1866: the
+    carrier of the container gains get_obj_number(obj) and
+    get_obj_weight(obj) * WEIGHT_MULT(container) / 100, and loses them when
+    it comes out. The port changed only the container's own counters, so
+    a sword put in a carried bag left the carrier 30 light, and dropping
+    the bag then took the carrier below zero."""
+    pc = make_pc(name="Bagcarrier", room_vnum=ROOM, level=10)
+    bag = spawn_item(BACKPACK, pc)
+    sword = spawn_item(SWORD, pc)
+    try:
+        assert (pc.carry_number, pc.carry_weight) == (1, 120)
+        run(pc, "put %s %s" % (_word(sword), _word(bag)))
+        assert sword.instance_id in bag.inventory
+        assert (pc.carry_number, pc.carry_weight) == (1, 90 + 15)
+        run(pc, "get %s %s" % (_word(sword), _word(bag)))
+        assert (pc.carry_number, pc.carry_weight) == (1, 120)
+        run(pc, "put %s %s" % (_word(sword), _word(bag)))
+        run(pc, "drop %s" % _word(bag))
+        assert (pc.carry_number, pc.carry_weight) == (0, 0)
+        assert discord.drain() == []
+    finally:
+        _gone(sword, bag, pc)
+
+
+def test_a_nested_put_charges_the_outer_containers_multiplier(discord, booted_world):
+    """handler.c obj_to_obj 1802-1810: the walk goes up in_obj and charges
+    the carrier with the multiplier of the container it carries (the
+    backpack, 50), not the inner one (the pouch, 20)."""
+    pc = make_pc(name="Nestcarrier", room_vnum=ROOM, level=10)
+    bag = spawn_item(BACKPACK, pc)
+    pouch = spawn_item(POUCH, pc)
+    sword = spawn_item(SWORD, pc)
+    try:
+        pc.get(pouch)
+        bag.put(pouch)
+        number, weight = pc.carry_number, pc.carry_weight
+        pc.get(sword)
+        pouch.put(sword)
+        assert (pc.carry_number, pc.carry_weight) == (number, weight - 30 + 15)
+        pouch.get(sword)
+        assert (pc.carry_number, pc.carry_weight) == (number - 1, weight - 30)
+    finally:
+        _gone(sword, pouch, bag, pc)
+
+
+def test_putting_into_the_pit_zeroes_the_cost(discord, booted_world):
+    """handler.c obj_to_obj 1795-1796: `if (obj_to->pIndexData->vnum ==
+    OBJ_VNUM_PIT) obj->cost = 0;`."""
+    room = _room(ROOM)
+    pit = spawn_item(PIT, room)
+    sword = spawn_item(SWORD, room)
+    try:
+        room.get(sword)
+        assert sword.cost > 0
+        pit.put(sword)
+        assert sword.cost == 0
+    finally:
+        _gone(sword, pit)
+
+
+def test_get_obj_number_counts_containers_and_gems_as_none(discord, booted_world):
+    """handler.c get_obj_number 2308-2323: a container, money, a gem or
+    jewelry counts 0, anything else 1, plus each content's own
+    get_obj_number. The port counted every content as 1."""
+    room = _room(ROOM)
+    bag = spawn_item(BACKPACK, room)
+    pouch = spawn_item(POUCH, room)
+    sword = spawn_item(SWORD, room)
+    gem = spawn_item(GEM, room)
+    try:
+        for item in (pouch, sword, gem):
+            room.get(item)
+        pouch.put(sword)
+        bag.put(pouch)
+        bag.put(gem)
+        assert gem.get_number() == 0
+        assert pouch.get_number() == 1
+        assert bag.get_number() == 1
+        assert sword.get_number() == 1
+    finally:
+        _gone(sword, gem, pouch, bag)
+
+
+def test_get_obj_weight_uses_each_containers_own_multiplier(discord, booted_world):
+    """handler.c get_obj_weight 2328-2338: weight plus each content's
+    get_obj_weight * WEIGHT_MULT(this container) / 100. The pouch weighs
+    20 + 30 * 20 / 100 = 26; the backpack 90 + 26 * 50 / 100 = 103. The
+    port applied the outer multiplier to every level (115).
+    get_true_weight 2340-2349: the backpack's own weight plus its
+    contents' get_obj_weight, with no multiplier: 90 + 26 = 116."""
+    room = _room(ROOM)
+    bag = spawn_item(BACKPACK, room)
+    pouch = spawn_item(POUCH, room)
+    sword = spawn_item(SWORD, room)
+    try:
+        for item in (pouch, sword):
+            room.get(item)
+        pouch.put(sword)
+        bag.put(pouch)
+        assert pouch.get_weight() == 26
+        assert bag.get_weight() == 103
+        assert bag.true_weight() == 116
+    finally:
+        _gone(sword, pouch, bag)
+
+
+def test_count_obj_list_matches_the_index_not_the_name(discord, booted_world):
+    """handler.c count_obj_list 1704-1717: `obj->pIndexData ==
+    pObjIndex`. The port compared names, so a restrung object counted as
+    another index (area resets read this)."""
+    from rom24 import handler_item
+
+    room = _room(ROOM)
+    sword = spawn_item(SWORD, room)
+    try:
+        sword.name = instance.item_templates[ICE_RING].name
+        assert handler_item.count_obj_list(instance.item_templates[ICE_RING], [sword.instance_id]) == 0
+        assert handler_item.count_obj_list(instance.item_templates[SWORD], [sword.instance_id]) == 1
+    finally:
+        _gone(sword)
+
+
+@pytest.mark.parametrize(
+    "gold, silver, vnum, short, values, weight",
+    [
+        (0, 1, merc.OBJ_VNUM_SILVER_ONE, "a silver coin", None, None),
+        (1, 0, merc.OBJ_VNUM_GOLD_ONE, "a gold coin", None, None),
+        (7, 0, merc.OBJ_VNUM_GOLD_SOME, "7 gold coins", (None, 7), 1),
+        (0, 45, merc.OBJ_VNUM_SILVER_SOME, "45 silver coins", (45, None), 2),
+        (3, 50, merc.OBJ_VNUM_COINS, "50 silver coins and 3 gold coins", (50, 3), 2),
+        (-2, 0, merc.OBJ_VNUM_COINS, "1 silver coins and 1 gold coins", (1, 1), 0),
+    ],
+)
+def test_create_money(discord, booted_world, gold, silver, vnum, short, values, weight):
+    """handler.c create_money 2246-2303. The coins line is
+    sprintf(short_descr, silver, gold) on "%d silver coins and %d gold
+    coins"; the port passed (gold, silver). Zero or negative money is a bug
+    and becomes at least 1 of each (2251-2256)."""
+    from rom24 import object_creator
+
+    item = object_creator.create_money(gold, silver)
+    try:
+        assert item.vnum == vnum
+        assert item.short_descr == short
+        if values is not None:
+            for index, value in enumerate(values):
+                if value is not None:
+                    assert item.value[index] == value
+            assert item.weight == weight
+    finally:
+        _gone(item)
+
+
+def test_a_light_on_the_floor_does_not_light_the_room(discord, booted_world):
+    """handler.c obj_to_room 1773-1781 and obj_from_room 1724-1765 never
+    touch room->light; only a worn light does (equip_char, unequip_char,
+    char_to_room, char_from_room). The port lit the room for a lit light
+    lying on the floor."""
+    room = _room(ROOM)
+    pc = make_pc(name="Lanterner", room_vnum=ROOM, level=10)
+    lantern = spawn_item(LANTERN, pc)
+    try:
+        light = room.available_light
+        run(pc, "hold lantern")
+        assert pc.get_eq("light") is lantern
+        assert room.available_light == light + 1
+        run(pc, "remove lantern")
+        assert room.available_light == light
+        run(pc, "drop lantern")
+        assert lantern.instance_id in room.items
+        assert room.available_light == light
+        run(pc, "get lantern")
+        assert room.available_light == light
+        assert discord.drain() == []
+    finally:
+        _gone(lantern, pc)
+
+
+# --- get_char_world / get_obj_world (handler.c 2040-2066, 2191-2213) ----------
+
+
+def test_get_char_world_walks_char_list_newest_first(discord, booted_world):
+    """handler.c get_char_world 2054-2062 walks char_list, which is newest
+    first (create_mobile and the nanny prepend). The port walked sorted
+    ids, oldest first, so "x" found the oldest match and "2.x" the next."""
+    pc = make_pc(name="Worldseeker", room_vnum=ROOM, level=10)
+    older = spawn_mob(CITYGUARD, _room(FAR_ROOM))
+    newer = spawn_mob(CITYGUARD, _room(FAR_ROOM))
+    try:
+        older.name = newer.name = "zzworldmob"
+        assert pc.get_char_world("zzworldmob") is newer
+        assert pc.get_char_world("2.zzworldmob") is older
+        assert pc.get_char_world("3.zzworldmob") is None
+    finally:
+        _gone(older, newer, pc)
+
+
+def test_get_obj_world_walks_object_list_newest_first(discord, booted_world):
+    """handler.c get_obj_world 2203-2210 walks object_list, which is
+    newest first (create_object prepends). The port walked sorted ids."""
+    pc = make_pc(name="Itemseeker", room_vnum=ROOM, level=10)
+    older = spawn_item(SWORD, _room(FAR_ROOM))
+    newer = spawn_item(SWORD, _room(FAR_ROOM))
+    try:
+        older.name = newer.name = "zzworlditem"
+        assert pc.get_item_world("zzworlditem") is newer
+        assert pc.get_item_world("2.zzworlditem") is older
+    finally:
+        _gone(older, newer, pc)
+
+
+# --- extract_char (handler.c 1923-2006) ---------------------------------------
+
+
+def test_extract_char_clears_every_characters_reply(discord, booted_world):
+    """handler.c extract_char 1975-1979 clears `reply` on every character
+    in char_list. The port cleared it only on players, so a mob kept a
+    stale reply to an extracted player."""
+    pc = make_pc(name="Replygone", room_vnum=ROOM, level=10)
+    other = make_pc(name="Replykeep", room_vnum=ROOM, level=10)
+    mob = spawn_mob(CITYGUARD, _room(ROOM))
+    try:
+        mob.reply = pc
+        other.reply = pc
+        pc.extract(True)
+        assert mob.reply is None
+        assert other.reply is None
+    finally:
+        _gone(mob, other, pc)
+
+
+# --- can_see_room (handler.c 2411-2434) ----------------------------------------
+
+
+@pytest.mark.parametrize(
+    "flag, level, seen",
+    [
+        (merc.ROOM_IMP_ONLY, merc.MAX_LEVEL - 1, False),
+        (merc.ROOM_IMP_ONLY, merc.MAX_LEVEL, True),
+        (merc.ROOM_GODS_ONLY, merc.LEVEL_IMMORTAL - 1, False),
+        (merc.ROOM_GODS_ONLY, merc.LEVEL_IMMORTAL, True),
+        (merc.ROOM_HEROES_ONLY, merc.LEVEL_HERO, False),
+        (merc.ROOM_NEWBIES_ONLY, 5, True),
+        (merc.ROOM_NEWBIES_ONLY, 6, False),
+        (merc.ROOM_NEWBIES_ONLY, merc.LEVEL_IMMORTAL, True),
+    ],
+)
+def test_can_see_room_follows_stock_order(monkeypatch, discord, booted_world, flag, level, seen):
+    """handler.c can_see_room 2413-2415: IMP_ONLY needs get_trust ==
+    MAX_LEVEL, even for an immortal. The port returned True for any
+    immortal before the IMP_ONLY test, so a level-59 god could gate,
+    portal or nexus into an implementor's room."""
+    pc = make_pc(name="Roomseer", room_vnum=ROOM, level=level)
+    room = _room(FAR_ROOM)
+    monkeypatch.setattr(room, "room_flags", room.room_flags | flag)
+    try:
+        assert pc.can_see_room(room.instance_id) is seen
+    finally:
+        _gone(pc)
+
+
+# --- the name helpers (handler.c 2542-2910) -------------------------------------
+
+
+@pytest.mark.parametrize(
+    "func, bits, expected",
+    [
+        ("act_bit_name", merc.ACT_IS_NPC | merc.ACT_SENTINEL, "npc sentinel"),
+        ("act_bit_name", merc.PLR_HOLYLIGHT, "player holy_light"),
+        ("comm_bit_name", merc.COMM_QUIET | merc.COMM_BRIEF, "quiet brief"),
+        ("wear_bit_name", merc.ITEM_TAKE | merc.ITEM_HOLD, "take hold"),
+        ("form_bit_name", merc.FORM_EDIBLE | merc.FORM_BIPED, "edible biped"),
+        ("part_bit_name", merc.PART_HEAD | merc.PART_ARMS, "head arms"),
+        ("off_bit_name", merc.OFF_BASH | merc.ASSIST_VNUM, "bash assist_vnum"),
+        ("comm_bit_name", 0, "none"),
+        ("off_bit_name", 0, "none"),
+    ],
+)
+def test_bit_names_have_no_leading_space(discord, booted_world, func, bits, expected):
+    """handler.c act/comm/wear/form/part/off_bit_name: `return (buf[0] !=
+    '\\0') ? buf+1 : "none";`. These six still kept the leading space, so
+    mstat printed "Act:  npc ...". (The other five were fixed in Task 7.)"""
+    assert getattr(merc, func)(bits) == expected
+
+
+def test_mstat_act_line_has_one_space(discord, booted_world):
+    """act_wiz.c do_mstat: "Act: %s\\n\\r" with act_bit_name."""
+    imm = make_pc(name="Mstatter", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    mob = spawn_mob(CITYGUARD, _room(ROOM))
+    try:
+        mob.name = "zzmstatmob"
+        out = run(imm, "mstat zzmstatmob")
+        assert "\nAct: npc " in out
+        assert discord.drain() == []
+    finally:
+        _gone(mob, imm)
+
+
+def test_affect_loc_name_unknown_location(caplog, discord, booted_world):
+    """handler.c affect_loc_name 2576-2577: an unknown location is a bug
+    naming the location, and "(unknown)". The port logged None."""
+    with caplog.at_level("ERROR"):
+        assert merc.affect_loc_name(9999) == "(unknown)"
+    assert "unknown location 9999" in caplog.text
+    assert merc.affect_loc_name(merc.APPLY_SPELL_AFFECT) == "none"
+

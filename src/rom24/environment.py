@@ -136,68 +136,42 @@ class Environment:
 
     # * Return # of objects which an object counts as.
     # * Thanks to Tony Chamberlain for the correct recursive code here.
-    def get_number(self):
-        try:  # if self is an item.
-            noweight = [
-                merc.ITEM_CONTAINER,
-                merc.ITEM_MONEY,
-                merc.ITEM_GEM,
-                merc.ITEM_JEWELRY,
-            ]
-            if self.item_type in noweight:
-                number = 0
-            else:
-                number = 1
-        except AttributeError:
-            number = 1
-
-        contents = self.inventory[:]
-        counted = [self.instance_id]
-        for content_id in contents:
-            content = instance.items[content_id]
-            number += 1
-            if content.instance_id in counted:
-                logger.debug(
-                    "BUG: Objects contain eachother. %s(%d) - %s(%d)"
-                    % (
-                        self.short_descr,
-                        self.instance_id,
-                        content.short_descr,
-                        content.instance_id,
-                    )
-                )
-                break
-            counted.append(content)
-            contents.extend(content.inventory)
-
+    def get_number(self, _seen=None):
+        """Stock handler.c get_obj_number 2308-2323: a container, money, a
+        gem or jewelry counts 0, anything else 1, plus each content's own
+        get_obj_number (the port counted every content as 1). `_seen`
+        stops a loop of objects that hold each other."""
+        _seen = (_seen or frozenset()) | {self.instance_id}
+        noweight = [
+            merc.ITEM_CONTAINER,
+            merc.ITEM_MONEY,
+            merc.ITEM_GEM,
+            merc.ITEM_JEWELRY,
+        ]
+        number = 0 if getattr(self, "item_type", None) in noweight else 1
+        for content_id in self.items:
+            if content_id in _seen:
+                logger.error("BUG: Objects contain each other: %d.", content_id)
+                continue
+            number += instance.items[content_id].get_number(_seen)
         return number
 
     #
     # * Return weight of an object, including weight of contents.
-    def get_weight(item):
+    def get_weight(item, _seen=None):
+        """Stock handler.c get_obj_weight 2328-2338: the object's weight
+        plus each content's get_obj_weight * WEIGHT_MULT(this object) /
+        100. The port applied the outer multiplier at every level."""
+        _seen = (_seen or frozenset()) | {item.instance_id}
         weight = item.weight
-        contents = item.inventory[:]
-        counted = [item.instance_id]
-        for content_id in contents:
+        for content_id in item.items:
+            if content_id in _seen:
+                logger.error("BUG: Objects contain each other: %d.", content_id)
+                continue
             content = instance.items[content_id]
-            if content.instance_id in counted:
-                print(
-                    "BUG: Objects contain eachother. %s(%d) - %s(%d)"
-                    % (
-                        item.short_descr,
-                        item.instance_id,
-                        content.short_descr,
-                        content.instance_id,
-                    )
-                )
-                break
-            counted.append(content)
-            contents.extend(content.inventory)
-            try:  # For items in containers
-                weight += game_utils.c_div(content.weight * state_checks.WEIGHT_MULT(item), 100)
-            except AttributeError:
-                pass
-
+            weight += game_utils.c_div(
+                content.get_weight(_seen) * state_checks.WEIGHT_MULT(item), 100
+            )
         return weight
 
     def true_weight(item):

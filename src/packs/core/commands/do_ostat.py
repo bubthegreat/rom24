@@ -224,14 +224,12 @@ def do_ostat(ctx):
 
     # Stock walks obj->affected (with the duration), then, when the object
     # is not enchanted, pIndexData->affected ("level %d." and no weapon
-    # case). The port copies the index affects into the object's own list,
-    # ahead of any later ones, when it is made.
-    own_affects, index_affects = list(obj.affected), []
+    # case). An object holds no copy of its index's affects (stock db.c
+    # create_object; handler.c reads the index live).
+    own_affects = list(obj.affected)
+    index_affects = []
     if not obj.enchanted:
-        index_affects, own_affects = _split_index_head(
-            obj.affected, getattr(_template(obj), "affected", []),
-            lambda paf: (paf.location, paf.modifier, paf.where, int(paf.bitvector)),
-        )
+        index_affects = list(getattr(_template(obj), "affected", []))
     for paf in own_affects:
         ch.send(
             "Affects %s by %d, level %d"

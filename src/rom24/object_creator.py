@@ -341,6 +341,11 @@ def create_item(item_template, level, prev_instance_id: int = None):
         sys.exit(1)
 
     item = handler_item.Items(item_template)
+    # Stock db.c create_object never copies pIndexData->affected: an object
+    # that is not enchanted reads its index's affects live (handler.c
+    # equip_char, unequip_char, reset_char, affect_check). A copy here made
+    # those readers count each index affect twice.
+    item.affected = []
     if not prev_instance_id:
         pass  # item.instancer()
     else:
@@ -498,7 +503,9 @@ def create_money(gold, silver):
         item.weight = game_utils.c_div(silver, 20)
     else:
         item = create_item(instance.item_templates[merc.OBJ_VNUM_COINS], 0)
-        item.short_descr = item.short_descr % (gold, silver)
+        # Stock handler.c create_money 2292: sprintf(buf, short_descr,
+        # silver, gold) on "%d silver coins and %d gold coins".
+        item.short_descr = item.short_descr % (silver, gold)
         item.value[0] = silver
         item.value[1] = gold
         item.cost = 100 * gold + silver

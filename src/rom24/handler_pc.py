@@ -384,6 +384,9 @@ class Pc(living.Living):
 
     # command for returning max training score
     def get_max_train(self, stat):
+        # Stock handler.c get_max_train 757-758.
+        if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
+            return 25
         max = const.pc_race_table[self.race.name].max_stats[stat]
         if self.guild.attr_prime == stat:
             if self.race.name == "human":

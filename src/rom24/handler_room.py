@@ -115,9 +115,8 @@ class Room(
                 and instance_object.slots.light.value[2] != 0
             ):
                 self.available_light += 1
-        if instance_object.is_item:
-            if instance_object.flags.light and instance_object.value[2] != 0:
-                self.available_light += 1
+        # Stock handler.c obj_to_room 1773-1781 never changes room->light:
+        # only a worn light does (char_to_room above, equip_char).
         try:
             self.carry_number += instance_object.get_number()
             self.carry_weight += instance_object.get_weight()
@@ -150,12 +149,8 @@ class Room(
             ):
                 self.available_light -= 1
         elif instance_object.is_item:
-            if (
-                instance_object.flags.light
-                and instance_object.value[2] != 0
-                and self.available_light > 0
-            ):
-                self.available_light -= 1
+            # Stock handler.c obj_from_room 1724-1765 never changes
+            # room->light.
             # obj_from_room (handler.c): clear ch->on for every bystander
             # sitting on the object being removed from the room, not just
             # the object's own .on.

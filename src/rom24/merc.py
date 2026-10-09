@@ -1008,11 +1008,11 @@ def affect_loc_name(location):
         APPLY_SAVING_SPELL: "save vs spell",
         APPLY_SPELL_AFFECT: "none",
     }
-    location = affect_loc.get(location, None)
-    if not location:
+    name = affect_loc.get(location, None)
+    if not name:
         logger.error("Affect_location_name: unknown location %d.", location)
         return "(unknown)"
-    return location
+    return name
 
 
 # Return ascii name of an affect bit vector.
@@ -1197,7 +1197,7 @@ def act_bit_name(act_flags):
             buf += " killer"
         if act_flags & PLR_OMNI:
             buf += " omni"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def comm_bit_name(comm_flags):
@@ -1234,7 +1234,7 @@ def comm_bit_name(comm_flags):
         buf += " no_tell"
     if comm_flags & COMM_NOCHANNELS:
         buf += " no_channels"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def imm_bit_name(imm_flags):
@@ -1322,7 +1322,7 @@ def wear_bit_name(wear_flags):
         buf += " nosac"
     if wear_flags & ITEM_WEAR_FLOAT:
         buf += " float"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def form_bit_name(form_flags):
@@ -1379,7 +1379,7 @@ def form_bit_name(form_flags):
         buf += " fish"
     if form_flags & FORM_COLD_BLOOD:
         buf += " cold_blooded"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def part_bit_name(part_flags):
@@ -1426,7 +1426,7 @@ def part_bit_name(part_flags):
         buf += " horns"
     if part_flags & PART_SCALES:
         buf += " scales"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def weapon_bit_name(weapon_flags):
@@ -1507,4 +1507,4 @@ def off_bit_name(off_flags):
         buf += " assist_guard"
     if off_flags & ASSIST_VNUM:
         buf += " assist_vnum"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
