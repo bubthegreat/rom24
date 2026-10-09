@@ -17,6 +17,18 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Decide: keep the prog on a stock mob, move it to a port-only mob, or drop it. The hook itself only matters while some prog uses it.
    - Size: a few lines in progs.py (and its area test), or none.
 
+6. **A bare "look <container>" shows what is inside** (Task 9, act_info.c `do_look`; numbered by arrival).
+   - Stock `do_look` (act_info.c 1111-1198) checks for a character, then walks the carried and room objects for an extra description or a name match, and prints that text or the object's long description. Only "look in <x>" (1056-1109) lists contents.
+   - The port added an up-front container check (do_look.py, `citem` block before the object loop; commit 179337f, "Default bare 'look <container>' to look-in behavior"). So "look pit" or "look corpse" lists the contents, and the pit's or corpse's own text never shows. `tests/gameplay/test_corpse_and_look.py` pins the port behavior.
+   - It came from an owner bug report (a player looked at Hassan's corpse and thought nothing dropped). It is not one of the Global Constraints, so it is a divergence, but it was a deliberate change.
+   - Decide: keep it, or remove the block and its test for stock text.
+   - Size: delete about 10 lines in do_look.py and the two look tests in test_corpse_and_look.py.
+7. **The port-only `omni` immortal mode** (Task 9, act_info.c display code; `omni` itself has no stock counterpart).
+   - `do_omni.py` (level IM) toggles `PLR_OMNI` (merc.py `bb`, not a stock flag). While it is on: `look` adds the room's instance id, `exits` lists closed exits and exits that lead nowhere (" #dir#") and adds each target vnum, every object line adds its instance id (`format_item_to_char`), and every mob line adds its vnum (`show_char_to_char_0`). `do_list` also reads it.
+   - It is opt-in and immortal-only, so with it off every output is stock. Task 9 kept it, and moved the holylight room tag back to stock's " [Room %d]" (the omni tag is printed after it).
+   - Decide: keep it as a port tool (and list it in the Global Constraints), or remove it.
+   - Size: a few lines in each of 6 files, plus do_omni.py.
+
 ## Found by the magic.c Part 1 audit (Task 7)
 
 2. **Affect lists are oldest first; stock's are newest first** (Task 7, magic.c enchant spells and identify; the list code is handler.c).
@@ -38,3 +50,17 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - `state_checks.IS_WEAPON_STAT` still reads `value[4]`. Task 8 moved spell_poison to `item.flags` (9a8af67). The one reader left is `do_envenom.py:74` (`WEAPON_POISON`), so a weapon can be envenomed twice. That command belongs to the act_obj.c audit (Task 10); if Task 10 has not fixed it, it is open here.
    - Fix: make `IS_WEAPON_STAT` read `item.flags` (map the bit to its flag name), or keep `value[4]` in step inside `Items.affect_add` / `affect_remove`. Check that pfile save and load keep one answer.
    - Size: about 15 lines plus a test (envenom twice; a flaming affect blocks envenom).
+
+## Found by the act_info.c audit (Task 9)
+
+8. **Area text has lost stock's final newline** (Task 9; the loader is db.c, Task 16).
+   - In a stock area file, a room, exit, extra and mob description, and a mob's long description, each end with a newline before the `~`, and fread_string keeps it. act_info.c sends that text as it is.
+   - The JSON areas store the text without it. Task 9 adds it back at display time where act_info shows such text: `show_char_to_char_0` (long description), `show_char_to_char_1` (description), `do_look` (extra and exit descriptions, `_with_newline`), and `do_description` (a switched mob's own text). Other files add "\n" by hand (for example do_look's room description).
+   - The one case this gets wrong: stock `do_string ... desc` (act_wiz.c 3750-3755) stores the text with no newline, so in stock the condition line runs on after it. The port cannot tell that text from area text, so it prints a newline.
+   - Fix: keep the newline in the area JSON (or add it in the loader), keep `string` as stock does, and drop the display add-backs. Check every reader of these fields.
+   - Size: medium. A loader change plus about 10 display sites, and tests.
+9. **An Npc keeps no `logon` or `played`** (Task 9, act_info.c `do_score`; the mob code is db.c / recycle.c).
+   - Stock `new_char` (recycle.c) sets `logon = current_time` for every character, so `score` in a switched mob shows the hours since the mob was made, and `get_age` grows past 17 after 20 hours.
+   - The port's `Npc` has neither field, and `do_score` crashed on it. Task 9 made `do_score` read them with defaults (played 0, logon now), so a switched mob shows 17 years and 0 hours.
+   - Fix: set `logon` (and `played = 0`) on a mob when it is created, without saving them with a pet.
+   - Size: about 5 lines plus a test.
