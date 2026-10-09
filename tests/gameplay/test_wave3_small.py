@@ -441,3 +441,101 @@ def test_get_all_dot_item_from_container_works(discord, booted_world):
 
     assert sword.instance_id in pc.inventory, out
     assert discord.drain() == []
+
+
+# --- Item 11 (widened by the controller during review of Task 2): ---
+# --- get_char_room/get_char_world/get_item_world have the same count- ---
+# --- only-visible-matches bug as get_item_list, living.py ~716-852. ---
+
+
+def test_get_char_room_skips_an_invisible_newer_match(discord, booted_world):
+    """handler.c get_char_room (2012-2031): `if (!can_see(ch,rch) ||
+    !is_name(arg,rch->name)) continue; if (++count==number) return rch;`
+    -- count only visible matches, in room order. The port built the
+    full name-match list (room order = newest-first since Task 2) and
+    indexed into it, can_see-checking only the one it picked: a newer
+    invisible 'guard' sits first and hid the older, visible one."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Roomseer", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    visible = spawn_mob(3068, room)
+    invisible = spawn_mob(3068, room)  # arrives after -- newest, listed first
+    invisible.affected_by.set_bit(merc.AFF_INVISIBLE)
+
+    found = pc.get_char_room("guard")
+
+    assert found is visible, found
+    assert discord.drain() == []
+
+
+def test_get_char_room_zero_and_negative_number_return_none(discord, booted_world):
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Roomzero", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    spawn_mob(3068, room)
+
+    assert pc.get_char_room("0.guard") is None
+    assert discord.drain() == []
+
+
+def test_get_char_world_skips_an_invisible_newer_match(discord, booted_world):
+    """handler.c get_char_world (2040-2062): same count-only-visible-
+    matches rule, over char_list, skipped for the current room (already
+    handled by get_char_room). This port iterates instance.characters by
+    ascending instance id (oldest-first, a separate world-order concern
+    left to its own audit task), so the invisible one here is the OLDER
+    (lower-id) match, to land first in that iteration order."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    other_room = _room(3001)
+    pc = make_pc(name="Worldseer", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    # A keyword no booted-world mob/player name collides with, so this
+    # test's own pair is the only possible match.
+    invisible = make_pc(name="Zqxcvinv", room_vnum=3001)  # older: lower id
+    invisible.affected_by.set_bit(merc.AFF_INVISIBLE)
+    visible = make_pc(name="Zqxcvvis", room_vnum=3001)  # newer: higher id
+    try:
+        found = pc.get_char_world("zqxcv")
+        assert found is visible, found
+        assert discord.drain() == []
+    finally:
+        for extra in (visible, invisible):
+            if extra.instance_id in instance.characters:
+                extra.extract(True)
+
+
+def test_get_item_list_skips_an_invisible_newer_match(discord, booted_world):
+    """handler.c get_obj_list (2087-2106): count only can_see_obj
+    matches, in list order. The port built the full name-match list and
+    can_see_item-checked only the index it picked, so an invisible newer
+    sword (listed first, newest-first since Task 2) hid a visible older
+    one -- and `0.sword` returned the LAST match instead of None."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    pc = make_pc(name="Itemseer", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    visible = spawn_item(LONGSWORD, room)
+    invisible = spawn_item(LONGSWORD, room)
+    invisible.flags.invis = True
+
+    found = pc.get_item_list("sword", room.items)
+    assert found is visible, found
+
+    assert pc.get_item_list("0.sword", room.items) is None
+    assert discord.drain() == []
+
+
+def test_get_item_world_skips_an_invisible_newer_match(discord, booted_world):
+    """This port iterates instance.items by ascending instance id
+    (oldest-first); the invisible one here is the OLDER (lower-id)
+    match, to land first in that iteration order."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    other_room = _room(3001)
+    pc = make_pc(name="Worlditemseer", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    # A keyword no booted-world item name collides with, so this test's
+    # own pair is the only possible match.
+    invisible = spawn_item(LONGSWORD, other_room)  # older: lower id
+    invisible.name = "zqxcv sword"
+    invisible.flags.invis = True
+    visible = spawn_item(LONGSWORD, other_room)  # newer: higher id
+    visible.name = "zqxcv sword"
+
+    found = pc.get_item_world("zqxcv")
+
+    assert found is visible, found
+    assert discord.drain() == []

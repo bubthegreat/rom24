@@ -714,59 +714,73 @@ class Living(
 
     # * Find a char in the room.
     def get_char_room(ch, argument):
+        # Stock handler.c get_char_room: count only can_see() matches, in
+        # room order, returning on the Nth one (`if (++count == number)
+        # return rch;`). The port built the full name-match list first and
+        # indexed into it, checking can_see only on the one it picked --
+        # one invisible match at that index hid every visible one. This
+        # loop also makes 0.x/negative numbers return None for free: count
+        # starts at 1 and only climbs, so it can never equal <= 0.
         number, word = game_utils.number_argument(argument)
         word = word.lower()
         if word == "self":
             return ch
-        number, arg = game_utils.number_argument(argument)
-        ch_list = [
-            instance.characters[rch_id]
-            for rch_id in ch.in_room.people[:]
-            if game_utils.is_name(word, instance.characters[rch_id].name)
-        ]
-        if ch_list:
-            try:
-                if ch.can_see(ch_list[number - 1]):
-                    return ch_list[number - 1]
-            except:
-                return None
+        count = 0
+        for rch_id in ch.in_room.people[:]:
+            rch = instance.characters[rch_id]
+            if not ch.can_see(rch) or not game_utils.is_name(word, rch.name):
+                continue
+            count += 1
+            if count == number:
+                return rch
         return None
 
     # * Find a char in the world.
     def get_char_world(ch, argument):
+        # Stock handler.c get_char_world: same count-only-visible-matches
+        # rule as get_char_room, over char_list. Iteration order here is
+        # unchanged (oldest-first by instance id, not stock's newest-first
+        # char_list) -- that ordering question belongs to the world-order
+        # audit, not this visibility fix.
         wch = ch.get_char_room(argument)
         if wch:
             return wch
         number, arg = game_utils.number_argument(argument)
         arg = arg.lower()
-        ch_list = [
-            instance.characters[wch_id]
-            for wch_id in sorted(instance.characters.keys())
-            if game_utils.is_name(arg, instance.characters[wch_id].name)
-        ]
-        if ch_list:
-            try:
-                if ch.can_see(ch_list[number - 1]):
-                    return ch_list[number - 1]
-            except:
-                return None
+        count = 0
+        for wch_id in sorted(instance.characters.keys()):
+            candidate = instance.characters[wch_id]
+            if (
+                candidate.in_room is None
+                or not ch.can_see(candidate)
+                or not game_utils.is_name(arg, candidate.name)
+            ):
+                continue
+            count += 1
+            if count == number:
+                return candidate
         return None
 
     # * Find an obj in a list.
     def get_item_list(ch, argument, contents):
+        # Stock handler.c get_obj_list: `if (can_see_obj(ch,obj) &&
+        # is_name(arg,obj->name)) { if (++count==number) return obj; }` --
+        # count only visible matches, in list order. The port built the
+        # full name-match list (ignoring visibility) and indexed into it
+        # with can_see_item checked only on the chosen one: an invisible
+        # match ahead of it both hid a real match (can_see_item False ->
+        # None, even though a visible one exists) and, with `0.x`,
+        # returned the LAST name match instead of None (Python's [-1]).
         number, arg = game_utils.number_argument(argument)
         arg = arg.lower()
-        item_list = [
-            instance.items[item_id]
-            for item_id in contents
-            if game_utils.is_name(arg, instance.items[item_id].name)
-        ]
-        if item_list:
-            try:
-                if ch.can_see_item(item_list[number - 1]):
-                    return item_list[number - 1]
-            except:
-                return None
+        count = 0
+        for item_id in contents:
+            item = instance.items[item_id]
+            if not ch.can_see_item(item) or not game_utils.is_name(arg, item.name):
+                continue
+            count += 1
+            if count == number:
+                return item
         return None
 
     # * Find an obj in player's inventory.
@@ -819,22 +833,24 @@ class Living(
 
     # * Find an obj in the world.
     def get_item_world(ch, argument):
+        # Stock handler.c get_obj_world: same count-only-visible-matches
+        # rule as get_obj_list, over object_list. Iteration order here is
+        # unchanged (ascending instance id, not stock's object_list order)
+        # -- that ordering question belongs to the world-order audit, not
+        # this visibility fix.
         item = ch.get_item_here(argument)
         if item:
             return item
         number, arg = game_utils.number_argument(argument)
         arg = arg.lower()
-        item_list = [
-            instance.items[item_id]
-            for item_id in sorted(instance.items.keys())
-            if game_utils.is_name(arg, instance.items[item_id].name)
-        ]
-        if item_list:
-            try:
-                if ch.can_see_item(item_list[number - 1]):
-                    return item_list[number - 1]
-            except:
-                return None
+        count = 0
+        for item_id in sorted(instance.items.keys()):
+            candidate = instance.items[item_id]
+            if not ch.can_see_item(candidate) or not game_utils.is_name(arg, candidate.name):
+                continue
+            count += 1
+            if count == number:
+                return candidate
         return None
 
     # * True if char can drop obj.
