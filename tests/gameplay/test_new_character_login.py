@@ -1242,3 +1242,68 @@ def test_who_lists_the_newest_connection_first(new_login, discord):
     finally:
         _gone(first)
         _gone(second)
+
+
+# --- Wave 3 Task 4 item 5: legacy_load_char_obj no longer touches disk. -----
+# save.legacy_load_char_obj used to build an unchecked path under
+# settings.LEGACY_PLAYER_DIR (name + ".json") and open it if it existed --
+# the port's last caller of stock save.c's fread_char/fwrite_char ascii pfile
+# format. nanny.con_get_name only calls it once handler_pc.Pc.load_stub has
+# already found no modern pfile for the name, so that on-disk branch, and
+# fread_char/fwrite_char/fread_item/fread_items/fwrite_obj/
+# legacy_save_char_obj underneath it, were all dead weight: nothing in this
+# port ever writes a LEGACY_PLAYER_DIR/<name>.json file for it to find. They
+# are removed; legacy_load_char_obj keeps only the new-character branch.
+#
+# With no path built from `name` left in the function at all, there is
+# nothing left for a `name` to escape a base folder with -- stronger than
+# handler_pc.pfile_dir's own escape check, which still has a path to guard.
+# Pin that directly: legacy_load_char_obj must return a plain new character
+# without ever calling open() or os.path.isfile(), for any name.
+
+
+def test_legacy_load_char_obj_touches_no_file_for_any_name(booted_world):
+    import builtins
+
+    from rom24 import save
+
+    class _FakeDesc:
+        character = None
+
+        def send(self, text):
+            pass
+
+    calls = []
+    real_isfile = os.path.isfile
+    real_open = builtins.open
+
+    def _tracking_isfile(path):
+        calls.append(("isfile", path))
+        return real_isfile(path)
+
+    def _tracking_open(path, *args, **kwargs):
+        calls.append(("open", path))
+        return real_open(path, *args, **kwargs)
+
+    made = []
+    try:
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setattr(os.path, "isfile", _tracking_isfile)
+            mp.setattr("builtins.open", _tracking_open)
+
+            for name in ("Nlescaper", "../../etc/passwd", "../Nlescaper"):
+                d = _FakeDesc()
+                found, ch = save.legacy_load_char_obj(d, name)
+                made.append(ch)
+
+                assert found is False
+                assert ch.name == name
+                assert ch._guild == "mage"
+                assert d.character is ch
+
+        assert calls == [], "legacy_load_char_obj must not touch the filesystem: %r" % calls
+    finally:
+        from rom24 import comm
+
+        for ch in made:
+            comm._free_unplaced_character(ch)
