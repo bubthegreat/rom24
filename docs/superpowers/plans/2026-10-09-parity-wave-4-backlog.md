@@ -10,3 +10,16 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The toggle came from the original 2014 port (commit 0f6b0e2, "Added a toggle-feature to show damage numbers"). It is not one of the Global Constraints, so it is a divergence, but turning it off changes what every player sees.
    - Decide: keep the numbers, or set the default to False for stock text.
    - Size: one line in settings.py, plus any test that matches a damage line with its number.
+
+## Found by the magic.c Part 1 audit (Task 7)
+
+2. **Affect lists are oldest first; stock's are newest first** (Task 7, magic.c enchant spells and identify; the list code is handler.c).
+   - Stock `affect_to_char` and `affect_to_obj` (handler.c 1109-1110, 1126-1127) put a new affect at the head of the list. spell_enchant_armor and spell_enchant_weapon (magic.c 2329, 2387, 2522, 2582) also prepend their new affects by hand.
+   - The port's `Affects.affect_add` and `Items.affect_add` append, and the enchant spells append to match the port's lists.
+   - Where it shows: the order of "Affects ..." lines in identify (and `affects`, `ostat`, `mstat`), and the order check_dispel meets two affects of one spell.
+   - Why not fixed in Task 7: changing only the spells would leave each list in mixed order. The fix belongs in handler.c affect_to_char / affect_to_obj (Task 14), and it must keep saved pfile affect order loading the same way.
+   - Size: about 20 lines in handler code, plus tests; check the pfile round trip.
+3. **Index affects load in file order; stock loads them in reverse** (Task 7, seen in identify; the loader is db2.c / db.c).
+   - Stock load_objects (db2.c 474-475 and 509-510; the old format in db.c 672-673) puts each `A` and `F` affect at the head of `pObjIndex->affected`, so an index's affects run in reverse file order. identify (magic.c 3359) and enchant (2244, 2423) walk that list.
+   - The port's item templates keep file order, so identify prints an item's index affects in the opposite order from stock.
+   - Size: one line in the JSON area loader (reverse the list), plus a test; owner: the db.c audit (Task 16).
