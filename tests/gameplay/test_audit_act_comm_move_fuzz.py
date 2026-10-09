@@ -22,8 +22,9 @@ Every line goes through the same boundary.guard("command") the live comm
 loop uses, so a crash anywhere reaches discord. The test asserts discord
 stays empty. The world is booted once per session, so each test also
 checks that it left the world alone: no character it did not make moved
-or vanished, every object that was in the rooms it used is still there,
-and every exit it touched is as it was.
+or vanished, and every object that was in the rooms it used is still
+there (both measured before anything is put back). Every exit it touched
+is then put back as booted.
 """
 import pytest
 
@@ -456,17 +457,23 @@ def test_act_comm_move_enter_commands_survive_odd_input(monkeypatch, discord, bo
     exits_before = _exit_state(_real_exits())
     room_exits = list(_room(ROOM).exit)
     cast = _Cast(level)
+    moved = lost = None
     try:
         _run_fuzz(cast, monkeypatch)
         assert discord.drain() == []
     finally:
         cast.cleanup()
+        # Measured before anything is put back, so a fuzz line that moved
+        # a boot character or lost a room's object fails the test.
+        moved = _world_changes(before)
+        lost = _lost_objects(objects_before)
+        # The door commands open, close, lock and pick doors on purpose:
+        # put every exit back as booted.
         _room(ROOM).exit[:] = room_exits
         _restore_exits(exits_before)
         _restore_world(before)
-    assert _world_changes(before) == []
-    assert _lost_objects(objects_before) == []
-    assert _exit_state(_real_exits()) == exits_before
+    assert moved == []
+    assert lost == []
 
 
 def test_act_comm_move_enter_commands_survive_as_a_switched_mob(monkeypatch, discord, booted_world):
@@ -477,14 +484,20 @@ def test_act_comm_move_enter_commands_survive_as_a_switched_mob(monkeypatch, dis
     exits_before = _exit_state(_real_exits())
     room_exits = list(_room(ROOM).exit)
     cast = _Cast(60, switched_mob=True)
+    moved = lost = None
     try:
         _run_fuzz(cast, monkeypatch)
         assert discord.drain() == []
     finally:
         cast.cleanup()
+        # Measured before anything is put back, so a fuzz line that moved
+        # a boot character or lost a room's object fails the test.
+        moved = _world_changes(before)
+        lost = _lost_objects(objects_before)
+        # The door commands open, close, lock and pick doors on purpose:
+        # put every exit back as booted.
         _room(ROOM).exit[:] = room_exits
         _restore_exits(exits_before)
         _restore_world(before)
-    assert _world_changes(before) == []
-    assert _lost_objects(objects_before) == []
-    assert _exit_state(_real_exits()) == exits_before
+    assert moved == []
+    assert lost == []
