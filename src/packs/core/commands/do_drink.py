@@ -37,21 +37,25 @@ def do_drink(ctx):
         return
     amount = 0
     liquid = -1
+    # Stock act_obj.c do_drink: value[2] is a liq_table index, a negative
+    # one is a bug reset to 0 (water), and the serving size is
+    # liq_affect[4]. The port keeps the liquid NAME in value[2] and names
+    # the serving size liq_type.ssize, so an unknown name is the bad case.
     if obj.item_type == merc.ITEM_FOUNTAIN:
         liquid = obj.value[2]
-        if liquid < 0:
-            logger.warn("BUG: Do_drink: bad liquid number %s.", liquid)
-            liquid = obj.value[2] = 0
-        amount = const.liq_table[liquid].liq_affect[4] * 3
+        if liquid not in const.liq_table:
+            logger.warning("BUG: Do_drink: bad liquid number %s.", liquid)
+            liquid = obj.value[2] = "water"
+        amount = const.liq_table[liquid].ssize * 3
     elif obj.item_type == merc.ITEM_DRINK_CON:
         if obj.value[1] <= 0:
             ch.send("It is already empty.\n")
             return
         liquid = obj.value[2]
-        if not liquid:
-            logger.warn("BUG: Do_drink: bad liquid number %s.", liquid)
-            liquid = obj.value[2] = 0
-        amount = const.liq_table[liquid].liq_affect[4]
+        if liquid not in const.liq_table:
+            logger.warning("BUG: Do_drink: bad liquid number %s.", liquid)
+            liquid = obj.value[2] = "water"
+        amount = const.liq_table[liquid].ssize
         amount = min(amount, obj.value[1])
     else:
         ch.send("You can't drink from that.\n")
