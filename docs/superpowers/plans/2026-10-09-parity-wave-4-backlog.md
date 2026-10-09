@@ -11,6 +11,12 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Decide: keep the numbers, or set the default to False for stock text.
    - Size: one line in settings.py, plus any test that matches a damage line with its number.
 
+4. **The Midgaard wizard's death prog** (Task 6 fix round 1, fight.c `damage`; numbered by arrival, so it sits after Task 7's items 2-3 in number only).
+   - Stock `damage` (fight.c:675-988) has no hook between the death wiznet and raw_kill. The port fires the victim's area death prog there (`prog_triggers.fire_death`, fight.py:728-732), the owner's area-prog feature (commit 2bb49fe).
+   - The stock world shows it: `src/areas/midgaard/progs.py:27-30` registers `@on_death(mob=3000)` on the Midgaard wizard, which acts "$n whispers, 'The magic... fades...' as $e falls." Stock never prints that line.
+   - Decide: keep the prog on a stock mob, move it to a port-only mob, or drop it. The hook itself only matters while some prog uses it.
+   - Size: a few lines in progs.py (and its area test), or none.
+
 ## Found by the magic.c Part 1 audit (Task 7)
 
 2. **Affect lists are oldest first; stock's are newest first** (Task 7, magic.c enchant spells and identify; the list code is handler.c).
