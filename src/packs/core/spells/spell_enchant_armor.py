@@ -38,10 +38,12 @@ def spell_enchant_armor(ctx):
     ac_bonus = 0
     ac_found = False
     fail = 25  # base 25% chance of failure */
-    affected = obj.affected
     # find the bonuses */
+    # Stock walks the index affects when the item is not enchanted, and
+    # then always the object's own affects.
+    affected = list(obj.affected)
     if not obj.enchanted:
-        affected = instance.item_templates[obj.vnum].affected
+        affected = list(instance.item_templates[obj.vnum].affected) + affected
 
     for paf in affected:
         if paf.location == merc.APPLY_AC:
@@ -67,10 +69,10 @@ def spell_enchant_armor(ctx):
     # the moment of truth */
     if result < game_utils.c_div(fail, 5):  # item destroyed */
         handler_game.act(
-            "$p flares blindingly... and evaporates! ", ch, obj, None, merc.TO_CHAR
+            "$p flares blindingly... and evaporates!", ch, obj, None, merc.TO_CHAR
         )
         handler_game.act(
-            "$p flares blindingly... and evaporates! ", ch, obj, None, merc.TO_ROOM
+            "$p flares blindingly... and evaporates!", ch, obj, None, merc.TO_ROOM
         )
         obj.extract()
         return
@@ -116,8 +118,8 @@ def spell_enchant_armor(ctx):
         obj.flags.magic = True
         added = -1
     else:  # exceptional enchant */
-        handler_game.act("$p glows a brillant gold! ", ch, obj, None, merc.TO_CHAR)
-        handler_game.act("$p glows a brillant gold! ", ch, obj, None, merc.TO_ROOM)
+        handler_game.act("$p glows a brillant gold!", ch, obj, None, merc.TO_CHAR)
+        handler_game.act("$p glows a brillant gold!", ch, obj, None, merc.TO_ROOM)
         obj.flags.magic = True
         obj.flags.glow = True
         added = -2

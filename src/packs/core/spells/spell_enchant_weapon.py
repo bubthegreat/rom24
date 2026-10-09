@@ -42,9 +42,11 @@ def spell_enchant_weapon(ctx):
     dam_found = False
     hit_found = False
     # find the bonuses */
-    affected = obj.affected
+    # Stock walks the index affects when the item is not enchanted, and
+    # then always the object's own affects.
+    affected = list(obj.affected)
     if not obj.enchanted:
-        affected = instance.item_templates[obj.vnum].affected
+        affected = list(instance.item_templates[obj.vnum].affected) + affected
 
     for paf in affected:
         if paf.location == merc.APPLY_HITROLL:
@@ -73,10 +75,10 @@ def spell_enchant_weapon(ctx):
     # the moment of truth */
     if result < game_utils.c_div(fail, 5):  # item destroyed */
         handler_game.act(
-            "$p shivers violently and explodes! ", ch, obj, None, merc.TO_CHAR
+            "$p shivers violently and explodes!", ch, obj, None, merc.TO_CHAR
         )
         handler_game.act(
-            "$p shivers violently and explodeds! ", ch, obj, None, merc.TO_ROOM
+            "$p shivers violently and explodeds!", ch, obj, None, merc.TO_ROOM
         )
         obj.extract()
         return
@@ -120,8 +122,8 @@ def spell_enchant_weapon(ctx):
         obj.flags.magic = True
         added = 1
     else:  # exceptional enchant */
-        handler_game.act("$p glows a brillant blue! ", ch, obj, None, merc.TO_CHAR)
-        handler_game.act("$p glows a brillant blue! ", ch, obj, None, merc.TO_ROOM)
+        handler_game.act("$p glows a brillant blue!", ch, obj, None, merc.TO_CHAR)
+        handler_game.act("$p glows a brillant blue!", ch, obj, None, merc.TO_ROOM)
         obj.flags.magic = True
         obj.flags.glow = True
         added = 2

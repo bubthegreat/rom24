@@ -1,6 +1,7 @@
 from rom24 import api
 from rom24 import const
 from rom24 import handler_game
+from rom24 import handler_magic
 from rom24 import merc
 from rom24 import object_creator
 from rom24 import state_checks
@@ -26,8 +27,11 @@ def spell_continual_light(ctx):
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    if victim:  # do a glow on some object */
-        light = ch.get_item_carry(victim, ch)
+    # Stock magic.c spell_continual_light: `if (target_name[0] != '\0')`.
+    # The spell is TAR_IGNORE, so vo is always NULL; the argument lives in
+    # target_name.
+    if handler_magic.target_name:  # do a glow on some object */
+        light = ch.get_item_carry(handler_magic.target_name, ch)
 
         if not light:
             ch.send("You don't see that here.\n")
@@ -41,7 +45,7 @@ def spell_continual_light(ctx):
         handler_game.act("$p glows with a white light.", ch, light, None, merc.TO_ALL)
         return
 
-    light = object_creator.create_object(
+    light = object_creator.create_item(
         instance.item_templates[merc.OBJ_VNUM_LIGHT_BALL], 0
     )
     ch.in_room.put(light)

@@ -188,3 +188,262 @@ def test_obj_cast_spell_clears_target_name(monkeypatch, discord, booted_world):
     finally:
         handler_magic.target_name = ""
         _gone(pc)
+
+
+# --- spells: crashes and wrong targets ---------------------------------------
+
+
+def test_continual_light_no_argument_makes_a_ball_of_light(discord, booted_world):
+    """magic.c spell_continual_light (1431-1462): with no target_name it
+    creates OBJ_VNUM_LIGHT_BALL in the room. The port called a missing
+    object_creator.create_object."""
+    pc = _caster("Lighter", spells=["continual light"])
+    room = _room(ROOM)
+    try:
+        before = set(room.items)
+        out = run(pc, "cast 'continual light'")
+        new = [instance.items[i] for i in room.items if i not in before]
+        assert [i.vnum for i in new] == [merc.OBJ_VNUM_LIGHT_BALL]
+        assert "You twiddle your thumbs and" in out, out
+        assert discord.drain() == []
+    finally:
+        for i in list(room.items):
+            if i not in before and i in instance.items:
+                instance.items[i].extract()
+        _gone(pc)
+
+
+def test_continual_light_on_a_carried_item_makes_it_glow(discord, booted_world):
+    """magic.c spell_continual_light (1435-1452): a target_name glows the
+    carried object found by get_obj_carry. The port read the TAR_IGNORE vo
+    (always None) instead of target_name, so it never glowed anything."""
+    pc = _caster("Glower", spells=["continual light"])
+    sword = spawn_item(SWORD, pc)
+    sword.flags.glow = False
+    try:
+        out = run(pc, "cast 'continual light' sword")
+        assert sword.flags.glow
+        assert "glows with a white light." in out, out
+        assert discord.drain() == []
+    finally:
+        _gone(sword, pc)
+
+
+@pytest.mark.parametrize("word, sign", [("better", 1), ("WORSE", -1)])
+def test_control_weather_reads_target_name(monkeypatch, discord, booted_world, word, sign):
+    """magic.c spell_control_weather (1465-1476): `!str_cmp(target_name,
+    "better")` (case-insensitive) moves weather_info.change. The port called
+    .lower() on the TAR_IGNORE vo, which is None, and crashed."""
+    monkeypatch.setattr(handler_game.weather_info, "change", 0)
+    pc = _caster("Weatherer", spells=["control weather"])
+    try:
+        out = run(pc, "cast 'control weather' %s" % word)
+        assert sign * handler_game.weather_info.change > 0
+        assert out.endswith("Ok.\n"), out
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_create_water_fills_a_container_already_holding_water(discord, booted_world):
+    """magic.c spell_create_water (1530-1556): it refuses only when
+    `value[2] != LIQ_WATER && value[1] != 0`. The port stores the liquid by
+    name ("water"), but compared value[2] with 0, so a part-full water
+    container read as "some other liquid". It also appended " water" to the
+    name only when the name already held "water" (stock: `!is_name`)."""
+    pc = _caster("Waterer", level=20, spells=["create water"])
+    flask = spawn_item(VEST, pc)
+    flask.item_type = merc.ITEM_DRINK_CON
+    flask.name = "flask"
+    flask.value = [100, 5, "water", 0, 0]
+    try:
+        out = run(pc, "cast 'create water' flask")
+        assert "It contains some other liquid." not in out, out
+        assert flask.value[1] == 5 + 40  # level 20 * 2 (no rain)
+        assert flask.value[2] == "water"
+        assert flask.name == "flask water"
+        assert discord.drain() == []
+    finally:
+        _gone(flask, pc)
+
+
+def test_create_water_keeps_a_name_that_has_water(discord, booted_world):
+    """magic.c spell_create_water (1545-1551): `if (!is_name("water",
+    obj->name))` appends " water". A name that already has the word keeps
+    it. The port appended in exactly that case."""
+    pc = _caster("Waterer2", level=20, spells=["create water"])
+    flask = spawn_item(VEST, pc)
+    flask.item_type = merc.ITEM_DRINK_CON
+    flask.name = "flask water"
+    flask.value = [100, 0, "milk", 0, 0]
+    try:
+        run(pc, "cast 'create water' flask")
+        assert flask.name == "flask water"
+        assert flask.value[2] == "water"
+        assert discord.drain() == []
+    finally:
+        _gone(flask, pc)
+
+
+def test_floating_disc_wears_with_the_wear_message(discord, booted_world):
+    """magic.c spell_floating_disc (2774-2795): wear_obj(ch, disc, TRUE)
+    prints "You release $p and it floats next to you." The port equipped
+    it with verbose_all off, so the wear lines never printed."""
+    pc = _caster("Discer", spells=["floating disc"])
+    try:
+        out = run(pc, "cast 'floating disc'")
+        assert "You create a floating disc.\n" in out, out
+        assert "and it floats next to you.\n" in out, out
+        assert pc.slots.float is not None
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def _pin_percent(monkeypatch, value):
+    real = game_utils.number_range
+
+    def fake(a, b):
+        if (a, b) == (1, 100):
+            return value
+        return real(a, b)
+
+    monkeypatch.setattr(game_utils, "number_range", fake)
+
+
+def _obj_affect(location, modifier):
+    af = handler_game.AFFECT_DATA()
+    af.where = merc.TO_OBJECT
+    af.type = "bless"
+    af.level = 10
+    af.duration = 5
+    af.location = location
+    af.modifier = modifier
+    af.bitvector = 0
+    return af
+
+
+def test_enchant_armor_counts_object_affects_when_not_enchanted(monkeypatch, discord, booted_world):
+    """magic.c spell_enchant_armor (2241-2264): an unenchanted item counts
+    its index affects AND then always its own obj->affected. The port
+    counted only the index affects, so a non-AC object affect (+20 fail)
+    was ignored. Level 20, one hit-roll affect: stock fail 25, roll 10 ->
+    "Nothing seemed to happen." The port's fail of 5 enchanted it."""
+    pc = _caster("Armorer", spells=["enchant armor"])
+    vest = spawn_item(VEST, pc)
+    vest.enchanted = False
+    vest.flags.bless = False
+    vest.flags.glow = False
+    monkeypatch.setattr(instance.item_templates[VEST], "affected", [])
+    vest.affected[:] = [_obj_affect(merc.APPLY_HITROLL, 1)]
+    _pin_percent(monkeypatch, 10)
+    try:
+        pc.captured.clear()
+        _cast("enchant armor", 20, pc, vest, merc.TARGET_ITEM)
+        assert "".join(pc.captured) == "Nothing seemed to happen.\n"
+        assert discord.drain() == []
+    finally:
+        _gone(vest, pc)
+
+
+def test_enchant_weapon_counts_object_affects_when_not_enchanted(monkeypatch, discord, booted_world):
+    """magic.c spell_enchant_weapon (2424-2463): the same two loops as
+    enchant armor. Level 20, one AC object affect (+25): stock fail 20, roll
+    10 -> "Nothing seemed to happen." The port's fail of 5 enchanted it."""
+    pc = _caster("Weaponer", spells=["enchant weapon"])
+    sword = spawn_item(SWORD, pc)
+    sword.enchanted = False
+    sword.flags.bless = False
+    sword.flags.glow = False
+    monkeypatch.setattr(instance.item_templates[SWORD], "affected", [])
+    sword.affected[:] = [_obj_affect(merc.APPLY_AC, -1)]
+    _pin_percent(monkeypatch, 10)
+    try:
+        pc.captured.clear()
+        _cast("enchant weapon", 20, pc, sword, merc.TARGET_ITEM)
+        assert "".join(pc.captured) == "Nothing seemed to happen.\n"
+        assert discord.drain() == []
+    finally:
+        _gone(sword, pc)
+
+
+def test_locate_object_walks_object_list_newest_first(monkeypatch, discord, booted_world):
+    """magic.c spell_locate_object (3596-3635): walks object_list, which is
+    newest first (create_object prepends), and capitalises each line
+    (`buf[0] = UPPER(buf[0])`). The port walked oldest first and printed
+    "one is ..."."""
+    _pin_percent(monkeypatch, 1)
+    pc = _caster("Locator", spells=["locate object"])
+    old = spawn_item(SWORD, _room(ROOM))
+    new = spawn_item(SWORD, _room(FAR_ROOM))
+    old.name = new.name = "zzlocatething"
+    try:
+        out = run(pc, "cast 'locate object' zzlocatething")
+        assert out.splitlines() == [
+            "One is in %s" % _room(FAR_ROOM).name,
+            "One is in %s" % _room(ROOM).name,
+        ], out
+        assert discord.drain() == []
+    finally:
+        _gone(old, new, pc)
+
+
+def test_locate_object_immortal_sees_the_room_vnum(monkeypatch, discord, booted_world):
+    """magic.c spell_locate_object (3616-3618): an immortal sees
+    "one is in %s [Room %d]" with in_room->vnum. The port printed the room's
+    instance id. ("[[" / "]]" are the port's colour escapes for "[" / "]".)"""
+    _pin_percent(monkeypatch, 1)
+    pc = _caster("Immlocator", level=60, spells=["locate object"])
+    thing = spawn_item(SWORD, _room(ROOM))
+    thing.name = "zzimmlocatething"
+    try:
+        out = run(pc, "cast 'locate object' zzimmlocatething")
+        assert out == "One is in %s [[Room %d]]\n" % (_room(ROOM).name, ROOM), out
+        assert discord.drain() == []
+    finally:
+        _gone(thing, pc)
+
+
+# --- magic2.c ------------------------------------------------------------------
+
+
+def test_nexus_with_no_such_target_fails(discord, booted_world):
+    """magic2.c spell_nexus (113-132): get_char_world returning NULL is the
+    first failure test, "You failed." The port read victim.in_room before
+    that test and crashed."""
+    pc = _caster("Nexuser", level=45, spells=["nexus"])
+    try:
+        out = run(pc, "cast nexus nosuchthing")
+        assert out == "You failed.\n", out
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+@pytest.mark.parametrize("spell", ["portal", "nexus"])
+def test_portal_spells_extract_the_warp_stone_silently(monkeypatch, discord, booted_world, spell):
+    """magic2.c spell_portal (85-90) and spell_nexus (142-147): the held
+    warp stone goes through extract_obj, which unequips it with no message.
+    The port called ch.unequip first, which printed "You stop using ...".
+    The flare line is "It flares brightly and vanishes!" with no trailing
+    space."""
+    _never_saves(monkeypatch)
+    pc = _caster("Stoner" + spell.capitalize(), level=45, spells=[spell])
+    mob = _plain_mob(_room(FAR_ROOM), level=5)
+    mob.name = "zzportaltarget"
+    stone = spawn_item(VEST, pc)
+    stone.item_type = merc.ITEM_WARP_STONE
+    pc.raw_equip(stone, "held")
+    try:
+        out = run(pc, "cast %s zzportaltarget" % spell)
+        assert "You stop using" not in out, out
+        assert "It flares brightly and vanishes!\n" in out, out
+        assert stone.instance_id not in instance.items
+        assert pc.slots.held is None
+        assert discord.drain() == []
+    finally:
+        for item_id in list(_room(ROOM).items) + list(_room(FAR_ROOM).items):
+            item = instance.items.get(item_id)
+            if item is not None and item.vnum == merc.OBJ_VNUM_PORTAL:
+                item.extract()
+        _gone(mob, pc)

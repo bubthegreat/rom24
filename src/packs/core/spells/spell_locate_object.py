@@ -32,7 +32,9 @@ def spell_locate_object(ctx):
     max_found = 200 if ch.is_immortal() else 2 * level
     output = ""
 
-    for item in instance.items.values():
+    # Stock walks object_list, which is newest first (create_object
+    # prepends); instance.items keeps creation order, so walk it reversed.
+    for item in reversed(list(instance.items.values())):
         if (
             not ch.can_see_item(item)
             or not game_utils.is_name(handler_magic.target_name, item.name)
@@ -49,17 +51,21 @@ def spell_locate_object(ctx):
             in_item = in_item.in_item
 
         if in_item.in_living and ch.can_see(in_item.in_living):
-            output += "one is carried by %s\n" % state_checks.PERS(in_item.in_living, ch)
+            buf = "one is carried by %s\n" % state_checks.PERS(in_item.in_living, ch)
         else:
+            # Stock prints in_room->vnum ("[[" / "]]" are the port's colour
+            # escapes for "[" / "]").
             if ch.is_immortal() and in_item.in_room is not None:
-                output += "one is in %s [[Room %d]]\n" % (
+                buf = "one is in %s [[Room %d]]\n" % (
                     in_item.in_room.name,
-                    in_item.in_room.instance_id,
+                    in_item.in_room.vnum,
                 )
             else:
-                output += "one is in %s\n" % (
+                buf = "one is in %s\n" % (
                     "somewhere" if not in_item.in_room else in_item.in_room.name
                 )
+        # Stock: buf[0] = UPPER(buf[0]).
+        output += buf[:1].upper() + buf[1:]
 
         if number >= max_found:
             break

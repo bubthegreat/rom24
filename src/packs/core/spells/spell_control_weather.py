@@ -2,6 +2,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import game_utils
 from rom24 import handler_game
+from rom24 import handler_magic
 from rom24 import merc
 
 
@@ -24,9 +25,11 @@ def spell_control_weather(ctx):
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    if victim.lower() == "better":
+    # Stock: !str_cmp(target_name, "better") -- the TAR_IGNORE vo is NULL;
+    # the argument lives in target_name (case-insensitive compare).
+    if handler_magic.target_name.lower() == "better":
         handler_game.weather_info.change += game_utils.dice(game_utils.c_div(level, 3), 4)
-    elif victim.lower() == "worse":
+    elif handler_magic.target_name.lower() == "worse":
         handler_game.weather_info.change -= game_utils.dice(game_utils.c_div(level, 3), 4)
     else:
         ch.send("Do you want it to get better or worse?\n")

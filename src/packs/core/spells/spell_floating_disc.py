@@ -42,4 +42,6 @@ def spell_floating_disc(ctx):
     )
     ch.send("You create a floating disc.\n")
     ch.put(disc)
-    ch.equip(disc, True, True)
+    # Stock: wear_obj(ch, disc, TRUE), which prints the float wear lines
+    # ("You release $p and it floats next to you."), as do_wear does.
+    ch.equip(disc, True, verbose=True, verbose_all=True)

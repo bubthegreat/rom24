@@ -1,5 +1,6 @@
 from rom24 import api
 from rom24 import const
+from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import merc
 
@@ -28,7 +29,8 @@ def spell_create_water(ctx):
         ch.send("It is unable to hold water.\n")
         return
 
-    if obj.value[2] != 0 and obj.value[1] != 0:
+    # Stock: obj->value[2] != LIQ_WATER. The port keeps the liquid's name.
+    if obj.value[2] != "water" and obj.value[1] != 0:
         ch.send("It contains some other liquid.\n")
         return
 
@@ -38,9 +40,10 @@ def spell_create_water(ctx):
     )
 
     if water > 0:
-        obj.value[2] = 0
+        obj.value[2] = "water"
         obj.value[1] += water
-        if "water" in obj.name.lower():
+        # Stock: if (!is_name("water", obj->name)) append " water".
+        if not game_utils.is_name("water", obj.name):
             obj.name = "%s water" % obj.name
 
         handler_game.act("$p is filled.", ch, obj, None, merc.TO_CHAR)

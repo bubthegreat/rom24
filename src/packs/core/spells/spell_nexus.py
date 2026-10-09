@@ -30,7 +30,8 @@ def spell_nexus(ctx):
     target = ctx.target_type
     from_room = ch.in_room
     victim = ch.get_char_world(handler_magic.target_name)
-    to_room = victim.in_room
+    # Stock reads victim->in_room only after the NULL test.
+    to_room = victim.in_room if victim else None
 
     if (
         not victim
@@ -65,10 +66,10 @@ def spell_nexus(ctx):
             "You draw upon the power of $p.", ch, stone, None, merc.TO_CHAR
         )
         handler_game.act(
-            "It flares brightly and vanishes! ", ch, stone, None, merc.TO_CHAR
+            "It flares brightly and vanishes!", ch, stone, None, merc.TO_CHAR
         )
-        ch.unequip(stone.equipped_to)
-        ch.get(stone)
+        # Stock extract_obj: obj_from_char unequips the stone silently (no
+        # "You stop using" line, and NOREMOVE does not hold it).
         stone.extract()
 
     # portal one */

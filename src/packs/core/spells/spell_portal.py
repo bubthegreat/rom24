@@ -61,10 +61,10 @@ def spell_portal(ctx):
             "You draw upon the power of $p.", ch, stone, None, merc.TO_CHAR
         )
         handler_game.act(
-            "It flares brightly and vanishes! ", ch, stone, None, merc.TO_CHAR
+            "It flares brightly and vanishes!", ch, stone, None, merc.TO_CHAR
         )
-        ch.unequip(stone.equipped_to)
-        ch.get(stone)
+        # Stock extract_obj: obj_from_char unequips the stone silently (no
+        # "You stop using" line, and NOREMOVE does not hold it).
         stone.extract()
 
     portal = object_creator.create_item(
