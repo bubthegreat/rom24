@@ -10,6 +10,7 @@ import types
 
 logger = logging.getLogger(__name__)
 
+from rom24 import atomic_file
 from rom24 import instance
 from rom24 import settings
 from rom24 import equipment
@@ -586,8 +587,11 @@ class Items(
         md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
         if self._md5 != md5:
             self._md5 = md5
-            with open(filename, "w") as fp:
-                fp.write(js)
+            # Stock save.c fwrite_obj truncated the file in place; a crash
+            # or a full disk mid-write lost the old item. Write through a
+            # temp file and os.replace it over the real one instead, the
+            # same way handler_pc's pfile save does.
+            atomic_file.write_text(filename, js)
 
         if self.inventory:
             for item_id in self.inventory[:]:

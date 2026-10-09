@@ -172,3 +172,34 @@ def test_failed_pfile_write_leaves_the_old_file_intact(booted_world, target_name
     assert sorted(os.listdir(folder)) == sorted(
         n for n in os.listdir(folder) if not n.endswith(".tmp")
     )
+
+
+# --- Wave 3 Task 4 item 1: item files are written atomically too. ------------
+# handler_item.Items.save wrote "<id>-item.json" with open(path, "w"): the
+# same truncate-first bug login.json/player.json had. It now goes through
+# atomic_file.write_text, the same helper the pfile save above uses.
+
+
+def test_failed_item_write_leaves_the_old_file_intact(booted_world):
+    pc = make_pc(name="Atomicitemsaver")
+    bag = spawn_item(3032, pc)
+    bag.save(in_inventory=True, player_name=pc.name, force=True)
+
+    folder = os.path.join(handler_pc.pfile_dir(pc.name), "inventory")
+    target_name = "%d-item.json" % bag.instance_id
+    path = os.path.join(folder, target_name)
+    with open(path) as fp:
+        before = fp.read()
+
+    bag.short_descr = "a changed bag"  # the next save writes different text
+    with pytest.MonkeyPatch.context() as mp:
+        _fail_mid_write(mp, target_name)
+        with pytest.raises(OSError):
+            bag.save(in_inventory=True, player_name=pc.name, force=True)
+
+    with open(path) as fp:
+        assert fp.read() == before
+    json.loads(before)  # still a whole item file
+    assert sorted(os.listdir(folder)) == sorted(
+        n for n in os.listdir(folder) if not n.endswith(".tmp")
+    )
