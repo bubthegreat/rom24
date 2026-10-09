@@ -5,7 +5,6 @@ logger = logging.getLogger(__name__)
 from rom24 import game_utils
 from rom24 import shop_utils
 from rom24 import state_checks
-import collections
 from rom24 import merc
 from rom24 import handler_room
 from rom24 import interp
@@ -48,48 +47,45 @@ def do_list(ctx):
         if not keeper:
             return
         argument, arg = game_utils.read_word(argument)
-        items = collections.OrderedDict()
-        for item_id in keeper.inventory[:]:
-            item = instance.items[item_id]
+        # Stock act_obj.c do_list 2798-2836: walk the keeper's list. A
+        # visible, unworn object with a price that passes the is_name
+        # filter gets a line; unlimited stock shows "--", and otherwise the
+        # twins that follow it are counted into its line (obj moves on to
+        # the last twin, whose level the line shows; the price is the
+        # first's).
+        found = False
+        carrying = [i for i in keeper.inventory if i in instance.items]
+        index = 0
+        while index < len(carrying):
+            item = instance.items[carrying[index]]
+            index += 1
             cost = shop_utils.get_cost(keeper, item, True)
             if (
-                not item.equipped_to
-                and ch.can_see_item(item)
-                and cost > 0
-                and (not arg or arg in item.name.lower())
+                item.equipped_to
+                or not ch.can_see_item(item)
+                or cost <= 0
+                or (arg and not game_utils.is_name(arg, item.name))
             ):
-                if item.flags.shop_inventory:
-                    # Unlimited stock: stock lists each one on its own line,
-                    # never merged with another item's count. Key on the
-                    # instance so it cannot collide with the counted-item
-                    # bucket below, and keep the actual item (not its vnum)
-                    # so rendering below works.
-                    items[("inventory", item.instance_id)] = (item, -1)
-                else:
-                    k = (item.vnum, item.short_descr)
-                    if k not in items:
-                        items[k] = [item, 1]
-                    else:
-                        items[k][1] += 1
-        if not items:
-            ch.send("You can't buy anything here.\n")
-            return
-        ch.send("[[Lv Price Qty]] Item\n")
-        for k, p in items.items():
-            item, count = p
-            cost = shop_utils.get_cost(keeper, item, True)
-            ch.send(
-                "[[%2d %5d %2s ]] %s"
-                % (
-                    item.level,
-                    cost,
-                    ("--" if item.flags.shop_inventory else count),
-                    item.short_descr,
-                )
-            )
+                continue
+            if not found:
+                found = True
+                ch.send("[[Lv Price Qty]] Item\n")
+            if item.flags.shop_inventory:
+                count = "--"
+            else:
+                count = 1
+                while index < len(carrying) and shop_utils._twins(
+                    item, instance.items[carrying[index]]
+                ):
+                    item = instance.items[carrying[index]]
+                    index += 1
+                    count += 1
+            ch.send("[[%2d %5d %2s ]] %s" % (item.level, cost, count, item.short_descr))
             if ch.act.is_set(merc.PLR_OMNI):
                 ch.send("(%d)" % item.vnum)
             ch.send("\n")
+        if not found:
+            ch.send("You can't buy anything here.\n")
 
 
 api.register("list", do_list, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

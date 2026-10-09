@@ -22,6 +22,9 @@ def do_buy(ctx):
         ch.send("Buy what?\n")
         return
     if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):
+        # Stock act_obj.c do_buy 2521: smash_tilde(argument), so a "~" in
+        # the pet's new name becomes "-".
+        argument = game_utils.smash_tilde(argument)
         if ch.is_npc():
             return
         argument, arg = game_utils.read_word(argument)
@@ -105,23 +108,22 @@ def do_buy(ctx):
             )
             ch.reply = keeper
             return
-        items = []
+        items = [obj]
         if not obj.flags.shop_inventory:
-            # Stock act_obj.c do_buy: `for (t_obj=obj->next_content;
-            # count<number && t_obj!=NULL; t_obj=t_obj->next_content) {
-            # if (match) count++; else break; }`, then a SEPARATE
-            # `for (count=0; count<number; count++)` hands over exactly
-            # `number` of them. This collected every matching item in
-            # the keeper's whole inventory and handed all of them over,
-            # regardless of how many were actually requested.
-            count = 0
-            for t_obj_id in keeper.inventory[:]:
+            # Stock act_obj.c do_buy 2638-2658: count from obj along the
+            # keeper's list while each next object is a twin (same index,
+            # str_cmp short description); the first other object ends it.
+            # The hand-over (2719-2728) takes obj and those twins.
+            carrying = list(keeper.inventory)
+            for t_obj_id in carrying[carrying.index(obj.instance_id) + 1 :]:
+                if len(items) >= number:
+                    break
                 t_obj = instance.items[t_obj_id]
-                if t_obj.vnum == obj.vnum and t_obj.short_descr == obj.short_descr:
-                    if count < number:
-                        items.append(t_obj)
-                    count += 1
-            if count < number:
+                if shop_utils._twins(t_obj, obj):
+                    items.append(t_obj)
+                else:
+                    break
+            if len(items) < number:
                 handler_game.act(
                     "$n tells you 'I don't have that many in stock.",
                     keeper,
@@ -188,23 +190,24 @@ def do_buy(ctx):
         ch.deduct_cost(cost * number)
         keeper.gold += game_utils.c_div(cost * number, 100)
         keeper.silver += cost * number - game_utils.c_div(cost * number, 100) * 100
-        t_obj = None
         if obj.flags.shop_inventory:
-            items = []
-            for count in range(number):
-                t_obj = object_creator.create_item(
-                    instance.item_templates[obj.vnum], obj.level
-                )
-                items.append(t_obj)
-        for t_obj in items[:]:
+            # Stock act_obj.c do_buy 2721-2722: unlimited stock is never
+            # handed over; each copy is a new object.
+            items = [
+                object_creator.create_item(instance.item_templates[obj.vnum], obj.level)
+                for _ in range(number)
+            ]
+        for t_obj in items:
             if not obj.flags.shop_inventory:
-                t_obj.in_living.get(t_obj)
-
-            if t_obj.timer > 0 and not t_obj.had_timer:
+                keeper.get(t_obj)
+            # Stock act_obj.c do_buy 2730-2732: a timer the shop gave (no
+            # HAD_TIMER) is cleared, then HAD_TIMER is.
+            if t_obj.timer > 0 and not t_obj.flags.had_timer:
                 t_obj.timer = 0
-            t_obj.extra_flags = t_obj.had_timer = False
+            t_obj.flags.had_timer = False
             ch.put(t_obj)
             if cost < t_obj.cost:
                 t_obj.cost = cost
+
 
 api.register("buy", do_buy, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

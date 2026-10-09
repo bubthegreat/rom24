@@ -9,12 +9,23 @@ from rom24 import game_utils
 from rom24 import instance
 
 
+def _twins(a, b):
+    """Stock's test for two copies of one stock item: the same index
+    (pIndexData, here the vnum) and `!str_cmp(short_descr)` (any case)."""
+    return a.vnum == b.vnum and a.short_descr.lower() == b.short_descr.lower()
+
+
 # get an object from a shopkeeper's list */
 def get_obj_keeper(ch, keeper, argument):
+    # Stock act_obj.c get_obj_keeper (2420-2448): count visible, unworn
+    # name matches in the keeper's list; after each match, skip the twins
+    # that follow it, so "2.x" is the next different x.
     number, arg = game_utils.number_argument(argument)
     count = 0
-    for obj_id in keeper.inventory[:]:
-        obj = instance.items[obj_id]
+    carrying = [i for i in keeper.inventory if i in instance.items]
+    index = 0
+    while index < len(carrying):
+        obj = instance.items[carrying[index]]
         if (
             not obj.equipped_to
             and keeper.can_see_item(obj)
@@ -24,25 +35,36 @@ def get_obj_keeper(ch, keeper, argument):
             count += 1
             if count == number:
                 return obj
+            while index + 1 < len(carrying) and _twins(
+                obj, instance.items[carrying[index + 1]]
+            ):
+                index += 1
+        index += 1
 
     return None
 
 
 # insert an object at the right spot for the keeper */
 def obj_to_keeper(item, ch):
-    # Move a just-sold item into the keeper's inventory. ``item`` has already
-    # been removed from the seller (ch.get) before this is called.
+    # Stock act_obj.c obj_to_keeper (2378-2417): ``item`` has already left
+    # the seller. The first twin the keeper carries sets its cost, and the
+    # item is linked in right after that twin (at the head of the list if
+    # there is none); an unlimited (ITEM_INVENTORY) twin means the item is
+    # destroyed instead.
+    twin = None
     for t_item_id in ch.inventory:
         t_item = instance.items[t_item_id]
-        if item.vnum == t_item.vnum and item.short_descr == t_item.short_descr:
-            # The keeper already stocks an identical, unlimited item: the new
-            # copy is redundant, so destroy it rather than pile up duplicates.
+        if _twins(item, t_item):
             if t_item.flags.shop_inventory:
                 item.extract()
                 return
-            item.cost = t_item.cost  # keep pricing standard
+            item.cost = t_item.cost  # keep it standard
+            twin = t_item
             break
     ch.put(item)
+    if twin is not None:
+        ch.inventory.remove(item.instance_id)
+        ch.inventory.insert(ch.inventory.index(twin.instance_id) + 1, item.instance_id)
 
 
 def get_cost(keeper, item, fBuy):
@@ -65,11 +87,10 @@ def get_cost(keeper, item, fBuy):
         if not item.flags.sell_extract:
             for item2_id in keeper.inventory[:]:
                 item2 = instance.items[item2_id]
-                if (
-                    item.vnum == item2.vnum
-                    and item.short_descr == item2.short_descr
-                ):
-                    if item2.cost <= 0 or item2.flags.shop_inventory:
+                # Stock act_obj.c get_cost 2477-2486: each twin halves the
+                # price if it is ITEM_INVENTORY, else takes a quarter off.
+                if _twins(item, item2):
+                    if item2.flags.shop_inventory:
                         cost = game_utils.c_div(cost, 2)
                     else:
                         cost = game_utils.c_div(cost * 3, 4)
