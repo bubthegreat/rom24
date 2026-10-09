@@ -10,6 +10,16 @@ from rom24 import instance
 from rom24 import api
 
 
+def _share_wear_flag(obj1, obj2):
+    """Stock act_info.c 2180: (wear_flags & wear_flags & ~ITEM_TAKE) != 0.
+    The port keeps wear flags as slot names plus a no_sac restriction (stock
+    ITEM_NO_SAC is a wear flag). A light's "light" slot is not a stock wear
+    flag: stock wears a light by its item type."""
+    if (obj1.equips_to & obj2.equips_to) - {"light"}:
+        return True
+    return bool(obj1.flags.no_sac and obj2.flags.no_sac)
+
+
 def do_compare(ctx):
     ch = ctx.ch
     argument = ctx.arg
@@ -31,7 +41,7 @@ def do_compare(ctx):
                 obj2.equipped_to
                 and ch.can_see_item(obj2)
                 and obj1.item_type == obj2.item_type
-                and (obj1.equips_to & obj2.equips_to)
+                and _share_wear_flag(obj1, obj2)
             ):
                 break
         else:

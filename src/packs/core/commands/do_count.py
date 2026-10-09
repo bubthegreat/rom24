@@ -16,11 +16,13 @@ def do_count(ctx):
     ch = ctx.ch
     argument = ctx.arg
     global max_on
+    # Stock act_info.c 2091: can_see(ch, d->character), the body in use
+    # (a switched immortal's mob), not the original.
     count = len(
         [
             d
             for d in merc.descriptor_list
-            if d.is_connected(nanny.con_playing) and ch.can_see(handler_ch.CH(d))
+            if d.is_connected(nanny.con_playing) and ch.can_see(d.character)
         ]
     )
     max_on = max(count, max_on)

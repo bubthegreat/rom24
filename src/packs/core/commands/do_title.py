@@ -16,9 +16,11 @@ def do_title(ctx):
     if not argument:
         ch.send("Change your title to what?\n")
         return
+    # Stock act_info.c 2402-2406: cut at 45 characters and smash_tilde; the
+    # text is not stripped.
     if len(argument) > 45:
         argument = argument[:45]
-    argument = argument.strip()
+    argument = game_utils.smash_tilde(argument)
     game_utils.set_title(ch, argument)
     ch.send("Ok.\n")
 

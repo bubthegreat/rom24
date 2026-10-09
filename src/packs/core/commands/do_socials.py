@@ -11,11 +11,15 @@ from rom24 import interp
 def do_socials(ctx):
     ch = ctx.ch
     argument = ctx.arg
-    for col, social in enumerate(merc.social_list):
+    # Stock act_info.c 594-603: `if (++col % 6 == 0)` ends the line after
+    # every sixth name, counting from one.
+    col = 0
+    for social in merc.social_list:
         ch.send("%-12s" % social.name)
+        col += 1
         if col % 6 == 0:
             ch.send("\n")
-    if len(merc.social_list) % 6 != 0:
+    if col % 6 != 0:
         ch.send("\n")
     return
 

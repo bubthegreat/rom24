@@ -21,7 +21,9 @@ def do_where(ctx):
         ch.send("Players near you:\n")
         found = False
         for d in merc.descriptor_list:
-            victim = handler_ch.CH(d)
+            # Stock 2274: victim = d->character (a switched immortal's mob,
+            # which the IS_NPC test then skips), not the original.
+            victim = d.character
             if (
                 d.is_connected(nanny.con_playing)
                 and victim
@@ -43,14 +45,16 @@ def do_where(ctx):
 
     else:
         found = False
-        for victim in instance.characters.values():
+        # Stock 2295-2302 walks char_list, newest first (instance.characters
+        # is oldest first), and matches with is_name, not a substring.
+        for victim in reversed(list(instance.characters.values())):
             if (
                 victim.in_room
                 and victim.in_room.area == ch.in_room.area
                 and not victim.is_affected(merc.AFF_HIDE)
                 and not victim.is_affected(merc.AFF_SNEAK)
                 and ch.can_see(victim)
-                and arg in victim.name.lower()
+                and game_utils.is_name(arg, victim.name)
             ):
                 found = True
                 ch.send(

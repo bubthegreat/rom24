@@ -20,10 +20,11 @@ def do_scroll(ctx):
         else:
             ch.send("You currently display %d lines per page.\n" % (ch.lines + 2))
         return
-    if not arg.isdigit():
+    # Stock 559-565: is_number allows a leading + or -, then atoi.
+    if not game_utils.is_number(arg):
         ch.send("You must provide a number.\n")
         return
-    lines = int(arg)
+    lines = game_utils.atoi(arg)
     if lines == 0:
         ch.send("Paging disabled.\n")
         ch.lines = 0

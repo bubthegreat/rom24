@@ -1,4 +1,3 @@
-import time
 import logging
 
 logger = logging.getLogger(__name__)
@@ -13,14 +12,19 @@ from rom24 import game_utils
 def do_score(ctx):
     ch = ctx.ch
     argument = ctx.arg
+    # Stock act_info.c 1407-1412 on the game clock (current_time). get_age
+    # (merc.h GET_AGE) works on any character; an Npc keeps no played or
+    # logon, so it reads as just created (played 0, logon now).
+    played = getattr(ch, "played", 0)
+    logon = getattr(ch, "logon", merc.current_time)
     ch.send(
         "You are %s%s, level %d, %d years old (%d hours).\n"
         % (
             ch.name,
             "" if ch.is_npc() else ch.title,
             ch.level,
-            ch.get_age(),
-            game_utils.c_div(ch.played + (int)(time.time() - ch.logon), 3600),
+            17 + game_utils.c_div(played + merc.current_time - logon, 72000),
+            game_utils.c_div(played + (merc.current_time - logon), 3600),
         )
     )
 
@@ -39,7 +43,9 @@ def do_score(ctx):
         % (ch.hit, ch.max_hit, ch.mana, ch.max_mana, ch.move, ch.max_move)
     )
     ch.send(
-        "You have %d practices and %d training sessions.\n" % (ch.practice, ch.train)
+        "You have %d practices and %d training sessions.\n"
+        # An Npc keeps neither; stock's are 0 for a mob.
+        % (getattr(ch, "practice", 0), getattr(ch, "train", 0))
     )
     ch.send(
         "You are carrying %d/%d items with weight %ld/%d pounds.\n"

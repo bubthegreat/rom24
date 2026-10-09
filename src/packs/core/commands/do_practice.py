@@ -10,6 +10,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import state_checks
 from rom24 import instance
+from rom24 import handler_magic
 
 
 def do_practice(ctx):
@@ -56,13 +57,15 @@ def do_practice(ctx):
         if ch.practice <= 0:
             ch.send("You have no practice sessions left.\n")
             return
-        skill = state_checks.prefix_lookup(const.skill_table, argument)
+        # Stock act_info.c 2580-2584: find_spell prefers a prefix match the
+        # player knows. learned[sn] is 0 for a skill never learned.
+        skill = handler_magic.find_spell(ch, argument)
         if (
             not skill
             or not ch.is_npc()
             and (
                 ch.level < skill.skill_level[ch.guild.name]
-                or ch.learned[skill.name] < 1
+                or ch.learned.get(skill.name, 0) < 1
                 or skill.rating[ch.guild.name] == 0
             )
         ):

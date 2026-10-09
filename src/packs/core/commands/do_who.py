@@ -9,6 +9,7 @@ from rom24 import const
 from rom24 import interp
 from rom24 import nanny
 from rom24 import tables
+from rom24 import state_checks
 from rom24 import handler_ch
 from rom24 import api
 
@@ -34,12 +35,16 @@ def do_who(ctx):
         argument, arg = game_utils.read_word(argument)
         if not arg:
             break
-        if arg.isdigit():
+        # Stock act_info.c 1938-1999: is_number allows a sign (atoi reads
+        # it), and class_lookup, race_lookup and clan_lookup (handler.c
+        # 237 and 116, lookup.c 52) each take the first name the word
+        # prefixes, in table order.
+        if game_utils.is_number(arg):
             nNumber += 1
             if nNumber == 1:
-                iLevelLower = int(arg)
+                iLevelLower = game_utils.atoi(arg)
             elif nNumber == 2:
-                iLevelUpper = int(arg)
+                iLevelUpper = game_utils.atoi(arg)
             else:
                 ch.send("Only two level numbers allowed.\n")
                 return
@@ -48,23 +53,28 @@ def do_who(ctx):
             if "immortals".startswith(arg):
                 fImmortalOnly = True
             else:
-                if arg not in const.guild_table:
-                    if arg not in const.pc_race_table:
+                guild = state_checks.prefix_lookup(const.guild_table, arg)
+                if not guild:
+                    # race_lookup searches every race; only a PC race
+                    # (not "unique", index 0) restricts.
+                    race = state_checks.prefix_lookup(const.race_table, arg)
+                    if not race or race.name not in const.pc_race_table:
                         if "clan".startswith(arg):
                             fClan = True
                         else:
-                            if arg in tables.clan_table:
+                            clan = state_checks.prefix_lookup(tables.clan_table, arg)
+                            if clan:
                                 fClanRestrict = True
-                                rgfClan[arg] = tables.clan_table[arg]
+                                rgfClan[clan.name] = clan
                             else:
                                 ch.send("That's not a valid race, class, or clan.\n")
                                 return
                     else:
                         fRaceRestrict = True
-                        rgfRace[arg] = const.pc_race_table[arg]
+                        rgfRace[race.name] = race
                 else:
                     fClassRestrict = True
-                    rgfClass[arg] = const.guild_table[arg]
+                    rgfClass[guild.name] = guild
 
     # Now show matching chars.
     nMatch = 0

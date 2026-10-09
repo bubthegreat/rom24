@@ -12,13 +12,11 @@ def do_wimpy(ctx):
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
+    # Stock act_info.c 2637-2640: atoi(arg), so a word reads as 0.
     if not arg:
         wimpy = game_utils.c_div(ch.max_hit, 5)
-    elif arg.lstrip("-").isdigit():
-        wimpy = int(arg)
     else:
-        ch.send("Wimpy must be a number.\n")
-        return
+        wimpy = game_utils.atoi(arg)
     if wimpy < 0:
         ch.send("Your courage exceeds your wisdom.\n")
         return

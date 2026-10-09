@@ -6,6 +6,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import game_utils
 
 
 def do_prompt(ctx):
@@ -26,7 +27,8 @@ def do_prompt(ctx):
     else:
         if len(argument) > 50:
             argument = argument[:50]
-        buf = argument
+        # Stock act_info.c 888: smash_tilde(buf).
+        buf = game_utils.smash_tilde(argument)
         # Stock act_info.c:889-890: `if (str_suffix("%c",buf)) strcat(buf,"
         # ");`. str_suffix (db.c ~3223-3234) returns TRUE when astr is NOT
         # a (case-insensitive) suffix of bstr -- so stock appends a space
