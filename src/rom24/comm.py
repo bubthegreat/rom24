@@ -75,9 +75,12 @@ def _process_descriptor(d):
         else:
             d.connected()
         if d.is_connected(nanny.con_playing):
-            ch = handler_ch.CH(d)
-            if ch:
-                ch.timer = 0
+            # Stock comm.c game_loop: d->character->timer = 0, not CH(d).
+            # While switched, d->character is the controlled mob; CH(d)
+            # would reset the original immortal's timer instead, leaving
+            # the puppeted mob free to idle out.
+            if d.character:
+                d.character.timer = 0
     if g.failed:
         if paging:
             # Drop the page that broke the pager, or every later line would

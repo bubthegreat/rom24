@@ -3,6 +3,8 @@
 Each test cites the stock function it protects. Stock source lives under
 .superpowers/ref/rom24b6/src/.
 """
+from types import MethodType
+
 from rom24 import comm, const, handler_magic, instance, merc, nanny, update
 
 from helpers import make_pc, spawn_mob, _room
@@ -121,3 +123,57 @@ def test_wait_decrements_for_a_character_still_in_the_nanny(
     finally:
         _type(d2, "")  # finish login so teardown can find/extract ch normally
         _gone(d2.character)
+
+
+class _SwitchDesc:
+    """Descriptor stand-in that comm._process_descriptor can drive, with
+    .character (the active body) and .original (the switching Pc) set the
+    way do_switch sets them."""
+
+    def __init__(self, line, character, original):
+        self.active = True
+        self.command_list = [line]
+        self.cmd_ready = True
+        self.character = character
+        self.original = original
+        self.snoop_by = None
+        self.sent = []
+        self.send_buffer = ""
+        self.connected = MethodType(nanny.con_playing, self)
+
+    def is_connected(self, state):
+        return self.connected == MethodType(state, self)
+
+    def get_command(self):
+        cmd = self.command_list.pop(0) if self.command_list else None
+        self.cmd_ready = bool(self.command_list)
+        return cmd
+
+    def send(self, text):
+        self.sent.append(text)
+
+
+def test_process_descriptor_resets_switched_mobs_timer(discord, booted_world):
+    """comm.c game_loop resets d->character->timer = 0 (lines ~550, 738),
+    not CH(d) (d->original while switched). The port used handler_ch.CH(d),
+    so a switched immortal typing kept resetting the ORIGINAL's timer
+    instead of the controlled mob's -- the mob it is actually puppeting
+    could still idle out."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    imm = make_pc(name="Switcherimm", guild="mage", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    imm.trust = merc.MAX_LEVEL
+    mob = spawn_mob(3068, room)
+    mob.send = lambda text: None
+
+    d = _SwitchDesc("look", character=mob, original=imm)
+    mob.desc = d
+    imm.desc = d
+
+    mob.timer = 5
+    imm.timer = 7
+
+    comm._process_descriptor(d)
+
+    assert mob.timer == 0
+    assert imm.timer == 7
+    assert discord.drain() == []
