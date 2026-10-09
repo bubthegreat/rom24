@@ -11,14 +11,20 @@ row:
 
     stock_file, stock_line, function, port_location, kind
 
-``port_location`` is ``path:line`` relative to the repo root, or ``MISSING``.
-``kind`` is one of ``command`` / ``spell`` / ``spec`` / ``engine``.
+``port_location`` is ``path:line`` relative to the repo root, ``MISSING``, or
+``AMBIGUOUS: path1:line1, path2:line2, ...`` when the name matches more than
+one real port definition -- this tool never silently picks a winner; the
+audit tasks (6-18) read the candidates and decide. ``kind`` is one of
+``command`` / ``spell`` / ``spec`` / ``engine``.
 
 Without ``--md``, each row is five tab-separated fields, one per line (easy
 to filter/parse). With ``--md``, rows are a Markdown table, grouped under one
 heading per stock file, preceded by a per-file summary (function count,
-MISSING count) and each file's MISSING list -- this is the form written to
-docs/superpowers/audits/2026-10-09-function-inventory.md.
+MISSING count, AMBIGUOUS count) and each file's MISSING and AMBIGUOUS lists
+-- this is the form written to
+docs/superpowers/audits/2026-10-09-function-inventory.md. An unrecognized
+``--module`` exits non-zero with the available files listed on stderr,
+rather than silently printing an empty, falsely-zero report.
 
 Method (see the task brief):
 - A definition is a return type and a name at column 0, followed by ``(``,
@@ -42,6 +48,12 @@ Method (see the task brief):
 - A name that resolves to a live port function, or that matches the AST
   index directly, but isn't found in either, is reported MISSING -- honestly,
   not fuzzy-matched. The audit tasks (6-18) resolve those by reading code.
+- A name with more than one AST hit is reported AMBIGUOUS, with every
+  candidate, rather than silently picking one (see WRAPPER_CLASSES below for
+  the one case this deliberately prunes first: ctx-sugar methods that just
+  forward to the real function under the same name, e.g. api.py's
+  BaseCtx.damage calling fight.damage -- without pruning those, "damage"
+  would resolve to api.py, which sorts before fight.py, every time).
 """
 
 import argparse
@@ -159,6 +171,33 @@ def stock_definitions(fname):
 
 PORT_ROOTS = ("src/rom24", "src/packs")
 
+# Delegation-wrapper classes: every method here just forwards to the real
+# engine implementation under the same name (BaseCtx.damage calls
+# fight.damage; Ctx.damage calls fight.damage through a different path).
+# Their methods are excluded from the AST index -- otherwise a stock C
+# function name like "damage" would have two AST hits, and whichever path
+# sorts first alphabetically ("src/rom24/api.py" before "src/rom24/fight.py")
+# would silently win, pointing every caller at the wrapper instead of the
+# real body. A genuine ambiguity (two REAL implementations, e.g. act_info.c's
+# check_blind matching both state_checks.check_blind and living.check_blind)
+# is not something this tool guesses past -- see classify_and_resolve.
+WRAPPER_CLASSES = {
+    "src/rom24/api.py": {"BaseCtx"},
+    "src/rom24/prog_context.py": {"Ctx"},
+}
+
+
+def _collect_defs(node, rel, exclude_classes, excluded, index):
+    for child in ast.iter_child_nodes(node):
+        if isinstance(child, ast.ClassDef):
+            _collect_defs(child, rel, exclude_classes, excluded or child.name in exclude_classes, index)
+        elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            if not excluded:
+                index.setdefault(child.name, []).append((rel, child.lineno))
+            _collect_defs(child, rel, exclude_classes, excluded, index)
+        else:
+            _collect_defs(child, rel, exclude_classes, excluded, index)
+
 
 def build_ast_index():
     index = {}
@@ -177,20 +216,23 @@ def build_ast_index():
                 except (SyntaxError, UnicodeDecodeError, OSError):
                     continue
                 rel = os.path.relpath(full, REPO)
-                for node in ast.walk(tree):
-                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                        index.setdefault(node.name, []).append((rel, node.lineno))
+                _collect_defs(tree, rel, WRAPPER_CLASSES.get(rel, set()), False, index)
     for locs in index.values():
         locs.sort()
     return index
 
 
-def ast_location(index, name):
+def resolve_in_index(index, name):
+    """(port_location, is_ambiguous) for `name`'s AST hits: MISSING for zero,
+    the one path:line for exactly one, or AMBIGUOUS plus every candidate,
+    verbatim, for more than one. Never silently picks a winner."""
     locs = index.get(name)
     if not locs:
-        return None
-    path, line = locs[0]
-    return "%s:%d" % (path, line)
+        return "MISSING", False
+    if len(locs) == 1:
+        path, line = locs[0]
+        return "%s:%d" % (path, line), False
+    return "AMBIGUOUS: " + ", ".join("%s:%d" % loc for loc in locs), True
 
 
 # --- Stock-name -> port-registration-name maps ------------------------------
@@ -241,8 +283,10 @@ def classify_and_resolve(name, stock_maps, ast_index, port):
     else:
         kind, resolved = "engine", name
 
-    port_location = ast_location(ast_index, resolved) if resolved else None
-    return kind, (port_location or "MISSING")
+    if not resolved:
+        return kind, "MISSING"
+    port_location, _ambiguous = resolve_in_index(ast_index, resolved)
+    return kind, port_location
 
 
 # --- Output -----------------------------------------------------------------
@@ -274,20 +318,23 @@ def print_md(rows, files):
 
     print("# Stock function inventory")
     print()
-    print("| stock_file | functions | MISSING |")
-    print("|---|---|---|")
+    print("| stock_file | functions | MISSING | AMBIGUOUS |")
+    print("|---|---|---|---|")
     for fname in files:
         frows = by_file.get(fname, [])
         missing = sum(1 for r in frows if r[3] == "MISSING")
-        print("| %s | %d | %d |" % (fname, len(frows), missing))
+        ambiguous = sum(1 for r in frows if r[3].startswith("AMBIGUOUS"))
+        print("| %s | %d | %d | %d |" % (fname, len(frows), missing, ambiguous))
     print()
 
     for fname in files:
         frows = by_file.get(fname, [])
         missing_names = [r[2] for r in frows if r[3] == "MISSING"]
+        ambiguous_names = [r[2] for r in frows if r[3].startswith("AMBIGUOUS")]
         print("## %s" % fname)
         print()
         print("MISSING (%d): %s" % (len(missing_names), ", ".join(missing_names) or "none"))
+        print("AMBIGUOUS (%d): %s" % (len(ambiguous_names), ", ".join(ambiguous_names) or "none"))
         print()
         if frows:
             print("| stock_line | function | port_location | kind |")
@@ -304,6 +351,12 @@ def main():
     parser.add_argument("--md", action="store_true", help="emit Markdown instead of tab-separated rows")
     parser.add_argument("--module", default=None, help="limit output to one stock file, e.g. act_obj.c")
     args = parser.parse_args()
+
+    available = stock_files()
+    if args.module is not None and args.module not in available:
+        print("error: unknown stock file %r (not found under %s)" % (args.module, STOCK), file=sys.stderr)
+        print("available files: %s" % ", ".join(available), file=sys.stderr)
+        sys.exit(1)
 
     const, interp, special = at.load_port()
     stock_maps = build_stock_maps()

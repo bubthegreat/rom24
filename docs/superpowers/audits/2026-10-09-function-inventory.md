@@ -1,41 +1,42 @@
 # Stock function inventory
 
-| stock_file | functions | MISSING |
-|---|---|---|
-| act_comm.c | 40 | 0 |
-| act_enter.c | 2 | 0 |
-| act_info.c | 54 | 1 |
-| act_move.c | 24 | 0 |
-| act_obj.c | 29 | 3 |
-| act_wiz.c | 69 | 2 |
-| alias.c | 4 | 0 |
-| ban.c | 7 | 0 |
-| comm.c | 23 | 14 |
-| const.c | 0 | 0 |
-| db.c | 56 | 33 |
-| db2.c | 3 | 0 |
-| effects.c | 5 | 0 |
-| fight.c | 36 | 0 |
-| flags.c | 1 | 0 |
-| handler.c | 87 | 45 |
-| healer.c | 1 | 0 |
-| interp.c | 9 | 3 |
-| lookup.c | 5 | 5 |
-| magic.c | 105 | 1 |
-| magic2.c | 3 | 0 |
-| music.c | 3 | 0 |
-| note.c | 17 | 4 |
-| recycle.c | 29 | 27 |
-| save.c | 9 | 8 |
-| scan.c | 3 | 1 |
-| skills.c | 14 | 0 |
-| special.c | 25 | 2 |
-| tables.c | 0 | 0 |
-| update.c | 12 | 2 |
+| stock_file | functions | MISSING | AMBIGUOUS |
+|---|---|---|---|
+| act_comm.c | 40 | 0 | 0 |
+| act_enter.c | 2 | 0 | 0 |
+| act_info.c | 54 | 1 | 1 |
+| act_move.c | 24 | 0 | 0 |
+| act_obj.c | 29 | 3 | 0 |
+| act_wiz.c | 69 | 2 | 0 |
+| alias.c | 4 | 0 | 0 |
+| ban.c | 7 | 0 | 0 |
+| comm.c | 23 | 14 | 0 |
+| const.c | 0 | 0 | 0 |
+| db.c | 56 | 33 | 0 |
+| db2.c | 3 | 0 | 0 |
+| effects.c | 5 | 0 | 0 |
+| fight.c | 36 | 0 | 0 |
+| flags.c | 1 | 0 | 0 |
+| handler.c | 87 | 45 | 2 |
+| healer.c | 1 | 0 | 0 |
+| interp.c | 9 | 3 | 1 |
+| lookup.c | 5 | 5 | 0 |
+| magic.c | 105 | 1 | 0 |
+| magic2.c | 3 | 0 | 0 |
+| music.c | 3 | 0 | 0 |
+| note.c | 17 | 4 | 0 |
+| recycle.c | 29 | 27 | 0 |
+| save.c | 9 | 8 | 0 |
+| scan.c | 3 | 1 | 0 |
+| skills.c | 14 | 0 | 0 |
+| special.c | 25 | 2 | 0 |
+| tables.c | 0 | 0 | 0 |
+| update.c | 12 | 2 | 0 |
 
 ## act_comm.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -83,6 +84,7 @@ MISSING (0): none
 ## act_enter.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -92,6 +94,7 @@ MISSING (0): none
 ## act_info.c
 
 MISSING (1): format_obj_to_char
+AMBIGUOUS (1): check_blind
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -100,7 +103,7 @@ MISSING (1): format_obj_to_char
 | 243 | show_char_to_char_0 | src/rom24/handler_ch.py:251 | engine |
 | 407 | show_char_to_char_1 | src/rom24/handler_ch.py:361 | engine |
 | 494 | show_char_to_char | src/rom24/handler_ch.py:423 | engine |
-| 522 | check_blind | src/rom24/living.py:345 | engine |
+| 522 | check_blind | AMBIGUOUS: src/rom24/living.py:345, src/rom24/state_checks.py:161 | engine |
 | 538 | do_scroll | src/packs/core/commands/do_scroll.py:13 | command |
 | 586 | do_socials | src/packs/core/commands/do_socials.py:11 | command |
 | 611 | do_motd | src/packs/core/commands/do_help.py:15 | command |
@@ -153,6 +156,7 @@ MISSING (1): format_obj_to_char
 ## act_move.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -184,6 +188,7 @@ MISSING (0): none
 ## act_obj.c
 
 MISSING (3): get_obj, remove_obj, wear_obj
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -220,6 +225,7 @@ MISSING (3): get_obj, remove_obj, wear_obj
 ## act_wiz.c
 
 MISSING (2): obj_check, do_rset
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -296,6 +302,7 @@ MISSING (2): obj_check, do_rset
 ## alias.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -307,6 +314,7 @@ MISSING (0): none
 ## ban.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -321,6 +329,7 @@ MISSING (0): none
 ## comm.c
 
 MISSING (14): main, init_socket, game_loop_mac_msdos, game_loop_unix, read_from_descriptor, read_from_buffer, write_to_buffer, write_to_descriptor, nanny, stop_idling, send_to_char, fix_sex, act_new, gettimeofday
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -351,12 +360,14 @@ MISSING (14): main, init_socket, game_loop_mac_msdos, game_loop_unix, read_from_
 ## const.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 No function definitions in this file (data tables only).
 
 ## db.c
 
 MISSING (33): load_old_mob, load_old_obj, create_object, clone_object, get_mob_index, get_obj_index, get_room_index, fread_letter, fread_number, fread_flag, flag_convert, fread_string, fread_string_eol, fread_to_eol, fread_word, alloc_mem, free_mem, alloc_perm, str_dup, free_string, number_percent, number_bits, init_mm, number_mm, smash_tilde, str_cmp, str_prefix, str_infix, str_suffix, capitalize, bug, log_string, tail_chain
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -404,7 +415,7 @@ MISSING (33): load_old_mob, load_old_obj, create_object, clone_object, get_mob_i
 | 3004 | number_bits | MISSING | engine |
 | 3027 | init_mm | MISSING | engine |
 | 3053 | number_mm | MISSING | engine |
-| 3083 | dice | src/rom24/api.py:149 | engine |
+| 3083 | dice | src/rom24/game_utils.py:566 | engine |
 | 3105 | interpolate | src/rom24/game_utils.py:615 | engine |
 | 3116 | smash_tilde | MISSING | engine |
 | 3134 | str_cmp | MISSING | engine |
@@ -420,6 +431,7 @@ MISSING (33): load_old_mob, load_old_obj, create_object, clone_object, get_mob_i
 ## db2.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -430,6 +442,7 @@ MISSING (0): none
 ## effects.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -442,18 +455,19 @@ MISSING (0): none
 ## fight.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
 | 67 | violence_update | src/rom24/fight.py:25 | engine |
 | 98 | check_assist | src/rom24/fight.py:50 | engine |
-| 187 | multi_hit | src/rom24/api.py:107 | engine |
+| 187 | multi_hit | src/rom24/fight.py:124 | engine |
 | 250 | mob_hit | src/rom24/fight.py:182 | engine |
 | 385 | one_hit | src/rom24/fight.py:274 | engine |
-| 675 | damage | src/rom24/api.py:104 | engine |
-| 990 | is_safe | src/rom24/api.py:113 | engine |
+| 675 | damage | src/rom24/fight.py:515 | engine |
+| 990 | is_safe | src/rom24/fight.py:755 | engine |
 | 1095 | is_safe_spell | src/rom24/fight.py:828 | engine |
-| 1192 | check_killer | src/rom24/api.py:116 | engine |
+| 1192 | check_killer | src/rom24/fight.py:904 | engine |
 | 1263 | check_parry | src/rom24/fight.py:955 | engine |
 | 1295 | check_shield_block | src/rom24/fight.py:979 | engine |
 | 1324 | check_dodge | src/rom24/fight.py:997 | engine |
@@ -485,6 +499,7 @@ MISSING (0): none
 ## flags.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -493,6 +508,7 @@ MISSING (0): none
 ## handler.c
 
 MISSING (45): is_friend, material_lookup, race_lookup, liq_lookup, weapon_lookup, weapon_type, item_lookup, item_name, weapon_name, attack_lookup, wiznet_lookup, class_lookup, is_old_mob, reset_char, get_trust, get_curr_stat, affect_to_char, affect_to_obj, affect_remove_obj, char_from_room, char_to_room, obj_to_char, obj_from_char, get_eq_char, equip_char, unequip_char, obj_from_room, obj_to_room, obj_to_obj, obj_from_obj, extract_obj, extract_char, get_obj_type, get_obj_list, get_obj_carry, get_obj_wear, get_obj_here, get_obj_world, get_obj_number, get_obj_weight, get_true_weight, room_is_dark, room_is_private, can_see_obj, can_drop_obj
+AMBIGUOUS (2): affect_remove, is_affected
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -531,10 +547,10 @@ MISSING (45): is_friend, material_lookup, race_lookup, liq_lookup, weapon_lookup
 | 1016 | affect_check | src/rom24/affects.py:96 | engine |
 | 1100 | affect_to_char | MISSING | engine |
 | 1117 | affect_to_obj | MISSING | engine |
-| 1151 | affect_remove | src/rom24/affects.py:79 | engine |
+| 1151 | affect_remove | AMBIGUOUS: src/rom24/affects.py:79, src/rom24/handler_item.py:445 | engine |
 | 1196 | affect_remove_obj | MISSING | engine |
 | 1260 | affect_strip | src/rom24/affects.py:241 | engine |
-| 1280 | is_affected | src/rom24/affects.py:49 | engine |
+| 1280 | is_affected | AMBIGUOUS: src/rom24/affects.py:49, src/rom24/state_checks.py:79 | engine |
 | 1298 | affect_join | src/rom24/affects.py:66 | engine |
 | 1325 | char_from_room | MISSING | engine |
 | 1376 | char_to_room | MISSING | engine |
@@ -587,6 +603,7 @@ MISSING (45): is_friend, material_lookup, race_lookup, liq_lookup, weapon_lookup
 ## healer.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -595,10 +612,11 @@ MISSING (0): none
 ## interp.c
 
 MISSING (3): do_function, is_number, one_argument
+AMBIGUOUS (1): interpret
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
-| 367 | interpret | src/rom24/handler_npc.py:103 | engine |
+| 367 | interpret | AMBIGUOUS: src/rom24/handler_npc.py:103, src/rom24/handler_pc.py:785 | engine |
 | 514 | do_function | MISSING | engine |
 | 528 | check_social | src/rom24/handler_pc.py:719 | engine |
 | 640 | is_number | MISSING | engine |
@@ -611,6 +629,7 @@ MISSING (3): do_function, is_number, one_argument
 ## lookup.c
 
 MISSING (5): flag_lookup, clan_lookup, position_lookup, sex_lookup, size_lookup
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -623,6 +642,7 @@ MISSING (5): flag_lookup, clan_lookup, position_lookup, sex_lookup, size_lookup
 ## magic.c
 
 MISSING (1): slot_lookup
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -735,6 +755,7 @@ MISSING (1): slot_lookup
 ## magic2.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -745,6 +766,7 @@ MISSING (0): none
 ## music.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -755,6 +777,7 @@ MISSING (0): none
 ## note.c
 
 MISSING (4): save_notes, load_thread, note_attach, parse_note
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -779,6 +802,7 @@ MISSING (4): save_notes, load_thread, note_attach, parse_note
 ## recycle.c
 
 MISSING (27): new_note, free_note, new_ban, free_ban, new_descriptor, free_descriptor, new_gen_data, free_gen_data, new_extra_descr, free_extra_descr, new_affect, free_affect, new_obj, free_obj, new_char, free_char, new_pcdata, free_pcdata, new_mem_data, free_mem_data, get_size, new_buf, new_buf_size, free_buf, add_buf, clear_buf, buf_string
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -815,6 +839,7 @@ MISSING (27): new_note, free_note, new_ban, free_ban, new_descriptor, free_descr
 ## save.c
 
 MISSING (8): save_char_obj, fwrite_char, fwrite_pet, fwrite_obj, load_char_obj, fread_char, fread_pet, fread_obj
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -831,6 +856,7 @@ MISSING (8): save_char_obj, fwrite_char, fwrite_pet, fwrite_obj, load_char_obj, 
 ## scan.c
 
 MISSING (1): scan_char
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -841,6 +867,7 @@ MISSING (1): scan_char
 ## skills.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -862,6 +889,7 @@ MISSING (0): none
 ## special.c
 
 MISSING (2): spec_lookup, spec_name
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|
@@ -894,12 +922,14 @@ MISSING (2): spec_lookup, spec_name
 ## tables.c
 
 MISSING (0): none
+AMBIGUOUS (0): none
 
 No function definitions in this file (data tables only).
 
 ## update.c
 
 MISSING (2): mobile_update, obj_update
+AMBIGUOUS (0): none
 
 | stock_line | function | port_location | kind |
 |---|---|---|---|

@@ -72,3 +72,56 @@ def test_md_flag_emits_a_markdown_table():
     out = run_tool("--module", "act_enter.c", "--md")
     assert "|" in out
     assert "do_enter" in out
+
+
+def test_ambiguous_wrapper_never_wins_silently():
+    """fight.c's damage, multi_hit, is_safe, check_killer all collide in the
+    AST with api.py's BaseCtx pass-through methods of the same name (and
+    damage also collides with prog_context.py's Ctx.damage). api.py sorts
+    before fight.py alphabetically, so a naive "first AST hit wins" pick
+    would silently resolve every one of them to the wrapper, not the real
+    body. Fix round 1: those wrapper classes are pruned from the AST index,
+    so each of these resolves cleanly to fight.py -- or, if some other real
+    ambiguity remains, is reported AMBIGUOUS with fight.py among the
+    candidates. Either way it must never be src/rom24/api.py alone.
+    """
+    out = run_tool("--module", "fight.c")
+    rows = _rows(out)
+    for name in ("damage", "multi_hit", "is_safe", "check_killer"):
+        assert name in rows, out
+        port_location = rows[name][3]
+        assert port_location != "src/rom24/api.py", (name, port_location)
+        assert not port_location.startswith("src/rom24/api.py:"), (name, port_location)
+        if port_location.startswith("AMBIGUOUS"):
+            assert "src/rom24/fight.py" in port_location, (name, port_location)
+        else:
+            assert port_location.startswith("src/rom24/fight.py:"), (name, port_location)
+
+
+def test_two_real_implementations_reported_ambiguous():
+    """act_info.c's check_blind (a real stock function, act_info.c:522) has
+    two genuine, unrelated port implementations -- state_checks.check_blind
+    and living.Living.check_blind -- neither a ctx-sugar wrapper. The tool
+    must report this honestly as AMBIGUOUS with both candidates, not guess.
+    """
+    out = run_tool("--module", "act_info.c")
+    rows = _rows(out)
+    assert "check_blind" in rows, out
+    port_location = rows["check_blind"][3]
+    assert port_location.startswith("AMBIGUOUS:"), port_location
+    assert "src/rom24/state_checks.py" in port_location
+    assert "src/rom24/living.py" in port_location
+
+
+def test_unknown_module_fails_loudly():
+    result = subprocess.run(
+        [sys.executable, TOOL, "--module", "no_such_file.c"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert result.returncode != 0
+    assert result.stdout.strip() == ""
+    assert "no_such_file.c" in result.stderr
+    assert "act_enter.c" in result.stderr  # a real file, named as available
