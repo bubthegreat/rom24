@@ -49,6 +49,20 @@ def _reset(pc, room):
     pc.wait = pc.daze = 0
 
 
+def _sweep_room(room, keep):
+    """Extract every item that landed in the room during the test: weapons
+    a disarm sent flying, corpses, death-cry parts."""
+    for item_id in list(room.items):
+        if item_id not in keep and item_id in instance.items:
+            instance.items[item_id].extract()
+
+
+def _rearm(pc):
+    if pc.get_eq("main_hand") is None:
+        sword = spawn_item(SWORD, pc)
+        pc.equip(sword, to_loc="main_hand")
+
+
 def _guarded(pc, line):
     with boundary.guard("command", ch=pc, cmd=line[:40], room=ROOM, trips=False):
         pc.interpret(line)
@@ -60,17 +74,18 @@ def test_fight_commands_survive_odd_input(discord, booted_world, command, level)
     room = _room(ROOM)
     pc = make_pc(name="Fuzzfight%s%d" % (command.capitalize(), level), room_vnum=ROOM, level=level)
     pc.learned = {name: 75 for name in SKILLS}
-    sword = spawn_item(SWORD, pc)
-    pc.equip(sword, to_loc="main_hand")
+    keep = set(room.items)
     mob = None
     try:
         for arg in ARGS:
             line = (command + " " + arg).strip()
             # Out of combat.
             _reset(pc, room)
+            _rearm(pc)
             _guarded(pc, line)
             # In combat with an armed mob.
             _reset(pc, room)
+            _rearm(pc)
             mob = spawn_mob(CITYGUARD, room, level=5)
             mob.hit = mob.max_hit = 1000
             mob_sword = spawn_item(SWORD, mob)
@@ -82,8 +97,10 @@ def test_fight_commands_survive_odd_input(discord, booted_world, command, level)
             fight.violence_update()
             _gone(mob)
             mob = None
+            _sweep_room(room, keep)
         assert discord.drain() == []
     finally:
         _gone(mob)
         _reset(pc, room)
         _gone(pc)
+        _sweep_room(room, keep)

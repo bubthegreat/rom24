@@ -994,7 +994,9 @@ def check_killer(ch, victim):
         return
 
     ch.send("*** You are now a KILLER!! ***\n")
-    state_checks.SET_BIT(ch.act, PLR_KILLER)
+    # Stock SET_BIT sets the flag in place. state_checks.SET_BIT returns a
+    # new value instead, so a bare call did nothing: mutate the Bit itself.
+    ch.act.set_bit(PLR_KILLER)
     handler_game.wiznet(
         "$N is attempting to murder %s" % victim.name, ch, None, WIZ_FLAGS, 0, 0
     )
@@ -1302,8 +1304,6 @@ def group_gain(ch, victim):
         logger.warn("BUG: Group_gain: members. %s", members)
         members = 1
         group_levels = ch.level
-
-    lch = instance.characters[ch.leader] if ch.leader else ch
 
     for gch_id in ch.in_room.people[:]:
         gch = instance.characters[gch_id]

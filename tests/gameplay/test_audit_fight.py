@@ -11,7 +11,7 @@ import random
 
 import pytest
 
-from helpers import _room, make_pc, spawn_item, spawn_mob
+from helpers import _room, make_pc, run, spawn_item, spawn_mob
 from rom24 import (
     const,
     effects,
@@ -272,6 +272,37 @@ def test_one_hit_skill_dt_unarmed_uses_own_dam_type(monkeypatch, discord, booted
         _gone(ch, victim)
 
 
+# --- check_killer --------------------------------------------------------------
+
+
+def test_check_killer_sets_plr_killer_once(monkeypatch, discord, booted_world):
+    """fight.c check_killer (1251): `SET_BIT(ch->act, PLR_KILLER)` sets the
+    flag in place. The port's state_checks.SET_BIT returns a new value, and
+    the result was thrown away, so the flag never stuck: every attack on a
+    clan PC printed the KILLER line again (twice per kill: once from
+    do_kill, once from damage)."""
+    attacker = make_pc(name="Auditkiller", room_vnum=FIGHT_ROOM, level=20)
+    victim = make_pc(name="Auditkillee", room_vnum=FIGHT_ROOM, level=20)
+    attacker.clan = "rom"
+    victim.clan = "rom"
+    victim.hit = victim.max_hit = 1000
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)  # every swing misses
+    banner = "*** You are now a KILLER!! ***"
+    try:
+        out = run(attacker, "kill Auditkillee")
+        assert attacker.act.is_set(merc.PLR_KILLER)
+        assert out.count(banner) == 1
+        # A second fight: already a KILLER, so no new banner.
+        fight.stop_fighting(attacker, True)
+        attacker.wait = 0
+        out = run(attacker, "kill Auditkillee")
+        assert banner not in out
+        assert attacker.act.is_set(merc.PLR_KILLER)
+        assert discord.drain() == []
+    finally:
+        _gone(attacker, victim)
+
+
 # --- death_cry -----------------------------------------------------------------
 
 
@@ -349,6 +380,10 @@ def test_do_disarm_armed_npc_without_off_disarm(monkeypatch, discord, booted_wor
         assert victim.equipped["main_hand"] is None
         assert discord.drain() == []
     finally:
+        # The disarmed sword lands in the room; take both swords out.
+        for item in (ch_sword, v_sword):
+            if item.instance_id in instance.items:
+                item.extract()
         _gone(ch, victim)
 
 
