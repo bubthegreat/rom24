@@ -1,0 +1,321 @@
+"""Stock function inventory: every stock ROM 2.4b6 function, and where (if
+anywhere) the port implements it.
+
+Run from the repo root:
+
+    uv run python tools/stock_audit/function_inventory.py [--md] [--module act_obj.c]
+
+For every function *definition* (not prototype) in the stock .c files under
+.superpowers/ref/rom24b6/src (ROM_STOCK_SRC overrides the path), prints one
+row:
+
+    stock_file, stock_line, function, port_location, kind
+
+``port_location`` is ``path:line`` relative to the repo root, or ``MISSING``.
+``kind`` is one of ``command`` / ``spell`` / ``spec`` / ``engine``.
+
+Without ``--md``, each row is five tab-separated fields, one per line (easy
+to filter/parse). With ``--md``, rows are a Markdown table, grouped under one
+heading per stock file, preceded by a per-file summary (function count,
+MISSING count) and each file's MISSING list -- this is the form written to
+docs/superpowers/audits/2026-10-09-function-inventory.md.
+
+Method (see the task brief):
+- A definition is a return type and a name at column 0, followed by ``(``,
+  with the opening ``{`` at column 0 on a later line. Everything else --
+  prototypes (``args(...)`` or otherwise, always closed by ``;``), and table
+  initializers (no ``(`` on the header line) -- is skipped.
+- A stock ``do_X`` is mapped by finding which stock cmd_table command(s) it
+  serves (tools/stock_audit/audit_tables.stock_cmds), then reading the
+  PORT's interp.cmd_table entry for that same command name after booting the
+  port the way the game does (hotfix.init_monitoring + read_tables). The
+  port's do_fun for a command is a ctx-shim closure (api._command_shim /
+  api.spell), so inspect on it resolves to api.py, not the real file -- we
+  take the shim's __name__ instead (it is copied from the wrapped function)
+  and resolve THAT name with the engine AST scan. This also covers stock-to
+  -port renames the port already documents (e.g. flags.c's do_flag is
+  implemented by the port's do_flags).
+- A stock ``spell_X`` / ``spec_X`` is mapped the same way, through
+  const.skill_table[...].spell_fun / special.spec_table.
+- Everything else is looked up directly by name in the same AST index
+  (every ``def`` across src/rom24 and src/packs, however nested).
+- A name that resolves to a live port function, or that matches the AST
+  index directly, but isn't found in either, is reported MISSING -- honestly,
+  not fuzzy-matched. The audit tasks (6-18) resolve those by reading code.
+"""
+
+import argparse
+import ast
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import audit_tables as at  # noqa: E402
+
+REPO = at.REPO
+STOCK = at.STOCK
+
+
+# --- Comment stripping that keeps line numbers intact ---------------------
+
+
+def strip_comments_keep_lines(text):
+    out = []
+    i, n = 0, len(text)
+    while i < n:
+        two = text[i : i + 2]
+        if two == "/*":
+            end = text.find("*/", i + 2)
+            if end == -1:
+                end = n - 2
+            chunk = text[i : end + 2]
+            out.append(re.sub(r"[^\n]", " ", chunk))
+            i = end + 2
+        elif two == "//":
+            end = text.find("\n", i)
+            if end == -1:
+                end = n
+            out.append(" " * (end - i))
+            i = end
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
+# --- Stock function-definition scanner -------------------------------------
+
+_NAME_BEFORE_PAREN = re.compile(r"(\w+)\s*$")
+
+
+def find_definitions(text):
+    """Return [(name, line_no)] for each real function definition at column
+    0 (1-based line numbers). See the module docstring for the rule."""
+    lines = text.split("\n")
+    n = len(lines)
+    out = []
+    i = 0
+    while i < n:
+        line = lines[i]
+        if line and (line[0].isalpha() or line[0] == "_") and "(" in line:
+            paren_col = line.index("(")
+            m = _NAME_BEFORE_PAREN.search(line[:paren_col])
+            if not m:
+                i += 1
+                continue
+            name = m.group(1)
+
+            # Balance parens from paren_col, possibly across later lines.
+            depth, j, closed = 0, i, None
+            while j < n and closed is None:
+                cur = lines[j]
+                p = paren_col if j == i else 0
+                while p < len(cur):
+                    c = cur[p]
+                    if c == "(":
+                        depth += 1
+                    elif c == ")":
+                        depth -= 1
+                        if depth == 0:
+                            closed = (j, p)
+                            break
+                    p += 1
+                j += 1
+            if closed is None:
+                i += 1
+                continue
+
+            cj, ck = closed
+            tail = lines[cj][ck + 1 :]
+            recorded = False
+            if tail.strip() == "":
+                k = cj + 1
+                while k < n and lines[k].strip() == "":
+                    k += 1
+                if k < n and lines[k][:1] == "{":
+                    out.append((name, i + 1))
+                    i = k + 1
+                    recorded = True
+            if not recorded:
+                i = cj + 1
+            continue
+        i += 1
+    return out
+
+
+def stock_files():
+    return sorted(f for f in os.listdir(STOCK) if f.endswith(".c"))
+
+
+def stock_definitions(fname):
+    with open(os.path.join(STOCK, fname), encoding="latin-1") as fp:
+        text = fp.read()
+    return find_definitions(strip_comments_keep_lines(text))
+
+
+# --- Port: an AST index of every `def NAME` under src/rom24 and src/packs --
+
+PORT_ROOTS = ("src/rom24", "src/packs")
+
+
+def build_ast_index():
+    index = {}
+    for root in PORT_ROOTS:
+        abs_root = os.path.join(REPO, root)
+        for dirpath, dirnames, filenames in os.walk(abs_root):
+            dirnames[:] = sorted(d for d in dirnames if d != "__pycache__")
+            for fn in sorted(filenames):
+                if not fn.endswith(".py"):
+                    continue
+                full = os.path.join(dirpath, fn)
+                try:
+                    with open(full, encoding="utf-8") as fp:
+                        src = fp.read()
+                    tree = ast.parse(src, filename=full)
+                except (SyntaxError, UnicodeDecodeError, OSError):
+                    continue
+                rel = os.path.relpath(full, REPO)
+                for node in ast.walk(tree):
+                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        index.setdefault(node.name, []).append((rel, node.lineno))
+    for locs in index.values():
+        locs.sort()
+    return index
+
+
+def ast_location(index, name):
+    locs = index.get(name)
+    if not locs:
+        return None
+    path, line = locs[0]
+    return "%s:%d" % (path, line)
+
+
+# --- Stock-name -> port-registration-name maps ------------------------------
+
+
+def build_stock_maps():
+    cmd_by_fun, skill_by_fun, spec_by_fun = {}, {}, {}
+    for c in at.stock_cmds():
+        cmd_by_fun.setdefault(c["do_fun"], []).append(c["name"])
+    for s in at.stock_skills():
+        fn = s["spell_fun"]
+        if isinstance(fn, str) and fn != "NULL":
+            skill_by_fun.setdefault(fn, []).append(s["name"])
+    for s in at.stock_specs():
+        fn = s["function"]
+        if isinstance(fn, str):
+            spec_by_fun.setdefault(fn, []).append(s["name"])
+    return cmd_by_fun, skill_by_fun, spec_by_fun
+
+
+def registered_name(kind, keys, const, interp, special):
+    """The __name__ the port actually registered for one of `keys` (command
+    names / skill names / spec names), or None if none of them resolve."""
+    for key in keys:
+        if kind == "command":
+            entry = interp.cmd_table.get(key)
+            fn = entry.do_fun if entry is not None else None
+        elif kind == "spell":
+            entry = const.skill_table.get(key)
+            fn = entry.spell_fun if entry is not None else None
+        else:  # spec
+            fn = special.spec_table.get(key)
+        name = getattr(fn, "__name__", None)
+        if name:
+            return name
+    return None
+
+
+def classify_and_resolve(name, stock_maps, ast_index, port):
+    cmd_by_fun, skill_by_fun, spec_by_fun = stock_maps
+    const, interp, special = port
+    if name.startswith("do_") and name in cmd_by_fun:
+        kind, resolved = "command", registered_name("command", cmd_by_fun[name], const, interp, special)
+    elif name.startswith("spell_") and name in skill_by_fun:
+        kind, resolved = "spell", registered_name("spell", skill_by_fun[name], const, interp, special)
+    elif name.startswith("spec_") and name in spec_by_fun:
+        kind, resolved = "spec", registered_name("spec", spec_by_fun[name], const, interp, special)
+    else:
+        kind, resolved = "engine", name
+
+    port_location = ast_location(ast_index, resolved) if resolved else None
+    return kind, (port_location or "MISSING")
+
+
+# --- Output -----------------------------------------------------------------
+
+
+def all_rows(stock_maps, ast_index, port, only_module=None):
+    rows = []
+    for fname in stock_files():
+        if only_module and fname != only_module:
+            continue
+        for name, line in stock_definitions(fname):
+            kind, port_location = classify_and_resolve(name, stock_maps, ast_index, port)
+            rows.append((fname, line, name, port_location, kind))
+    return rows
+
+
+def print_plain(rows):
+    for r in rows:
+        print("\t".join(str(x) for x in r))
+
+
+def print_md(rows, files):
+    """`files` lists every stock .c file in scope, even ones with zero
+    function definitions (const.c, tables.c -- pure data), so the summary
+    is an honest count per stock file, not just the ones with rows."""
+    by_file = {}
+    for r in rows:
+        by_file.setdefault(r[0], []).append(r)
+
+    print("# Stock function inventory")
+    print()
+    print("| stock_file | functions | MISSING |")
+    print("|---|---|---|")
+    for fname in files:
+        frows = by_file.get(fname, [])
+        missing = sum(1 for r in frows if r[3] == "MISSING")
+        print("| %s | %d | %d |" % (fname, len(frows), missing))
+    print()
+
+    for fname in files:
+        frows = by_file.get(fname, [])
+        missing_names = [r[2] for r in frows if r[3] == "MISSING"]
+        print("## %s" % fname)
+        print()
+        print("MISSING (%d): %s" % (len(missing_names), ", ".join(missing_names) or "none"))
+        print()
+        if frows:
+            print("| stock_line | function | port_location | kind |")
+            print("|---|---|---|---|")
+            for _, line, name, loc, kind in frows:
+                print("| %d | %s | %s | %s |" % (line, name, loc, kind))
+        else:
+            print("No function definitions in this file (data tables only).")
+        print()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--md", action="store_true", help="emit Markdown instead of tab-separated rows")
+    parser.add_argument("--module", default=None, help="limit output to one stock file, e.g. act_obj.c")
+    args = parser.parse_args()
+
+    const, interp, special = at.load_port()
+    stock_maps = build_stock_maps()
+    ast_index = build_ast_index()
+    rows = all_rows(stock_maps, ast_index, (const, interp, special), only_module=args.module)
+
+    if args.md:
+        files = [args.module] if args.module else stock_files()
+        print_md(rows, files)
+    else:
+        print_plain(rows)
+
+
+if __name__ == "__main__":
+    main()
