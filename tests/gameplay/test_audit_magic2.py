@@ -257,3 +257,131 @@ def test_recharge_unknown_spell_is_sn_minus_one(monkeypatch, discord, booted_wor
         assert discord.drain() == []
     finally:
         _gone(wand, pc)
+
+
+# --- message text ------------------------------------------------------------
+# Each case drives one spell and checks its stock lines exactly. The port's
+# copies carried a stray space before the newline ("You feel fully
+# refreshed! ").
+
+
+def _msg_ray_of_truth_evil(monkeypatch):
+    c = _pc("Mcaster")
+    c.alignment = -1000
+    _clear(c)
+    _cast("ray of truth", 20, c, c)
+    return [c], {c: ["The energy explodes inside you!\n"]}
+
+
+def _msg_ray_of_truth_good_victim(monkeypatch):
+    c, v, o = _pc("Mcaster"), _pc("Mvictim"), _pc("Mobserver")
+    c.alignment = 0
+    v.alignment = 1000
+    _clear(c, v, o)
+    _cast("ray of truth", 20, c, v)
+    return [c, v, o], {
+        c: ["You raise your hand and a blinding ray of light shoots forth!\n"],
+        o: ["Mcaster raises its hand, and a blinding ray of light shoots forth!\n"],
+    }
+
+
+def _msg_recharge_explodes(monkeypatch):
+    _percent(monkeypatch, 83)  # > UMIN(95, 3*55/2 = 82)
+    c, o = _pc("Mcaster"), _pc("Mobserver")
+    wand = _wand(c)
+    _clear(c, o)
+    _cast("recharge", 45, c, wand, merc.TARGET_ITEM)
+    assert wand.instance_id not in instance.items
+    return [c, o], {
+        c: ["A sub issue vest glows brightly and explodes!\n"],
+        o: ["A sub issue vest glows brightly and explodes!\n"],
+    }
+
+
+def _msg_refresh(monkeypatch):
+    c = _pc("Mcaster")
+    c.move = c.max_move - 1
+    _clear(c)
+    _cast("refresh", 20, c, c)
+    return [c], {c: ["You feel fully refreshed!\n"]}
+
+
+def _msg_slow(monkeypatch):
+    c = _pc("Mcaster")
+    c.affected_by.set_bit(merc.AFF_SLOW)
+    _clear(c)
+    _cast("slow", 20, c, c)
+    return [c], {c: ["You can't move any slower!\n"]}
+
+
+def _msg_teleport(monkeypatch):
+    c, v, o = _pc("Mcaster"), _pc("Mvictim"), _pc("Mobserver")
+    _clear(c, v, o)
+    _cast("teleport", 20, c, v)
+    return [c, v, o], {
+        v: ["You have been teleported!\n"],
+        o: ["Mvictim vanishes!\n"],
+    }
+
+
+def _breath(spell, victim_lines, observer_lines):
+    def run_case(monkeypatch):
+        monkeypatch.setattr(fight, "damage", lambda *a, **k: False)
+        for name in ("acid_effect", "cold_effect", "fire_effect", "poison_effect", "shock_effect"):
+            monkeypatch.setattr(effects, name, lambda *a, **k: None)
+        m = spawn_mob(CITYGUARD, _room(ROOM), level=20)
+        v, o = _pc("Mvictim"), _pc("Mobserver")
+        _clear(v, o)
+        target = merc.TARGET_NONE if spell == "gas breath" else merc.TARGET_CHAR
+        _cast(spell, 20, m, None if spell == "gas breath" else v, target)
+        return [m, v, o], {v: victim_lines, o: observer_lines}
+
+    return run_case
+
+
+MESSAGE_CASES = {
+    "ray of truth evil caster": _msg_ray_of_truth_evil,
+    "ray of truth good victim": _msg_ray_of_truth_good_victim,
+    "recharge explodes": _msg_recharge_explodes,
+    "refresh": _msg_refresh,
+    "slow": _msg_slow,
+    "teleport": _msg_teleport,
+    "fire breath": _breath(
+        "fire breath",
+        ["The cityguard breathes a cone of hot fire over you!\n"],
+        ["The cityguard breathes forth a cone of fire.\n"],
+    ),
+    "frost breath": _breath(
+        "frost breath",
+        ["The cityguard breathes a freezing cone of frost over you!\n"],
+        ["The cityguard breathes out a freezing cone of frost!\n"],
+    ),
+    "gas breath": _breath(
+        "gas breath",
+        ["The cityguard breathes out a cloud of poisonous gas!\n"],
+        ["The cityguard breathes out a cloud of poisonous gas!\n"],
+    ),
+    "lightning breath": _breath(
+        "lightning breath",
+        ["The cityguard breathes a bolt of lightning at you!\n"],
+        ["The cityguard breathes a bolt of lightning at Mvictim.\n"],
+    ),
+}
+
+
+@pytest.mark.parametrize("case", list(MESSAGE_CASES))
+def test_spell_message_text_matches_stock(monkeypatch, discord, booted_world, case):
+    """Stock magic.c message text, line for line: ray of truth 3936,
+    3941-3945; recharge 4044-4045; refresh 4055; slow 4238; teleport 4370,
+    4372; fire breath 4503; frost breath 4557-4559; gas breath 4614;
+    lightning breath 4652."""
+    _never_saves(monkeypatch)
+    things, expected = MESSAGE_CASES[case](monkeypatch)
+    try:
+        for pc, lines in expected.items():
+            out = "".join(pc.captured)
+            for line in lines:
+                assert line in out.splitlines(keepends=True), (case, pc.name, line, out)
+        assert discord.drain() == []
+    finally:
+        _gone(*things)

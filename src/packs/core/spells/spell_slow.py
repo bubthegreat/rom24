@@ -28,7 +28,7 @@ def spell_slow(ctx):
     target = ctx.target_type
     if state_checks.is_affected(victim, sn) or victim.is_affected(merc.AFF_SLOW):
         if victim == ch:
-            ch.send("You can't move any slower! \n")
+            ch.send("You can't move any slower!\n")
         else:
             handler_game.act(
                 "$N can't get any slower than that.", ch, None, victim, merc.TO_CHAR

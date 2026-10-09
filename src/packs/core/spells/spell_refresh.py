@@ -24,7 +24,7 @@ def spell_refresh(ctx):
     target = ctx.target_type
     victim.move = min(victim.move + level, victim.max_move)
     if victim.max_move == victim.move:
-        victim.send("You feel fully refreshed! \n")
+        victim.send("You feel fully refreshed!\n")
     else:
         victim.send("You feel less tired.\n")
     if ch != victim:

@@ -32,7 +32,7 @@ def spell_fire_breath(ctx):
         "$n breathes forth a cone of fire.", ch, None, victim, merc.TO_NOTVICT
     )
     handler_game.act(
-        "$n breathes a cone of hot fire over you! ", ch, None, victim, merc.TO_VICT
+        "$n breathes a cone of hot fire over you!", ch, None, victim, merc.TO_VICT
     )
     handler_game.act("You breath forth a cone of fire.", ch, None, None, merc.TO_CHAR)
 

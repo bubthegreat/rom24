@@ -42,9 +42,9 @@ def spell_teleport(ctx):
     random_room = handler_room.get_random_room(victim)
 
     if victim != ch:
-        victim.send("You have been teleported! \n")
+        victim.send("You have been teleported!\n")
 
-    handler_game.act("$n vanishes! ", victim, None, None, merc.TO_ROOM)
+    handler_game.act("$n vanishes!", victim, None, None, merc.TO_ROOM)
     victim.in_room.get(victim)
     random_room.put(victim)
     handler_game.act(

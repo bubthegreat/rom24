@@ -31,7 +31,7 @@ def spell_lightning_breath(ctx):
         "$n breathes a bolt of lightning at $N.", ch, None, victim, merc.TO_NOTVICT
     )
     handler_game.act(
-        "$n breathes a bolt of lightning at you! ", ch, None, victim, merc.TO_VICT
+        "$n breathes a bolt of lightning at you!", ch, None, victim, merc.TO_VICT
     )
     handler_game.act(
         "You breathe a bolt of lightning at $N.", ch, None, victim, merc.TO_CHAR

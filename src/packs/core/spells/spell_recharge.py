@@ -88,9 +88,9 @@ def spell_recharge(ctx):
         return
     else:  # whoops!  */
         handler_game.act(
-            "$p glows brightly and explodes! ", ch, obj, None, merc.TO_CHAR
+            "$p glows brightly and explodes!", ch, obj, None, merc.TO_CHAR
         )
         handler_game.act(
-            "$p glows brightly and explodes! ", ch, obj, None, merc.TO_ROOM
+            "$p glows brightly and explodes!", ch, obj, None, merc.TO_ROOM
         )
         obj.extract()

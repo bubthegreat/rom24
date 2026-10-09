@@ -29,10 +29,10 @@ def spell_frost_breath(ctx):
     victim = ctx.target
     target = ctx.target_type
     handler_game.act(
-        "$n breathes out a freezing cone of frost! ", ch, None, victim, merc.TO_NOTVICT
+        "$n breathes out a freezing cone of frost!", ch, None, victim, merc.TO_NOTVICT
     )
     handler_game.act(
-        "$n breathes a freezing cone of frost over you! ",
+        "$n breathes a freezing cone of frost over you!",
         ch,
         None,
         victim,

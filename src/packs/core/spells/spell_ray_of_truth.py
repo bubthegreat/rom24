@@ -29,16 +29,16 @@ def spell_ray_of_truth(ctx):
     target = ctx.target_type
     if ch.is_evil():
         victim = ch
-        ch.send("The energy explodes inside you! \n")
+        ch.send("The energy explodes inside you!\n")
     if victim != ch:
         handler_game.act(
-            "$n raises $s hand, and a blinding ray of light shoots forth! ",
+            "$n raises $s hand, and a blinding ray of light shoots forth!",
             ch,
             None,
             None,
             merc.TO_ROOM,
         )
-        ch.send("You raise your hand and a blinding ray of light shoots forth! \n")
+        ch.send("You raise your hand and a blinding ray of light shoots forth!\n")
 
     if state_checks.IS_GOOD(victim):
         handler_game.act(

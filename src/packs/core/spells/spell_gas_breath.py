@@ -29,7 +29,7 @@ def spell_gas_breath(ctx):
     victim = ctx.target
     target = ctx.target_type
     handler_game.act(
-        "$n breathes out a cloud of poisonous gas! ", ch, None, None, merc.TO_ROOM
+        "$n breathes out a cloud of poisonous gas!", ch, None, None, merc.TO_ROOM
     )
     handler_game.act(
         "You breath out a cloud of poisonous gas.", ch, None, None, merc.TO_CHAR
