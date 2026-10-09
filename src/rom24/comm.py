@@ -285,7 +285,11 @@ def check_playing(d, name):
 
 # Look for link-dead player to reconnect.
 def check_reconnect(d, name, fConn):
-    for ch in instance.players.values():
+    # Stock comm.c check_reconnect walks char_list, which char_to_room
+    # (handler.c) builds newest-first (a new character is linked at the
+    # head). instance.players is insertion-ordered (oldest-first), so
+    # walk it reversed to match.
+    for ch in reversed(list(instance.players.values())):
         if (
             not ch.is_npc()
             and (not fConn or not ch.desc)

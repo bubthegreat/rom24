@@ -3,7 +3,7 @@
 Each test cites the stock function it protects. Stock source lives under
 .superpowers/ref/rom24b6/src/.
 """
-from rom24 import const, handler_magic, instance, merc
+from rom24 import comm, const, handler_magic, instance, merc
 
 from helpers import make_pc, spawn_mob, _room
 
@@ -30,3 +30,51 @@ def test_say_spell_npc_caster_matches_mage_pc(discord, booted_world):
 
     assert "fireball" in mage_text, mage_text
     assert "fireball" not in warrior_text, warrior_text
+
+
+class _StubDesc:
+    """Just enough of a descriptor for comm.check_reconnect's fConn=True
+    branch: a bindable send, a connected-state setter, and a host."""
+
+    def __init__(self):
+        self.sent = []
+        self.host = "test@host"
+        self.character = None
+        self.original = None
+
+    def send(self, text):
+        self.sent.append(text)
+
+    def set_connected(self, state):
+        self.connected = state
+
+
+def test_check_reconnect_binds_the_newer_link_dead_pc(discord, booted_world):
+    """comm.c check_reconnect walks char_list, which stock's char_to_room
+    builds newest-first (new characters are linked at the head). Two
+    link-dead Pcs sharing a name: stock's reconnect finds the newer one
+    first. The port walked instance.players in insertion (oldest-first)
+    order."""
+    older = make_pc(name="Dupe", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    older.desc = None  # link-dead
+    instance.players[older.instance_id] = older
+
+    newer = make_pc(name="Dupe", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    newer.desc = None  # link-dead
+    instance.players[newer.instance_id] = newer
+
+    try:
+        d = _StubDesc()
+        d.character = type("Dummy", (), {"name": "Dupe", "pwd": None, "auth": None})()
+
+        found = comm.check_reconnect(d, "Dupe", True)
+
+        assert found is True
+        assert d.character is newer
+        assert older.desc is None
+    finally:
+        instance.players.pop(older.instance_id, None)
+        instance.players.pop(newer.instance_id, None)
+        for pc in (older, newer):
+            if pc.instance_id in instance.characters:
+                pc.extract(True)
