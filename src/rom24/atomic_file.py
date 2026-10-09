@@ -11,11 +11,19 @@ save cannot overwrite what is in it.
 """
 import json
 import os
+import stat
 import time
 
 
 def write_text(path, text):
-    """Write `text` to `path` atomically."""
+    """Write `text` to `path` atomically.
+
+    The temp file picks up the real file's permission mode (when one
+    already exists) before the replace, so a save never silently loosens
+    or tightens permissions a sysadmin set by hand. If the write or the
+    final `os.replace` fails for any reason (including a full disk), the
+    temp file is removed and the real file is left exactly as it was.
+    """
     directory = os.path.dirname(path)
     if directory:
         os.makedirs(directory, exist_ok=True)
@@ -23,14 +31,20 @@ def write_text(path, text):
     try:
         with open(tmp_path, "w") as fp:
             fp.write(text)
+        try:
+            old_mode = stat.S_IMODE(os.stat(path).st_mode)
+        except OSError:
+            pass
+        else:
+            os.chmod(tmp_path, old_mode)
+        os.replace(tmp_path, path)
     except BaseException:
-        # Leave no half-written temp file behind.
+        # Leave no half-written or orphaned temp file behind.
         try:
             os.remove(tmp_path)
         except OSError:
             pass
         raise
-    os.replace(tmp_path, path)
 
 
 def write_json(path, payload):
@@ -51,17 +65,24 @@ def set_aside(path, log, reason):
 
 def load_json_list(path, log):
     """The list of JSON objects stored at `path`; [] when there is no file.
-    A file that is not a JSON list of objects is set aside and gives []."""
+    A 0-byte file (e.g. left by a crash right after os.makedirs/open, before
+    any content was ever written) is empty, not corrupt: it loads as []
+    with no rename and no ERROR log. A file that has content but is not a
+    JSON list of objects is still set aside and gives []."""
     try:
         with open(path, "r") as fp:
-            raw = json.load(fp)
+            text = fp.read()
     except FileNotFoundError:
-        return []
-    except ValueError as exc:
-        set_aside(path, log, "bad JSON: %s" % exc)
         return []
     except OSError:
         log.exception("Could not read %s", path)
+        return []
+    if text == "":
+        return []
+    try:
+        raw = json.loads(text)
+    except ValueError as exc:
+        set_aside(path, log, "bad JSON: %s" % exc)
         return []
     if not isinstance(raw, list) or not all(isinstance(entry, dict) for entry in raw):
         set_aside(path, log, "not a JSON list of objects")
