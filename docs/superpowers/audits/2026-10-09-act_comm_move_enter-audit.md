@@ -137,11 +137,11 @@ Port conventions (Global Constraints and the port's data forms) that show up ins
   - enter and go run against twelve portals: plain, closed, locked, to vnum 0, to a missing vnum, to its own room, GATE_RANDOM, value -1, GATE_BUGGY, GATE_GOWITH, GATE_NORMAL_EXIT and one with its last charge. They also run against a bag.
   - The position commands run from sleeping, resting, sitting and fighting, with two pieces of furniture (one with no room).
   - A clan member uses the clan channel, and a real "delete" twice ends the run. The player is made again whenever quit or delete removes it.
-- **Checks.** Every line runs inside `boundary.guard("command")`. The test asserts four things:
+- **Checks.** Every line runs inside `boundary.guard("command")`. The test asserts three things:
   - discord stays empty;
   - no boot character moved or vanished;
-  - no object that was in the five rooms used was lost;
-  - every exit of those rooms, and each far side, has its booted flags and key.
+  - no object that was in the five rooms used was lost.
+  The last two are measured before anything is put back. Then every exit of those rooms, and each far side, is put back with its booted flags and key, since the door commands change them on purpose. (Fix round 1: the first version also asserted these after the restore, where they could not fail.)
 
 Before the fixes (commit eda7402, run in a detached scratch worktree) it found six crash kinds, each also found by reading:
 - `RecursionError` on quit, from the saved reply (row 20);
@@ -160,3 +160,23 @@ Before the fixes (commit eda7402, run in a detached scratch worktree) it found s
 - **Wave 3 Task 6.** lock, unlock, pick and has_key (rows 51-54). Their write-backs hold. The key normalization they did not see is fixed.
 - **Wave 3 Task 2.** Newest-first room lists: pmote, order, split, the follower walks and do_train all walk the room's people from the head. do_train's first trainer is row 64.
 - **Wave 2 Task 21.** do_quit's unique ids (row 29).
+
+## Fix round 1
+
+Commits: 650c99a (the void, and the key-None tests), b05bbe9 (fuzz checks), 2f8b77a (code comments).
+
+- **The idle void (comm.c stop_idling, update.c char_update, save.c fwrite_char and fread_char).** This is the same class of bug as `reply` (row 20), found by review. update.c char_update (686-697) sets `ch.was_in_room` to a live Room when a mortal idles into limbo.
+  - `Pc.to_json` wrote that Room into the pfile. Loading the pfile built a copy of the room and registered it over the live one (`instance.rooms[id]` replaced).
+  - The port had no stop_idling, so the character never came back, and every later save wrote the Room again.
+  - Stock save.c (197-201) writes only "Room": was_in_room's vnum while the character is in limbo, and fread_char never reads the pointer. comm.c game_loop (763) calls stop_idling (2315-2330) for every line read, which puts a playing character in limbo back in was_in_room.
+  - Fixes:
+    - to_json skips `was_in_room`. While voided, it writes was_in_room as the room (`_environment` and `_room_vnum`).
+    - Pc.load and `Pc.__init__` drop an inlined `was_in_room`.
+    - `comm.stop_idling` is ported, and `comm._process_descriptor` calls it for every line before the pager, interpreter or nanny.
+  - Tests:
+    - `test_input_brings_an_idle_player_back_from_the_void`;
+    - `test_a_player_saved_in_the_void_logs_back_in_to_the_room_left`, which goes through the real nanny and TelnetClient;
+    - `test_an_old_pfile_with_an_inlined_room_loads_without_replacing_it`.
+- **The fuzz world checks.** They now run before anything is put back (see Fuzz above).
+- **Rows 52-54.** A case with an exit key of None now reaches the guard in lock, unlock and pick.
+- **Code comments.** Five comments now cite the right stock lines: do_close 476, do_order 1660-1661, find_door 300-305, do_train 1554-1569, do_enter 111. move_char's comment now cites 192-200.
