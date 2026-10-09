@@ -523,7 +523,7 @@ def one_hit(ch, victim, dt):
                     )
 
         # Stock: the vampiric/flaming/frost/shocking blocks sit beside the
-        # poison block, not inside it (fight.c one_hit ~589-625).
+        # poison block, not inside it (fight.c one_hit 628-667).
         if ch.fighting == victim and wield.flags.vampiric:
             dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 1)
             handler_game.act("$p draws life from $n.", victim, wield, None, TO_ROOM)

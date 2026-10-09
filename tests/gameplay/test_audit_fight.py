@@ -80,7 +80,7 @@ def test_violence_update_walks_char_list_newest_first(monkeypatch, discord, boot
 
 @pytest.mark.parametrize("who", ["self", "busy_member"])
 def test_check_assist_only_awake_idle_rch_assist(monkeypatch, discord, booted_world, who):
-    """fight.c check_assist (98-183): every branch sits inside
+    """fight.c check_assist (98-181, guard at 106): every branch sits inside
     `if (IS_AWAKE(rch) && rch->fighting == NULL)`. A character that is
     already fighting - the fighter itself, or an autoassisting group member
     busy with another foe - must not get a second round on the victim."""
@@ -107,7 +107,7 @@ def test_check_assist_only_awake_idle_rch_assist(monkeypatch, discord, booted_wo
 
 
 def test_check_assist_npc_target_walks_char_list_from_room_head(monkeypatch, discord, booted_world):
-    """fight.c check_assist (158): the NPC target loop is
+    """fight.c check_assist (161): the NPC target loop is
     `for (vch = ch->in_room->people; vch; vch = vch->next)`. It follows
     vch->next (char_list), not next_in_room: it starts at the room's first
     person and walks every older character in the world. A group member of
@@ -146,7 +146,7 @@ def test_check_assist_npc_target_walks_char_list_from_room_head(monkeypatch, dis
 
 
 def test_mob_hit_area_attack_walks_char_list_from_room_head(monkeypatch, discord, booted_world):
-    """fight.c mob_hit (262-269): the area attack loop is
+    """fight.c mob_hit (262-270): the area attack loop is
     `for (vch = ch->in_room->people; vch; vch = vch_next) vch_next = vch->next`
     - char_list order from the room's first person on. An attacker that is
     newer in char_list than the room's first person is never reached."""
@@ -175,7 +175,7 @@ def test_mob_hit_area_attack_walks_char_list_from_room_head(monkeypatch, discord
 
 
 def test_mob_hit_unarmed_warrior_does_not_try_disarm(monkeypatch, discord, booted_world):
-    """fight.c mob_hit case 2 (339-344): an NPC without OFF_DISARM calls
+    """fight.c mob_hit case 2 (337-343): an NPC without OFF_DISARM calls
     do_disarm only if `get_weapon_sn(ch) != gsn_hand_to_hand`. The port's
     get_weapon_sn returns the skill name "hand to hand", so an unarmed
     ACT_WARRIOR mob must not call do_disarm."""
@@ -219,7 +219,7 @@ def test_mob_hit_unarmed_warrior_does_not_try_disarm(monkeypatch, discord, boote
     ],
 )
 def test_one_hit_weapon_flags_fire_without_poison(monkeypatch, discord, booted_world, flag, dam_type):
-    """fight.c one_hit (589-625): the vampiric, flaming, frost and shocking
+    """fight.c one_hit (589-667): the vampiric, flaming, frost and shocking
     blocks each sit beside the poison block, not inside it. A flaming sword
     that is not also poisoned still burns."""
     room = _room(FIGHT_ROOM)
@@ -250,7 +250,7 @@ def test_one_hit_weapon_flags_fire_without_poison(monkeypatch, discord, booted_w
 
 
 def test_one_hit_skill_dt_unarmed_uses_own_dam_type(monkeypatch, discord, booted_world):
-    """fight.c one_hit (426-432): for dt < TYPE_HIT (a skill such as
+    """fight.c one_hit (426-435): for dt < TYPE_HIT (a skill such as
     backstab) with no weapon, dam_type is attack_table[ch->dam_type].damage,
     not DAM_BASH."""
     room = _room(FIGHT_ROOM)
@@ -276,7 +276,7 @@ def test_one_hit_skill_dt_unarmed_uses_own_dam_type(monkeypatch, discord, booted
 
 
 def test_death_cry_does_not_move_the_dying_char(monkeypatch, discord, booted_world):
-    """fight.c death_cry (1640-1652): stock only sets ch->in_room to each
+    """fight.c death_cry (1640-1653): stock only sets ch->in_room to each
     neighbour room for the act() and sets it back. It never calls
     char_to_room, so a plague carrier does not spread plague to the
     neighbours (char_to_room's plague spread), and the dying character
@@ -328,7 +328,7 @@ def test_disarm_unarmed_victim_is_silent(discord, booted_world):
 
 
 def test_do_disarm_armed_npc_without_off_disarm(monkeypatch, discord, booted_world):
-    """fight.c do_disarm (2988-2994): the refusal is
+    """fight.c do_disarm (2989-2994): the refusal is
     `get_eq_char(ch,WEAR_WIELD) == NULL && (hth == 0 || (IS_NPC(ch) &&
     !OFF_DISARM))`. An ARMED mob without OFF_DISARM (mob_hit sends warriors
     and thieves here) still gets to try."""
@@ -356,7 +356,7 @@ def test_do_disarm_armed_npc_without_off_disarm(monkeypatch, discord, booted_wor
 
 
 def test_group_gain_zaps_worn_gear_in_carrying_order(monkeypatch, discord, booted_world):
-    """fight.c group_gain (1750-1765): the zap loop walks ch->carrying
+    """fight.c group_gain (1756-1771): the zap loop walks ch->carrying
     (newest first) and skips unworn objects. Two zapped items go out in
     carrying order, not in wear-slot order."""
     room = _room(FIGHT_ROOM)
