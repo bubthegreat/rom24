@@ -102,7 +102,7 @@ def test_channel_refusal_spells_priviliges_as_stock(discord, booted_world, comma
 
 @pytest.mark.parametrize("why", ["linkdead", "afk"])
 def test_tell_to_an_absent_player_buffers_a_capitalized_line(discord, booted_world, why):
-    """act_comm.c do_tell (850-856, 878-884): the buffered line is
+    """act_comm.c do_tell (857-858, 886-887): the buffered line is
     sprintf("%s tells you '%s'", PERS(ch, victim), ...) and then
     buf[0] = UPPER(buf[0]). A victim who cannot see the teller gets
     "Someone tells you ...", with a capital S."""
@@ -122,7 +122,7 @@ def test_tell_to_an_absent_player_buffers_a_capitalized_line(discord, booted_wor
 
 
 def test_reply_answers_the_last_teller(discord, booted_world):
-    """act_comm.c do_reply (912-916, 964-966): victim = ch->reply, the last
+    """act_comm.c do_reply (912, 964-966): victim = ch->reply, the last
     character who told ch something. The port set victim = ch, so a reply
     went to the replier."""
     first = make_pc(name="Replyfirst", room_vnum=ROOM)
@@ -141,7 +141,7 @@ def test_reply_answers_the_last_teller(discord, booted_world):
 
 
 def test_reply_to_an_afk_player_buffers_a_capitalized_line(discord, booted_world):
-    """act_comm.c do_reply (946-953): the AFK buffer line also gets
+    """act_comm.c do_reply (958-959): the AFK buffer line also gets
     buf[0] = UPPER(buf[0])."""
     first = make_pc(name="Replyafkone", room_vnum=ROOM)
     second = make_pc(name="Replyafktwo", room_vnum=ROOM)
@@ -217,7 +217,7 @@ def test_a_pfile_holding_an_inlined_reply_loads_without_it(discord, booted_world
 
 
 def test_pmote_keeps_its_match_count_from_one_listener_to_the_next(discord, booted_world):
-    """act_comm.c do_pmote (1032, 1063-1099): `matches` is declared once for
+    """act_comm.c do_pmote (1032, 1048-1105): `matches` is declared once for
     the whole command and never reset per listener. The first listener here
     (the newest, Pmbob) ends the text on a full match, so the next listener
     (Pmal) starts with matches 5, never reaches strlen("Pmal"), and sees the
@@ -307,7 +307,7 @@ def test_save_writes_the_pfile_even_right_after_a_save(discord, booted_world):
 
 
 def test_order_compares_the_raw_trust_fields(discord, booted_world):
-    """act_comm.c do_order (1662-1663): IS_IMMORTAL(victim) &&
+    """act_comm.c do_order (1660-1661): IS_IMMORTAL(victim) &&
     victim->trust >= ch->trust, the raw trust fields, not get_trust. Two
     players with trust 0 (the usual case) compare equal, so a charmed
     immortal is never ordered."""
@@ -327,7 +327,7 @@ def test_order_compares_the_raw_trust_fields(discord, booted_world):
 
 
 def test_die_follower_stops_the_newest_follower_first(discord, booted_world):
-    """act_comm.c die_follower (1597-1603) walks char_list, newest first
+    """act_comm.c die_follower (1596-1602) walks char_list, newest first
     (create_mobile and nanny put each new character at its head). The
     leader sees the newest follower stop first."""
     leader = make_pc(name="Dieleader", room_vnum=ROOM)
@@ -346,7 +346,7 @@ def test_die_follower_stops_the_newest_follower_first(discord, booted_world):
 
 
 def test_group_refuses_a_follower_with_stock_text(discord, booted_world):
-    """act_comm.c do_group (1741): "But you are following someone else!"."""
+    """act_comm.c do_group (1740): "But you are following someone else!"."""
     leader = make_pc(name="Grpleader", room_vnum=ROOM)
     follower = make_pc(name="Grpfollower", room_vnum=ROOM)
     try:
@@ -416,7 +416,7 @@ def test_split_reads_its_amounts_with_atoi(discord, booted_world, line, expected
 
 
 def test_a_moving_mob_is_seen_leaving_and_arriving(discord, booted_world):
-    """act_move.c move_char (191-200): "$n leaves $T." and "$n has
+    """act_move.c move_char (192-200): "$n leaves $T." and "$n has
     arrived." for every character without AFF_SNEAK and below invis level
     LEVEL_HERO, mobs included. The port showed them only for players."""
     here = make_pc(name="Watchhere", room_vnum=TEMPLE)
@@ -438,7 +438,7 @@ def test_a_moving_mob_is_seen_leaving_and_arriving(discord, booted_world):
 
 
 def test_find_door_finds_a_door_down(discord, booted_world):
-    """act_move.c find_door (306-313): the keyword loop runs door 0..5. The
+    """act_move.c find_door (300-307): the keyword loop runs door 0..5. The
     port's range(0, 5) never reached door 5, so the store room's trapdoor
     (6526, down) could not be opened by name."""
     pc = make_pc(name="Trapdoorer", room_vnum=STORE_ROOM)
@@ -455,7 +455,7 @@ def test_find_door_finds_a_door_down(discord, booted_world):
 
 @pytest.mark.parametrize("word,found", [("rate", False), ("gra", True), ("grate", True)])
 def test_find_door_matches_a_keyword_by_word_prefix(discord, booted_world, word, found):
-    """act_move.c find_door (310): is_name(arg, pexit->keyword), a prefix
+    """act_move.c find_door (305): is_name(arg, pexit->keyword), a prefix
     of a keyword word. The port tested `arg in keyword`, a substring, so
     "rate" opened the grate."""
     pc = make_pc(name="Grater" + word, room_vnum=ELM)
@@ -470,7 +470,7 @@ def test_find_door_matches_a_keyword_by_word_prefix(discord, booted_world, word,
 
 
 def test_close_reports_a_missing_door_once(discord, booted_world):
-    """act_move.c do_close (467): find_door runs once. The port called it
+    """act_move.c do_close (476): find_door runs once. The port called it
     twice, so "I see no nosuchthing here." printed twice."""
     pc = make_pc(name="Closeonce", room_vnum=ROOM)
     try:
@@ -482,7 +482,7 @@ def test_close_reports_a_missing_door_once(discord, booted_world):
 
 @pytest.mark.parametrize("command", ["open", "close"])
 def test_open_and_close_a_door_that_leads_nowhere(discord, booted_world, command):
-    """act_move.c do_open (408-411) and do_close (493-496): the other side
+    """act_move.c do_open (406-415) and do_close (492-501): the other side
     is touched only when pexit->u1.to_room is not NULL. The port indexed
     instance.rooms with it first, a KeyError for a door to nowhere."""
     pc = make_pc(name="Nowhere" + command, room_vnum=HQ)
@@ -517,7 +517,7 @@ def test_open_and_close_a_door_that_leads_nowhere(discord, booted_world, command
 def test_a_keyless_door_cannot_be_locked_unlocked_or_picked(
     monkeypatch, discord, booted_world, command, expected
 ):
-    """act_move.c do_lock (606), do_unlock (714), do_pick (838): an exit
+    """act_move.c do_lock (607), do_unlock (715), do_pick (844): an exit
     whose key is below 0 (the area file's -1) can't be locked. The port's
     Exit turned every key <= 0 into None, and `None < 0` raised TypeError."""
     monkeypatch.setattr(game_utils, "number_range", lambda lo, hi: lo)
@@ -534,7 +534,7 @@ def test_a_keyless_door_cannot_be_locked_unlocked_or_picked(
 
 @pytest.mark.parametrize("command", ["lock", "unlock"])
 def test_a_door_with_key_zero_wants_its_key(discord, booted_world, command):
-    """act_move.c do_lock (606-609) and do_unlock (714-717): a key of 0 is
+    """act_move.c do_lock (607-610) and do_unlock (715-718): a key of 0 is
     not below 0, so stock goes on to has_key(ch, 0), and no object has vnum
     0: "You lack the key.". The chapel door (3414 north) has key 0 in its
     area file."""
@@ -551,7 +551,7 @@ def test_a_door_with_key_zero_wants_its_key(discord, booted_world, command):
 
 @pytest.mark.parametrize("command", ["lock", "unlock"])
 def test_a_keyed_door_without_its_key_says_so(discord, booted_world, command):
-    """act_move.c do_lock (608) and do_unlock (716): has_key fails, so
+    """act_move.c do_lock (609-610) and do_unlock (717-718): has_key fails, so
     "You lack the key." (test gap from the audit hints)."""
     pc = make_pc(name="Nokey" + command, room_vnum=WEST_GATE)
     try:
@@ -582,8 +582,8 @@ def _pickproof_portal(room):
 
 @pytest.mark.parametrize("kind", ["container", "portal"])
 def test_pick_a_pickproof_object_fails(monkeypatch, discord, booted_world, kind):
-    """act_move.c do_pick: a PICKPROOF portal (792-796) or container
-    (813-814) gives "You failed." and stays locked (test gap)."""
+    """act_move.c do_pick: a PICKPROOF portal (798-802) or container
+    (824-825) gives "You failed." and stays locked (test gap)."""
     monkeypatch.setattr(game_utils, "number_range", lambda lo, hi: lo)
     room = _room(ROOM)
     pc = make_pc(name="Pickproof" + kind[:4], room_vnum=ROOM, level=30)
@@ -601,7 +601,7 @@ def test_pick_a_pickproof_object_fails(monkeypatch, discord, booted_world, kind)
 
 @pytest.mark.parametrize("immortal", [False, True])
 def test_pick_a_pickproof_door(monkeypatch, discord, booted_world, immortal):
-    """act_move.c do_pick (842-843): a PICKPROOF door fails for a mortal and
+    """act_move.c do_pick (848-849): a PICKPROOF door fails for a mortal and
     opens its lock for an immortal (test gap)."""
     monkeypatch.setattr(game_utils, "number_range", lambda lo, hi: lo)
     pc = make_pc(name="Pickdoor%d" % immortal, room_vnum=HQ, level=55 if immortal else 30)
@@ -655,7 +655,7 @@ def test_pick_rolls_once_and_a_failed_roll_leaves_the_lock(monkeypatch, discord,
 
 
 def test_train_lists_what_can_be_trained_with_a_period(discord, booted_world):
-    """act_move.c do_train (1542-1557): "You can train: ... hp mana" then
+    """act_move.c do_train (1554-1571): "You can train: ... hp mana" then
     strcat(buf, ".\\n\\r"). The port sent no period and no newline."""
     pc = make_pc(name="Trainlist", room_vnum=ROOM)
     trainer = spawn_mob(CITYGUARD, _room(ROOM))
@@ -682,10 +682,10 @@ def _portal(room, value3, flags=0):
 
 
 def test_enter_a_portal_goes_to_the_room_vnum_in_value3(discord, booted_world):
-    """act_enter.c do_enter (115-116): location = get_room_index(value[3]),
+    """act_enter.c do_enter (111): location = get_room_index(value[3]),
     a room vnum. The port read value[3] as a room instance id. The walk
     line is "You walk through $p and find yourself somewhere else..."
-    (126-127); the port had "else:...". """
+    (134-135); the port had "else:...". """
     pc = make_pc(name="Enterer", room_vnum=ROOM)
     portal = _portal(_room(ROOM), SQUARE)
     try:
@@ -700,7 +700,7 @@ def test_enter_a_portal_goes_to_the_room_vnum_in_value3(discord, booted_world):
 
 
 def test_enter_a_portal_to_no_room(discord, booted_world):
-    """act_enter.c do_enter (115-123): get_room_index(0) is NULL, so "$p
+    """act_enter.c do_enter (111-120): get_room_index(0) is NULL, so "$p
     doesn't seem to go anywhere.". The port raised KeyError."""
     pc = make_pc(name="Enternowhere", room_vnum=ROOM)
     portal = _portal(_room(ROOM), 0)
@@ -714,7 +714,7 @@ def test_enter_a_portal_to_no_room(discord, booted_world):
 
 
 def test_enter_a_go_with_portal_takes_it_along(discord, booted_world):
-    """act_enter.c do_enter (134-138): GATE_GOWITH moves the portal to the
+    """act_enter.c do_enter (140-144): GATE_GOWITH moves the portal to the
     new room (obj_from_room, obj_to_room). The port called portal.get()
     and portal.put(location), which raised."""
     pc = make_pc(name="Entergowith", room_vnum=ROOM)
@@ -730,7 +730,7 @@ def test_enter_a_go_with_portal_takes_it_along(discord, booted_world):
 
 
 def test_enter_the_last_charge_fades_for_the_room_left_behind(discord, booted_world):
-    """act_enter.c do_enter (184-195): when the last charge is used, ch sees
+    """act_enter.c do_enter (195-207): when the last charge is used, ch sees
     the fade, and the room left behind sees it through
     act(..., old_room->people, ..., TO_CHAR) and TO_ROOM. The port passed
     the people list itself to act()."""
