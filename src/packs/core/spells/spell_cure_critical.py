@@ -27,6 +27,6 @@ def spell_cure_critical(ctx):
     heal = game_utils.dice(3, 8) + level - 6
     victim.hit = min(victim.hit + heal, victim.max_hit)
     fight.update_pos(victim)
-    victim.send("You feel better! \n")
+    victim.send("You feel better!\n")
     if ch != victim:
         ch.send("Ok.\n")

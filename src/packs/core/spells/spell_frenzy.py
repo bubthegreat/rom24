@@ -75,7 +75,7 @@ def spell_frenzy(ctx):
     af.location = merc.APPLY_AC
     victim.affect_add(af)
 
-    victim.send("You are filled with holy wrath! \n")
+    victim.send("You are filled with holy wrath!\n")
     handler_game.act(
-        "$n gets a wild look in $s eyes! ", victim, None, None, merc.TO_ROOM
+        "$n gets a wild look in $s eyes!", victim, None, None, merc.TO_ROOM
     )

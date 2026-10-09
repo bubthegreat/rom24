@@ -28,7 +28,7 @@ def spell_holy_word(ctx):
     victim = ctx.target
     target = ctx.target_type
     # RT really nasty high-level attack spell */
-    handler_game.act("$n utters a word of divine power! ", ch, None, None, merc.TO_ROOM)
+    handler_game.act("$n utters a word of divine power!", ch, None, None, merc.TO_ROOM)
     ch.send("You utter a word of divine power.\n")
 
     for vch_id in ch.in_room.people:
@@ -55,7 +55,7 @@ def spell_holy_word(ctx):
                 const.skill_table["curse"].spell_fun(
                     "curse", level, ch, vch, merc.TARGET_CHAR
                 )
-                vch.send("You are struck down! \n")
+                vch.send("You are struck down!\n")
                 dam = game_utils.dice(level, 6)
                 fight.damage(ch, vch, dam, sn, merc.DAM_ENERGY, True)
         elif state_checks.IS_NEUTRAL(ch):
@@ -63,7 +63,7 @@ def spell_holy_word(ctx):
                 const.skill_table["curse"].spell_fun(
                     "curse", game_utils.c_div(level, 2), ch, vch, merc.TARGET_CHAR
                 )
-                vch.send("You are struck down! \n")
+                vch.send("You are struck down!\n")
                 dam = game_utils.dice(level, 4)
                 fight.damage(ch, vch, dam, sn, merc.DAM_ENERGY, True)
     ch.send("You feel drained.\n")

@@ -43,7 +43,7 @@ def spell_chain_lightning(ctx):
         merc.TO_CHAR,
     )
     handler_game.act(
-        "A lightning bolt leaps from $n's hand and hits you! ",
+        "A lightning bolt leaps from $n's hand and hits you!",
         ch,
         None,
         victim,
@@ -71,10 +71,10 @@ def spell_chain_lightning(ctx):
                 found = True
                 last_vict = tmp_vict
                 handler_game.act(
-                    "The bolt arcs to $n! ", tmp_vict, None, None, merc.TO_ROOM
+                    "The bolt arcs to $n!", tmp_vict, None, None, merc.TO_ROOM
                 )
                 handler_game.act(
-                    "The bolt hits you! ", tmp_vict, None, None, merc.TO_CHAR
+                    "The bolt hits you!", tmp_vict, None, None, merc.TO_CHAR
                 )
                 dam = game_utils.dice(level, 6)
                 if handler_magic.saves_spell(level, tmp_vict, merc.DAM_LIGHTNING):
@@ -101,9 +101,9 @@ def spell_chain_lightning(ctx):
 
             last_vict = ch
             handler_game.act(
-                "The bolt arcs to $n...whoops! ", ch, None, None, merc.TO_ROOM
+                "The bolt arcs to $n...whoops!", ch, None, None, merc.TO_ROOM
             )
-            ch.send("You are struck by your own lightning! \n")
+            ch.send("You are struck by your own lightning!\n")
             dam = game_utils.dice(level, 6)
             if handler_magic.saves_spell(level, ch, merc.DAM_LIGHTNING):
                 dam = game_utils.c_div(dam, 3)

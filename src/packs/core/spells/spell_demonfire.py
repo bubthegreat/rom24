@@ -29,26 +29,26 @@ def spell_demonfire(ctx):
     # RT replacement demonfire spell */
     if not ch.is_npc() and not ch.is_evil():
         victim = ch
-        ch.send("The demons turn upon you! \n")
+        ch.send("The demons turn upon you!\n")
 
     ch.alignment = max(-1000, ch.alignment - 50)
 
     if victim != ch:
         handler_game.act(
-            "$n calls forth the demons of Hell upon $N! ",
+            "$n calls forth the demons of Hell upon $N!",
             ch,
             None,
             victim,
             merc.TO_ROOM,
         )
         handler_game.act(
-            "$n has assailed you with the demons of Hell! ",
+            "$n has assailed you with the demons of Hell!",
             ch,
             None,
             victim,
             merc.TO_VICT,
         )
-        ch.send("You conjure forth the demons of hell! \n")
+        ch.send("You conjure forth the demons of hell!\n")
     dam = game_utils.dice(level, 10)
     if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
         dam = game_utils.c_div(dam, 2)

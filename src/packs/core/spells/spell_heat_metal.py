@@ -57,7 +57,7 @@ def spell_heat_metal(ctx):
                             and victim.unequip(item.equipped_to, True)
                         ):
                             handler_game.act(
-                                "$n yelps and throws $p to the ground! ",
+                                "$n yelps and throws $p to the ground!",
                                 victim,
                                 item,
                                 None,
@@ -76,7 +76,7 @@ def spell_heat_metal(ctx):
                             fail = False
                         else:  # stuck on the body!  ouch!  */
                             handler_game.act(
-                                "Your skin is seared by $p! ",
+                                "Your skin is seared by $p!",
                                 victim,
                                 item,
                                 None,
@@ -87,7 +87,7 @@ def spell_heat_metal(ctx):
                     else:  # drop it if we can */
                         if victim.can_drop_item(item):
                             handler_game.act(
-                                "$n yelps and throws $p to the ground! ",
+                                "$n yelps and throws $p to the ground!",
                                 victim,
                                 item,
                                 None,
@@ -106,7 +106,7 @@ def spell_heat_metal(ctx):
                             fail = False
                         else:  # can! drop */
                             handler_game.act(
-                                "Your skin is seared by $p! ",
+                                "Your skin is seared by $p!",
                                 victim,
                                 item,
                                 None,
@@ -129,20 +129,20 @@ def spell_heat_metal(ctx):
                                 merc.TO_ROOM,
                             )
                             victim.send(
-                                "You throw your red-hot weapon to the ground! \n"
+                                "You throw your red-hot weapon to the ground!\n"
                             )
                             dam += 1
                             victim.get(item)
                             victim.in_room.put(item)
                             fail = False
                         else:  # YOWCH!  */
-                            victim.send("Your weapon sears your flesh! \n")
+                            victim.send("Your weapon sears your flesh!\n")
                             dam += game_utils.number_range(1, item.level)
                             fail = False
                     else:  # drop it if we can */
                         if victim.can_drop_item(item):
                             handler_game.act(
-                                "$n throws a burning hot $p to the ground! ",
+                                "$n throws a burning hot $p to the ground!",
                                 victim,
                                 item,
                                 None,
@@ -161,7 +161,7 @@ def spell_heat_metal(ctx):
                             fail = False
                         else:  # can! drop */
                             handler_game.act(
-                                "Your skin is seared by $p! ",
+                                "Your skin is seared by $p!",
                                 victim,
                                 item,
                                 None,

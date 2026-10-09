@@ -26,7 +26,7 @@ def spell_giant_strength(ctx):
     target = ctx.target_type
     if state_checks.is_affected(victim, sn):
         if victim == ch:
-            ch.send("You are already as strong as you can get! \n")
+            ch.send("You are already as strong as you can get!\n")
         else:
             handler_game.act(
                 "$N can't get any stronger.", ch, None, victim, merc.TO_CHAR
@@ -41,7 +41,7 @@ def spell_giant_strength(ctx):
     af.modifier = 1 + (level >= 18) + (level >= 25) + (level >= 32)
     af.bitvector = 0
     victim.affect_add(af)
-    victim.send("Your muscles surge with heightened power! \n")
+    victim.send("Your muscles surge with heightened power!\n")
     handler_game.act(
         "$n's muscles surge with heightened power.", victim, None, None, merc.TO_ROOM
     )

@@ -27,6 +27,6 @@ def spell_cure_serious(ctx):
     heal = game_utils.dice(2, 8) + game_utils.c_div(level, 2)
     victim.hit = min(victim.hit + heal, victim.max_hit)
     fight.update_pos(victim)
-    victim.send("You feel better! \n")
+    victim.send("You feel better!\n")
     if ch != victim:
         ch.send("Ok.\n")

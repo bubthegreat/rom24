@@ -43,6 +43,6 @@ def spell_energy_drain(ctx):
         dam = game_utils.dice(1, level)
         ch.hit += dam
 
-    victim.send("You feel your life slipping away! \n")
-    ch.send("Wow....what a rush! \n")
+    victim.send("You feel your life slipping away!\n")
+    ch.send("Wow....what a rush!\n")
     fight.damage(ch, victim, dam, sn, merc.DAM_NEGATIVE, True)

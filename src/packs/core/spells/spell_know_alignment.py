@@ -38,7 +38,7 @@ def spell_know_alignment(ctx):
     elif ap > -700:
         msg = "$N is a black-hearted murderer."
     else:
-        msg = "$N is the embodiment of pure evil! ."
+        msg = "$N is the embodiment of pure evil!."
 
     handler_game.act(msg, ch, None, victim, merc.TO_CHAR)
     return

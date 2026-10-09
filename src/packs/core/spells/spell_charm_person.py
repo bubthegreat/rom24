@@ -32,7 +32,7 @@ def spell_charm_person(ctx):
         return
 
     if victim == ch:
-        ch.send("You like yourself even better! \n")
+        ch.send("You like yourself even better!\n")
         return
 
     if (

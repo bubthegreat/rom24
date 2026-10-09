@@ -677,3 +677,329 @@ def test_identify_type_lines(discord, booted_world, item_type, value, expected):
         assert discord.drain() == []
     finally:
         _gone(item, pc)
+
+
+# --- message text ------------------------------------------------------------
+# Each case drives one spell and checks its stock lines exactly. The port's
+# copies carried a stray space before the newline ("You are blinded! "), a
+# missing period, or a respelled word ("existence" for stock "existance").
+
+
+def _pc(name, **kw):
+    pc = _caster(name, **kw)
+    pc.hit = pc.max_hit = 30000
+    return pc
+
+
+def _out(*pcs):
+    return ["".join(pc.captured) for pc in pcs]
+
+
+def _clear(*pcs):
+    for pc in pcs:
+        pc.captured.clear()
+
+
+def _msg_blindness(monkeypatch):
+    c, v = _pc("Mcaster"), _pc("Mvictim")
+    _clear(c, v)
+    _cast("blindness", 20, c, v)
+    return [c, v], {v: ["You are blinded!\n"]}
+
+
+def _msg_call_lightning(monkeypatch):
+    _outdoor_rain(monkeypatch, _room(ROOM))
+    c, o = _pc("Mcaster"), _pc("Mobserver")
+    _clear(c, o)
+    _cast("call lightning", 20, c, None, merc.TARGET_NONE)
+    return [c, o], {
+        c: ["Mota's lightning strikes your foes!\n"],
+        o: ["Mcaster calls Mota's lightning to strike its foes!\n"],
+    }
+
+
+def _msg_chain_lightning_npc(monkeypatch):
+    room = _room(ROOM)
+    m = _plain_mob(room, level=12)
+    m.name = "zzzapper"
+    v, p = _pc("Mvictim"), _pc("Mbystander")
+    # After the first strike the mob fights v; it may only arc to v's group.
+    p.leader = v.instance_id
+    _clear(v, p)
+    _cast("chain lightning", 12, m, v)
+    return [m, v, p], {
+        v: ["A lightning bolt leaps from the cityguard's hand and hits you!\n",
+            "The bolt arcs to Mbystander!\n"],
+        p: ["The bolt hits you!\n"],
+    }
+
+
+def _msg_chain_lightning_self(monkeypatch):
+    c, v, o = _pc("Mcaster"), _pc("Mvictim"), _pc("Mobserver")
+    _clear(c, v, o)
+    _cast("chain lightning", 10, c, v)
+    return [c, v, o], {
+        v: ["A lightning bolt leaps from Mcaster's hand and hits you!\n"],
+        o: ["The bolt arcs to Mcaster...whoops!\n"],
+        c: ["You are struck by your own lightning!\n"],
+    }
+
+
+def _msg_charm_person(monkeypatch):
+    c = _pc("Mcaster")
+    _clear(c)
+    _cast("charm person", 20, c, c)
+    return [c], {c: ["You like yourself even better!\n"]}
+
+
+def _msg_cure(spell):
+    def run_case(monkeypatch):
+        c = _pc("Mcaster")
+        _clear(c)
+        _cast(spell, 20, c, c)
+        return [c], {c: ["You feel better!\n"]}
+
+    return run_case
+
+
+def _msg_demonfire_good(monkeypatch):
+    c = _pc("Mcaster")
+    c.alignment = 1000
+    _clear(c)
+    _cast("demonfire", 20, c, c)
+    return [c], {c: ["The demons turn upon you!\n"]}
+
+
+def _msg_demonfire_evil(monkeypatch):
+    c, v, o = _pc("Mcaster"), _pc("Mvictim"), _pc("Mobserver")
+    c.alignment = -1000
+    _clear(c, v, o)
+    _cast("demonfire", 20, c, v)
+    return [c, v, o], {
+        c: ["You conjure forth the demons of hell!\n"],
+        v: ["Mcaster has assailed you with the demons of Hell!\n"],
+        o: ["Mcaster calls forth the demons of Hell upon Mvictim!\n"],
+    }
+
+
+def _msg_earthquake(monkeypatch):
+    c = _pc("Mcaster")
+    _clear(c)
+    _cast("earthquake", 20, c, None, merc.TARGET_NONE)
+    return [c], {c: ["The earth trembles beneath your feet!\n"]}
+
+
+def _enchant_case(spell, vnum, level, result, expected_char, expected_room):
+    def run_case(monkeypatch):
+        c, o = _pc("Mcaster"), _pc("Mobserver")
+        item = spawn_item(vnum, c)
+        item.enchanted = True
+        item.affected[:] = []
+        item.flags.bless = item.flags.glow = False
+        _pin_percent(monkeypatch, result)
+        _clear(c, o)
+        _cast(spell, level, c, item, merc.TARGET_ITEM)
+        return [c, o, item], {c: [expected_char], o: [expected_room]}
+
+    return run_case
+
+
+def _msg_energy_drain(monkeypatch):
+    c, v = _pc("Mcaster"), _pc("Mvictim")
+    _clear(c, v)
+    _cast("energy drain", 20, c, v)
+    return [c, v], {v: ["You feel your life slipping away!\n"], c: ["Wow....what a rush!\n"]}
+
+
+def _msg_faerie_fog(monkeypatch):
+    c, h, o = _pc("Mcaster"), _pc("Mhider"), _pc("Mobserver")
+    h.affected_by.set_bit(merc.AFF_HIDE)
+    _clear(c, h, o)
+    _cast("faerie fog", 20, c, None, merc.TARGET_NONE)
+    return [c, h, o], {h: ["You are revealed!\n"], o: ["Mhider is revealed!\n"]}
+
+
+def _msg_frenzy(monkeypatch):
+    c, o = _pc("Mcaster"), _pc("Mobserver")
+    _clear(c, o)
+    _cast("frenzy", 20, c, c)
+    return [c, o], {
+        c: ["You are filled with holy wrath!\n"],
+        o: ["Mcaster gets a wild look in its eyes!\n"],
+    }
+
+
+def _msg_giant_strength(monkeypatch):
+    c = _pc("Mcaster")
+    _clear(c)
+    _cast("giant strength", 20, c, c)
+    _cast("giant strength", 20, c, c)
+    return [c], {c: ["Your muscles surge with heightened power!\n",
+                     "You are already as strong as you can get!\n"]}
+
+
+def _msg_haste(monkeypatch):
+    c = _pc("Mcaster")
+    _clear(c)
+    _cast("haste", 20, c, c)
+    _cast("haste", 20, c, c)
+    return [c], {c: ["You can't move any faster!\n"]}
+
+
+def _msg_heat_metal(monkeypatch):
+    # Every number_range returns its top: each item passes the level roll,
+    # and worn armor always comes off (weight/10 < 2 * dex).
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: max(a, b))
+    c, v, o = _pc("Mcaster", level=50), _pc("Mvictim"), _pc("Mobserver")
+    loose_sword = spawn_item(SWORD, v)
+    worn_vest = spawn_item(VEST, v)
+    stuck_vest = spawn_item(VEST, v)
+    worn_sword = spawn_item(SWORD, v)
+    for item in (loose_sword, worn_vest, stuck_vest, worn_sword):
+        item.level = 1
+        item.flags.non_metal = item.flags.burn_proof = False
+        item.flags.no_drop = item.flags.no_remove = False
+        item.weapon_attributes = set()
+    stuck_vest.flags.no_drop = True
+    v.raw_equip(worn_vest, "body")
+    v.raw_equip(worn_sword, "main_hand")
+    _clear(c, v, o)
+    _cast("heat metal", 50, c, v)
+    return [c, v, o, loose_sword, worn_vest, stuck_vest, worn_sword], {
+        v: ["You throw your red-hot weapon to the ground!\n",
+            "Your skin is seared by a sub issue vest!\n"],
+        o: ["Mvictim yelps and throws a sub issue vest to the ground!\n",
+            "Mvictim throws a burning hot a sub issue sword to the ground!\n"],
+    }
+
+
+def _msg_heat_metal_stuck_weapon(monkeypatch):
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: max(a, b))
+    c, v = _pc("Mcaster", level=50), _pc("Mvictim")
+    sword = spawn_item(SWORD, v)
+    sword.level = 1
+    sword.flags.non_metal = sword.flags.burn_proof = False
+    sword.weapon_attributes = set()
+    sword.flags.no_remove = True
+    v.raw_equip(sword, "main_hand")
+    _clear(c, v)
+    _cast("heat metal", 50, c, v)
+    return [c, v, sword], {v: ["Your weapon sears your flesh!\n"]}
+
+
+def _msg_holy_word(monkeypatch):
+    room = _room(ROOM)
+    m = _plain_mob(room, level=20)
+    m.alignment = -1000
+    v, o = _pc("Mvictim"), _pc("Mobserver")
+    v.alignment = 1000
+    o.alignment = -1000
+    _clear(v, o)
+    _cast("holy word", 20, m, None, merc.TARGET_NONE)
+    return [m, v, o], {
+        o: ["The cityguard utters a word of divine power!\n"],
+        v: ["You are struck down!\n"],
+    }
+
+
+def _msg_know_alignment(monkeypatch):
+    c, v = _pc("Mcaster"), _pc("Mvictim")
+    v.alignment = -1000
+    _clear(c)
+    _cast("know alignment", 20, c, v)
+    return [c, v], {c: ["Mvictim is the embodiment of pure evil!.\n"]}
+
+
+MESSAGE_CASES = {
+    "blindness": _msg_blindness,
+    "call lightning": _msg_call_lightning,
+    "chain lightning npc caster": _msg_chain_lightning_npc,
+    "chain lightning self hit": _msg_chain_lightning_self,
+    "charm person": _msg_charm_person,
+    "cure light": _msg_cure("cure light"),
+    "cure serious": _msg_cure("cure serious"),
+    "cure critical": _msg_cure("cure critical"),
+    "demonfire good caster": _msg_demonfire_good,
+    "demonfire evil caster": _msg_demonfire_evil,
+    "earthquake": _msg_earthquake,
+    "enchant armor destroyed": _enchant_case(
+        "enchant armor", VEST, 1, 1,
+        "A sub issue vest flares blindingly... and evaporates!\n",
+        "A sub issue vest flares blindingly... and evaporates!\n"),
+    "enchant armor exceptional": _enchant_case(
+        "enchant armor", VEST, 1, 100,
+        "A sub issue vest glows a brillant gold!\n",
+        "A sub issue vest glows a brillant gold!\n"),
+    "enchant weapon destroyed": _enchant_case(
+        "enchant weapon", SWORD, 10, 1,
+        "A sub issue sword shivers violently and explodes!\n",
+        "A sub issue sword shivers violently and explodeds!\n"),
+    "enchant weapon exceptional": _enchant_case(
+        "enchant weapon", SWORD, 10, 100,
+        "A sub issue sword glows a brillant blue!\n",
+        "A sub issue sword glows a brillant blue!\n"),
+    "energy drain": _msg_energy_drain,
+    "faerie fog": _msg_faerie_fog,
+    "frenzy": _msg_frenzy,
+    "giant strength": _msg_giant_strength,
+    "haste": _msg_haste,
+    "heat metal": _msg_heat_metal,
+    "heat metal stuck weapon": _msg_heat_metal_stuck_weapon,
+    "holy word": _msg_holy_word,
+    "know alignment": _msg_know_alignment,
+}
+
+
+@pytest.mark.parametrize("case", list(MESSAGE_CASES))
+def test_spell_message_text_matches_stock(monkeypatch, discord, booted_world, case):
+    """Stock magic.c message text, line for line:
+    blindness 868; call lightning 925-927; chain lightning 1216, 1238-1239,
+    1263-1264; charm person 1322; cure light/serious/critical 1590, 1629,
+    1667; demonfire 1763, 1771-1774; earthquake 2193; enchant armor 2296-2297,
+    2353-2354; enchant weapon 2481-2482, 2538-2539; energy drain 2651-2652;
+    faerie fog 2767-2768; frenzy 2878-2879; giant strength 2940, 2954;
+    haste 2982; heat metal 3060, 3071, 3086, 3106-3107, 3114, 3122;
+    holy word 3184, 3204, 3215; know alignment 3552."""
+    _never_saves(monkeypatch)
+    things, expected = MESSAGE_CASES[case](monkeypatch)
+    try:
+        for pc, lines in expected.items():
+            out = "".join(pc.captured)
+            for line in lines:
+                assert line in out.splitlines(keepends=True), (case, pc.name, line, out)
+        assert discord.drain() == []
+    finally:
+        _gone(*things)
+
+
+DISPEL_CASES = [
+    ("blindness", "Mvictim is no longer blinded.\n"),
+    ("chill touch", "Mvictim looks warmer.\n"),
+    ("faerie fire", "Mvictim's outline fades.\n"),
+    ("fly", "Mvictim falls to the ground!\n"),
+    ("haste", "Mvictim is no longer moving so quickly.\n"),
+    ("invisibility", "Mvictim fades into existance.\n"),
+    ("mass invis", "Mvictim fades into existance.\n"),
+    ("shield", "The shield protecting Mvictim vanishes.\n"),
+]
+
+
+@pytest.mark.parametrize("dispel", ["cancellation", "dispel magic"])
+@pytest.mark.parametrize("spell, line", DISPEL_CASES)
+def test_dispel_room_messages_match_stock(monkeypatch, discord, booted_world, dispel, spell, line):
+    """magic.c spell_cancellation (1015-1179) and spell_dispel_magic
+    (2014-2185): the room line for each stripped spell. The port dropped the
+    period on several, put a space after "ground!", and wrote "existence"
+    where stock says "existance"."""
+    _never_saves(monkeypatch)
+    monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **k: False)
+    c, v, o = _pc("Mcaster"), _pc("Mvictim"), _pc("Mobserver")
+    v.affect_add(_affect(merc.TO_AFFECTS, merc.APPLY_NONE, 0, duration=10))
+    v.affected[-1].type = spell
+    try:
+        _clear(o)
+        _cast(dispel, 30, c, v)
+        assert line in "".join(o.captured).splitlines(keepends=True), "".join(o.captured)
+        assert discord.drain() == []
+    finally:
+        _gone(c, v, o)

@@ -33,7 +33,7 @@ def spell_haste(ctx):
         or (victim.is_npc() and state_checks.IS_SET(victim.off_flags, merc.OFF_FAST))
     ):
         if victim == ch:
-            ch.send("You can't move any faster! \n")
+            ch.send("You can't move any faster!\n")
         else:
             handler_game.act(
                 "$N is already moving as fast as $E can.",

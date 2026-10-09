@@ -38,5 +38,5 @@ def spell_blindness(ctx):
     af.duration = 1 + level
     af.bitvector = merc.AFF_BLIND
     victim.affect_add(af)
-    victim.send("You are blinded! \n")
+    victim.send("You are blinded!\n")
     handler_game.act("$n appears to be blinded.", victim, send_to=merc.TO_ROOM)

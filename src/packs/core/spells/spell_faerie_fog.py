@@ -46,5 +46,5 @@ def spell_faerie_fog(ctx):
         ich.affected_by.rem_bit(merc.AFF_HIDE)
         ich.affected_by.rem_bit(merc.AFF_INVISIBLE)
         ich.affected_by.rem_bit(merc.AFF_SNEAK)
-        handler_game.act("$n is revealed! ", ich, None, None, merc.TO_ROOM)
-        ich.send("You are revealed! \n")
+        handler_game.act("$n is revealed!", ich, None, None, merc.TO_ROOM)
+        ich.send("You are revealed!\n")
