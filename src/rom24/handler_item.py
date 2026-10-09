@@ -557,9 +557,14 @@ class Items(
                 top_dir, "%d-%s" % (area_number, self.in_area.name), "items"
             )
         else:
-            top_dir = os.path.join(
-                settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize()
-            )
+            # handler_pc.pfile_dir raises ValueError if the resolved path
+            # would land outside PLAYER_DIR (defense in depth -- see
+            # handler_pc.pfile_dir). Local import: handler_pc imports this
+            # module at module level, so a top-level import here would be
+            # circular.
+            from rom24 import handler_pc
+
+            top_dir = handler_pc.pfile_dir(player_name)
             number = self.instance_id
             if is_equipped and in_inventory:
                 raise ValueError(
@@ -610,9 +615,11 @@ class Items(
             return
 
         if player_name:
-            pathname = os.path.join(
-                settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize()
-            )
+            # See the save() method above: route through handler_pc.pfile_dir
+            # (defense in depth), local import to avoid a circular import.
+            from rom24 import handler_pc
+
+            pathname = handler_pc.pfile_dir(player_name)
             number = instance_id
         elif instance_id:
             pathname = settings.INSTANCE_DIR

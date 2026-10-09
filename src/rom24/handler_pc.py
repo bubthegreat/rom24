@@ -39,6 +39,8 @@ def pfile_dir(player_name):
     reached yet, but raise rather than hand back a path that resolves
     outside PLAYER_DIR, or that uses a path separator to land somewhere
     other than this character's own <initial>/<Name> folder."""
+    if not player_name:
+        raise ValueError("pfile path escapes PLAYER_DIR: %r" % player_name)
     if os.sep in player_name or (os.altsep and os.altsep in player_name):
         raise ValueError("pfile path escapes PLAYER_DIR: %r" % player_name)
     root = os.path.realpath(settings.PLAYER_DIR)
