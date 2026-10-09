@@ -20,11 +20,14 @@ def do_disarm(ctx):
     if chance == 0:
         ch.send("You don't know how to disarm opponents.\n")
         return
-    hth = ch.get_skill("hand to hand")
-    if (
-        not ch.get_eq("main_hand")
-        and hth == 0
-        or (ch.is_npc() and not ch.off_flags.is_set(merc.OFF_DISARM))
+    # Stock fight.c do_disarm: `get_eq_char(ch,WEAR_WIELD) == NULL &&
+    # ((hth = get_skill(ch,gsn_hand_to_hand)) == 0 || (IS_NPC(ch) &&
+    # !IS_SET(ch->off_flags,OFF_DISARM)))`. The OFF_DISARM test applies
+    # only to an unarmed NPC; an armed mob may always try.
+    if not ch.get_eq("main_hand"):
+        hth = ch.get_skill("hand to hand")
+    if not ch.get_eq("main_hand") and (
+        hth == 0 or (ch.is_npc() and not ch.off_flags.is_set(merc.OFF_DISARM))
     ):
         ch.send("You must wield a weapon to disarm.\n")
         return

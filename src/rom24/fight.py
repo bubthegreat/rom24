@@ -1241,14 +1241,16 @@ def death_cry(ch):
     else:
         msg = "You hear someone's death cry."
 
+    # Stock only sets ch->in_room to each neighbour for the act() and sets
+    # it back; it never calls char_from_room/char_to_room. So, as stock,
+    # point the environment and do not Room.get/put: those would spread a
+    # carrier's plague into every neighbour and move ch to its room's head.
     was_in_room = ch.in_room
-    was_in_room.get(ch)
     for pexit in was_in_room.exit:
         if pexit and pexit.to_room and pexit.to_room != was_in_room.instance_id:
-            instance.rooms[pexit.to_room].put(ch)
+            ch.environment = pexit.to_room
             handler_game.act(msg, ch, None, None, TO_ROOM)
-            instance.rooms[pexit.to_room].get(ch)
-    was_in_room.put(ch)
+    ch.environment = was_in_room.instance_id
     return
 
 
@@ -1584,9 +1586,10 @@ def dam_message(ch, victim, dam, dt, immune):
 # * Disarm a creature.
 # * Caller must check for successful attack.
 def disarm(ch, victim):
+    # Stock: `if ((obj = get_eq_char(victim, WEAR_WIELD)) == NULL) return;`
+    # - silently.
     item = victim.slots.main_hand
     if not item:
-        ch.send("I think you're taking disarm a little too literally")
         return
 
     if item.flags.no_remove:

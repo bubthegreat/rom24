@@ -243,7 +243,81 @@ def test_one_hit_skill_dt_unarmed_uses_own_dam_type(monkeypatch, discord, booted
 # --- death_cry -----------------------------------------------------------------
 
 
+def test_death_cry_does_not_move_the_dying_char(monkeypatch, discord, booted_world):
+    """fight.c death_cry (1640-1652): stock only sets ch->in_room to each
+    neighbour room for the act() and sets it back. It never calls
+    char_to_room, so a plague carrier does not spread plague to the
+    neighbours (char_to_room's plague spread), and the dying character
+    keeps its place in its room's people list."""
+    room = _room(FIGHT_ROOM)
+    down = instance.rooms[room.exit[merc.DIR_DOWN].to_room]
+    neighbour = make_pc(name="Auditcryneighbour", room_vnum=down.vnum, level=10)
+    mob = _plain_mob(room)
+    witness = make_pc(name="Auditcrywitness", room_vnum=FIGHT_ROOM, level=10)  # room head
+    af = handler_game.AFFECT_DATA()
+    af.where = merc.TO_AFFECTS
+    af.type = "plague"
+    af.level = 20
+    af.duration = 5
+    af.location = merc.APPLY_STR
+    af.modifier = -5
+    af.bitvector = merc.AFF_PLAGUE
+    mob.affect_add(af)
+    # number_bits(4) == 8: the plain death cry. Any number_bits(6) (plague
+    # spread) rolls 0, and every save fails.
+    monkeypatch.setattr(random, "getrandbits", lambda n: 8 if n == 4 else 0)
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
+    people_before = list(room.people)
+    try:
+        fight.death_cry(mob)
+        assert "You hear something's death cry." in "".join(neighbour.captured)
+        assert not neighbour.is_affected(merc.AFF_PLAGUE)
+        assert list(room.people) == people_before
+        assert discord.drain() == []
+    finally:
+        _gone(neighbour, mob, witness)
+
+
 # --- disarm / do_disarm ----------------------------------------------------------
+
+
+def test_disarm_unarmed_victim_is_silent(discord, booted_world):
+    """fight.c disarm (2091-2092): `if ((obj = get_eq_char(victim,
+    WEAR_WIELD)) == NULL) return;` - no message."""
+    ch = make_pc(name="Auditdisarmer", room_vnum=FIGHT_ROOM, level=20)
+    victim = make_pc(name="Auditdisarmee", room_vnum=FIGHT_ROOM, level=20)
+    ch.captured.clear()
+    try:
+        fight.disarm(ch, victim)
+        assert ch.captured == []
+        assert discord.drain() == []
+    finally:
+        _gone(ch, victim)
+
+
+def test_do_disarm_armed_npc_without_off_disarm(monkeypatch, discord, booted_world):
+    """fight.c do_disarm (2988-2994): the refusal is
+    `get_eq_char(ch,WEAR_WIELD) == NULL && (hth == 0 || (IS_NPC(ch) &&
+    !OFF_DISARM))`. An ARMED mob without OFF_DISARM (mob_hit sends warriors
+    and thieves here) still gets to try."""
+    room = _room(FIGHT_ROOM)
+    ch = _plain_mob(room, level=50)
+    ch.act.set_bit(merc.ACT_WARRIOR)
+    ch_sword = spawn_item(SWORD, ch)
+    ch.equip(ch_sword, to_loc="main_hand")
+    victim = make_pc(name="Auditdisarmvictim", room_vnum=FIGHT_ROOM, level=5)
+    v_sword = spawn_item(SWORD, victim)
+    victim.equip(v_sword, to_loc="main_hand")
+    _fight(ch, victim)
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    victim.captured.clear()
+    try:
+        ch.do_disarm("")
+        assert "DISARMS you" in "".join(victim.captured)
+        assert victim.equipped["main_hand"] is None
+        assert discord.drain() == []
+    finally:
+        _gone(ch, victim)
 
 
 # --- group_gain ----------------------------------------------------------------
