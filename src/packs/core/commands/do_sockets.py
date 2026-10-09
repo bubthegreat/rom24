@@ -46,13 +46,16 @@ def do_sockets(ctx):
     count = 0
     lines = []
     for d in merc.descriptor_list:
-        # Stock lists every real d->character (stock loads the pfile at
-        # CON_GET_NAME). The port's password, authenticator and
-        # break-connect prompts hold a nanny.CharDummy, only the login stub:
-        # not a real character, so it is skipped like a NULL one.
-        if isinstance(d.character, nanny.CharDummy):
-            continue
-        if d.character is not None and ch.can_see(d.character) and (
+        # Stock act_wiz.c do_sockets: d->character != NULL && can_see(ch,
+        # d->character) && name filter. Stock's d->character is always the
+        # fully loaded CHAR_DATA (load_char_obj runs at CON_GET_NAME), so
+        # can_see() always applies. The port loads the pfile only after the
+        # password; before then d.character is a nanny.CharDummy with a
+        # name but no visibility fields (no invis_level, no is_npc()). It
+        # still has a name at any connected state, so it is listed like any
+        # other character; only the can_see() test is skipped for it.
+        is_dummy = isinstance(d.character, nanny.CharDummy)
+        if d.character is not None and (is_dummy or ch.can_see(d.character)) and (
             not arg
             or game_utils.is_name(arg, d.character.name)
             or (d.original and game_utils.is_name(arg, d.original.name))

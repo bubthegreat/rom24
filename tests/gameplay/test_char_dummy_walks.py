@@ -9,7 +9,13 @@ login stub. It has no invis_level, no is_npc() and no affects.
 Stock act_wiz.c do_sockets and do_restore ("restore all") walk
 descriptor_list and work on every real d->character. The port crashed on
 the CharDummy (AttributeError) with any connection at the password prompt.
-Stock only lists or acts on real characters, so both skip it.
+
+Wave 3 task 3 item 2: stock do_sockets lists every descriptor with a
+character, by name, at any connected state -- that includes a CharDummy at
+the password prompt, since stock's d->character is always a real loaded
+CHAR_DATA there. Only the can_see() test is skipped for it (it has no
+visibility fields). do_restore ("restore all") is unrelated behavior
+(spec item 2 names only do_sockets), so it still skips the CharDummy.
 """
 from helpers import make_pc, run
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
@@ -31,7 +37,10 @@ def _at_the_password_prompt(d, name):
     return d
 
 
-def test_sockets_skips_a_connection_at_the_password_prompt(new_login, discord):
+def test_sockets_lists_a_connection_at_the_password_prompt_by_name(new_login, discord):
+    # act_wiz.c do_sockets lists every d->character with its name and
+    # [%3d %2d] connected state; stock never special-cases a password
+    # prompt because its d->character is already the loaded CHAR_DATA.
     d = new_login
     imm = make_pc(name="Cdsocketsimm", level=merc.MAX_LEVEL)
     imm.trust = merc.MAX_LEVEL
@@ -40,8 +49,9 @@ def test_sockets_skips_a_connection_at_the_password_prompt(new_login, discord):
 
         out = run(imm, "sockets")
 
-        assert "Cdwaiting" not in out
-        assert "No one by that name is connected." in out
+        assert "Cdwaiting" in out
+        assert "1 user" in out
+        assert "No one by that name is connected." not in out
         assert discord.drain() == []
     finally:
         comm.close_socket(d)
