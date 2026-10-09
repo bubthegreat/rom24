@@ -144,6 +144,18 @@ def _reset_ban_state():
 
 
 @pytest.fixture(autouse=True)
+def _reset_log_all(monkeypatch):
+    """``settings.LOGALL`` is stock's global fLogAll: "log all" flips it, and
+    interpret then logs (and wiznets) every command. Put it back after
+    every test, so a test that runs "log all" (the command smoke test
+    does) cannot leak it into the next."""
+    from rom24 import settings
+
+    monkeypatch.setattr(settings, "LOGALL", settings.LOGALL)
+    yield
+
+
+@pytest.fixture(autouse=True)
 def _isolate_reporting(monkeypatch):
     """No test may post to a real Discord webhook, even if the shell exports one,
     and no test inherits another test's circuit-breaker count."""

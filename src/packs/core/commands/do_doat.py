@@ -37,7 +37,11 @@ def do_at(ctx):
     # Handles 'at XXXX quit' case.
     for wch in instance.characters.values():
         if wch == ch:
-            location.get(ch)
+            # Stock act_wiz.c 902-911: char_from_room(ch) takes ch out of
+            # the room it is in now. The command may have moved it out of
+            # `location` ("at 3001 north"), or left it in no room.
+            if ch.in_room is not None:
+                ch.in_room.get(ch)
             original.put(ch)
             ch.on = on
             break

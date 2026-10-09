@@ -15,10 +15,12 @@ def do_mload(ctx):
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
-    if not arg or not arg.isdigit():
+    # Stock act_wiz.c 2470-2476: is_number allows a leading sign, and
+    # get_mob_index(atoi(arg)) finds no mob for a negative vnum.
+    if not arg or not game_utils.is_number(arg):
         ch.send("Syntax: load mob <vnum>.\n")
         return
-    vnum = int(arg)
+    vnum = game_utils.atoi(arg)
     if vnum not in instance.npc_templates:
         ch.send("No mob has that vnum.\n")
         return

@@ -440,8 +440,10 @@ def item_flags_from_bits(bits: int, out_data: Any, in_type="wear flags"):
 
 
 def find_location(ch, arg):
-    if arg.isdigit():
-        vnum = int(arg)
+    # Stock act_wiz.c find_location 761-776. is_number allows a leading
+    # sign, and atoi reads it: "+3001" is room 3001, "-1" is no room.
+    if is_number(arg):
+        vnum = atoi(arg)
         if vnum not in instance.room_templates.keys():
             return None
         else:
@@ -452,7 +454,13 @@ def find_location(ch, arg):
         return victim.in_room
     item = ch.get_item_world(arg)
     if item:
-        return item.in_room
+        # Stock obj->in_room: set only for an object lying in a room. A
+        # carried or contained object has none. The port's in_room walks up
+        # to the holder's room, so read the direct holder instead.
+        holder = item.environment
+        if holder is not None and holder.is_room:
+            return holder
+        return None
     return None
 
 

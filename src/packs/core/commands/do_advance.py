@@ -15,7 +15,9 @@ def do_advance(ctx):
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
 
-    if not arg1 or not arg2 or not arg2.isdigit():
+    # Stock act_wiz.c 2635: is_number(arg2) allows a leading sign; 2653
+    # reads it with atoi.
+    if not arg1 or not arg2 or not game_utils.is_number(arg2):
         ch.send("Syntax: advance <char> <level>.\n")
         return
     victim = ch.get_char_world(arg1)
@@ -25,7 +27,7 @@ def do_advance(ctx):
     if victim.is_npc():
         ch.send("Not on NPC's.\n")
         return
-    level = int(arg2)
+    level = game_utils.atoi(arg2)
     if level < 1 or level > merc.MAX_LEVEL:
         ch.send("Level must be 1 to %d.\n" % merc.MAX_LEVEL)
         return
@@ -63,7 +65,9 @@ def do_advance(ctx):
     victim.send("You are now level %d.\n" % victim.level)
     victim.exp = victim.exp_per_level(victim.points) * max(1, victim.level)
     victim.trust = 0
-    victim.save()
+    # Stock save_char_obj(victim) (2708) always writes; Pc.save skips a
+    # save within SAVE_LIMITER unless forced.
+    victim.save(force=True)
     return
 
 api.register("advance", do_advance, pos=merc.POS_DEAD, level=merc.ML, log=merc.LOG_ALWAYS, show=1)

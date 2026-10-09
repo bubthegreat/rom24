@@ -30,7 +30,8 @@ def do_invis(ctx):
             ch.send("You slowly vanish into thin air.\n")
     else:
         # do the level thing
-        level = int(arg) if arg.isdigit() else -1
+        # Stock act_wiz.c 4257: level = atoi(arg) ("5abc" is 5).
+        level = game_utils.atoi(arg)
         if level < 2 or level > ch.trust:
             ch.send("Invis level must be between 2 and your level.\n")
             return

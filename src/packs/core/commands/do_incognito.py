@@ -26,7 +26,8 @@ def do_incognito(ctx):
             ch.send("You cloak your presence.\n")
     else:
         # do the level thing
-        level = int(arg) if arg.isdigit() else -1
+        # Stock act_wiz.c 4302: level = atoi(arg) ("5abc" is 5).
+        level = game_utils.atoi(arg)
         if level < 2 or level > ch.trust:
             ch.send("Incog level must be between 2 and your level.\n")
             return

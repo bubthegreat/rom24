@@ -5,12 +5,15 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import game_utils
 
 
 def do_bamfin(ctx):
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_npc():
+        # Stock act_wiz.c 442: smash_tilde(argument).
+        argument = game_utils.smash_tilde(argument)
         if not argument:
             ch.send("Your poofin is %s\n" % ch.bamfin)
             return

@@ -6,15 +6,11 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
+from rom24 import settings
 from rom24 import state_checks
 
 
-# Module-level toggle for "log all players" (stock ROM's global fLogAll).
-fLogAll = False
-
-
 def do_log(ctx):
-    global fLogAll
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -22,11 +18,14 @@ def do_log(ctx):
         ch.send("Log whom?\n")
         return
     if arg == "all":
-        if fLogAll:
-            fLogAll = False
+        # Stock fLogAll is the flag interpret (interp.c 437-445) reads; the
+        # port's interpret reads settings.LOGALL. A flag of do_log's own
+        # was never read, so "log all" changed nothing.
+        if settings.LOGALL:
+            settings.LOGALL = False
             ch.send("Log ALL off.\n")
         else:
-            fLogAll = True
+            settings.LOGALL = True
             ch.send("Log ALL on.\n")
         return
     victim = ch.get_char_world(arg)

@@ -17,8 +17,10 @@ def do_disconnect(ctx):
     if not arg:
         ch.send("Disconnect whom?\n")
         return
-    if arg.isdigit():
-        desc = int(arg)
+    # Stock act_wiz.c 555-559: is_number(arg) allows a leading sign, then
+    # atoi(arg).
+    if game_utils.is_number(arg):
+        desc = game_utils.atoi(arg)
         for d in merc.descriptor_list:
             # Stock compares against d->descriptor, the socket's file
             # descriptor number; TelnetClient exposes that as d.fileno
@@ -42,7 +44,7 @@ def do_disconnect(ctx):
             comm.close_socket(d)
             ch.send("Ok.\n")
             return
-    logger.warn("BUG: Do_disconnect: desc not found.")
+    logger.error("BUG: Do_disconnect: desc not found.")  # stock bug()
     ch.send("Descriptor not found!\n")
     return
 

@@ -37,8 +37,9 @@ def do_wiznet(ctx):
         for name, flag in const.wiznet_table.items():
             if state_checks.IS_SET(ch.wiznet, flag.bit):
                 buf += name + " "
-            ch.send("Wiznet status:\n%s\n" % buf)
-            return
+        # Stock act_wiz.c 90-101: send once, after the whole table.
+        ch.send("Wiznet status:\n%s\n" % buf)
+        return
     if "show".startswith(argument.lower()):
         # list of all wiznet options
         buf = ""
