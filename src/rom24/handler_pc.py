@@ -103,6 +103,10 @@ class Pc(living.Living):
         self._last_login = time.time()
         self._last_logout = None
         self._saved_room_vnum = merc.ROOM_VNUM_TEMPLE
+        # The name instances_by_player is indexed under while this Pc is on
+        # the char list (add_to_char_list/remove_from_char_list). A rename
+        # after registration must not change which key gets cleaned up.
+        self._char_list_name = None
         # The pfile's saved pet block (stock #PET), held until
         # nanny.con_read_motd rebuilds the pet (pet_persist.restore_pet).
         self._pet_save = None
@@ -309,6 +313,10 @@ class Pc(living.Living):
         """
         instance.characters[self.instance_id] = self
         instance.players[self.instance_id] = self
+        # Remember the name this id is filed under: if something renames
+        # this live Pc afterward (self.name changes), remove_from_char_list
+        # must still clean up THIS key, not whatever self.name reads then.
+        self._char_list_name = self.name
         ids = instance.instances_by_player.setdefault(self.name, [])
         if self.instance_id not in ids:
             ids.append(self.instance_id)
@@ -320,7 +328,11 @@ class Pc(living.Living):
         if instance.players.pop(self.instance_id, None) is None:
             return  # not on it (still in the nanny)
         del instance.characters[self.instance_id]
-        instance.instances_by_player[self.name].remove(self.instance_id)
+        name = self._char_list_name if self._char_list_name is not None else self.name
+        ids = instance.instances_by_player.get(name)
+        if ids and self.instance_id in ids:
+            ids.remove(self.instance_id)
+        self._char_list_name = None
 
     def instance_destructor(self):
         self.remove_from_char_list()

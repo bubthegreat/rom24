@@ -355,3 +355,27 @@ def test_pet_round_trip_matches_stocks_duplicate_innate_affect(
         new_pet.extract(True)
         if owner.instance_id in instance.characters:
             run(owner, "quit")
+
+
+def test_extract_a_renamed_live_pc_does_not_raise(discord, booted_world):
+    """handler_pc.Pc.remove_from_char_list indexed instances_by_player by
+    self.name at removal time. A rename after registration (self.name
+    changed, but instances_by_player still keys the original name to
+    this instance_id) made remove_from_char_list -- and so
+    instance_destructor, called from Living.extract -- raise KeyError
+    looking up the NEW name, which was never registered. Stock has no
+    such failure mode (char_list is a linked list keyed by nothing);
+    the fix remembers the name this id was actually filed under."""
+    pc = make_pc(name="Beforename", room_vnum=merc.ROOM_VNUM_SCHOOL)
+    pc.add_to_char_list()  # the real CON_READ_MOTD registration path
+    assert instance.instances_by_player["Beforename"] == [pc.instance_id]
+
+    pc.name = "Afterrename"  # eg. a wizard rename tool changing self.name
+
+    pc.extract(True)  # must not raise KeyError/ValueError
+
+    assert pc.instance_id not in instance.characters
+    assert pc.instance_id not in instance.players
+    assert instance.instances_by_player.get("Beforename", []) == []
+    assert instance.instances_by_player.get("Afterrename", []) == []
+    assert discord.drain() == []

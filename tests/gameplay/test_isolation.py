@@ -86,13 +86,19 @@ def test_extract_new_objects_skips_what_the_test_already_extracted(booted_world)
     assert extract_new_objects(before) == []
 
 
-def test_a_failing_extract_is_logged_and_removed_by_hand(booted_world, caplog):
-    """A Pc renamed after it was made breaks its own instance_destructor
-    (instances_by_player is keyed by the old name). Teardown must not
-    raise, and the Pc must still leave its room and every registry."""
+def test_a_renamed_live_pc_extracts_cleanly(booted_world, caplog):
+    """Wave 3 task 3 item 9 fixed handler_pc.Pc.remove_from_char_list: it
+    used to index instances_by_player by self.name at REMOVAL time, so a
+    Pc renamed after registration (add_to_char_list, the real
+    CON_READ_MOTD path) raised KeyError there, leaving the stale
+    instance.characters entry behind for this harness's "removed by
+    hand" fallback to clean up with a warning. The fix remembers the
+    name the id was filed under, so this now extracts cleanly -- no
+    stale entry, no warning."""
     room = _room(merc.ROOM_VNUM_SCHOOL)
     before = live_ids()
     pc = make_pc(name="Isolrename")
+    pc.add_to_char_list()  # the real CON_READ_MOTD registration path
     pc.name = "Isolrenamed"
 
     with caplog.at_level(logging.WARNING):
@@ -103,7 +109,8 @@ def test_a_failing_extract_is_logged_and_removed_by_hand(booted_world, caplog):
     assert pc.instance_id not in instance.players
     assert pc.instance_id not in room.inventory
     assert pc.instance_id not in instance.instances_by_player.get("Isolrename", [])
-    assert "Isolrenamed" in caplog.text or str(pc.instance_id) in caplog.text
+    assert pc.instance_id not in instance.instances_by_player.get("Isolrenamed", [])
+    assert "removing it by hand" not in caplog.text
     assert live_ids() == before
 
 
