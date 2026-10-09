@@ -118,7 +118,8 @@ def test_identify_reports_item(booted_world):
 
     output = "".join(buf)
     assert output, "identify sent nothing"
-    assert "Item" in output, "identify output missing the item summary line"
+    # Stock magic.c spell_identify opens with "Object '%s' is type %s, ...".
+    assert output.startswith("Object '"), "identify output missing the item summary line"
 
     # identify must not mutate the object's own affect list.
     assert item.affected == list(item.affected)

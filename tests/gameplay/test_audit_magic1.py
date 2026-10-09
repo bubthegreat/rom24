@@ -550,3 +550,130 @@ def test_call_lightning_survives_killing_a_mob(monkeypatch, discord, booted_worl
         assert discord.drain() == []
     finally:
         _gone(older, newer, pc)
+
+
+# --- identify ------------------------------------------------------------------
+
+
+def _ident_item(pc, vnum, item_type, name, value, weight=20, cost=100, level=5):
+    item = spawn_item(vnum, pc)
+    item.item_type = item_type
+    item.name = name
+    item.value = list(value)
+    item.weight = weight
+    item.cost = cost
+    item.level = level
+    item.item_attributes = {"take"}
+    item.item_restrictions = set()
+    item.weapon_attributes = set()
+    item.enchanted = True  # no index affects unless a case asks
+    item.affected[:] = []
+    return item
+
+
+def _affect(where, location, modifier, duration=-1, bitvector=0):
+    af = handler_game.AFFECT_DATA()
+    af.where = where
+    af.type = "bless"
+    af.level = 10
+    af.duration = duration
+    af.location = location
+    af.modifier = modifier
+    af.bitvector = bitvector
+    return af
+
+
+def test_identify_scroll(discord, booted_world):
+    """magic.c spell_identify (3233-3281): the header is "Object '%s' is
+    type %s, extra flags %s." then "Weight is %d, value is %d, level is %d.",
+    and a scroll lists " '<spell>'" for each set slot. The port printed a
+    different header, and `0 <= value < MAX_SKILL` on a spell NAME raised
+    TypeError for every scroll, potion and pill."""
+    pc = _caster("Identifier")
+    scroll = _ident_item(pc, VEST, merc.ITEM_SCROLL, "scroll test", [15, "cancellation", "", "", ""])
+    scroll.item_attributes = {"take", "magic", "glow"}
+    try:
+        pc.captured.clear()
+        _cast("identify", 30, pc, scroll, merc.TARGET_ITEM)
+        assert "".join(pc.captured) == (
+            "Object 'scroll test' is type scroll, extra flags glow magic.\n"
+            "Weight is 2, value is 100, level is 5.\n"
+            "Level 15 spells of: 'cancellation'.\n"
+        )
+        assert discord.drain() == []
+    finally:
+        _gone(scroll, pc)
+
+
+def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
+    """magic.c spell_identify (3315-3449): "Weapon type is spear/staff." for
+    WEAPON_SPEAR (the port's "staff"), "Weapons flags: %s" from
+    weapon_bit_name, then the index affects (when not enchanted) as "Affects
+    %s by %d.", then the object's own affects with ", %d hours." and their
+    TO_WEAPON / TO_AFFECTS bit lines. The port printed "spear//staff" with no
+    period or newline, listed the object's affects first, never printed
+    durations, and *_bit_name returned a leading space (stock returns
+    buf+1)."""
+    pc = _caster("Weaponidentifier")
+    staff = _ident_item(pc, SWORD, merc.ITEM_WEAPON, "staff test", ["staff", 2, 5, "slash", 0],
+                        weight=50, cost=10, level=1)
+    staff.new_format = True
+    staff.weapon_attributes = {"flaming", "two_handed"}
+    staff.enchanted = False
+    monkeypatch.setattr(
+        instance.item_templates[SWORD],
+        "affected",
+        [_affect(merc.TO_AFFECTS, merc.APPLY_STR, 2, bitvector=merc.AFF_SANCTUARY)],
+    )
+    staff.affected.append(
+        _affect(merc.TO_WEAPON, merc.APPLY_HITROLL, 3, duration=5, bitvector=merc.WEAPON_SHARP)
+    )
+    try:
+        pc.captured.clear()
+        _cast("identify", 30, pc, staff, merc.TARGET_ITEM)
+        assert "".join(pc.captured) == (
+            "Object 'staff test' is type weapon, extra flags none.\n"
+            "Weight is 5, value is 10, level is 1.\n"
+            "Weapon type is spear/staff.\n"
+            "Damage is 2d5 (average 6).\n"
+            "Weapons flags: flaming two-handed\n"
+            "Affects strength by 2.\n"
+            "Adds sanctuary affect.\n"
+            "Affects hit roll by 3, 5 hours.\n"
+            "Adds sharp weapon flags.\n"
+        )
+        assert discord.drain() == []
+    finally:
+        _gone(staff, pc)
+
+
+@pytest.mark.parametrize(
+    "item_type, value, expected",
+    [
+        (merc.ITEM_WAND, [4, 10, 7, "magic missile", 0],
+         "Has 7 charges of level 4 'magic missile'.\n"),
+        (merc.ITEM_DRINK_CON, [10, 5, "water", 0, 0],
+         "It holds clear-colored water.\n"),
+        (merc.ITEM_CONTAINER, [100, 0, 0, 10, 50],
+         "Capacity: 100#  Maximum weight: 10#  flags: none\nWeight multiplier: 50%\n"),
+        (merc.ITEM_ARMOR, [1, 2, 3, 4, 0],
+         "Armor class is 1 pierce, 2 bash, 3 slash, and 4 vs. magic.\n"),
+    ],
+)
+def test_identify_type_lines(discord, booted_world, item_type, value, expected):
+    """magic.c spell_identify (3284-3313, 3366-3371): the wand line is
+    " '<spell>'" (the port printed "' <spell>'"), and the container's weight
+    multiplier is "%d%%" -> "50%" (the port's .format printed "50%%")."""
+    pc = _caster("Typeidentifier")
+    item = _ident_item(pc, VEST, item_type, "thing", value)
+    try:
+        pc.captured.clear()
+        _cast("identify", 30, pc, item, merc.TARGET_ITEM)
+        out = "".join(pc.captured)
+        assert out == (
+            "Object 'thing' is type %s, extra flags none.\n"
+            "Weight is 2, value is 100, level is 5.\n" % item_type
+        ) + expected
+        assert discord.drain() == []
+    finally:
+        _gone(item, pc)

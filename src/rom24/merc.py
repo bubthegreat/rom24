@@ -1072,7 +1072,7 @@ def affect_bit_name(vector):
         buf += " dark_vision"
     if not buf:
         return "none"
-    return buf
+    return buf[1:]  # stock handler.c returns buf+1
 
 
 # Return ascii name of extra flags vector.
@@ -1120,7 +1120,7 @@ def extra_bit_name(extra_flags):
         buf += " burn_proof"
     if extra_flags & ITEM_NOUNCURSE:
         buf += " no_uncurse"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 # return ascii name of an act vector
@@ -1283,7 +1283,7 @@ def imm_bit_name(imm_flags):
         buf += " wood"
     if imm_flags & VULN_SILVER:
         buf += " silver"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def wear_bit_name(wear_flags):
@@ -1447,7 +1447,7 @@ def weapon_bit_name(weapon_flags):
         buf += " shocking"
     if weapon_flags & WEAPON_POISON:
         buf += " poison"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def cont_bit_name(cont_flags):
@@ -1460,7 +1460,7 @@ def cont_bit_name(cont_flags):
         buf += " closed"
     if cont_flags & CONT_LOCKED:
         buf += " locked"
-    return "none" if not buf else buf
+    return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
 def off_bit_name(off_flags):
