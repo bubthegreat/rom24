@@ -471,6 +471,33 @@ def test_dispel_magic_strips_a_permanent_sanctuary_bit(monkeypatch, discord, boo
         _gone(mob, pc)
 
 
+def test_dispel_magic_permanent_sanctuary_runs_before_shield(monkeypatch, discord, booted_world):
+    """magic.c spell_dispel_magic (2137-2160): the permanent-sanctuary block
+    (2144-2152) sits right after the sanctuary check_dispel (2137) and before
+    shield (2154). So the aura line comes before the shield line, and its
+    saves_dispel roll comes before the shield's. The port ran the block after
+    the whole check_dispel list."""
+    _never_saves(monkeypatch)
+    monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **k: False)
+    pc = _caster("Orderdispeller")
+    watcher = make_pc(name="Orderwatcher", room_vnum=ROOM)
+    mob = _plain_mob(_room(ROOM))
+    mob.affected_by.set_bit(merc.AFF_SANCTUARY)
+    shield = _affect(merc.TO_AFFECTS, merc.APPLY_AC, -20, duration=10)
+    shield.type = "shield"
+    mob.affect_add(shield)
+    try:
+        watcher.captured.clear()
+        _cast("dispel magic", 30, pc, mob)
+        assert watcher.captured == [
+            "The white aura around the cityguard's body vanishes.\n",
+            "The shield protecting the cityguard vanishes.\n",
+        ]
+        assert discord.drain() == []
+    finally:
+        _gone(mob, watcher, pc)
+
+
 # --- list walks --------------------------------------------------------------------
 
 
@@ -610,10 +637,10 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
     WEAPON_SPEAR (the port's "staff"), "Weapons flags: %s" from
     weapon_bit_name, then the index affects (when not enchanted) as "Affects
     %s by %d.", then the object's own affects with ", %d hours." and their
-    TO_WEAPON / TO_AFFECTS bit lines. The port printed "spear//staff" with no
-    period or newline, listed the object's affects first, never printed
-    durations, and *_bit_name returned a leading space (stock returns
-    buf+1)."""
+    TO_WEAPON / TO_AFFECTS / TO_IMMUNE bit lines (3429-3431). The port
+    printed "spear//staff" with no period or newline, listed the object's
+    affects first, never printed durations, and *_bit_name (affect, weapon,
+    imm) returned a leading space (stock handler.c returns buf+1)."""
     pc = _caster("Weaponidentifier")
     staff = _ident_item(pc, SWORD, merc.ITEM_WEAPON, "staff test", ["staff", 2, 5, "slash", 0],
                         weight=50, cost=10, level=1)
@@ -628,6 +655,9 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
     staff.affected.append(
         _affect(merc.TO_WEAPON, merc.APPLY_HITROLL, 3, duration=5, bitvector=merc.WEAPON_SHARP)
     )
+    staff.affected.append(
+        _affect(merc.TO_IMMUNE, merc.APPLY_DAMROLL, 1, bitvector=merc.IMM_FIRE | merc.IMM_COLD)
+    )
     try:
         pc.captured.clear()
         _cast("identify", 30, pc, staff, merc.TARGET_ITEM)
@@ -641,6 +671,8 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
             "Adds sanctuary affect.\n"
             "Affects hit roll by 3, 5 hours.\n"
             "Adds sharp weapon flags.\n"
+            "Affects damage roll by 1.\n"
+            "Adds immunity to fire cold.\n"
         )
         assert discord.drain() == []
     finally:
@@ -654,16 +686,20 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
          "Has 7 charges of level 4 'magic missile'.\n"),
         (merc.ITEM_DRINK_CON, [10, 5, "water", 0, 0],
          "It holds clear-colored water.\n"),
-        (merc.ITEM_CONTAINER, [100, 0, 0, 10, 50],
-         "Capacity: 100#  Maximum weight: 10#  flags: none\nWeight multiplier: 50%\n"),
+        # cont_bit_name spells CONT_CLOSEABLE "closable" (handler.c 2872).
+        (merc.ITEM_CONTAINER, [100, merc.CONT_CLOSEABLE | merc.CONT_CLOSED, 0, 10, 50],
+         "Capacity: 100#  Maximum weight: 10#  flags: closable closed\n"
+         "Weight multiplier: 50%\n"),
         (merc.ITEM_ARMOR, [1, 2, 3, 4, 0],
          "Armor class is 1 pierce, 2 bash, 3 slash, and 4 vs. magic.\n"),
     ],
 )
 def test_identify_type_lines(discord, booted_world, item_type, value, expected):
-    """magic.c spell_identify (3285-3300, 3314-3316): the wand line is
-    " '<spell>'" (the port printed "' <spell>'"), and the container's weight
-    multiplier is "%d%%" -> "50%" (the port's .format printed "50%%")."""
+    """magic.c spell_identify (3285-3300, 3308-3316): the wand line is
+    " '<spell>'" (the port printed "' <spell>'"), the container's weight
+    multiplier is "%d%%" -> "50%" (the port's .format printed "50%%"), and
+    its flags come from cont_bit_name, which returns buf+1 (handler.c
+    2866-2878; the port kept a leading space)."""
     pc = _caster("Typeidentifier")
     item = _ident_item(pc, VEST, item_type, "thing", value)
     try:
@@ -846,45 +882,27 @@ def _msg_haste(monkeypatch):
     return [c], {c: ["You can't move any faster!\n"]}
 
 
-def _msg_heat_metal(monkeypatch):
-    # Every number_range returns its top: each item passes the level roll,
-    # and worn armor always comes off (weight/10 < 2 * dex).
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: max(a, b))
-    c, v, o = _pc("Mcaster", level=50), _pc("Mvictim"), _pc("Mobserver")
-    loose_sword = spawn_item(SWORD, v)
-    worn_vest = spawn_item(VEST, v)
-    stuck_vest = spawn_item(VEST, v)
-    worn_sword = spawn_item(SWORD, v)
-    for item in (loose_sword, worn_vest, stuck_vest, worn_sword):
+def _heat_metal_site(vnum, worn_slot, no_drop, no_remove, who, line):
+    """One heat metal branch: the victim carries one item. Every
+    number_range returns its top, so the item passes the level roll and worn
+    armor passes the dex roll (weight/10 < 2 * dex)."""
+
+    def run_case(monkeypatch):
+        monkeypatch.setattr(game_utils, "number_range", lambda a, b: max(a, b))
+        c, v, o = _pc("Mcaster", level=50), _pc("Mvictim"), _pc("Mobserver")
+        item = spawn_item(vnum, v)
         item.level = 1
         item.flags.non_metal = item.flags.burn_proof = False
-        item.flags.no_drop = item.flags.no_remove = False
+        item.flags.no_drop = no_drop
+        item.flags.no_remove = no_remove
         item.weapon_attributes = set()
-    stuck_vest.flags.no_drop = True
-    v.raw_equip(worn_vest, "body")
-    v.raw_equip(worn_sword, "main_hand")
-    _clear(c, v, o)
-    _cast("heat metal", 50, c, v)
-    return [c, v, o, loose_sword, worn_vest, stuck_vest, worn_sword], {
-        v: ["You throw your red-hot weapon to the ground!\n",
-            "Your skin is seared by a sub issue vest!\n"],
-        o: ["Mvictim yelps and throws a sub issue vest to the ground!\n",
-            "Mvictim throws a burning hot a sub issue sword to the ground!\n"],
-    }
+        if worn_slot:
+            v.raw_equip(item, worn_slot)
+        _clear(c, v, o)
+        _cast("heat metal", 50, c, v)
+        return [c, v, o, item], {{"victim": v, "observer": o}[who]: [line]}
 
-
-def _msg_heat_metal_stuck_weapon(monkeypatch):
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: max(a, b))
-    c, v = _pc("Mcaster", level=50), _pc("Mvictim")
-    sword = spawn_item(SWORD, v)
-    sword.level = 1
-    sword.flags.non_metal = sword.flags.burn_proof = False
-    sword.weapon_attributes = set()
-    sword.flags.no_remove = True
-    v.raw_equip(sword, "main_hand")
-    _clear(c, v)
-    _cast("heat metal", 50, c, v)
-    return [c, v, sword], {v: ["Your weapon sears your flesh!\n"]}
+    return run_case
 
 
 def _msg_holy_word(monkeypatch):
@@ -900,6 +918,18 @@ def _msg_holy_word(monkeypatch):
         o: ["The cityguard utters a word of divine power!\n"],
         v: ["You are struck down!\n"],
     }
+
+
+def _msg_holy_word_neutral(monkeypatch):
+    # A neutral caster strikes anyone not neutral: curse at level/2 and
+    # dice(level, 4) (3211-3219).
+    m = _plain_mob(_room(ROOM), level=20)
+    m.alignment = 0
+    v = _pc("Mvictim")
+    v.alignment = 1000
+    _clear(v)
+    _cast("holy word", 20, m, None, merc.TARGET_NONE)
+    return [m, v], {v: ["You are struck down!\n"]}
 
 
 def _msg_know_alignment(monkeypatch):
@@ -943,9 +973,32 @@ MESSAGE_CASES = {
     "frenzy": _msg_frenzy,
     "giant strength": _msg_giant_strength,
     "haste": _msg_haste,
-    "heat metal": _msg_heat_metal,
-    "heat metal stuck weapon": _msg_heat_metal_stuck_weapon,
+    "heat metal 3065 worn armor dropped": _heat_metal_site(
+        VEST, "body", False, False, "observer",
+        "Mvictim yelps and throws a sub issue vest to the ground!\n"),
+    "heat metal 3076 worn armor stuck": _heat_metal_site(
+        VEST, "body", False, True, "victim",
+        "Your skin is seared by a sub issue vest!\n"),
+    "heat metal 3087 carried armor dropped": _heat_metal_site(
+        VEST, None, False, False, "observer",
+        "Mvictim yelps and throws a sub issue vest to the ground!\n"),
+    "heat metal 3098 carried armor stuck": _heat_metal_site(
+        VEST, None, True, False, "victim",
+        "Your skin is seared by a sub issue vest!\n"),
+    "heat metal 3117 worn weapon dropped": _heat_metal_site(
+        SWORD, "main_hand", False, False, "victim",
+        "You throw your red-hot weapon to the ground!\n"),
+    "heat metal 3126 worn weapon stuck": _heat_metal_site(
+        SWORD, "main_hand", False, True, "victim",
+        "Your weapon sears your flesh!\n"),
+    "heat metal 3136 carried weapon dropped": _heat_metal_site(
+        SWORD, None, False, False, "observer",
+        "Mvictim throws a burning hot a sub issue sword to the ground!\n"),
+    "heat metal 3147 carried weapon stuck": _heat_metal_site(
+        SWORD, None, True, False, "victim",
+        "Your skin is seared by a sub issue sword!\n"),
     "holy word": _msg_holy_word,
+    "holy word neutral caster": _msg_holy_word_neutral,
     "know alignment": _msg_know_alignment,
 }
 

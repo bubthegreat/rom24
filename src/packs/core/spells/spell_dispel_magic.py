@@ -72,22 +72,25 @@ def spell_dispel_magic(ctx):
                 handler_game.act(v, victim, None, None, merc.TO_ROOM)
             found = True
 
-    if (
-        victim.is_affected(merc.AFF_SANCTUARY)
-        and not handler_magic.saves_dispel(level, victim.level, -1)
-        and not state_checks.is_affected(victim, "sanctuary")
-    ):
-        # Stock REMOVE_BIT changes the flag in place; state_checks.REMOVE_BIT
-        # only returns a new value.
-        victim.affected_by.rem_bit(merc.AFF_SANCTUARY)
-        handler_game.act(
-            "The white aura around $n's body vanishes.",
-            victim,
-            None,
-            None,
-            merc.TO_ROOM,
-        )
-        found = True
+        # Stock runs the permanent-sanctuary block (magic.c 2144-2152) right
+        # after the sanctuary check_dispel and before shield, so its line
+        # and its saves_dispel roll come in that place.
+        if k == "sanctuary" and (
+            victim.is_affected(merc.AFF_SANCTUARY)
+            and not handler_magic.saves_dispel(level, victim.level, -1)
+            and not state_checks.is_affected(victim, "sanctuary")
+        ):
+            # Stock REMOVE_BIT changes the flag in place; state_checks.REMOVE_BIT
+            # only returns a new value.
+            victim.affected_by.rem_bit(merc.AFF_SANCTUARY)
+            handler_game.act(
+                "The white aura around $n's body vanishes.",
+                victim,
+                None,
+                None,
+                merc.TO_ROOM,
+            )
+            found = True
 
     if found:
         ch.send("Ok.\n")
