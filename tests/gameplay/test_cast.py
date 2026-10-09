@@ -95,27 +95,40 @@ def test_cast_bless_nobody_gives_stock_message_and_spends_no_mana(booted_world, 
 # skill_level[ch->class]. An NPC's class is new_char's 0, the mage
 # (create_mobile never sets it). The port read ch.guild.name, and an NPC's
 # guild is None, so a switched immortal casting any spell crashed.
+#
+# Wave 3 Task 4 precision fix: the original version of this test picked
+# "armor" at mob level 30. At that level stock's formula --
+# ``UMAX(min_mana, 100 / (2 + level - skill_level[class]))`` -- floors to
+# the same min_mana (5) for every one of armor's four skill_level columns
+# (mage 7, cleric 2, thief 10, warrior 5), so the test passed even with
+# do_cast's ``skill_level[ch.guild.name]`` bug reintroduced: a wrong column
+# still priced the spell at 5. A test that cannot fail on a wrong column
+# is not testing the column at all.
+#
+# "word of recall" (const.c skill_level {mage 32, cleric 28, thief 40,
+# warrior 30}, min_mana 5) at mob level 32 gives four columns that all
+# differ: mage 50, cleric 16, thief 5, warrior 25 (checked against stock
+# magic.c's formula directly, not re-derived from the port's own code -- see
+# the report). Any of those three wrong columns changes the mana spent, so
+# this version fails if do_cast ever again reads a column other than mage
+# for a switched NPC.
 
 
 def test_switched_npc_pays_mage_column_mana_for_a_real_spell(booted_world, discord):
     from helpers import spawn_mob
-    from rom24 import const, game_utils
 
     holder = make_pc(name="Castswitcher", room_vnum=3001)
-    mob = spawn_mob(3020, holder.in_room, level=30)
+    mob = spawn_mob(3020, holder.in_room, level=32)
     mob.desc = holder.desc  # switched: do_cast lets a mob with a desc cast
     mob.send = lambda text: None
     mob.mana = mob.max_mana = 500
-    armor = const.skill_table["armor"]
-    level = armor.skill_level["mage"]
-    if mob.level + 2 == level:
-        cost = 50
-    else:
-        cost = max(armor.min_mana, game_utils.c_div(100, 2 + mob.level - level))
 
-    # A mob's spell skill is 40 + 2 * level = 100: the cast always lands.
-    mob.interpret("cast armor")
+    # A mob's spell skill is 40 + 2 * level = 104: the cast always lands.
+    mob.interpret("cast 'word of recall'")
 
-    assert mob.mana == 500 - cost
-    assert any(af.type == "armor" for af in mob.affected)
+    # Stock: skill_level[mage] == 32, ch->level + 2 == 34 != 32, so
+    # mana = UMAX(5, 100 / (2 + 32 - 32)) = UMAX(5, 50) = 50. The cleric
+    # (16), thief (5) and warrior (25) columns would each give a different,
+    # wrong number here.
+    assert mob.mana == 500 - 50
     assert discord.drain() == []
