@@ -107,11 +107,19 @@ def do_buy(ctx):
             return
         items = []
         if not obj.flags.shop_inventory:
+            # Stock act_obj.c do_buy: `for (t_obj=obj->next_content;
+            # count<number && t_obj!=NULL; t_obj=t_obj->next_content) {
+            # if (match) count++; else break; }`, then a SEPARATE
+            # `for (count=0; count<number; count++)` hands over exactly
+            # `number` of them. This collected every matching item in
+            # the keeper's whole inventory and handed all of them over,
+            # regardless of how many were actually requested.
             count = 0
             for t_obj_id in keeper.inventory[:]:
                 t_obj = instance.items[t_obj_id]
                 if t_obj.vnum == obj.vnum and t_obj.short_descr == obj.short_descr:
-                    items.append(t_obj)
+                    if count < number:
+                        items.append(t_obj)
                     count += 1
             if count < number:
                 handler_game.act(

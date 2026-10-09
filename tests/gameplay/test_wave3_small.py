@@ -15,6 +15,7 @@ from rom24 import (
     nanny,
     object_creator,
     pet_persist,
+    shop_utils,
     update,
 )
 from rom24.miniboa.telnet import TelnetClient
@@ -589,4 +590,82 @@ def test_do_heal_uses_the_first_healer_in_room_order(discord, booted_world):
 
     assert newer_healer.short_descr in out.lower(), out
     assert older_healer.short_descr not in out.lower(), out
+    assert discord.drain() == []
+
+
+# --- Item 14 (new, found by the Task 2 review): a live exploit -- buy ---
+# --- gave away every identical copy the keeper held, not just the ---
+# --- number requested. ---
+
+LANTERN = 3031  # a hooded brass lantern (worth > 0), from test_shop.py
+
+
+def _stock_lanterns(keeper, n):
+    """n fresh lanterns in keeper's inventory, under a keyword no real
+    shop stock collides with."""
+    made = []
+    for _ in range(n):
+        lantern = spawn_item(LANTERN, keeper)
+        lantern.name = "zqxcv lantern"
+        lantern.short_descr = "a zqxcv lantern"
+        made.append(lantern)
+    return made
+
+
+def _matching(keeper):
+    return [
+        i
+        for i in keeper.inventory
+        if instance.items[i].vnum == LANTERN
+        and instance.items[i].short_descr == "a zqxcv lantern"
+    ]
+
+
+def test_buy_one_takes_only_one(discord, booted_world):
+    """act_obj.c do_buy: the hand-over loop is `for (count=0;
+    count<number; count++)`, exactly `number` items -- separate from the
+    earlier loop that only COUNTS how many match. The port's hand-over
+    loop appended every matching item to `items` (not just `number` of
+    them) and handed all of them over."""
+    pc = make_pc(name="Buyone", room_vnum=3010)
+    pc.gold, pc.silver = 1000, 0
+    keeper = shop_utils.find_keeper(pc)
+    _stock_lanterns(keeper, 4)
+
+    out = run(pc, "buy zqxcv")
+
+    assert "you buy" in out.lower(), out
+    assert len(_matching(keeper)) == 3, "keeper should have exactly 3 left"
+    assert discord.drain() == []
+
+
+def test_buy_n_star_item_takes_exactly_n(discord, booted_world):
+    pc = make_pc(name="Buytwo", room_vnum=3010)
+    pc.gold, pc.silver = 1000, 0
+    keeper = shop_utils.find_keeper(pc)
+    _stock_lanterns(keeper, 4)
+    bought_before = sum(1 for i in pc.inventory if instance.items[i].vnum == LANTERN)
+
+    out = run(pc, "buy 2*zqxcv")
+
+    assert "you buy" in out.lower(), out
+    bought_after = sum(1 for i in pc.inventory if instance.items[i].vnum == LANTERN)
+    assert bought_after - bought_before == 2, out
+    assert len(_matching(keeper)) == 2, "keeper should have exactly 2 left"
+    assert discord.drain() == []
+
+
+def test_buy_more_than_keeper_has_gives_nothing(discord, booted_world):
+    pc = make_pc(name="Buygreedy", room_vnum=3010)
+    pc.gold, pc.silver = 1000, 0
+    keeper = shop_utils.find_keeper(pc)
+    _stock_lanterns(keeper, 2)
+    bought_before = sum(1 for i in pc.inventory if instance.items[i].vnum == LANTERN)
+
+    out = run(pc, "buy 3*zqxcv")
+
+    assert "don't have that many in stock" in out.lower(), out
+    bought_after = sum(1 for i in pc.inventory if instance.items[i].vnum == LANTERN)
+    assert bought_after == bought_before, "a failed buy must give nothing"
+    assert len(_matching(keeper)) == 2, "keeper's stock must be untouched"
     assert discord.drain() == []
