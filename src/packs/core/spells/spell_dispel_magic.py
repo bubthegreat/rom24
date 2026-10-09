@@ -34,30 +34,30 @@ def spell_dispel_magic(ctx):
     spells = {
         "armor": None,
         "bless": None,
-        "blindness": "$n is no longer blinded",
+        "blindness": "$n is no longer blinded.",
         "calm": "$n no longer looks so peaceful...",
         "change sex": "$n looks more like $mself again.",
         "charm person": "$n regains $s free will.",
-        "chill touch": "$n looks warmer",
+        "chill touch": "$n looks warmer.",
         "curse": None,
         "detect evil": None,
         "detect good": None,
         "detect hidden": None,
         "detect invis": None,
         "detect magic": None,
-        "faerie fire": "$n's outline fades",
-        "fly": "$n falls to the ground! ",
+        "faerie fire": "$n's outline fades.",
+        "fly": "$n falls to the ground!",
         "frenzy": "$n no longer looks so wild.",
         "giant strength": "$n no longer looks so mighty.",
-        "haste": "$n is no longer moving so quickly",
+        "haste": "$n is no longer moving so quickly.",
         "infravision": None,
-        "invis": "$n fades into existence.",
-        "mass invis": "$n fades into existence",
+        "invis": "$n fades into existance.",
+        "mass invis": "$n fades into existance.",
         "pass door": None,
         "protection evil": None,
         "protection good": None,
         "sanctuary": "The white aura around $n's body vanishes.",
-        "shield": "The shield protecting $n vanishes",
+        "shield": "The shield protecting $n vanishes.",
         "sleep": None,
         "slow": "$n is no longer moving so slowly.",
         "stone skin": "$n's skin regains its normal texture.",
@@ -77,7 +77,9 @@ def spell_dispel_magic(ctx):
         and not handler_magic.saves_dispel(level, victim.level, -1)
         and not state_checks.is_affected(victim, "sanctuary")
     ):
-        state_checks.REMOVE_BIT(victim.affected_by, merc.AFF_SANCTUARY)
+        # Stock REMOVE_BIT changes the flag in place; state_checks.REMOVE_BIT
+        # only returns a new value.
+        victim.affected_by.rem_bit(merc.AFF_SANCTUARY)
         handler_game.act(
             "The white aura around $n's body vanishes.",
             victim,

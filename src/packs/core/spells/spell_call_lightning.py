@@ -38,12 +38,18 @@ def spell_call_lightning(ctx):
 
     dam = game_utils.dice(game_utils.c_div(level, 2), 8)
 
-    ch.send("Mota's lightning strikes your foes! \n")
+    ch.send("Mota's lightning strikes your foes!\n")
     handler_game.act(
-        "$n calls Mota's lightning to strike $s foes! ", ch, None, None, merc.TO_ROOM
+        "$n calls Mota's lightning to strike $s foes!", ch, None, None, merc.TO_ROOM
     )
 
-    for vch in instance.characters.values():
+    # Stock walks char_list (newest first) and saves vch_next before
+    # damage(), so a kill does not break the walk: walk a copy of the ids
+    # and skip anyone already extracted.
+    for vch_id in fight._char_list_ids():
+        vch = instance.characters.get(vch_id)
+        if vch is None:
+            continue
         if vch.in_room == None:
             continue
         if vch.in_room == ch.in_room:

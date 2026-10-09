@@ -27,15 +27,17 @@ def spell_earthquake(ctx):
     ch = ctx.ch
     victim = ctx.target
     target = ctx.target_type
-    ch.send("The earth trembles beneath your feet! \n")
+    ch.send("The earth trembles beneath your feet!\n")
     handler_game.act(
         "$n makes the earth tremble and shiver.", ch, None, None, merc.TO_ROOM
     )
 
-    # A kill below can extract characters (a dead owner's pet), so walk a
-    # copy and skip anyone an earlier iteration already removed.
-    for vch in list(instance.characters.values()):
-        if vch.instance_id not in instance.characters:
+    # Stock walks char_list, newest first (fight._char_list_ids). A kill
+    # below can extract characters (a dead owner's pet), so walk a copy of
+    # the ids and skip anyone an earlier iteration already removed.
+    for vch_id in fight._char_list_ids():
+        vch = instance.characters.get(vch_id)
+        if vch is None:
             continue
         if not vch.in_room:
             continue

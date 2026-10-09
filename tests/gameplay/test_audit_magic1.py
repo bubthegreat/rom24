@@ -447,3 +447,106 @@ def test_portal_spells_extract_the_warp_stone_silently(monkeypatch, discord, boo
             if item is not None and item.vnum == merc.OBJ_VNUM_PORTAL:
                 item.extract()
         _gone(mob, pc)
+
+
+# --- dispel magic: discarded REMOVE_BIT ------------------------------------------
+
+
+def test_dispel_magic_strips_a_permanent_sanctuary_bit(monkeypatch, discord, booted_world):
+    """magic.c spell_dispel_magic (2144-2152): a sanctuary bit with no
+    sanctuary affect (a mob's permanent one) is cleared with
+    REMOVE_BIT(victim->affected_by, AFF_SANCTUARY), in place. The port called
+    state_checks.REMOVE_BIT, which returns a new value, and threw it away,
+    so the bit stayed set while the aura "vanished"."""
+    _never_saves(monkeypatch)
+    monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **k: False)
+    pc = _caster("Dispeller")
+    mob = _plain_mob(_room(ROOM))
+    mob.affected_by.set_bit(merc.AFF_SANCTUARY)
+    try:
+        _cast("dispel magic", 30, pc, mob)
+        assert not mob.is_affected(merc.AFF_SANCTUARY)
+        assert discord.drain() == []
+    finally:
+        _gone(mob, pc)
+
+
+# --- list walks --------------------------------------------------------------------
+
+
+def _record_damage(monkeypatch, real=False):
+    hits = []
+    orig = fight.damage
+
+    def spy(ch, victim, dam, dt, dam_type, show):
+        hits.append(victim)
+        if real:
+            return orig(ch, victim, dam, dt, dam_type, show)
+        return False
+
+    monkeypatch.setattr(fight, "damage", spy)
+    return hits
+
+
+def _outdoor_rain(monkeypatch, room):
+    from rom24 import state_checks
+
+    monkeypatch.setattr(handler_game.weather_info, "sky", merc.SKY_RAINING)
+    monkeypatch.setattr(state_checks, "IS_OUTSIDE", lambda ch: True)
+
+
+def test_earthquake_walks_char_list_newest_first(monkeypatch, discord, booted_world):
+    """magic.c spell_earthquake (2188-2215): `for (vch = char_list; ...)`.
+    Stock char_list is newest first, so the newer of two mobs is hit first.
+    The port walked instance.characters oldest first."""
+    hits = _record_damage(monkeypatch)
+    room = _room(ROOM)
+    pc = _caster("Quaker")
+    older = _plain_mob(room)
+    newer = _plain_mob(room)
+    try:
+        _cast("earthquake", 30, pc, None, merc.TARGET_NONE)
+        assert [v for v in hits if v in (older, newer)] == [newer, older]
+        assert discord.drain() == []
+    finally:
+        _gone(older, newer, pc)
+
+
+def test_call_lightning_walks_char_list_newest_first(monkeypatch, discord, booted_world):
+    """magic.c spell_call_lightning (902-946): `for (vch = char_list; ...)`,
+    newest first. The port walked instance.characters oldest first."""
+    hits = _record_damage(monkeypatch)
+    room = _room(ROOM)
+    _outdoor_rain(monkeypatch, room)
+    pc = _caster("Caller")
+    older = _plain_mob(room)
+    newer = _plain_mob(room)
+    try:
+        _cast("call lightning", 30, pc, None, merc.TARGET_NONE)
+        assert [v for v in hits if v in (older, newer)] == [newer, older]
+        assert discord.drain() == []
+    finally:
+        _gone(older, newer, pc)
+
+
+def test_call_lightning_survives_killing_a_mob(monkeypatch, discord, booted_world):
+    """magic.c spell_call_lightning (927-929): stock saves vch_next before
+    damage(), so a kill does not break the walk. The port iterated the live
+    instance.characters dict, and a kill (extract) changed its size mid-walk
+    (RuntimeError)."""
+    _never_saves(monkeypatch)
+    hits = _record_damage(monkeypatch, real=True)
+    room = _room(ROOM)
+    _outdoor_rain(monkeypatch, room)
+    pc = _caster("Killcaller", level=40)
+    older = _plain_mob(room, level=1)
+    newer = _plain_mob(room, level=1)
+    older.hit = newer.hit = 1
+    try:
+        _cast("call lightning", 40, pc, None, merc.TARGET_NONE)
+        assert newer in hits and older in hits
+        assert older.instance_id not in instance.characters
+        assert newer.instance_id not in instance.characters
+        assert discord.drain() == []
+    finally:
+        _gone(older, newer, pc)
