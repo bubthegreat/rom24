@@ -40,7 +40,9 @@ def do_freeze(ctx):
             0,
         )
     else:
-        state_checks.SET_BIT(victim.act, merc.PLR_FREEZE)
+        # Stock SET_BIT sets the flag in place; the port's returns a new
+        # value, so set the Bit itself.
+        victim.act.set_bit(merc.PLR_FREEZE)
         victim.send("You can't do ANYthing!\n")
         ch.send("FREEZE set.\n")
         handler_game.wiznet(

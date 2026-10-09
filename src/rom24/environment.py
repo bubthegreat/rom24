@@ -122,10 +122,13 @@ class Environment:
         pass
 
     def has_key(self, key):
+        # Stock act_move.c has_key(ch, int key): key is an object VNUM (an
+        # exit's key, a container's value[2], a portal's value[4]), matched
+        # against each carried object's pIndexData->vnum.
         instance_id = [
             item_id
             for item_id in self.items
-            if instance.items[item_id].vnum == key.vnum
+            if instance.items[item_id].vnum == key
         ]
         if instance_id:
             return True

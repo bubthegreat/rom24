@@ -25,9 +25,15 @@ def do_pick(ctx):
 
     state_checks.WAIT_STATE(ch, const.skill_table["pick lock"].beats)
 
-    # look for guards
-    for gch_id in ch.in_room.people:
-        gch = instance.characters[gch_id]
+    # look for guards. Stock act_move.c do_pick (757-766) checks every
+    # person in the room first; only then does it roll the skill (once)
+    # and try the lock. The port had the rest of the command inside this
+    # loop, so only the first person was checked and the roll ran again
+    # for each person.
+    for gch_id in ch.in_room.people[:]:
+        gch = instance.characters.get(gch_id)
+        if gch is None:
+            continue
         if (
             state_checks.IS_NPC(gch)
             and state_checks.IS_AWAKE(gch)
@@ -37,91 +43,89 @@ def do_pick(ctx):
                 "$N is standing too close to the lock.", ch, None, gch, merc.TO_CHAR
             )
             return
-        if not ch.is_npc() and game_utils.number_range(1, 100) > ch.get_skill("pick lock"):
-            ch.send("You failed.\n")
-            if ch.is_pc:
-                ch.check_improve("pick lock", False, 2)
-            return
-        obj = ch.get_item_here(arg)
-        if obj:
-            # portal stuff
-            if obj.item_type == merc.ITEM_PORTAL:
-                if not state_checks.IS_SET(obj.value[1], merc.EX_ISDOOR):
-                    ch.send("You can't do that.\n")
-                    return
-                if not state_checks.IS_SET(obj.value[1], merc.EX_CLOSED):
-                    ch.send("It's not closed.\n")
-                    return
-                if obj.value[4] < 0:
-                    ch.send("It can't be unlocked.\n")
-                    return
-                if state_checks.IS_SET(obj.value[1], merc.EX_PICKPROOF):
-                    ch.send("You failed.\n")
-                    return
-                state_checks.REMOVE_BIT(obj.value[1], merc.EX_LOCKED)
-                handler_game.act(
-                    "You pick the lock on $p.", ch, obj, None, merc.TO_CHAR
-                )
-                handler_game.act(
-                    "$n picks the lock on $p.", ch, obj, None, merc.TO_ROOM
-                )
-                if ch.is_pc:
-                    ch.check_improve("pick lock", True, 2)
-                return
 
-                # 'pick object'
-            if obj.item_type != merc.ITEM_CONTAINER:
-                ch.send("That's not a container.\n")
+    if not ch.is_npc() and game_utils.number_range(1, 100) > ch.get_skill("pick lock"):
+        ch.send("You failed.\n")
+        if ch.is_pc:
+            ch.check_improve("pick lock", False, 2)
+        return
+
+    obj = ch.get_item_here(arg)
+    if obj:
+        # portal stuff
+        if obj.item_type == merc.ITEM_PORTAL:
+            if not state_checks.IS_SET(obj.value[1], merc.EX_ISDOOR):
+                ch.send("You can't do that.\n")
                 return
-            if not state_checks.IS_SET(obj.value[1], merc.CONT_CLOSED):
+            if not state_checks.IS_SET(obj.value[1], merc.EX_CLOSED):
                 ch.send("It's not closed.\n")
                 return
-            if obj.value[2] < 0:
+            if obj.value[4] < 0:
                 ch.send("It can't be unlocked.\n")
                 return
-            if not state_checks.IS_SET(obj.value[1], merc.CONT_LOCKED):
-                ch.send("It's already unlocked.\n")
-                return
-            if state_checks.IS_SET(obj.value[1], merc.CONT_PICKPROOF):
+            if state_checks.IS_SET(obj.value[1], merc.EX_PICKPROOF):
                 ch.send("You failed.\n")
                 return
-
-            state_checks.REMOVE_BIT(obj.value[1], merc.CONT_LOCKED)
+            # Stock REMOVE_BIT changes value[1] in place; the port's returns it.
+            obj.value[1] = state_checks.REMOVE_BIT(obj.value[1], merc.EX_LOCKED)
             handler_game.act("You pick the lock on $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n picks the lock on $p.", ch, obj, None, merc.TO_ROOM)
             if ch.is_pc:
                 ch.check_improve("pick lock", True, 2)
             return
-        door = handler_room.find_door(ch, arg)
-        if door >= 0:
-            # 'pick door'
-            pexit = ch.in_room.exit[door]
-            if not pexit.exit_info.is_set(merc.EX_CLOSED) and not ch.is_immortal():
-                ch.send("It's not closed.\n")
-                return
-            if pexit.key < 0 and not ch.is_immortal():
-                ch.send("It can't be picked.\n")
-                return
-            if not pexit.exit_info.is_set(merc.EX_LOCKED):
-                ch.send("It's already unlocked.\n")
-                return
-            if pexit.exit_info.is_set(merc.EX_PICKPROOF) and not ch.is_immortal():
-                ch.send("You failed.\n")
-                return
-            pexit.exit_info.rem_bit(merc.EX_LOCKED)
-            ch.send("*Click*\n")
-            handler_game.act("$n picks the $d.", ch, None, pexit.keyword, merc.TO_ROOM)
-            if ch.is_pc:
-                ch.check_improve("pick lock", True, 2)
 
-            # unlock the other side
-            to_room = pexit.to_room
-            if (
-                to_room
-                and to_room.exit[merc.rev_dir[door]] != 0
-                and to_room.exit[merc.rev_dir[door]].to_room == ch.in_room
-            ):
-                to_room.exit[merc.rev_dir[door]].exit_info.rem_bit(merc.EX_LOCKED)
+        # 'pick object'
+        if obj.item_type != merc.ITEM_CONTAINER:
+            ch.send("That's not a container.\n")
+            return
+        if not state_checks.IS_SET(obj.value[1], merc.CONT_CLOSED):
+            ch.send("It's not closed.\n")
+            return
+        if obj.value[2] < 0:
+            ch.send("It can't be unlocked.\n")
+            return
+        if not state_checks.IS_SET(obj.value[1], merc.CONT_LOCKED):
+            ch.send("It's already unlocked.\n")
+            return
+        if state_checks.IS_SET(obj.value[1], merc.CONT_PICKPROOF):
+            ch.send("You failed.\n")
+            return
+
+        obj.value[1] = state_checks.REMOVE_BIT(obj.value[1], merc.CONT_LOCKED)
+        handler_game.act("You pick the lock on $p.", ch, obj, None, merc.TO_CHAR)
+        handler_game.act("$n picks the lock on $p.", ch, obj, None, merc.TO_ROOM)
+        if ch.is_pc:
+            ch.check_improve("pick lock", True, 2)
+        return
+
+    door = handler_room.find_door(ch, arg)
+    if door >= 0:
+        # 'pick door'
+        pexit = ch.in_room.exit[door]
+        if not pexit.exit_info.is_set(merc.EX_CLOSED) and not ch.is_immortal():
+            ch.send("It's not closed.\n")
+            return
+        if pexit.key < 0 and not ch.is_immortal():
+            ch.send("It can't be picked.\n")
+            return
+        if not pexit.exit_info.is_set(merc.EX_LOCKED):
+            ch.send("It's already unlocked.\n")
+            return
+        if pexit.exit_info.is_set(merc.EX_PICKPROOF) and not ch.is_immortal():
+            ch.send("You failed.\n")
+            return
+        pexit.exit_info.rem_bit(merc.EX_LOCKED)
+        ch.send("*Click*\n")
+        handler_game.act("$n picks the $d.", ch, None, pexit.keyword, merc.TO_ROOM)
+        if ch.is_pc:
+            ch.check_improve("pick lock", True, 2)
+
+        # pick the other side. pexit.to_room is a room instance id in the
+        # port; stock compares pexit_rev->u1.to_room with ch->in_room.
+        to_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
+        pexit_rev = to_room.exit[merc.rev_dir[door]] if to_room else None
+        if pexit_rev and pexit_rev.to_room == ch.in_room.instance_id:
+            pexit_rev.exit_info.rem_bit(merc.EX_LOCKED)
 
 
 api.register("pick", do_pick, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)
