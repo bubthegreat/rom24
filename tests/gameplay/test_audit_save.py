@@ -269,6 +269,96 @@ def test_an_affect_of_no_skill_is_not_saved(booted_world):
 # --- fread_char and load_char_obj (save.c 539-693, 727-1126) ----------------
 
 
+def test_affects_come_back_in_reverse_order(booted_world):
+    """save.c 309-323 writes ch->affected head first and fread_char 831-853
+    puts each one at the head, so a reload reverses the list."""
+    pc = make_pc(name="Auaffrev", level=10)
+    pc.affected.insert(0, _aff("armor", modifier=-20, location=merc.APPLY_AC))
+    pc.affected.insert(0, _aff("bless", modifier=1, location=merc.APPLY_HITROLL))
+    pc.affected.insert(0, _aff("sanctuary"))
+    loaded = _reload(pc)
+    try:
+        assert [a.type for a in loaded.affected] == ["armor", "bless", "sanctuary"]
+    finally:
+        _gone(loaded)
+
+
+def test_delete_confirmation_does_not_survive_a_quit(booted_world):
+    """save.c 560: load_char_obj sets confirm_delete FALSE and fwrite_char
+    never writes it. The port saved it, so after `delete` and a quit, the
+    first `delete` of the next login deleted the character."""
+    pc = make_pc(name="Auconfirm", level=10)
+    run(pc, "delete")
+    assert pc.confirm_delete
+    loaded = _reload(pc)
+    try:
+        assert loaded.confirm_delete is False
+    finally:
+        _gone(loaded)
+
+
+def test_unsaved_session_fields_start_fresh(booted_world):
+    """recycle.c new_char 313-337 and new_pcdata 400-408: fwrite_char never
+    writes ch->prefix, the replay buffer, gen_data, timer, wait or daze, so
+    a load has new_char's "" and zeros and an empty buffer."""
+    pc = make_pc(name="Aufresh", level=10)
+    pc.prefix = "say"
+    pc.buffer.append("Somebody tells you 'hi'.\n")
+    pc.timer = 9
+    pc.wait = 12
+    pc.daze = 6
+    loaded = _reload(pc)
+    try:
+        assert loaded.prefix == ""
+        assert loaded.buffer == []
+        assert loaded.gen_data is None
+        assert (loaded.timer, loaded.wait, loaded.daze) == (0, 0, 0)
+    finally:
+        _gone(loaded)
+
+
+def test_race_values_are_set_again_at_load(booted_world):
+    """save.c 631-653: at load, size, dam_type, form and parts come from the
+    race, and imm/res/vuln are the race's bits (fwrite_char never writes
+    them). The race's skills are added again with group_add."""
+    pc = make_pc(name="Aurace", race="elf", level=10)
+    elf = const.race_table["elf"]
+    pc.size = 4
+    pc.dam_type = 3
+    pc.form.set_bit(merc.FORM_UNDEAD)
+    pc.parts.rem_bit(merc.PART_HEAD)
+    pc.imm_flags.set_bit(merc.IMM_FIRE)
+    pc.res_flags.set_bit(merc.RES_COLD)
+    pc.vuln_flags.set_bit(merc.VULN_LIGHT)
+    pc.learned.pop("sneak", None)
+    pc.learned["hide"] = 0
+    loaded = _reload(pc)
+    try:
+        assert loaded.size == const.pc_race_table["elf"].size
+        assert loaded.dam_type == 17
+        assert loaded.form.bits == elf.form
+        assert loaded.parts.bits == elf.parts
+        assert loaded.imm_flags.bits == elf.imm
+        assert loaded.res_flags.bits == elf.res
+        assert loaded.vuln_flags.bits == elf.vuln
+        assert loaded.learned.get("sneak") == 1
+        assert loaded.learned.get("hide") == 1
+    finally:
+        _gone(loaded)
+
+
+def test_only_learned_skills_are_kept(booted_world):
+    """save.c 291-298 writes a skill only when learned > 0, and fread_char
+    1057-1075 drops a name skill_lookup cannot find."""
+    pc = make_pc(name="Aulearned", level=10)
+    pc.learned = {"dodge": 0, "parry": 40, "no such skill": 75}
+    loaded = _reload(pc)
+    try:
+        assert loaded.learned == {"parry": 40}
+    finally:
+        _gone(loaded)
+
+
 def test_aliases_keep_their_order(booted_world):
     """save.c 281-289 writes the aliases in array order and fread_char
     774-788 reads them back in that order, at most MAX_ALIAS of them."""
@@ -314,7 +404,177 @@ def test_old_dict_aliases_still_load(booted_world):
         _gone(loaded)
 
 
+@pytest.mark.parametrize(
+    "saved, loaded_title",
+    [
+        ("  the Implementor", " the Implementor"),  # fread_string skips blanks
+        (" the Knight", " the Knight"),
+        ("!Shiny", "!Shiny"),
+        ("", " "),  # an empty title reads back as one space
+    ],
+)
+def test_a_title_reads_back_the_stock_way(booted_world, saved, loaded_title):
+    """save.c fread_char 1086-1098: fread_string skips leading blanks, then a
+    space goes in front unless the title starts with . , ! or ?."""
+    pc = make_pc(name="Autitle", level=10)
+    pc.save()
+    _edit_pfile("Autitle", _title=saved)
+    pc.extract(True)
+    loaded = _load("Autitle")
+    try:
+        assert loaded.title == loaded_title
+    finally:
+        _gone(loaded)
+
+
+def test_time_offline_restores_hit_mana_and_move(booted_world, monkeypatch):
+    """save.c fread_char 916-931: at End, hit, mana and move go up by
+    (current_time - LogO) * 25 / 7200 percent of what is missing, at most
+    100, unless the character is poisoned or plagued."""
+    monkeypatch.setattr(merc, "current_time", 1_000_000)
+    pc = make_pc(name="Auregen", level=10)
+    pc.max_hit, pc.hit = 100, 10
+    pc.max_mana, pc.mana = 200, 0
+    pc.max_move, pc.move = 50, 49
+    _quit_to_disk(pc)
+    assert _read_pfile("Auregen")["logoff"] == 1_000_000
+    monkeypatch.setattr(merc, "current_time", 1_000_000 + 2 * 60 * 60)  # 25%
+    loaded = _load("Auregen")
+    try:
+        assert (loaded.hit, loaded.mana, loaded.move) == (10 + 22, 0 + 50, 49 + 0)
+    finally:
+        _gone(loaded)
+
+
+def test_time_offline_restores_nothing_while_poisoned(booted_world, monkeypatch):
+    monkeypatch.setattr(merc, "current_time", 1_000_000)
+    pc = make_pc(name="Auregenpois", level=10)
+    pc.max_hit, pc.hit = 100, 10
+    pc.affected_by.set_bit(merc.AFF_POISON)
+    _quit_to_disk(pc)
+    monkeypatch.setattr(merc, "current_time", 1_000_000 + 8 * 60 * 60)
+    loaded = _load("Auregenpois")
+    try:
+        assert loaded.hit == 10
+    finally:
+        _gone(loaded)
+
+
+def test_a_pfile_with_no_logoff_restores_nothing(booted_world, monkeypatch):
+    """save.c 733: lastlogoff starts at current_time, so no LogO, no gain."""
+    monkeypatch.setattr(merc, "current_time", 1_000_000)
+    pc = make_pc(name="Auregennone", level=10)
+    pc.max_hit, pc.hit = 100, 10
+    pc.save()
+    with open(_player_path("Auregennone")) as fp:
+        data = json.load(fp)
+    data[PC_KEY].pop("logoff", None)
+    with open(_player_path("Auregennone"), "w") as fp:
+        json.dump(data, fp)
+    pc.extract(True)
+    monkeypatch.setattr(merc, "current_time", 1_000_000 + 8 * 60 * 60)
+    loaded = _load("Auregennone")
+    try:
+        assert loaded.hit == 10
+    finally:
+        _gone(loaded)
+
+
+@pytest.mark.parametrize(
+    "version, level, trust, gold, want_level, want_trust, want_gold",
+    [
+        (3, 40, 0, 500, 40, 0, 5),  # < 4: gold / 100
+        (2, 39, 36, 500, 58, 51, 5),  # < 3: levels and trust remapped
+        (2, 30, 0, 500, 30, 0, 5),  # < 3 but not above 35: unchanged
+        (4, 40, 0, 500, 40, 0, 500),
+        (5, 40, 0, 500, 40, 0, 500),
+    ],
+)
+def test_old_versions_are_brought_up_to_date(
+    booted_world, version, level, trust, gold, want_level, want_trust, want_gold
+):
+    """save.c load_char_obj 666-691: version < 3 maps old immortal levels
+    and trust, version < 4 divides gold by 100."""
+    pc = make_pc(name="Auversup", level=10)
+    pc.save()
+    _edit_pfile("Auversup", version=version, level=level, _trust=trust, gold=gold)
+    pc.extract(True)
+    loaded = _load("Auversup")
+    try:
+        assert (loaded.level, loaded._trust, loaded.gold) == (want_level, want_trust, want_gold)
+    finally:
+        _gone(loaded)
+
+
+def test_version_one_gets_the_basic_skills(booted_world):
+    """save.c load_char_obj 658-664: version < 2 adds rom basics, the class
+    base and default groups (the default group costs points) and recall
+    at 50."""
+    pc = make_pc(name="Auversone", guild="cleric", level=10)
+    pc.save()
+    _edit_pfile("Auversone", version=1, learned={}, group_known={}, points=0)
+    pc.extract(True)
+    loaded = _load("Auversone")
+    try:
+        guild = const.guild_table["cleric"]
+        assert loaded.group_known.get("rom basics")
+        assert loaded.group_known.get(guild.base_group)
+        assert loaded.group_known.get(guild.default_group)
+        assert loaded.learned.get("recall") == 50
+        assert loaded.points > 0
+    finally:
+        _gone(loaded)
+
+
 # --- the room (fread_char 1036-1043, nanny CON_READ_MOTD) --------------------
+
+
+def test_a_stale_room_id_still_returns_the_player_to_the_saved_room(new_login, discord):
+    """save.c fread_char 1036-1043 reads Room as a vnum. Room instance ids
+    change at every reboot, so the port, which looked the room up by its
+    old id, sent every player to the temple after a reboot."""
+    d = new_login
+    try:
+        _create_and_quit(d, "Auroomkeep")
+        _edit_pfile("Auroomkeep", _environment=987654321, _room_vnum=3014)
+        d = _log_back_in("Auroomkeep")
+        assert d.character.in_room.vnum == 3014
+        assert discord.drain() == []
+    finally:
+        if d.character is not None and d.is_connected(nanny.con_playing):
+            d.character.extract(True)
+        comm.close_socket(d)
+
+
+def test_a_room_that_no_longer_exists_means_limbo(new_login, discord):
+    """save.c 1039-1040: get_room_index NULL gives ROOM_VNUM_LIMBO."""
+    d = new_login
+    try:
+        _create_and_quit(d, "Auroomgone")
+        _edit_pfile("Auroomgone", _environment=987654321, _room_vnum=99999)
+        d = _log_back_in("Auroomgone")
+        assert d.character.in_room.vnum == merc.ROOM_VNUM_LIMBO
+        assert discord.drain() == []
+    finally:
+        if d.character is not None and d.is_connected(nanny.con_playing):
+            d.character.extract(True)
+        comm.close_socket(d)
+
+
+def test_a_stale_room_id_that_is_now_a_mob_is_not_used(booted_world):
+    """A reused id that is not a room is not the saved room."""
+    pc = make_pc(name="Auroommob", level=10, room_vnum=3014)
+    pc.save()
+    mob = object_creator.create_mobile(instance.npc_templates[3000])
+    _room(3001).put(mob)
+    _edit_pfile("Auroommob", _environment=mob.instance_id)
+    pc.extract(True)
+    loaded = _load("Auroommob")
+    try:
+        assert loaded._environment == instance.instances_by_room[3014][0]
+    finally:
+        _gone(loaded)
+        mob.extract(True)
 
 
 # --- fwrite_obj / fread_obj (save.c 405-532, 1344-1664) ----------------------

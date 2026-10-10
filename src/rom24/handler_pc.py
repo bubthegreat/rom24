@@ -152,12 +152,13 @@ class Pc(living.Living):
                 saved_alias = kwargs.pop("alias", {})
                 [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
                 self.alias = self._read_aliases(saved_alias)
-                if self._fighting:
-                    self._fighting = None
+                # Stock writes a fighting character as standing (save.c
+                # 225-226); a pfile saved before that rule may hold either.
+                self._fighting = None
+                if self.position == merc.POS_FIGHTING:
                     self.position = merc.POS_STANDING
-                if self.environment:
-                    if self._environment not in instance.global_instances.keys():
-                        self.environment = None
+                self._read_room()
+                self._read_session_fields()
                 # Defensive repair: a pfile saved while affected_by/act/comm
                 # was corrupted to None (eg. by the Task 7 rem_bit/set_bit
                 # assignment bug) must not keep crashing every load. Replace
@@ -177,16 +178,13 @@ class Pc(living.Living):
                 # new_char's 0, the mage, when the pfile names no class.
                 if self.guild is None:
                     self.guild = const.guild_table["mage"]
-                # Stock save.c load_char_obj's "initialize race" block re-ORs
-                # the race's base affects into affected_by on every load:
-                # ch->affected_by = ch->affected_by|race_table[ch->race].aff.
-                # A pfile saved without those bits (eg. written before a
-                # race's aff bits existed, or before this fix) must pick
-                # them up on the next load; an OR is idempotent, so this is
-                # a no-op for a pfile that already has them.
-                self.affected_by.set_bit(self.race.aff)
+                self._read_learned()
                 # Stock fread_char re-adds every saved group with gn_add.
                 self.load_groups(self.group_known)
+                # Stock fread_char "Affc" (831-853) puts each affect at the
+                # head of ch->affected, so a load reverses the saved list.
+                self.affected.reverse()
+                self._regain_offline(lastlogoff)
                 # Stock never persists master/leader, and saves pets through
                 # a separate fwrite_pet block ("pet_save", held above in
                 # self._pet_save). The ids we do persist are stale the moment
@@ -279,6 +277,8 @@ class Pc(living.Living):
                     if item is not None:
                         self.carry_number += item.get_number()
                         self.carry_weight += item.get_weight()
+                self._init_race()
+                self._upgrade_version()
             # Stock load_char_obj: ch->id = get_pc_id() for every character
             # it makes, new or returning, and fread_char's "Id" key then
             # overwrites it, so a saved character keeps its id. Pfiles saved
@@ -309,6 +309,121 @@ class Pc(living.Living):
                 break
             aliases[name] = sub
         return aliases
+
+    def _read_room(self):
+        """Stock fread_char "Room" (save.c 1036-1043) reads a room vnum:
+        get_room_index(vnum), or ROOM_VNUM_LIMBO when there is none. A
+        room's instance id changes at every reboot, so the saved id counts
+        only while it is still that very room. No room at all (a pfile from
+        before _room_vnum) leaves in_room unset, as stock does with no
+        Room line."""
+        room = instance.global_instances.get(self._environment)
+        if not getattr(room, "is_room", False):
+            room = None
+        vnum = self._room_vnum
+        if vnum is None:
+            self._environment = room.instance_id if room is not None else None
+            return
+        if room is None or room.vnum != vnum:
+            ids = instance.instances_by_room.get(vnum) or instance.instances_by_room.get(
+                merc.ROOM_VNUM_LIMBO
+            )
+            room = instance.rooms.get(ids[0]) if ids else None
+        self._environment = room.instance_id if room is not None else None
+        self._room_vnum = room.vnum if room is not None else None
+
+    def _read_session_fields(self):
+        """What stock fwrite_char never writes starts as new_char (recycle.c
+        313-337), new_pcdata (400-408) and load_char_obj (save.c 548-569)
+        make it: confirm_delete FALSE (560), no prefix, an empty replay
+        buffer, no creation data, and timer, wait and daze 0."""
+        self.confirm_delete = False
+        self.prefix = ""
+        self.buffer = []
+        self.gen_data = None
+        self.timer = 0
+        self.wait = 0
+        self.daze = 0
+        # Stock fread_char "Titl" (1086-1098): fread_string skips leading
+        # blanks, then a space goes in front unless the title starts with
+        # . , ! or ? (an empty title reads back as one space).
+        title = self._title.lstrip() if isinstance(self._title, str) else ""
+        self._title = title if title[:1] in (".", ",", "!", "?") else " " + title
+
+    def _read_learned(self):
+        """Stock fread_char "Sk" (save.c 1057-1075): a skill is written only
+        when learned > 0 (291-298), and a name skill_lookup cannot find is
+        bugged and dropped."""
+        learned = {}
+        for name, value in self.learned.items():
+            if not value or value <= 0:
+                continue
+            sn = name if name in const.skill_table else handler_magic.skill_lookup(name)
+            if sn is None:
+                logger.error("BUG: Fread_char: unknown skill. %s", name)
+                continue
+            learned[sn] = value
+        self.learned = learned
+
+    def _regain_offline(self, lastlogoff):
+        """Stock fread_char at End (save.c 916-931): hit, mana and move go
+        up by (current_time - LogO) * 25 / 7200 percent of what is missing,
+        at most 100, unless the character is poisoned or plagued."""
+        percent = game_utils.c_div((merc.current_time - lastlogoff) * 25, 2 * 60 * 60)
+        percent = min(percent, 100)
+        if (
+            percent > 0
+            and not self.is_affected(merc.AFF_POISON)
+            and not self.is_affected(merc.AFF_PLAGUE)
+        ):
+            self.hit += game_utils.c_div((self.max_hit - self.hit) * percent, 100)
+            self.mana += game_utils.c_div((self.max_mana - self.mana) * percent, 100)
+            self.move += game_utils.c_div((self.max_move - self.move) * percent, 100)
+
+    def _init_race(self):
+        """Stock load_char_obj's "initialize race" block (save.c 631-653):
+        size from pc_race_table, dam_type 17 (punch), the race's skills
+        again (group_add, no cost), and the race's aff, imm, res, vuln,
+        form and parts. fwrite_char writes no imm, res, vuln, form or
+        parts, so those are the race's own bits (new_char zeroes them);
+        affected_by is written, so the race's bits are OR'ed in."""
+        race = self.race
+        pc_race = const.pc_race_table.get(race.name)
+        if pc_race is not None:
+            self.size = pc_race.size
+        self.dam_type = 17
+        for skill in pc_race.skills if pc_race is not None else ():
+            if not skill:
+                break
+            self.group_add(skill, False)
+        self.affected_by.set_bit(race.aff)
+        self.imm_flags = bit.Bit(flags=tables.imm_flags)
+        self.imm_flags.set_bit(race.imm)
+        self.res_flags = bit.Bit(flags=tables.imm_flags)
+        self.res_flags.set_bit(race.res)
+        self.vuln_flags = bit.Bit(flags=tables.imm_flags)
+        self.vuln_flags.set_bit(race.vuln)
+        self.form = bit.Bit(flags=tables.form_flags)
+        self.form.set_bit(race.form)
+        self.parts = bit.Bit(flags=tables.part_flags)
+        self.parts.set_bit(race.parts)
+
+    def _upgrade_version(self):
+        """Stock load_char_obj's version fixups (save.c 656-691). Every
+        pfile the port writes says version 5; these run only for an older
+        one."""
+        if self.version < 2:
+            self.group_add("rom basics", False)
+            self.group_add(self.guild.base_group, False)
+            self.group_add(self.guild.default_group, True)
+            self.learned["recall"] = 50
+        if self.version < 3 and (self.level > 35 or self._trust > 35):
+            self.level = {40: 60, 39: 58, 38: 56, 37: 53}.get(self.level, self.level)
+            self._trust = {40: 60, 39: 58, 38: 56, 37: 53, 36: 51}.get(
+                self._trust, self._trust
+            )
+        if self.version < 4:
+            self.gold = game_utils.c_div(self.gold, 100)
 
     def _carry_worn_item(self, item):
         holder = item.environment  # eg. the room it was dropped in

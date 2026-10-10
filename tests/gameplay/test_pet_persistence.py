@@ -76,6 +76,12 @@ def _buy_pet(name, pet="kitten Fluffy"):
 
 def _gone(ch):
     if ch.instance_id in instance.characters:
+        # A pfile load finds its saved room by vnum (save.c fread_char
+        # "Room"), but only the MOTD stands the character in it.
+        room = ch.in_room
+        if room is not None and ch.instance_id not in room.people:
+            ch._environment = None
+            room.put(ch)
         ch.extract(True)
 
 
