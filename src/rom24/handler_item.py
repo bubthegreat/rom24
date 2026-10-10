@@ -967,13 +967,6 @@ def _flag_sets():
     )
 
 
-# Stock reset_area (db.c 1419) sets ITEM_INVENTORY on a shopkeeper's
-# stock. The port's reset stores that flag as "shop_inventory", the name
-# every shop reader uses; the area loader names it "inventory". Both are
-# ITEM_INVENTORY (Task 16 owns unifying the names).
-_SHOP_INVENTORY = "shop_inventory"
-
-
 def stock_extra_flags(item):
     """Stock obj->extra_flags for the port's named flags."""
     names = item.item_attributes | item.item_restrictions
@@ -981,8 +974,6 @@ def stock_extra_flags(item):
     for name, bit in _EXTRA_FLAG_NAMES:
         if name in names:
             bits |= bit
-    if _SHOP_INVENTORY in names:
-        bits |= merc.ITEM_INVENTORY
     return bits
 
 
@@ -1011,14 +1002,11 @@ def stock_weapon_flags(item):
 def set_stock_extra_flags(item, bits):
     """Stock `obj->extra_flags = bits`: the extra flag names become exactly
     those of `bits`. Wear flags ("take", "no_sac") are left alone."""
-    names = {name for name, _ in _EXTRA_FLAG_NAMES} | {_SHOP_INVENTORY}
+    names = {name for name, _ in _EXTRA_FLAG_NAMES}
     item.flags._item_attributes -= names
     item.flags._item_restrictions -= names
     out = _flag_sets()
     game_utils.item_flags_from_bits(bits, out, "extra flags")
-    if "inventory" in out.attributes:
-        # Set ITEM_INVENTORY under the name the shop code reads.
-        out.attributes = (out.attributes - {"inventory"}) | {_SHOP_INVENTORY}
     item.flags._item_attributes |= out.attributes
     item.flags._item_restrictions |= out.restrictions
 

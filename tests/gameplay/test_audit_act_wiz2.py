@@ -455,7 +455,7 @@ SHOP_ITEM = 600  # given by a 'G' reset to a New Ofcol shopkeeper
 def test_ostat_and_oset_treat_shop_stock_as_inventory(discord, booted_world):
     """db.c reset_area 1419 sets ITEM_INVENTORY on every object a 'G'
     reset gives a shopkeeper. The port stores that flag as
-    "shop_inventory" (db.py g_e_reset), and the stock-number converters
+    "shop_inventory" (db.py g_e_reset; Task 16 made it "inventory"), and the stock-number converters
     read only "inventory": ostat showed "Extra bits: none" and "set obj X
     extra 0" left the flag set. ostat (1238-1240) prints the flag, extra 0
     clears it (3931-3935), and setting ITEM_INVENTORY sets the name the
@@ -468,14 +468,14 @@ def test_ostat_and_oset_treat_shop_stock_as_inventory(discord, booted_world):
     item = instance.items[keeper.inventory[0]]
     item.name = "osetshopthing"
     try:
-        assert item.vnum == SHOP_ITEM and item.flags.shop_inventory
+        assert item.vnum == SHOP_ITEM and item.flags.inventory
         extra = [line for line in run(imm, "ostat osetshopthing").split("\n") if line.startswith("Extra bits: ")]
         assert "inventory" in extra[0].split(": ", 1)[1].split()
         assert run(imm, "set obj osetshopthing extra 0") == ""
-        assert not item.flags.shop_inventory
+        assert not item.flags.inventory
         assert "Extra bits: none\n" in run(imm, "ostat osetshopthing")
         assert run(imm, "set obj osetshopthing extra %d" % merc.ITEM_INVENTORY) == ""
-        assert item.flags.shop_inventory
+        assert item.flags.inventory
         assert "Extra bits: inventory\n" in run(imm, "ostat osetshopthing")
         assert discord.drain() == []
     finally:

@@ -49,13 +49,13 @@ def test_buy_adds_item_deducts_coin(booted_world):
 def test_list_shows_unlimited_quantity_for_shop_inventory_items(booted_world):
     """A shop-inventory item (stock's ITEM_INVENTORY) lists with an
     unlimited '--' quantity. Checking ``item.inventory`` (contained
-    sub-items) instead of ``item.flags.shop_inventory`` listed it with a
+    sub-items) instead of ``item.flags.inventory`` listed it with a
     plain count instead."""
     pc = make_pc(name="Browser2", room_vnum=3010)
     keeper = shop_utils.find_keeper(pc)
     assert keeper is not None, "no shopkeeper found in the grocer's room"
     torch = spawn_item(3030, keeper)
-    torch.flags.shop_inventory = True
+    torch.flags.inventory = True
 
     out = run(pc, "list")
 

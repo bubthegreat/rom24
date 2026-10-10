@@ -21,6 +21,11 @@ class ItemFlags:
         self._item_attributes = set({})
         if iaf_data:
             self._item_attributes |= set(iaf_data)
+        # The reset used to store ITEM_INVENTORY as "shop_inventory". Read
+        # an object saved under that name as "inventory", the one name now.
+        if "shop_inventory" in self._item_attributes:
+            self._item_attributes -= {"shop_inventory"}
+            self._item_attributes |= {"inventory"}
 
         self._item_restrictions = set({})
         if ir_data:
@@ -697,18 +702,16 @@ class ItemFlags:
             self._item_attributes -= {func_name}
 
     @property
-    def shop_inventory(self):
-        """
-        TODO: write documentation
-        """
+    def inventory(self):
+        """Stock ITEM_INVENTORY (tables.c extra_flags names it "inventory"):
+        a shopkeeper's unlimited stock (db.c reset_area 1419), or an index
+        that has the flag (object 2384). One name for the area loader, the
+        reset and every reader."""
         func_name = sys._getframe().f_code.co_name
         return func_name if func_name in self._item_attributes else False
 
-    @shop_inventory.setter
-    def shop_inventory(self, has_restr):
-        """
-        TODO: write documentation
-        """
+    @inventory.setter
+    def inventory(self, has_restr):
         func_name = sys._getframe().f_code.co_name
         if has_restr:
             self._item_attributes |= {func_name}

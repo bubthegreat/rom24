@@ -980,7 +980,7 @@ def test_get_cost_uses_profit_buy_profit_sell_and_the_inventory_discount(discord
         assert shop_utils.get_cost(keeper, bread, False) == 40
         assert shop_utils.get_cost(keeper, sword, False) == 0
         twin = _bread(keeper)
-        twin.flags.shop_inventory = True
+        twin.flags.inventory = True
         assert shop_utils.get_cost(keeper, bread, False) == 20
         assert discord.drain() == []
     finally:
@@ -997,7 +997,7 @@ def test_buy_haggles_and_unlimited_stock_stays(discord, booted_world, monkeypatc
     keeper = _grocer()
     lantern = next(
         instance.items[i] for i in keeper.inventory
-        if instance.items[i].vnum == LANTERN and instance.items[i].flags.shop_inventory
+        if instance.items[i].vnum == LANTERN and instance.items[i].flags.inventory
     )
     pc = make_pc(name="Aohaggle", guild="thief", room_vnum=SHOP, level=50)
     pc.learned = {"haggle": 100}

@@ -109,7 +109,7 @@ def do_buy(ctx):
             ch.reply = keeper
             return
         items = [obj]
-        if not obj.flags.shop_inventory:
+        if not obj.flags.inventory:
             # Stock act_obj.c do_buy 2638-2658: count from obj along the
             # keeper's list while each next object is a twin (same index,
             # str_cmp short description); the first other object ends it.
@@ -190,7 +190,7 @@ def do_buy(ctx):
         ch.deduct_cost(cost * number)
         keeper.gold += game_utils.c_div(cost * number, 100)
         keeper.silver += cost * number - game_utils.c_div(cost * number, 100) * 100
-        if obj.flags.shop_inventory:
+        if obj.flags.inventory:
             # Stock act_obj.c do_buy 2721-2722: unlimited stock is never
             # handed over; each copy is a new object.
             items = [
@@ -198,7 +198,7 @@ def do_buy(ctx):
                 for _ in range(number)
             ]
         for t_obj in items:
-            if not obj.flags.shop_inventory:
+            if not obj.flags.inventory:
                 keeper.get(t_obj)
             # Stock act_obj.c do_buy 2730-2732: a timer the shop gave (no
             # HAD_TIMER) is cleared, then HAD_TIMER is.

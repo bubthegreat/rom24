@@ -1161,7 +1161,7 @@ def make_corpse(ch):
             item.flags.rot_death = False
         item.flags.vis_death = False
 
-        if item.flags.shop_inventory:
+        if item.flags.inventory:
             item.extract()
         elif floating:
             if item.flags.rot_death:  # get rid of it! */
@@ -1621,7 +1621,7 @@ def disarm(ch, victim):
     handler_game.act("$n disarms $N!", ch, None, victim, TO_NOTVICT)
     # Stock obj_from_char: unequip and remove from the victim in one step.
     victim.get(item)
-    if item.flags.no_drop or item.flags.shop_inventory:
+    if item.flags.no_drop or item.flags.inventory:
         victim.put(item)
     else:
         victim.in_room.put(item)

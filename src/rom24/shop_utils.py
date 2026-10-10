@@ -55,7 +55,7 @@ def obj_to_keeper(item, ch):
     for t_item_id in ch.inventory:
         t_item = instance.items[t_item_id]
         if is_twin(item, t_item):
-            if t_item.flags.shop_inventory:
+            if t_item.flags.inventory:
                 item.extract()
                 return
             item.cost = t_item.cost  # keep it standard
@@ -90,7 +90,7 @@ def get_cost(keeper, item, fBuy):
                 # Stock act_obj.c get_cost 2477-2486: each twin halves the
                 # price if it is ITEM_INVENTORY, else takes a quarter off.
                 if is_twin(item, item2):
-                    if item2.flags.shop_inventory:
+                    if item2.flags.inventory:
                         cost = game_utils.c_div(cost, 2)
                     else:
                         cost = game_utils.c_div(cost * 3, 4)

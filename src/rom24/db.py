@@ -305,7 +305,8 @@ def g_e_reset(pReset, last, level, npc):
         # new_format one. Every port template is new_format, so the level
         # is always 0.
         item = object_creator.create_item(itemTemplate, 0)
-        item.flags.shop_inventory = True
+        # Stock db.c 1419: SET_BIT(obj->extra_flags, ITEM_INVENTORY).
+        item.flags.inventory = True
     else:
         if pReset.arg2 > 50:  # old format */
             limit = 6

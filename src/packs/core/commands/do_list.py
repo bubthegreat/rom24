@@ -70,7 +70,7 @@ def do_list(ctx):
             if not found:
                 found = True
                 ch.send("[[Lv Price Qty]] Item\n")
-            if item.flags.shop_inventory:
+            if item.flags.inventory:
                 count = "--"
             else:
                 count = 1
