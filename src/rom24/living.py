@@ -69,6 +69,38 @@ class Grouping:
             return
         self._clan = value
 
+    def is_friend(ch, victim):
+        """Stock handler.c is_friend 50-91 ("friend stuff -- for NPC's
+        mostly"). Stock never calls it; the port had no copy."""
+        if ch.is_same_group(victim):
+            return True
+        if not ch.is_npc():
+            return False
+        if not victim.is_npc():
+            return bool(ch.off_flags.is_set(merc.ASSIST_PLAYERS))
+        if ch.is_affected(merc.AFF_CHARM):
+            return False
+        if ch.off_flags.is_set(merc.ASSIST_ALL):
+            return True
+        if ch.group and ch.group == victim.group:
+            return True
+        if ch.off_flags.is_set(merc.ASSIST_VNUM) and ch.vnum == victim.vnum:
+            return True
+        if ch.off_flags.is_set(merc.ASSIST_RACE) and ch.race == victim.race:
+            return True
+        if (
+            ch.off_flags.is_set(merc.ASSIST_ALIGN)
+            and not ch.act.is_set(merc.ACT_NOALIGN)
+            and not victim.act.is_set(merc.ACT_NOALIGN)
+            and (
+                (ch.is_good() and victim.is_good())
+                or (ch.is_evil() and victim.is_evil())
+                or (ch.is_neutral() and victim.is_neutral())
+            )
+        ):
+            return True
+        return False
+
     def is_clan(ch):
         return ch.clan.name != ""
 
@@ -329,6 +361,16 @@ class Living(
 
     def is_npc(self):
         return self.act.is_set(merc.ACT_IS_NPC)
+
+    def is_old_mob(self):
+        """Stock handler.c is_old_mob 342-349: FALSE with no pIndexData (a
+        PC) or a new-format index, TRUE otherwise. Stock never calls it."""
+        if not self.is_npc():
+            return False
+        template = instance.npc_templates.get(self.vnum)
+        if template is None:
+            return False
+        return not template.new_format
 
     @property
     def is_pc(self):

@@ -37,6 +37,12 @@ def prefix_lookup(pdict, arg):
     return None
 
 
+def material_lookup(name):
+    """Stock handler.c material_lookup 109-113: always 0. The port keeps
+    materials as names, and nothing calls this (nor does stock)."""
+    return 0
+
+
 def value_lookup(pdict, arg):
     if not arg:
         return None

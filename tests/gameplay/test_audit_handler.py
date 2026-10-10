@@ -955,3 +955,102 @@ def test_a_pfile_keeps_newest_first_affect_lists(monkeypatch, tmp_path, discord,
         assert discord.drain() == []
     finally:
         _gone(ring, pc, loaded)
+
+
+# --- is_friend, is_old_mob, material_lookup (handler.c 50-112, 342-349) --------
+# Stock defines these and never calls them; the port lacked them.
+
+
+def _friend_pair(room):
+    a = spawn_mob(CITYGUARD, room)
+    b = spawn_mob(CITYGUARD, room)
+    for mob in (a, b):
+        mob.off_flags.bits = 0
+        mob.act.rem_bit(merc.ACT_NOALIGN)
+        mob.group = 0
+        mob.alignment = 0
+    return a, b
+
+
+@pytest.mark.parametrize(
+    "setup, expected",
+    [
+        ("nothing", False),
+        ("assist_all", True),
+        ("assist_all_charmed", False),
+        ("same_group_number", True),
+        ("assist_vnum", True),
+        ("assist_race", True),
+        ("assist_align", True),
+        ("assist_align_noalign", False),
+        ("assist_align_other_side", False),
+        ("same_leader", True),
+    ],
+)
+def test_is_friend_npc_rules(discord, booted_world, setup, expected):
+    """handler.c is_friend 50-91 for two mobs."""
+    a, b = _friend_pair(_room(ROOM))
+    try:
+        if setup.startswith("assist_all"):
+            a.off_flags.set_bit(merc.ASSIST_ALL)
+            if setup.endswith("charmed"):
+                a.affected_by.set_bit(merc.AFF_CHARM)
+        elif setup == "same_group_number":
+            a.group = b.group = 7
+        elif setup == "assist_vnum":
+            a.off_flags.set_bit(merc.ASSIST_VNUM)
+        elif setup == "assist_race":
+            a.off_flags.set_bit(merc.ASSIST_RACE)
+        elif setup.startswith("assist_align"):
+            a.off_flags.set_bit(merc.ASSIST_ALIGN)
+            a.alignment = b.alignment = 500
+            if setup.endswith("noalign"):
+                b.act.set_bit(merc.ACT_NOALIGN)
+            if setup.endswith("other_side"):
+                b.alignment = -500
+        elif setup == "same_leader":
+            b.leader = a.instance_id
+        assert a.is_friend(b) is expected
+    finally:
+        _gone(a, b)
+
+
+def test_is_friend_with_players(discord, booted_world):
+    """handler.c is_friend 52-63: a PC's only friends are its group; a mob
+    befriends a PC only with ASSIST_PLAYERS."""
+    room = _room(ROOM)
+    pc = make_pc(name="Friendpc", room_vnum=ROOM)
+    mob = spawn_mob(CITYGUARD, room)
+    try:
+        mob.off_flags.bits = 0
+        assert pc.is_friend(mob) is False
+        assert mob.is_friend(pc) is False
+        mob.off_flags.set_bit(merc.ASSIST_PLAYERS)
+        assert mob.is_friend(pc) is True
+        mob.off_flags.bits = 0
+        mob.leader = pc.instance_id
+        assert pc.is_friend(mob) is True
+    finally:
+        _gone(mob, pc)
+
+
+def test_is_old_mob(monkeypatch, discord, booted_world):
+    """handler.c is_old_mob 342-349: FALSE without pIndexData (a PC) or
+    for a new-format index; TRUE for an old-format one."""
+    pc = make_pc(name="Oldmobpc", room_vnum=ROOM)
+    mob = spawn_mob(CITYGUARD, _room(ROOM))
+    try:
+        assert pc.is_old_mob() is False
+        assert mob.is_old_mob() is False
+        monkeypatch.setattr(instance.npc_templates[CITYGUARD], "new_format", False)
+        assert mob.is_old_mob() is True
+    finally:
+        _gone(mob, pc)
+
+
+def test_material_lookup_is_zero(discord, booted_world):
+    """handler.c material_lookup 109-113 returns 0 for any name."""
+    from rom24 import state_checks
+
+    assert state_checks.material_lookup("iron") == 0
+    assert state_checks.material_lookup("") == 0
