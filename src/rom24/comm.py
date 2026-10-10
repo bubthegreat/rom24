@@ -66,7 +66,17 @@ def read_from_buffer(d, line):
 
     Stock makes a blank line " "; the port keeps "" (miniboa strips the
     line, and nanny strips it again as stock nanny does), so " " stands in
-    for it only in the repeat test and as the last line."""
+    for it only in the repeat test and as the last line.
+
+    Port stopgap (Task 18 fix round 1; wave-4 backlog item 33): at the
+    name prompt and the three password prompts the line passes untouched
+    and does not become the last line. Stock filters it and runs "!" there
+    too, so a password made before Task 18 that starts with "!" (it would
+    become the name) or holds a letter outside ASCII (it would be dropped)
+    could no longer be typed, and neither could a name outside ASCII that
+    an old pfile holds (con_get_name lets one log in)."""
+    if _at_login_prompt(d):
+        return line
     incomm = []
     for c in line:
         if len(incomm) >= merc.MAX_INPUT_LENGTH - 2:
@@ -102,6 +112,23 @@ def read_from_buffer(d, line):
     else:
         d.inlast = text
     return "" if text.strip() == "" else text
+
+
+def _at_login_prompt(d):
+    """True while d waits for a name or a password: the name, an old
+    password, a new one, or the new one again."""
+    is_connected = getattr(d, "is_connected", None)
+    if is_connected is None:
+        return False
+    return any(
+        is_connected(state)
+        for state in (
+            nanny.con_get_name,
+            nanny.con_get_old_password,
+            nanny.con_get_new_password,
+            nanny.con_confirm_new_password,
+        )
+    )
 
 
 def _write_to_descriptor(d, txt):
@@ -153,8 +180,6 @@ def stop_idling(ch):
 
 def _process_descriptor(d):
     """Run one queued input line. A failure reaches only this descriptor."""
-    if d.command_list:
-        d.command_list[0] = read_from_buffer(d, d.command_list[0])
     head = d.command_list[0] if d.command_list else None
     queued = len(d.command_list)
     playing = d.is_connected(nanny.con_playing)
@@ -178,6 +203,10 @@ def _process_descriptor(d):
     d.send_pending = True
     paging = _paging(d)
     with boundary.guard("command", ch=ch, cmd=cmd, room=room, trips=False) as g:
+        # Stock game_loop: read_from_buffer makes the line (inside the
+        # guard: if it raises, the raw line is dropped below, not retried).
+        if d.command_list:
+            d.command_list[0] = head = read_from_buffer(d, d.command_list[0])
         # Stock comm.c game_loop (763): stop_idling(d->character) for every
         # line read, before the pager, the interpreter or the nanny.
         stop_idling(d.character)

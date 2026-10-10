@@ -1086,3 +1086,137 @@ def test_battle_prompt_capitalizes_only_its_first_letter(booted_world, discord, 
         pc.fighting = None
         pc.position = merc.POS_STANDING
         _gone(mob, pc)
+
+
+# --- Task 18 fix round 1 -----------------------------------------------------
+
+
+def test_a_read_from_buffer_failure_drops_the_line(booted_world, discord, descriptors, monkeypatch):
+    """read_from_buffer runs inside boundary.guard("command"): a raise is
+    posted once, and the line is dropped, not run again every pass."""
+    from rom24 import comm
+
+    pc = make_pc(name="Readraise", room_vnum=ROOM)
+    d = descriptors(pc, 1)
+
+    def _boom(d, line):
+        raise RuntimeError("read_from_buffer broke")
+
+    monkeypatch.setattr(comm, "read_from_buffer", _boom)
+    try:
+        d.command_list.append("say hello")
+        d.cmd_ready = True
+        comm.process_input()
+        comm.process_input()
+        posts = discord.drain()
+        assert len(posts) == 1 and "read_from_buffer broke" in posts[0]
+        assert d.command_list == []
+        assert not d.cmd_ready
+    finally:
+        _gone(pc)
+
+
+class _LoginSock(_FakeSock):
+    def __init__(self):
+        super().__init__(1)
+
+
+@pytest.fixture
+def logins(booted_world, monkeypatch):
+    """Connections at the "Name:" prompt, wired the way the game loop
+    wires them, each closed (and its character extracted) afterwards."""
+    import os
+
+    from rom24 import comm, nanny, settings
+    from rom24.miniboa.telnet import TelnetClient
+
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    # Not the first player ever, so no promotion to implementor.
+    open(os.path.join(settings.PLAYER_DIR, "someone"), "w").close()
+    made = []
+
+    def connect():
+        d = TelnetClient(_LoginSock(), ("127.0.0.1", 4000))
+        comm.init_descriptor(d)
+        d.send_buffer = ""
+        made.append(d)
+        return d
+
+    yield connect
+    for d in made:
+        ch = d.character
+        if (
+            d.is_connected(nanny.con_playing)
+            and ch is not None
+            and ch.instance_id in instance.characters
+        ):
+            ch.extract(True)
+        comm.close_socket(d)
+
+
+def _type_line(d, line):
+    from rom24 import comm
+
+    d.sock.sent.clear()
+    d.command_list.append(line)
+    d.cmd_ready = True
+    comm.process_input()
+    d.socket_send()
+    return b"".join(d.sock.sent).decode("cp1252").replace("\r\n", "\n")
+
+
+def _settle(d):
+    from rom24 import comm
+
+    while d.cmd_ready:
+        comm.process_input()
+    while d.showstr_point is not None:
+        _type_line(d, "")
+
+
+def _create_and_quit(logins, name, password):
+    """Character creation through the real nanny, then quit (a pfile)."""
+    from rom24 import nanny
+
+    d = logins()
+    for line in [name, "y", password, password, "human", "m", "warrior", "n", "n", "sword", ""]:
+        _type_line(d, line)
+    assert d.is_connected(nanny.con_playing), name
+    _settle(d)
+    _type_line(d, "quit")
+    assert not d.active
+
+
+def _log_in(logins, name, password):
+    from rom24 import nanny
+
+    d = logins()
+    _type_line(d, name)
+    assert d.is_connected(nanny.con_get_old_password), name
+    _type_line(d, password)
+    assert d.is_connected(nanny.con_read_motd), password
+    _type_line(d, "")
+    assert d.is_connected(nanny.con_playing)
+    _settle(d)
+    return d
+
+
+@pytest.mark.parametrize("password", ["!secret1", "pässword"])
+def test_a_password_with_a_bang_or_a_letter_outside_ascii_still_logs_in(
+    logins, discord, monkeypatch, password
+):
+    """Fix round 1 stopgap (wave-4 backlog item 33): read_from_buffer passes
+    a line at a password prompt untouched. Before, "!secret1" became the
+    last line (the name), and "pässword" lost its "ä", so such a password
+    made before Task 18 could not be typed any more. The character is made
+    with the input path as it was before Task 18 (no read_from_buffer)."""
+    from rom24 import comm
+
+    name = "Pwbang" if password.startswith("!") else "Pwumlaut"
+    with monkeypatch.context() as m:
+        m.setattr(comm, "read_from_buffer", lambda d, line: line)
+        _create_and_quit(logins, name, password)
+    d = _log_in(logins, name, password)
+    assert d.character.name == name
+    _type_line(d, "quit")
+    assert discord.drain() == []
