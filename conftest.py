@@ -7,12 +7,14 @@ tests under ``src/areas/<name>/tests/`` share the single boot instead of each
 trying to boot their own. It also puts the gameplay helpers on ``sys.path`` so
 area tests can ``from helpers import ...`` the same way the gameplay suite does.
 """
+import hashlib
 import logging
 import os
 import pathlib
 import random
 import sys
 import tempfile
+import warnings
 
 import pytest
 
@@ -59,6 +61,23 @@ def booted_world(tmp_path_factory):
     init_monitoring()
     db.boot_db()
     return db
+
+
+@pytest.fixture(autouse=True)
+def _seed_rng(request):
+    """Seed the game's RNG for each test from its node id.
+
+    Every game roll (game_utils.number_range, number_percent, number_bits,
+    the specs, create_mobile...) draws from the module-level ``random``.
+    Without a seed per test, a test's rolls depend on how many draws the
+    tests before it made, so a roll could pass in one file order and fail
+    in another (Task 8: test_recited_scroll_stores_spell_name failed in
+    reverse order on a shared roll of 100). A stable hash (not hash(),
+    which changes per process) keeps each test's seed the same in every
+    order and every run.
+    """
+    digest = hashlib.sha256(request.node.nodeid.encode("utf-8")).digest()
+    random.seed(int.from_bytes(digest[:8], "big"))
 
 
 @pytest.fixture(autouse=True)
@@ -189,6 +208,7 @@ def _snapshot_live_objects(request):
     from helpers import live_ids
 
     request.node._live_ids_before = live_ids() if instance.rooms else None
+    request.node._boot_world_before = _boot_world() if instance.rooms else None
 
 
 @pytest.hookimpl(wrapper=True)
@@ -210,6 +230,9 @@ def pytest_runtest_teardown(item, nextitem):
         before = item.__dict__.pop("_live_ids_before", None)
         if before is not None:
             _extract_leftovers(before)
+        boot = item.__dict__.pop("_boot_world_before", None)
+        if boot is not None:
+            _check_boot_world(item, boot)
 
 
 def _extract_leftovers(before):
@@ -228,3 +251,78 @@ def _extract_leftovers(before):
                 notify.reset()
     except Exception:
         logging.getLogger(__name__).exception("test isolation: cleanup failed")
+
+
+class BootWorldChangedWarning(UserWarning):
+    """A test moved or destroyed a character or object of the booted
+    world, which every later test shares."""
+
+
+def _boot_world():
+    """Where every boot-world character and object is, and each
+    character's gold and silver, before a test runs.
+
+    At the start of a test the registries hold only the boot world:
+    pytest_runtest_teardown extracts whatever the test before made.
+    """
+    from rom24 import instance
+
+    return {
+        "chars": {
+            cid: (getattr(ch, "_environment", None), ch.gold, ch.silver, getattr(ch, "vnum", None))
+            for cid, ch in instance.characters.items()
+        },
+        "items": {
+            iid: (getattr(it, "_environment", None), getattr(it, "vnum", None))
+            for iid, it in instance.items.items()
+        },
+    }
+
+
+def _describe(kind, oid, vnum):
+    return "%s %d (vnum %s)" % (kind, oid, vnum)
+
+
+def _check_boot_world(item, boot):
+    """Put every boot-world character's gold and silver back, then warn
+    (BootWorldChangedWarning) about each boot-world character or object
+    the test moved or destroyed. Never raises.
+
+    The coins go back with no warning: buying and selling move coins into
+    and out of the shopkeepers, which are boot mobs, and stock do_sell
+    (act_obj.c 2887-2892) reads a keeper's wealth, so a leak would change
+    later tests. This replaces the per-file _keeper_wealth fixtures.
+
+    A move or a loss is only reported, as a warning (it starts that way):
+    the test that did it should clean up after itself.
+    """
+    from rom24 import instance
+
+    try:
+        moved, lost = [], []
+        for cid, (room_id, gold, silver, vnum) in boot["chars"].items():
+            ch = instance.characters.get(cid)
+            if ch is None:
+                lost.append(_describe("character", cid, vnum))
+                continue
+            ch.gold, ch.silver = gold, silver
+            if getattr(ch, "_environment", None) != room_id:
+                moved.append(
+                    "%s from %s to %s" % (_describe("character", cid, vnum), room_id, ch._environment)
+                )
+        for iid, (holder, vnum) in boot["items"].items():
+            obj = instance.items.get(iid)
+            if obj is None:
+                lost.append(_describe("item", iid, vnum))
+            elif getattr(obj, "_environment", None) != holder:
+                moved.append("%s from %s to %s" % (_describe("item", iid, vnum), holder, obj._environment))
+        if moved or lost:
+            shown = (["moved " + m for m in moved] + ["destroyed " + d for d in lost])[:8]
+            warnings.warn(
+                BootWorldChangedWarning(
+                    "%s changed the boot world: %d moved, %d destroyed: %s"
+                    % (item.nodeid, len(moved), len(lost), "; ".join(shown))
+                )
+            )
+    except Exception:
+        logging.getLogger(__name__).exception("test isolation: boot-world check failed")

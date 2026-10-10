@@ -5,26 +5,8 @@ buy_type always scored 0, plus a nonexistent ``item.sell_extract`` attribute,
 ``item.get()`` called with no arg, and a broken ``obj_to_keeper``). These lock
 the buy/sell/list loop in the Midgaard general store (room 3010, the grocer).
 """
-import pytest
-
 from helpers import make_pc, spawn_item, run
-from rom24 import instance, merc, shop_utils
-
-
-@pytest.fixture(autouse=True)
-def _keeper_wealth(booted_world):
-    """The shopkeepers are boot mobs that outlive each test, and buy and
-    sell move coins into and out of them. Stock do_sell (act_obj.c
-    2887-2892) reads a keeper's wealth, so put every keeper's gold and
-    silver back after each test; later tests must not depend on order."""
-    saved = [
-        (ch, ch.gold, ch.silver)
-        for ch in instance.characters.values()
-        if ch.is_npc() and instance.npc_templates[ch.vnum].pShop
-    ]
-    yield
-    for ch, gold, silver in saved:
-        ch.gold, ch.silver = gold, silver
+from rom24 import shop_utils
 
 
 def test_list_shows_stock(booted_world):

@@ -43,14 +43,16 @@ SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 
 
 def _empty_room():
-    """A room with nobody in it, so a test's own people land at known
-    indices in ``room.people`` (the session-scoped world has resets
-    standing in plenty of rooms already)."""
+    """A room with nobody and nothing in it, so a test's own people land
+    at known indices in ``room.people`` (the session-scoped world has
+    resets standing in plenty of rooms already), and a test's ``purge``
+    destroys no boot-world object (it once purged object 3135)."""
     return next(
         room.vnum
         for room in instance.rooms.values()
         if 3000 <= room.vnum < 3100
         and not room.people
+        and not room.items
         and not room.room_flags & merc.ROOM_SAFE
     )
 

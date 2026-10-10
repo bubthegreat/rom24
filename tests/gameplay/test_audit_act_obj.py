@@ -62,22 +62,6 @@ def _cap(text):
     return text[0].upper() + text[1:]
 
 
-@pytest.fixture(autouse=True)
-def _keeper_wealth(booted_world):
-    """The shopkeepers are boot mobs that outlive each test, and buy and
-    sell move coins into and out of them. Stock do_sell (act_obj.c
-    2887-2892) reads a keeper's wealth, so put every keeper's gold and
-    silver back after each test; later tests must not depend on order."""
-    saved = [
-        (ch, ch.gold, ch.silver)
-        for ch in instance.characters.values()
-        if ch.is_npc() and instance.npc_templates[ch.vnum].pShop
-    ]
-    yield
-    for ch, gold, silver in saved:
-        ch.gold, ch.silver = gold, silver
-
-
 def _grocer():
     return next(
         instance.characters[c] for c in _room(SHOP).people

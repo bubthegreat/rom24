@@ -274,22 +274,6 @@ def _holders():
     return [_room(ROOM), _room(SHOP), _room(PET_SHOP), keeper]
 
 
-def _keeper_wealth():
-    """(keeper, gold, silver) for every shopkeeper in the world. Stock
-    do_sell (act_obj.c 2887-2892) reads a keeper's wealth, so a keeper must
-    not leave a test richer or poorer."""
-    return [
-        (ch, ch.gold, ch.silver)
-        for ch in instance.characters.values()
-        if ch.is_npc() and instance.npc_templates[ch.vnum].pShop
-    ]
-
-
-def _restore_wealth(saved):
-    for ch, gold, silver in saved:
-        ch.gold, ch.silver = gold, silver
-
-
 def _objects(holders):
     return {holder.instance_id: set(holder.inventory) & set(instance.items) for holder in holders}
 
@@ -326,7 +310,6 @@ def test_act_obj_commands_survive_odd_input(discord, booted_world, level):
     before = _world()
     holders = _holders()
     objects_before = _objects(holders)
-    wealth = _keeper_wealth()
     pc = make_pc(name="Fuzzobj%d" % level, guild="thief", room_vnum=ROOM, level=level)
     pc.learned = {
         name: 100
@@ -392,7 +375,6 @@ def test_act_obj_commands_survive_odd_input(discord, booted_world, level):
         assert _lost_objects(objects_before) == []
     finally:
         _restore_world(before)
-        _restore_wealth(wealth)
         _drop_pets(pc)
         _reset(pc, room)
         _gone(guard)
