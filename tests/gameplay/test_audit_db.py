@@ -686,3 +686,35 @@ def test_append_file_says_so_when_the_file_will_not_open(tmp_path, monkeypatch):
         assert run(pc, "bug the sky is green") == "Could not open the file!\nBug logged.\n"
     finally:
         _gone(pc)
+
+
+# --- A saved room's contents (port-only; stock saves no rooms) ---------------
+
+
+class _SavedThing:
+    """Stands in for a saved object class: records each load."""
+
+    loaded = []
+
+    @classmethod
+    def load(cls, instance_id=None):
+        cls.loaded.append(instance_id)
+
+
+def test_a_saved_rooms_contents_reload_in_their_saved_order():
+    """Room.to_json saves the room's contents as (id, class) pairs in room
+    order (newest first, as stock obj_to_room keeps a room's list). The
+    reload added an int to the list (TypeError) and returned out of
+    __init__ after the first object. It restores the order and loads each
+    one."""
+    from rom24 import handler_room
+
+    _SavedThing.loaded = []
+    path = "test_audit_db._SavedThing"
+    room = handler_room.Room(vnum=99999, special_inventory=[[9000001, path], [9000002, path]])
+    try:
+        assert room.inventory == [9000001, 9000002]
+        assert _SavedThing.loaded == [9000001, 9000002]
+        assert room.special_inventory == []
+    finally:
+        room.inventory = []

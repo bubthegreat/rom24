@@ -54,19 +54,21 @@ class Room(
             if self._environment not in instance.global_instances.keys():
                 self.environment = None
         if self.special_inventory:
-            for t in self.special_inventory[:]:
-                self.inventory += t[0]
-                import importlib
+            # A saved room (to_json, port-only: stock saves no rooms) lists
+            # its contents as (id, class) pairs in room order, newest first
+            # as stock obj_to_room keeps it. Keep that order and load each.
+            import importlib
 
-                words = t[1].split(".")
-                class_name = words[-1]
-                module_name = ".".join(words[0:-1])
-                if module_name != "" and class_name != "":
-                    module_ref = importlib.import_module(module_name)
-                    class_ref = getattr(module_ref, class_name)
+            saved = list(self.special_inventory)
+            self.special_inventory = []
+            for instance_id, class_path in saved:
+                if instance_id not in self.inventory:
+                    self.inventory.append(instance_id)
+                module_name, _, class_name = class_path.rpartition(".")
+                if module_name and class_name:
+                    class_ref = getattr(importlib.import_module(module_name), class_name)
                     if hasattr(class_ref, "load"):
-                        return class_ref.load(t[0])
-            del self.special_inventory
+                        class_ref.load(instance_id=instance_id)
         if self.instance_id:
             self.instance_setup()
             Room.instance_count += 1
