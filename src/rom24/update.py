@@ -91,12 +91,15 @@ def gain_exp(ch, gain):
     ):
         ch.send("You raise a level!!  ")
         ch.level += 1
-        print("%s gained level %d\r\n" % (ch.name, ch.level))
+        # Stock update.c 132: log_string, which the port's log is.
+        logger.info("%s gained level %d", ch.name, ch.level)
         handler_game.wiznet(
             "$N has attained level %d!" % ch.level, ch, None, merc.WIZ_LEVELS, 0, 0
         )
         advance_level(ch, False)
-        ch.save()
+        # Stock update.c 136: save_char_obj never skips a save. Pc.save
+        # skips one within SAVE_LIMITER of the last unless forced.
+        ch.save(force=True)
 
 
 # * Regeneration stuff.
@@ -282,7 +285,9 @@ def npc_update():
     from rom24 import prog_triggers
 
     # Examine all mobs. */
-    for npc in list(instance.characters.values()):
+    # Stock update.c 382: char_list, newest first (instance.characters
+    # reversed).
+    for npc in reversed(list(instance.characters.values())):
         with boundary.guard("npc_update", entity=npc, trips=False):
             if not npc.is_npc() or npc.in_room is None or npc.is_affected(merc.AFF_CHARM):
                 continue
@@ -309,9 +314,11 @@ def npc_update():
                 continue
 
             # Scavenge */
+            # Stock update.c 412-414: `ch->in_room->contents != NULL`, so an
+            # empty floor draws no number_bits(6).
             if (
                 npc.act.is_set(merc.ACT_SCAVENGER)
-                and npc.in_room.items is not None
+                and npc.in_room.items
                 and random.getrandbits(6) == 0
             ):
                 top = 1
@@ -439,16 +446,20 @@ def weather_update():
             buf += "The lightning has stopped.\n"
             handler_game.weather_info.sky = merc.SKY_RAINING
     else:
-        print("Bug: Weather_update: bad sky %d." % handler_game.weather_info.sky)
+        # Stock update.c 534: bug(), which goes to the log.
+        logger.error("BUG: Weather_update: bad sky %d.", handler_game.weather_info.sky)
         handler_game.weather_info.sky = merc.SKY_CLOUDLESS
 
     if buf:
         from rom24 import nanny
 
-        for char in instance.players.values():
+        # Stock update.c 590-596: every playing descriptor's d->character,
+        # so a switched immortal hears it through the mob it is in.
+        for d in list(merc.descriptor_list):
+            char = d.character
             if (
-                char.desc
-                and char.desc.is_connected(nanny.con_playing)
+                d.is_connected(nanny.con_playing)
+                and char is not None
                 and state_checks.IS_OUTSIDE(char)
                 and state_checks.IS_AWAKE(char)
             ):
@@ -457,6 +468,18 @@ def weather_update():
 
 
 save_number = 0
+
+
+def _tells_wear_off(affected, i):
+    """Stock update.c 720-722 (char_update) and 876-878 (obj_update): the
+    wear-off message for affected[i] goes out when `paf_next == NULL ||
+    paf_next->type != paf->type || paf_next->duration > 0`. paf_next is
+    the next affect in the list, read before this one is removed."""
+    paf = affected[i]
+    paf_next = affected[i + 1] if i + 1 < len(affected) else None
+    return paf_next is None or paf_next.type != paf.type or paf_next.duration > 0
+
+
 #
 # * Update all chars, including mobs.
 def char_update():
@@ -468,21 +491,21 @@ def char_update():
         save_number = 0
     # Stock update.c char_update: `if (ch->timer > 30) ch_quit = ch;` inside
     # the main for-loop over char_list, with no break. char_list is
-    # newest-first, so the last overwrite wins: the final ch_quit is the
-    # OLDEST-login character among the matches (the last one that
-    # newest-first walk visits). instance.characters is oldest-first, so
-    # the first match here is that same character; only it is quit, once,
-    # after the loop.
+    # newest-first (instance.characters reversed), so the last overwrite
+    # wins: the final ch_quit is the OLDEST-login character among the
+    # matches. Only it is quit, once, in the closing walk.
     ch_quit = None
-    id_list = [instance_id for instance_id in instance.characters.keys()]
+    id_list = list(reversed(instance.characters.keys()))
     for character_id in id_list:
         ch = instance.characters.get(character_id)
         if ch is None:  # extracted earlier this tick (e.g. a dead owner's pet)
             continue
         with boundary.guard("char_update", entity=ch, trips=False):
-            if ch.timer > 30 and ch_quit is None:
+            if ch.timer > 30:
                 ch_quit = ch
 
+            # Stock update.c 631-657: the trip home and the hit, mana and
+            # move gains all sit inside `if (ch->position >= POS_STUNNED)`.
             if ch.position >= merc.POS_STUNNED:
                 # check to see if we need to go home */
                 if (
@@ -498,20 +521,20 @@ def char_update():
                     ch.extract(True)
                     continue
 
-            if ch.hit < ch.max_hit:
-                ch.hit += hit_gain(ch)
-            else:
-                ch.hit = ch.max_hit
+                if ch.hit < ch.max_hit:
+                    ch.hit += hit_gain(ch)
+                else:
+                    ch.hit = ch.max_hit
 
-            if ch.mana < ch.max_mana:
-                ch.mana += mana_gain(ch)
-            else:
-                ch.mana = ch.max_mana
+                if ch.mana < ch.max_mana:
+                    ch.mana += mana_gain(ch)
+                else:
+                    ch.mana = ch.max_mana
 
-            if ch.move < ch.max_move:
-                ch.move += move_gain(ch)
-            else:
-                ch.move = ch.max_move
+                if ch.move < ch.max_move:
+                    ch.move += move_gain(ch)
+                else:
+                    ch.move = ch.max_move
 
             if ch.position == merc.POS_STUNNED:
                 fight.update_pos(ch)
@@ -542,8 +565,9 @@ def char_update():
                             "$n disappears into the void.", ch, None, None, merc.TO_ROOM
                         )
                         ch.send("You disappear into the void.\n")
+                        # Stock update.c 694-695: save_char_obj never skips.
                         if ch.level > 1:
-                            ch.save()
+                            ch.save(force=True)
                         limbo_id = instance.instances_by_room[merc.ROOM_VNUM_LIMBO][0]
                         limbo = instance.rooms[limbo_id]
                         ch.in_room.get(ch)
@@ -556,7 +580,8 @@ def char_update():
                     ch, merc.COND_HUNGER, -2 if ch.size > merc.SIZE_MEDIUM else -1
                 )
 
-            for paf in ch.affected[:]:
+            affected = ch.affected[:]
+            for i, paf in enumerate(affected):
                 if paf.duration > 0:
                     paf.duration -= 1
                     if game_utils.number_range(0, 4) == 0 and paf.level > 0:
@@ -564,13 +589,11 @@ def char_update():
                 elif paf.duration < 0:
                     pass
                 else:
-                    # multiple affects. don't send the spelldown msg
-                    multi = [
-                        a
-                        for a in ch.affected
-                        if a.type == paf.type and a is not paf and a.duration > 0
-                    ]
-                    if not multi and paf.type and const.skill_table[paf.type].msg_off:
+                    if (
+                        _tells_wear_off(affected, i)
+                        and paf.type
+                        and const.skill_table[paf.type].msg_off
+                    ):
                         ch.send(const.skill_table[paf.type].msg_off + "\n")
 
                     ch.affect_remove(paf)
@@ -648,13 +671,21 @@ def char_update():
     # * Autosave and autoquit.
     # * Check that these chars still exist.
     # */
-    for ch in instance.characters.values():
-        if not ch.is_npc() and ch.desc and save_number == 28:
+    # Stock update.c 824-836: a second newest-first walk. Each character
+    # saves on its descriptor's turn (`ch->desc->descriptor % 30 ==
+    # save_number`; the port's descriptor number is its socket's fileno),
+    # and ch_quit quits. save_char_obj returns at once for an NPC (save.c
+    # 111-112) and never skips a save.
+    for character_id in list(reversed(instance.characters.keys())):
+        ch = instance.characters.get(character_id)
+        if ch is None:
+            continue
+        if not ch.is_npc() and ch.desc and ch.desc.fileno % 30 == save_number:
             with boundary.guard("autosave", entity=ch, trips=False):
-                ch.save()
-    if ch_quit is not None:
-        with boundary.guard("autoquit", entity=ch_quit, trips=False):
-            ch_quit.do_quit("")
+                ch.save(force=True)
+        if ch is ch_quit:
+            with boundary.guard("autoquit", entity=ch, trips=False):
+                ch.do_quit("")
 
     #
     # Update all items.
@@ -662,10 +693,17 @@ def char_update():
 
 
 def item_update():
-    for item in list(instance.items.values()):
+    # Stock update.c 855-860: object_list, newest first (instance.items
+    # reversed). extract_obj takes an object's contents out of object_list
+    # with it, so the walk never reaches them: skip anything extracted
+    # earlier in this walk.
+    for item in reversed(list(instance.items.values())):
+        if item.instance_id not in instance.items:
+            continue
         # go through affects and decrement */
         if item:
-            for paf in item.affected[:]:
+            affected = item.affected[:]
+            for i, paf in enumerate(affected):
                 if paf.duration > 0:
                     paf.duration -= 1
                     if game_utils.number_range(0, 4) == 0 and paf.level > 0:
@@ -673,19 +711,17 @@ def item_update():
                 elif paf.duration < 0:
                     pass
                 else:
-                    # multiple affects. don't send the spelldown msg
-                    multi = [
-                        a
-                        for a in item.affected
-                        if a.type == paf.type and a is not paf and a.duration > 0
-                    ]
                     has_type = isinstance(paf.type, str) and paf.type in const.skill_table
                     if (
                         not item.in_item
-                        and not multi
+                        and _tells_wear_off(affected, i)
                         and has_type
                         and const.skill_table[paf.type].msg_obj
                     ):
+                        # Stock update.c 880-892: to obj->carried_by, or to
+                        # the room when obj->in_room is set. A carried
+                        # object has no in_room in stock; the port's
+                        # item.in_room walks up to the carrier's room.
                         if item.in_living:
                             handler_game.act(
                                 const.skill_table[paf.type].msg_obj,
@@ -695,7 +731,7 @@ def item_update():
                                 merc.TO_CHAR,
                             )
 
-                        if item.in_room is not None and item.in_room.people[:]:
+                        elif item.in_room is not None and item.in_room.people[:]:
                             rch = instance.characters[item.in_room.people[0]]
                             handler_game.act(
                                 const.skill_table[paf.type].msg_obj,
@@ -816,7 +852,9 @@ def item_update():
 # */
 def aggr_update():
     # A kill below can extract characters (a dead owner's pet), so walk a copy.
-    for wch in list(instance.characters.values()):
+    # Stock update.c 1013: char_list, newest first (instance.characters
+    # reversed).
+    for wch in reversed(list(instance.characters.values())):
         with boundary.guard("aggr_update", entity=wch, trips=False):
             if (
                 wch.is_npc()

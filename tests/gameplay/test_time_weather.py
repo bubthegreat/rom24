@@ -33,6 +33,8 @@ def test_dawn_message_to_awake_outdoor_player_only(monkeypatch, booted_world):
 
     _set_awake_outdoors(outdoor_pc)
     _set_awake_outdoors(indoor_pc)
+    # Stock weather_update walks descriptor_list (update.c 590).
+    monkeypatch.setattr(merc, "descriptor_list", [outdoor_pc.desc, indoor_pc.desc])
 
     monkeypatch.setattr(handler_game.time_info, "hour", 4)
 
@@ -53,6 +55,8 @@ def test_dawn_message_excludes_a_sleeping_outdoor_player(monkeypatch, booted_wor
     _set_awake_outdoors(awake_pc)
     _set_awake_outdoors(sleeper)
     sleeper.position = merc.POS_SLEEPING
+    # Stock weather_update walks descriptor_list (update.c 590).
+    monkeypatch.setattr(merc, "descriptor_list", [awake_pc.desc, sleeper.desc])
 
     monkeypatch.setattr(handler_game.time_info, "hour", 4)
 

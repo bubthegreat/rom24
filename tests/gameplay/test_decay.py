@@ -102,11 +102,13 @@ def test_item_affect_with_string_type_wears_off_without_crash(booted_world):
     assert "holy aura fades" in out
 
 
-def test_item_affect_message_suppressed_while_another_of_same_type_remains(booted_world):
-    """Stock sends msg_obj only when no other affect of the same type is
-    still active (update.c: ``paf_next == NULL || paf_next->type !=
-    paf->type || paf_next->duration > 0``). The port's ``multi`` check had
-    this inverted."""
+def test_item_affect_message_follows_the_next_affect_in_the_list(booted_world):
+    """Stock sends msg_obj when ``paf_next == NULL || paf_next->type !=
+    paf->type || paf_next->duration > 0`` (update.c 876-878). It reads only
+    the NEXT affect in the list. Here the next one is the same type and
+    still running (duration > 0), so stock DOES send the message. It stays
+    quiet only when the next one is the same type and also ends (or is
+    permanent): see test_audit_update.py's paf_next cases (Task 15)."""
     room = _room(merc.ROOM_VNUM_SCHOOL)
     pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
     item = spawn_item(3011, room)
@@ -127,7 +129,7 @@ def test_item_affect_message_suppressed_while_another_of_same_type_remains(boote
     assert expiring not in item.affected
     assert still_active in item.affected
     out = "".join(pc.captured[start:])
-    assert "holy aura fades" not in out
+    assert out.count("holy aura fades") == 1
 
 
 def test_item_affect_ticks_down_without_removal(booted_world):

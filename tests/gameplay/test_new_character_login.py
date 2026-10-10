@@ -195,7 +195,8 @@ def test_autosave_after_login_writes_the_chosen_race_and_class(
         ch = d.character
         assert d.is_connected(nanny.con_playing)
 
-        monkeypatch.setattr(update, "save_number", 27)  # the next tick autosaves
+        # update.c 832: this tick is d's autosave turn (descriptor % 30).
+        monkeypatch.setattr(update, "save_number", d.fileno % 30 - 1)
         update.char_update()
 
         path = os.path.join(settings.PLAYER_DIR, "n", "Nlsaved", "player.json")
@@ -285,7 +286,8 @@ def test_autosave_tick_during_creation_writes_no_pfile(
         ch = d.character
         ch.timer = 0
 
-        monkeypatch.setattr(update, "save_number", 27)  # this tick autosaves
+        # update.c 832: this tick is d's autosave turn (descriptor % 30).
+        monkeypatch.setattr(update, "save_number", d.fileno % 30 - 1)
         update.char_update()
 
         assert _pfiles(name) == {}
@@ -330,7 +332,8 @@ def test_drop_during_creation_leaves_no_pfile_and_no_character(
     try:
         _create_to(d, name, state)
         ch = d.character
-        monkeypatch.setattr(update, "save_number", 27)  # an autosave tick first
+        # update.c 832: an autosave tick for d first (descriptor % 30).
+        monkeypatch.setattr(update, "save_number", d.fileno % 30 - 1)
         update.char_update()
 
         comm.close_socket(d)  # the socket drops
@@ -464,7 +467,8 @@ def test_returning_player_is_off_the_char_list_until_the_motd(
         assert _registered("Nlreturner") == ([], [])
 
         ch.timer = 31  # past the autoquit limit
-        monkeypatch.setattr(update, "save_number", 27)  # and an autosave tick
+        # update.c 832: and d's autosave turn (descriptor % 30).
+        monkeypatch.setattr(update, "save_number", d.fileno % 30 - 1)
         update.char_update()
 
         assert _pfiles("Nlreturner") == saved

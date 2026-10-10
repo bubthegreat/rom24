@@ -27,6 +27,9 @@ class _Desc:
         self.columns = 80
         self.lines = 24
         self.rows = 24
+        # A real descriptor's socket number (stock d->descriptor), which
+        # char_update's autosave turn reads (update.c 832).
+        self.fileno = 0
 
     def is_connected(self, *args, **kwargs):
         return False
@@ -115,6 +118,44 @@ def corpse_in_room(room):
         if it in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC) or "corpse" in (item.name or "").lower():
             return item
     return None
+
+
+class TickCharList(dict):
+    """A char_list that holds only a test's characters, for driving the
+    update loops (update.c walks char_list) without ticking the boot world.
+
+    Walking it (keys, values, items, len, reversed) sees only the test's
+    characters, oldest first. A lookup by id (``[]``, ``get``, ``in``)
+    still finds any character, so a room's other occupants resolve. An add
+    or a removal also reaches the real registry, so a character extracted
+    during the tick (a death, a quit) leaves the real one too."""
+
+    def __init__(self, real, chars):
+        super().__init__((c.instance_id, c) for c in chars)
+        self.real = real
+
+    def __getitem__(self, key):
+        return self.real[key]
+
+    def get(self, key, default=None):
+        return self.real.get(key, default)
+
+    def __contains__(self, key):
+        return key in self.real
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key, value)
+        self.real[key] = value
+
+    def __delitem__(self, key):
+        super().pop(key, None)
+        del self.real[key]
+
+
+def tick_only(monkeypatch, *chars):
+    """Make char_list (instance.characters) hold just these characters,
+    oldest first, for the rest of the test."""
+    monkeypatch.setattr(instance, "characters", TickCharList(instance.characters, chars))
 
 
 # --- test isolation -----------------------------------------------------------
