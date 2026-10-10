@@ -146,7 +146,8 @@ def test_a_log_never_command_is_logged_with_an_empty_line(booted_world, discord,
     pc = make_pc(name="Lognever", room_vnum=ROOM)
     pc.act.set_bit(merc.PLR_LOG)
     try:
-        with caplog.at_level("INFO"):
+        # DEBUG too: the port's own trace of each line printed the password.
+        with caplog.at_level("DEBUG"):
             run(pc, "password secret1 secret2")
         logs = [r.getMessage() for r in caplog.records if r.getMessage().startswith("Log ")]
         assert logs == ["Log Lognever: "]

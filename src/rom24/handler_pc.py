@@ -943,8 +943,6 @@ class Pc(living.Living):
         return True
 
     def interpret(self, argument):
-        logger.debug("Char %s ran %s", self.name, argument)
-
         # Strip leading spaces.
         argument = argument.lstrip()
 
@@ -978,6 +976,9 @@ class Pc(living.Living):
         log = cmd.log if cmd else merc.LOG_NORMAL
         if log == merc.LOG_NEVER:
             logline = ""
+        # The port's debug trace of every line, with the same blank logline
+        # (it printed a password line whole).
+        logger.debug("Char %s ran %s", self.name, logline)
         if (
             (not self.is_npc() and self.act.is_set(merc.PLR_LOG))
             or settings.LOGALL
