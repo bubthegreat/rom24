@@ -52,6 +52,7 @@ def test_do_dump_runs(booted_world, tmp_path, monkeypatch, command):
     # Must not raise.
     command('dump')(ch, "")
 
-    assert "".join(captured).strip() == "Dumped."
+    # Stock db.c do_dump says nothing (Task 16).
+    assert "".join(captured) == ""
     assert os.path.isfile(tmp_path / "mem.dmp")
     assert (tmp_path / "mem.dmp").read_text().strip(), "mem.dmp is empty"

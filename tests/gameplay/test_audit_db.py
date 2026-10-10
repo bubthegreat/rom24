@@ -568,3 +568,104 @@ def test_an_exit_to_no_room_is_quiet_at_boot(caplog):
         pexit = world_classes.Exit(template)
     assert pexit.to_room is None
     assert [r.getMessage() for r in caplog.records] == []
+
+
+# --- load_resets' reset_num (db.c 786-806) -----------------------------------
+
+
+def test_an_objects_resets_are_counted_at_load():
+    """db.c load_resets 786-806: each 'O', 'P', 'G' and 'E' reset adds one
+    to its object's reset_num, which ostat shows as "Resets: %d". The port
+    left every reset_num at 0."""
+    assert instance.item_templates[3022].reset_num == 26  # the long sword
+    assert instance.item_templates[LANTERN].reset_num == 3
+    assert instance.item_templates[MISTY_POTION].reset_num == 1
+    imm = make_pc(name="Resetcounter", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    lantern = spawn_item(LANTERN, imm)
+    lantern.name = "resetcountlantern"
+    try:
+        assert "Type: light  Resets: 3\n" in run(imm, "ostat resetcountlantern")
+    finally:
+        _gone(lantern, imm)
+
+
+# --- do_areas, do_memory, do_dump (db.c 2725-2925) ---------------------------
+
+
+def test_areas_lists_the_two_halves_side_by_side():
+    """db.c do_areas 2739-2752: the first half of the area list in the left
+    column and the second half in the right, "%-39s%-39s\\n\\r" a line.
+    The port paired neighbours (1 and 2, 3 and 4, ...)."""
+    areas = list(instance.areas.values())
+    half = (len(areas) + 1) // 2
+    pc = make_pc(name="Arealister", room_vnum=ROOM)
+    try:
+        out = run(pc, "areas")
+        lines = out.split("\n")
+        assert len(lines) == half + 1 and lines[-1] == ""
+        for i in range(half):
+            right = areas[i + half].credits if i + half < len(areas) else ""
+            assert lines[i] == "%-39s%-39s" % (areas[i].credits, right)
+        assert run(pc, "areas x") == "No argument is used with this command.\n"
+    finally:
+        _gone(pc)
+
+
+def test_memory_prints_stock_counters():
+    """db.c do_memory 2760-2788: the boot counters in stock's order and
+    format. The port printed a shorter list in another order. (Stock's
+    last two lines report its string space and permanent blocks, which
+    the port has not.)"""
+    imm = make_pc(name="Memorywatcher", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    try:
+        out = run(imm, "memory")
+        assert out == (
+            "Affects   743\n"
+            "Areas      48\n"
+            "ExDes    1115\n"
+            "Exits    7320\n"
+            "Helps   %5d\n"
+            "Socials   244\n"
+            "Mobs      986(986 new format)\n"
+            "(in use)%5d\n"
+            "Objs     1265(1265 new format)\n"
+            "Resets   5096\n"
+            "Rooms    3126\n"
+            "Shops      62\n"
+        ) % (len(merc.help_list), len(instance.npcs))
+    finally:
+        _gone(imm)
+
+
+def test_dump_writes_the_mob_and_object_analyses(tmp_path, monkeypatch):
+    """db.c do_dump 2790-2925 writes mem.dmp, then mob.dmp ("#%-4d %3d
+    active %3d killed     %s") and obj.dmp ("#%-4d %3d active %3d reset
+    %s") in vnum order, and says nothing. The port wrote only mem.dmp and
+    said "Dumped."."""
+    monkeypatch.chdir(tmp_path)
+    imm = make_pc(name="Dumpwatcher", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    try:
+        assert run(imm, "dump") == ""
+        mob_lines = (tmp_path / "mob.dmp").read_text().split("\n")
+        assert mob_lines[:3] == ["", "Mobile Analysis", "---------------"]
+        first = min(instance.npc_templates)
+        assert mob_lines[3] == "#%-4d %3d active %3d killed     %s" % (
+            first,
+            len(instance.instances_by_npc.get(first, ())),
+            instance.npc_templates[first].killed,
+            instance.npc_templates[first].short_descr,
+        )
+        assert len(mob_lines) == 3 + len(instance.npc_templates) + 1
+        obj_lines = (tmp_path / "obj.dmp").read_text().split("\n")
+        assert obj_lines[:3] == ["", "Object Analysis", "---------------"]
+        lantern = [line for line in obj_lines if line.startswith("#%-4d " % LANTERN)]
+        assert lantern == [
+            "#%-4d %3d active %3d reset      %s" % (
+                LANTERN, len(instance.instances_by_item.get(LANTERN, ())), 3, "a hooded brass lantern"
+            )
+        ]
+        mem = (tmp_path / "mem.dmp").read_text().split("\n")
+        assert mem[0] == "MobProt\t%4d" % len(instance.npc_templates)
+        assert mem[4] == "ObjProt\t%4d" % len(instance.item_templates)
+    finally:
+        _gone(imm)
