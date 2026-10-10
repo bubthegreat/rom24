@@ -1091,6 +1091,23 @@ def test_battle_prompt_capitalizes_only_its_first_letter(booted_world, discord, 
 # --- Task 18 fix round 1 -----------------------------------------------------
 
 
+@pytest.mark.parametrize(
+    "argument, expected",
+    [
+        ("٣", 0),  # an Arabic-Indic three: not a C digit
+        (" ٣", 0),
+        (" 3", 0),  # an em space: not C isspace
+        (" \t\n\r\f\v3x", 3),
+        ("-12", -12),
+    ],
+)
+def test_atoi_reads_only_c_spaces_and_digits(argument, expected):
+    """C atoi skips isspace and reads isdigit, both ASCII in the C locale.
+    Python's \\s and \\d match Unicode, so atoi("٣") was 3."""
+    assert game_utils.atoi(argument) == expected
+    assert game_utils.number_argument(argument + ".x") == (expected, "x")
+
+
 def test_a_read_from_buffer_failure_drops_the_line(booted_world, discord, descriptors, monkeypatch):
     """read_from_buffer runs inside boundary.guard("command"): a raise is
     posted once, and the line is dropped, not run again every pass."""

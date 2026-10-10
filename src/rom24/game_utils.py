@@ -704,8 +704,9 @@ def is_number(arg):
 
 def atoi(arg):
     """C atoi: skip leading white space, read an optional sign and then the
-    digits up to the first non-digit. No digits reads as 0."""
-    match = re.match(r"\s*([+-]?\d+)", arg or "")
+    digits up to the first non-digit. No digits reads as 0. Only C's
+    isspace and isdigit count (ASCII): "\u0663" (Arabic-Indic three) is 0."""
+    match = re.match(r"[ \t\n\r\f\v]*([+-]?[0-9]+)", arg or "")
     return int(match.group(1)) if match else 0
 
 
