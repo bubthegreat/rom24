@@ -14,7 +14,7 @@ from rom24 import interp, instance
 # Commands that would end the process / mutate global server state / write files.
 DENY = {
     "shutdown", "shutdow", "reboot", "reboo", "quit", "qui", "delete", "delet",
-    "copyover", "hotboot", "apickle", "tableload", "tabledump", "deny",
+    "copyover", "hotboot", "tableload", "tabledump", "deny",
     "disconnect", "wizlock", "newlock", "protect",
     # do_clone is deeply broken in this port (multiple layered bugs in the
     # mob-clone path: clone_mobile copies PC-only fields, the clone's area is
