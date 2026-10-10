@@ -928,7 +928,7 @@ def test_acid_etch_prepends_its_new_armor_affect(monkeypatch, discord, booted_wo
         _gone(vest)
 
 
-def test_a_pfile_keeps_newest_first_affect_lists(monkeypatch, tmp_path, discord, booted_world):
+def test_a_reload_reverses_both_affect_lists_and_copies_no_index_affects(monkeypatch, tmp_path, discord, booted_world):
     """A carried object comes back with only its own affects (no index
     copies). Stock save.c fread_char (831-853) prepends each Affc as it
     reads it, and fread_obj (1432-1455) does the same, so a reload

@@ -190,6 +190,33 @@ def test_keys_maps_and_items_too_high_are_not_saved(booted_world):
         _gone(loaded)
 
 
+def test_what_a_too_high_non_container_holds_is_not_saved(booted_world):
+    """save.c fwrite_obj 420-423 returns before 528-529, so what an object
+    it does not write holds is not written either: a corpse (not
+    ITEM_CONTAINER) too far above the character loses its contents with
+    it. A low corpse keeps them."""
+    pc = make_pc(name="Aucorpse", level=10)
+    template = instance.item_templates[merc.OBJ_VNUM_CORPSE_NPC]
+    high = object_creator.create_item(template, 0)
+    high.level = 50
+    pc.put(high)
+    inside_high = spawn_item(3022, high)
+    low = object_creator.create_item(template, 0)
+    low.level = 5
+    pc.put(low)
+    inside_low = spawn_item(3022, low)
+    assert high.item_type == merc.ITEM_CORPSE_NPC
+    loaded = _reload(pc)
+    try:
+        assert high.instance_id not in instance.items
+        assert inside_high.instance_id not in instance.items
+        assert not os.path.isfile(_item_path("Aucorpse", inside_high.instance_id))
+        assert instance.items[low.instance_id].inventory == [inside_low.instance_id]
+        assert loaded.inventory == [low.instance_id]
+    finally:
+        _gone(loaded)
+
+
 def test_a_save_leaves_no_file_for_an_object_no_longer_carried(booted_world):
     """save.c 136-155: each save rewrites the one pfile, so an object the
     character no longer carries is not in it. The port left the old item
@@ -502,6 +529,23 @@ def test_time_offline_restores_hit_mana_and_move(booted_world, monkeypatch):
     loaded = _load("Auregen")
     try:
         assert (loaded.hit, loaded.mana, loaded.move) == (10 + 22, 0 + 50, 49 + 0)
+    finally:
+        _gone(loaded)
+
+
+def test_nine_hours_offline_restores_everything(booted_world, monkeypatch):
+    """save.c fread_char 922: `percent = UMIN(percent, 100)`. Nine hours is
+    112 percent, so hit, mana and move are full, not past it."""
+    monkeypatch.setattr(merc, "current_time", 1_000_000)
+    pc = make_pc(name="Auregenfull", level=10)
+    pc.max_hit, pc.hit = 100, 10
+    pc.max_mana, pc.mana = 200, 0
+    pc.max_move, pc.move = 50, 1
+    _quit_to_disk(pc)
+    monkeypatch.setattr(merc, "current_time", 1_000_000 + 9 * 60 * 60)
+    loaded = _load("Auregenfull")
+    try:
+        assert (loaded.hit, loaded.mana, loaded.move) == (100, 200, 50)
     finally:
         _gone(loaded)
 

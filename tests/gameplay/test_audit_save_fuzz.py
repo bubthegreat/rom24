@@ -108,7 +108,8 @@ def _fresh_id():
 
 def _copy_with_fresh_ids(name):
     """Copy one pfile into the scratch PLAYER_DIR, every instance id moved
-    to a fresh one, and return the copied player.json's fields."""
+    to a fresh one, and return the copied player.json's fields and
+    {new id: the copied object file's fields}."""
     src = REPO_PLAYERS / name[0].lower() / name
     dst = pathlib.Path(handler_pc.pfile_dir(name))
     shutil.copytree(src, dst)
@@ -119,6 +120,7 @@ def _copy_with_fresh_ids(name):
     for folder in ("inventory", "equipment"):
         for path in (dst / folder).glob("*-item.json") if (dst / folder).is_dir() else ():
             item_files[int(path.name.split("-")[0])] = path
+    files = {}
     old_ids = {fields["instance_id"], *item_files}
     new_id = {old: _fresh_id() for old in sorted(old_ids)}
 
@@ -145,7 +147,8 @@ def _copy_with_fresh_ids(name):
         os.remove(path)
         with open(path.parent / ("%d-item.json" % new_id[old]), "w") as fp:
             json.dump(data, fp)
-    return fields
+        files[new_id[old]] = item
+    return fields, files
 
 
 def _encode(obj):
@@ -181,10 +184,16 @@ def _gone(ch):
 
 
 def _meaning(value):
-    """A Bit is its bits: an older pfile wrote the whole flag table with
-    them, a newer one names the table."""
+    """A Bit is its bits (an older pfile wrote the whole flag table with
+    them, a newer one names the table), and a set has no order."""
     if isinstance(value, dict) and BIT_KEY in value:
         return ("bits", value[BIT_KEY]["bits"])
+    if isinstance(value, dict) and "__type__/set" in value:
+        return ("set", sorted(json.dumps(_meaning(v), sort_keys=True) for v in value["__type__/set"]))
+    if isinstance(value, dict):
+        return {k: _meaning(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_meaning(v) for v in value]
     return value
 
 
@@ -199,6 +208,18 @@ def _own_reversed(vnum, encoded_eds):
     return encoded_eds[::-1]
 
 
+# Object fields a pfile load sets (fread_obj): checked one by one above.
+OBJECT_LOAD_SETS = {"owner", "material", "condition", "affected", "extra_descr"}
+
+
+def _type_of(encoded_affect):
+    return next(iter(encoded_affect.values()))["type"]
+
+
+def _location_of(encoded_affect):
+    return next(iter(encoded_affect.values()))["location"]
+
+
 def _affect_types(encoded):
     return [a[AFFECT_KEY]["type"] if AFFECT_KEY in a else a for a in encoded]
 
@@ -206,7 +227,7 @@ def _affect_types(encoded):
 @pytest.mark.parametrize("name", _player_names())
 def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
     monkeypatch.setattr(merc, "current_time", 1_800_000_000)
-    original = _copy_with_fresh_ids(name)
+    original, files = _copy_with_fresh_ids(name)
 
     first = second = None
     try:
@@ -216,6 +237,28 @@ def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
         objects1 = _objects(first)
         kept = _kept_ids(first)
         assert bool(objects1) == bool(original.get("inventory")), "%s: no objects loaded" % name
+
+        # The first load keeps every field of each object's file, except
+        # the ones stock's fread_obj sets (save.c 1344-1664, row 9).
+        for item_id, fields1 in objects1.items():
+            saved = files[item_id]
+            for key, value in saved.items():
+                if key in OBJECT_LOAD_SETS:
+                    continue
+                assert _meaning(fields1.get(key)) == _meaning(value), (
+                    "%s: object %d's %s changed at load" % (name, item_id, key)
+                )
+            assert fields1["owner"] == ""
+            template = instance.item_templates[saved["vnum"]]
+            assert fields1["material"] == template.material
+            want = 0 if saved.get("condition") == template.condition else saved.get("condition")
+            assert fields1["condition"] == want
+            assert fields1["extra_descr"] == _own_reversed(saved["vnum"], saved.get("extra_descr", []))
+            kept_affects = [
+                a for a in saved.get("affected", [])
+                if not (_type_of(a) == -1 and (not saved.get("enchanted") or _location_of(a) == merc.APPLY_SPELL_AFFECT))
+            ]
+            assert _affect_types(fields1["affected"])[: len(kept_affects)] == _affect_types(kept_affects)[::-1]
 
         # The first load keeps every field it does not set itself.
         for key, value in original.items():
@@ -236,7 +279,7 @@ def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
         for key in snap1:
             if key in ("affected", "_last_login"):
                 continue
-            assert snap2[key] == snap1[key], "%s: %s did not survive" % (name, key)
+            assert _meaning(snap2[key]) == _meaning(snap1[key]), "%s: %s did not survive" % (name, key)
         assert _affect_types(snap2["affected"]) == _affect_types(snap1["affected"])[::-1]
 
         # Every object fwrite_obj writes survives with its fields.
@@ -251,7 +294,7 @@ def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
                 elif key == "inventory":
                     assert fields2[key] == [i for i in fields1[key] if i in kept]
                 else:
-                    assert fields2[key] == fields1[key], (
+                    assert _meaning(fields2[key]) == _meaning(fields1[key]), (
                         "%s: object %d's %s did not survive" % (name, item_id, key)
                     )
         assert discord.drain() == []
