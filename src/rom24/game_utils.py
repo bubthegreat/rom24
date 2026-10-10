@@ -875,11 +875,6 @@ def find_room(ch, template, target_package):
 def find_item(ch, template, target_package):
     # TODO change instance dicts to ordered dicts to support searches with predictable results.
     atype, num_or_count, arg_num, target = target_package
-    bagels = ""
-    sorted(
-        sorted(instance.rooms.keys(), key=lambda x: instance.rooms[x].vnum),
-        key=lambda x: instance.rooms[x].instance_id,
-    )
 
     combined_inventory = ch.inventory + ch.in_room.items
 

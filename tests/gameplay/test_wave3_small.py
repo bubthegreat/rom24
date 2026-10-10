@@ -286,8 +286,9 @@ def test_command_source_resolves_the_real_command_file(
     resolves to src/rom24/api.py -- never the command's real file. The
     5 `"Known broken" not in command_source(name)` checks in
     tests/test_info_cmds.py could never fail. Fixed by pulling the real
-    function back out of the shim's closure cell first (same technique
-    tools/stock_audit/function_inventory.py uses for this exact shim)."""
+    function back out of the shim's closure cell first.
+    (tools/stock_audit/function_inventory.py resolves the shim another
+    way: by its __name__, which is copied from the real function.)"""
     import inspect
     import os
     import tempfile

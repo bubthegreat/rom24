@@ -29,8 +29,9 @@ def command_source(booted_world):
     is defined, never the command's real file in src/packs/core/commands.
     The shim closes over the real function (its one freevar, "func");
     pull that back out through the closure cell and resolve the real
-    file from THAT instead -- the same technique
-    tools/stock_audit/function_inventory.py uses for this exact shim.
+    file from THAT instead. (tools/stock_audit/function_inventory.py
+    takes another way past this shim: it reads the shim's __name__,
+    copied from the real function, and finds that name in its AST scan.)
     """
     import inspect
     from rom24 import interp
