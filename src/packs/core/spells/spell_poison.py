@@ -42,8 +42,8 @@ def spell_poison(ctx):
         if obj.item_type == merc.ITEM_WEAPON:
             # Stock magic.c spell_poison (3810-3826) tests IS_WEAPON_STAT, the
             # value[4] bits that affect_to_obj keeps current. The port keeps
-            # the live weapon flags in obj.flags (Items.affect_add sets them);
-            # its value[4] holds only the area file's bits.
+            # the live weapon flags in obj.flags (Items.affect_add sets them,
+            # and value[4] too since Task 14); obj.flags is the copy read.
             if (
                 obj.flags.flaming
                 or obj.flags.frost

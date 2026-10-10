@@ -1490,3 +1490,23 @@ def test_can_loot_owner_search_walks_char_list_newest_first(discord, booted_worl
         assert looter.can_loot(corpse) is True
     finally:
         _gone(corpse, looter, namesake, owner)
+
+
+def test_a_weapon_affect_sets_and_clears_value_4(discord, booted_world):
+    """handler.c affect_to_obj 1137-1140 and affect_remove_obj 1218-1221:
+    a TO_WEAPON affect on a weapon sets, then clears, its bits in
+    value[4]. The port changed only item.flags, so value[4] went stale
+    (wave-4 backlog item 5)."""
+    room = _room(ROOM)
+    sword = spawn_item(SWORD, room)
+    try:
+        before = sword.value[4]
+        sword.affect_add(_af(type="poison", where=merc.TO_WEAPON, location=merc.APPLY_NONE,
+                             modifier=0, bitvector=merc.WEAPON_POISON))
+        assert sword.flags.poison
+        assert sword.value[4] == before | merc.WEAPON_POISON
+        sword.affect_remove(sword.affected[0])
+        assert not sword.flags.poison
+        assert sword.value[4] == before & ~merc.WEAPON_POISON
+    finally:
+        _gone(sword)

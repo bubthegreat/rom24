@@ -75,8 +75,8 @@ def do_envenom(ctx):
             return
         # Stock act_obj.c do_envenom 902: IS_WEAPON_STAT(obj,
         # WEAPON_POISON). The port keeps live weapon flags on item.flags
-        # (a TO_WEAPON affect sets them there); value[4] holds only the
-        # area file's bits and goes stale.
+        # (a TO_WEAPON affect sets them there, and in value[4] too since
+        # Task 14); item.flags is the copy every reader uses.
         if item.flags.poison:
             handler_game.act("$p is already envenomed.", ch, item, None, merc.TO_CHAR)
             return

@@ -478,6 +478,9 @@ class Items(
             elif paf.where == merc.TO_WEAPON:
                 if self.item_type == merc.ITEM_WEAPON:
                     self._set_bitvector_flags(paf.bitvector, "weapon flags", True)
+                    # Stock handler.c affect_to_obj 1137-1140:
+                    # SET_BIT(obj->value[4], paf->bitvector).
+                    self.value[4] = int(self.value[4]) | paf.bitvector
 
     def affect_remove(self, paf):
         if not self.affected:
@@ -500,6 +503,9 @@ class Items(
             elif paf.where == merc.TO_WEAPON:
                 if self.item_type == merc.ITEM_WEAPON:
                     self._set_bitvector_flags(paf.bitvector, "weapon flags", False)
+                    # Stock handler.c affect_remove_obj 1218-1221:
+                    # REMOVE_BIT(obj->value[4], paf->bitvector).
+                    self.value[4] = int(self.value[4]) & ~paf.bitvector
 
         if paf not in self.affected:
             print("BUG: Affect_remove_object: cannot find paf.")
