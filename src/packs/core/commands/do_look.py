@@ -95,7 +95,7 @@ def do_look(ctx):
         if ch.act.is_set(merc.PLR_OMNI):
             ch.send(" Room[[{room.instance_id}]]".format(room=room))
         ch.send("\n")
-        # Stock 1036-1041: "  " and the description, which ends in its own
+        # Stock 1038-1043: "  " and the description, which ends in its own
         # newline (db.c fread_string keeps it).
         if not arg1 or (not ch.is_npc() and not ch.comm.is_set(merc.COMM_BRIEF)):
             ch.send("  " + room.description)

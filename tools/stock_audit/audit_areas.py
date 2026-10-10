@@ -428,7 +428,7 @@ class StockWorld:
             rm["description"] = r.string()
             r.number()  # area number
             rm["room_flags"] = r.flag()
-            if 3000 <= vnum < 3400:  # db.c 900-902, the "horrible hack"
+            if 3000 <= vnum < 3400:  # db.c 906-909, the "horrible hack"
                 rm["room_flags"] |= ROOM_LAW
             rm["sector_type"] = r.number()
             rm["heal_rate"] = 100
@@ -514,7 +514,7 @@ class StockWorld:
             r.to_eol()
 
     def fix_exits(self):
-        """db.c fix_exits 1100-1137: a room with no exit that leads to a
+        """db.c fix_exits 1116-1136: a room with no exit that leads to a
         real room gets ROOM_NO_MOB."""
         for rm in self.rooms.values():
             fexit = False

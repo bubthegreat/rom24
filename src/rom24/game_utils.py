@@ -474,7 +474,7 @@ def append_file(ch, fp, pstr):
     try:
         f = open(fp, "a")
     except OSError as exc:
-        # Stock 3266-3270: perror(file) and tell the character.
+        # Stock 3265-3269: perror(file) and tell the character.
         logger.error("%s: %s", fp, exc.strerror)
         ch.send("Could not open the file!\n")
         return

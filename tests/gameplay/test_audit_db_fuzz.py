@@ -4,11 +4,11 @@
    1 and 60 with the odd arguments every audit uses. discord stays empty.
 2. reset_area runs over every area three times. Nothing raises, discord
    stays empty, and the mob population is the one stock's 'M' reset rules
-   give (db.c reset_area 1236-1281: no new mob once the index count
+   give (db.c reset_area 1240-1293: no new mob once the index count
    reaches arg2, or once the room holds arg4 of it). The test replays
    those rules on counts taken from the world before the passes, and
    checks every mob index. Every 'O' reset's object lies in its room
-   afterwards (db.c 1284-1309), unless a player is in the area.
+   afterwards (db.c 1295-1320), unless a player is in the area.
 
 The world is booted once per session, so the test puts back what the
 resets change in the boot world: each room's exits (a 'D' reset sets door

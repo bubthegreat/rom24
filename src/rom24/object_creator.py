@@ -94,14 +94,14 @@ def create_mobile(npc_template):
         # read from prototype */
         # npc.group = npc_template.group
         # npc.act.bits = npc_template.act.bits
-        # Stock db.c 1555 assigns comm. The template's comm is Living's
+        # Stock db.c 1562 assigns comm. The template's comm is Living's
         # default (COMM_PROMPT | COMM_COMBINE), which a stock index has not.
         npc.comm.bits = merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL
         # npc.affected_by.bits = npc_template.affected_by.bits
         # npc.alignment = npc_template.alignment
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
-        # Stock db.c 1559: the damage dice's bonus is the mob's damroll.
+        # Stock db.c 1567: the damage dice's bonus is the mob's damroll.
         npc.damroll = npc_template.dam_dice[merc.DICE_BONUS]
         npc.max_hit = (
             game_utils.dice(
@@ -139,7 +139,7 @@ def create_mobile(npc_template):
         # npc.start_pos = npc_template.start_pos
         # npc.default_pos = npc_template.default_pos
         # npc.sex = npc_template.sex
-        # Stock db.c 1588-1590: "either" (3) becomes male or female.
+        # Stock db.c 1594-1596: "either" (3) becomes male or female.
         if npc.sex == 3:  # random sex */
             npc.sex = game_utils.number_range(1, 2)
         # npc.race = npc_template.race
@@ -442,7 +442,7 @@ def create_item(item_template, level, prev_instance_id: int = None):
             % (item_template.vnum, item.item_type)
         )
 
-    # Stock db.c create_object 1956-1958: affect_to_obj for each index
+    # Stock db.c create_object 1957-1959: affect_to_obj for each index
     # affect at APPLY_SPELL_AFFECT. equip_char gives those spells only
     # through this copy (handler.c 1604-1612 skips them in the index loop).
     for paf in item_template.affected:
@@ -490,7 +490,7 @@ def clone_item(parent, clone):
         clone.affect_add(paf)
 
     # extended desc */
-    # Stock db.c 2002-2009 puts a copy of each of the parent's own extra
+    # Stock db.c 2003-2010 puts a copy of each of the parent's own extra
     # descriptions at the head of the clone's list (so they end up
     # reversed); both read the index's list live. The port keeps a copy of
     # the index's list as the tail of each object's own.

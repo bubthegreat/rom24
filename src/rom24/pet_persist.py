@@ -91,7 +91,7 @@ def pet_block(ch):
         if getattr(pet, field) != getattr(template, field):
             block[field] = getattr(pet, field)
     # Stock save.c 374-375 compares damroll to pIndexData->damage[DICE_BONUS],
-    # the value create_mobile (db.c 1559) gives a new mob.
+    # the value create_mobile (db.c 1567) gives a new mob.
     if pet.damroll != template.dam_dice[merc.DICE_BONUS]:
         block["damroll"] = pet.damroll
     block["armor"] = list(pet.armor)

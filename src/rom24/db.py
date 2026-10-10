@@ -29,7 +29,7 @@ def boot_db():
     init_instance()
     read.read_tables()
     area_loader_json.load_areas_json()
-    # Stock boot_db 375-383: fix_exits, then reset every area once, then
+    # Stock boot_db 379-386: fix_exits, then reset every area once, then
     # the notes, bans and songs.
     fix_exits()
     object_creator.setup_exits()
@@ -98,7 +98,7 @@ def init_instance():
 
 
 def fix_exits():
-    """Stock db.c fix_exits (1100-1167). The exit's to_room is set later,
+    """Stock db.c fix_exits (1100-1165). The exit's to_room is set later,
     by object_creator.setup_exits (an exit to a vnum that is not a room
     leads nowhere). Here: a room with no exit to a real room gets
     ROOM_NO_MOB, and an exit whose far room does not lead back is a bug()
@@ -192,7 +192,7 @@ def m_reset(pReset, last, level, npc):
     if npc_count(npcTemplate.vnum) >= pReset.arg2:
         last = False
         return last, level, npc
-    # Stock db.c 1251-1263 walks the room's people with `mob` itself: it
+    # Stock db.c 1259-1270 walks the room's people with `mob` itself: it
     # ends on the mob that filled the count, or NULL when the walk runs
     # out, and a later 'G' or 'E' gives to that mob.
     count = 0
@@ -349,7 +349,7 @@ def g_e_reset(pReset, last, level, npc):
             item = object_creator.create_item(
                 itemTemplate, min(game_utils.number_fuzzy(level), merc.LEVEL_HERO - 1)
             )
-            # Stock db.c 1437-1444: an object too high for its mob, or a
+            # Stock db.c 1432-1444: an object too high for its mob, or a
             # wielded weapon too low for it, is reported on stderr.
             if item.level > npc.level + 3 or (
                 item.item_type == merc.ITEM_WEAPON
@@ -453,7 +453,7 @@ def reset_area(pArea):
 # * Clear a new character.
 # */
 def clear_char(ch):
-    """Stock db.c clear_char (2018-2049). Stock calls it nowhere (new_char
+    """Stock db.c clear_char (2018-2047). Stock calls it nowhere (new_char
     in recycle.c sets up a character); kept as stock has it."""
     ch.name = ""
     ch.short_descr = ""

@@ -52,7 +52,7 @@ def _area_dirs(areas_dir):
 def _load_globals(areas_dir):
     gdir = os.path.join(areas_dir, "_global")
 
-    # Stock db.c load_helps (428-458): each help joins the end of the list
+    # Stock db.c load_helps (428-455): each help joins the end of the list
     # in file order (do_help walks it), and two may share a keyword. A
     # keyword of "greeting" (str_cmp: any case) is the login greeting.
     helps = _load(os.path.join(gdir, "helps.json"))
@@ -102,7 +102,7 @@ def load_areas_json(areas_dir=None):
 
         _load_progs(d)
 
-    # Stock db.c load_resets 786-806: each 'O', 'P', 'G' and 'E' reset adds
+    # Stock db.c load_resets 792-808: each 'O', 'P', 'G' and 'E' reset adds
     # one to its object's reset_num (ostat's "Resets:").
     for area_inst in instance.areas.values():
         for reset in area_inst.reset_list:

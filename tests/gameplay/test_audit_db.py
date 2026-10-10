@@ -44,7 +44,7 @@ def _gone(*things):
             thing.extract(True)
 
 
-# --- ITEM_INVENTORY has one name (db.c reset_area 1419, db2.c 403) ----------
+# --- ITEM_INVENTORY has one name (db.c reset_area 1419, db2.c 387) ----------
 
 
 def test_an_index_inventory_flag_is_the_flag_every_reader_checks():
@@ -114,8 +114,8 @@ LANTERN = 3031  # midgaard.are: extra descriptions "letters" then "lantern"
 
 
 def test_mob_armor_is_ten_times_the_area_number():
-    """db2.c load_mobiles 255-258: ac[i] = fread_number(fp) * 10, and
-    create_mobile (db.c 1580-1581) copies it. The old loader kept the area
+    """db2.c load_mobiles 263-266: ac[i] = fread_number(fp) * 10, and
+    create_mobile (db.c 1586-1587) copies it. The old loader kept the area
     number, so every mob's armor was a tenth of stock's."""
     assert instance.npc_templates[WIZARD].armor == [-150, -150, -150, -150]
     assert instance.npc_templates[CITYGUARD].armor == [0, 0, 0, 80]
@@ -127,7 +127,7 @@ def test_mob_armor_is_ten_times_the_area_number():
 
 
 def test_only_a_cleric_mob_has_act_cleric():
-    """db2.c 225-226: act = the area flags | ACT_IS_NPC | the race's act.
+    """db2.c 229-230: act = the area flags | ACT_IS_NPC | the race's act.
     The old loader's mobs also kept Living's default PLR_NOSUMMON, which
     is ACT_CLERIC (Q) on a mob, so 893 mobs were clerics: create_mobile
     (db.c 1622-1627) gave them WIS +3, DEX -1, STR +1, and one_hit used
@@ -146,8 +146,8 @@ def test_only_a_cleric_mob_has_act_cleric():
 
 
 def test_a_none_sex_mob_stays_neuter_and_an_either_mob_is_male_or_female(monkeypatch):
-    """db2.c 278: sex_lookup over "none", "male", "female", "either".
-    create_mobile (db.c 1588-1590) turns only "either" (3) into a random
+    """db2.c 281: sex_lookup over "none", "male", "female", "either".
+    create_mobile (db.c 1594-1596) turns only "either" (3) into a random
     1 or 2. The old loader read "none" as no sex at all and "either" as 0,
     so a neuter mob got a random sex and an "either" mob was neuter."""
     assert instance.npc_templates[RABBIT].sex == 0
@@ -170,7 +170,7 @@ def test_a_none_sex_mob_stays_neuter_and_an_either_mob_is_male_or_female(monkeyp
 
 
 def test_f_lines_remove_flags_from_a_mob():
-    """db2.c load_mobiles 287-316: "F <field> <flags>" removes the flags.
+    """db2.c load_mobiles 293-331: "F <field> <flags>" removes the flags.
     The old loader read and dropped those lines."""
     assert instance.npc_templates[RECEPTIONIST].parts.bits == 63
     hatchling = instance.npc_templates[HATCHLING]
@@ -179,12 +179,12 @@ def test_f_lines_remove_flags_from_a_mob():
 
 
 def test_mob_names_keep_their_case():
-    """db2.c 218: player_name = fread_string, as written."""
+    """db2.c 220: player_name = fread_string, as written."""
     assert instance.npc_templates[DRUID].name == "oldstyle druid Aruncus"
 
 
 def test_a_locks_2_exit_is_a_pickproof_door():
-    """db.c load_rooms 950-956: locks 2 is EX_ISDOOR | EX_PICKPROOF. The
+    """db.c load_rooms 963-969: locks 2 is EX_ISDOOR | EX_PICKPROOF. The
     old loader kept the raw 2 (EX_CLOSED) for 134 exits, so each was a
     closed wall no one could open."""
     pexit = _room(DUNGEON).exit[0]
@@ -194,7 +194,7 @@ def test_a_locks_2_exit_is_a_pickproof_door():
 
 
 def test_an_endless_light_keeps_its_minus_one():
-    """db2.c 424-428: fread_flag reads "-1". The old read_flags read it as
+    """db2.c 431-435: fread_flag reads "-1". The old read_flags read it as
     0, a light that has burned out."""
     assert instance.item_templates[LIGHT_BALL].value[2] == -1
     ball = object_creator.create_item(instance.item_templates[LIGHT_BALL], 0)
@@ -209,7 +209,7 @@ def _affects(template):
 
 
 def test_index_affects_have_the_object_level_in_stock_list_order():
-    """db2.c load_objects 464-478: an 'A' affect has the object's level and
+    """db2.c load_objects 462-477: an 'A' affect has the object's level and
     goes at the head of pObjIndex->affected. The old loader gave every one
     level 20 and kept file order."""
     assert _affects(instance.item_templates[ICE_RING]) == [
@@ -219,7 +219,7 @@ def test_index_affects_have_the_object_level_in_stock_list_order():
 
 
 def test_f_affects_are_index_affects():
-    """db2.c load_objects 480-512: an 'F' line is an index affect with a
+    """db2.c load_objects 479-512: an 'F' line is an index affect with a
     bitvector. The old loader dropped all three: the One Ring's
     invisibility and the winged sandals' flight."""
     assert _affects(instance.item_templates[ONE_RING]) == [
@@ -277,7 +277,7 @@ def test_area_text_is_as_fread_string_reads_it():
 
 
 def test_look_shows_the_room_description_as_stock_does():
-    """act_info.c do_look 1036-1041: "  " and then the description, which
+    """act_info.c do_look 1038-1043: "  " and then the description, which
     ends in its own newline. No blank line follows it."""
     pc = make_pc(name="Smurfwatcher", room_vnum=SMURF_ENTRANCE)
     pc.act.set_bit(merc.PLR_HOLYLIGHT)  # see in an outdoor room at night
@@ -291,7 +291,7 @@ def test_look_shows_the_room_description_as_stock_does():
 
 
 def test_helps_are_in_stock_order_and_two_may_share_a_keyword():
-    """db.c load_helps (428-458) links each help at the end of help_first's
+    """db.c load_helps (428-455) links each help at the end of help_first's
     list in file order; do_help walks that list. The JSON kept a dict
     sorted by keyword, which lost the order and the second STEAL help."""
     keywords = [h.keyword for h in merc.help_list]
@@ -311,13 +311,13 @@ def test_social_strings_are_as_fread_string_eol_reads_them():
     assert stroke.char_no_arg == "You stroke the air vaguely. "
 
 
-# --- boot_db / fix_exits (db.c 233-386, 1100-1167) ---------------------------
+# --- boot_db / fix_exits (db.c 233-389, 1100-1165) ---------------------------
 
 PET_BACK_ROOM = 9706  # newthalos.are "Nabil's Back Room": no exits
 
 
 def test_fix_exits_marks_a_room_with_no_way_out_no_mob():
-    """db.c fix_exits 1106-1128: a room with no exit that leads to a real
+    """db.c fix_exits 1116-1136: a room with no exit that leads to a real
     room gets ROOM_NO_MOB. The port never ran fix_exits; the old converter
     had baked the flag into every such room but this one."""
     assert instance.room_templates[PET_BACK_ROOM].room_flags & merc.ROOM_NO_MOB
@@ -325,7 +325,7 @@ def test_fix_exits_marks_a_room_with_no_way_out_no_mob():
 
 
 def test_fix_exits_logs_each_one_way_exit(caplog):
-    """db.c fix_exits 1130-1162: an exit whose far room does not lead back
+    """db.c fix_exits 1139-1162: an exit whose far room does not lead back
     is a bug() line, except from Valhalla (1200-1299). The stock areas
     have four."""
     from rom24 import db
@@ -371,7 +371,7 @@ def test_the_json_areas_hold_what_the_stock_loader_holds():
 
 
 def test_a_new_mob_has_its_damage_bonus_as_damroll():
-    """db.c create_mobile 1559: damroll = pMobIndex->damage[DICE_BONUS].
+    """db.c create_mobile 1567: damroll = pMobIndex->damage[DICE_BONUS].
     The port left every mob's damroll at 0, so no mob added its bonus
     (the wizard's "1d8+32") to a hit (fight.c one_hit adds GET_DAMROLL)."""
     wizard = object_creator.create_mobile(instance.npc_templates[WIZARD])
@@ -385,7 +385,7 @@ def test_a_new_mob_has_its_damage_bonus_as_damroll():
 
 
 def test_a_new_mobs_comm_is_exactly_no_channels_no_shout_no_tell():
-    """db.c create_mobile 1555: comm = COMM_NOCHANNELS|COMM_NOSHOUT|
+    """db.c create_mobile 1562: comm = COMM_NOCHANNELS|COMM_NOSHOUT|
     COMM_NOTELL, an assignment. The port added them to the template's
     comm, which held Living's default COMM_PROMPT and COMM_COMBINE."""
     wizard = object_creator.create_mobile(instance.npc_templates[WIZARD])
@@ -458,7 +458,7 @@ def test_create_object_leaves_the_condition_at_zero():
 
 
 def test_clone_object_reverses_the_parents_own_extra_descriptions():
-    """db.c clone_object 2002-2009 walks the parent's own extra
+    """db.c clone_object 2003-2010 walks the parent's own extra
     descriptions and puts each at the head of the clone's list, so the
     clone holds them in reverse. The index's own list (the port's copied
     tail) stays as it is."""
@@ -478,7 +478,7 @@ def test_clone_object_reverses_the_parents_own_extra_descriptions():
 
 
 def test_a_cloned_mobs_flags_are_its_own():
-    """db.c clone_mobile 1784-1814 copies each flag word by value. The port
+    """db.c clone_mobile 1775-1797 copies each flag word by value. The port
     assigned the parent's Bit objects, so the clone and the parent shared
     them: charming the clone charmed the parent too."""
     room = _room(ROOM)
@@ -497,7 +497,7 @@ def test_a_cloned_mobs_flags_are_its_own():
         _gone(parent, clone)
 
 
-# --- reset_area (db.c 1213-1513) ----------------------------------------------
+# --- reset_area (db.c 1213-1509) ----------------------------------------------
 
 
 def _reset(command, arg1=0, arg2=0, arg3=0, arg4=0):
@@ -507,7 +507,7 @@ def _reset(command, arg1=0, arg2=0, arg3=0, arg4=0):
 
 
 def test_a_reset_after_a_full_room_gives_to_the_mob_already_there(monkeypatch):
-    """db.c reset_area 1251-1263: the room count loop walks the room's
+    """db.c reset_area 1259-1270: the room count loop walks the room's
     people with the `mob` variable itself. When the room already holds
     arg4 of the mob, the loop stops on the last one counted, and that mob
     is the one a later 'G' or 'E' gives to once something sets last again
@@ -539,7 +539,7 @@ def test_a_reset_after_a_full_room_gives_to_the_mob_already_there(monkeypatch):
 
 
 def test_a_reset_object_far_above_its_mob_is_logged(monkeypatch, caplog):
-    """db.c reset_area 1437-1444: a 'G' or 'E' object more than 3 levels
+    """db.c reset_area 1432-1444: a 'G' or 'E' object more than 3 levels
     above its mob (or a low weapon wielded by a strong mob) is reported
     on stderr."""
     from rom24 import db
@@ -561,7 +561,7 @@ def test_a_reset_object_far_above_its_mob_is_logged(monkeypatch, caplog):
 
 
 def test_an_exit_to_no_room_is_quiet_at_boot(caplog):
-    """db.c fix_exits 1113-1115: an exit whose vnum is 0 or less leads
+    """db.c fix_exits 1124-1126: an exit whose vnum is 0 or less leads
     nowhere (to_room NULL) with no bug() line. The port logged an error
     for each of the area files' "-1" exits at every boot."""
     from rom24 import world_classes
@@ -573,11 +573,11 @@ def test_an_exit_to_no_room_is_quiet_at_boot(caplog):
     assert [r.getMessage() for r in caplog.records] == []
 
 
-# --- load_resets' reset_num (db.c 786-806) -----------------------------------
+# --- load_resets' reset_num (db.c 792-808) -----------------------------------
 
 
 def test_an_objects_resets_are_counted_at_load():
-    """db.c load_resets 786-806: each 'O', 'P', 'G' and 'E' reset adds one
+    """db.c load_resets 792-808: each 'O', 'P', 'G' and 'E' reset adds one
     to its object's reset_num, which ostat shows as "Resets: %d". The port
     left every reset_num at 0."""
     assert instance.item_templates[3022].reset_num == 26  # the long sword
@@ -592,7 +592,7 @@ def test_an_objects_resets_are_counted_at_load():
         _gone(lantern, imm)
 
 
-# --- do_areas, do_memory, do_dump (db.c 2725-2925) ---------------------------
+# --- do_areas, do_memory, do_dump (db.c 2725-2931) ---------------------------
 
 
 def test_areas_lists_the_two_halves_side_by_side():
@@ -641,7 +641,7 @@ def test_memory_prints_stock_counters():
 
 
 def test_dump_writes_the_mob_and_object_analyses(tmp_path, monkeypatch):
-    """db.c do_dump 2790-2925 writes mem.dmp, then mob.dmp ("#%-4d %3d
+    """db.c do_dump 2790-2931 writes mem.dmp, then mob.dmp ("#%-4d %3d
     active %3d killed     %s") and obj.dmp ("#%-4d %3d active %3d reset
     %s") in vnum order, and says nothing. The port wrote only mem.dmp and
     said "Dumped."."""
@@ -674,11 +674,11 @@ def test_dump_writes_the_mob_and_object_analyses(tmp_path, monkeypatch):
         _gone(imm)
 
 
-# --- append_file (db.c 3257-3283) ---------------------------------------------
+# --- append_file (db.c 3257-3279) ---------------------------------------------
 
 
 def test_append_file_says_so_when_the_file_will_not_open(tmp_path, monkeypatch):
-    """db.c append_file 3266-3270: when fopen fails, perror and "Could not
+    """db.c append_file 3265-3269: when fopen fails, perror and "Could not
     open the file!" to the character; the command goes on. The port raised
     the OSError out of the command."""
     from rom24 import settings
@@ -723,11 +723,11 @@ def test_a_saved_rooms_contents_reload_in_their_saved_order():
         room.inventory = []
 
 
-# --- clear_char (db.c 2018-2049) ----------------------------------------------
+# --- clear_char (db.c 2018-2047) ----------------------------------------------
 
 
 def test_clear_char_sets_stock_defaults(monkeypatch):
-    """db.c clear_char 2018-2049 (stock calls it nowhere either). The port's
+    """db.c clear_char 2018-2047 (stock calls it nowhere either). The port's
     copy looped `for i in merc.MAX_STATS` (an int: TypeError) and set
     fields stock has not (on_instance, in_room_instance) instead of on."""
     from rom24 import db

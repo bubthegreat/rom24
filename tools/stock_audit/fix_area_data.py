@@ -12,16 +12,16 @@ StockWorld) and writes the stock values into the JSON, field by field:
 
 - mob act: the old loader's mobs kept Living's default act bit PLR_NOSUMMON
   (Q), which is ACT_CLERIC on a mob (893 mobs).
-- mob armor: db2.c load_mobiles 255-258 reads each AC number times 10.
-- mob sex: db2.c 278 sex_lookup over stock's "none", "male", "female",
+- mob armor: db2.c load_mobiles 263-266 reads each AC number times 10.
+- mob sex: db2.c 281 sex_lookup over stock's "none", "male", "female",
   "either". The old table named 0 "either" and had no "none".
-- mob act/aff/off/imm/res/vuln/form/parts: the 'F' lines (db2.c 287-316)
+- mob act/aff/off/imm/res/vuln/form/parts: the 'F' lines (db2.c 293-331)
   remove flags; the old loader skipped them.
-- exits: db.c load_rooms 950-956 turns locks 2 into EX_ISDOOR|EX_PICKPROOF.
+- exits: db.c load_rooms 963-969 turns locks 2 into EX_ISDOOR|EX_PICKPROOF.
   The old loader kept the raw 2 (EX_CLOSED) for 134 exits.
 - object values: fread_flag reads a leading '-'; the old read_flags made
   "-1" (an endless light) a 0.
-- object affects: db2.c 464-516 gives each 'A' and 'F' affect the object's
+- object affects: db2.c 462-512 gives each 'A' and 'F' affect the object's
   level (the old loader used 20), keeps the 'F' affects (it dropped three),
   and puts each at the head of the list (reverse file order).
 - extra descriptions: db.c 983-984 and db2.c 521-522 put each at the head

@@ -37,7 +37,7 @@ def memory_lines():
 
 
 def dump_lines():
-    """Stock db.c do_dump 2808-2894 (mem.dmp): each count, without the C
+    """Stock db.c do_dump 2812-2895 (mem.dmp): each count, without the C
     byte sizes and free lists."""
     pcs = sum(1 for ch in instance.characters.values() if not ch.is_npc())
     affects = sum(len(ch.affected) for ch in instance.characters.values())

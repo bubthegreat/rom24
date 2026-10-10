@@ -285,7 +285,7 @@ class Exit:
                 self.to_room = instance.instances_by_room[self.to_room_vnum][0]
             elif self.to_room_vnum not in instance.instances_by_room:
                 self.is_broken = True
-                # Stock db.c fix_exits 1113-1115: a vnum of 0 or less leads
+                # Stock db.c fix_exits 1124-1126: a vnum of 0 or less leads
                 # nowhere, quietly. (A missing room above 0 is a fatal
                 # get_room_index bug at stock's boot.)
                 if self.to_room_vnum is not None and self.to_room_vnum > 0:

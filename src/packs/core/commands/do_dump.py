@@ -9,7 +9,7 @@ from rom24 import api
 
 
 def do_dump(ctx):
-    """Stock db.c do_dump (2790-2925): write mem.dmp (the data structure
+    """Stock db.c do_dump (2790-2931): write mem.dmp (the data structure
     counts), mob.dmp and obj.dmp (each index's live count, and its kills
     or its resets) in the current directory, and say nothing. The file
     names are fixed, as in stock."""
