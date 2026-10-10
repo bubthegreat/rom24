@@ -192,13 +192,18 @@ def m_reset(pReset, last, level, npc):
     if npc_count(npcTemplate.vnum) >= pReset.arg2:
         last = False
         return last, level, npc
+    # Stock db.c 1251-1263 walks the room's people with `mob` itself: it
+    # ends on the mob that filled the count, or NULL when the walk runs
+    # out, and a later 'G' or 'E' gives to that mob.
     count = 0
+    npc = None
     for occupant_id in roomInstance.people[:]:
         occupant = instance.global_instances[occupant_id]
         if occupant.is_npc() and occupant.vnum == npcTemplate.vnum:
             count += 1
             if count >= pReset.arg4:
                 last = False
+                npc = occupant
                 break
 
     if count >= pReset.arg4:
@@ -344,6 +349,23 @@ def g_e_reset(pReset, last, level, npc):
             item = object_creator.create_item(
                 itemTemplate, min(game_utils.number_fuzzy(level), merc.LEVEL_HERO - 1)
             )
+            # Stock db.c 1437-1444: an object too high for its mob, or a
+            # wielded weapon too low for it, is reported on stderr.
+            if item.level > npc.level + 3 or (
+                item.item_type == merc.ITEM_WEAPON
+                and pReset.command == "E"
+                and item.level < npc.level - 5
+                and item.level < 45
+            ):
+                logger.warning(
+                    "Err: obj %s (%d) -- %d, mob %s (%d) -- %d",
+                    item.short_descr,
+                    item.vnum,
+                    item.level,
+                    npc.short_descr,
+                    npc.vnum,
+                    npc.level,
+                )
         else:
             return last, level, npc
     npc.put(item)

@@ -492,3 +492,79 @@ def test_a_cloned_mobs_flags_are_its_own():
         assert not parent.is_affected(merc.AFF_CHARM)
     finally:
         _gone(parent, clone)
+
+
+# --- reset_area (db.c 1213-1513) ----------------------------------------------
+
+
+def _reset(command, arg1=0, arg2=0, arg3=0, arg4=0):
+    import types
+
+    return types.SimpleNamespace(command=command, arg1=arg1, arg2=arg2, arg3=arg3, arg4=arg4)
+
+
+def test_a_reset_after_a_full_room_gives_to_the_mob_already_there(monkeypatch):
+    """db.c reset_area 1251-1263: the room count loop walks the room's
+    people with the `mob` variable itself. When the room already holds
+    arg4 of the mob, the loop stops on the last one counted, and that mob
+    is the one a later 'G' or 'E' gives to once something sets last again
+    (here an 'O'). The port kept the mob of an earlier 'M'."""
+    import types
+
+    from rom24 import db
+
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)
+    room = _room(ROOM)
+    guard = spawn_mob(CITYGUARD, room)
+    area = types.SimpleNamespace(
+        player_count=0,
+        reset_list=[
+            _reset("M", CITYGUARD, 99, ROOM, 1),
+            _reset("O", LANTERN, 0, ROOM),
+            _reset("G", SCHOOL_SWORD, -1),
+        ],
+    )
+    before = set(instance.items)
+    try:
+        db.reset_area(area)
+        given = [instance.items[i] for i in guard.inventory if i not in before]
+        assert [item.vnum for item in given] == [SCHOOL_SWORD]
+    finally:
+        made = [instance.items[i] for i in set(instance.items) - before]
+        _gone(*made)
+        _gone(guard)
+
+
+def test_a_reset_object_far_above_its_mob_is_logged(monkeypatch, caplog):
+    """db.c reset_area 1437-1444: a 'G' or 'E' object more than 3 levels
+    above its mob (or a low weapon wielded by a strong mob) is reported
+    on stderr."""
+    from rom24 import db
+
+    monkeypatch.setattr(game_utils, "number_fuzzy", lambda n: n)
+    room = _room(ROOM)
+    rabbit = spawn_mob(RABBIT, room)  # level 1
+    try:
+        with caplog.at_level("WARNING", logger="rom24.db"):
+            db.g_e_reset(_reset("G", ONE_RING, -1), True, 0, rabbit)
+        ring = instance.items[rabbit.inventory[0]]
+        assert "Err: obj the One Ring (1105) -- 20, mob the cute rabbit (309) -- %d" % rabbit.level in [
+            r.getMessage() for r in caplog.records
+        ]
+    finally:
+        for item_id in list(rabbit.inventory):
+            _gone(instance.items[item_id])
+        _gone(rabbit)
+
+
+def test_an_exit_to_no_room_is_quiet_at_boot(caplog):
+    """db.c fix_exits 1113-1115: an exit whose vnum is 0 or less leads
+    nowhere (to_room NULL) with no bug() line. The port logged an error
+    for each of the area files' "-1" exits at every boot."""
+    from rom24 import world_classes
+
+    template = world_classes.Exit(to_room_vnum=-1)
+    with caplog.at_level("ERROR", logger="rom24.world_classes"):
+        pexit = world_classes.Exit(template)
+    assert pexit.to_room is None
+    assert [r.getMessage() for r in caplog.records] == []
