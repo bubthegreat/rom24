@@ -78,13 +78,18 @@ def read_from_buffer(d, line):
     for it only in the repeat test and as the last line.
 
     Port stopgap (Task 18 fix round 1; wave-4 backlog item 33): at the
-    name prompt and the three password prompts the line passes untouched
-    and does not become the last line. Stock filters it and runs "!" there
-    too, so a password made before Task 18 that starts with "!" (it would
-    become the name) or holds a letter outside ASCII (it would be dropped)
-    could no longer be typed, and neither could a name outside ASCII that
-    an old pfile holds (con_get_name lets one log in)."""
+    name prompt and the three password prompts the line is only cut at
+    MAX_INPUT_LENGTH - 2, as stock cuts it in every state; it skips the
+    ASCII filter, backspace and "!", and does not become the last line.
+    Stock filters it and runs "!" there too, so a password made before
+    Task 18 that starts with "!" (it would become the name) or holds a
+    letter outside ASCII (it would be dropped) could no longer be typed,
+    and neither could a name outside ASCII that an old pfile holds
+    (con_get_name lets one log in)."""
     if _at_login_prompt(d):
+        if len(line) > merc.MAX_INPUT_LENGTH - 2:
+            _write_to_descriptor(d, "Line too long.\n")
+            line = line[: merc.MAX_INPUT_LENGTH - 2]
         return line
     incomm = []
     for c in line:

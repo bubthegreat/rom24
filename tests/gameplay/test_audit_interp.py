@@ -1353,3 +1353,48 @@ def test_a_lagged_players_next_line_waits_for_the_lag(
     finally:
         pc.fighting = None
         _gone(mob, pc)
+
+
+def test_a_line_too_long_is_cut_at_the_name_prompt(logins, discord):
+    """comm.c read_from_buffer 1118-1131 cuts every line past
+    MAX_INPUT_LENGTH - 2 (254) characters, in every connection state, and
+    writes "Line too long." first. The login stopgap (wave-4 backlog item
+    33) skips only the ASCII filter, backspace and "!"; it passed an
+    oversized line whole."""
+    from rom24 import nanny
+
+    d = logins()
+    out = _type_line(d, "A" * 300)
+    assert out == "Line too long.\nIllegal name, try another.\nName: "
+    assert d.is_connected(nanny.con_get_name)
+    assert discord.drain() == []
+
+
+def test_a_line_too_long_is_cut_at_the_password_prompts(logins, discord):
+    """The same cut at the new, confirm and old password prompts: a
+    300-character password is its first 254 characters, so those log in,
+    and so do they with more text after them."""
+    from rom24 import nanny
+
+    password = "p" * (merc.MAX_INPUT_LENGTH - 2)
+    d = logins()
+    assert _type_line(d, "Pwlong").startswith("Did I get that right")
+    _type_line(d, "y")
+    assert _type_line(d, password + "x" * 46).startswith("Line too long.\n")
+    assert d.is_connected(nanny.con_confirm_new_password)
+    assert _type_line(d, password + "y" * 46).startswith("Line too long.\n")
+    assert not d.is_connected(nanny.con_get_new_password)  # they matched
+    for line in ["human", "m", "warrior", "n", "n", "sword", ""]:
+        _type_line(d, line)
+    assert d.is_connected(nanny.con_playing)
+    _settle(d)
+    _type_line(d, "quit")
+
+    d = logins()
+    _type_line(d, "Pwlong")
+    assert _type_line(d, password + "z" * 10).startswith("Line too long.\n")
+    assert d.is_connected(nanny.con_read_motd)
+    _type_line(d, "")
+    _settle(d)
+    _type_line(d, "quit")
+    assert discord.drain() == []
