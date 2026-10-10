@@ -222,14 +222,28 @@ class Pc(living.Living):
                         self.equipped[slot] = None
                     elif item_id:
                         worn.add(item_id)
+                # A save cut short before player.json (Pc.save) can leave
+                # an object listed here and in a container's newer file.
+                # It stays with the first holder that loads it.
+                live_before = set(instance.items)
                 if self.inventory:
                     for instance_id in self.inventory[:]:
+                        if instance_id in instance.items and instance_id not in live_before:
+                            logger.warning(
+                                "Pc.__init__: %s's item %d is also in a container; keeping it there.",
+                                self.name,
+                                instance_id,
+                            )
+                            self.inventory.remove(instance_id)
+                            continue
                         try:
-                            handler_item.Items.load(
+                            obj = handler_item.Items.load(
                                 instance_id=instance_id,
                                 player_name=self.name,
                                 oldest_first=oldest_first,
                             )
+                            if obj is not None:
+                                obj._environment = self.instance_id
                         except ValueError as exc:
                             # The item's save file is gone (hand-deleted, or
                             # a save cut short), or its vnum has no index
@@ -324,11 +338,14 @@ class Pc(living.Living):
 
     def _read_room(self):
         """Stock fread_char "Room" (save.c 1036-1043) reads a room vnum:
-        get_room_index(vnum), or ROOM_VNUM_LIMBO when there is none. A
-        room's instance id changes at every reboot, so the saved id counts
-        only while it is still that very room. No room at all (a pfile from
-        before _room_vnum) leaves in_room unset, as stock does with no
-        Room line."""
+        get_room_index(vnum), or ROOM_VNUM_LIMBO when there is no such room.
+        A room's instance id changes at every reboot, so the saved id is
+        used only while it is a live room with the saved vnum; otherwise
+        the room with that vnum is used, or limbo. A pfile with no saved
+        vnum (written by the port before it kept one) keeps the saved id
+        while it is still a live room, and otherwise has no room, as stock
+        has with no Room line: CON_READ_MOTD then picks the chat room or
+        the temple."""
         room = instance.global_instances.get(self._environment)
         if not getattr(room, "is_room", False):
             room = None
@@ -1217,16 +1234,22 @@ class Pc(living.Living):
         player's promotion) could lose its change. `force` no longer
         matters here; it stays for the callers."""
         self._last_saved = time.time()
-        self.save_stub(logout)
         pathname = pfile_dir(self.name)
         os.makedirs(pathname, 0o755, True)
         filename = os.path.join(pathname, "player.json")
         # logger.info('Saving %s', filename)
         js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
-        atomic_file.write_text(filename, js)
-        self._md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
 
-        # Stock fwrite_obj for each object it writes (save.c 145-147).
+        # Stock writes the whole pfile to TEMP_FILE and renames it over the
+        # old one (save.c 136-155), so a save cut short leaves the last
+        # whole pfile. The port's pfile is several files: player.json lists
+        # the carried objects, and each object's file lists what it holds.
+        # Write the object files first (stock fwrite_obj, 145-147), then
+        # player.json, the commit point, then the login stub, which is read
+        # from player.json's values. A save cut short before player.json
+        # leaves the old one, whose objects' files all still exist: an
+        # object moved since may be listed twice, but none is lost. Only
+        # then are the files of objects no longer carried removed.
         for item in self._pfile_objects():
             item.save(
                 in_inventory=True,
@@ -1234,6 +1257,10 @@ class Pc(living.Living):
                 force=True,
                 keep=lambda obj: handler_item.pfile_keeps(self, obj),
             )
+        atomic_file.write_text(filename, js)
+        self._md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
+        self.save_stub(logout)
+
         # Stock rewrites the one pfile, so it holds only what this save
         # wrote. Remove the file of every object it did not write (one the
         # character dropped, sold or gave away since the last save).

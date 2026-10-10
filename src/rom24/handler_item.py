@@ -829,6 +829,17 @@ class Items(
 
     def load_inventory(self, player_name: str = None, oldest_first: bool = False):
         for number in self.inventory[:]:
+            if player_name and number in instance.items:
+                # A pfile save cut short before player.json (Pc.save) can
+                # list an object in two holders. It stays with the first
+                # one that loaded it.
+                logger.warning(
+                    "Items.load_inventory: item %d in container %d is already loaded; dropping it here.",
+                    number,
+                    self.instance_id,
+                )
+                self.inventory.remove(number)
+                continue
             try:
                 if self.instance_id:
                     obj = Items.load(
@@ -858,6 +869,8 @@ class Items(
                 continue
             if not isinstance(obj, Items):
                 raise TypeError("Could not load instance %r!" % number)
+            if player_name:
+                obj._environment = self.instance_id
 
 
 def get_item(ch, item, this_container):

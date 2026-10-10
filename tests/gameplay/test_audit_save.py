@@ -210,6 +210,54 @@ def test_a_save_leaves_no_file_for_an_object_no_longer_carried(booted_world):
     _gone(pc)
 
 
+@pytest.mark.parametrize("first", ["bag", "sword"])
+@pytest.mark.parametrize("failing", ["bag", "sword"])
+def test_a_save_cut_short_loses_no_object(booted_world, monkeypatch, failing, first):
+    """save.c 136-155 writes the whole pfile to TEMP_FILE and renames it, so
+    a save cut short leaves the last whole pfile. The port's pfile is many
+    files: player.json lists the carried objects, and each object's file
+    lists what it holds. It wrote player.json first, so a save cut short
+    in the object files could leave a moved object in no list at all. Now
+    player.json is written last: a cut leaves the old one, which still
+    names the old files. An object the old player.json and a container's
+    newer file both list loads once, with the first holder to load it."""
+    from rom24 import atomic_file
+
+    pc = make_pc(name="Aucutshort", level=10)
+    if first == "bag":  # the carried list is newest first
+        sword = spawn_item(3022, pc)
+        bag = spawn_item(3032, pc)
+    else:
+        bag = spawn_item(3032, pc)
+        sword = spawn_item(3022, pc)
+    pc.save()
+    pc.get(sword)
+    bag.put(sword)
+    target = {"bag": bag, "sword": sword}[failing].instance_id
+    real_write = atomic_file.write_text
+
+    def cut_short(path, text):
+        if path.endswith("%d-item.json" % target):
+            raise OSError("No space left on device")
+        real_write(path, text)
+
+    monkeypatch.setattr(atomic_file, "write_text", cut_short)
+    with pytest.raises(OSError):
+        pc.save()
+    monkeypatch.setattr(atomic_file, "write_text", real_write)
+    pc.extract(True)
+    loaded = _load("Aucutshort")
+    try:
+        assert sword.instance_id in instance.items
+        assert bag.instance_id in instance.items
+        new_bag = instance.items[bag.instance_id]
+        holders = [h for h in (loaded, new_bag) if sword.instance_id in h.inventory]
+        assert len(holders) == 1
+        assert instance.items[sword.instance_id]._environment == holders[0].instance_id
+    finally:
+        _gone(loaded)
+
+
 # --- fwrite_char (save.c 164-327) -------------------------------------------
 
 
