@@ -323,7 +323,9 @@ def process_output(self):
                     # though the gate just confirmed victim is visible.
                     subject = victim.short_descr if victim.is_npc() else victim.name
                     wound = "%s %s \n" % (subject, wound)
-                    wound = wound.capitalize()
+                    # Stock buf[0] = UPPER(buf[0]): the first letter only
+                    # (str.capitalize lowercased the rest).
+                    wound = wound[:1].upper() + wound[1:]
                     body.send(wound)
             if not ch.comm.is_set(merc.COMM_COMPACT):
                 self.send("\n")

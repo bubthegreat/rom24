@@ -1063,3 +1063,27 @@ def test_fix_sex_puts_a_bad_sex_back(booted_world, discord):
         assert pc.sex == merc.SEX_MALE
     finally:
         _gone(mob, pc)
+
+
+def test_battle_prompt_capitalizes_only_its_first_letter(booted_world, discord, descriptors):
+    """comm.c process_output 1258-1260: buf[0] = UPPER(buf[0]). The port
+    used str.capitalize(), which also lowercased the rest ("The captain of
+    midgaard")."""
+    room = _room(ROOM)
+    pc = make_pc(name="Battleprompt", room_vnum=ROOM)
+    mob = spawn_mob(CITYGUARD, room)
+    mob.short_descr = "the Captain of Midgaard"
+    d = descriptors(pc, 1)
+    _plain_prompt(pc)
+    try:
+        pc.fighting = mob
+        pc.position = merc.POS_FIGHTING
+        d.fcommand = True
+        d.socket_send()
+        out = _wire(d)
+        assert out.startswith("The Captain of Midgaard is in excellent condition. \n")
+        assert discord.drain() == []
+    finally:
+        pc.fighting = None
+        pc.position = merc.POS_STANDING
+        _gone(mob, pc)
