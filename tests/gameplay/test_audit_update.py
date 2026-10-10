@@ -539,20 +539,29 @@ def test_spec_thief_rolls_twice_when_the_first_roll_is_smaller(booted_world, mon
         _gone(thief, victim)
 
 
-def test_spec_troll_member_reads_the_index_group(booted_world, monkeypatch, discord):
-    """special.c 145: `vch->pIndexData->group == GROUP_VNUM_OGRES`. The index
-    group, not the mob's own: `mset <mob> group` changes only the mob's.
-    The port read the mob's own group."""
+@pytest.mark.parametrize(
+    "spec, attacker_vnum, target_vnum",
+    [
+        ("spec_troll_member", TROLL, OGRE),  # special.c 145
+        ("spec_ogre_member", OGRE, TROLL),  # special.c 204
+    ],
+)
+def test_spec_gang_member_reads_the_index_group(
+    booted_world, monkeypatch, discord, spec, attacker_vnum, target_vnum
+):
+    """special.c 145 and 204: `vch->pIndexData->group == GROUP_VNUM_OGRES`
+    (TROLLS for an ogre). The index group, not the mob's own: `mset <mob>
+    group` changes only the mob's. The port read the mob's own group."""
     room = _room(VOID)
-    troll = spawn_mob(TROLL, room, level=10)
-    ogre = spawn_mob(OGRE, room, level=5)
-    ogre.group = 0  # as after "mset ogre group 0"
+    attacker = spawn_mob(attacker_vnum, room, level=10)
+    target = spawn_mob(target_vnum, room, level=5)
+    target.group = 0  # as after "mset <target> group 0"
     attacks = []
     monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: attacks.append((ch, victim)))
     monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)
     try:
-        assert special.spec_troll_member(troll) is True
-        assert attacks == [(troll, ogre)]
+        assert special.spec_table[spec](attacker) is True
+        assert attacks == [(attacker, target)]
         assert discord.drain() == []
     finally:
-        _gone(troll, ogre)
+        _gone(attacker, target)
