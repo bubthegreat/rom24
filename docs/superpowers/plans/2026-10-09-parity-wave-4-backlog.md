@@ -167,3 +167,61 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - New characters now start at 0. A saved trust is kept as it is (stock reads Tru back as written).
    - Decide: repair them once (on load, a saved trust of 1 on a character above level 1 becomes 0), or leave them.
    - Size: 3 lines in `Pc.__init__`'s load path plus a test, or a one-off script over the pfiles.
+
+## Found by the skills.c, healer.c, scan.c, flags.c, interp.c, lookup.c, tables.c, alias.c and comm.c audit (Task 18)
+
+24. **"Huh? 'x' is not a valid command."** (Task 18, interp.c `interpret`; an owner decision).
+   - Stock prints "Huh?" for a word that is no command and no social (interp.c 457).
+   - The port's `settings.DETAILED_INVALID_COMMANDS` (settings.py:79) is True, so a player sees "Huh? 'x' is not a valid command." instead. That text has no newline, so the prompt's blank line follows it directly. The code carries a TODO for a closest-command hint.
+   - Task 18 kept the toggle. It applies to players only; a mob always gets "Huh?". With the toggle off, a player gets stock's "Huh?" (test `test_an_unknown_command_says_huh_with_detailed_invalid_commands_off`).
+   - Decide: keep the detailed text (and add the missing newline), or set the default to False for stock text.
+   - Size: one line in settings.py (or one "\n" in handler_pc.py), plus any test that matches the detailed text.
+
+25. **A prompt's "%e" in a room with no exit shows "none"** (Task 18, comm.c `bust_a_prompt`; an owner decision).
+   - Stock (comm.c 1372-1373) does `strcat(buf, "none")`. buf is the prompt being built, and its end is past `point`, the end of what is printed. So stock shows nothing for "%e" when no exit is open. It is a stock bug: the intent was `strcat(doors, "none")`.
+   - The port shows "none", as it always has. Task 18 kept it, as items 11-14 kept the port's fix of a stock bug. Test `test_prompt_exits_with_no_exit_show_none`.
+   - Decide: keep "none" (and list it in the Global Constraints), or show nothing for stock behavior.
+   - Size: one line in comm.py (`_prompt_exits`), plus that test.
+
+26. **An IAC GA after every custom prompt** (Task 18, comm.c `process_output`; an owner decision).
+   - Stock writes go_ahead_str (IAC GA) after the prompt only when the player has COMM_TELNET_GA (comm.c 1277-1278). No stock command sets that flag; only `flag char <name> comm telnet_ga` does. So stock sends no GA.
+   - The port sends IAC GA after every custom prompt (bust_a_prompt), for every player, and never after the default prompt or the AFK prompt. It comes from the original port. MUD clients use GA to find the prompt, so turning it off may change what players' clients show.
+   - Decide: keep it (and list it in the Global Constraints, perhaps after the default and AFK prompts too), or send it only for COMM_TELNET_GA, from process_output, as stock does.
+   - Size: about 5 lines in comm.py, plus a test.
+
+27. **Every second page of paged text is one line short** (Task 18, comm.c `show_string`; an owner decision about a stock quirk).
+   - Stock show_string counts "\n\r" pairs with a toggle. A page that ends on its line limit stops between the "\n" and the "\r", and the next page starts with that "\r", which counts as a line. So stock pages are N, N-1, N, N-1, ... lines (with `scroll 10`: 8, 7, 8, 7).
+   - Task 18 copied it (commit 972b72c), as Task 13 copied smote's quirk (item 15). Before, every port page was N lines. Tests `test_pages_after_the_first_alternate_one_line_short` and test_help_paging.py.
+   - Decide: keep stock's pages, or N lines every page (and list that in the Global Constraints).
+   - Size: about 20 lines in comm.py (`show_string`), plus those tests.
+
+28. **A character whose name stock refuses** (Task 18, comm.c `check_parse_name`; an owner decision about saved characters).
+   - Task 18 ported stock check_parse_name (commit 972b72c). It refuses a name any mob answers to (is_name on every mob's keywords, so "Guard", and short names like "Al" that start a mob keyword), "Rom" (a clan), any name that starts "Alan" or ends "alander" (but not "Alander" itself), letters outside ASCII, and two capitals in a row. The port refused none of these.
+   - Stock checks the name at every login, before it reads the pfile. So a character made before this change with such a name now gets "Illegal name, try another." and cannot log in. Nothing in the local pfiles is affected (Bub, Ztestchar; Smoke164 and Smoke165 hold digits, which both the old and the new check refuse), but the live server's pfiles were not checked.
+   - Decide: keep stock (and rename any such character by hand), or let a name through when its pfile exists (a port rule).
+   - Size: about 5 lines in nanny.py `con_get_name`, plus a test.
+
+29. **Line endings and spaces in player input** (Task 18, comm.c `read_from_buffer`; an owner decision about the network layer).
+   - miniboa (telnet.py `socket_recv`) ends a line only at "\n", and strips spaces from both ends of every line.
+   - Stock ends a line at "\n" or "\r", so a client that sends only CR works; it skips every newline character in a row, so "\r\n\r\n" sent together is one line; and it keeps the spaces (nanny strips leading spaces, interpret strips them before the command word, but "say hi   " keeps its trailing spaces).
+   - Task 18 ported the rest of read_from_buffer (commit 972b72c): printable ASCII only, backspace, "Line too long.", the spam count and "!".
+   - Decide: copy stock's line ends and spaces, or keep miniboa's. Stripping changes what a password must be typed as, so a change could lock out a player whose password ends in a space.
+   - Size: about 15 lines in telnet.py, plus tests.
+
+30. **No "PUT A LID ON IT" for a flood of input** (Task 18, comm.c `read_from_descriptor` 1038-1047).
+   - Stock reads input into a 1024-byte buffer. When it is full (1014 bytes not yet run) and more input arrives, stock logs "<host> input overflow!", writes "\n\r*** PUT A LID ON IT!!! ***\n\r" and closes the connection. Stock reads only as much as fits, so a long paste waits in the socket and is safe; a single line over 1014 bytes, or a flood while lagged, is not.
+   - miniboa reads 2048 bytes at a time and queues every line with no limit.
+   - Fix: cap the bytes miniboa holds (the partial line plus the queued lines) and copy stock's kick. Copy stock's backpressure too (stop reading while the queue is full), or a long paste is kicked where stock would not kick it.
+   - Size: about 30 lines in telnet.py and comm.py, plus tests.
+
+31. **No 32000-byte limit on one pass's output** (Task 18, comm.c `write_to_buffer` 1483-1495).
+   - Stock doubles a descriptor's output buffer as needed, up to 32000 bytes. Past that it logs "Buffer overflow. Closing." and closes the connection.
+   - The port's send buffer has no limit.
+   - Decide it with item 22 (the 16 KB add_buf cap): copy the limit, or keep the port's unlimited output (and list it in the Global Constraints).
+   - Size: about 10 lines in comm.py `write_to_buffer`, plus a test.
+
+32. **A lagged player's next command is not held back** (Task 18, found in comm.c `game_loop_unix` 750-754; outside Task 18's rows, so not fixed). PRIORITY.
+   - Stock skips a descriptor's input while `d->character->wait > 0` (and counts the wait down). So after bash, kick, a spell or any WAIT_STATE, the next command waits for the lag.
+   - The port counts wait down in update_handler (update.py:965-972), but `comm.process_input` never checks it. A lagged player's next line runs at once, so skill and spell lag does nothing. Probe: with `ch.wait = 12`, "say lagged" ran at once and wait stayed 12.
+   - Fix: in `process_input`, leave the line queued while `d.character.wait > 0`.
+   - Size: about 3 lines in comm.py, plus a test through process_input.
