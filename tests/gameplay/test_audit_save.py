@@ -237,6 +237,34 @@ def test_a_save_leaves_no_file_for_an_object_no_longer_carried(booted_world):
     _gone(pc)
 
 
+def test_a_stale_item_file_is_never_loaded_and_the_next_save_removes_it(booted_world):
+    """save.c fread_char reads only the objects the pfile holds. The port's
+    load reads each object by an id player.json lists, so an item file no
+    id names (left by a save before 5fdebaa) is clutter only: it never
+    loads, and the next save removes it."""
+    pc = make_pc(name="Austaleload", level=10)
+    sword = spawn_item(3022, pc)
+    sword_id = sword.instance_id
+    loaded = None
+    try:
+        pc.save()
+        stale_id = sword_id + 987654
+        with open(_item_path("Austaleload", sword_id)) as fp:
+            data = json.load(fp)
+        data[ITEM_KEY]["instance_id"] = stale_id
+        with open(_item_path("Austaleload", stale_id), "w") as fp:
+            json.dump(data, fp)
+        _gone(pc)
+        loaded = handler_pc.Pc.load(player_name="Austaleload")
+        assert loaded.inventory == [sword_id]
+        assert stale_id not in instance.items
+        loaded.save()
+        assert not os.path.isfile(_item_path("Austaleload", stale_id))
+        assert os.path.isfile(_item_path("Austaleload", sword_id))
+    finally:
+        _gone(loaded)
+
+
 @pytest.mark.parametrize("first", ["bag", "sword"])
 @pytest.mark.parametrize("failing", ["bag", "sword"])
 def test_a_save_cut_short_loses_no_object(booted_world, monkeypatch, failing, first):
