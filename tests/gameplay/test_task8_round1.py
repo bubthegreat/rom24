@@ -422,9 +422,9 @@ def test_do_kick_number_percent_uses_the_full_1_100_range(monkeypatch, booted_wo
 
 def test_spec_troll_member_counts_every_qualifying_candidate(limbo, monkeypatch):
     ch = spawn_mob(MOB_VNUM, limbo, level=50)
-    ogres = [spawn_mob(MOB_VNUM, limbo, level=10) for _ in range(3)]
-    for ogre in ogres:
-        ogre.group = merc.GROUP_VNUM_OGRES
+    # Stock reads the index group (special.c 145, vch->pIndexData->group):
+    # 2102 "an ogre gang member" has GROUP_VNUM_OGRES in its index.
+    ogres = [spawn_mob(2102, limbo, level=10) for _ in range(3)]
 
     calls = []
 

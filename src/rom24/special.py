@@ -33,8 +33,10 @@ def spec_troll_member(ch):
         if vch.vnum == merc.MOB_VNUM_PATROLMAN:
             return False
 
+        # Stock special.c 145: the INDEX group (vch->pIndexData->group).
+        # `mset <mob> group` changes only the mob's own.
         if (
-            vch.group == merc.GROUP_VNUM_OGRES
+            instance.npc_templates[vch.vnum].group == merc.GROUP_VNUM_OGRES
             and ch.level > vch.level - 2
             and not fight.is_safe(ch, vch)
         ):
@@ -84,8 +86,9 @@ def spec_ogre_member(ch):
         if vch.vnum == merc.MOB_VNUM_PATROLMAN:
             return False
 
+        # Stock special.c 204: the INDEX group, as in spec_troll_member.
         if (
-            vch.group == merc.GROUP_VNUM_TROLLS
+            instance.npc_templates[vch.vnum].group == merc.GROUP_VNUM_TROLLS
             and ch.level > vch.level - 2
             and not fight.is_safe(ch, vch)
         ):
@@ -523,6 +526,9 @@ def spec_cast_undead(ch):
     if ch.position != merc.POS_FIGHTING:
         return False
 
+    # Stock special.c 682-690: the loop leaves victim NULL when no fighter
+    # passes the roll. The port never set it, so that raised.
+    victim = None
     for vch_id in ch.in_room.people[:]:
 
         vch = instance.characters[vch_id]
@@ -787,6 +793,16 @@ def spec_poison(ch):
     return True
 
 
+def _umin_roll(cap):
+    """Stock special.c 1028 and 1032: `UMIN(number_range(1,20), cap)`. UMIN
+    is a macro (merc.h 1801), `((a) < (b) ? (a) : (b))`, so number_range
+    runs once for the test and AGAIN for the result when the first roll is
+    the smaller."""
+    if game_utils.number_range(1, 20) < cap:
+        return game_utils.number_range(1, 20)
+    return cap
+
+
 def spec_thief(ch):
     if ch.position != merc.POS_STANDING:
         return False
@@ -819,11 +835,11 @@ def spec_thief(ch):
             )
             return True
         else:
-            gold = game_utils.c_div(victim.gold * min(game_utils.number_range(1, 20), game_utils.c_div(ch.level, 2)), 100)
+            gold = game_utils.c_div(victim.gold * _umin_roll(game_utils.c_div(ch.level, 2)), 100)
             gold = min(gold, ch.level * ch.level * 10)
             ch.gold += gold
             victim.gold -= gold
-            silver = game_utils.c_div(victim.silver * min(game_utils.number_range(1, 20), game_utils.c_div(ch.level, 2)), 100)
+            silver = game_utils.c_div(victim.silver * _umin_roll(game_utils.c_div(ch.level, 2)), 100)
             silver = min(silver, ch.level * ch.level * 25)
             ch.silver += silver
             victim.silver -= silver
