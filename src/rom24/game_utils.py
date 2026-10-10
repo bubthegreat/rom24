@@ -605,30 +605,28 @@ def number_fuzzy(number):
 
 
 def number_argument(argument):
+    """Stock interp.c number_argument (663-683): "14.foo" gives 14 and
+    "foo". The text before the first dot is read with atoi, so "all.x" is
+    0, "-1.x" is -1 and ".x" is 0; no dot gives 1 and the whole argument."""
     if not argument:
         return 1, ""
-    if "." not in argument:
-        return 1, argument
     dot = argument.find(".")
-    number = argument[:dot]
-    if number.isdigit():
-        return int(number), argument[dot + 1 :]
-    else:
-        return 1, argument[dot + 1 :]
+    if dot == -1:
+        return 1, argument
+    return atoi(argument[:dot]), argument[dot + 1 :]
 
 
-# * Pick off a "N*item" multiplier (used by buy/sell), per stock mult_argument.
+# * Pick off a "N*item" multiplier (used by buy), per stock mult_argument.
 def mult_argument(argument):
+    """Stock interp.c mult_argument (687-709): "5*torch" gives 5 and
+    "torch", with atoi on the text before the first "*" ("+5" is 5, "x"
+    is 0); no "*" gives 1 and the whole argument."""
     if not argument:
         return 1, ""
-    if "*" not in argument:
-        return 1, argument
     star = argument.find("*")
-    number = argument[:star]
-    rest = argument[star + 1 :]
-    if number.isdigit():
-        return int(number), rest
-    return 0, rest
+    if star == -1:
+        return 1, argument
+    return atoi(argument[:star]), argument[star + 1 :]
 
 
 # * Simple linear interpolation.
