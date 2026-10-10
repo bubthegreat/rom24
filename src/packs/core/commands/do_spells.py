@@ -26,12 +26,13 @@ def do_spells(ctx):
         fAll = True
 
         if not "all".startswith(argument):
+            # Stock is_number (a sign is allowed) and atoi.
             argument, arg = game_utils.read_word(argument)
-            if not arg.isdigit():
+            if not game_utils.is_number(arg):
                 ch.send("Arguments must be numerical or all.\n")
                 return
 
-            max_lev = int(arg)
+            max_lev = game_utils.atoi(arg)
 
             if max_lev < 1 or max_lev > merc.LEVEL_HERO:
                 ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
@@ -39,11 +40,11 @@ def do_spells(ctx):
 
             if argument:
                 argument, arg = game_utils.read_word(argument)
-                if not arg.isdigit():
+                if not game_utils.is_number(arg):
                     ch.send("Arguments must be numerical or all.\n")
                     return
                 min_lev = max_lev
-                max_lev = int(arg)
+                max_lev = game_utils.atoi(arg)
                 if max_lev < 1 or max_lev > merc.LEVEL_HERO:
                     ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
                     return
@@ -63,12 +64,12 @@ def do_spells(ctx):
             and level >= min_lev
             and level <= max_lev
             and skill.spell_fun is not None
-            and sn in ch.learned
+            and ch.learned.get(sn, 0) > 0
         ):
             found = True
             level = skill.skill_level[ch.guild.name]
             if ch.level < level:
-                buf = "%-18s  n/a      " % skill.name
+                buf = "%-18s n/a      " % skill.name  # stock skills.c 330
             else:
                 mana = max(skill.min_mana, game_utils.c_div(100, 2 + ch.level - level))
                 buf = "%-18s  %3d mana  " % (skill.name, mana)
@@ -87,7 +88,8 @@ def do_spells(ctx):
         ch.send("No spells found.\n")
         return
 
-    output = "".join(spell_list.values()) + "\n"
+    # Stock prints spell_list[0..LEVEL_HERO] in level order (skills.c 362-365).
+    output = "".join(spell_list[lev] for lev in sorted(spell_list)) + "\n"
     comm.page_to_char(output, ch)
 
 

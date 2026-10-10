@@ -27,12 +27,13 @@ def do_skills(ctx):
         fAll = True
 
         if not "all".startswith(argument):
+            # Stock is_number (a sign is allowed) and atoi.
             argument, arg = game_utils.read_word(argument)
-            if not arg.isdigit():
+            if not game_utils.is_number(arg):
                 ch.send("Arguments must be numerical or all.\n")
                 return
 
-            max_lev = int(arg)
+            max_lev = game_utils.atoi(arg)
 
             if max_lev < 1 or max_lev > merc.LEVEL_HERO:
                 ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
@@ -40,12 +41,12 @@ def do_skills(ctx):
 
             if argument:
                 argument, arg = game_utils.read_word(argument)
-                if not arg.isdigit():
+                if not game_utils.is_number(arg):
                     ch.send("Arguments must be numerical or all.\n")
                     return
 
                 min_lev = max_lev
-                max_lev = int(arg)
+                max_lev = game_utils.atoi(arg)
 
                 if max_lev < 1 or max_lev > merc.LEVEL_HERO:
                     ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
@@ -66,7 +67,7 @@ def do_skills(ctx):
             and level >= min_lev
             and level <= max_lev
             and skill.spell_fun is None
-            and sn in ch.learned
+            and ch.learned.get(sn, 0) > 0
         ):
             found = True
             level = skill.skill_level[ch.guild.name]
@@ -89,7 +90,8 @@ def do_skills(ctx):
         ch.send("No skills found.\n")
         return
 
-    output = "".join(skill_list.values()) + "\n"
+    # Stock prints skill_list[0..LEVEL_HERO] in level order (skills.c 480-483).
+    output = "".join(skill_list[lev] for lev in sorted(skill_list)) + "\n"
     comm.page_to_char(output, ch)
 
 

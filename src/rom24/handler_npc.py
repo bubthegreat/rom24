@@ -110,58 +110,14 @@ class Npc(living.Living):
         del instance.global_instances[self.instance_id]
 
     def interpret(self, argument):
-        logger.debug("Npc %s ran %s", self.name, argument)
+        """Stock interp.c interpret (367-511) is one function for every
+        character: an NPC also logs (fLogAll, LOG_ALWAYS), is snooped
+        through a switched descriptor, and uses socials (force, order,
+        switch). The port's own Npc copy did none of that; use the one
+        implementation (its player-only steps test IS_NPC, as stock's do)."""
+        from rom24 import handler_pc
 
-        # Strip leading spaces.
-        argument = argument.lstrip()
-
-        if not argument:
-            return
-
-        # No hiding.
-        self.affected_by.rem_bit(merc.AFF_HIDE)
-
-        # Grab the command word.
-        # Special parsing so ' can be a command,
-        #   also no spaces needed after punctuation.
-        if not argument[0].isalpha() and not argument[0].isdigit():
-            command = argument[0]
-            argument = argument[1:].lstrip()
-        else:
-            argument, command = game_utils.read_word(argument)
-
-        # Look for command in command table.
-        trust = self.trust
-        cmd = interp.find_command(command, trust)
-
-        if not cmd:
-            # NPCs do not use the socials table (Pc.check_social is PC-only).
-            self.send("Huh?\n")
-            return
-
-        # * Not in position for command?
-        if self.position < cmd.position:
-            if self.position == merc.POS_DEAD:
-                self.send("Lie still; you are DEAD.\n")
-            elif self.position == merc.POS_MORTAL or self.position == merc.POS_INCAP:
-                self.send("You are hurt far too bad for that.\n")
-            elif self.position == merc.POS_STUNNED:
-                self.send("You are too stunned to do that.\n")
-            elif self.position == merc.POS_SLEEPING:
-                self.send("In your dreams, or what?\n")
-            elif self.position == merc.POS_RESTING:
-                self.send("Nah... You feel too relaxed...\n")
-            elif self.position == merc.POS_SITTING:
-                self.send("Better stand up first.\n")
-            elif self.position == merc.POS_FIGHTING:
-                self.send("No way!  You are still fighting!\n")
-            return
-
-        # Dispatch the command.
-        if cmd.default_arg:
-            cmd.do_fun(self, cmd.default_arg)
-            return
-        cmd.do_fun(self, argument.lstrip())
+        return handler_pc.Pc.interpret(self, argument)
 
     # Serialization
     def to_json(self, outer_encoder=None):

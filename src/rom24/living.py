@@ -432,13 +432,10 @@ class Living(
         inc = 500
 
         if points < 40:
-            return (
-                game_utils.c_div(
-                    1000 * const.pc_race_table[self.race.name].class_mult[self.guild.name], 100
-                )
-                if const.pc_race_table[self.race.name].class_mult[self.guild.name]
-                else 1
-            )
+            # Stock skills.c 633-635: 1000 * (class_mult ? class_mult/100 :
+            # 1), the integer division first (an elf cleric's 125 gives 1).
+            class_mult = const.pc_race_table[self.race.name].class_mult[self.guild.name]
+            return 1000 * (game_utils.c_div(class_mult, 100) if class_mult else 1)
         # processing */
         points -= 40
 

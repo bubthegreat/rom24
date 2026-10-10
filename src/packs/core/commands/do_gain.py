@@ -56,7 +56,7 @@ def do_gain(ctx):
 
         for sn, skill in const.skill_table.items():
             if (
-                sn not in ch.learned
+                not ch.learned.get(sn, 0)  # stock !learned[sn]: 0 is not known
                 and skill.rating[ch.guild.name] > 0
                 and (skill.spell_fun is None or skill.spell_fun == magic.spell_null)
             ):
@@ -168,7 +168,7 @@ def do_gain(ctx):
                 merc.TO_CHAR,
             )
             return
-        if sn.name in ch.learned:
+        if ch.learned.get(sn.name, 0):  # stock learned[sn]: 0 is not known
             handler_game.act(
                 "$N tells you 'You already know that skill!'",
                 ch,

@@ -114,3 +114,13 @@ def find_command(command, trust):
         if cmd is not None and cmd.level <= trust:
             return cmd
     return None
+
+
+def ordered_commands():
+    """cmd_table's commands in stock interp.c cmd_table order, which
+    do_commands and do_wizhelp walk (interp.c 753, 778). Port-only commands
+    follow every stock one, in cmd_table's own order, as in find_command."""
+    unranked = len(COMMAND_ORDER)
+    names = [name for name, cmd in cmd_table.items() if cmd is not None]
+    names.sort(key=lambda name: _COMMAND_RANK.get(name, unranked))
+    return [(name, cmd_table[name]) for name in names]

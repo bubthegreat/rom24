@@ -569,7 +569,7 @@ class Pc(living.Living):
         sn = handler_magic.skill_lookup(name)
         if sn is not None:
             sn = const.skill_table[sn]
-            if sn.name not in self.learned:  # i.e. not known */
+            if self.learned.get(sn.name, 0) == 0:  # i.e. not known (stock == 0)
                 self.learned[sn.name] = 1
                 if deduct:
                     self.points += sn.rating[self.guild.name]
@@ -649,7 +649,7 @@ class Pc(living.Living):
         for sn, skill in const.skill_table.items():
             if (
                 sn not in self.gen_data.skill_chosen
-                and sn not in self.learned
+                and self.learned.get(sn, 0) == 0  # stock learned[sn] == 0
                 and skill.spell_fun is None
                 and skill.rating[self.guild.name] > 0
             ):
@@ -674,7 +674,8 @@ class Pc(living.Living):
         col = 0
         self.send(
             "%-18s %-5s %-18s %-5s %-18s %-5s"
-            % ("group", "cp", "group", "cp", "group", "cp\n")
+            # Stock "cp\n\r" is four characters, so "%-5s" adds one space.
+            % ("group", "cp", "group", "cp", "group", "cp\n\r")
         )
 
         for gn, group in const.group_table.items():
@@ -691,7 +692,7 @@ class Pc(living.Living):
 
         self.send(
             "%-18s %-5s %-18s %-5s %-18s %-5s"
-            % ("skill", "cp", "skill", "cp", "skill", "cp\n")
+            % ("skill", "cp", "skill", "cp", "skill", "cp\n\r")
         )
 
         for sn, skill in const.skill_table.items():
@@ -839,7 +840,7 @@ class Pc(living.Living):
         if (
             self.level < sn.skill_level[self.guild.name]
             or sn.rating[self.guild.name] == 0
-            or sn.name not in self.learned
+            or self.learned.get(sn.name, 0) == 0
             or self.learned[sn.name] == 100
         ):
             return  # skill is not known */
@@ -872,10 +873,14 @@ class Pc(living.Living):
                 update.gain_exp(self, 2 * sn.rating[self.guild.name])
 
     def check_social(ch, command, argument):
+        # Stock interp.c check_social (536-543): the FIRST social, in table
+        # order, whose name starts with the command (str_prefix). The port
+        # kept the last one ("sm" was smirk, not smile).
         cmd = None
         for social in merc.social_list:
             if social.name.lower().startswith(command):
                 cmd = social
+                break
         if not cmd:
             return False
         if not ch.is_npc() and ch.comm.is_set(merc.COMM_NOEMOTE):
@@ -966,16 +971,21 @@ class Pc(living.Living):
         trust = self.trust
         cmd = interp.find_command(command, trust)
 
-        # * Log and snoop.
+        # * Log and snoop. Stock interp.c 434-452: a word that is no command
+        # stops on the table's end row, which is LOG_NORMAL; a LOG_NEVER
+        # command (password) blanks the logline, so the log line and the
+        # snooper get an empty line, never the text.
+        log = cmd.log if cmd else merc.LOG_NORMAL
+        if log == merc.LOG_NEVER:
+            logline = ""
         if (
             (not self.is_npc() and self.act.is_set(merc.PLR_LOG))
             or settings.LOGALL
-            or (cmd and cmd.log == merc.LOG_ALWAYS)
+            or log == merc.LOG_ALWAYS
         ):
-            if cmd and cmd.log != merc.LOG_NEVER:
-                log_buf = "Log %s: %s" % (self.name, logline)
-                handler_game.wiznet(log_buf, self, None, merc.WIZ_SECURE, 0, self.trust)
-                logger.info(log_buf)
+            log_buf = "Log %s: %s" % (self.name, logline)
+            handler_game.wiznet(log_buf, self, None, merc.WIZ_SECURE, 0, self.trust)
+            logger.info(log_buf)
         if self.desc and self.desc.snoop_by:
             self.desc.snoop_by.send("% ")
             self.desc.snoop_by.send(logline)
@@ -983,7 +993,10 @@ class Pc(living.Living):
         if not cmd:
             # * Look for command in socials table.
             if not Pc.check_social(self, command, argument):
-                if settings.DETAILED_INVALID_COMMANDS:
+                # DETAILED_INVALID_COMMANDS is a port toggle (an owner
+                # decision, wave-4 backlog) for players only; stock's text
+                # is "Huh?" (interp.c 457).
+                if settings.DETAILED_INVALID_COMMANDS and not self.is_npc():
                     # TODO: Levenshtein distance over cmd_table, also add a wait_state to prevent horrors
                     self.send("Huh? '%s' is not a valid command." % command)
                 else:
