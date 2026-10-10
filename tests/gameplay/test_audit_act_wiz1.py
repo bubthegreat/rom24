@@ -44,6 +44,11 @@ def _gone(*things):
             thing.extract(True)
 
 
+def _made_since(before):
+    """Every character registered after the `before` snapshot of ids."""
+    return [instance.characters[i] for i in set(instance.characters) - before]
+
+
 # --- do_wiznet (act_wiz.c 49-151) ------------------------------------------
 
 
@@ -271,6 +276,34 @@ def test_clone_object_copies_the_parent_and_leaves_no_orphan(discord, booted_wor
         _gone(imm)
 
 
+def test_clone_object_reverses_the_affects_and_extra_descriptions(discord, booted_world):
+    """db.c clone_object 1998-2010: affect_to_obj puts each of the parent's
+    affects at the head of the clone's list, and each extra description
+    goes at the head too, so the clone holds both lists reversed. The
+    port matches (Items.affect_add prepends; clone_item reverses the
+    parent's own descriptions); this pins it with two of each."""
+    imm = make_pc(name="Cloneorder", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    parent = _restrung(spawn_item(SWORD, imm))
+    parent.affect_add(
+        handler_game.AFFECT_DATA(
+            where=merc.TO_OBJECT, type="curse", level=7, duration=4,
+            location=merc.APPLY_DAMROLL, modifier=1, bitvector=0,
+        )
+    )
+    parent.extra_descr.append(world_classes.ExtraDescrData(keyword="zzmark", description="A mark.\n"))
+    before = set(instance.items)
+    try:
+        run(imm, "clone object zzclonething")
+        (clone_id,) = set(instance.items) - before
+        clone = instance.items[clone_id]
+        assert [a.type for a in parent.affected] == ["curse", "bless"]
+        assert [a.type for a in clone.affected] == ["bless", "curse"]
+        assert [e.keyword for e in clone.extra_descr] == ["zzmark", "zzrune"]
+        assert discord.drain() == []
+    finally:
+        _gone(imm)
+
+
 def test_clone_object_copies_the_contents_through_clone_object(discord, booted_world):
     """act_wiz.c recursive_clone 2294-2309: each content object passes
     obj_check, is made from its index, clone_object fills it, and it goes
@@ -361,7 +394,7 @@ def test_clone_mobile_copies_its_objects_through_clone_object(discord, booted_wo
         assert _fields(worn) == _fields(sword)
         assert discord.drain() == []
     finally:
-        _gone(imm, mob)
+        _gone(imm, mob, *_made_since(before))
 
 
 # --- do_mload (act_wiz.c 2461-2489) ------------------------------------------
@@ -381,7 +414,7 @@ def test_mload_reads_a_signed_vnum(discord, booted_world):
         assert instance.characters[mob_id].vnum == CITYGUARD
         assert discord.drain() == []
     finally:
-        _gone(imm)
+        _gone(imm, *_made_since(before))
 
 
 # --- do_advance (act_wiz.c 2623-2710) ----------------------------------------
@@ -647,7 +680,10 @@ def test_mset_smashes_tildes_first(discord, mset_pair):
     [
         ("str", "18", lambda v: v.perm_stat[merc.STAT_STR] == 18),
         ("int", "17", lambda v: v.perm_stat[merc.STAT_INT] == 17),
-        ("wis", "14", lambda v: v.perm_stat[merc.STAT_WIS] == 14),
+        # The port never had a "Wis set to" line; kept to cover the field.
+        pytest.param(
+            "wis", "14", lambda v: v.perm_stat[merc.STAT_WIS] == 14, id="wis-was-already-silent"
+        ),
         ("dex", "16", lambda v: v.perm_stat[merc.STAT_DEX] == 16),
         ("con", "15", lambda v: v.perm_stat[merc.STAT_CON] == 15),
         ("sex", "2", lambda v: v.sex == 2 and v.true_sex == 2),
@@ -674,6 +710,24 @@ def test_mset_sets_without_a_message(discord, mset_pair, field, value, check):
     assert run(imm, "mset msetvictim %s %s" % (field, value)) == ""
     assert check(victim)
     assert discord.drain() == []
+
+
+def test_mset_level_on_a_mob_sets_without_a_message(discord, mset_pair):
+    """act_wiz.c do_mset 3492-3505: "level" works only on an NPC, and a
+    value in range is set with no message. The port added "Level set to
+    20."."""
+    imm, victim = mset_pair
+    mob = spawn_mob(CITYGUARD, _room(ROOM))
+    mob.name = "zzmsetmob"
+    try:
+        assert run(imm, "mset zzmsetmob level 20") == ""
+        assert mob.level == 20
+        assert run(imm, "mset msetvictim level 20") == "Not on PC's.\n"
+        assert run(imm, "mset zzmsetmob level 61") == "Level range is 0 to 60.\n"
+        assert mob.level == 20
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
 
 
 def test_mset_class_lists_the_classes_in_one_line(discord, mset_pair):
