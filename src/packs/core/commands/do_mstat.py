@@ -1,4 +1,3 @@
-import time
 import logging
 
 logger = logging.getLogger(__name__)
@@ -139,7 +138,8 @@ def do_mstat(ctx):
             "Age: %d  Played: %d  Last Level: %d  Timer: %d\n"
             % (
                 victim.get_age(),
-                game_utils.c_div((int)(victim.played + time.time() - victim.logon), 3600),
+                # Stock 1639: current_time, the game clock, not the wall clock.
+                game_utils.c_div(int(victim.played + merc.current_time - victim.logon), 3600),
                 victim.last_level,
                 victim.timer,
             )

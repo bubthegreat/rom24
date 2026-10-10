@@ -113,3 +113,39 @@ def test_omni_still_shows_ids_to_the_immortal(omni_room, discord):
     out = run(imm, "exits auto")
     assert re.search(r" [a-z]+\(\d+\)", out)
     assert discord.drain() == []
+
+
+# --- mstat's played hours and ostat's resets (act_wiz.c) --------------------
+
+
+def test_mstat_played_hours_use_current_time(booted_world, discord, monkeypatch):
+    """act_wiz.c do_mstat 1637-1639: `(victim->played + current_time -
+    victim->logon) / 3600`. The port used time.time(), the wall clock, so
+    a test clock (or a pass's frozen clock) did not drive it."""
+    imm = make_pc(name="Mstatimm", room_vnum=ROOM, level=60)
+    victim = make_pc(name="Mstatvictim", room_vnum=ROOM, level=10)
+    monkeypatch.setattr(merc, "current_time", 100_000)
+    victim.played = 3600
+    victim.logon = 100_000 - 2 * 3600
+    try:
+        out = run(imm, "mstat mstatvictim")
+        assert "Played: 3  " in out
+        assert discord.drain() == []
+    finally:
+        _gone(victim, imm)
+
+
+def test_ostat_resets_are_the_indexs(booted_world, discord):
+    """act_wiz.c do_ostat 1228-1230 prints obj->pIndexData->reset_num. The
+    port printed the object's own copy, taken when it was made (or read
+    back from a pfile)."""
+    imm = make_pc(name="Ostatimm", room_vnum=ROOM, level=60)
+    sword = spawn_item(3022, imm)
+    index = instance.item_templates[3022]
+    sword.reset_num = index.reset_num + 7  # a stale copy
+    try:
+        out = run(imm, "ostat sword")
+        assert "Resets: %d\n" % index.reset_num in out
+        assert discord.drain() == []
+    finally:
+        _gone(sword, imm)

@@ -84,7 +84,13 @@ def do_ostat(ctx):
     ch.send("Name(s): %s\n" % obj.name)
     ch.send(
         "Vnum: %d  Format: %s  Type: %s  Resets: %d\n"
-        % (obj.vnum, "new" if obj.new_format else "old", obj.item_type, obj.reset_num)
+        % (
+            obj.vnum,
+            "new" if obj.new_format else "old",
+            obj.item_type,
+            # Stock 1230: obj->pIndexData->reset_num, not the object's copy.
+            instance.item_templates[obj.vnum].reset_num,
+        )
     )
     ch.send(
         "Short description: %s\nLong description: %s\n"
