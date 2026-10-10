@@ -32,20 +32,20 @@ def do_heal(ctx):
         return
     argument, arg = game_utils.read_word(argument)
     if not arg:
-        # display price list
+        # display price list: stock healer.c 67-78, tabs and all
         handler_game.act(
             "$N says 'I offer the following spells:'", ch, None, mob, merc.TO_CHAR
         )
         ch.send("  light: cure light wounds      10 gold\n")
         ch.send("  serious: cure serious wounds  15 gold\n")
         ch.send("  critic: cure critical wounds  25 gold\n")
-        ch.send("  heal: healing spell       50 gold\n")
+        ch.send("  heal: healing spell\t      50 gold\n")
         ch.send("  blind: cure blindness         20 gold\n")
         ch.send("  disease: cure disease         15 gold\n")
-        ch.send("  poison:  cure poison          25 gold\n")
-        ch.send("  uncurse: remove curse         50 gold\n")
+        ch.send("  poison:  cure poison\t      25 gold\n")
+        ch.send("  uncurse: remove curse\t      50 gold\n")
         ch.send("  refresh: restore movement      5 gold\n")
-        ch.send("  mana:  restore mana       10 gold\n")
+        ch.send("  mana:  restore mana\t      10 gold\n")
         ch.send(" Type heal <type> to be healed.\n")
         return
     spell = None

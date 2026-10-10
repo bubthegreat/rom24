@@ -35,17 +35,14 @@ def do_flags(ctx):
     argument, arg2 = game_utils.read_word(argument)
     argument, arg3 = game_utils.read_word(argument)
 
-    # The operator (+/-/=) is the first character of whatever is left after
-    # the mob/char, name and field words are pulled off, eg. "+holylight".
-    # read_word() leaves the separating space on the front of what it hands
-    # back, so strip it before looking at the first character. Both the
-    # attached form ("+holylight") and the stock spaced form ("+ holylight")
-    # are supported by only stripping the single operator character here,
-    # not a whole word.
+    # Stock flags.c 55-58: type = argument[0]; for + - or = one_argument
+    # takes that WHOLE word. So "+ holylight" adds holylight, but in
+    # "+holylight" the flag goes with the operator and nothing is left
+    # ("Which flags do you wish to change?").
     argument = argument.lstrip()
     op = argument[0] if argument else ""
     if op in ("+", "-", "="):
-        argument = argument[1:].lstrip()
+        argument, _word = game_utils.read_word(argument)
 
     if not arg1:
         ch.send("Syntax:\n")

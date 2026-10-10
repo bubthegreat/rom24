@@ -35,17 +35,18 @@ def do_scan(ctx):
                 scan_list(scan_room, ch, 1, door)
         return
 
-    if arg1.startswith("n"):
+    # Stock scan.c 70-76: str_cmp with the letter or the whole word only.
+    if arg1 in ("n", "north"):
         door = 0
-    elif arg1.startswith("e"):
+    elif arg1 in ("e", "east"):
         door = 1
-    elif arg1.startswith("s"):
+    elif arg1 in ("s", "south"):
         door = 2
-    elif arg1.startswith("w"):
+    elif arg1 in ("w", "west"):
         door = 3
-    elif arg1.startswith("u"):
+    elif arg1 in ("u", "up"):
         door = 4
-    elif arg1.startswith("d"):
+    elif arg1 in ("d", "down"):
         door = 5
     else:
         ch.send("Which way do you want to scan?\n")

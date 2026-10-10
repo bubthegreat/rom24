@@ -466,3 +466,88 @@ def test_exp_per_level_under_40_points_divides_first(booted_world, race, guild, 
         assert pc.exp_per_level(30) == expected
     finally:
         _gone(pc)
+
+
+# --- healer.c do_heal (41-196) ---------------------------------------------
+
+
+def test_heal_price_list_is_stocks_text_with_its_tabs(booted_world, discord):
+    """healer.c 67-78: four lines of the price list hold a tab
+    ("healing spell\\t      50 gold"). The port had spaces."""
+    room = _room(ROOM)
+    pc = make_pc(name="Healist", room_vnum=ROOM)
+    healer = spawn_mob(CITYGUARD, room)
+    healer.act.set_bit(merc.ACT_IS_HEALER)
+    try:
+        assert run(pc, "heal") == (
+            "The cityguard says 'I offer the following spells:'\n"
+            "  light: cure light wounds      10 gold\n"
+            "  serious: cure serious wounds  15 gold\n"
+            "  critic: cure critical wounds  25 gold\n"
+            "  heal: healing spell\t      50 gold\n"
+            "  blind: cure blindness         20 gold\n"
+            "  disease: cure disease         15 gold\n"
+            "  poison:  cure poison\t      25 gold\n"
+            "  uncurse: remove curse\t      50 gold\n"
+            "  refresh: restore movement      5 gold\n"
+            "  mana:  restore mana\t      10 gold\n"
+            " Type heal <type> to be healed.\n"
+        )
+        assert discord.drain() == []
+    finally:
+        _gone(healer, pc)
+
+
+# --- scan.c do_scan (48-94) ------------------------------------------------
+
+
+@pytest.mark.parametrize("word", ["nosuchthing", "no", "ea", "sx", "dow", "x"])
+def test_scan_takes_only_a_whole_direction_word(booted_world, discord, word):
+    """scan.c 70-76: str_cmp against "n"/"north" and so on; anything else
+    is "Which way do you want to scan?". The port took any word that
+    started with n, e, s, w, u or d."""
+    pc = make_pc(name="Scanword", room_vnum=ROOM)
+    try:
+        assert run(pc, "scan %s" % word) == "Which way do you want to scan?\n"
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+@pytest.mark.parametrize("word", ["n", "north", "NORTH", "e", "east", "s", "south", "w", "west", "u", "up", "d", "down"])
+def test_scan_takes_each_direction_word(booted_world, discord, word):
+    pc = make_pc(name="Scandir", room_vnum=ROOM)
+    try:
+        out = run(pc, "scan %s" % word)
+        assert out.startswith("You peer intently ")
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+# --- flags.c do_flag (43-249) ----------------------------------------------
+
+
+def test_flag_operator_takes_its_whole_word(booted_world, discord):
+    """flags.c 55-58: when the next word starts with + - or =, one_argument
+    takes that whole word. So "+holylight" is eaten, nothing is left, and
+    stock says "Which flags do you wish to change?". The port took only
+    the operator character and set the flag."""
+    imm = make_pc(name="Flagger", room_vnum=ROOM, level=60)
+    vict = make_pc(name="Flagvict", room_vnum=ROOM, level=10)
+    try:
+        assert run(imm, "flag char flagvict plr +holylight") == "Which flags do you wish to change?\n"
+        assert not vict.act.is_set(merc.PLR_HOLYLIGHT)
+        assert run(imm, "flag char flagvict plr + holylight") == ""
+        assert vict.act.is_set(merc.PLR_HOLYLIGHT)
+        # holylight is not settable (tables.c plr_flags): once on, it stays.
+        assert run(imm, "flag char flagvict plr - holylight") == ""
+        assert vict.act.is_set(merc.PLR_HOLYLIGHT)
+        # permit is settable; "-x" is the operator word, "permit" the flag.
+        assert run(imm, "flag char flagvict plr + permit") == ""
+        assert vict.act.is_set(merc.PLR_PERMIT)
+        assert run(imm, "flag char flagvict plr -x permit") == ""
+        assert not vict.act.is_set(merc.PLR_PERMIT)
+        assert discord.drain() == []
+    finally:
+        _gone(vict, imm)

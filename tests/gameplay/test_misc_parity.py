@@ -206,10 +206,12 @@ def test_flag_plr_sets_and_removes(booted_world):
     assert cmd.position == merc.POS_DEAD
     assert cmd.log == merc.LOG_ALWAYS
 
-    run(wizard, "flag char flaggable plr +holylight")
+    # Stock flags.c 55-58: the operator is its own word ("+ holylight");
+    # "+holylight" would take the flag with it (Task 18).
+    run(wizard, "flag char flaggable plr + holylight")
     assert target.act.is_set(merc.PLR_HOLYLIGHT)
 
-    run(wizard, "flag char flaggable plr -holylight")
+    run(wizard, "flag char flaggable plr - holylight")
     assert target.act.is_set(merc.PLR_HOLYLIGHT)  # sticky: settable=FALSE
 
 
@@ -217,8 +219,7 @@ def test_flag_plr_sets_and_removes_spaced_operator(booted_world):
     """do_flags: stock one_argument only recognizes the +/-/= operator as a
     SEPARATE token ("flag char <pc> plr + holylight"); an attached
     "+holylight" is a no-op in stock (one_argument reads it as a single
-    throwaway word). The port additionally supports the attached form as a
-    harmless immortal superset, but the stock spaced form must also work.
+    throwaway word). Task 18 made the port do the same.
 
     Uses "permit", the one plr_flags entry with settable=TRUE in stock's
     table (tables.c), since (see test_flag_plr_sets_and_removes) most plr

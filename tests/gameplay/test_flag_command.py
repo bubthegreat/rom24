@@ -61,7 +61,7 @@ def test_flag_act_equals_does_not_crash_with_existing_flags(booted_world):
     mob = spawn_mob(3068, wizard.in_room)
     mob.name = "cityguard5d"
 
-    run(wizard, "flag mob cityguard5d act +sentinel")
+    run(wizard, "flag mob cityguard5d act + sentinel")
     assert mob.act.is_set(merc.ACT_SENTINEL)
 
     out = run(wizard, "flag mob cityguard5d act = aggressive")
@@ -77,7 +77,7 @@ def test_flag_act_on_a_pc_is_refused_with_stock_message(booted_world):
     target = make_pc(name="Flagtarget10a")
     before = target.act.bits
 
-    out = run(wizard, "flag char flagtarget10a act +sentinel")
+    out = run(wizard, "flag char flagtarget10a act + sentinel")
 
     assert "Use plr for PCs." in out, out
     assert target.act.bits == before
@@ -91,7 +91,7 @@ def test_flag_plr_on_an_npc_is_refused_with_stock_message(booted_world):
     mob.name = "cityguard10b"
     before = mob.act.bits
 
-    out = run(wizard, "flag mob cityguard10b plr +holylight")
+    out = run(wizard, "flag mob cityguard10b plr + holylight")
 
     assert "Use act for NPCs." in out, out
     assert mob.act.bits == before
@@ -102,7 +102,7 @@ def test_flag_form_on_a_pc_is_refused_with_stock_message(booted_world):
     wizard = make_pc(name="Flagwizard10c", level=merc.L4)
     target = make_pc(name="Flagtarget10c")
 
-    out = run(wizard, "flag char flagtarget10c form +animal")
+    out = run(wizard, "flag char flagtarget10c form + animal")
 
     assert "Form can't be set on PCs." in out, out
 
@@ -112,7 +112,7 @@ def test_flag_parts_on_a_pc_is_refused_with_stock_message(booted_world):
     wizard = make_pc(name="Flagwizard10d", level=merc.L4)
     target = make_pc(name="Flagtarget10d")
 
-    out = run(wizard, "flag char flagtarget10d parts +head")
+    out = run(wizard, "flag char flagtarget10d parts + head")
 
     assert "Parts can't be set on PCs." in out, out
 
@@ -123,7 +123,7 @@ def test_flag_comm_on_an_npc_is_refused_with_stock_message(booted_world):
     mob = spawn_mob(3068, wizard.in_room)
     mob.name = "cityguard10e"
 
-    out = run(wizard, "flag mob cityguard10e comm +quiet")
+    out = run(wizard, "flag mob cityguard10e comm + quiet")
 
     assert "Comm can't be set on NPCs." in out, out
 
@@ -135,7 +135,7 @@ def test_flag_unknown_flag_name_aborts_with_stock_message(booted_world):
     target = make_pc(name="Flagtarget10f")
     before = target.act.bits
 
-    out = run(wizard, "flag char flagtarget10f plr +nosuchflagexists")
+    out = run(wizard, "flag char flagtarget10f plr + nosuchflagexists")
 
     assert "That flag doesn't exist!" in out, out
     assert target.act.bits == before
