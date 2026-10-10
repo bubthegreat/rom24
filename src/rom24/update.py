@@ -680,8 +680,8 @@ def char_update():
         ch = instance.characters.get(character_id)
         if ch is None:
             continue
-        if not ch.is_npc() and ch.desc and ch.desc.fileno % 30 == save_number:
-            with boundary.guard("autosave", entity=ch, trips=False):
+        with boundary.guard("autosave", entity=ch, trips=False):
+            if not ch.is_npc() and ch.desc and ch.desc.fileno % 30 == save_number:
                 ch.save(force=True)
         if ch is ch_quit:
             with boundary.guard("autoquit", entity=ch, trips=False):

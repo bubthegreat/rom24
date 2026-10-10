@@ -31,6 +31,7 @@ from rom24 import (
     instance,
     merc,
     nanny,
+    object_creator,
     special,
     update,
 )
@@ -97,11 +98,13 @@ def test_mobile_update_walks_char_list_newest_first(booted_world, monkeypatch, d
         mob.spec_fun = lambda npc: ran.append(npc) or True
     _awake_area(monkeypatch, room)
     _only(monkeypatch, older, newer)
+    try:
+        update.npc_update()
 
-    update.npc_update()
-
-    assert ran == [newer, older]
-    assert discord.drain() == []
+        assert ran == [newer, older]
+        assert discord.drain() == []
+    finally:
+        _gone(older, newer)
 
 
 def test_mobile_update_rolls_for_scavenging_only_when_the_floor_has_objects(
@@ -121,11 +124,80 @@ def test_mobile_update_rolls_for_scavenging_only_when_the_floor_has_objects(
     monkeypatch.setattr(random, "getrandbits", lambda n: draws.append(n) or 1)
     _awake_area(monkeypatch, room)
     _only(monkeypatch, mob)
+    try:
+        update.npc_update()
 
-    update.npc_update()
+        assert draws == [3]  # only the wander roll, number_bits(3) (update.c 442)
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
 
-    assert draws == [3]  # only the wander roll, number_bits(3) (update.c 442)
-    assert discord.drain() == []
+
+def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
+    booted_world, monkeypatch, discord
+):
+    """update.c 412-436: on number_bits(6) == 0 a scavenger walks the floor
+    (newest first) and keeps the first takeable, lootable object whose cost
+    beats the best so far (`obj->cost > max`, max starting at 1). Then
+    obj_from_room, obj_to_char and "$n gets $p."."""
+    room = _room(VOID)
+    watcher = make_pc(name="Auditupdscav", room_vnum=VOID)
+    mob = spawn_mob(CITYGUARD, room)
+    mob.spec_fun = None
+    mob.act.set_bit(merc.ACT_SCAVENGER | merc.ACT_SENTINEL)
+    older = spawn_item(BREAD, room)
+    newer = spawn_item(BREAD, room)
+    heavy = spawn_item(BREAD, room)
+    free = spawn_item(BREAD, room)
+    older.cost = newer.cost = 80
+    heavy.cost = 500
+    heavy.flags.take = False  # not takeable: skipped
+    free.cost = 1  # not above max (1): skipped
+    newer.short_descr = "the newer loaf"
+    monkeypatch.setattr(random, "getrandbits", lambda n: 0 if n == 6 else 1)
+    _awake_area(monkeypatch, room)
+    _only(monkeypatch, mob)
+    try:
+        update.npc_update()
+
+        assert newer.instance_id in mob.inventory
+        assert older.instance_id in room.items
+        assert "The cityguard gets the newer loaf." in _text(watcher)
+        assert discord.drain() == []
+    finally:
+        _gone(mob, watcher, older, newer, heavy, free)
+
+
+@pytest.mark.parametrize(
+    "start, door, end",
+    [
+        (TEMPLE_SQUARE, merc.DIR_SOUTH, 3014),  # an open exit to a plain room
+        (LIMBO, merc.DIR_UP, LIMBO),  # up leads to the Temple of Mota: NO_MOB
+    ],
+)
+def test_mobile_update_wanders_through_an_open_exit(
+    booted_world, monkeypatch, discord, start, door, end
+):
+    """update.c 440-457: a mob that is not SENTINEL, on number_bits(3) == 0,
+    takes door = number_bits(5) when it is 0-5 and its exit is open, not
+    into a NO_MOB room, and allowed by STAY_AREA, OUTDOORS and INDOORS:
+    move_char."""
+    room = _room(start)
+    mob = spawn_mob(CITYGUARD, room)
+    mob.spec_fun = None
+    mob.act.rem_bit(
+        merc.ACT_SENTINEL | merc.ACT_SCAVENGER | merc.ACT_STAY_AREA | merc.ACT_OUTDOORS | merc.ACT_INDOORS
+    )
+    monkeypatch.setattr(random, "getrandbits", lambda n: {3: 0, 5: door}[n])
+    _awake_area(monkeypatch, room)
+    _only(monkeypatch, mob)
+    try:
+        update.npc_update()
+
+        assert mob.in_room.vnum == end
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
 
 
 # --- char_update (update.c 607-840) -------------------------------------------
@@ -140,11 +212,38 @@ def test_char_update_walks_char_list_newest_first(booted_world, monkeypatch, dis
     monkeypatch.setattr(update, "hit_gain", lambda ch: seen.append(ch) or 0)
     monkeypatch.setattr(update, "save_number", 5)
     _only(monkeypatch, older, newer)
+    try:
+        update.char_update()
 
-    update.char_update()
+        assert seen == [newer, older]
+        assert discord.drain() == []
+    finally:
+        _gone(older, newer)
 
-    assert seen == [newer, older]
-    assert discord.drain() == []
+
+def test_char_update_sends_a_mob_out_of_its_zone_home(booted_world, monkeypatch, discord):
+    """update.c 634-643: an NPC whose zone is not its room's area, with no
+    descriptor, not fighting and not charmed, on number_percent() < 5:
+    "$n wanders on home." and extract_char. Its tick ends there."""
+    watcher = make_pc(name="Auditupdhome", room_vnum=VOID)
+    mob = spawn_mob(CITYGUARD, _room(VOID))
+    mob.zone = _room(3001).area  # Midgaard, not Limbo
+    assert mob.zone != mob.in_room.area
+    gains = []
+    monkeypatch.setattr(update, "hit_gain", lambda ch: gains.append(ch) or 0)
+    mob.hit = 1
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)  # number_percent() is 1
+    monkeypatch.setattr(update, "save_number", 5)
+    _only(monkeypatch, mob)
+    try:
+        update.char_update()
+
+        assert mob.instance_id not in instance.characters
+        assert "The cityguard wanders on home." in _text(watcher)
+        assert gains == []
+        assert discord.drain() == []
+    finally:
+        _gone(mob, watcher)
 
 
 @pytest.mark.parametrize(
@@ -171,11 +270,13 @@ def test_char_update_regains_only_at_stunned_or_better(
     monkeypatch.setattr(game_utils, "number_range", lambda a, b: b)  # INCAP: no bleed roll
     monkeypatch.setattr(update, "save_number", 5)
     _only(monkeypatch, pc)
+    try:
+        update.char_update()
 
-    update.char_update()
-
-    assert gains == (["hit_gain", "mana_gain", "move_gain"] if regains else [])
-    assert discord.drain() == []
+        assert gains == (["hit_gain", "mana_gain", "move_gain"] if regains else [])
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
 
 
 @pytest.mark.parametrize(
@@ -203,11 +304,13 @@ def test_char_update_wear_off_message_follows_paf_next(
     pc.affect_add(_af(type="bless", duration=first, location=merc.APPLY_HITROLL, modifier=1))
     monkeypatch.setattr(update, "save_number", 5)
     _only(monkeypatch, pc)
+    try:
+        update.char_update()
 
-    update.char_update()
-
-    assert _text(pc).count("You feel less righteous.") == messages
-    assert discord.drain() == []
+        assert _text(pc).count("You feel less righteous.") == messages
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
 
 
 @pytest.mark.parametrize(
@@ -227,11 +330,39 @@ def test_char_update_autosaves_on_the_descriptors_turn(
     monkeypatch.setattr(pc, "save", lambda **kw: calls.append(kw))
     monkeypatch.setattr(update, "save_number", save_number)
     _only(monkeypatch, pc)
+    try:
+        update.char_update()
 
-    update.char_update()
+        assert calls == ([{"force": True}] if saved else [])
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
 
-    assert calls == ([{"force": True}] if saved else [])
-    assert discord.drain() == []
+
+def test_char_update_keeps_one_characters_autosave_trouble_inside_its_guard(
+    booted_world, monkeypatch, discord
+):
+    """The closing walk (update.c 824-836) reads each character's descriptor.
+    A failure there for one character is caught by that character's
+    boundary.guard, so the walk goes on: the next character still saves
+    and ch_quit still quits. The descriptor read sat outside the guard, so
+    one bad descriptor stopped char_update."""
+    older = make_pc(name="Auditupdgood", room_vnum=VOID)
+    newer = make_pc(name="Auditupdbad", room_vnum=VOID)
+    newer.desc.fileno = None  # `None % 30` raises TypeError
+    older.desc.fileno = 6
+    calls = []
+    monkeypatch.setattr(older, "save", lambda **kw: calls.append(kw))
+    monkeypatch.setattr(update, "save_number", 5)
+    _only(monkeypatch, older, newer)
+    try:
+        update.char_update()
+
+        assert calls == [{"force": True}]
+        [post] = discord.drain()
+        assert "subsystem=autosave" in post
+    finally:
+        _gone(older, newer)
 
 
 def _pfile(pc):
@@ -266,12 +397,14 @@ def test_idling_into_the_void_saves_even_right_after_a_save(booted_world, monkey
     pc.timer = 11
     monkeypatch.setattr(update, "save_number", 5)
     _only(monkeypatch, pc)
+    try:
+        update.char_update()
 
-    update.char_update()
-
-    assert pc.in_room.vnum == LIMBO
-    assert os.path.exists(_pfile(pc))
-    assert discord.drain() == []
+        assert pc.in_room.vnum == LIMBO
+        assert os.path.exists(_pfile(pc))
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
 
 
 def test_a_mob_killed_by_its_own_poison_tick_leaves_cleanly(booted_world, monkeypatch, discord):
@@ -288,12 +421,17 @@ def test_a_mob_killed_by_its_own_poison_tick_leaves_cleanly(booted_world, monkey
     mob.position, mob.hit = merc.POS_MORTAL, -9
     monkeypatch.setattr(update, "save_number", 5)
     _only(monkeypatch, mob)
+    items_before = set(room.items)
+    try:
+        update.char_update()
 
-    update.char_update()
-
-    assert mob.instance_id not in instance.characters
-    assert any(instance.items[i].item_type == merc.ITEM_CORPSE_NPC for i in room.items)
-    assert discord.drain() == []
+        assert mob.instance_id not in instance.characters
+        corpses = [instance.items[i] for i in set(room.items) - items_before]
+        assert [c.item_type for c in corpses] == [merc.ITEM_CORPSE_NPC]
+        assert discord.drain() == []
+    finally:
+        _gone(mob)
+        _gone(*(instance.items[i] for i in set(room.items) - items_before if i in instance.items))
 
 
 # --- obj_update (update.c 849-985) --------------------------------------------
@@ -396,6 +534,65 @@ def test_obj_update_wear_off_message_follows_paf_next(booted_world, discord, dur
         _gone(watcher, loaf)
 
 
+def _float_bag(wearer):
+    bag = spawn_item(BAG, wearer)
+    bag.flags.float = True
+    wearer.equip(bag, to_loc="float")
+    assert bag.equipped_to == "float"
+    return bag
+
+
+@pytest.mark.parametrize("where", ["room", "carried", "in a container", "nowhere", "floating", "floating, no room"])
+def test_obj_update_spills_what_a_decaying_corpse_or_float_holds(booted_world, discord, where):
+    """update.c 951-978: a PC corpse, or an object worn floating, spills its
+    contents when it decays: into the object it is in; when carried, a
+    floating one to the carrier's room (extracted when the carrier has no
+    room) and anything else to the carrier; with no room at all,
+    extracted; otherwise to its room."""
+    room = _room(VOID)
+    pc = make_pc(name="Auditupdspill", room_vnum=VOID)
+    made = [pc]
+    if where == "floating":
+        outer = _float_bag(pc)
+    elif where == "floating, no room":
+        mob = spawn_mob(CITYGUARD, room)
+        made.append(mob)
+        outer = _float_bag(mob)
+        room.get(mob)  # a carrier in no room
+    else:
+        outer = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_CORPSE_PC], 0)
+        outer.short_descr = "the corpse of Nobody"
+        holder = {"room": room, "carried": pc, "in a container": None, "nowhere": None}[where]
+        if where == "in a container":
+            holder = spawn_item(BAG, room)
+            made.append(holder)
+        if holder is not None:
+            holder.put(outer)
+    sword = spawn_item(merc.OBJ_VNUM_SCHOOL_SWORD, outer)
+    made += [outer, sword]
+    outer.timer = 1
+    try:
+        update.item_update()
+
+        assert outer.instance_id not in instance.items
+        if where in ("nowhere", "floating, no room"):
+            assert sword.instance_id not in instance.items
+        else:
+            expected = {
+                "room": room,
+                "carried": pc,
+                "in a container": made[1] if where == "in a container" else None,
+                "floating": room,
+            }[where]
+            assert sword.instance_id in expected.inventory
+        if where == "floating":
+            text = "flickers and vanishes, spilling its contents on the floor."
+            assert text in _text(pc)
+        assert discord.drain() == []
+    finally:
+        _gone(*made)
+
+
 # --- aggr_update (update.c 1003-1071) -----------------------------------------
 
 
@@ -415,11 +612,13 @@ def test_aggr_update_walks_char_list_newest_first(booted_world, monkeypatch, dis
     monkeypatch.setattr(game_utils, "number_range", lambda a, b: b)  # number_bits(1) != 0
     _awake_area(monkeypatch, _room(VOID))
     _only(monkeypatch, older, mob_old, newer, mob_new)
+    try:
+        update.aggr_update()
 
-    update.aggr_update()
-
-    assert attacks == [(mob_new, newer), (mob_old, older)]
-    assert discord.drain() == []
+        assert attacks == [(mob_new, newer), (mob_old, older)]
+        assert discord.drain() == []
+    finally:
+        _gone(older, newer, mob_old, mob_new)
 
 
 # --- weather_update (update.c 467-600) ----------------------------------------
@@ -456,7 +655,6 @@ def test_weather_reaches_a_switched_immortal_through_the_descriptor(
         assert "The day has begun." in _text(imm)
         assert discord.drain() == []
     finally:
-        monkeypatch.undo()
         if mob.desc is not None:
             mob.interpret("return")
         _gone(mob, imm)
