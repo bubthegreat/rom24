@@ -237,11 +237,15 @@ class Affects:
             global depth
             if depth == 0:
                 depth += 1
-                handler_game.act("You drop $p.", self, wield, None, merc.TO_CHAR)
-                handler_game.act("$n drops $p.", self, wield, None, merc.TO_ROOM)
-                self.get(wield)
-                self.in_room.put(wield)
-                depth -= 1
+                # try/finally: an exception mid-drop must not leave the
+                # guard set, or no later wield would ever drop.
+                try:
+                    handler_game.act("You drop $p.", self, wield, None, merc.TO_CHAR)
+                    handler_game.act("$n drops $p.", self, wield, None, merc.TO_ROOM)
+                    self.get(wield)
+                    self.in_room.put(wield)
+                finally:
+                    depth -= 1
         return
 
     # * Strip all affects of a given sn.

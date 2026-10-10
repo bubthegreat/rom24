@@ -341,10 +341,11 @@ def create_item(item_template, level, prev_instance_id: int = None):
         sys.exit(1)
 
     item = handler_item.Items(item_template)
-    # Stock db.c create_object never copies pIndexData->affected: an object
-    # that is not enchanted reads its index's affects live (handler.c
-    # equip_char, unequip_char, reset_char, affect_check). A copy here made
-    # those readers count each index affect twice.
+    # Stock db.c create_object copies only the index's APPLY_SPELL_AFFECT
+    # affects (1956-1958, below); an object that is not enchanted reads the
+    # rest from its index live (handler.c equip_char, unequip_char,
+    # reset_char, affect_check). Copying them all here made those readers
+    # count each index affect twice.
     item.affected = []
     if not prev_instance_id:
         pass  # item.instancer()
@@ -431,9 +432,12 @@ def create_item(item_template, level, prev_instance_id: int = None):
             % (item_template.vnum, item.item_type)
         )
 
-    # for paf in item_template.affected:
-    #   if paf.location == merc.APPLY_SPELL_AFFECT:
-    #      item.affect_add(paf)
+    # Stock db.c create_object 1956-1958: affect_to_obj for each index
+    # affect at APPLY_SPELL_AFFECT. equip_char gives those spells only
+    # through this copy (handler.c 1604-1612 skips them in the index loop).
+    for paf in item_template.affected:
+        if paf.location == merc.APPLY_SPELL_AFFECT:
+            item.affect_add(paf)
     return item
 
 
@@ -464,10 +468,14 @@ def clone_item(parent, clone):
 
     # affects */
     clone.enchanted = parent.enchanted
-    # Stock: affect_to_obj(clone, paf) for each of the parent's affects, on
-    # a clone that holds none. The port copies an object's index affects
-    # into its own list when it is made, so start the clone empty too.
-    clone.affected = []
+    # Stock db.c clone_object 1998-1999: affect_to_obj(clone, paf) for each
+    # of the parent's affects, added to whatever the clone already holds.
+    # Every caller makes the clone with create_object first, so it holds
+    # its index's APPLY_SPELL_AFFECT copies (1956-1958) and nothing else;
+    # stock keeps those, so an object whose index has such an affect is
+    # cloned with two copies. (Task 13 cleared the list first, because the
+    # port then copied every index affect into a new object; it no longer
+    # does.)
     for paf in parent.affected:
         clone.affect_add(paf)
 

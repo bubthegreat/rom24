@@ -1510,3 +1510,156 @@ def test_a_weapon_affect_sets_and_clears_value_4(discord, booted_world):
         assert sword.value[4] == before & ~merc.WEAPON_POISON
     finally:
         _gone(sword)
+
+
+# --- fix round 1 ---------------------------------------------------------------
+
+
+def test_full_reset_repairs_sex_only_in_the_index_loop(discord, booted_world):
+    """handler.c reset_char 530-547 repairs an out-of-range sex only inside
+    the full reset's index-affect loop; the object's own loop (549-558)
+    just subtracts. The sex left after the loops matters when true_sex is
+    out of range (562-566): stock takes it as the new true_sex when it is
+    1 or 2. Here the ring's own affects are sex -1 then +1: subtracting
+    them takes sex 2 to 3 and back to 2, so stock keeps 2. Repairing
+    after the first would set sex to the bad true_sex (5), and the full
+    reset would end with true_sex 0."""
+    pc = make_pc(name="Sexreset", room_vnum=ROOM, level=10)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        ring.affect_add(_af(type="change sex", duration=-1, location=merc.APPLY_SEX, modifier=1))
+        ring.affect_add(_af(type="change sex", duration=-1, location=merc.APPLY_SEX, modifier=-1))
+        assert [paf.modifier for paf in ring.affected] == [-1, 1]
+        pc.sex = 2
+        pc.equip(ring, to_loc="left_finger")
+        assert pc.sex == 2
+        pc.true_sex = 5  # corrupt, so the full reset re-derives it
+        pc.perm_hit = 0  # force the full reset (519-522)
+        pc.reset()
+        assert pc.true_sex == 2
+        assert pc.sex == 2
+    finally:
+        _gone(ring, pc)
+
+
+def _spell_index_affect():
+    paf = handler_game.AFFECT_DATA()
+    paf.where = merc.TO_AFFECTS
+    paf.type = -1  # an index affect's type (db2.c load_objects)
+    paf.level = 10
+    paf.duration = -1
+    paf.location = merc.APPLY_SPELL_AFFECT
+    paf.modifier = 0
+    paf.bitvector = merc.AFF_SANCTUARY
+    return paf
+
+
+def test_create_object_copies_spell_affect_index_affects(monkeypatch, discord, booted_world):
+    """db.c create_object 1956-1958: `if (paf->location ==
+    APPLY_SPELL_AFFECT) affect_to_obj(obj, paf)` for each index affect;
+    the others stay on the index. equip_char gives the spell through that
+    copy only (handler.c 1604-1612: the index loop skips
+    APPLY_SPELL_AFFECT), and unequip_char takes it off (1644-1661)."""
+    hit = handler_game.AFFECT_DATA(
+        where=merc.TO_AFFECTS, type=-1, level=10, duration=-1,
+        location=merc.APPLY_HIT, modifier=4, bitvector=0,
+    )
+    monkeypatch.setattr(instance.item_templates[ICE_RING], "affected", [_spell_index_affect(), hit])
+    pc = make_pc(name="Spellring", room_vnum=ROOM, level=10)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        assert [(paf.type, paf.location) for paf in ring.affected] == [(-1, merc.APPLY_SPELL_AFFECT)]
+        max_hit = pc.max_hit
+        pc.equip(ring, to_loc="left_finger")
+        assert [(paf.type, paf.location) for paf in pc.affected] == [(-1, merc.APPLY_SPELL_AFFECT)]
+        assert pc.is_affected(merc.AFF_SANCTUARY)
+        assert pc.max_hit == max_hit + 4
+        pc.unequip(ring, silent=True)
+        assert pc.affected == []
+        assert not pc.is_affected(merc.AFF_SANCTUARY)
+        assert pc.max_hit == max_hit
+        assert discord.drain() == []
+    finally:
+        _gone(ring, pc)
+
+
+def test_a_legacy_saved_object_keeps_its_spell_affect_copy(monkeypatch, tmp_path, discord, booted_world):
+    """The legacy load filter drops an unenchanted object's type -1 index
+    copies, but an APPLY_SPELL_AFFECT one is stock's own copy (db.c
+    create_object 1956-1958), so it stays."""
+    import json
+    from rom24 import handler_item, settings
+
+    monkeypatch.setattr(settings, "INSTANCE_DIR", str(tmp_path))
+    hit = handler_game.AFFECT_DATA(
+        where=merc.TO_AFFECTS, type=-1, level=10, duration=-1,
+        location=merc.APPLY_HIT, modifier=4, bitvector=0,
+    )
+    monkeypatch.setattr(instance.item_templates[ICE_RING], "affected", [_spell_index_affect(), hit])
+    room = _room(ROOM)
+    ring = spawn_item(ICE_RING, room)
+    try:
+        ring.affected[:] = [_spell_index_affect(), handler_game.AFFECT_DATA(**hit.__dict__)]
+        ring_id = ring.instance_id
+        (tmp_path / ("%d-item.json" % ring_id)).write_text(
+            json.dumps(ring, default=instance.to_json, indent=4, sort_keys=True)
+        )
+        ring.extract()
+        ring = handler_item.Items.load(instance_id=ring_id)
+        assert [(paf.type, paf.location) for paf in ring.affected] == [(-1, merc.APPLY_SPELL_AFFECT)]
+    finally:
+        _gone(ring)
+
+
+def test_clone_object_adds_the_parents_affects_to_the_new_objects(monkeypatch, discord, booted_world):
+    """db.c clone_object 1998-1999: affect_to_obj(clone, paf) for each of
+    the parent's affects, onto a clone made by create_object. An ordinary
+    clone holds just the parent's own affects (no index copies), newest
+    first; one whose index has an APPLY_SPELL_AFFECT affect keeps
+    create_object's copy too (1956-1958), so it has two."""
+    from rom24 import object_creator
+
+    room = _room(ROOM)
+    parent = spawn_item(ICE_RING, room)
+    clone = None
+    try:
+        parent.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
+        parent.affect_add(_af(type="curse", location=merc.APPLY_HITROLL, modifier=-1))
+        clone = spawn_item(ICE_RING, room)
+        object_creator.clone_item(parent, clone)
+        assert [paf.type for paf in clone.affected] == ["bless", "curse"]
+        _gone(clone, parent)
+        monkeypatch.setattr(instance.item_templates[ICE_RING], "affected", [_spell_index_affect()])
+        parent = spawn_item(ICE_RING, room)
+        clone = spawn_item(ICE_RING, room)
+        object_creator.clone_item(parent, clone)
+        assert [paf.location for paf in clone.affected] == [merc.APPLY_SPELL_AFFECT] * 2
+    finally:
+        _gone(clone, parent)
+
+
+def test_affect_modify_depth_guard_resets_after_an_error(monkeypatch, discord, booted_world):
+    """handler.c affect_modify 984-995: the static depth guard is set only
+    around the drop. If the drop raises, the port's guard must still go
+    back to 0 (try/finally), or no later too-heavy wield would ever drop."""
+    from rom24 import affects
+
+    pc = make_pc(name="Depthguard", room_vnum=ROOM, level=10)
+    sword = spawn_item(SWORD, pc)
+    pc.equip(sword, to_loc="main_hand")
+    try:
+        sword.weight = 10 * const.str_app[pc.stat(merc.STAT_STR)].wield
+        monkeypatch.setattr(type(pc), "get", lambda self, obj: (_ for _ in ()).throw(RuntimeError("boom")))
+        with pytest.raises(RuntimeError):
+            pc.affect_add(_af(type="weaken", location=merc.APPLY_STR, modifier=-5))
+        assert affects.depth == 0
+        monkeypatch.undo()
+        pc.affect_strip("weaken")
+        sword.weight = 10 * const.str_app[pc.stat(merc.STAT_STR)].wield
+        pc.affect_add(_af(type="weaken", location=merc.APPLY_STR, modifier=-5))
+        assert pc.get_eq("main_hand") is None
+        assert sword.instance_id in _room(ROOM).items
+    finally:
+        monkeypatch.undo()
+        affects.depth = 0
+        _gone(sword, pc)

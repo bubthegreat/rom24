@@ -136,8 +136,14 @@ class Items(
             # create_item stopped copying the index's affects holds them
             # as type -1 copies (the index's type; stock affect_enchant
             # and every spell use another). Stock reads the index live
-            # while the object is not enchanted, so drop the copies.
-            self.affected = [paf for paf in self.affected if paf.type != -1]
+            # while the object is not enchanted, so drop the copies. Keep
+            # an APPLY_SPELL_AFFECT one: stock's create_object makes that
+            # copy too (db.c 1956-1958).
+            self.affected = [
+                paf
+                for paf in self.affected
+                if paf.type != -1 or paf.location == merc.APPLY_SPELL_AFFECT
+            ]
         if self.instance_id:
             self.instance_setup()
             Items.instance_count += 1
