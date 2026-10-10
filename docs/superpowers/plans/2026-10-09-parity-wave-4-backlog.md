@@ -121,3 +121,10 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Task 14 (commit fc22ccf) stopped the copy at creation (stock db.c create_object) and drops the type -1 copies from an unenchanted saved object when it loads. It cannot tell which copies of an ENCHANTED saved object are doubles, because stock's own acid etching also leaves a type -1 affect on an enchanted object. So an object enchanted before fc22ccf keeps what it had (no worse than before).
    - Decide: leave those objects, or repair them once (for each saved enchanted object, drop the type -1 entries that equal an index affect when a type 0 or enchant-typed entry for the same location is also present), or ask players to replace them.
    - Size: a one-off script over the pfiles and world saves, about 40 lines, plus a test; or nothing.
+
+18. **Taking a character or object out of a holder that does not list it** (Task 14 fix round 1, handler.c `char_from_room`, `obj_from_char`, `obj_from_room`, `obj_from_obj`).
+   - Stock logs a bug when the thing is not where it should be. `char_from_room` (1331, 1362) and `obj_from_char` (1483, 1508) then carry on: the pointers are cleared, and obj_from_char still takes the object's number and weight off the carrier. `obj_from_room` (1731, 1758) and `obj_from_obj` (1822, 1845) return at once.
+   - The port's holders differ on this invalid state. `Room.get` (both branches) and `Items.get` raise KeyError, and nothing changes. `Living.get` for an object it does not carry returns None quietly, with no bug line and no change to the carry totals. Normal play never reaches these paths: every caller takes a thing out of its own holder.
+   - Why it was not fixed: the raise is how a broken invariant reaches `boundary.guard` and Discord. Turning it into a quiet log line could hide a real bug in live play. Matching stock is the owner's call.
+   - Decide: keep the raises (and list them in the Global Constraints), or log stock's bug line and do what stock does next.
+   - Size: about 25 lines in handler_room.py, handler_item.py and living.py, plus 4 tests.
