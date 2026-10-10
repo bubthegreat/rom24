@@ -632,6 +632,29 @@ def test_an_objects_own_extra_descriptions_reverse_and_the_index_copies_stay(boo
         _gone(loaded)
 
 
+def test_an_index_spell_affect_copy_comes_back_once(booted_world, monkeypatch):
+    """db.c create_object 1957-1959 copies each index APPLY_SPELL_AFFECT
+    affect (type -1); fwrite_obj skips type -1 (save.c 507-508), so the
+    reload's create_object makes the one copy again, behind the saved
+    affects."""
+    template = instance.item_templates[3022]
+    spell_aff = _aff(-1, location=merc.APPLY_SPELL_AFFECT, bitvector=0)
+    monkeypatch.setattr(template, "affected", [spell_aff])
+    pc = make_pc(name="Auspellaff", level=10)
+    sword = object_creator.create_item(template, 0)
+    pc.put(sword)
+    sword.affected.insert(0, _aff("bless", location=merc.APPLY_HITROLL, modifier=1))
+    loaded = _reload(pc)
+    try:
+        new_sword = instance.items[sword.instance_id]
+        assert [(a.type, a.location) for a in new_sword.affected] == [
+            ("bless", merc.APPLY_HITROLL),
+            (-1, merc.APPLY_SPELL_AFFECT),
+        ]
+    finally:
+        _gone(loaded)
+
+
 def test_a_condition_equal_to_the_index_reads_back_as_create_objects(booted_world):
     """save.c fwrite_obj 449-450 writes Cond only when it differs from the
     index; otherwise fread_obj keeps create_object's value, 0 (db.c

@@ -802,7 +802,22 @@ class Items(
         self.material = template.material
         if self.condition == template.condition:
             self.condition = 0
-        self.affected.reverse()
+        # create_object copies each index APPLY_SPELL_AFFECT affect (db.c
+        # 1957-1959; each at the head, so in reverse), with the index's
+        # type -1, which fwrite_obj never writes (save.c 507-508). The
+        # saved affects then go in front of them, reversed.
+        own = [
+            paf
+            for paf in self.affected
+            if not (paf.type == -1 and paf.location == merc.APPLY_SPELL_AFFECT)
+        ]
+        copies = []
+        for paf in template.affected:
+            if paf.location == merc.APPLY_SPELL_AFFECT:
+                paf_new = handler_game.AFFECT_DATA()
+                paf_new.__dict__ = paf.__dict__.copy()
+                copies.insert(0, paf_new)
+        self.affected = own[::-1] + copies
         # The port keeps a copy of the index's extra descriptions as the
         # tail of the object's list (stock reads pIndexData's live, and
         # writes only the object's own): only the own head is reversed.
