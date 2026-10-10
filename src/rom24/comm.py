@@ -17,6 +17,7 @@ from rom24 import interp
 from rom24 import instance
 from rom24 import boundary
 from rom24 import lifecycle
+from rom24.miniboa.telnet import GA, IAC
 
 
 done = False
@@ -50,6 +51,85 @@ def process_input():
             _process_descriptor(d)
 
 
+def read_from_buffer(d, line):
+    """Stock comm.c read_from_buffer (1105-1213) for one line miniboa has
+    already split off (and stripped). Returns the line to run.
+
+    - A backspace takes back the last character; only printable ASCII is
+      kept (isascii && isprint).
+    - Past MAX_INPUT_LENGTH - 2 characters, "Line too long." goes straight
+      to the socket (write_to_descriptor) and the rest of the line is lost.
+    - The 25th repeat of a line (longer than one character, or "!") logs
+      "<host> input spamming!" and tells WIZ_SPAM, then counts again.
+    - "!" (or any line starting with it) is the last line again; any other
+      line becomes the last line.
+
+    Stock makes a blank line " "; the port keeps "" (miniboa strips the
+    line, and nanny strips it again as stock nanny does), so " " stands in
+    for it only in the repeat test and as the last line."""
+    incomm = []
+    for c in line:
+        if len(incomm) >= merc.MAX_INPUT_LENGTH - 2:
+            _write_to_descriptor(d, "Line too long.\n")
+            break
+        if c == "\b" and incomm:
+            incomm.pop()
+        elif " " <= c <= "~":
+            incomm.append(c)
+    text = "".join(incomm) or " "
+
+    inlast = getattr(d, "inlast", "")
+    if len(text) > 1 or text[0] == "!":
+        if text[0] != "!" and text != inlast:
+            d.repeat = 0
+        else:
+            d.repeat = getattr(d, "repeat", 0) + 1
+            ch = d.character
+            if d.repeat >= 25 and ch is not None and d.is_connected(nanny.con_playing):
+                logger.info("%s input spamming!", d.host)
+                handler_game.wiznet(
+                    "Spam spam spam $N spam spam spam spam spam!",
+                    ch, None, merc.WIZ_SPAM, 0, ch.trust,
+                )
+                handler_game.wiznet(
+                    inlast if text[0] == "!" else text,
+                    ch, None, merc.WIZ_SPAM, 0, ch.trust,
+                )
+                d.repeat = 0
+
+    if text[0] == "!":
+        text = inlast
+    else:
+        d.inlast = text
+    return "" if text.strip() == "" else text
+
+
+def _write_to_descriptor(d, txt):
+    """Stock write_to_descriptor: straight out, past the output buffer (no
+    leading line, no snoop)."""
+    raw = getattr(d, "raw_send", None)
+    (raw if raw is not None else d.send)(txt)
+
+
+def write_to_buffer(d, txt, *args, **kwargs):
+    """Stock comm.c write_to_buffer (1460-1508), installed as d.send.
+
+    The first text into an empty buffer of a descriptor that read no line
+    this pass gets a line break first, so it does not run on after the
+    prompt (1471-1476). The text is also kept for a snooper
+    (process_output). Telnet commands (IAC ...) go out as they are."""
+    if not isinstance(txt, str) or not txt or txt.startswith(IAC):
+        d.raw_send(txt, *args, **kwargs)
+        return
+    if not d.send_buffer:
+        # Nothing is waiting, so a snooper has seen everything before this.
+        d.snoop_text = []
+        if not getattr(d, "fcommand", False):
+            txt = "\n" + txt
+    d.snoop_text.append(txt)
+    d.raw_send(txt, *args, **kwargs)
+
+
 def stop_idling(ch):
     """Stock comm.c stop_idling (2315-2330): a playing character that idled
     into limbo (update.c char_update) goes back to was_in_room."""
@@ -73,6 +153,8 @@ def stop_idling(ch):
 
 def _process_descriptor(d):
     """Run one queued input line. A failure reaches only this descriptor."""
+    if d.command_list:
+        d.command_list[0] = read_from_buffer(d, d.command_list[0])
     head = d.command_list[0] if d.command_list else None
     queued = len(d.command_list)
     playing = d.is_connected(nanny.con_playing)
@@ -247,6 +329,15 @@ def process_output(self):
                 self.send("\n")
             if ch.comm.is_set(merc.COMM_PROMPT):
                 bust_a_prompt(body)
+        # Stock comm.c 1290-1296: "Snoop-o-rama". The snooper gets the
+        # character's name, "> ", and all the output about to go out.
+        snooped = "".join(getattr(self, "snoop_text", []))
+        self.snoop_text = []
+        if snooped and self.send_buffer and self.snoop_by is not None:
+            if self.character is not None:
+                self.snoop_by.send(self.character.name)
+            self.snoop_by.send("> ")
+            self.snoop_by.send(snooped)
     self.miniboa_send()
 
 
@@ -270,7 +361,11 @@ def init_descriptor(d):
     d.original = None
     d.snoop_by = None
     d.showstr_point = None
+    d.showstr_cr = False
     d.fcommand = False
+    d.inlast = ""
+    d.repeat = 0
+    d.snoop_text = []
 
     # Stock comm.c new_descriptor: a BAN_ALL site is refused before the
     # greeting is ever sent, and never joins descriptor_list.
@@ -285,8 +380,15 @@ def init_descriptor(d):
         d.deactivate()
         return
 
+    # Stock output goes through write_to_buffer (leading line, snoop); the
+    # ban refusal above is a raw write_to_descriptor.
+    d.raw_send = d.send
+    d.send = MethodType(write_to_buffer, d)
     greeting = random.choice(merc.greeting_list)
-    d.send(greeting.text)
+    # Stock comm.c 950-953: a greeting that starts with "." is written from
+    # its second character.
+    text = greeting.text
+    d.send(text[1:] if text.startswith(".") else text)
     d.active = True
     d.close = d.deactivate
     # Gain control over process output without messing with miniboa.
@@ -497,63 +599,96 @@ def page_to_char(txt, ch):
     if ch.lines == 0:
         ch.send(txt)
         return
-    d.showstr_point = txt
+    d.showstr_point = txt.replace("\n\r", "\n").replace("\r\n", "\n")
+    d.showstr_cr = False
     show_string(d, "")
 
 
 def show_string(d, input):
-    r"""Stock show_string: the pager.
+    r"""Stock show_string (2370-2422): the pager.
 
-    Non-empty input drops the waiting text. Otherwise send the next
-    d.character.lines lines and keep the rest; the paging ends once only
-    whitespace is left. Stock keeps a head pointer only to free the buffer,
-    so the port keeps just the unsent text in d.showstr_point.
+    Non-empty input drops the waiting text. Otherwise send the next page
+    and keep the rest; the paging ends once only white space is left.
 
-    Stock text ends its lines with "\n\r" and counts each pair as one
-    line. Port text ends them with "\n" alone, so each "\n" is one line.
+    Stock text ends its lines with "
+
+" and counts lines with a toggle:
+    the "
+" of a pair counts, the "
+" does not. A page that ends on its
+    line limit stops between the two, so the next page starts with that
+    "
+", which then counts as a line: that page is one line short, and the
+    page after it starts clean (N, N-1, N, N-1, ... lines). Port text ends
+    its lines in "
+" alone, so the count runs on the text as stock holds
+    it, and d.showstr_cr keeps the "
+" left at the head of the rest.
     """
     _, arg = game_utils.read_word(input)
     if arg:
         d.showstr_point = None
+        d.showstr_cr = False
         return
 
     show_lines = d.character.lines if d.character else 0
-    text = d.showstr_point
-    end = len(text)
-    if show_lines > 0:
-        end = 0
-        for _ in range(show_lines):
-            newline = text.find("\n", end)
-            if newline == -1:
-                end = len(text)
-                break
-            end = newline + 1
-    d.send(text[:end])
-    rest = text[end:]
-    d.showstr_point = rest if rest.strip() else None
+    held_cr = getattr(d, "showstr_cr", False)
+    wire = ("\r" if held_cr else "") + d.showstr_point.replace("\n", "\n\r")
+    lines = 0
+    toggle = 1
+    k = 0
+    while True:
+        c = wire[k] if k < len(wire) else ""
+        if c in ("\n", "\r"):
+            toggle = -toggle
+            if toggle < 0:
+                lines += 1
+                k += 1
+                continue
+        if not c or (show_lines > 0 and lines >= show_lines):
+            break
+        k += 1
+
+    page = wire[:k]
+    if held_cr:
+        page = page[1:]
+    d.send(page.replace("\n\r", "\n"))
+
+    rest = wire[k:]
+    if not rest.strip():
+        d.showstr_point = None
+        d.showstr_cr = False
+        return
+    d.showstr_cr = rest.startswith("\r") and wire[k - 1 : k] == "\n"
+    if d.showstr_cr:
+        rest = rest[1:]
+    d.showstr_point = rest.replace("\n\r", "\n")
 
 
 # * Bust a prompt (player settable prompt)
 # * coded by Morgenes for Aldara Mud
-def bust_a_prompt(ch):
-    dir_name = ["N", "E", "S", "W", "U", "D"]
+_PROMPT_DOORS = ("N", "E", "S", "W", "U", "D")
+
+
+def _prompt_exits(ch):
+    """Stock "%e" (1359-1376): the open exits ch can see, as N E S W U D.
+    With none, stock strcat()s "none" onto the end of buf, past what it
+    prints, so nothing shows (wave-4 backlog: an owner decision)."""
     room = ch.in_room
+    if room is None:
+        return ""
     doors = ""
-    pstr = ch.prompt
-    if not pstr:
-        ch.send("<%dhp %dm %dmv> %s" % (ch.hit, ch.mana, ch.move, ch.prefix))
-        return
-    if ch.comm.is_set(merc.COMM_AFK):
-        ch.send("<AFK> ")
-        return
-    replace = OrderedDict()
-    found = False
-    for door, pexit in enumerate(room.exit):
+    for door, pexit in enumerate(room.exit[:6]):
+        if pexit is None:
+            continue
+        target = pexit.to_room
+        exists = target is not None and (
+            getattr(target, "is_room", False) or target in instance.rooms
+        )
         if (
-            pexit
+            exists
             and (
-                pexit.to_room
-                and ch.can_see_room(pexit.to_room)
+                ch.can_see_room(target)
                 or (
                     ch.is_affected(merc.AFF_INFRARED)
                     and not ch.is_affected(merc.AFF_BLIND)
@@ -561,66 +696,98 @@ def bust_a_prompt(ch):
             )
             and not pexit.exit_info.is_set(merc.EX_CLOSED)
         ):
-            found = True
-            doors += dir_name[door]
-    if not found:
-        replace["%e"] = "none"
-    else:
-        replace["%e"] = doors
-    replace["%c"] = "\n"
-    replace["%h"] = "%s" % ch.hit
-    replace["%H"] = "%s" % ch.max_hit
-    replace["%m"] = "%d" % ch.mana
-    replace["%M"] = "%d" % ch.max_mana
-    replace["%v"] = "%d" % ch.move
-    replace["%V"] = "%d" % ch.max_move
-    replace["%x"] = "%d" % ch.exp
-    replace["%X"] = "%d" % (
-        0 if ch.is_npc() else (ch.level + 1) * ch.exp_per_level(ch.points) - ch.exp
-    )
-    replace["%g"] = "%ld" % ch.gold
-    replace["%s"] = "%ld" % ch.silver
-    if ch.level > 9:
-        replace["%a"] = "%d" % ch.alignment
-    else:
-        replace["%a"] = (
-            "%s" % "good" if ch.is_good() else "evil" if ch.is_evil() else "neutral"
-        )
+            doors += _PROMPT_DOORS[door]
+    return doors
 
-    if ch.in_room:
+
+def _prompt_code(ch, code):
+    """The text for one "%" code (stock bust_a_prompt's switch)."""
+    if code == "e":
+        return _prompt_exits(ch)
+    if code == "c":
+        return "\n"
+    if code and code in "hHmMvVx":
+        value = {
+            "h": ch.hit,
+            "H": ch.max_hit,
+            "m": ch.mana,
+            "M": ch.max_mana,
+            "v": ch.move,
+            "V": ch.max_move,
+            "x": ch.exp,
+        }[code]
+        return "%d" % value
+    if code == "X":
+        if ch.is_npc():
+            return "0"
+        return "%d" % ((ch.level + 1) * ch.exp_per_level(ch.points) - ch.exp)
+    if code == "g":
+        return "%d" % ch.gold
+    if code == "s":
+        return "%d" % ch.silver
+    if code == "a":
+        if ch.level > 9:
+            return "%d" % ch.alignment
+        return "good" if ch.is_good() else "evil" if ch.is_evil() else "neutral"
+    if code == "r":
+        if ch.in_room is None:
+            return " "
         if (not ch.is_npc() and ch.act.is_set(merc.PLR_HOLYLIGHT)) or (
             not ch.is_affected(merc.AFF_BLIND) and not ch.in_room.is_dark()
         ):
-            replace["%r"] = ch.in_room.name
-        else:
-            replace["%r"] = "darkness"
+            return ch.in_room.name
+        return "darkness"
+    if code == "R":
+        if ch.is_immortal() and ch.in_room is not None:
+            return "%d" % ch.in_room.vnum
+        return " "
+    if code == "z":
+        if ch.is_immortal() and ch.in_room is not None:
+            return instance.area_templates[ch.in_room.area].name
+        return " "
+    if code == "%":
+        return "%"
+    return " "
+
+
+def bust_a_prompt(ch):
+    """Stock comm.c bust_a_prompt (1317-1453): one pass over the prompt,
+    each "%" code replaced as it is met ("%%" is "%", an unknown code is
+    " "). A "%" at the very end is an unknown code; stock then reads past
+    the string's end, and the port stops.
+
+    Every stock CHAR_DATA has a prompt and a prefix (a mob's are empty);
+    the port's Npc has neither unless do_switch copied the prompt."""
+    pstr = getattr(ch, "prompt", None)
+    prefix = getattr(ch, "prefix", None) or ""
+    if not pstr:
+        ch.send("<%dhp %dm %dmv> %s" % (ch.hit, ch.mana, ch.move, prefix))
+        return
+    if ch.comm.is_set(merc.COMM_AFK):
+        ch.send("<AFK> ")
+        return
+    out = []
+    i = 0
+    while i < len(pstr):
+        if pstr[i] != "%":
+            out.append(pstr[i])
+            i += 1
+            continue
+        code = pstr[i + 1] if i + 1 < len(pstr) else ""
+        out.append(_prompt_code(ch, code))
+        i += 2
+    ch.send("".join(out))
+    if prefix:
+        ch.send(prefix)
+
+    # The port's IAC GA after a custom prompt (stock writes go_ahead_str
+    # only for COMM_TELNET_GA; wave-4 backlog, an owner decision). It is a
+    # telnet command, so it goes out raw, past write_to_buffer's snoop.
+    raw = getattr(ch.desc, "raw_send", None)
+    if raw is not None:
+        raw(IAC + GA)
     else:
-        replace["%r"] = " "
-
-    if ch.is_immortal() and ch.in_room:
-        replace["%R"] = "%d" % ch.in_room.vnum
-    else:
-        replace["%R"] = " "
-
-    if ch.is_immortal() and ch.in_room:
-        replace["%z"] = "%s" % instance.area_templates[ch.in_room.area].name
-    else:
-        replace["%z"] = " "
-
-    # replace['%%'] = '%'
-    prompt = ch.prompt
-    prompt = game_utils.mass_replace(prompt, replace)
-
-    ch.send(prompt)
-    # Stock: every CHAR_DATA has a prefix field (NULL unless set). `ch` can
-    # now be a switched-into mob (process_output passes d->character), and
-    # Npc never gets a `.prefix` attribute at all (only Pc.__init__ sets
-    # one) -- do_switch doesn't copy it over the way it does prompt/comm/
-    # lines, since stock's prefix lives on pcdata, not the shared struct.
-    if getattr(ch, "prefix", None):
-        ch.send(ch.prefix)
-
-    ch.desc.send_ga()
+        ch.desc.send_ga()
     return
 
 

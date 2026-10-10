@@ -217,11 +217,13 @@ def test_blank_line_shows_the_next_page_and_the_last_page_ends_paging(
         _type(d, "scroll 10")
         _type(d, "help pagerlong")
 
-        assert _type(d, "") == _lines(9, 16) + CONTINUE
-        assert _type(d, "") == _lines(17, 24) + CONTINUE
+        # Stock show_string's "\n\r" toggle makes every second page one
+        # line short (8, 7, 8, 7 lines; Task 18).
+        assert _type(d, "") == _lines(9, 15) + CONTINUE
+        assert _type(d, "") == _lines(16, 23) + CONTINUE
         last = _type(d, "")
 
-        assert last.startswith(_lines(25, 30)), last
+        assert last.startswith(_lines(24, 30)), last
         assert CONTINUE not in last
         assert "PROMPTMARK" in last  # paging is over: the normal prompt is back
         assert "You currently display 10 lines per page." in _type(d, "scroll")
@@ -361,7 +363,7 @@ def test_switched_immortal_pages_through_the_descriptor(booted_world, add_help, 
         out = _type(d, "help pagerlong")
 
         assert out == _lines(1, 8) + CONTINUE, out
-        assert _type(d, "") == _lines(9, 16) + CONTINUE
+        assert _type(d, "") == _lines(9, 15) + CONTINUE  # stock: one line short
         out = _type(d, "q")
         # The rest is dropped and the prompt is back: the switched body's
         # prompt (d->character), not the original's.
@@ -405,7 +407,7 @@ def test_note_read_pages_the_note_text(booted_world, monkeypatch, discord):
         assert out == (
             "[  0] Pagerauthor: Long one\nToday\nTo: all\n" + _lines(1, 8) + CONTINUE
         ), out
-        assert _type(d, "") == _lines(9, 16) + CONTINUE
+        assert _type(d, "") == _lines(9, 15) + CONTINUE  # stock: one line short
         assert discord.drain() == []
     finally:
         _gone(pc)

@@ -665,3 +665,400 @@ def test_a_blank_line_runs_the_prefix(booted_world, discord):
         assert discord.drain() == []
     finally:
         _gone(pc)
+
+
+# --- comm.c, driven through real descriptors --------------------------------
+
+
+class _FakeSock:
+    """Just enough of a socket for TelnetClient: keeps what gets sent."""
+
+    def __init__(self, fileno):
+        self.sent = []
+        self._fileno = fileno
+
+    def fileno(self):
+        return self._fileno
+
+    def send(self, data):
+        self.sent.append(data)
+        return len(data)
+
+    def close(self):
+        pass
+
+
+@pytest.fixture
+def descriptors(monkeypatch):
+    """An empty descriptor list for one test, and a way to connect a pc to
+    a real TelnetClient in CON_PLAYING, wired the way login wires it."""
+    from rom24 import comm, nanny
+    from rom24.miniboa.telnet import TelnetClient
+
+    monkeypatch.setattr(merc, "descriptor_list", [])
+
+    def _connect(pc, fileno):
+        d = TelnetClient(_FakeSock(fileno), ("127.0.0.1", 4000 + fileno))
+        comm.init_descriptor(d)
+        d.send_buffer = ""  # drop the greeting
+        d.character = pc
+        pc.desc = d
+        pc.send = d.send
+        d.set_connected(nanny.con_playing)
+        return d
+
+    return _connect
+
+
+def _wire(d):
+    """What reached d's socket since the last call, "\\r\\n" as "\\n"."""
+    text = b"".join(d.sock.sent).decode("cp1252").replace("\r\n", "\n")
+    d.sock.sent.clear()
+    return text
+
+
+def _pass(line_for=None):
+    """One game-loop pass: an input pass (one queued line per descriptor)
+    and an output pass over every descriptor."""
+    from rom24 import comm
+
+    for d, line in (line_for or {}).items():
+        d.command_list.append(line)
+        d.cmd_ready = True
+    comm.process_input()
+    for d in list(merc.descriptor_list):
+        d.socket_send()
+
+
+def _plain_prompt(*pcs):
+    for pc in pcs:
+        pc.prompt = "<P> "
+        pc.comm.set_bit(merc.COMM_PROMPT)
+        pc.comm.rem_bit(merc.COMM_COMPACT)
+
+
+GA = "\xff\xf9"  # the IAC GA the port sends after a prompt (owner decision)
+
+
+def test_output_to_an_idle_player_starts_on_a_new_line(booted_world, discord, descriptors):
+    """comm.c write_to_buffer 1471-1476: the first text into an empty
+    buffer of a descriptor that read no line this pass gets "\\n\\r" first,
+    so it does not run on after the prompt. The port had no such line."""
+    alpha = make_pc(name="Idlea", room_vnum=ROOM)
+    bravo = make_pc(name="Idleb", room_vnum=ROOM)
+    da, db_ = descriptors(alpha, 1), descriptors(bravo, 2)
+    _plain_prompt(alpha, bravo)
+    try:
+        _pass({da: "say hello"})
+        assert _wire(da) == "You say 'hello'\n\n<P> " + GA
+        assert _wire(db_) == "\nIdlea says 'hello'\n\n<P> " + GA
+        assert discord.drain() == []
+    finally:
+        _gone(alpha, bravo)
+
+
+def test_a_snooper_sees_the_victims_output(booted_world, discord, descriptors):
+    """comm.c process_output 1290-1296: the snooper gets the victim's name,
+    "> ", then everything in the victim's buffer. The port showed only the
+    victim's input lines."""
+    alpha = make_pc(name="Snoopa", room_vnum=ROOM)
+    bravo = make_pc(name="Snoopb", room_vnum=ROOM)
+    imm = make_pc(name="Snoopimm", room_vnum=3001, level=60)
+    da, db_, di = descriptors(alpha, 1), descriptors(bravo, 2), descriptors(imm, 3)
+    _plain_prompt(alpha, bravo, imm)
+    db_.snoop_by = di
+    try:
+        _pass({da: "say hello"})
+        _pass()
+        assert _wire(di) == "\nSnoopb> \nSnoopa says 'hello'\n\n<P> \n<P> " + GA
+        assert discord.drain() == []
+    finally:
+        db_.snoop_by = None
+        _gone(alpha, bravo, imm)
+
+
+def test_bang_repeats_the_last_line(booted_world, discord, descriptors):
+    """comm.c read_from_buffer 1189-1196: a line starting with "!" is the
+    last line again, and any other line becomes the last line."""
+    pc = make_pc(name="Banger", room_vnum=ROOM)
+    d = descriptors(pc, 1)
+    _plain_prompt(pc)
+    try:
+        _pass({d: "say hello"})
+        _wire(d)
+        _pass({d: "!"})
+        assert _wire(d) == "You say 'hello'\n\n<P> " + GA
+        _pass({d: "!look"})
+        assert _wire(d) == "You say 'hello'\n\n<P> " + GA
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+@pytest.mark.parametrize(
+    "line, said",
+    [
+        ("say ca\x01t\x1b", "cat"),  # control characters are dropped
+        ("say caf\xe9", "caf"),  # so is anything outside ASCII
+        ("say dogx\bs", "dogs"),  # a backspace takes the last character back
+        ("\x01say ok", "ok"),
+    ],
+)
+def test_input_keeps_printable_ascii_only(booted_world, discord, descriptors, line, said):
+    """comm.c read_from_buffer 1133-1136: a backspace removes the last
+    character; only isascii && isprint characters are kept."""
+    pc = make_pc(name="Filterer", room_vnum=ROOM)
+    d = descriptors(pc, 1)
+    _plain_prompt(pc)
+    try:
+        _pass({d: line})
+        assert _wire(d).startswith("You say '%s'\n" % said)
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_line_too_long_is_cut(booted_world, discord, descriptors):
+    """comm.c read_from_buffer 1118-1131: past MAX_INPUT_LENGTH - 2 (254)
+    characters, "Line too long." goes straight to the socket and the rest
+    of the line is dropped."""
+    pc = make_pc(name="Longliner", room_vnum=ROOM)
+    d = descriptors(pc, 1)
+    _plain_prompt(pc)
+    line = "say " + "a" * 300
+    try:
+        _pass({d: line})
+        out = _wire(d)
+        assert out.startswith("Line too long.\nYou say '%s'\n" % ("a" * 250))
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_twenty_five_repeats_are_logged_as_spam(booted_world, discord, descriptors, caplog):
+    """comm.c read_from_buffer 1150-1180: the 25th repeat of a line (more
+    than one character, or "!") logs "<host> input spamming!" and resets
+    the count."""
+    pc = make_pc(name="Spammer", room_vnum=ROOM)
+    d = descriptors(pc, 1)
+    try:
+        with caplog.at_level("INFO"):
+            for _ in range(25):
+                _pass({d: "say x"})
+            assert "input spamming!" not in caplog.text
+            _pass({d: "say x"})
+            assert caplog.text.count("127.0.0.1 input spamming!") == 1
+            for _ in range(30):
+                _pass({d: "n"})  # one character: never counted
+            assert caplog.text.count("input spamming!") == 1
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_the_greeting_drops_its_leading_dot(booted_world, discord, monkeypatch):
+    """comm.c init_descriptor 950-953: a greeting that starts with "." is
+    written from its second character (the dot keeps the help loader from
+    stripping its leading spaces). The port showed the dot."""
+    from rom24 import comm
+    from rom24.miniboa.telnet import TelnetClient
+
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    greeting = merc.greeting_list[0]
+    assert greeting.text.startswith(".")
+    d = TelnetClient(_FakeSock(1), ("127.0.0.1", 4001))
+    comm.init_descriptor(d)
+    try:
+        sent = d.send_buffer.replace("\r\n", "\n")
+        assert "." + greeting.text[1:20] not in sent
+        assert sent.startswith("\n" + greeting.text[1:20])
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(d)
+
+
+# --- comm.c bust_a_prompt (1317-1453) ---------------------------------------
+
+
+def _prompt(pc, prompt):
+    from rom24 import comm
+
+    pc.prompt = prompt
+    pc.desc.send_ga = lambda: None
+    start = len(pc.captured)
+    comm.bust_a_prompt(pc)
+    return "".join(pc.captured[start:])
+
+
+@pytest.mark.parametrize(
+    "prompt, shown",
+    [
+        ("%h%%%q|", "20% |"),  # "%%" is "%"; an unknown code is " "
+        ("%%h", "%h"),  # one pass: "%%" then a plain "h"
+        ("a%", "a "),  # a "%" at the end is an unknown code
+        ("<%c>", "<\n>"),
+    ],
+)
+def test_prompt_codes_are_read_in_one_pass(booted_world, discord, prompt, shown):
+    """bust_a_prompt walks the prompt once; "%%" is "%" and any other code
+    is " ". The port replaced known codes one after another, so "%%" stayed
+    "%%", an unknown code stayed, and "%%h" became "%" and the hit points."""
+    pc = make_pc(name="Prompter", room_vnum=ROOM)
+    pc.hit = 20
+    try:
+        assert _prompt(pc, prompt) == shown
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_prompt_exits_with_no_exit_show_nothing(booted_world, discord):
+    """comm.c 1372-1373 writes "none" with strcat(buf, ...) past the end of
+    what is printed, so in stock "%e" with no exit shows nothing (wave-4
+    backlog: an owner decision). The port showed "none"."""
+    pc = make_pc(name="Promptvoid", room_vnum=1)  # The Void: no exits
+    try:
+        assert _prompt(pc, "<%e>") == "<>"
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_prompt_exits_need_a_room_behind_them_even_with_infravision(
+    booted_world, discord, monkeypatch
+):
+    """comm.c 1363-1368: `to_room != NULL && (can_see_room || infrared)`.
+    The port's `to_room and can_see_room or infrared` counted an exit to
+    nowhere for a character with infravision."""
+    from types import SimpleNamespace
+
+    from rom24 import bit
+
+    pc = make_pc(name="Promptinfra", room_vnum=1)
+    pc.affected_by.set_bit(merc.AFF_INFRARED)
+    nowhere = SimpleNamespace(to_room=None, exit_info=bit.Bit(flags=0))
+    monkeypatch.setattr(pc.in_room, "exit", [nowhere, None, None, None, None, None])
+    try:
+        assert _prompt(pc, "<%e>") == "<>"
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_prompt_for_a_switched_mob_with_no_prompt_of_its_own(booted_world, discord):
+    """Every stock CHAR_DATA has prompt and prefix; a mob's are empty, so
+    bust_a_prompt shows the default "<%dhp %dm %dmv> ". The port's Npc has
+    no prefix attribute, and the default prompt raised AttributeError."""
+    from rom24 import comm
+
+    room = _room(ROOM)
+    pc = make_pc(name="Promptmob", room_vnum=ROOM)
+    mob = spawn_mob(CITYGUARD, room)
+    mob.desc = pc.desc
+    out = []
+    mob.send = out.append
+    try:
+        assert not getattr(mob, "prompt", None)
+        assert not hasattr(mob, "prefix")
+        comm.bust_a_prompt(mob)
+        assert "".join(out) == "<%dhp %dm %dmv> " % (mob.hit, mob.mana, mob.move)
+        assert discord.drain() == []
+    finally:
+        mob.desc = None
+        _gone(mob, pc)
+
+
+# --- comm.c show_string (2370-2422) -----------------------------------------
+
+
+@pytest.mark.parametrize(
+    "lines, page, pages",
+    [
+        (7, 3, [(1, 3), (4, 5), (6, 7)]),
+        (10, 3, [(1, 3), (4, 5), (6, 8), (9, 10)]),
+        (5, 3, [(1, 3), (4, 5)]),
+        (3, 3, [(1, 3)]),
+    ],
+)
+def test_pages_after_the_first_alternate_one_line_short(
+    booted_world, discord, descriptors, lines, page, pages
+):
+    """show_string counts "\\n\\r" pairs with a toggle, and a page that
+    ends on its line limit stops between the "\\n" and the "\\r". The next
+    page starts with that "\\r", which counts as a line, so it shows one
+    line fewer; the page after it starts clean. Stock pages are N, N-1, N,
+    N-1, ... lines. The port showed N lines every time."""
+    from rom24 import comm
+
+    pc = make_pc(name="Pagealt", room_vnum=ROOM)
+    d = descriptors(pc, 1)
+    pc.lines = page
+    text = "".join("Line %02d\n" % i for i in range(1, lines + 1))
+    try:
+        comm.page_to_char(text, pc)
+        shown = []
+        while True:
+            out = d.send_buffer.replace("\r\n", "\n")
+            d.send_buffer = ""
+            shown.append(out)
+            if d.showstr_point is None:
+                break
+            comm.show_string(d, "")
+        got = []
+        for chunk in shown:
+            nums = [int(x[5:7]) for x in chunk.split("\n") if x.startswith("Line ")]
+            got.append((nums[0], nums[-1]))
+        assert got == pages
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+# --- comm.c check_parse_name (2141-2244) ------------------------------------
+
+
+@pytest.mark.parametrize(
+    "name, ok",
+    [
+        ("Alander", True),  # the one name the Alan rule lets through
+        ("Alana", False),  # !str_prefix("Alan", name)
+        ("Bobalander", False),  # !str_suffix("Alander", name)
+        ("self", False),  # is_exact_name ignores case
+        ("ALL", False),
+        ("Rom", False),  # a clan name
+        ("Loner", False),
+        ("Bób", False),  # isalpha is ASCII in stock's C locale
+        ("MAry", False),  # two capitals in a row
+        ("Hassan", False),  # a mob's name
+        ("Cityguard", False),
+        ("Ill", False),
+        ("Bub", True),
+        ("Zeta", True),
+    ],
+)
+def test_check_parse_name_follows_stock(booted_world, name, ok):
+    from rom24 import nanny
+
+    assert nanny.check_parse_name(name) is ok
+
+
+# --- comm.c fix_sex (2425-2429) ---------------------------------------------
+
+
+def test_fix_sex_puts_a_bad_sex_back(booted_world, discord):
+    room = _room(ROOM)
+    pc = make_pc(name="Fixsex", room_vnum=ROOM)
+    mob = spawn_mob(CITYGUARD, room)
+    try:
+        pc.true_sex = merc.SEX_FEMALE
+        pc.sex = 7
+        pc.fix_sex()
+        assert pc.sex == merc.SEX_FEMALE
+        mob.sex = -1
+        mob.fix_sex()
+        assert mob.sex == 0
+        pc.sex = merc.SEX_MALE
+        pc.fix_sex()
+        assert pc.sex == merc.SEX_MALE
+    finally:
+        _gone(mob, pc)

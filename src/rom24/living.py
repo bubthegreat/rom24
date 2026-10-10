@@ -425,6 +425,12 @@ class Living(
             stat_max = min(stat_max, 25)
         return max(3, min(self.perm_stat[stat] + self.mod_stat[stat], stat_max))
 
+    def fix_sex(self):
+        """Stock comm.c fix_sex (2425-2429): a sex outside 0-2 goes back to
+        0 for an NPC or the true sex for a player. Stock never calls it."""
+        if self.sex < 0 or self.sex > 2:
+            self.sex = 0 if self.is_npc() else self.true_sex
+
     def exp_per_level(self, points):
         if self.is_npc():
             return 1000

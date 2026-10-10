@@ -1,5 +1,6 @@
 import hashlib
 import os
+import string
 import logging
 from typing import *
 
@@ -42,42 +43,53 @@ class CharDummy:
         pass
 
 
-def licheck(c):
-    if c.lower() == "l":
-        return False
-    if c.lower() == "i":
-        return False
-    return True
-
-
 def check_parse_name(name):
-    bad_names = [
-        "All",
-        "Auto",
-        "Immortal",
-        "Self",
-        "Someone",
-        "Something",
-        "The",
-        "You",
-        "Loner",
-        "Alander",
-    ]
-    if name in bad_names:
+    """Stock comm.c check_parse_name (2141-2244)."""
+    # Reserved words (is_exact_name: whole words, any case).
+    if game_utils.is_exact_name(name, "all auto immortal self someone something the you loner"):
         return False
 
-    if len(name) < 2:
+    # Clan names (str_cmp).
+    for clan in tables.clan_table.values():
+        if clan.name and name.lower() == clan.name.lower():
+            return False
+
+    # Anything that starts "Alan" or ends "Alander", except Alander.
+    low = name.lower()
+    if low != "alander" and (low.startswith("alan") or low.endswith("alander")):
         return False
 
-    if len(name) > 12:
+    # Length restrictions.
+    if len(name) < 2 or len(name) > 12:
         return False
 
-    if not name.isalpha():
+    # Alphanumerics only (C isalpha: ASCII letters). Lock out IllIll twits,
+    # and two capitals in a row (or a short name of mostly capitals).
+    f_ill = True
+    adjcaps = cleancaps = False
+    total_caps = 0
+    for c in name:
+        if c not in string.ascii_letters:
+            return False
+        if c in string.ascii_uppercase:
+            if adjcaps:
+                cleancaps = True
+            total_caps += 1
+            adjcaps = True
+        else:
+            adjcaps = False
+        if c.lower() not in ("i", "l"):
+            f_ill = False
+    if f_ill:
         return False
-    checked = [licheck(c) for c in name]
+    if cleancaps or (total_caps > len(name) // 2 and len(name) < 3):
+        return False
 
-    if True not in checked:
-        return False
+    # Prevent players from naming themselves after mobs.
+    for template in instance.npc_templates.values():
+        if game_utils.is_name(name, template.name):
+            return False
+
     return True
 
 
