@@ -363,7 +363,6 @@ def init_descriptor(d):
     d.original = None
     d.snoop_by = None
     d.showstr_point = None
-    d.showstr_cr = False
     d.fcommand = False
     d.inlast = ""
     d.repeat = 0
@@ -601,70 +600,46 @@ def page_to_char(txt, ch):
     if ch.lines == 0:
         ch.send(txt)
         return
-    d.showstr_point = txt.replace("\n\r", "\n").replace("\r\n", "\n")
-    d.showstr_cr = False
+    d.showstr_point = txt
     show_string(d, "")
 
 
 def show_string(d, input):
-    r"""Stock show_string (2370-2422): the pager.
+    r"""Stock show_string: the pager.
 
-    Non-empty input drops the waiting text. Otherwise send the next page
-    and keep the rest; the paging ends once only white space is left.
+    Non-empty input drops the waiting text. Otherwise send the next
+    d.character.lines lines and keep the rest; the paging ends once only
+    whitespace is left. Stock keeps a head pointer only to free the buffer,
+    so the port keeps just the unsent text in d.showstr_point.
 
-    Stock text ends its lines with "
+    Stock text ends its lines with "\n\r" and counts each pair as one
+    line. Port text ends them with "\n" alone, so each "\n" is one line.
 
-" and counts lines with a toggle:
-    the "
-" of a pair counts, the "
-" does not. A page that ends on its
-    line limit stops between the two, so the next page starts with that
-    "
-", which then counts as a line: that page is one line short, and the
-    page after it starts clean (N, N-1, N, N-1, ... lines). Port text ends
-    its lines in "
-" alone, so the count runs on the text as stock holds
-    it, and d.showstr_cr keeps the "
-" left at the head of the rest.
+    Port difference (wave 2 ruling, Task 18 fix round 1): every page is
+    d.character.lines lines. Stock's toggle splits a full page between the
+    "\n" and the "\r", so its next page starts with the "\r", counts it as
+    a line and is one line short (N, N-1, N, ...). That comes from "\n\r",
+    so the port keeps even pages (wave-4 backlog item 27).
     """
     _, arg = game_utils.read_word(input)
     if arg:
         d.showstr_point = None
-        d.showstr_cr = False
         return
 
     show_lines = d.character.lines if d.character else 0
-    held_cr = getattr(d, "showstr_cr", False)
-    wire = ("\r" if held_cr else "") + d.showstr_point.replace("\n", "\n\r")
-    lines = 0
-    toggle = 1
-    k = 0
-    while True:
-        c = wire[k] if k < len(wire) else ""
-        if c in ("\n", "\r"):
-            toggle = -toggle
-            if toggle < 0:
-                lines += 1
-                k += 1
-                continue
-        if not c or (show_lines > 0 and lines >= show_lines):
-            break
-        k += 1
-
-    page = wire[:k]
-    if held_cr:
-        page = page[1:]
-    d.send(page.replace("\n\r", "\n"))
-
-    rest = wire[k:]
-    if not rest.strip():
-        d.showstr_point = None
-        d.showstr_cr = False
-        return
-    d.showstr_cr = rest.startswith("\r") and wire[k - 1 : k] == "\n"
-    if d.showstr_cr:
-        rest = rest[1:]
-    d.showstr_point = rest.replace("\n\r", "\n")
+    text = d.showstr_point
+    end = len(text)
+    if show_lines > 0:
+        end = 0
+        for _ in range(show_lines):
+            newline = text.find("\n", end)
+            if newline == -1:
+                end = len(text)
+                break
+            end = newline + 1
+    d.send(text[:end])
+    rest = text[end:]
+    d.showstr_point = rest if rest.strip() else None
 
 
 # * Bust a prompt (player settable prompt)

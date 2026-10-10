@@ -975,23 +975,22 @@ def test_prompt_for_a_switched_mob_with_no_prompt_of_its_own(booted_world, disco
 @pytest.mark.parametrize(
     "lines, page, pages",
     [
-        (7, 3, [(1, 3), (4, 5), (6, 7)]),
-        (10, 3, [(1, 3), (4, 5), (6, 8), (9, 10)]),
+        (7, 3, [(1, 3), (4, 6), (7, 7)]),
+        (10, 3, [(1, 3), (4, 6), (7, 9), (10, 10)]),
         (5, 3, [(1, 3), (4, 5)]),
         (3, 3, [(1, 3)]),
     ],
 )
-def test_pages_after_the_first_alternate_one_line_short(
+def test_every_page_has_the_same_number_of_lines(
     booted_world, discord, descriptors, lines, page, pages
 ):
-    """show_string counts "\\n\\r" pairs with a toggle, and a page that
-    ends on its line limit stops between the "\\n" and the "\\r". The next
-    page starts with that "\\r", which counts as a line, so it shows one
-    line fewer; the page after it starts clean. Stock pages are N, N-1, N,
-    N-1, ... lines. The port showed N lines every time."""
+    """A port difference (wave 2 ruling, Task 18 fix round 1; wave-4
+    backlog item 27): stock show_string's "\n\r" toggle makes every second
+    page one line short. The port's text ends lines in "\n", and every
+    page has ch.lines lines."""
     from rom24 import comm
 
-    pc = make_pc(name="Pagealt", room_vnum=ROOM)
+    pc = make_pc(name="Pageeven", room_vnum=ROOM)
     d = descriptors(pc, 1)
     pc.lines = page
     text = "".join("Line %02d\n" % i for i in range(1, lines + 1))
