@@ -1054,3 +1054,439 @@ def test_material_lookup_is_zero(discord, booted_world):
 
     assert state_checks.material_lookup("iron") == 0
     assert state_checks.material_lookup("") == 0
+
+
+# --- edge cases of the helpers found matching -----------------------------------
+# handler.c has no commands, so instead of a fuzz these pin the edge cases
+# each matching helper's stock code handles.
+
+
+def test_count_users_counts_people_on_the_object(discord, booted_world):
+    """handler.c count_users 94-106: 0 outside a room; else the people in
+    the room whose `on` is the object."""
+    room = _room(ROOM)
+    a = make_pc(name="Sittera", room_vnum=ROOM)
+    b = make_pc(name="Sitterb", room_vnum=ROOM)
+    bench = spawn_item(SWORD, room)
+    carried = spawn_item(SWORD, a)
+    try:
+        assert bench.count_users() == 0
+        a.on = b.on = bench.instance_id
+        assert bench.count_users() == 2
+        assert carried.count_users() == 0
+        room.get(bench)  # obj_from_room clears `on` (1735-1737)
+        assert (a.on, b.on) == (None, None)
+        assert bench.count_users() == 0
+    finally:
+        _gone(bench, carried, a, b)
+
+
+def test_get_trust_rules(discord, booted_world):
+    """handler.c get_trust 705-717: a switched body uses its original's
+    trust; set trust wins; an NPC at or above LEVEL_HERO is LEVEL_HERO - 1;
+    otherwise the level."""
+    pc = make_pc(name="Truster", room_vnum=ROOM, level=20)
+    mob = spawn_mob(CITYGUARD, _room(ROOM), level=merc.LEVEL_HERO + 3)
+    try:
+        pc.trust = 0
+        assert pc.trust == 20
+        pc.trust = 55
+        assert pc.trust == 55
+        assert mob.trust == merc.LEVEL_HERO - 1
+        mob.level = 10
+        assert mob.trust == 10
+    finally:
+        _gone(mob, pc)
+
+
+def test_get_curr_stat_bounds(discord, booted_world):
+    """handler.c get_curr_stat 729-750: URANGE(3, perm + mod, max); a PC's
+    max is race max + 4, +2 for the class's prime stat, +1 for a human,
+    at most 25; an NPC or a level above LEVEL_IMMORTAL has 25."""
+    pc = make_pc(name="Statter", room_vnum=ROOM, level=10)
+    try:
+        pc.perm_stat[merc.STAT_INT] = 1
+        assert pc.stat(merc.STAT_INT) == 3
+        pc.perm_stat[merc.STAT_INT] = 30
+        race_max = const.pc_race_table["human"].max_stats[merc.STAT_INT]
+        assert pc.stat(merc.STAT_INT) == min(race_max + 4 + 1, 25)
+        pc.level = merc.LEVEL_IMMORTAL + 1
+        assert pc.stat(merc.STAT_INT) == 25
+    finally:
+        _gone(pc)
+
+
+def test_can_carry_limits(discord, booted_world):
+    """handler.c can_carry_n 774-784 and can_carry_w 790-800: an immortal
+    PC carries 1000 objects and 10000000 weight, a pet nothing, anyone else
+    MAX_WEAR + 2 * dex + level and str_app carry * 10 + level * 25."""
+    pc = make_pc(name="Carrier", room_vnum=ROOM, level=10)
+    mob = spawn_mob(CITYGUARD, _room(ROOM), level=10)
+    try:
+        dex = pc.stat(merc.STAT_DEX)
+        assert pc.can_carry_n() == merc.MAX_WEAR + 2 * dex + 10
+        assert pc.can_carry_w() == const.str_app[pc.stat(merc.STAT_STR)].carry * 10 + 250
+        pc.level = merc.LEVEL_IMMORTAL
+        assert (pc.can_carry_n(), pc.can_carry_w()) == (1000, 10000000)
+        mob.act.set_bit(merc.ACT_PET)
+        assert (mob.can_carry_n(), mob.can_carry_w()) == (0, 0)
+    finally:
+        _gone(mob, pc)
+
+
+@pytest.mark.parametrize(
+    "string, namelist, expected",
+    [
+        ("sw", "long sword", True),
+        ("long sw", "long sword", True),  # the whole string prefixes a name
+        ("lo sw", "long sword", True),  # every word prefixes some name
+        ("lo ax", "long sword", False),
+        ("", "long sword", False),
+        ("sword", "", False),
+        ("'long sw'", "long sword", False),  # one quoted word: "long sw"
+        ("SWORD", "long sword", True),
+    ],
+)
+def test_is_name_edges(discord, booted_world, string, namelist, expected):
+    """handler.c is_name 807-843."""
+    assert game_utils.is_name(string, namelist) is expected
+
+
+@pytest.mark.parametrize(
+    "string, namelist, expected",
+    [("all", "Bob all imm", True), ("ALL", "bob all", True), ("al", "all", False), ("", "all", False)],
+)
+def test_is_exact_name_edges(discord, booted_world, string, namelist, expected):
+    """handler.c is_exact_name 846-861: whole words, any case."""
+    assert game_utils.is_exact_name(string, namelist) is expected
+
+
+def test_affect_join_strip_find_and_check(discord, booted_world):
+    """handler.c affect_join 1298-1320 (level averaged, duration and
+    modifier summed, the old one removed), affect_strip 1260-1274,
+    affect_find 1002-1012, is_affected 1280-1291, and affect_check
+    1016-1094 (removing one source of a bit keeps it while another
+    source remains)."""
+    from rom24 import state_checks
+
+    pc = make_pc(name="Affectjoiner", room_vnum=ROOM, level=10)
+    try:
+        pc.affect_add(_af(type="bless", level=10, duration=4, location=merc.APPLY_HITROLL, modifier=1))
+        pc.affect_join(_af(type="bless", level=21, duration=6, location=merc.APPLY_HITROLL, modifier=2))
+        assert len(pc.affected) == 1
+        joined = pc.affected[0]
+        assert (joined.level, joined.duration, joined.modifier) == (15, 10, 3)
+        assert pc.hitroll == 3
+        assert state_checks.affect_find(pc.affected, "bless") is joined
+        assert state_checks.affect_find(pc.affected, "armor") is None
+        assert pc.is_affected("bless") and not pc.is_affected("armor")
+        pc.affect_add(_af(type="sneak", location=merc.APPLY_NONE, modifier=0, bitvector=merc.AFF_SNEAK))
+        pc.affect_add(_af(type="hide", location=merc.APPLY_NONE, modifier=0, bitvector=merc.AFF_SNEAK))
+        pc.affect_strip("sneak")
+        assert pc.is_affected(merc.AFF_SNEAK)  # "hide" still gives the bit
+        pc.affect_strip("hide")
+        assert not pc.is_affected(merc.AFF_SNEAK)
+        pc.affect_strip("bless")
+        assert pc.affected == [] and pc.hitroll == 0
+    finally:
+        _gone(pc)
+
+
+def test_affect_remove_obj_on_a_worn_object(discord, booted_world):
+    """handler.c affect_remove_obj 1196-1256: a worn object's affect comes
+    off the wearer too, and its object flag is cleared."""
+    pc = make_pc(name="Objaffect", room_vnum=ROOM, level=10)
+    ring = spawn_item(ICE_RING, pc)
+    try:
+        pc.equip(ring, to_loc="left_finger")
+        paf = _af(type="bless", where=merc.TO_OBJECT, location=merc.APPLY_HITROLL,
+                  modifier=2, bitvector=merc.ITEM_HUM)
+        ring.affect_add(paf)
+        assert ring.flags.hum
+        hitroll = pc.hitroll
+        ring.affect_remove(ring.affected[0])
+        assert pc.hitroll == hitroll - 2
+        assert not ring.flags.hum
+        assert ring.affected == []
+    finally:
+        _gone(ring, pc)
+
+
+@pytest.mark.parametrize(
+    "slot, factor",
+    [("body", 3), ("head", 2), ("legs", 2), ("about_body", 2), ("feet", 1), ("off_hand", 1),
+     ("held", 1), ("light", 0), ("left_finger", 0), ("main_hand", 0), ("float", 0)],
+)
+def test_apply_ac_per_wear_location(discord, booted_world, slot, factor):
+    """handler.c apply_ac 1523-1549: body 3x; head, legs, about 2x; the
+    other armor slots 1x; anything else 0; and 0 for a non-armor object."""
+    pc = make_pc(name="Acapplier", room_vnum=ROOM, level=10)
+    vest = spawn_item(merc.OBJ_VNUM_SCHOOL_VEST, pc)
+    try:
+        assert vest.item_type == merc.ITEM_ARMOR
+        vest.value[0] = 4
+        pc.equipped[slot] = vest.instance_id
+        assert vest.apply_ac(0) == 4 * factor
+        vest.item_type = merc.ITEM_TRASH
+        assert vest.apply_ac(0) == 0
+    finally:
+        pc.equipped[slot] = None
+        _gone(vest, pc)
+
+
+def test_extract_obj_takes_the_contents_too(discord, booted_world):
+    """handler.c extract_obj 1871-1919: out of its holder, then every
+    content extracted, then gone."""
+    pc = make_pc(name="Extractor", room_vnum=ROOM, level=10)
+    bag = spawn_item(BACKPACK, pc)
+    sword = spawn_item(SWORD, pc)
+    try:
+        pc.get(sword)
+        bag.put(sword)
+        bag.extract()
+        assert bag.instance_id not in instance.items
+        assert sword.instance_id not in instance.items
+        assert (pc.carry_number, pc.carry_weight) == (0, 0)
+        assert pc.inventory == []
+    finally:
+        _gone(sword, bag, pc)
+
+
+def test_get_char_room_self_number_and_visibility(discord, booted_world):
+    """handler.c get_char_room 2012-2034: "self" is ch; only visible name
+    matches are counted; "0.x" finds nothing."""
+    pc = make_pc(name="Roomlooker", room_vnum=ROOM, level=10)
+    seen = spawn_mob(CITYGUARD, _room(ROOM))
+    hidden = spawn_mob(CITYGUARD, _room(ROOM))  # newest: first in the room
+    try:
+        seen.name = hidden.name = "zzroommob"
+        hidden.affected_by.set_bit(merc.AFF_INVISIBLE)
+        assert pc.get_char_room("self") is pc
+        assert pc.get_char_room("zzroommob") is seen
+        assert pc.get_char_room("2.zzroommob") is None
+        assert pc.get_char_room("0.zzroommob") is None
+    finally:
+        _gone(seen, hidden, pc)
+
+
+def test_get_obj_carry_wear_and_here(discord, booted_world):
+    """handler.c get_obj_carry 2113-2137 (not worn), get_obj_wear
+    2141-2165 (worn), get_obj_here 2169-2187 (room, then carried, then
+    worn)."""
+    pc = make_pc(name="Objfinder", room_vnum=ROOM, level=10)
+    worn = spawn_item(ICE_RING, pc)
+    carried = spawn_item(ICE_RING, pc)
+    floor = spawn_item(ICE_RING, _room(ROOM))
+    try:
+        pc.equip(worn, to_loc="left_finger")
+        assert pc.get_item_carry("ring", pc) is carried
+        assert pc.get_item_carry("2.ring", pc) is None
+        assert pc.get_item_wear("ring") is worn
+        assert pc.get_item_here("ring") is floor
+        assert pc.get_item_here("2.ring") is None  # each list counts alone
+    finally:
+        _gone(worn, carried, floor, pc)
+
+
+def test_deduct_cost(discord, booted_world):
+    """handler.c deduct_cost 2219-2243: silver first; the rest in gold,
+    rounded up, with change in silver."""
+    pc = make_pc(name="Payer", room_vnum=ROOM, level=10)
+    try:
+        pc.gold, pc.silver = 2, 50
+        pc.deduct_cost(120)
+        assert (pc.gold, pc.silver) == (1, 30)
+        pc.deduct_cost(30)
+        assert (pc.gold, pc.silver) == (1, 0)
+    finally:
+        _gone(pc)
+
+
+@pytest.mark.parametrize(
+    "light, flags, sector, sun, dark",
+    [
+        (1, merc.ROOM_DARK, merc.SECT_FIELD, merc.SUN_DARK, False),
+        (0, merc.ROOM_DARK, merc.SECT_INSIDE, merc.SUN_LIGHT, True),
+        (0, 0, merc.SECT_INSIDE, merc.SUN_DARK, False),
+        (0, 0, merc.SECT_CITY, merc.SUN_DARK, False),
+        (0, 0, merc.SECT_FIELD, merc.SUN_DARK, True),
+        (0, 0, merc.SECT_FIELD, merc.SUN_LIGHT, False),
+    ],
+)
+def test_room_is_dark(monkeypatch, discord, booted_world, light, flags, sector, sun, dark):
+    """handler.c room_is_dark 2354-2370."""
+    room = _room(FAR_ROOM)
+    monkeypatch.setattr(room, "available_light", light)
+    monkeypatch.setattr(room, "room_flags", flags)
+    monkeypatch.setattr(room, "sector_type", sector)
+    monkeypatch.setattr(handler_game.weather_info, "sunlight", sun)
+    assert room.is_dark() is dark
+
+
+def test_room_is_private_and_owner(monkeypatch, discord, booted_world):
+    """handler.c is_room_owner 2374-2380 and room_is_private 2385-2407."""
+    room = _room(FAR_ROOM)
+    pc = make_pc(name="Privateer", room_vnum=FAR_ROOM)
+    try:
+        monkeypatch.setattr(room, "room_flags", 0)
+        monkeypatch.setattr(room, "owner", "")
+        assert room.is_private() is False
+        assert pc.is_room_owner(room) is False
+        monkeypatch.setattr(room, "owner", "Someone Privateer")
+        assert room.is_private() is True
+        assert pc.is_room_owner(room) is True
+        monkeypatch.setattr(room, "owner", "")
+        monkeypatch.setattr(room, "room_flags", merc.ROOM_SOLITARY)
+        assert room.is_private() is (len(room.people) >= 1)
+        monkeypatch.setattr(room, "room_flags", merc.ROOM_PRIVATE)
+        assert room.is_private() is (len(room.people) >= 2)
+        monkeypatch.setattr(room, "room_flags", merc.ROOM_IMP_ONLY)
+        assert room.is_private() is True
+    finally:
+        _gone(pc)
+
+
+def test_can_see_rules(monkeypatch, discord, booted_world):
+    """handler.c can_see 2440-2491: self; invis_level and incog_level
+    against trust; holylight; blind; a dark room without infrared;
+    invisible without detect; hidden without detect_hidden."""
+    pc = make_pc(name="Seer", room_vnum=ROOM, level=10)
+    other = make_pc(name="Seen", room_vnum=ROOM, level=10)
+    try:
+        assert pc.can_see(pc) and pc.can_see(other)
+        other.invis_level = 20
+        assert not pc.can_see(other)
+        other.invis_level = 0
+        other.incog_level = 20
+        assert pc.can_see(other)  # same room
+        other.incog_level = 0
+        other.affected_by.set_bit(merc.AFF_HIDE)
+        assert not pc.can_see(other)
+        pc.affected_by.set_bit(merc.AFF_DETECT_HIDDEN)
+        assert pc.can_see(other)
+        other.affected_by.set_bit(merc.AFF_INVISIBLE)
+        assert not pc.can_see(other)
+        pc.act.set_bit(merc.PLR_HOLYLIGHT)
+        assert pc.can_see(other)
+        pc.act.rem_bit(merc.PLR_HOLYLIGHT)
+        other.affected_by.rem_bit(merc.AFF_INVISIBLE)
+        pc.affected_by.set_bit(merc.AFF_BLIND)
+        assert not pc.can_see(other)
+        pc.affected_by.rem_bit(merc.AFF_BLIND)
+        monkeypatch.setattr(_room(ROOM), "room_flags", merc.ROOM_DARK)
+        monkeypatch.setattr(_room(ROOM), "available_light", 0)
+        assert not pc.can_see(other)
+        pc.affected_by.set_bit(merc.AFF_INFRARED)
+        assert pc.can_see(other)
+    finally:
+        _gone(pc, other)
+
+
+def test_can_see_obj_rules(monkeypatch, discord, booted_world):
+    """handler.c can_see_obj 2495-2522: holylight sees all; vis_death never;
+    blind sees only a potion; a lit light is seen; invis needs
+    detect_invis; glow is seen in the dark; a dark room needs
+    dark_vision."""
+    pc = make_pc(name="Objseer", room_vnum=ROOM, level=10)
+    sword = spawn_item(SWORD, pc)
+    lantern = spawn_item(LANTERN, pc)
+    try:
+        sword.flags.glow = False
+        assert pc.can_see_item(sword)
+        sword.flags.vis_death = True
+        assert not pc.can_see_item(sword)
+        sword.flags.vis_death = False
+        sword.flags.invis = True
+        assert not pc.can_see_item(sword)
+        pc.affected_by.set_bit(merc.AFF_DETECT_INVIS)
+        assert pc.can_see_item(sword)
+        sword.flags.invis = False
+        pc.affected_by.set_bit(merc.AFF_BLIND)
+        assert not pc.can_see_item(sword)
+        sword.item_type = merc.ITEM_POTION
+        assert pc.can_see_item(sword)
+        sword.item_type = merc.ITEM_WEAPON
+        pc.affected_by.rem_bit(merc.AFF_BLIND)
+        monkeypatch.setattr(_room(ROOM), "room_flags", merc.ROOM_DARK)
+        monkeypatch.setattr(_room(ROOM), "available_light", 0)
+        assert not pc.can_see_item(sword)
+        assert pc.can_see_item(lantern)  # a lit light
+        sword.flags.glow = True
+        assert pc.can_see_item(sword)
+        sword.flags.glow = False
+        pc.affected_by.set_bit(merc.AFF_DARK_VISION)
+        assert pc.can_see_item(sword)
+        pc.act.set_bit(merc.PLR_HOLYLIGHT)
+        sword.flags.vis_death = True
+        assert pc.can_see_item(sword)
+    finally:
+        _gone(sword, lantern, pc)
+
+
+def test_can_drop_obj(discord, booted_world):
+    """handler.c can_drop_obj 2527-2537: no NODROP, or an immortal PC."""
+    pc = make_pc(name="Dropper", room_vnum=ROOM, level=10)
+    sword = spawn_item(SWORD, pc)
+    try:
+        assert pc.can_drop_item(sword)
+        sword.flags.no_drop = True
+        assert not pc.can_drop_item(sword)
+        pc.level = merc.LEVEL_IMMORTAL
+        assert pc.can_drop_item(sword)
+    finally:
+        _gone(sword, pc)
+
+
+def test_char_to_room_spreads_plague_only_above_level_one(monkeypatch, discord, booted_world):
+    """handler.c char_to_room 1408-1448: a plague carrier with no plague
+    affect loses AFF_PLAGUE; level 1 spreads nothing; otherwise each
+    bystander may catch it at level - 1 (saves_spell, not immortal, not
+    already plagued, number_bits(6) == 0)."""
+    import random
+
+    from rom24 import handler_magic
+
+    room = _room(FAR_ROOM)
+    carrier = make_pc(name="Carrierplague", room_vnum=ROOM, level=10)
+    bystander = make_pc(name="Bystander", room_vnum=FAR_ROOM, level=10)
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
+    monkeypatch.setattr(random, "getrandbits", lambda bits: 0)
+    try:
+        carrier.affected_by.set_bit(merc.AFF_PLAGUE)
+        _room(ROOM).get(carrier)
+        room.put(carrier)
+        assert not carrier.is_affected(merc.AFF_PLAGUE)
+        assert bystander.affected == []
+        room.get(carrier)
+        carrier.affect_add(_af(type="plague", level=1, location=merc.APPLY_STR,
+                               modifier=-5, bitvector=merc.AFF_PLAGUE))
+        room.put(carrier)
+        assert bystander.affected == []
+        room.get(carrier)
+        carrier.affected[0].level = 8
+        room.put(carrier)
+        assert [(paf.type, paf.level) for paf in bystander.affected] == [("plague", 7)]
+        # (The port's send keeps stock's "\n\r"; miniboa sends it as "\n".)
+        assert "You feel hot and feverish.\n" in "".join(bystander.captured).replace("\r", "")
+    finally:
+        _gone(carrier, bystander)
+
+
+def test_can_loot_owner_search_walks_char_list_newest_first(discord, booted_world):
+    """act_obj.c can_loot 69-71 walks char_list (newest first) and keeps
+    the LAST name match, so of two characters named like the owner it takes
+    the oldest. The port walked oldest first and took the newest. (The
+    act_obj.c audit, Task 10, left this world-order question to Task 14.)
+    Here the owner PC (older, PLR_CANLOOT) lets anyone loot; a newer mob
+    with the same name would not."""
+    owner = make_pc(name="Lootowner", room_vnum=ROOM, level=10)
+    namesake = spawn_mob(CITYGUARD, _room(ROOM))
+    looter = make_pc(name="Looter", room_vnum=ROOM, level=10)
+    corpse = spawn_item(SWORD, _room(ROOM))
+    try:
+        namesake.name = "Lootowner"
+        owner.act.set_bit(merc.PLR_CANLOOT)
+        corpse.owner = "Lootowner"
+        assert looter.can_loot(corpse) is True
+    finally:
+        _gone(corpse, looter, namesake, owner)

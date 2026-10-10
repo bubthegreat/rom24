@@ -115,9 +115,11 @@ class Grouping:
             return True
         if not item.owner or item.owner is None:
             return True
-        # Stock act_obj.c can_loot 68-77: str_cmp, which ignores case.
+        # Stock act_obj.c can_loot 68-77: str_cmp, which ignores case. The
+        # walk is char_list, newest first (instance.characters reversed),
+        # and the LAST match is kept: the oldest character with the name.
         owner = None
-        for wch in instance.characters.values():
+        for wch in reversed(list(instance.characters.values())):
             if wch.name.lower() == item.owner.lower():
                 owner = wch
         if owner is None:
