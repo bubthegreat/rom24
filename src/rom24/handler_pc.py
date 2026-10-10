@@ -60,6 +60,23 @@ def pfile_dir(player_name):
     return path
 
 
+def _room_left_in_the_void(fields):
+    """Stock fwrite_char (save.c 197-201) writes "Room was_in_room->vnum"
+    while the character idles in limbo. A pfile the master branch saved
+    there holds limbo as its room (_room_vnum 2) and the room it left
+    inlined as was_in_room. Read the room left, as stock would have
+    written it: its vnum, and no saved id (_read_room looks it up)."""
+    was = fields.get("was_in_room")
+    if fields.get("_room_vnum") != merc.ROOM_VNUM_LIMBO or not isinstance(was, dict):
+        return
+    if "vnum" not in was and len(was) == 1:
+        was = next(iter(was.values()))  # {"__class__/...Room": {...}}
+    vnum = was.get("vnum") if isinstance(was, dict) else None
+    if isinstance(vnum, int) and not isinstance(vnum, bool):
+        fields["_room_vnum"] = vnum
+        fields["_environment"] = None
+
+
 class Pc(living.Living):
     template_count = 0
     instance_count = 0
@@ -1300,6 +1317,7 @@ class Pc(living.Living):
             # it, so drop them first. Stock never saves either pointer.
             for fields in raw.values() if isinstance(raw, dict) else ():
                 if isinstance(fields, dict):
+                    _room_left_in_the_void(fields)
                     fields.pop("reply", None)
                     fields.pop("was_in_room", None)
             obj = json.loads(json.dumps(raw), object_hook=instance.from_json)

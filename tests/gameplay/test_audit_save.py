@@ -665,6 +665,41 @@ def test_a_room_that_no_longer_exists_means_limbo(new_login, discord):
         comm.close_socket(d)
 
 
+def test_a_master_pfile_saved_in_the_void_logs_in_to_the_room_left(new_login, discord):
+    """save.c fwrite_char (197-201) writes was_in_room->vnum while the
+    character idles in limbo. A pfile the master branch saved in the void
+    holds its own room (limbo: _room_vnum 2) and, inlined, the room it
+    left (was_in_room). Pc.load dropped was_in_room and trusted
+    _room_vnum, so the player logged in to limbo."""
+    d = new_login
+    temple = _room(merc.ROOM_VNUM_TEMPLE)
+    try:
+        _create_and_quit(d, "Auvoidmaster")
+        # The master format, by hand: Room.put set _environment and
+        # _room_vnum to limbo, and to_json inlined the was_in_room Room.
+        _edit_pfile(
+            "Auvoidmaster",
+            _environment=_room(merc.ROOM_VNUM_LIMBO).instance_id,
+            _room_vnum=merc.ROOM_VNUM_LIMBO,
+            was_in_room={
+                "__class__/rom24.handler_room.Room": {
+                    "instance_id": temple.instance_id,
+                    "vnum": merc.ROOM_VNUM_TEMPLE,
+                    "name": temple.name,
+                    "special_inventory": [],
+                }
+            },
+        )
+        d = _log_back_in("Auvoidmaster")
+        assert d.character.in_room is temple
+        assert d.character.was_in_room is None
+        assert discord.drain() == []
+    finally:
+        if d.character is not None and d.is_connected(nanny.con_playing):
+            d.character.extract(True)
+        comm.close_socket(d)
+
+
 def test_a_stale_room_id_that_is_now_a_mob_is_not_used(booted_world):
     """A reused id that is not a room is not the saved room."""
     pc = make_pc(name="Auroommob", level=10, room_vnum=3014)
