@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a well-kept gravel road that leads north-south through the\ngraveyard.  On both sides of the road grow dark evergreen trees.  An iron\ngrate is to the north and narrow gravel paths lead east and west.",
+      "description": "You are on a well-kept gravel road that leads north-south through the\ngraveyard.  On both sides of the road grow dark evergreen trees.  An iron\ngrate is to the north and narrow gravel paths lead east and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Through the solid iron bars you see Elm Street.",
+            "description": "Through the solid iron bars you see Elm Street. \n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -30,7 +30,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path leads eastwards between the dark evergreen trees.",
+            "description": "The gravel path leads eastwards between the dark evergreen trees.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -48,7 +48,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel road continues southwards.",
+            "description": "The gravel road continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -66,7 +66,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path leads westwards between the dark evergreen trees.",
+            "description": "The gravel path leads westwards between the dark evergreen trees.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -122,11 +122,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a well-kept gravel road that leads north-south through the\ngraveyard.  On both sides of the road grow dark evergreen trees.",
+      "description": "You are on a well-kept gravel road that leads north-south through the\ngraveyard.  On both sides of the road grow dark evergreen trees.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel road continues northwards.",
+            "description": "The gravel road continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -145,7 +145,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel road continues southwards.",
+            "description": "The gravel road continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -202,11 +202,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a well-kept gravel road that leads north-south through the\ngraveyard.  On both sides of the road grow dark evergreen trees.",
+      "description": "You are on a well-kept gravel road that leads north-south through the\ngraveyard.  On both sides of the road grow dark evergreen trees.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel road continues northwards.",
+            "description": "The gravel road continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -225,7 +225,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel road continues southwards.",
+            "description": "The gravel road continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -282,11 +282,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a well-kept gravel road that leads north-south through the\ngraveyard.  On both sides of the road grow dark evergreen trees.",
+      "description": "You are on a well-kept gravel road that leads north-south through the\ngraveyard.  On both sides of the road grow dark evergreen trees.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel road continues northwards.",
+            "description": "The gravel road continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -305,7 +305,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel road continues southwards to an open space before a small\nbuilding.",
+            "description": "The gravel road continues southwards to an open space before a small\nbuilding.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -362,11 +362,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on an open space before a small chapel.  A gravel road leads north\nthrough the graveyard and the chapel entrance is to the south.",
+      "description": "You are on an open space before a small chapel.  A gravel road leads north\nthrough the graveyard and the chapel entrance is to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel road continues northwards.",
+            "description": "The gravel road continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -384,7 +384,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path leads eastwards between the dark evergreen trees.",
+            "description": "The gravel path leads eastwards between the dark evergreen trees.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -402,7 +402,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The chapel door is made of dark wood.",
+            "description": "The chapel door is made of dark wood.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -420,7 +420,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path leads westwards between the dark evergreen trees.",
+            "description": "The gravel path leads westwards between the dark evergreen trees.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -476,12 +476,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  An old tomb is here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues eastwards towards a gravel road.",
+            "description": "The gravel path continues eastwards towards a gravel road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -499,7 +499,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues southwards.",
+            "description": "The gravel path continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -539,7 +539,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -580,7 +580,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -643,11 +643,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and west.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and west.  An old tomb is here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues northwards.",
+            "description": "The gravel path continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -667,7 +667,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues westwards.",
+            "description": "The gravel path continues westwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -706,7 +706,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -747,7 +747,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -810,12 +810,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads east and south.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads east and south.  An old tomb is here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues eastwards.",
+            "description": "The gravel path continues eastwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -833,7 +833,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues southwards.",
+            "description": "The gravel path continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -873,7 +873,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -914,7 +914,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -977,11 +977,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and east.  A small shed is to the west.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and east.  A small shed is to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues northwards.",
+            "description": "The gravel path continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -999,7 +999,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues eastwards.",
+            "description": "The gravel path continues eastwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1018,7 +1018,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "It is a small black-painted shed with a wooden door.",
+            "description": "It is a small black-painted shed with a wooden door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1074,7 +1074,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small shed that looks as if it is used to store all sorts of\ngardening equipment.  The only exit appears to be through a door to the east.",
+      "description": "You are in a small shed that looks as if it is used to store all sorts of\ngardening equipment.  The only exit appears to be through a door to the east.\n",
       "exit": [
         null,
         {
@@ -1137,13 +1137,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads south and west.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads south and west.  An old tomb is here.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues southwards.",
+            "description": "The gravel path continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1161,7 +1161,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues westwards.",
+            "description": "The gravel path continues westwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1200,7 +1200,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -1241,7 +1241,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -1304,11 +1304,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and south.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and south.  An old tomb is here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues northwards.",
+            "description": "The gravel path continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1327,7 +1327,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues southwards.",
+            "description": "The gravel path continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1367,7 +1367,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -1408,7 +1408,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -1471,11 +1471,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and east.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and east.  An old tomb is here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues northwards.",
+            "description": "The gravel path continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1493,7 +1493,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues eastwards towards a building of some sort.",
+            "description": "The gravel path continues eastwards towards a building of some sort.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1534,7 +1534,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -1575,7 +1575,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -1638,11 +1638,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and west.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and west.  An old tomb is here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues northwards.",
+            "description": "The gravel path continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1662,7 +1662,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues westwards towards a building of some sort.",
+            "description": "The gravel path continues westwards towards a building of some sort.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1701,7 +1701,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -1742,7 +1742,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -1805,11 +1805,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and south.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and south.  An old tomb is here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues northwards.",
+            "description": "The gravel path continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1828,7 +1828,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues southwards.",
+            "description": "The gravel path continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1868,7 +1868,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -1909,7 +1909,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -1972,12 +1972,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads east and south.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads east and south.  An old tomb is here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues eastwards.",
+            "description": "The gravel path continues eastwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1995,7 +1995,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues southwards.",
+            "description": "The gravel path continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2035,7 +2035,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -2076,7 +2076,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -2139,11 +2139,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and west.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and west.  An old tomb is here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues northwards.",
+            "description": "The gravel path continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2163,7 +2163,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues westwards.",
+            "description": "The gravel path continues westwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2202,7 +2202,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -2243,7 +2243,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -2306,13 +2306,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads south and west.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads south and west.  An old tomb is here.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues southwards.",
+            "description": "The gravel path continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2330,7 +2330,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues westwards.",
+            "description": "The gravel path continues westwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2369,7 +2369,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -2410,7 +2410,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -2473,11 +2473,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and east.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads north and east.  An old tomb is here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues northwards.",
+            "description": "The gravel path continues northwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2495,7 +2495,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues eastwards.",
+            "description": "The gravel path continues eastwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2536,7 +2536,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -2577,7 +2577,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,
@@ -2640,13 +2640,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads south and west.  An old tomb is here.",
+      "description": "You are on a gravel path winding its way between dark evergreen trees on\nthe graveyard.  The path leads south and west.  An old tomb is here.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues southwards.",
+            "description": "The gravel path continues southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2664,7 +2664,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The gravel path continues westwards towards a gravel road.",
+            "description": "The gravel path continues westwards towards a gravel road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2703,7 +2703,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.",
+            "description": "It is a large rectangular slab of dark grey stone that has been placed face\nup in the ground.  The name has been erased by the ravages of time.\n",
             "keyword": "tomb stone"
           }
         }
@@ -2744,7 +2744,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.",
+      "description": "You are in a dark burial chamber beneath a large tomb stone.\nThe only exit appears to be up.\n",
       "exit": [
         null,
         null,

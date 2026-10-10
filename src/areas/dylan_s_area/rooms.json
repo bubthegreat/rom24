@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n\nA floating sign says:\n\n\"Scubdu's Area--Tread carefully! Only high levels should attempt\nthis place. Leave messages on the board if you have problems.\"",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n\nA floating sign says:\n\n\"Scubdu's Area--Tread carefully! Only high levels should attempt\nthis place. Leave messages on the board if you have problems.\"\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The way back to solid footing, it seems.",
+            "description": "The way back to solid footing, it seems.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -33,7 +33,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud above you.  If you jump you might make it...",
+            "description": "There is another cloud above you.  If you jump you might make it...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,12 +88,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud east of you.",
+            "description": "There is another cloud east of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -114,7 +114,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud below you.",
+            "description": "There is another cloud below you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -168,11 +168,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can barely make out a cloud to the north.",
+            "description": "You can barely make out a cloud to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -191,7 +191,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cloud somewhere south of you.",
+            "description": "You see a cloud somewhere south of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -209,7 +209,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cloud somewhere west of you.",
+            "description": "You see a cloud somewhere west of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -265,11 +265,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can barely make out a cloud to the north.",
+            "description": "You can barely make out a cloud to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -287,7 +287,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud east of you.",
+            "description": "There is another cloud east of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -345,12 +345,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud east of you.",
+            "description": "There is another cloud east of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -369,7 +369,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You spy a tiny cloud.",
+            "description": "You spy a tiny cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -425,11 +425,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can barely make out a cloud to the north.",
+            "description": "You can barely make out a cloud to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -449,7 +449,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You spy a tiny cloud.",
+            "description": "You spy a tiny cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -505,12 +505,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud east of you.",
+            "description": "There is another cloud east of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -528,7 +528,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cloud somewhere south of you.",
+            "description": "You see a cloud somewhere south of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -548,7 +548,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud below you.",
+            "description": "There is another cloud below you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -602,12 +602,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An ominous storm cloud looms to the east.",
+            "description": "An ominous storm cloud looms to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -626,7 +626,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You spy a tiny cloud.",
+            "description": "You spy a tiny cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -682,14 +682,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You spy a tiny cloud.",
+            "description": "You spy a tiny cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -708,7 +708,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An ominous storm cloud looms below you.",
+            "description": "An ominous storm cloud looms below you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -762,12 +762,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself in a storm.  Lightning flashes and thunder\ncrashes, making you wish you were dry and warm.",
+      "description": "You find yourself in a storm.  Lightning flashes and thunder\ncrashes, making you wish you were dry and warm.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a crag, high and rocky.",
+            "description": "There is a crag, high and rocky.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -786,7 +786,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You spy a tiny cloud.",
+            "description": "You spy a tiny cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -804,7 +804,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud above you.  If you jump you might make it...",
+            "description": "There is another cloud above you.  If you jump you might make it...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -859,7 +859,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a high and rocky cliff.  To the west you see a huge\nominous storm cloud moving this way.  You might want to take cover\nbefore the storm hits.  You think that there is a narrow trail\nleading to the south.",
+      "description": "You are on a high and rocky cliff.  To the west you see a huge\nominous storm cloud moving this way.  You might want to take cover\nbefore the storm hits.  You think that there is a narrow trail\nleading to the south.\n",
       "exit": [
         null,
         null,
@@ -883,7 +883,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An ominous storm cloud looms to the east.",
+            "description": "An ominous storm cloud looms to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -939,7 +939,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow trail leads down towards the mountain and north toward the\ncliff.  It seems to fade in and out as it winds up the hill.\nObviously, it has not been maintained in years.",
+      "description": "A narrow trail leads down towards the mountain and north toward the\ncliff.  It seems to fade in and out as it winds up the hill.\nObviously, it has not been maintained in years.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1019,7 +1019,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a lush valley full of trees and other vegetation and the\nodd carcass or two.  The trail leads south and it leads up.",
+      "description": "You are in a lush valley full of trees and other vegetation and the\nodd carcass or two.  The trail leads south and it leads up.\n",
       "exit": [
         null,
         null,
@@ -1099,7 +1099,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a lush valley full of trees and other vegetation and the\nodd carcass or three.  The trail leads north and it leads down into\na crevasse.",
+      "description": "You are in a lush valley full of trees and other vegetation and the\nodd carcass or three.  The trail leads north and it leads down into\na crevasse.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1125,7 +1125,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The crevice looks a little slippery.",
+            "description": "The crevice looks a little slippery.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1179,7 +1179,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The crevice is deep and a little dim and it is hard to make your\nway around.  A mist makes everything a little damp and slippery.\nBetter take your time climbing through here.",
+      "description": "The crevice is deep and a little dim and it is hard to make your\nway around.  A mist makes everything a little damp and slippery.\nBetter take your time climbing through here.\n",
       "exit": [
         null,
         null,
@@ -1203,7 +1203,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The mist looks thicker in this direction.",
+            "description": "The mist looks thicker in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1276,12 +1276,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The crevice is getting more and more slippery.  You are getting\nincredibly nervous and want to turn back.  To the east is the\ncrevice and trail you were following.  Below, you can just see the\nedge of a cliff through the mist.  There is no trail leading there,\njust a smooth, flat, dew-covered rock that almost resembles a\nslide ...",
+      "description": "The crevice is getting more and more slippery.  You are getting\nincredibly nervous and want to turn back.  To the east is the\ncrevice and trail you were following.  Below, you can just see the\nedge of a cliff through the mist.  There is no trail leading there,\njust a smooth, flat, dew-covered rock that almost resembles a\nslide ...\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The way back to safety.",
+            "description": "The way back to safety.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1302,7 +1302,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Only fools would dare tread here!",
+            "description": "Only fools would dare tread here!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1356,7 +1356,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "From here, you can see forever.  Clouds, birds, the forest.\nMidgaard is far, far to the west.  What a postcard perfect view!",
+      "description": "From here, you can see forever.  Clouds, birds, the forest.\nMidgaard is far, far to the west.  What a postcard perfect view!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1436,7 +1436,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "From here, you can see forever.  Clouds, birds, the forest.\nMidgaard is far, far to the west.  What a postcard perfect view!",
+      "description": "From here, you can see forever.  Clouds, birds, the forest.\nMidgaard is far, far to the west.  What a postcard perfect view!\n",
       "exit": [
         null,
         {
@@ -1516,7 +1516,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The cliff is rocky and difficult to negotiate.  One wrong slip and\nyou could fall and break a leg or impale yourself or something else\nnasty.",
+      "description": "The cliff is rocky and difficult to negotiate.  One wrong slip and\nyou could fall and break a leg or impale yourself or something else\nnasty.\n",
       "exit": [
         null,
         null,
@@ -1541,7 +1541,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Above you is an almost vertical cliff.  It looks dangerous but\nclimbable.",
+            "description": "Above you is an almost vertical cliff.  It looks dangerous but\nclimbable.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1596,12 +1596,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are more than a little nervous climbing on this almost vertical\ncliff face.  You miraculously find places to grab onto and little\nledges to rest on.  You see a small cave here.",
+      "description": "You are more than a little nervous climbing on this almost vertical\ncliff face.  You miraculously find places to grab onto and little\nledges to rest on.  You see a small cave here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A dank, dark, smelly hole.",
+            "description": "A dank, dark, smelly hole.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1621,7 +1621,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A large ledge that looks pretty safe.",
+            "description": "A large ledge that looks pretty safe.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1693,7 +1693,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This hole must have been used as a lair or nest.  There are\nfeathers and bones everywhere and the floor is covered with\nsomething disgusting.",
+      "description": "This hole must have been used as a lair or nest.  There are\nfeathers and bones everywhere and the floor is covered with\nsomething disgusting.\n",
       "exit": [
         null,
         null,
@@ -1756,7 +1756,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a ledge above a steep cliff face.  You can climb down\nif you want, but be careful!  After viewing the scenery, you notice\ntwo small caves here, one north and one west.",
+      "description": "You are on a ledge above a steep cliff face.  You can climb down\nif you want, but be careful!  After viewing the scenery, you notice\ntwo small caves here, one north and one west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1853,12 +1853,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench in here is quite foul.  There are feathers, bones and\nrotting carcasses everywhere.  This place is absolutely gross and\nyou have to strain yourself not to lose your lunch.",
+      "description": "The stench in here is quite foul.  There are feathers, bones and\nrotting carcasses everywhere.  This place is absolutely gross and\nyou have to strain yourself not to lose your lunch.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your only hope to keep your lunch down is to head this way...",
+            "description": "Your only hope to keep your lunch down is to head this way...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1916,13 +1916,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench in here is quite foul.  There are feathers, bones and\nrotting carcasses everywhere.  This place is absolutely gross and\nyou have to strain yourself not to lose your lunch.",
+      "description": "The stench in here is quite foul.  There are feathers, bones and\nrotting carcasses everywhere.  This place is absolutely gross and\nyou have to strain yourself not to lose your lunch.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your only hope to keep your lunch down is to head this way...",
+            "description": "Your only hope to keep your lunch down is to head this way...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1979,12 +1979,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An ominous storm cloud looms to the east.",
+            "description": "An ominous storm cloud looms to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2004,7 +2004,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud above you.  If you jump you might make it...",
+            "description": "There is another cloud above you.  If you jump you might make it...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2059,11 +2059,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A cirrus cloud hums peacefully to itself.",
+            "description": "A cirrus cloud hums peacefully to itself.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2083,7 +2083,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You spy a tiny cloud.",
+            "description": "You spy a tiny cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2101,7 +2101,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud above you.  If you jump you might make it...",
+            "description": "There is another cloud above you.  If you jump you might make it...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2119,7 +2119,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud below you.",
+            "description": "There is another cloud below you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2173,11 +2173,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the north you see an angry cloud lashing out.",
+            "description": "To the north you see an angry cloud lashing out.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2195,7 +2195,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud east of you.",
+            "description": "There is another cloud east of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2215,7 +2215,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud above you.  If you jump you might make it...",
+            "description": "There is another cloud above you.  If you jump you might make it...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2270,13 +2270,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.",
+      "description": "You find yourself standing on a small cloud.  The cloud feels kind\nof spongy beneath your feet.  You find it hard to see anything in\nthe distance as wisps of cloud blow over your face.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cloud somewhere south of you.",
+            "description": "You see a cloud somewhere south of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2296,7 +2296,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is another cloud below you.",
+            "description": "There is another cloud below you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2350,11 +2350,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cloud is peacefully snoozing away, enjoying himself.  There\nis grumpy cloud to the east and a rather shy cloud north of here.",
+      "description": "This cloud is peacefully snoozing away, enjoying himself.  There\nis grumpy cloud to the east and a rather shy cloud north of here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The cloud to the north blushes and tries to hide when you look at\nit.",
+            "description": "The cloud to the north blushes and tries to hide when you look at\nit.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2372,7 +2372,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The cloud to the east mutters and grumbles at you.",
+            "description": "The cloud to the east mutters and grumbles at you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2430,12 +2430,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cloud mutters and grumbles at you.  You have to jump quickly\nto avoid a lightning bolt that passes by your toe.  Your aren't\nsure but you think you hear the cloud snicker.",
+      "description": "This cloud mutters and grumbles at you.  You have to jump quickly\nto avoid a lightning bolt that passes by your toe.  Your aren't\nsure but you think you hear the cloud snicker.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A happy little cloud is humming peacefully to itself.",
+            "description": "A happy little cloud is humming peacefully to itself.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2453,7 +2453,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cloud somewhere south of you.",
+            "description": "You see a cloud somewhere south of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2471,7 +2471,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A sleepy little cloud to the west yawns and rolls over.  You hear\nsnoring.",
+            "description": "A sleepy little cloud to the west yawns and rolls over.  You hear\nsnoring.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2527,11 +2527,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You hear the cloud humming a little song to itself, but you can't\nfigure out the song.",
+      "description": "You hear the cloud humming a little song to itself, but you can't\nfigure out the song.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a pure white cloud north of you.  It is snowing!",
+            "description": "There is a pure white cloud north of you.  It is snowing!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2550,7 +2550,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cloud somewhere south of you.",
+            "description": "You see a cloud somewhere south of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2568,7 +2568,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an angry little cloud muttering and grumbling to itself.",
+            "description": "You see an angry little cloud muttering and grumbling to itself.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2624,11 +2624,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cloud blushes and tries to avoid your glance as you look at\nyour surroundings.  You decide that overall it is a peaceful little\ncloud.",
+      "description": "This cloud blushes and tries to avoid your glance as you look at\nyour surroundings.  You decide that overall it is a peaceful little\ncloud.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The cloud to the north sneezes!",
+            "description": "The cloud to the north sneezes!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2647,7 +2647,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A sleepy little cloud to the south yawns and rolls over.  You hear\nsnoring.",
+            "description": "A sleepy little cloud to the south yawns and rolls over.  You hear\nsnoring.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2665,7 +2665,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An isolated little raincloud.",
+            "description": "An isolated little raincloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2721,7 +2721,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The cloud is wracked with sneezes.  At first you thought you were\nin an earthquake before you realize where you are!",
+      "description": "The cloud is wracked with sneezes.  At first you thought you were\nin an earthquake before you realize where you are!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2743,7 +2743,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "This cloud is, like, totally lost, you know?",
+            "description": "This cloud is, like, totally lost, you know?\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2761,7 +2761,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The cloud to the south blushes and tries to hide when you look at\nit.",
+            "description": "The cloud to the south blushes and tries to hide when you look at\nit.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2779,7 +2779,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cirrus maximus cloud.",
+            "description": "You see a cirrus maximus cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2835,12 +2835,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cloud is too busy daydreaming to watch where its going.  It\ndoesn't even notice you landing on it.  It looks like it couldn't\nfigure its way out of an open box.",
+      "description": "This cloud is too busy daydreaming to watch where its going.  It\ndoesn't even notice you landing on it.  It looks like it couldn't\nfigure its way out of an open box.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a very scientific cloud.",
+            "description": "You see a very scientific cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2859,7 +2859,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The cloud sneezes!  Yuck.",
+            "description": "The cloud sneezes!  Yuck.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2915,13 +2915,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The cloud looks at you through its Lennon like specs and examines\nyou quite scientifically.",
+      "description": "The cloud looks at you through its Lennon like specs and examines\nyou quite scientifically.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a pure white cloud south of you.  It is snowing!",
+            "description": "There is a pure white cloud south of you.  It is snowing!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2939,7 +2939,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "This cloud is, like, totally lost, you know?",
+            "description": "This cloud is, like, totally lost, you know?\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2995,11 +2995,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You shiver as you stand here.  This beautiful, fluffy, pure white\ncloud is snowing.  The snow is pure and sweet as it melts in your\nmouth.  What a nifty cloud to be on.",
+      "description": "You shiver as you stand here.  This beautiful, fluffy, pure white\ncloud is snowing.  The snow is pure and sweet as it melts in your\nmouth.  What a nifty cloud to be on.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a very scientific cloud.",
+            "description": "You see a very scientific cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3018,7 +3018,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A happy, peaceful little cloud humming to itself.",
+            "description": "A happy, peaceful little cloud humming to itself.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3092,12 +3092,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Your mood grows grumpy as you find yourself cold and wet from this\ndismal cloud.  You notice a rock outcropping above you.",
+      "description": "Your mood grows grumpy as you find yourself cold and wet from this\ndismal cloud.  You notice a rock outcropping above you.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a pure white cloud east of you.  It is snowing!",
+            "description": "There is a pure white cloud east of you.  It is snowing!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3172,11 +3172,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This rock outcropping just seems to hang in midair.  To the north\nyou see a house and if you ease yourself down, you can land on a\nrather damp, dismal cloud.  The door to the house is closed.",
+      "description": "This rock outcropping just seems to hang in midair.  To the north\nyou see a house and if you ease yourself down, you can land on a\nrather damp, dismal cloud.  The door to the house is closed.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Eerie looking house.",
+            "description": "Eerie looking house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -3252,7 +3252,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Shadows play tricks on your eyes.  Everytime you think you see\nsomething in a corner and turn to get a better look, nothing is\nthere.  The place is very dark.  Even with a torch, you have\ntrouble making out the room to the east.",
+      "description": "Shadows play tricks on your eyes.  Everytime you think you see\nsomething in a corner and turn to get a better look, nothing is\nthere.  The place is very dark.  Even with a torch, you have\ntrouble making out the room to the east.\n",
       "exit": [
         null,
         {
@@ -3332,7 +3332,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a musty old tower.  The smell of mold and mildew is\nalmost overpowering.  You hear strange creaks and groans ... is it\nthe wind or did someone (something?) make that noise.  To the west\nis the house and there is a stairway leading up into the tower.",
+      "description": "You are in a musty old tower.  The smell of mold and mildew is\nalmost overpowering.  You hear strange creaks and groans ... is it\nthe wind or did someone (something?) make that noise.  To the west\nis the house and there is a stairway leading up into the tower.\n",
       "exit": [
         null,
         null,
@@ -3412,7 +3412,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here you see strange things of arcane value.  There is a cauldron in the\ncorner bubbling madly, belching a foul brew that must have come from hell.\nOn shelves lie jars of strange creatures you have never seen before, or\nhope to again.  A picture of a familiar temple hangs on the east wall.",
+      "description": "Here you see strange things of arcane value.  There is a cauldron in the\ncorner bubbling madly, belching a foul brew that must have come from hell.\nOn shelves lie jars of strange creatures you have never seen before, or\nhope to again.  A picture of a familiar temple hangs on the east wall.\n",
       "exit": [
         null,
         {
@@ -3458,7 +3458,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The picture is in on the east wall.  It is very complex in detail, and you\nalmost see people walking around the temple in the picture.",
+            "description": "The picture is in on the east wall.  It is very complex in detail, and you\nalmost see people walking around the temple in the picture.\n",
             "keyword": "picture"
           }
         }
@@ -3499,7 +3499,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "On second glance, this cloud doesn't seem much like a raincloud.\nA balloon sticks out of the top and you think you hear it humming\nsomething like, 'Tut, tut!  It looks like rain!'",
+      "description": "On second glance, this cloud doesn't seem much like a raincloud.\nA balloon sticks out of the top and you think you hear it humming\nsomething like, 'Tut, tut!  It looks like rain!'\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3521,7 +3521,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A bashful little cloud that tries to avoid your notice.",
+            "description": "A bashful little cloud that tries to avoid your notice.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3579,12 +3579,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cloud looks like it is of the cirrus maximus genre of clouds.",
+      "description": "This cloud looks like it is of the cirrus maximus genre of clouds.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The cloud to the east sneezes!",
+            "description": "The cloud to the east sneezes!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3602,7 +3602,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A suspicious little raincloud with a balloon.",
+            "description": "A suspicious little raincloud with a balloon.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3659,7 +3659,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3739,13 +3739,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a sneezy little cloud.",
+            "description": "You see a sneezy little cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3836,7 +3836,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3916,7 +3916,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         null,
         {
@@ -3996,7 +3996,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         null,
         null,
@@ -4093,7 +4093,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4136,7 +4136,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cumulative nimbus cloud.",
+            "description": "You see a cumulative nimbus cloud.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4190,7 +4190,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4287,7 +4287,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         null,
         null,
@@ -4367,7 +4367,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.",
+      "description": "You are buffeted and knocked about by the almost godlike strength\nof the raging hurricane.  It is hard to see and hear anything.\nYour only thought is to seek refuge from the storm.\n",
       "exit": [
         null,
         {
@@ -4447,7 +4447,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cloud is just outside the hurricane.  It looks like it might\nget sucked in, but you feel safe for the moment.",
+      "description": "This cloud is just outside the hurricane.  It looks like it might\nget sucked in, but you feel safe for the moment.\n",
       "exit": [
         null,
         null,
@@ -4527,7 +4527,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself on the side of a huge granite mountain.  The air\nis quite thin so you know you are at a very high altitude.  There\nis no plant life beyond moss and lichen in this lonely, barren\nplace.",
+      "description": "You find yourself on the side of a huge granite mountain.  The air\nis quite thin so you know you are at a very high altitude.  There\nis no plant life beyond moss and lichen in this lonely, barren\nplace.\n",
       "exit": [
         null,
         {
@@ -4607,7 +4607,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself on the side of a huge granite mountain.  The air\nis quite thin so you know you are at a very high altitude.  There\nis no plant life beyond moss and lichen in this lonely, barren\nplace.",
+      "description": "You find yourself on the side of a huge granite mountain.  The air\nis quite thin so you know you are at a very high altitude.  There\nis no plant life beyond moss and lichen in this lonely, barren\nplace.\n",
       "exit": [
         null,
         {
@@ -4687,7 +4687,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in a nest.  It is huge, at least two spear-lengths\nwide.  You see three eggs in the center.  They are knee high, brown\nand look almost leathery.  Better hope mom isn't around!",
+      "description": "You are standing in a nest.  It is huge, at least two spear-lengths\nwide.  You see three eggs in the center.  They are knee high, brown\nand look almost leathery.  Better hope mom isn't around!\n",
       "exit": [
         null,
         null,
@@ -4750,7 +4750,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cloud looks like it belongs to the phylum of cumulative nimbus clouds.",
+      "description": "This cloud looks like it belongs to the phylum of cumulative nimbus clouds.\n",
       "exit": [
         null,
         null,
@@ -4847,7 +4847,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cloud looks like the perfect place to hide.",
+      "description": "This cloud looks like the perfect place to hide.\n",
       "exit": [
         null,
         {
@@ -4910,7 +4910,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself in yet another cloud.  Will the madness never\nend?  There is a rope ladder leading up.",
+      "description": "You find yourself in yet another cloud.  Will the madness never\nend?  There is a rope ladder leading up.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4990,13 +4990,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There is a gate here.  It is huge, towering over you.  It creaks\nas it sways in the breeze.  To the south you see a huge lawn.\nThere is a rope ladder leading down.",
+      "description": "There is a gate here.  It is huge, towering over you.  It creaks\nas it sways in the breeze.  To the south you see a huge lawn.\nThere is a rope ladder leading down.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a huge lawn.",
+            "description": "You see a huge lawn.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5016,7 +5016,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a rope ladder leading down.",
+            "description": "There is a rope ladder leading down.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5070,7 +5070,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The lawn seems to stretch and stretch to the south and to the west.\nNorth of you is a gate.  The grass is emerald green and luscious,\nobviously well cared for.",
+      "description": "The lawn seems to stretch and stretch to the south and to the west.\nNorth of you is a gate.  The grass is emerald green and luscious,\nobviously well cared for.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5167,7 +5167,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A croquet game has been set up and carelessly left out.  Who ever\nwas playing blue was in the lead before they quit.  Benches have\nbeen set up for spectators and players to enjoy themselves.",
+      "description": "A croquet game has been set up and carelessly left out.  Who ever\nwas playing blue was in the lead before they quit.  Benches have\nbeen set up for spectators and players to enjoy themselves.\n",
       "exit": [
         null,
         {
@@ -5247,7 +5247,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "An enormous golden fountain is here.  You see swans, angels,\ngryphons and a host of other creatures in the fountain.  The\nfountain empties into a huge pool that looks quite inviting.",
+      "description": "An enormous golden fountain is here.  You see swans, angels,\ngryphons and a host of other creatures in the fountain.  The\nfountain empties into a huge pool that looks quite inviting.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5327,7 +5327,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A huge patio overlooks the lawn area.  There are enough tables and\nchairs for a party of 100.  The tables and chairs are ornate and\nexpensive, tasteful and elegant.  Stairs lead up to the main\nhouse.",
+      "description": "A huge patio overlooks the lawn area.  There are enough tables and\nchairs for a party of 100.  The tables and chairs are ornate and\nexpensive, tasteful and elegant.  Stairs lead up to the main\nhouse.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5424,7 +5424,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This stairway is suspended on clouds.  It leads from the house to\nthe front lawn.  The banisters are made of ornate gold and silver\ninlays.",
+      "description": "This stairway is suspended on clouds.  It leads from the house to\nthe front lawn.  The banisters are made of ornate gold and silver\ninlays.\n",
       "exit": [
         null,
         null,
@@ -5504,7 +5504,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the front door of an immense, sprawling mansion made\nof granite and marble.  The door is at least 10 feet high and is\nmade of oak.",
+      "description": "You stand at the front door of an immense, sprawling mansion made\nof granite and marble.  The door is at least 10 feet high and is\nmade of oak.\n",
       "exit": [
         null,
         {
@@ -5527,10 +5527,10 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an ornate oak door.",
+            "description": "You see an ornate oak door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -5618,7 +5618,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just outside the northwest corner of the house.  You try\nto peek in a window, but it is a little too high to see anything.",
+      "description": "You stand just outside the northwest corner of the house.  You try\nto peek in a window, but it is a little too high to see anything.\n",
       "exit": [
         null,
         {
@@ -5698,7 +5698,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just outside the west corner of the house.  You try to\npeek in a window, but it is a little too high to see anything.",
+      "description": "You stand just outside the west corner of the house.  You try to\npeek in a window, but it is a little too high to see anything.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5778,7 +5778,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just outside the southwest corner of the house.  You try\nto peek in a window, but it is a little too high to see anything.",
+      "description": "You stand just outside the southwest corner of the house.  You try\nto peek in a window, but it is a little too high to see anything.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5875,7 +5875,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just outside the south corner of the house.  You try to\npeek in a window, but it is a little too high to see anything.",
+      "description": "You stand just outside the south corner of the house.  You try to\npeek in a window, but it is a little too high to see anything.\n",
       "exit": [
         null,
         {
@@ -5955,7 +5955,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just outside the southeast corner of the house.  You try\nto peek in a window, but it is a little too high to see anything.",
+      "description": "You stand just outside the southeast corner of the house.  You try\nto peek in a window, but it is a little too high to see anything.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6035,7 +6035,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just outside the east corner of the house.  You try to\npeek in a window, but it is a little too high to see anything.",
+      "description": "You stand just outside the east corner of the house.  You try to\npeek in a window, but it is a little too high to see anything.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6115,7 +6115,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just outside the northeast corner of the house.  You try\nto peek in a window, but it is a little too high to see anything.",
+      "description": "You stand just outside the northeast corner of the house.  You try\nto peek in a window, but it is a little too high to see anything.\n",
       "exit": [
         null,
         null,
@@ -6195,7 +6195,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This dirty dusty tunnel must lead somewhere.",
+      "description": "This dirty dusty tunnel must lead somewhere.\n",
       "exit": [
         null,
         {
@@ -6275,7 +6275,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This seems like your average basement.  Old Christmas decorations,\nsuitcases, bicycles litter your way.  You hear the squeaking of\nrats in the corners.",
+      "description": "This seems like your average basement.  Old Christmas decorations,\nsuitcases, bicycles litter your way.  You hear the squeaking of\nrats in the corners.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6355,7 +6355,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the bottom of a long staircase leading up to the main\nhouse.  To the south you can barely make out the accumulated\nclutter gathered throughout the years.",
+      "description": "You stand at the bottom of a long staircase leading up to the main\nhouse.  To the south you can barely make out the accumulated\nclutter gathered throughout the years.\n",
       "exit": [
         null,
         null,
@@ -6435,14 +6435,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "\"Magnificent\" does not even begin to describe the foyer.  Lavishly\ndecorated, yet elegant, it gives an impression of indescribable\nwealth.  Paintings and tapestries line the walls depicting scenes\nfrom throughout history.  Antiques furnitures and oriental rugs are\ntastefully placed in ideal spots.  The door is at least 10 feet\nhigh and is made of oak.",
+      "description": "\"Magnificent\" does not even begin to describe the foyer.  Lavishly\ndecorated, yet elegant, it gives an impression of indescribable\nwealth.  Paintings and tapestries line the walls depicting scenes\nfrom throughout history.  Antiques furnitures and oriental rugs are\ntastefully placed in ideal spots.  The door is at least 10 feet\nhigh and is made of oak.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an ornate oak door.",
+            "description": "You see an ornate oak door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -6549,7 +6549,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long, sprawling hallway connecting the eastern and\nwestern wings of the house.  There are several chairs and sofas in\nthe hallway and some gorgeous, handwoven drapes.",
+      "description": "You are in a long, sprawling hallway connecting the eastern and\nwestern wings of the house.  There are several chairs and sofas in\nthe hallway and some gorgeous, handwoven drapes.\n",
       "exit": [
         null,
         {
@@ -6646,7 +6646,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are overwhelmed by the sheer volumes of books here.  The\nshelves stretch all the way to the ceiling and are on every wall,\neven above the doorway.  There are chairs for sitting and reading\nand a desk for more intense studies.",
+      "description": "You are overwhelmed by the sheer volumes of books here.  The\nshelves stretch all the way to the ceiling and are on every wall,\neven above the doorway.  There are chairs for sitting and reading\nand a desk for more intense studies.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6709,7 +6709,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A small indoor garden so that the residents don't have to go\noutside to enjoy plants and commune with nature.  There are several\ntrees, a small pond and flowers of every kind.",
+      "description": "A small indoor garden so that the residents don't have to go\noutside to enjoy plants and commune with nature.  There are several\ntrees, a small pond and flowers of every kind.\n",
       "exit": [
         null,
         {
@@ -6789,7 +6789,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the bottom part of a tower.  A draft brings a chill to\nyour spine and causes creaks and groans.  Curtains flutter in the\nwind, causing quite a distraction.  When you go to shut the window,\nyou see that the window is closed.  An old, wooden staircase leads\nup into darkness.",
+      "description": "You are in the bottom part of a tower.  A draft brings a chill to\nyour spine and causes creaks and groans.  Curtains flutter in the\nwind, causing quite a distraction.  When you go to shut the window,\nyou see that the window is closed.  An old, wooden staircase leads\nup into darkness.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6869,7 +6869,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tower creaks and groans, almost as if it were muttering to\nitself.  There are windows displaying a full moon, reigning over\nthe night sky.  The room is dark and there is almost a musty odor\nto it.  You are surprised that you can't detect any dust or dirt,\nalthough there are a couple of cobwebs in the corner.",
+      "description": "The tower creaks and groans, almost as if it were muttering to\nitself.  There are windows displaying a full moon, reigning over\nthe night sky.  The room is dark and there is almost a musty odor\nto it.  You are surprised that you can't detect any dust or dirt,\nalthough there are a couple of cobwebs in the corner.\n",
       "exit": [
         null,
         null,
@@ -6932,7 +6932,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long, sprawling hallway connecting the eastern and\nwestern wings of the house.  There are several chairs and sofas in\nthe hallway and some gorgeous, handwoven drapes.",
+      "description": "You are in a long, sprawling hallway connecting the eastern and\nwestern wings of the house.  There are several chairs and sofas in\nthe hallway and some gorgeous, handwoven drapes.\n",
       "exit": [
         null,
         {
@@ -7029,7 +7029,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here was the rehearsal and recital room for the residents of the\nestate.  There is a Steinway piano in the corner and various gilded\ninstruments are on display in a glass cabinet.",
+      "description": "Here was the rehearsal and recital room for the residents of the\nestate.  There is a Steinway piano in the corner and various gilded\ninstruments are on display in a glass cabinet.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7092,7 +7092,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself in a lavish office.  The desk is absolutely huge,\nat least ten feet by five feet and made of ebony and inlaid with\nmother of pearl.  A grandfather clock towers over the room,\nmechanically ticking and tocking the hours away.",
+      "description": "You find yourself in a lavish office.  The desk is absolutely huge,\nat least ten feet by five feet and made of ebony and inlaid with\nmother of pearl.  A grandfather clock towers over the room,\nmechanically ticking and tocking the hours away.\n",
       "exit": [
         null,
         null,
@@ -7172,7 +7172,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the bottom part of a tower.  A draft brings a chill to\nyour spine and causes creaks and groans.  Curtains flutter in the\nwind, causing quite a distraction.  When you go to shut the window,\nyou see that the window is closed.  An old, wooden staircase leads\nup into darkness.",
+      "description": "You are in the bottom part of a tower.  A draft brings a chill to\nyour spine and causes creaks and groans.  Curtains flutter in the\nwind, causing quite a distraction.  When you go to shut the window,\nyou see that the window is closed.  An old, wooden staircase leads\nup into darkness.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7252,7 +7252,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tower creaks and groans, almost as if it were muttering to\nitself.  There are windows displaying a full moon, reigning over\nthe night sky.  The room is dark and there is almost a musty odor\nto it.  You are surprised that you can't detect any dust or dirt,\nalthough there are a couple of cobwebs in the corner.",
+      "description": "The tower creaks and groans, almost as if it were muttering to\nitself.  There are windows displaying a full moon, reigning over\nthe night sky.  The room is dark and there is almost a musty odor\nto it.  You are surprised that you can't detect any dust or dirt,\nalthough there are a couple of cobwebs in the corner.\n",
       "exit": [
         null,
         null,
@@ -7315,7 +7315,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You slide down the moisture covered rock, gaining speed as you\napproach the cliff.  Realizing your foolish error, you madly claw\nat the rock, vainly trying to get a precious hold and save your\nworthless hide.  Next time, heed your conscience.\n\nYou've fallen, and you can't get up!!!",
+      "description": "You slide down the moisture covered rock, gaining speed as you\napproach the cliff.  Realizing your foolish error, you madly claw\nat the rock, vainly trying to get a precious hold and save your\nworthless hide.  Next time, heed your conscience.\n\nYou've fallen, and you can't get up!!!\n",
       "exit": [
         null,
         null,

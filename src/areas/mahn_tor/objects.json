@@ -11,8 +11,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 25,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -23,8 +23,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 25,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -44,7 +44,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "These gloves are plated with metal plates that provide strength and\nprotection.",
+            "description": "These gloves are plated with metal plates that provide strength and \nprotection.\n",
             "keyword": "gloves combat"
           }
         }
@@ -126,7 +126,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 22,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -388,8 +388,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 28,
+            "location": 18,
             "modifier": 3,
             "type": -1,
             "valid": true,
@@ -400,8 +400,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 28,
+            "location": 19,
             "modifier": 3,
             "type": -1,
             "valid": true,
@@ -520,7 +520,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It appears to have pockets inside it.",
+            "description": "It appears to have pockets inside it.\n",
             "keyword": "cloak pitch black"
           }
         }
@@ -603,7 +603,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 30,
             "location": 4,
             "modifier": 1,
             "type": -1,
@@ -725,7 +725,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They look pretty damaging.",
+            "description": "They look pretty damaging.\n",
             "keyword": "spiked gauntlets"
           }
         }
@@ -807,8 +807,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
+            "level": 27,
+            "location": 17,
             "modifier": -2,
             "type": -1,
             "valid": true,
@@ -819,8 +819,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
+            "level": 27,
+            "location": 20,
             "modifier": -2,
             "type": -1,
             "valid": true,
@@ -840,7 +840,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You look into the depths of the shield and shiver at the evil it contains.",
+            "description": "You look into the depths of the shield and shiver at the evil it contains.\n",
             "keyword": "shield shadow"
           }
         }
@@ -927,8 +927,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 27,
+            "location": 18,
             "modifier": 3,
             "type": -1,
             "valid": true,
@@ -939,8 +939,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 27,
+            "location": 19,
             "modifier": 3,
             "type": -1,
             "valid": true,
@@ -960,7 +960,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The runes \"NiGHtBrINgeR\" are scrawled along the blade.",
+            "description": "The runes \"NiGHtBrINgeR\" are scrawled along the blade.\n",
             "keyword": "nightbringer short sword shortsword"
           }
         }
@@ -1048,7 +1048,7 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 3,
+            "location": 4,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1060,7 +1060,7 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 4,
+            "location": 3,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1160,7 +1160,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 32,
             "location": 13,
             "modifier": 25,
             "type": -1,
@@ -1317,7 +1317,7 @@
         }
       },
       "reset_num": 0,
-      "short_descr": "a billowing white cape",
+      "short_descr": "a billowing white cape ",
       "size": 0,
       "timer": 0,
       "valid": false,
@@ -1355,7 +1355,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A pure white shield with a gold cross emblazoned across it.",
+            "description": "A pure white shield with a gold cross emblazoned across it.\n",
             "keyword": "shield huge tower"
           }
         }
@@ -1439,8 +1439,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 28,
+            "location": 18,
             "modifier": 3,
             "type": -1,
             "valid": true,
@@ -1451,8 +1451,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 28,
+            "location": 19,
             "modifier": 3,
             "type": -1,
             "valid": true,
@@ -1472,7 +1472,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The runes \"DAwNbRIngER\" are scrawled along the handle.",
+            "description": "The runes \"DAwNbRIngER\" are scrawled along the handle.\n",
             "keyword": "dawnbringer mace huge"
           }
         }
@@ -1561,7 +1561,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 15,
             "location": 3,
             "modifier": 2,
             "type": -1,
@@ -1582,7 +1582,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They'll make you look smart.",
+            "description": "They'll make you look smart.\n",
             "keyword": "spectacles wire rimmed"
           }
         }
@@ -1665,7 +1665,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 30,
             "location": 12,
             "modifier": 30,
             "type": -1,
@@ -1686,7 +1686,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The ring has entwined bands of gold and silver.",
+            "description": "The ring has entwined bands of gold and silver.\n",
             "keyword": "ring banded"
           }
         }
@@ -1771,7 +1771,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 27,
             "location": 20,
             "modifier": -2,
             "type": -1,
@@ -1792,7 +1792,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Shimmering colors move inside the globe.",
+            "description": "Shimmering colors move inside the globe.\n",
             "keyword": "globe minor"
           }
         }
@@ -1876,9 +1876,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -2,
+            "level": 27,
+            "location": 18,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1888,7 +1888,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 27,
             "location": 19,
             "modifier": 3,
             "type": -1,
@@ -1900,9 +1900,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 3,
+            "level": 27,
+            "location": 20,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1921,7 +1921,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It appears to be simply a gnarled old limb. It feels powerful though.",
+            "description": "It appears to be simply a gnarled old limb. It feels powerful though.\n",
             "keyword": "staff gnarled magius"
           }
         }
@@ -2014,7 +2014,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It appears to be full of tiny pockets.",
+            "description": "It appears to be full of tiny pockets.\n",
             "keyword": "girdle pouches many"
           }
         }
@@ -2181,7 +2181,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 30,
             "location": 13,
             "modifier": 30,
             "type": -1,
@@ -2289,7 +2289,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It appears to be a book of anatomy and medicine.",
+            "description": "It appears to be a book of anatomy and medicine.\n",
             "keyword": "manual arts healing book"
           }
         }
@@ -2371,8 +2371,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 26,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -2383,8 +2383,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 26,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -2481,7 +2481,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 12,
             "modifier": 10,
             "type": -1,
@@ -2579,7 +2579,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 8,
             "location": 17,
             "modifier": -2,
             "type": -1,
@@ -2677,7 +2677,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 5,
             "modifier": 1,
             "type": -1,
@@ -2775,7 +2775,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 30,
             "location": 14,
             "modifier": 30,
             "type": -1,
@@ -2796,7 +2796,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They look comfortable to walk in.",
+            "description": "They look comfortable to walk in.\n",
             "keyword": "boots striding"
           }
         }
@@ -2887,7 +2887,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Smoke rises from it almost like it's made of dry ice.",
+            "description": "Smoke rises from it almost like it's made of dry ice.\n",
             "keyword": "cloak icy white"
           }
         }
@@ -2971,9 +2971,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 20,
+            "level": 28,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2983,9 +2983,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 28,
+            "location": 12,
+            "modifier": 20,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3004,7 +3004,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The runes \"FrIgID\" are inscribed in the icy staff.",
+            "description": "The runes \"FrIgID\" are inscribed in the icy staff.\n",
             "keyword": "staff ice"
           }
         }
@@ -3090,8 +3090,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 7,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -3102,8 +3102,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 7,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -3208,7 +3208,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The horn is capped at both ends with gold. Unreadable runes are scrawled on it.",
+            "description": "The horn is capped at both ends with gold. Unreadable runes are scrawled on it.\n",
             "keyword": "horn life"
           }
         }
@@ -3291,7 +3291,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 30,
             "location": 5,
             "modifier": 3,
             "type": -1,
@@ -3409,7 +3409,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The stone pulses with your own heart beat.",
+            "description": "The stone pulses with your own heart beat.\n",
             "keyword": "stone blood red"
           }
         }
@@ -3495,8 +3495,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 27,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -3507,8 +3507,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 27,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -3614,7 +3614,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks pretty big on the inside.",
+            "description": "It looks pretty big on the inside.\n",
             "keyword": "pack leather small"
           }
         }
@@ -3873,7 +3873,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They look sneaky.",
+            "description": "They look sneaky.\n",
             "keyword": "pants black leather"
           }
         }
@@ -3956,8 +3956,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 26,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -3968,8 +3968,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 26,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -3989,7 +3989,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks just perfect for backstabbing.",
+            "description": "It looks just perfect for backstabbing.\n",
             "keyword": "sword wicked short shortsword"
           }
         }
@@ -4072,7 +4072,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 31,
             "location": 20,
             "modifier": -2,
             "type": -1,
@@ -4093,7 +4093,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Shimmering colors move inside the globe.",
+            "description": "Shimmering colors move inside the globe.\n",
             "keyword": "globe major"
           }
         }
@@ -4178,8 +4178,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 5,
+            "level": 30,
+            "location": 1,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -4190,8 +4190,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
+            "level": 30,
+            "location": 5,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -4287,7 +4287,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 35,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -4383,9 +4383,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 13,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4395,9 +4395,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 13,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4576,8 +4576,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 31,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -4588,8 +4588,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 31,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -4609,7 +4609,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The runes \"DeAtH\" are scrawled along the blade.",
+            "description": "The runes \"DeAtH\" are scrawled along the blade.\n",
             "keyword": "axe great"
           }
         }
@@ -4693,7 +4693,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 27,
             "location": 20,
             "modifier": -2,
             "type": -1,
@@ -4714,7 +4714,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You can almost see through it.",
+            "description": "You can almost see through it.\n",
             "keyword": "plate ethereal suit"
           }
         }
@@ -4807,7 +4807,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You can almost see through it.",
+            "description": "You can almost see through it.\n",
             "keyword": "helm ethereal"
           }
         }
@@ -4892,8 +4892,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 25,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -4904,8 +4904,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 25,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -4925,7 +4925,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You can almost see through it.",
+            "description": "You can almost see through it.\n",
             "keyword": "blade ethereal"
           }
         }
@@ -5831,7 +5831,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The key looks like it was made for royalty.",
+            "description": "The key looks like it was made for royalty.\n",
             "keyword": "key runed"
           }
         }
@@ -5911,7 +5911,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 7,
             "location": 14,
             "modifier": 10,
             "type": -1,
@@ -6100,7 +6100,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The sword looks like it would be grasped so that the blade extended along the\nforearm of the wielder.",
+            "description": "The sword looks like it would be grasped so that the blade extended along the\nforearm of the wielder.\n",
             "keyword": "sword kopesh"
           }
         }
@@ -6597,8 +6597,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 18,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -6609,8 +6609,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 18,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -6957,8 +6957,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 22,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -6969,8 +6969,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 22,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -7317,8 +7317,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 22,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -7329,8 +7329,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 22,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -7677,8 +7677,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 29,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -7689,8 +7689,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 29,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -7710,7 +7710,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks damaging.",
+            "description": "It looks damaging.\n",
             "keyword": "star morning morningstar"
           }
         }
@@ -7801,7 +7801,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A band held in the hand that has spikes on the front side.",
+            "description": "A band held in the hand that has spikes on the front side.\n",
             "keyword": "spiked brass knuckles"
           }
         }
@@ -7891,7 +7891,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has several keys of different colors on it.",
+            "description": "It has several keys of different colors on it.\n",
             "keyword": "ring key multi colored multi-colored"
           }
         }
@@ -8560,8 +8560,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 23,
+            "location": 1,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -8572,8 +8572,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
+            "level": 23,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -8593,7 +8593,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They look very \"handy\".",
+            "description": "They look very \"handy\".\n",
             "keyword": "gauntlets ogre power"
           }
         }

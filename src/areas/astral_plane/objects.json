@@ -11,9 +11,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 6,
+            "level": 38,
+            "location": 2,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -23,7 +23,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 38,
             "location": 18,
             "modifier": -2,
             "type": -1,
@@ -35,9 +35,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
+            "level": 38,
+            "location": 19,
+            "modifier": 6,
             "type": -1,
             "valid": true,
             "where": 1
@@ -56,7 +56,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This massive hammer is incredibly hard, heavy, and utterly grey and featureless.",
+            "description": "This massive hammer is incredibly hard, heavy, and utterly grey and featureless.\n",
             "keyword": "hammer sledge grey"
           }
         }
@@ -149,7 +149,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scroll is written on soft violet parchment that has a pleasing smell to it.",
+            "description": "The scroll is written on soft violet parchment that has a pleasing smell to it.\n",
             "keyword": "scroll violet"
           }
         }
@@ -238,7 +238,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The tablet is an unreflective black rectangular piece of stone, with strange\nwritings etched deep into its surface.",
+            "description": "The tablet is an unreflective black rectangular piece of stone, with strange\nwritings etched deep into its surface.\n",
             "keyword": "tablet scroll black"
           }
         }
@@ -327,7 +327,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scroll has writings on it that you cannot comprehend.",
+            "description": "The scroll has writings on it that you cannot comprehend.\n",
             "keyword": "scroll githyanki"
           }
         }
@@ -407,8 +407,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
+            "level": 11,
+            "location": 3,
             "modifier": -1,
             "type": -1,
             "valid": true,
@@ -419,8 +419,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 3,
+            "level": 11,
+            "location": 4,
             "modifier": -1,
             "type": -1,
             "valid": true,
@@ -440,7 +440,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The amulet is a small circular object made from some bizarre metallic alloy.\nIt is inscribed with various symbols and raised images of snakes, tortured\nvictims, and other things too horrible to describe.\n\nStenciled in the center is an unpronounceable name which it would behoove you\nnot to utter aloud.",
+            "description": "The amulet is a small circular object made from some bizarre metallic alloy.\nIt is inscribed with various symbols and raised images of snakes, tortured\nvictims, and other things too horrible to describe.\n\nStenciled in the center is an unpronounceable name which it would behoove you\nnot to utter aloud.\n",
             "keyword": "amulet demon"
           }
         }
@@ -525,7 +525,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 14,
             "location": 13,
             "modifier": -10,
             "type": -1,
@@ -546,7 +546,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The talisman is a red circular stone object hanging from a metallic chain.  It\nseems to pulse with a life of its own, and you feel uncomfortable being anywhere\nnear it.\n\nEngraved in the center is one word.  Merely reading the word induces fright.",
+            "description": "The talisman is a red circular stone object hanging from a metallic chain.  It\nseems to pulse with a life of its own, and you feel uncomfortable being anywhere\nnear it.\n\nEngraved in the center is one word.  Merely reading the word induces fright.\n",
             "keyword": "talisman devilish"
           }
         }
@@ -631,8 +631,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 6,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -643,8 +643,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 6,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -664,7 +664,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The knife is forged from a strange silvery metal the likes of which you have\nnever seen in your own world.  It is incredibly sharp and hard, yet feels almost\nfluid to the touch.",
+            "description": "The knife is forged from a strange silvery metal the likes of which you have\nnever seen in your own world.  It is incredibly sharp and hard, yet feels almost\nfluid to the touch.\n",
             "keyword": "knife silvery"
           }
         }
@@ -746,9 +746,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 13,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -758,9 +758,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 13,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -779,7 +779,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The dagger is forged from a strange silvery metal the likes of which you have\nnever seen in your own world.  It is incredibly sharp and hard, yet feels almost\nfluid to the touch.",
+            "description": "The dagger is forged from a strange silvery metal the likes of which you have\nnever seen in your own world.  It is incredibly sharp and hard, yet feels almost\nfluid to the touch.\n",
             "keyword": "dagger silvery"
           }
         }
@@ -861,9 +861,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 3,
+            "level": 16,
+            "location": 2,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -873,7 +873,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 16,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -885,9 +885,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 1,
+            "level": 16,
+            "location": 19,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -906,7 +906,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The sword is forged from a strange silvery metal.  It barely measures an inch\nacross at its widest point, yet it is totally inflexible and razor-sharp.  It\ncould probably cut through stone.",
+            "description": "The sword is forged from a strange silvery metal.  It barely measures an inch\nacross at its widest point, yet it is totally inflexible and razor-sharp.  It\ncould probably cut through stone.\n",
             "keyword": "sword thin"
           }
         }
@@ -988,9 +988,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 24,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1000,9 +1000,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 24,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1021,7 +1021,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The sword is forged from a strange silvery metal.  It barely measures two inches\nacross at its widest point, yet it is totally inflexible and razor sharp.  It\ncould probably cut through stone.",
+            "description": "The sword is forged from a strange silvery metal.  It barely measures two inches\nacross at its widest point, yet it is totally inflexible and razor sharp.  It\ncould probably cut through stone.\n",
             "keyword": "sword thin two two-handed"
           }
         }
@@ -1105,8 +1105,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 19,
+            "location": 2,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -1117,8 +1117,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
+            "level": 19,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -1138,7 +1138,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The sword is forged from a strange silvery metal the likes of which you have\nnever seen in your own world.  It is incredibly sharp and hard, yet feels almost\nfluid to the touch.",
+            "description": "The sword is forged from a strange silvery metal the likes of which you have\nnever seen in your own world.  It is incredibly sharp and hard, yet feels almost\nfluid to the touch.\n",
             "keyword": "sword silvery"
           }
         }
@@ -1223,7 +1223,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 29,
             "location": 18,
             "modifier": 3,
             "type": -1,
@@ -1244,7 +1244,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This hideous weapon has claimed many lives.  You can tell from the bloodstains\ndried into the iron and from the residue of flesh that hangs from the many\nbarbs on it.",
+            "description": "This hideous weapon has claimed many lives.  You can tell from the bloodstains\ndried into the iron and from the residue of flesh that hangs from the many\nbarbs on it.\n",
             "keyword": "flail barbed iron"
           }
         }
@@ -1328,9 +1328,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 4,
+            "level": 31,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1340,19 +1340,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
+            "level": 31,
             "location": 3,
             "modifier": -1,
             "type": -1,
@@ -1364,9 +1352,21 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 31,
+            "location": 4,
+            "modifier": -1,
+            "type": -1,
+            "valid": true,
+            "where": 1
+          }
+        },
+        {
+          "__class__/rom24.handler_game.AFFECT_DATA": {
+            "bitvector": 0,
+            "duration": -1,
+            "level": 31,
+            "location": 18,
+            "modifier": 4,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1385,7 +1385,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The blade of this sword is a featureless gray.  As you touch it you feel an\nevil presence reaching out to consume your soul.\n\nMaybe picking it up wasn't such a good idea.",
+            "description": "The blade of this sword is a featureless gray.  As you touch it you feel an\nevil presence reaching out to consume your soul.\n\nMaybe picking it up wasn't such a good idea.\n",
             "keyword": "sword gith"
           }
         }
@@ -1474,7 +1474,7 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 20,
+            "location": 17,
             "modifier": -2,
             "type": -1,
             "valid": true,
@@ -1486,7 +1486,7 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 17,
+            "location": 20,
             "modifier": -2,
             "type": -1,
             "valid": true,
@@ -1506,7 +1506,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This stone burns with an flame that emits great heat, yet it can be held with\nease.  The flame creates a light that allows you to see for miles.",
+            "description": "This stone burns with an flame that emits great heat, yet it can be held with\nease.  The flame creates a light that allows you to see for miles.\n",
             "keyword": "stone flame"
           }
         }
@@ -1566,7 +1566,7 @@
       "value": [
         0,
         0,
-        0,
+        -1,
         0,
         0
       ],
@@ -1597,7 +1597,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see the residue of the astral plane.",
+            "description": "You see the residue of the astral plane.\n",
             "keyword": "powder astral"
           }
         }
@@ -1685,7 +1685,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This splint mail has been expertly and ornately fashioned from the highest\nquality of steels.",
+            "description": "This splint mail has been expertly and ornately fashioned from the highest\nquality of steels.\n",
             "keyword": "vest splint"
           }
         }
@@ -1775,7 +1775,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This splint mail has been expertly and ornately fashioned from the highest\nquality of steels.",
+            "description": "This splint mail has been expertly and ornately fashioned from the highest\nquality of steels.\n",
             "keyword": "skirt splint"
           }
         }
@@ -1865,7 +1865,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This splint mail has been expertly and ornately fashioned from the highest\nquality of steels.",
+            "description": "This splint mail has been expertly and ornately fashioned from the highest\nquality of steels.\n",
             "keyword": "sleeves splint"
           }
         }
@@ -1948,7 +1948,7 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 19,
+            "location": 1,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1972,7 +1972,7 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 1,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1992,7 +1992,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "These gauntlets have been expertly and ornately fashioned from the highest\nquality of steels.",
+            "description": "These gauntlets have been expertly and ornately fashioned from the highest\nquality of steels.\n",
             "keyword": "gauntlets ornate"
           }
         }
@@ -2074,9 +2074,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -2,
+            "level": 31,
+            "location": 17,
+            "modifier": -6,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2086,9 +2086,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -6,
+            "level": 31,
+            "location": 20,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2107,7 +2107,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The ancient vest is barely intact.  All of the leather has cracked and dried\nto a husk.  It is covered with stains, burns, scorch marks, and blood.",
+            "description": "The ancient vest is barely intact.  All of the leather has cracked and dried\nto a husk.  It is covered with stains, burns, scorch marks, and blood.\n",
             "keyword": "vest cracked leather"
           }
         }
@@ -2197,7 +2197,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The violet fluid inside shifts and swirls.",
+            "description": "The violet fluid inside shifts and swirls.\n",
             "keyword": "potion violet"
           }
         }
@@ -2285,7 +2285,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The murky liquid inside this vial looks a lot like sewer water.",
+            "description": "The murky liquid inside this vial looks a lot like sewer water.\n",
             "keyword": "potion vial murky"
           }
         }
@@ -2373,7 +2373,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The octagonal vial contains a silvery-colored liquid that shimmers in the light.",
+            "description": "The octagonal vial contains a silvery-colored liquid that shimmers in the light.\n",
             "keyword": "potion silvery"
           }
         }
@@ -2461,7 +2461,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This mint is made from the finest of chocolates, surrounding a cool peppermint\ninterior that must be savored, not swallowed.",
+            "description": "This mint is made from the finest of chocolates, surrounding a cool peppermint\ninterior that must be savored, not swallowed.\n",
             "keyword": "mint chocolate"
           }
         }
@@ -2549,7 +2549,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The pentagram is a small circular hoop that surrounds a five-pointed star.\nInscribed on its exterior loop are markings in an alien tongue.",
+            "description": "The pentagram is a small circular hoop that surrounds a five-pointed star.\nInscribed on its exterior loop are markings in an alien tongue.\n",
             "keyword": "pentagram"
           }
         }
@@ -2640,7 +2640,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You think you see glints of metal through the holes...",
+            "description": "You think you see glints of metal through the holes...\n",
             "keyword": "pouch rotting"
           }
         }

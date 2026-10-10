@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A cute little blue smurf with a white hat and white boots.  You have a sudden\nurge to crush him.",
+      "description": "A cute little blue smurf with a white hat and white boots.  You have a sudden\nurge to crush him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A smurf is singing and walking along.",
+      "long_descr": "A smurf is singing and walking along.\n",
       "mana": 100,
       "mana_dice": [
         0,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327811,
+          "bits": 262275,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A small smurf is quietly picking berries.  He seems to hardly notice you.",
+      "description": "A small smurf is quietly picking berries.  He seems to hardly notice you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A smurf is here, picking berries.",
+      "long_descr": "A smurf is here, picking berries.\n",
       "mana": 100,
       "mana_dice": [
         0,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Brainy Smurf has on his usual glasses.  Brainy Smurf isn't liked much by the\nother smurfs.  They fear his knowledge.  Knowledge is power!",
+      "description": "Brainy Smurf has on his usual glasses.  Brainy Smurf isn't liked much by the\nother smurfs.  They fear his knowledge.  Knowledge is power!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "Brainy Smurf is here, mumbling something to himself.",
+      "long_descr": "Brainy Smurf is here, mumbling something to himself.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Handy is always building something.  He never takes a break.  Why don't you\ngive him a break, like all of his bones.",
+      "description": "Handy is always building something.  He never takes a break.  Why don't you\ngive him a break, like all of his bones.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "Handy Smurf is building something here.",
+      "long_descr": "Handy Smurf is building something here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Sleepy never gets enough sleep.  You would think he goes to college.  I wonder\nif he has ever stayed up a whole night without sleeping.",
+      "description": "Sleepy never gets enough sleep.  You would think he goes to college.  I wonder\nif he has ever stayed up a whole night without sleeping.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "Sleepy Smurf is sleep walking here.",
+      "long_descr": "Sleepy Smurf is sleep walking here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Hefty is a total health nut.  He lifts weights, eats right, and exercises all\nthe time.  Won't do him much good when he's DEAD.",
+      "description": "Hefty is a total health nut.  He lifts weights, eats right, and exercises all\nthe time.  Won't do him much good when he's DEAD.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "Hefty Smurf is lifting weights here.",
+      "long_descr": "Hefty Smurf is lifting weights here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Grumpy has never been happy in his whole life.  So why don't you just end it?",
+      "description": "Grumpy has never been happy in his whole life.  So why don't you just end it?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "Grumpy Smurf is here, swearing.",
+      "long_descr": "Grumpy Smurf is here, swearing.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Jokey loves to give people presents.  Too bad the present explodes when opened.\nOh well, to each his own.",
+      "description": "Jokey loves to give people presents.  Too bad the present explodes when opened.\nOh well, to each his own.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "Jokey Smurf is here, holding a present.",
+      "long_descr": "Jokey Smurf is here, holding a present.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Smurfette is the cutest little smurf you've ever seen.  If only she were your\nsize.  I wonder how much she charges the other smurfs.",
+      "description": "Smurfette is the cutest little smurf you've ever seen.  If only she were your\nsize.  I wonder how much she charges the other smurfs.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "Smurfette is here, looking beautiful.",
+      "long_descr": "Smurfette is here, looking beautiful.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196801,
+          "bits": 131265,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 100,
       "area": "Smurfville",
       "armor": [
-        2,
-        2,
-        2,
-        6
+        20,
+        20,
+        20,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Yep, its Papa Smurf all right.  Red hat and boots and the funny little white\nbeard.  Papa Smurf treats his fellow smurfs with dignity and respect.  That\nis why Papa Smurf is so popular among the ladies.",
+      "description": "Yep, its Papa Smurf all right.  Red hat and boots and the funny little white\nbeard.  Papa Smurf treats his fellow smurfs with dignity and respect.  That\nis why Papa Smurf is so popular among the ladies.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "Papa Smurf is practicing magic here.",
+      "long_descr": "Papa Smurf is practicing magic here.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -2670,10 +2670,10 @@
       "alignment": -100,
       "area": "Smurfville",
       "armor": [
-        1,
-        1,
-        1,
-        7
+        10,
+        10,
+        10,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Gargamel has never done anything right in his life.  He has caught smurfs\nbefore but always lets them escape.  He brings true meaning to the word moron.",
+      "description": "Gargamel has never done anything right in his life.  He has caught smurfs\nbefore but always lets them escape.  He brings true meaning to the word moron.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "Gargamel is here, cursing out the smurfs.",
+      "long_descr": "Gargamel is here, cursing out the smurfs.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65667,
+          "bits": 131,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -100,
       "area": "Smurfville",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Gargamel's worthless cat.  He is just about as dumb as Gargamel.  He should\njust grab a smurf in his teeth and chew away.",
+      "description": "Gargamel's worthless cat.  He is just about as dumb as Gargamel.  He should\njust grab a smurf in his teeth and chew away.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "Azreal is here, licking himself.",
+      "long_descr": "Azreal is here, licking himself.\n",
       "mana": 100,
       "mana_dice": [
         4,

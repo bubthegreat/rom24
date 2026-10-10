@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are travelling through woods that are as dark as night. The trees above\nblock all light and wind. The air is stagnant and smells of death and decay.\nThe lack of sounds and other signs of life make your skin crawl and you feel\nvery much like turning back and heading for safer areas. The path leads north\ninto more open lands while it also leads south into the darkness of the forest.\nA small sign is posted here.",
+      "description": "You are travelling through woods that are as dark as night. The trees above\nblock all light and wind. The air is stagnant and smells of death and decay.\nThe lack of sounds and other signs of life make your skin crawl and you feel\nvery much like turning back and heading for safer areas. The path leads north\ninto more open lands while it also leads south into the darkness of the forest.\nA small sign is posted here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -54,7 +54,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "[]================================[]\n     |      BEWARE!      | Hope you   |\n     |   Travellers are  | enjoy it!  |\n     |  advised to stay  | <------->  |\n     |   in groups for   |  Skurge    |\n     |      safety.      | Ragnarok   |\n    []================================[]",
+            "description": "[]================================[]\n     |      BEWARE!      | Hope you   |\n     |   Travellers are  | enjoy it!  |\n     |  advised to stay  | <------->  |\n     |   in groups for   |  Skurge    |\n     |      safety.      | Ragnarok   |\n    []================================[]\n",
             "keyword": "sign"
           }
         }
@@ -95,7 +95,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wearily travel through the darkness of the forest. Huge skeletal trees\nline the edges of the path and tower above you. Errant rays of light spear\ndown through the gaps in the canopy above and provide small spots of light\nthat seem to attract what little foliage can grow on the dark forest floor.\nThe path winds north and south into darkness.",
+      "description": "You wearily travel through the darkness of the forest. Huge skeletal trees\nline the edges of the path and tower above you. Errant rays of light spear\ndown through the gaps in the canopy above and provide small spots of light\nthat seem to attract what little foliage can grow on the dark forest floor.\nThe path winds north and south into darkness.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -175,7 +175,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The forest path splits here in three directions. Small paths lead to the east,\nnorth, and south. The trees above leave a gap which allows light to fill the\nintersection. It is almost as though you are in a circle of light that\nprovides sanctuary in this land of darkness.\nSomething has been scrawled in the dirt in blood here.",
+      "description": "The forest path splits here in three directions. Small paths lead to the east,\nnorth, and south. The trees above leave a gap which allows light to fill the\nintersection. It is almost as though you are in a circle of light that\nprovides sanctuary in this land of darkness.\nSomething has been scrawled in the dirt in blood here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -238,7 +238,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "BeWAre tHe SwAmP oGreS......",
+            "description": "BeWAre tHe SwAmP oGreS......\n",
             "keyword": "blood dirt scrawl"
           }
         }
@@ -279,7 +279,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the edge of a dark forest. A path leads north into the forest and\nits deadly darkness and silence. Looking west, you see a path that leads up\ninto a foothills region. Standing here on the boundary between light and\ndarkness, you feel very vulnerable and alone.",
+      "description": "You stand at the edge of a dark forest. A path leads north into the forest and\nits deadly darkness and silence. Looking west, you see a path that leads up\ninto a foothills region. Standing here on the boundary between light and\ndarkness, you feel very vulnerable and alone.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -359,7 +359,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a small path leading through a dark forest. No sounds can be\nheard and little light penetrates the canopy of trees above you. The air here\nsmells musty and you long for a fresh breath. You see an intersection of paths\nto the west. The path you are on leads south into the darkening woods.",
+      "description": "You walk along a small path leading through a dark forest. No sounds can be\nheard and little light penetrates the canopy of trees above you. The air here\nsmells musty and you long for a fresh breath. You see an intersection of paths\nto the west. The path you are on leads south into the darkening woods.\n",
       "exit": [
         null,
         null,
@@ -439,7 +439,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You continue on through darkness and gloom. The path below you has become a\nwet quagmire. It is difficult to walk, and you make squishing sounds as you\nmove on. Looking east, you see a swampy path. The main path leads north and\nsouth into darkness.",
+      "description": "You continue on through darkness and gloom. The path below you has become a\nwet quagmire. It is difficult to walk, and you make squishing sounds as you\nmove on. Looking east, you see a swampy path. The main path leads north and\nsouth into darkness.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -536,7 +536,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The forest path turns here towards the north and west. To the north, you see\nthat the ground has become dank and swampy, while the western path appears\nto be entering a hilly area. You hear sounds of swamp creatures to the north\neast.",
+      "description": "The forest path turns here towards the north and west. To the north, you see\nthat the ground has become dank and swampy, while the western path appears\nto be entering a hilly area. You hear sounds of swamp creatures to the north\neast.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -616,7 +616,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small intersection. Paths lead east, west, and south. You are struck\nby the carnage here when you enter the clearing. There appears to have been a\ngreat battle here. Blood is everywhere and the ground is all torn up. Pieces\nof beaten armour and broken blades lie all around. Examining the tracks here\nlead you to believe that the dead and wounded were dragged off in two\ndirections, south and east.",
+      "description": "This is a small intersection. Paths lead east, west, and south. You are struck\nby the carnage here when you enter the clearing. There appears to have been a\ngreat battle here. Blood is everywhere and the ground is all torn up. Pieces\nof beaten armour and broken blades lie all around. Examining the tracks here\nlead you to believe that the dead and wounded were dragged off in two \ndirections, south and east.\n",
       "exit": [
         null,
         {
@@ -713,7 +713,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The path here winds among the low rocky hills. The long trek up and down the\nhills begins to tire you greatly. Looking east, you see a small clearing. More\nhills are to the north of here.",
+      "description": "The path here winds among the low rocky hills. The long trek up and down the\nhills begins to tire you greatly. Looking east, you see a small clearing. More\nhills are to the north of here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -793,7 +793,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The path here is very rocky and treacherous. The travelling is rough and you\nslip and fall often. Looking south, you see that the path continues into the\nhills. Smoother ground is to the east, but the path seems to lead into a dark\nforest in that direction.",
+      "description": "The path here is very rocky and treacherous. The travelling is rough and you\nslip and fall often. Looking south, you see that the path continues into the\nhills. Smoother ground is to the east, but the path seems to lead into a dark\nforest in that direction.\n",
       "exit": [
         null,
         {
@@ -873,7 +873,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are climbing on a rocky hillside. As you scramble about, loose rocks and\nsmall boulders bounce and fall down below you. Looking to the east and west,\nyou see more stable ground. The hillside itself goes on higher to the south\nand it drops away to the north.",
+      "description": "You are climbing on a rocky hillside. As you scramble about, loose rocks and\nsmall boulders bounce and fall down below you. Looking to the east and west,\nyou see more stable ground. The hillside itself goes on higher to the south\nand it drops away to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -987,7 +987,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in foothills that are sparsely covered by scraggly bushes and weather\nbeaten trees. There are little signs of life here. Only bare rock and dry dirt\ncan be seen. Looking east, you see a small pass that will allow you to leave\nthe foothills. The foothills themselves extend to the south.",
+      "description": "You are in foothills that are sparsely covered by scraggly bushes and weather\nbeaten trees. There are little signs of life here. Only bare rock and dry dirt\ncan be seen. Looking east, you see a small pass that will allow you to leave\nthe foothills. The foothills themselves extend to the south.\n",
       "exit": [
         null,
         {
@@ -1067,7 +1067,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing at the edge of a steep set of foothills. Looking down, you\nsee what appears to be a marshy, dark forest. It reeks of death and decay.\nEven here, you catch its scent on the winds. From here, you can travel south\ndeeper into the foothills or to the west where a small pass will allow you to\nclimb down.",
+      "description": "You are standing at the edge of a steep set of foothills. Looking down, you\nsee what appears to be a marshy, dark forest. It reeks of death and decay.\nEven here, you catch its scent on the winds. From here, you can travel south\ndeeper into the foothills or to the west where a small pass will allow you to\nclimb down.\n",
       "exit": [
         null,
         null,
@@ -1147,7 +1147,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a barren set of foothills. Looking around, all you see are dead\nplants and boulders. From the south, you get a whiff of salty air. Barren paths\nlead east, north, and south into more barren hills.",
+      "description": "You are in a barren set of foothills. Looking around, all you see are dead\nplants and boulders. From the south, you get a whiff of salty air. Barren paths\nlead east, north, and south into more barren hills.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1244,7 +1244,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You enter a large ring of boulders. Sheltered by this wall of stones, a small\ncluster of plants have sprung up. In the center of this group of trees and\nbushes is a huge gnarled tree. It appears to have been twisted and torn by\nthe forces of nature. It sways and moans as a strong wind from the south tears\nthrough its old feeble branches. The hills themselves lead in all directions.",
+      "description": "You enter a large ring of boulders. Sheltered by this wall of stones, a small\ncluster of plants have sprung up. In the center of this group of trees and\nbushes is a huge gnarled tree. It appears to have been twisted and torn by\nthe forces of nature. It sways and moans as a strong wind from the south tears\nthrough its old feeble branches. The hills themselves lead in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1358,7 +1358,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand directly before a huge dark cave. The rocks and boulders outside the\ncave are covered with blood stains and all types of broken and shattered bones\nlie around. An unbearable stench comes from within the cave itself. The dark\ncave entrance looms to the east. The hills themselves lead towards the\nnorth, south, and west.",
+      "description": "You stand directly before a huge dark cave. The rocks and boulders outside the\ncave are covered with blood stains and all types of broken and shattered bones\nlie around. An unbearable stench comes from within the cave itself. The dark\ncave entrance looms to the east. The hills themselves lead towards the\nnorth, south, and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1472,7 +1472,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench is overwhelming. You can hardly breathe as you enter the cave.\nLooking around, you realize that some bizarre and horrible creature uses this\ncave as a home. Skeletal remains lie all over. Several half-eaten corpses are\nrotting away slowly in the gloomy darkness. In the back of the cave, you see a\nlarge pile of rotting cloth, fur, and plant matter. Light and safety is\ntowards the west.",
+      "description": "The stench is overwhelming. You can hardly breathe as you enter the cave.\nLooking around, you realize that some bizarre and horrible creature uses this\ncave as a home. Skeletal remains lie all over. Several half-eaten corpses are\nrotting away slowly in the gloomy darkness. In the back of the cave, you see a\nlarge pile of rotting cloth, fur, and plant matter. Light and safety is\ntowards the west.\n",
       "exit": [
         null,
         null,
@@ -1501,7 +1501,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It appears to be some sort of nest......",
+            "description": "It appears to be some sort of nest......\n",
             "keyword": "pile"
           }
         }
@@ -1542,7 +1542,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Standing at the edge of the foothills, you are able to look down upon a rocky\nshoreline. It appears as though a vast ocean is to the south. Sea birds have\nmade their nests here in the rocks and you are heartened by the presence of\nlife here. It is possible to climb down to the shore here. The hills\nthemselves are to the north. The edge of the hills leads to the east along the\nshoreline.",
+      "description": "Standing at the edge of the foothills, you are able to look down upon a rocky\nshoreline. It appears as though a vast ocean is to the south. Sea birds have\nmade their nests here in the rocks and you are heartened by the presence of\nlife here. It is possible to climb down to the shore here. The hills\nthemselves are to the north. The edge of the hills leads to the east along the\nshoreline.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1639,7 +1639,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on a barren section of hills that overlook a rocky shoreline. The\nstiff ocean wind has blown the rocks smooth here and you have to lean forward\na bit to keep your balance. The salty sea air fills your nostrils and you\nnotice signs of life in the rocky crags here. You can climb down towards the\nshore or head north into the hills themselves. The rocky summit you are\nstanding leads east and west along the shoreline.",
+      "description": "You stand on a barren section of hills that overlook a rocky shoreline. The\nstiff ocean wind has blown the rocks smooth here and you have to lean forward\na bit to keep your balance. The salty sea air fills your nostrils and you\nnotice signs of life in the rocky crags here. You can climb down towards the\nshore or head north into the hills themselves. The rocky summit you are\nstanding leads east and west along the shoreline.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1753,7 +1753,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on a rocky summit overlooking a rough shoreline below. The sea wind\nblows hard across the rocks here and they have been worn smooth with time.\nLooking around, you notice that you can safely climb down towards the shore.\nThe hills themselves stretch towards the north. The rough summit you stand\nupon leads west along the shoreline.",
+      "description": "You stand on a rocky summit overlooking a rough shoreline below. The sea wind\nblows hard across the rocks here and they have been worn smooth with time.\nLooking around, you notice that you can safely climb down towards the shore.\nThe hills themselves stretch towards the north. The rough summit you stand\nupon leads west along the shoreline.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1850,7 +1850,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the base of the rocky hills. Stretching to the south and east, you\nsee a rocky shore. To the southeast, you see a small altar of some sorts that\nglows with an eerie blue light. It is possible to climb up into the hills here.",
+      "description": "You are at the base of the rocky hills. Stretching to the south and east, you\nsee a rocky shore. To the southeast, you see a small altar of some sorts that\nglows with an eerie blue light. It is possible to climb up into the hills here.\n",
       "exit": [
         null,
         {
@@ -1947,7 +1947,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a rocky shore that borders a vast sea. A stiff wind blows here and\nwhistles among the rocks. You see an altar of some sort built on the shore to\nthe south. The shore itself leads east and west. Looking up, you see foothills\nand rocky crags.",
+      "description": "You are on a rocky shore that borders a vast sea. A stiff wind blows here and\nwhistles among the rocks. You see an altar of some sort built on the shore to\nthe south. The shore itself leads east and west. Looking up, you see foothills\nand rocky crags.\n",
       "exit": [
         null,
         {
@@ -2061,7 +2061,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the base of some rocky hills, where they meet a rocky shore. A\nvast sea is to your south. Looking to the southwest, you see a small altar\nthat glows with a eerie blue light. The shore stretches out to the south and\nwest. It is possible to climb up into the hills here.",
+      "description": "You stand at the base of some rocky hills, where they meet a rocky shore. A\nvast sea is to your south. Looking to the southwest, you see a small altar\nthat glows with a eerie blue light. The shore stretches out to the south and\nwest. It is possible to climb up into the hills here.\n",
       "exit": [
         null,
         null,
@@ -2158,7 +2158,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along the water's edge. The vastness of the ocean is staggering as\nyou look out across it. You notice a small altar that glows with blue light\nto the east. The shore itself extends north away from the water's edge.",
+      "description": "You walk along the water's edge. The vastness of the ocean is staggering as\nyou look out across it. You notice a small altar that glows with blue light\nto the east. The shore itself extends north away from the water's edge.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2238,7 +2238,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on a small pedestal like altar that has been built on the shore\nhere. Standing here, you can look out across the sea. You can almost imagine\nthat you see a far away island. Dominating the altar is a small blue portal of\nlight. It is possible to walk south into the portal. The shore itself extends\nto the north, east, and west.\nThere are small inscriptions on the rock at the base of the portal.",
+      "description": "You stand on a small pedestal like altar that has been built on the shore \nhere. Standing here, you can look out across the sea. You can almost imagine\nthat you see a far away island. Dominating the altar is a small blue portal of\nlight. It is possible to walk south into the portal. The shore itself extends\nto the north, east, and west.\nThere are small inscriptions on the rock at the base of the portal.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2318,14 +2318,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a swirling blue portal of light. You think you can see glimpses of\nsomething moving on the \"other side\".",
-            "keyword": "portal blue"
+            "description": "\"Enter all ye who wish to join the Brotherhood!\"\n",
+            "keyword": "small inscriptions inscription"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "\"Enter all ye who wish to join the Brotherhood!\"",
-            "keyword": "small inscriptions inscription"
+            "description": "You see a swirling blue portal of light. You think you can see glimpses of\nsomething moving on the \"other side\".\n",
+            "keyword": "portal blue"
           }
         }
       ],
@@ -2365,7 +2365,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along the water's edge. The tide appears to have risen. Very little\ndebris is washed up on shore. You slip and slide as you tread across the\nslippery rocks that make up the shore. To the west you see a small altar that\nradiates blue light. The shore extends north away from the water's edge.",
+      "description": "You walk along the water's edge. The tide appears to have risen. Very little\ndebris is washed up on shore. You slip and slide as you tread across the\nslippery rocks that make up the shore. To the west you see a small altar that\nradiates blue light. The shore extends north away from the water's edge.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2445,7 +2445,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You seem to be floating in blue weightlessness. You tumble head over heels and\nfinally right yourself. Gaining your bearings, you notice that there are two\n\"windows\" in the sea of blue here. One to the south shows an image of a snowy\nplain. Another window the the north shows an image of a rocky shore.",
+      "description": "You seem to be floating in blue weightlessness. You tumble head over heels and\nfinally right yourself. Gaining your bearings, you notice that there are two\n\"windows\" in the sea of blue here. One to the south shows an image of a snowy\nplain. Another window the the north shows an image of a rocky shore.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2525,7 +2525,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This damp path seems to lead into a deep, dark swamp. The trees above block\nout all light and stifle the wind. You smell swamp gas and hear damp squashing\nsounds all around you. The path leads east deeper into the swamp. You also see\na dark forest to the west.",
+      "description": "This damp path seems to lead into a deep, dark swamp. The trees above block\nout all light and stifle the wind. You smell swamp gas and hear damp squashing\nsounds all around you. The path leads east deeper into the swamp. You also see\na dark forest to the west.\n",
       "exit": [
         null,
         {
@@ -2605,7 +2605,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You tread lightly in a wet, swampy path. All around you, you see pools of\nquicksand and rotting vegetation. Unlike the forest to the west, the swamp is\nteeming with life. Some of it is harmless, some is not. The path leads east\nand west into more swamp.",
+      "description": "You tread lightly in a wet, swampy path. All around you, you see pools of\nquicksand and rotting vegetation. Unlike the forest to the west, the swamp is\nteeming with life. Some of it is harmless, some is not. The path leads east\nand west into more swamp.\n",
       "exit": [
         null,
         {
@@ -2685,7 +2685,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You weave your way through the treacherous swamp. Gas rises all around you and\na damp mist covers the ground, making it impossible to travel safely, without\ncarefully picking your way around obstacles. Large, gnarled trees rise above\nyou. Their moss covered branches block out all traces of the sun. The path\nhere leads east and west.",
+      "description": "You weave your way through the treacherous swamp. Gas rises all around you and\na damp mist covers the ground, making it impossible to travel safely, without\ncarefully picking your way around obstacles. Large, gnarled trees rise above\nyou. Their moss covered branches block out all traces of the sun. The path\nhere leads east and west.\n",
       "exit": [
         null,
         {
@@ -2765,7 +2765,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You come upon a bend in the swampy path. The ground here is fairly sturdy,\nas this place is elevated above the rest of the swamp. Looking around, you see\na dark, mist filled swamp. Small paths lead south and west into the mist.",
+      "description": "You come upon a bend in the swampy path. The ground here is fairly sturdy,\nas this place is elevated above the rest of the swamp. Looking around, you see\na dark, mist filled swamp. Small paths lead south and west into the mist.\n",
       "exit": [
         null,
         null,
@@ -2845,7 +2845,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You tread lightly through the mirky water and sludge that makes up the path\nyou follow. To the east, there is a thick wall of mist. You can see nothing\nwithin it. Harder ground rises to the north.",
+      "description": "You tread lightly through the mirky water and sludge that makes up the path\nyou follow. To the east, there is a thick wall of mist. You can see nothing\nwithin it. Harder ground rises to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2925,7 +2925,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander, hopelessly lost. Swirling mist obscures your vision and clouds\nyour mind. You lose all concept of direction. Small, silent giggles can be\nheard all around. You can wander in any direction.",
+      "description": "You wander, hopelessly lost. Swirling mist obscures your vision and clouds\nyour mind. You lose all concept of direction. Small, silent giggles can be\nheard all around. You can wander in any direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3039,7 +3039,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a thick misty area. The mist swirls around you, seeming to taunt\nyou and dare you to escape. You feel a slight electric charge in the mist. It\nalmost caresses your body as it floats about you. You can wander in any\ndirection.......",
+      "description": "You are in a thick misty area. The mist swirls around you, seeming to taunt\nyou and dare you to escape. You feel a slight electric charge in the mist. It\nalmost caresses your body as it floats about you. You can wander in any\ndirection.......\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3153,7 +3153,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You try to peer through the mist......You see nothing. It swirls about you,\ncovering you in a damp sheen. There is no sound, all light is eagerly devoured\nby the mist. You feel totally and hopelessly lost.",
+      "description": "You try to peer through the mist......You see nothing. It swirls about you,\ncovering you in a damp sheen. There is no sound, all light is eagerly devoured\nby the mist. You feel totally and hopelessly lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3267,7 +3267,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stumble through the marsh here. The swamp seems to have swallowed you up\nand denied you exit. This mist is your jailor. You cannot tell where you are.\nYou hear quiet laughter all about you.",
+      "description": "You stumble through the marsh here. The swamp seems to have swallowed you up\nand denied you exit. This mist is your jailor. You cannot tell where you are.\nYou hear quiet laughter all about you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3381,7 +3381,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander, lost, for what seems an eternity. Then....From nowhere....You see\nwhat appears to be trees and hills to the east. The mist itself thickens to\nthe west, while it grows thin to the east.",
+      "description": "You wander, lost, for what seems an eternity. Then....From nowhere....You see\nwhat appears to be trees and hills to the east. The mist itself thickens to\nthe west, while it grows thin to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3495,7 +3495,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the thick mist. It swirls all about you and makes it hard\nto breathe. The ground below you makes a soft squishing sound as you trudge\non, but this noise is absorbed by the mist and does not travel. You can wander\nin any direction.",
+      "description": "You wander through the thick mist. It swirls all about you and makes it hard\nto breathe. The ground below you makes a soft squishing sound as you trudge\non, but this noise is absorbed by the mist and does not travel. You can wander\nin any direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3609,7 +3609,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander, lost hopelessly. The mist swirls all about you. You can discern no\ndirection. You stumble blindly through the mist, oblivious to your\nsurroundings.",
+      "description": "You wander, lost hopelessly. The mist swirls all about you. You can discern no\ndirection. You stumble blindly through the mist, oblivious to your\nsurroundings.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3723,7 +3723,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A solid path rises out of the misty swamp. It leads north, into what appears\nto be a forested area. The trees, above, allow light and air to penetrate and\nyou can see the sky above. A thick bank of mist is to your west.",
+      "description": "A solid path rises out of the misty swamp. It leads north, into what appears\nto be a forested area. The trees, above, allow light and air to penetrate and\nyou can see the sky above. A thick bank of mist is to your west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3803,7 +3803,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The path here leads north through a thick forest. High bushes and forest\nundergrowth line both sides of the trail. Looking north, you see a thin line\nof smoke rising up above the tree line. You also notice a crude wooden gate\nfarther north on the trail. The trail itself leads south into murky territory.",
+      "description": "The path here leads north through a thick forest. High bushes and forest\nundergrowth line both sides of the trail. Looking north, you see a thin line\nof smoke rising up above the tree line. You also notice a crude wooden gate\nfarther north on the trail. The trail itself leads south into murky territory.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3883,7 +3883,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand before a huge pair of crude, wooden gates. They are thrown open.\nLooking inside the gates, you see a crude village. Large humanoid creatures\nare milling to and fro.......Ogres! You can head north through the gate or\nsouth into the forest.",
+      "description": "You stand before a huge pair of crude, wooden gates. They are thrown open.\nLooking inside the gates, you see a crude village. Large humanoid creatures\nare milling to and fro.......Ogres! You can head north through the gate or\nsouth into the forest.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3963,7 +3963,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk among the huts of the ogre village. The village appears to be cut\nfrom the heart of the forest itself. The swamp, nearby, provides the ogres\nwith a prime hunting ground. Small paths lead north and east.",
+      "description": "You walk among the huts of the ogre village. The village appears to be cut\nfrom the heart of the forest itself. The swamp, nearby, provides the ogres\nwith a prime hunting ground. Small paths lead north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4043,7 +4043,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just north of the gates to the village. Looking around, you see many\ncrude huts and cooking fires. To the north, you see a huge fire pit. Behind\nit, there appears to be a hut of sorts. Small paths lead east and west among\nthe crude huts. The gates to the south provide an exit from the village.",
+      "description": "You stand just north of the gates to the village. Looking around, you see many\ncrude huts and cooking fires. To the north, you see a huge fire pit. Behind \nit, there appears to be a hut of sorts. Small paths lead east and west among \nthe crude huts. The gates to the south provide an exit from the village.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4157,7 +4157,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk through the crude village. Small huts made of wood and thatch\nsurround you. Every so often, you can hear grunts and snarls inside the huts.\nThe smell here is unbearable. You wonder what type of creature could possibly\nlive in such squalor. Small paths lead west and north here.",
+      "description": "You walk through the crude village. Small huts made of wood and thatch\nsurround you. Every so often, you can hear grunts and snarls inside the huts.\nThe smell here is unbearable. You wonder what type of creature could possibly\nlive in such squalor. Small paths lead west and north here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4237,7 +4237,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This appears to be the clearing the ogres use to assemble. It is quite large\nand has a raised mound in the center that contains a crude throne. The ground\nin front of the throne is quite worn, as if it is sat on quite often. You get\nthe impression that this place is a crude sort of auditorium. Small paths lead\neast and south.",
+      "description": "This appears to be the clearing the ogres use to assemble. It is quite large\nand has a raised mound in the center that contains a crude throne. The ground\nin front of the throne is quite worn, as if it is sat on quite often. You get\nthe impression that this place is a crude sort of auditorium. Small paths lead\neast and south.\n",
       "exit": [
         null,
         {
@@ -4317,7 +4317,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the edge of a huge firepit. The heat from the burning embers\nmakes you sweat as you stand here. Large spits above the pit are empty but\nthey appear to be quite large enough to hold hapless adventurers. A large\nlodge is towards the north, while paths lead east, west, and south into the\nvillage itself.",
+      "description": "You stand at the edge of a huge firepit. The heat from the burning embers\nmakes you sweat as you stand here. Large spits above the pit are empty but\nthey appear to be quite large enough to hold hapless adventurers. A large\nlodge is towards the north, while paths lead east, west, and south into the\nvillage itself.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4431,7 +4431,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The smell here overpowers you. All around you are the rotting remains of the\nvillage's refuse. Partially eaten corpses, rotting food, and other truly\ndisgusting things have been discarded here. Paths lead south and west towards\nfresher air.",
+      "description": "The smell here overpowers you. All around you are the rotting remains of the\nvillage's refuse. Partially eaten corpses, rotting food, and other truly\ndisgusting things have been discarded here. Paths lead south and west towards\nfresher air.\n",
       "exit": [
         null,
         null,
@@ -4511,7 +4511,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entry hall to a large lodge. Animal pelts and other trophies\nline the walls here. Large chests on either side of the door appear to be\nlocked. The lodge stretches north, while the doors to the south provide an\nexit into the village.",
+      "description": "You are at the entry hall to a large lodge. Animal pelts and other trophies\nline the walls here. Large chests on either side of the door appear to be\nlocked. The lodge stretches north, while the doors to the south provide an\nexit into the village.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4591,7 +4591,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a large, crudely decorated throne room. A huge throne adorned\nwith humanoid skulls sits against the west wall. A crude, blood stained altar\nis against the east wall. A doorway is directly to the north, long strands of\nbeads blocking the view of the other side. Crude torches light the hall and\nsmoke clings to the ceiling.",
+      "description": "You stand in a large, crudely decorated throne room. A huge throne adorned\nwith humanoid skulls sits against the west wall. A crude, blood stained altar\nis against the east wall. A doorway is directly to the north, long strands of\nbeads blocking the view of the other side. Crude torches light the hall and \nsmoke clings to the ceiling.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4671,7 +4671,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This appears to be the ogre chieftain's private quarters. A huge pile of furs\nis in the far corner. Large chests fill the room. All of them have heavy pad\nlocks. The room is filled with trophies of dead enemies. It is quite lavishly\ndecorated for such a crude inhabitant as an ogre. A beaded doorway is to the\nsouth.",
+      "description": "This appears to be the ogre chieftain's private quarters. A huge pile of furs\nis in the far corner. Large chests fill the room. All of them have heavy pad\nlocks. The room is filled with trophies of dead enemies. It is quite lavishly\ndecorated for such a crude inhabitant as an ogre. A beaded doorway is to the\nsouth.\n",
       "exit": [
         null,
         null,
@@ -4734,7 +4734,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make impossible for you to\ndiscern any directions.",
+      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make impossible for you to\ndiscern any directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4848,7 +4848,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible to\ndiscern any directions.",
+      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible to\ndiscern any directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4962,7 +4962,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small temple. It appears to be built entirely from ice. The ice\nwalls are frosted and are opaque. There is a small blue portal here. You can\ngo north, to enter the portal. Looking south, you see a world of white outside\nthe open doorway. Swirling snow and bright light obscure your view.",
+      "description": "You are in a small temple. It appears to be built entirely from ice. The ice\nwalls are frosted and are opaque. There is a small blue portal here. You can\ngo north, to enter the portal. Looking south, you see a world of white outside\nthe open doorway. Swirling snow and bright light obscure your view.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5042,7 +5042,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.",
+      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5156,7 +5156,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.",
+      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5270,7 +5270,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.",
+      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5384,7 +5384,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.",
+      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5498,7 +5498,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any direction.",
+      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5612,7 +5612,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.",
+      "description": "You wander through the frigid wastelands. Your breath is a cloud before you.\nThe cold cuts to the bone. Swirling snow and wind make it impossible for you\nto discern any directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5726,7 +5726,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the base of a steep rocky cliff. To the north, a vast arctic\nwasteland stretches out. The snow falls lightly here and the wind is not\nvery fierce. You can climb up the rocky cliff or head north into the arctic\nwastes.",
+      "description": "You stand at the base of a steep rocky cliff. To the north, a vast arctic\nwasteland stretches out. The snow falls lightly here and the wind is not\nvery fierce. You can climb up the rocky cliff or head north into the arctic\nwastes.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5806,7 +5806,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You cling to the side of the cliff. Looking down, you are terrified by the\nsheer distance to the ground below. You can climb up higher into the cliffs,\nbut the area above is obscured by clouds and you cannot tell what lies waiting\nabove.",
+      "description": "You cling to the side of the cliff. Looking down, you are terrified by the\nsheer distance to the ground below. You can climb up higher into the cliffs,\nbut the area above is obscured by clouds and you cannot tell what lies waiting\nabove.\n",
       "exit": [
         null,
         null,
@@ -5886,7 +5886,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the edge of a high cliff. Directly south, set back off the\ncliff's edge, you see a huge pair of gates. These gates appear to be carved\nalmost completely out of ice. A huge city and keep appear to be on the other\nside of these gates. There is also a possibility of climbing down the cliff\nface.",
+      "description": "You stand at the edge of a high cliff. Directly south, set back off the\ncliff's edge, you see a huge pair of gates. These gates appear to be carved\nalmost completely out of ice. A huge city and keep appear to be on the other\nside of these gates. There is also a possibility of climbing down the cliff \nface.\n",
       "exit": [
         null,
         null,
@@ -5932,7 +5932,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The gates to the city are made almost completely of ice. Looking closely, you\ncan see intricate carvings in the gates. They appear to be of creatures that\nare half man and half bull.",
+            "description": "The gates to the city are made almost completely of ice. Looking closely, you\ncan see intricate carvings in the gates. They appear to be of creatures that\nare half man and half bull.\n",
             "keyword": "gate gates ice huge"
           }
         }
@@ -5973,7 +5973,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk among the ice and snow covered shops and homes. Most of the doors are\nclosed and only the light from the windows betrays the presence of inhabitants.\nA cold wind blows through here, scattering fine clouds of snow all about. Small\nstreets lead south and east.",
+      "description": "You walk among the ice and snow covered shops and homes. Most of the doors are\nclosed and only the light from the windows betrays the presence of inhabitants.\nA cold wind blows through here, scattering fine clouds of snow all about. Small\nstreets lead south and east.\n",
       "exit": [
         null,
         {
@@ -6053,7 +6053,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand just inside the gates to the city of Mahn-Tor. The city itself\nspreads out in front of you. The buildings are sturdy, as they appear to be\nmade from the very rock of this mountain. Snow falls all around and a fine\nsheet of ice can be seen covering all but the most used walk ways. Small city\nstreets lead east and west, while a main road appears to lead south.",
+      "description": "You stand just inside the gates to the city of Mahn-Tor. The city itself\nspreads out in front of you. The buildings are sturdy, as they appear to be\nmade from the very rock of this mountain. Snow falls all around and a fine\nsheet of ice can be seen covering all but the most used walk ways. Small city\nstreets lead east and west, while a main road appears to lead south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6167,7 +6167,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You trudge among the icy streets of Mahn-Tor. The streets themselves are made\nof cobblestone and are quite treacherous. Small homes and businesses along\nthe street are closed tight and light from their windows throws eerie shadows\nacross the dark street. Small streets lead west and south here.",
+      "description": "You trudge among the icy streets of Mahn-Tor. The streets themselves are made\nof cobblestone and are quite treacherous. Small homes and businesses along\nthe street are closed tight and light from their windows throws eerie shadows\nacross the dark street. Small streets lead west and south here.\n",
       "exit": [
         null,
         null,
@@ -6247,7 +6247,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You trudge through the snow covered streets. The street itself is made of\ncobblestones and the footing is quite treacherous. To the south, you see what\nappears to be a small tavern. Bright lights shine through the windows. Small\nstreets also lead north and east.\nA small sign hangs outside the tavern.",
+      "description": "You trudge through the snow covered streets. The street itself is made of\ncobblestones and the footing is quite treacherous. To the south, you see what\nappears to be a small tavern. Bright lights shine through the windows. Small\nstreets also lead north and east.\nA small sign hangs outside the tavern.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6310,7 +6310,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "[]=============[]\n |   The Inn   |\n |    of the   |\n |    Broken   |\n |     Horn    |\n[]=============[]",
+            "description": "[]=============[]\n |   The Inn   |\n |    of the   |\n |    Broken   |\n |     Horn    |\n[]=============[]\n",
             "keyword": "sign small"
           }
         }
@@ -6351,7 +6351,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This appears to be the main square of Mahn-Tor. A huge fountain graces the\ncenter of the square, but the extreme cold has turned it into an ice\nsculpture. The water has frozen in arcs through the air. Snow and ice covers\nthe square and small streets lead east and west. To the north, you see\nthe gates to the city. You also notice a small store to the south.\nA small sign hangs outside the store.",
+      "description": "This appears to be the main square of Mahn-Tor. A huge fountain graces the\ncenter of the square, but the extreme cold has turned it into an ice\nsculpture. The water has frozen in arcs through the air. Snow and ice covers\nthe square and small streets lead east and west. To the north, you see\nthe gates to the city. You also notice a small store to the south.\nA small sign hangs outside the store.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6431,7 +6431,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "[]=========[]\n |  Equip  |\n |   Shop  |\n[]=========[]",
+            "description": "[]=========[]\n |  Equip  |\n |   Shop  |\n[]=========[]\n",
             "keyword": "sign"
           }
         }
@@ -6472,7 +6472,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk among the small stores and homes of Mahn-Tor. The cobblestone streets\nare covered with ice and snow. Small snow drifts have formed at the edges of\nthe streets. The wind blows fiercely. Small streets lead in all directions.\nThere appears to be a large building to the east, but the snow obscures your\nview.",
+      "description": "You walk among the small stores and homes of Mahn-Tor. The cobblestone streets\nare covered with ice and snow. Small snow drifts have formed at the edges of\nthe streets. The wind blows fiercely. Small streets lead in all directions.\nThere appears to be a large building to the east, but the snow obscures your\nview.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6586,7 +6586,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You enter a warm tavern. The room is lit mainly by two huge fireplaces at each\nend of the room. Small tables and a large bar furnish the room. The\ninhabitants of the inn are all minotaurs of varying size and disposition. Most\nseem to regard you with suspicion. Few approach you. A large door leads\nnorth, out of the bar and back out into the cold.",
+      "description": "You enter a warm tavern. The room is lit mainly by two huge fireplaces at each\nend of the room. Small tables and a large bar furnish the room. The\ninhabitants of the inn are all minotaurs of varying size and disposition. Most\nseem to regard you with suspicion. Few approach you. A large door leads\nnorth, out of the bar and back out into the cold.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6649,7 +6649,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a crude equipment shop. The store is filled with racks of various\nitems that adventurers could use. Large fireplaces light and heat the room.\nA large desk occupies the back of the room. The door to the shop lies to the\nnorth.",
+      "description": "You are in a crude equipment shop. The store is filled with racks of various\nitems that adventurers could use. Large fireplaces light and heat the room.\nA large desk occupies the back of the room. The door to the shop lies to the\nnorth.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6712,7 +6712,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You enter a small store that is dark and cold. Old empty shelves line the\nwalls and snow blows across the dirty stone floor. It is evident that this\nstore was once used, but it is no more. A small doorway leads north out into\nthe chilling snow and wind.",
+      "description": "You enter a small store that is dark and cold. Old empty shelves line the\nwalls and snow blows across the dirty stone floor. It is evident that this\nstore was once used, but it is no more. A small doorway leads north out into\nthe chilling snow and wind.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6775,7 +6775,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is full of all sorts of weapons and armours. Pieces of old targets\nand practice dummies lie all around. The walls are chipped and scored from\nweapon blows. This is obviously the room of an avid warrior. A red door leads\neast.",
+      "description": "This room is full of all sorts of weapons and armours. Pieces of old targets\nand practice dummies lie all around. The walls are chipped and scored from\nweapon blows. This is obviously the room of an avid warrior. A red door leads\neast.\n",
       "exit": [
         null,
         {
@@ -6783,7 +6783,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -6804,7 +6804,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it leads back to the hall.",
+            "description": "It looks like it leads back to the hall.\n",
             "keyword": "red"
           }
         }
@@ -6845,7 +6845,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is dark. It reeks of death and evil. Arcane symbols and a small\naltar fill the room. Blood runs from the altar. It is evident that this room\nis used for unholy purposes. A black door leads east.",
+      "description": "This room is dark. It reeks of death and evil. Arcane symbols and a small\naltar fill the room. Blood runs from the altar. It is evident that this room\nis used for unholy purposes. A black door leads east.\n",
       "exit": [
         null,
         {
@@ -6853,7 +6853,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -6874,7 +6874,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it leads back to the hall.",
+            "description": "It looks like it leads back to the hall.\n",
             "keyword": "black"
           }
         }
@@ -6915,7 +6915,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Idols to the gods of good fill the room. White furniture and decorations give\nthe room a holy appearance. It is evident that some being of supreme goodness\nlives here. A white door leads east.",
+      "description": "Idols to the gods of good fill the room. White furniture and decorations give\nthe room a holy appearance. It is evident that some being of supreme goodness\nlives here. A white door leads east.\n",
       "exit": [
         null,
         {
@@ -6923,7 +6923,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -6944,7 +6944,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it leads out to the hall.",
+            "description": "It looks like it leads out to the hall.\n",
             "keyword": "white"
           }
         }
@@ -6985,7 +6985,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk up a steep rocky road. It leads up a steep grade to the east. At the\nend of this steep road, you see a huge keep. Snow swirls all about you and you\nfeel your breath freeze as it leaves your lungs. Blurry lights to the east and\nwest are all you can see from here.",
+      "description": "You walk up a steep rocky road. It leads up a steep grade to the east. At the\nend of this steep road, you see a huge keep. Snow swirls all about you and you\nfeel your breath freeze as it leaves your lungs. Blurry lights to the east and\nwest are all you can see from here.\n",
       "exit": [
         null,
         {
@@ -7065,7 +7065,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You enter a small guard house. A huge fireplace lights and warms the room.\nLooking around, you see that the room is fairly well furnished. Thick rugs\nand curtains help insulate the room and the beds themselves look quite warm.\nA table in the center of the room has the remnants of a card game strewn\nacross it. A small door leads south.",
+      "description": "You enter a small guard house. A huge fireplace lights and warms the room.\nLooking around, you see that the room is fairly well furnished. Thick rugs\nand curtains help insulate the room and the beds themselves look quite warm.\nA table in the center of the room has the remnants of a card game strewn\nacross it. A small door leads south.\n",
       "exit": [
         null,
         null,
@@ -7128,7 +7128,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand before a huge keep that has been carved into the side of the\nmountain. Huge wooden gates before you provide entrance to the keep. It\nappears as though the cold here has convinced the guards to seek warmth\ninside. You see the lights of the city to the west. You also notice small\nguard houses to the north and south.",
+      "description": "You stand before a huge keep that has been carved into the side of the\nmountain. Huge wooden gates before you provide entrance to the keep. It\nappears as though the cold here has convinced the guards to seek warmth\ninside. You see the lights of the city to the west. You also notice small\nguard houses to the north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7153,7 +7153,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -7242,7 +7242,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You enter a small, but warm, guard house. Deep rugs and thick curtains\ninsulate the room. A huge fireplace lights and warms the room. Outside, you\nhear the roar of the freezing wind. A small door leads north out into the cold.",
+      "description": "You enter a small, but warm, guard house. Deep rugs and thick curtains\ninsulate the room. A huge fireplace lights and warms the room. Outside, you\nhear the roar of the freezing wind. A small door leads north out into the cold.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7305,7 +7305,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entry hall to the huge keep. The high vaulted ceiling is carved\nfrom solid stone. Huge stone pillars rise up from the floor to meet the\nceiling far above. The architecture appears to be dwarven. A huge pair of\ngates stand to the west, protecting the keep from the harsh cold outside. A\nlarge hall leads east, deeper into the keep.",
+      "description": "You are at the entry hall to the huge keep. The high vaulted ceiling is carved\nfrom solid stone. Huge stone pillars rise up from the floor to meet the\nceiling far above. The architecture appears to be dwarven. A huge pair of\ngates stand to the west, protecting the keep from the harsh cold outside. A\nlarge hall leads east, deeper into the keep.\n",
       "exit": [
         null,
         {
@@ -7332,7 +7332,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -7385,7 +7385,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a huge hall. Large tapestries line the walls and huge statues of\nvarious make and appearance are spread about. The ceiling above supports huge\ncandelabras, which light the room. To the east, you see a bright light and\nhear sounds of inhabitation. Looking west, you see the entry gates to the keep.",
+      "description": "You are in a huge hall. Large tapestries line the walls and huge statues of\nvarious make and appearance are spread about. The ceiling above supports huge\ncandelabras, which light the room. To the east, you see a bright light and\nhear sounds of inhabitation. Looking west, you see the entry gates to the keep.\n",
       "exit": [
         null,
         {
@@ -7465,7 +7465,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the main hall of the Keep of Mahn-Tor. This hall is huge. The wide\nfloor of the hall is an expanse of marble. It shimmers in the light thrown\noff by the torches that line the walls. To the east, you see what appears to\nbe a huge golden throne. The hall itself stretches south and a smaller hall\nleads to the west.",
+      "description": "You are in the main hall of the Keep of Mahn-Tor. This hall is huge. The wide\nfloor of the hall is an expanse of marble. It shimmers in the light thrown\noff by the torches that line the walls. To the east, you see what appears to\nbe a huge golden throne. The hall itself stretches south and a smaller hall\nleads to the west.\n",
       "exit": [
         null,
         {
@@ -7562,7 +7562,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the great hall of the keep. Huge pillars rise up to the vaulted\nceiling and torch light glimmers off the marble floor here. You are amazed at\nthe sheer size of the hall. The hall itself leads north and east. You notice a\nsmaller hall leading south, deeper into the keep.",
+      "description": "You stand in the great hall of the keep. Huge pillars rise up to the vaulted\nceiling and torch light glimmers off the marble floor here. You are amazed at\nthe sheer size of the hall. The hall itself leads north and east. You notice a\nsmaller hall leading south, deeper into the keep.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7659,7 +7659,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand before the throne of Mahn-Tor. This golden throne is so huge that it\ntakes up almost the entire wall, stretching far above the floor. Sitting upon\nit, you feel small and feeble. It is evident that this throne is more of a\ndecoration than anything else. Only the largest of kings could sit upon it.\nThe hall leads south and west into other parts of the keep.",
+      "description": "You stand before the throne of Mahn-Tor. This golden throne is so huge that it\ntakes up almost the entire wall, stretching far above the floor. Sitting upon\nit, you feel small and feeble. It is evident that this throne is more of a\ndecoration than anything else. Only the largest of kings could sit upon it.\nThe hall leads south and west into other parts of the keep.\n",
       "exit": [
         null,
         {
@@ -7722,7 +7722,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The golden throne is huge. It takes up the whole wall.........",
+            "description": "The golden throne is huge. It takes up the whole wall.........\n",
             "keyword": "throne huge gold golden"
           }
         }
@@ -7763,7 +7763,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a great hall. Huge torches light the room and their light shimmers\noff the marble floor below you. To the north, you see a huge golden throne.\nLooking up, you grow dizzy at the height to which the vaulted ceiling rises.\nThe hall itself leads north and west.",
+      "description": "You are in a great hall. Huge torches light the room and their light shimmers\noff the marble floor below you. To the north, you see a huge golden throne.\nLooking up, you grow dizzy at the height to which the vaulted ceiling rises.\nThe hall itself leads north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7843,7 +7843,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small, torch lit hall. It leads from east to west. A large gold\ndoor is to the west. To the east, you see a heavy stone door.",
+      "description": "You are in a small, torch lit hall. It leads from east to west. A large gold\ndoor is to the west. To the east, you see a heavy stone door.\n",
       "exit": [
         null,
         {
@@ -7851,7 +7851,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -7889,14 +7889,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A very formidable looking door.",
-            "keyword": "huge stone"
+            "description": "Looks like the back of a secret door of sorts.\n",
+            "keyword": "gold"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Looks like the back of a secret door of sorts.",
-            "keyword": "gold"
+            "description": "A very formidable looking door.\n",
+            "keyword": "huge stone"
           }
         }
       ],
@@ -7936,7 +7936,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entrance to the royal chambers of the keep. A plush shag rug\ncovers the stone floor. Large candelabras hang from the ceiling, lighting the\nroom. A huge fireplace warms the room. Beaded doorways lead south and east. A\nhuge stone door stands in the west wall.",
+      "description": "You are at the entrance to the royal chambers of the keep. A plush shag rug\ncovers the stone floor. Large candelabras hang from the ceiling, lighting the\nroom. A huge fireplace warms the room. Beaded doorways lead south and east. A\nhuge stone door stands in the west wall.\n",
       "exit": [
         null,
         {
@@ -7980,7 +7980,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -7999,7 +7999,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A huge stone door.......",
+            "description": "A huge stone door.......\n",
             "keyword": "door huge stone"
           }
         }
@@ -8040,7 +8040,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The hall here has been built into a guard post of sorts. It appears as though\nit would be quite easy to defend in times of emergency. Obviously, something\nimportant lies beyond. A small hall leads south, while the main hall can be\nseen to the north.",
+      "description": "The hall here has been built into a guard post of sorts. It appears as though\nit would be quite easy to defend in times of emergency. Obviously, something\nimportant lies beyond. A small hall leads south, while the main hall can be\nseen to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8120,7 +8120,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk down a torch lit hallway. It has been carved out of pure stone. It is\nvery quiet in this hall. You notice rows of colored doors on each wall. To\nyour east, you see a yellow door. To your west, you see a red door. The hall\nitself leads south and north.",
+      "description": "You walk down a torch lit hallway. It has been carved out of pure stone. It is\nvery quiet in this hall. You notice rows of colored doors on each wall. To\nyour east, you see a yellow door. To your west, you see a red door. The hall\nitself leads south and north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8145,7 +8145,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8181,7 +8181,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8200,14 +8200,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a yellow door. It has the name \"Sumaron\" written on it.",
-            "keyword": "yellow"
+            "description": "You see a red door. It has the name \"Gorak\" written on it.\n",
+            "keyword": "red"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a red door. It has the name \"Gorak\" written on it.",
-            "keyword": "red"
+            "description": "You see a yellow door. It has the name \"Sumaron\" written on it.\n",
+            "keyword": "yellow"
           }
         }
       ],
@@ -8247,7 +8247,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk down a small, quiet, torch lit hallway. Doors of different colors are\nin each wall. To your east, you see a maroon door. To your west, you see a\nblack door. The hall itself leads north and south.",
+      "description": "You walk down a small, quiet, torch lit hallway. Doors of different colors are\nin each wall. To your east, you see a maroon door. To your west, you see a\nblack door. The hall itself leads north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8272,7 +8272,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8308,7 +8308,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8327,14 +8327,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a maroon door here. It has the name \"Amyrok\" written on it.",
-            "keyword": "maroon"
+            "description": "You see a black door. It has the name \"Darkoth\" inscribed on it.\n",
+            "keyword": "black"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a black door. It has the name \"Darkoth\" inscribed on it.",
-            "keyword": "black"
+            "description": "You see a maroon door here. It has the name \"Amyrok\" written on it.\n",
+            "keyword": "maroon"
           }
         }
       ],
@@ -8374,7 +8374,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You enter a temple of sorts. A small altar is here and relics of many\nreligions lie around. It is evident that this is the room of a studying cleric.\nA yellow door leads west.",
+      "description": "You enter a temple of sorts. A small altar is here and relics of many\nreligions lie around. It is evident that this is the room of a studying cleric.\nA yellow door leads west.\n",
       "exit": [
         null,
         null,
@@ -8384,7 +8384,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8403,7 +8403,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it leads back to the hall.",
+            "description": "It looks like it leads back to the hall.\n",
             "keyword": "yellow"
           }
         }
@@ -8444,7 +8444,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is full of shelves which hold various spell components. The center\nof the room is occupied by a huge pentagram. The entire room smells of smoke\nand incense. The room is obviously used extensively by a practicing mage. A\nmaroon door leads west.",
+      "description": "This room is full of shelves which hold various spell components. The center\nof the room is occupied by a huge pentagram. The entire room smells of smoke\nand incense. The room is obviously used extensively by a practicing mage. A\nmaroon door leads west.\n",
       "exit": [
         null,
         null,
@@ -8454,7 +8454,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8473,7 +8473,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it leads back to the hall.",
+            "description": "It looks like it leads back to the hall.\n",
             "keyword": "maroon"
           }
         }
@@ -8514,7 +8514,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk down a quiet hall. The stone walls here are wet with moisture.\nColored doors can be seen in the walls here. To your east, you see a green\ndoor. To your west, you see a white door. The hall itself leads north and\nsouth.",
+      "description": "You walk down a quiet hall. The stone walls here are wet with moisture.\nColored doors can be seen in the walls here. To your east, you see a green\ndoor. To your west, you see a white door. The hall itself leads north and\nsouth.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8539,7 +8539,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8575,7 +8575,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8594,14 +8594,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a green door here. It has the name \"Nasturn\" written on it.",
-            "keyword": "green"
+            "description": "You see a white door here. It has the name \"Tyrgoth\" inscribed on it.\n",
+            "keyword": "white"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a white door here. It has the name \"Tyrgoth\" inscribed on it.",
-            "keyword": "white"
+            "description": "You see a green door here. It has the name \"Nasturn\" written on it.\n",
+            "keyword": "green"
           }
         }
       ],
@@ -8641,7 +8641,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This appears to be the harem room of the Keep. Huge piles of furs and beds\nfill the room. The lighting is dim, but the room is very warm. You can hear\nmusic playing quietly from somewhere. Beaded doorways lead north and east.",
+      "description": "This appears to be the harem room of the Keep. Huge piles of furs and beds\nfill the room. The lighting is dim, but the room is very warm. You can hear\nmusic playing quietly from somewhere. Beaded doorways lead north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8721,7 +8721,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is filled with all types of natural items. Trees and plants have\nbeen lovingly cultivated and grown by hand, in large pots. The room is like an\nindoor garden. A green door leads west.",
+      "description": "This room is filled with all types of natural items. Trees and plants have\nbeen lovingly cultivated and grown by hand, in large pots. The room is like an\nindoor garden. A green door leads west.\n",
       "exit": [
         null,
         null,
@@ -8731,7 +8731,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8750,7 +8750,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it leads back to the hall.",
+            "description": "It looks like it leads back to the hall.\n",
             "keyword": "green"
           }
         }
@@ -8791,7 +8791,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is decorated with sturdy stone furniture that is carved and gilded.\nLarge candles light the room. A thick rug covers the floor. Thick furs and\ntapestries decorate the walls. Beaded doorways lead south and west.",
+      "description": "This room is decorated with sturdy stone furniture that is carved and gilded.\nLarge candles light the room. A thick rug covers the floor. Thick furs and\ntapestries decorate the walls. Beaded doorways lead south and west.\n",
       "exit": [
         null,
         null,
@@ -8871,7 +8871,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This appears to be the master bedroom. A huge bed fills the rooms. Piles of\nfurs and other rich furnishings adorn the room. Candles are everywhere and\nthey help a huge fireplace light the room. The lavishness of the room\noverwhelms you. Beaded doorways lead north and west.",
+      "description": "This appears to be the master bedroom. A huge bed fills the rooms. Piles of\nfurs and other rich furnishings adorn the room. Candles are everywhere and\nthey help a huge fireplace light the room. The lavishness of the room\noverwhelms you. Beaded doorways lead north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8951,7 +8951,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of the hall. Colored doors line the walls to the north. To\nyour west, you see a brown door. To your east, you see a grey door. The hall\nitself leads north back along the rows of doors.",
+      "description": "You are at the end of the hall. Colored doors line the walls to the north. To\nyour west, you see a brown door. To your east, you see a grey door. The hall\nitself leads north back along the rows of doors.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8976,7 +8976,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8995,7 +8995,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -9014,14 +9014,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a grey door here. It has the name \"Dorgar\" written on it.",
-            "keyword": "grey"
+            "description": "You see a brown door here. It has the name \"Belrak\" written on it.\n",
+            "keyword": "brown"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a brown door here. It has the name \"Belrak\" written on it.",
-            "keyword": "brown"
+            "description": "You see a grey door here. It has the name \"Dorgar\" written on it.\n",
+            "keyword": "grey"
           }
         }
       ],
@@ -9061,7 +9061,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is dirty and unkempt. Odds and ends of different items lie all over.\nIt is apparent that some type of pack-rat lives here. It appears as though\nnothing has ever entered this room and ever left again. A grey door leads west.",
+      "description": "This room is dirty and unkempt. Odds and ends of different items lie all over.\nIt is apparent that some type of pack-rat lives here. It appears as though\nnothing has ever entered this room and ever left again. A grey door leads west.\n",
       "exit": [
         null,
         null,
@@ -9071,7 +9071,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -9090,7 +9090,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it leads back to the hall.",
+            "description": "It looks like it leads back to the hall.\n",
             "keyword": "grey"
           }
         }
@@ -9131,7 +9131,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is full of green. The furniture and all other items show the color\nof nature. The room smells of pine and forest odors. From the items here, it\nappears as though a woodsman of some sorts lives here. A brown door leads east.",
+      "description": "This room is full of green. The furniture and all other items show the color\nof nature. The room smells of pine and forest odors. From the items here, it\nappears as though a woodsman of some sorts lives here. A brown door leads east.\n",
       "exit": [
         null,
         {
@@ -9139,7 +9139,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -9160,7 +9160,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it leads to the hall.",
+            "description": "It looks like it leads to the hall.\n",
             "keyword": "brown"
           }
         }

@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are almost surprised to see a tunnel leading off to the south\ninto utter darkness.  The floorboards above you haven't been moved\nin a long time, yet there is life down here.  A beam of light from\nthe opening above you falls upon a message scrawled on the wall here.\n\nThe message reads:\n     Adventure for the strong yet calculating\n     Death for the weak and shallow\n     Treasure for the smart and lucky\n     Death for the stupid and accursed\n\nAn ancient Glyph above the entrance keeps monsters from wandering up\nfrom the catacombs.",
+      "description": "You are almost surprised to see a tunnel leading off to the south\ninto utter darkness.  The floorboards above you haven't been moved\nin a long time, yet there is life down here.  A beam of light from\nthe opening above you falls upon a message scrawled on the wall here.\n\nThe message reads:\n     Adventure for the strong yet calculating\n     Death for the weak and shallow\n     Treasure for the smart and lucky\n     Death for the stupid and accursed\n\nAn ancient Glyph above the entrance keeps monsters from wandering up\nfrom the catacombs.\n",
       "exit": [
         null,
         null,
@@ -88,7 +88,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This part of the catacombs looked roughly hewn and man-made. There is\na large cross painted on the floor of the tunnel.To the south it seems\nmaybe a bit lighter for some odd reason.  To the north a ray of light\ncomes in from a hole in the ceiling.",
+      "description": "This part of the catacombs looked roughly hewn and man-made. There is\na large cross painted on the floor of the tunnel.To the south it seems\nmaybe a bit lighter for some odd reason.  To the north a ray of light\ncomes in from a hole in the ceiling.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -175,7 +175,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a place to keep up on there weapon skills.  Much of the\nequipment looks old and worn but upon further inspection seems quite\nsturdy in fact.",
+      "description": "This is a place to keep up on there weapon skills.  Much of the\nequipment looks old and worn but upon further inspection seems quite\nsturdy in fact.\n",
       "exit": [
         null,
         {
@@ -255,7 +255,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The templar's curious mix of religion and fighting is evident here.\nA central painting depicts a cross composed of swords.  The elders\nteach the ancient art of prayer to the young pages.",
+      "description": "The templar's curious mix of religion and fighting is evident here.\nA central painting depicts a cross composed of swords.  The elders\nteach the ancient art of prayer to the young pages.\n",
       "exit": [
         null,
         {
@@ -335,7 +335,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Training facilities are evident to the west. To the south lies a hallway\nwhich has doors every couple of feet, looks like living quarters of some\nsort.  To the east the tunnel leads back into the natural catacombs.",
+      "description": "Training facilities are evident to the west. To the south lies a hallway\nwhich has doors every couple of feet, looks like living quarters of some\nsort.  To the east the tunnel leads back into the natural catacombs.\n",
       "exit": [
         null,
         {
@@ -432,7 +432,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The hallway takes on a more indoor look to the west.  To the east it\nlooks awfully dark.",
+      "description": "The hallway takes on a more indoor look to the west.  To the east it\nlooks awfully dark.\n",
       "exit": [
         null,
         {
@@ -512,7 +512,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel continues to the north and the south, becoming less hewn and\nmore natural to the south.  A passageway lined with paneling leads west.",
+      "description": "The tunnel continues to the north and the south, becoming less hewn and\nmore natural to the south.  A passageway lined with paneling leads west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -609,7 +609,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Several bunk beds are lined up across the room.  It looks rather spartan\nand there is little evidence of toys or games.  Most of the desks are\nfilled with books and papers of little interest.",
+      "description": "Several bunk beds are lined up across the room.  It looks rather spartan\nand there is little evidence of toys or games.  Most of the desks are\nfilled with books and papers of little interest.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -689,7 +689,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a huge room which is filled wall to wall with beds. Apparently\nall the low level knights all sleep in this one room.  A door on the\nsouth wall is labelled \"Elders only!\".",
+      "description": "This is a huge room which is filled wall to wall with beds. Apparently\nall the low level knights all sleep in this one room.  A door on the\nsouth wall is labelled \"Elders only!\".\n",
       "exit": [
         null,
         null,
@@ -769,7 +769,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The hallway leads north an south.  A door leads to a templar's room to\nthe east.  The decoration looks rather sparse here.",
+      "description": "The hallway leads north an south.  A door leads to a templar's room to\nthe east.  The decoration looks rather sparse here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -866,7 +866,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a room furnished in a room becoming a low level templar scribe.\nNo real amenities but better than a communal sleeping quarters. As far\nas you can tell he would be a rank equivalent to a Sargeant.",
+      "description": "This is a room furnished in a room becoming a low level templar scribe.\nNo real amenities but better than a communal sleeping quarters. As far\nas you can tell he would be a rank equivalent to a Sargeant.\n",
       "exit": [
         null,
         null,
@@ -929,7 +929,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As the tunnel leads south it gets more humid and damp.  Moss covers the\nwalls and ferns even grow in the cracks here and there.  To the north it\nseems much more sterile.",
+      "description": "As the tunnel leads south it gets more humid and damp.  Moss covers the\nwalls and ferns even grow in the cracks here and there.  To the north it\nseems much more sterile.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1009,7 +1009,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The elders gather here to discuss training strategies and count their\nloot.  You notice papers which look like important secret documents\nlying around. An escape passage leads west.",
+      "description": "The elders gather here to discuss training strategies and count their\nloot.  You notice papers which look like important secret documents\nlying around. An escape passage leads west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1072,7 +1072,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It seems that the loot comes from raids on the towns in the surrounding\nareas above ground.  From the documents it seems that the pages and\ntrainees are kidnapped from the villages too!",
+            "description": "It seems that the loot comes from raids on the towns in the surrounding\nareas above ground.  From the documents it seems that the pages and\ntrainees are kidnapped from the villages too!\n",
             "keyword": "papers documents secrets"
           }
         }
@@ -1113,7 +1113,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The hallway continues to become more important-looking as you wander\nsouth.  A room to the east looks rather more pleasant that some of the\nothers.",
+      "description": "The hallway continues to become more important-looking as you wander\nsouth.  A room to the east looks rather more pleasant that some of the\nothers.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1210,7 +1210,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A rather nice looking room considering the drab conditions down here.\nThrough all the signs of decoration you can still see evidence of water\nleaks.",
+      "description": "A rather nice looking room considering the drab conditions down here.\nThrough all the signs of decoration you can still see evidence of water\nleaks.\n",
       "exit": [
         null,
         null,
@@ -1273,7 +1273,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The a huge table with an immaculate white table cloth stretches way off\nto the south.  The room is kept immaculately clean by the nights\nthemselves.  They truly belive that cleanliness is next to godliness.",
+      "description": "The a huge table with an immaculate white table cloth stretches way off\nto the south.  The room is kept immaculately clean by the nights\nthemselves.  They truly belive that cleanliness is next to godliness.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1353,7 +1353,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The hallway continues north and south.  A peculiar kind of glow seems\nto come from somewhere further along the hallway to the south. The room\nto the east looks like the lap of luxury.",
+      "description": "The hallway continues north and south.  A peculiar kind of glow seems\nto come from somewhere further along the hallway to the south. The room\nto the east looks like the lap of luxury.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1450,7 +1450,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "First thing you notice in this room is the pleasant aroma of cedar.  All\nthe paneling in the room is made of fine cedar.  A painting of an\nelegant knight hangs on the wall.",
+      "description": "First thing you notice in this room is the pleasant aroma of cedar.  All\nthe paneling in the room is made of fine cedar.  A painting of an\nelegant knight hangs on the wall.\n",
       "exit": [
         null,
         null,
@@ -1479,7 +1479,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Something oddly familiar about the knight.  He carries a glowing sword\nwith a silvery blade.",
+            "description": "Something oddly familiar about the knight.  He carries a glowing sword\nwith a silvery blade.\n",
             "keyword": "painting elegant knight"
           }
         }
@@ -1520,7 +1520,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There is a turn off to the passage here.  The main passage leads north\nand south. To the south it seems to get impossibly darker.  To the east\nyou hear... birds?  A small rivulet of water seeps in from the passage\neast.  The air is very humid and damp here.",
+      "description": "There is a turn off to the passage here.  The main passage leads north\nand south. To the south it seems to get impossibly darker.  To the east\nyou hear... birds?  A small rivulet of water seeps in from the passage\neast.  The air is very humid and damp here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1617,7 +1617,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A small grove of birches grow seem to grow from solid rock.  You hear\nbirds singing but try as you might you cant see any.  A strange glow\nemanates from a place somewhere to the southeast in the grove.",
+      "description": "A small grove of birches grow seem to grow from solid rock.  You hear\nbirds singing but try as you might you cant see any.  A strange glow\nemanates from a place somewhere to the southeast in the grove.\n",
       "exit": [
         null,
         {
@@ -1697,7 +1697,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The trees seem real enough even though they take root in solid rock.\nYou hear other small animals scampering through the light undergrowth\nyet you see nothing. The grove continues south, east and west. An out of\nplace passage way for some reason heads north.",
+      "description": "The trees seem real enough even though they take root in solid rock.\nYou hear other small animals scampering through the light undergrowth\nyet you see nothing. The grove continues south, east and west. An out of\nplace passage way for some reason heads north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1811,7 +1811,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The grove continues west and south.  The glow is roughly to the south\nsomewhere.",
+      "description": "The grove continues west and south.  The glow is roughly to the south\nsomewhere.\n",
       "exit": [
         null,
         null,
@@ -1891,7 +1891,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "\"mess\" isn't exactly the best word to describe this room.  On the\ncontrary, it is immaculately clean.  A very long table stretches way off\nto the north. A hallway is to the east.",
+      "description": "\"mess\" isn't exactly the best word to describe this room.  On the\ncontrary, it is immaculately clean.  A very long table stretches way off\nto the north. A hallway is to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1971,7 +1971,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You hear voices coming from a room to the west.  the hallway goes north.\nTo the east lies a room which seems to glow with power and piety.",
+      "description": "You hear voices coming from a room to the west.  the hallway goes north.\nTo the east lies a room which seems to glow with power and piety.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2068,7 +2068,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "All the items in this room look ancient yet strangely very powerful and\nrich.  There is an aura of great holiness about the room.",
+      "description": "All the items in this room look ancient yet strangely very powerful and\nrich.  There is an aura of great holiness about the room.\n",
       "exit": [
         null,
         null,
@@ -2131,7 +2131,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is so dark that even powerful magic lights seems to barely\nilluminate the ground in front of you.  If its possible it seems even\ndarker to the south.  The passage also leads back north.",
+      "description": "This room is so dark that even powerful magic lights seems to barely\nilluminate the ground in front of you.  If its possible it seems even\ndarker to the south.  The passage also leads back north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2211,7 +2211,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The grove continues north and east.  To the east a strange humming can\nbarely be heard.",
+      "description": "The grove continues north and east.  To the east a strange humming can\nbarely be heard.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2291,7 +2291,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "All of a sudden all the mysterious sounds of the grove stop. Or perhaps\nits just the strange humming and glowing from a clearing to the south\ndrowning out everything else. There is a sort of magical forcefield door\nto the south.",
+      "description": "All of a sudden all the mysterious sounds of the grove stop. Or perhaps\nits just the strange humming and glowing from a clearing to the south\ndrowning out everything else. There is a sort of magical forcefield door\nto the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2314,10 +2314,10 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "a glowing forcefield with a small circular hole in it.",
+            "description": "a glowing forcefield with a small circular hole in it.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2388,7 +2388,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is so very dark that no one is quite sure whats in it, so\nthere's nothing really to describe except maybe the powerful sense of\nevil coming from the east and the almost overcoming urge to run to the\nwest.",
+      "description": "This room is so very dark that no one is quite sure whats in it, so\nthere's nothing really to describe except maybe the powerful sense of\nevil coming from the east and the almost overcoming urge to run to the\nwest.\n",
       "exit": [
         null,
         {
@@ -2468,7 +2468,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It stinks like a lair in here.  A rotten smell of humanoid flesh\nlingers.  You stumble over what you think are corpses in the utter\ndarkness. You sense a evil growl from somewhere in the room. maybe\neverywhere in the room. . ..",
+      "description": "It stinks like a lair in here.  A rotten smell of humanoid flesh\nlingers.  You stumble over what you think are corpses in the utter\ndarkness. You sense a evil growl from somewhere in the room. maybe\neverywhere in the room. . ..\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2565,7 +2565,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The cavern is hard to describe due to the extreme magical darkness.\nProbing with a light source seems to reveal nothing but more darkness.",
+      "description": "The cavern is hard to describe due to the extreme magical darkness.\nProbing with a light source seems to reveal nothing but more darkness.\n",
       "exit": [
         null,
         null,
@@ -2645,14 +2645,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A glowing stone lies in the center of the clearing.  You recognize it as\nthe stone of the Excalibur.  The strange humming glowing makes it\ndifficult to see if the Excalibur is there or not. Might want to take a\ncloser look if possible.",
+      "description": "A glowing stone lies in the center of the clearing.  You recognize it as\nthe stone of the Excalibur.  The strange humming glowing makes it\ndifficult to see if the Excalibur is there or not. Might want to take a\ncloser look if possible.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "a glowing forcefield with a small circular hole in it.",
+            "description": "a glowing forcefield with a small circular hole in it.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2708,7 +2708,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Warm mist swirl about you making you feel threatened as well as\nprotected at the same time.  The swirling mist makes it tough to tell\ndirections quite clearly, but you seem to be able to go north or south.\nThe mist gets denser to the south.",
+      "description": "Warm mist swirl about you making you feel threatened as well as\nprotected at the same time.  The swirling mist makes it tough to tell\ndirections quite clearly, but you seem to be able to go north or south.\nThe mist gets denser to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2788,7 +2788,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Caverns head north, south and east from this peculiar spot. Medium\nsized caverns from the east and the north join to form a huge cavern\nheading south.  The walls of the cavern are made of a bizarre mixture\nof many shiny crystals.",
+      "description": "Caverns head north, south and east from this peculiar spot. Medium\nsized caverns from the east and the north join to form a huge cavern\nheading south.  The walls of the cavern are made of a bizarre mixture\nof many shiny crystals.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2885,7 +2885,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered what appears to be a burial ground of sorts. The\ntemplars buried their dead here.  Chills go down your spine as you feel\nsomething watching you.  You hear the random groan of a ghost, the howl\nof a wraith, and the dry clanking of bones.",
+      "description": "You have entered what appears to be a burial ground of sorts. The\ntemplars buried their dead here.  Chills go down your spine as you feel\nsomething watching you.  You hear the random groan of a ghost, the howl\nof a wraith, and the dry clanking of bones.\n",
       "exit": [
         null,
         {
@@ -2965,7 +2965,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Random tombs to unknown warriors were lain in rows as far as the eye\ncan see.  To your horror many of the graves are empty and desecrated.\nA gap in the rows of tombs leads south and there are more graves to the\neast and west.",
+      "description": "Random tombs to unknown warriors were lain in rows as far as the eye\ncan see.  To your horror many of the graves are empty and desecrated.\nA gap in the rows of tombs leads south and there are more graves to the\neast and west.\n",
       "exit": [
         null,
         {
@@ -3062,7 +3062,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It seems as if many of the warriors could not stop fighting even in\ndeath.  They fight amongst each other and flail at any living being\nthat would wander near.",
+      "description": "It seems as if many of the warriors could not stop fighting even in\ndeath.  They fight amongst each other and flail at any living being\nthat would wander near.\n",
       "exit": [
         null,
         {
@@ -3142,7 +3142,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Legions of skeletal warriors wander by and battle the enemy even in\ndeath.  Old battlelines have been forgotten and new ones made. Its a\ngruesome scene.",
+      "description": "Legions of skeletal warriors wander by and battle the enemy even in\ndeath.  Old battlelines have been forgotten and new ones made. Its a\ngruesome scene.\n",
       "exit": [
         null,
         {
@@ -3222,7 +3222,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tombs in this section seem somewhat more recent.  Rotting zombie\nwarriors groan and wail with blank stares.  You hear sounds of digging\noff a bit to the south.",
+      "description": "The tombs in this section seem somewhat more recent.  Rotting zombie\nwarriors groan and wail with blank stares.  You hear sounds of digging\noff a bit to the south.\n",
       "exit": [
         null,
         null,
@@ -3302,7 +3302,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A chilling icy mist swirl about you.  The dampness and warmth has become\nbitter cold.  The walls of the cavern are several feet thick with ice\nhere.  An icy wind blows from the south.",
+      "description": "A chilling icy mist swirl about you.  The dampness and warmth has become\nbitter cold.  The walls of the cavern are several feet thick with ice\nhere.  An icy wind blows from the south.\n",
       "exit": [
         null,
         {
@@ -3382,7 +3382,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The temperature is a pleasant and mild here.  This is due to a warm wind\nblowing in from the east and a chilly breeze blowing in from the west.\nThe updrafts create bizarre icy-steamy mists which dance along the\nwalls.",
+      "description": "The temperature is a pleasant and mild here.  This is due to a warm wind\nblowing in from the east and a chilly breeze blowing in from the west.\nThe updrafts create bizarre icy-steamy mists which dance along the\nwalls.\n",
       "exit": [
         null,
         {
@@ -3462,7 +3462,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A warm wind blows in from the east.  The air is still stifling hot in\nhere despite the breeze.  The mist seems thick enough to be alive. . .",
+      "description": "A warm wind blows in from the east.  The air is still stifling hot in\nhere despite the breeze.  The mist seems thick enough to be alive. . .\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3559,7 +3559,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "River of hot mist pour down in a cascade from a hole in the cavern.  It\nfalls like water down from the heights like a waterfall and creates\nbeautiful swirls.  It causes a hot wind to flow west.",
+      "description": "River of hot mist pour down in a cascade from a hole in the cavern.  It\nfalls like water down from the heights like a waterfall and creates\nbeautiful swirls.  It causes a hot wind to flow west.\n",
       "exit": [
         null,
         null,
@@ -3588,7 +3588,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The hole is much too high up for you to reach.",
+            "description": "The hole is much too high up for you to reach.\n",
             "keyword": "hole height waterfall cascade"
           }
         }
@@ -3629,7 +3629,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel leads north and south.  To the south there is an odd\ntwinkling phenomenon.",
+      "description": "The tunnel leads north and south.  To the south there is an odd\ntwinkling phenomenon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3709,7 +3709,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Several mausoleums used to grace the way here but these have been\ndefiled. And most have been torn down and burned by looters. Some still\nseem to be intact to the south.  To the northwest is a seeming field of\ntombs of soldiers, now a battleground for the undead.",
+      "description": "Several mausoleums used to grace the way here but these have been\ndefiled. And most have been torn down and burned by looters. Some still\nseem to be intact to the south.  To the northwest is a seeming field of\ntombs of soldiers, now a battleground for the undead.\n",
       "exit": [
         null,
         null,
@@ -3772,7 +3772,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The undertaker, the historian and the curator used to be here. Now they\ntoo have joined the legions of the undead.  From the looks of the place\nthey seem to have starved to death.  Rickety stairs head down into a\nsort of basement.",
+      "description": "The undertaker, the historian and the curator used to be here. Now they\ntoo have joined the legions of the undead.  From the looks of the place\nthey seem to have starved to death.  Rickety stairs head down into a\nsort of basement.\n",
       "exit": [
         null,
         {
@@ -3818,7 +3818,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Surprisingly the stairs look sturdy enough.",
+            "description": "Surprisingly the stairs look sturdy enough.\n",
             "keyword": "stairs basement"
           }
         }
@@ -3859,7 +3859,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Graves of recent casualties lie here.  Even the most recent don't seem to\nhave been left undisturbed.  You hear sounds of digging in progress\nfurther to the south.",
+      "description": "Graves of recent casualties lie here.  Even the most recent don't seem to\nhave been left undisturbed.  You hear sounds of digging in progress\nfurther to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3956,7 +3956,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The way twist this way and that and its all you can do to keep your head\nfrom spinning.  The air is very cold here and layers of ice on the wall.\nThe sounds of metal on ice echo through the cavern. A side passage leads\neast and the main passage goes north and south.",
+      "description": "The way twist this way and that and its all you can do to keep your head\nfrom spinning.  The air is very cold here and layers of ice on the wall.\nThe sounds of metal on ice echo through the cavern. A side passage leads\neast and the main passage goes north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4053,7 +4053,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The walls of the tunnels have many brilliant colors in them from the\nvarious veins of crystals running in them.  An odd twinkling comes from\nthe east.",
+      "description": "The walls of the tunnels have many brilliant colors in them from the\nvarious veins of crystals running in them.  An odd twinkling comes from\nthe east.\n",
       "exit": [
         null,
         {
@@ -4133,7 +4133,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The roof of this cave peaks over a hundred feet high making it one of\nthe biggest in the catacombs.  Crystals of every color cast prismatic\nsprays of light everywhere.  The light from your lamp causes almost a\nblinding flare of brilliance as more light is added to the multi-colored\ntwinkling phenomenon that exists here.  This is also the lair of the\nfabled and feared Prism Dragon.",
+      "description": "The roof of this cave peaks over a hundred feet high making it one of\nthe biggest in the catacombs.  Crystals of every color cast prismatic\nsprays of light everywhere.  The light from your lamp causes almost a\nblinding flare of brilliance as more light is added to the multi-colored\ntwinkling phenomenon that exists here.  This is also the lair of the\nfabled and feared Prism Dragon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4247,7 +4247,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A monument to a famous king once stood here. Not much is left to even\nsignify that is was here at all.  A building of some sort can be entered\nthrough a basement to the east.  The southern gate of the grounds is to\nthe south.",
+      "description": "A monument to a famous king once stood here. Not much is left to even\nsignify that is was here at all.  A building of some sort can be entered\nthrough a basement to the east.  The southern gate of the grounds is to\nthe south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4344,7 +4344,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Its dark and it smells like. ...BATS down here!  All you see is a swirl\nof the darkness and lots of scratching bats madly flailing around. A set\nof stairs go up into the building and a broken window leads west.",
+      "description": "Its dark and it smells like. ...BATS down here!  All you see is a swirl\nof the darkness and lots of scratching bats madly flailing around. A set\nof stairs go up into the building and a broken window leads west.\n",
       "exit": [
         null,
         null,
@@ -4424,7 +4424,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The graves here seem very recent.  You notice many signs of digging and\ndefilement.  There are piles of fresh bodies here awaiting burial.  A\nstrange sense of evil magic from the south makes the hairs on the back\nof your neck to stand on end!",
+      "description": "The graves here seem very recent.  You notice many signs of digging and\ndefilement.  There are piles of fresh bodies here awaiting burial.  A\nstrange sense of evil magic from the south makes the hairs on the back\nof your neck to stand on end!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4504,7 +4504,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A rusty gate here no longer keeps anyone out or in.  You see a lonely\nE/W passage to the south.  A little used trail winds east through a\ncrack in the wall.",
+      "description": "A rusty gate here no longer keeps anyone out or in.  You see a lonely\nE/W passage to the south.  A little used trail winds east through a\ncrack in the wall.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4601,7 +4601,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "An army of undead creatures of all types are lined up patiently. Their\nleader is an evil demonoid necromancer.  His plans to use his army of\nundead to take over the world seem about ready to get underway.",
+      "description": "An army of undead creatures of all types are lined up patiently. Their\nleader is an evil demonoid necromancer.  His plans to use his army of\nundead to take over the world seem about ready to get underway.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4681,7 +4681,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The passage bends north and east here.  To the east your not certain\nwhat lies ahead due to all the twists and turns you've made.  To the\nnorth is seems cold.",
+      "description": "The passage bends north and east here.  To the east your not certain\nwhat lies ahead due to all the twists and turns you've made.  To the\nnorth is seems cold.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4761,7 +4761,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A little-used cavern enters from the south. A passage twists away to\nthe west.  An odd twinkling comes from the cave to the north.",
+      "description": "A little-used cavern enters from the south. A passage twists away to\nthe west.  An odd twinkling comes from the cave to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4858,7 +4858,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Something indescribable makes you feel lonesome and sad here. Its just\na feeling you get from this tunnel.  The tunnel east and west.",
+      "description": "Something indescribable makes you feel lonesome and sad here. Its just\na feeling you get from this tunnel.  The tunnel east and west.\n",
       "exit": [
         null,
         {
@@ -4938,7 +4938,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Something indescribable makes you feel lonesome and sad here. You see a\ngate to a burial ground to the north.  This lonesome tunnel sighs along\nwest and east.",
+      "description": "Something indescribable makes you feel lonesome and sad here. You see a\ngate to a burial ground to the north.  This lonesome tunnel sighs along\nwest and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5035,7 +5035,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Something indescribable makes you feel lonesome and sad here. The\ntunnel bends west and south.",
+      "description": "Something indescribable makes you feel lonesome and sad here. The\ntunnel bends west and south.\n",
       "exit": [
         null,
         null,
@@ -5115,7 +5115,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Something indescribable makes you feel lonesome and sad here. The very\nwalls of the tunnel seems to groan.  to the north the tunnel bends and\neast is an intersection.",
+      "description": "Something indescribable makes you feel lonesome and sad here. The very\nwalls of the tunnel seems to groan.  to the north the tunnel bends and\neast is an intersection.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5195,7 +5195,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "To the north you enter the burial grounds.  a trail of blood leads that\ndirection.  Also you feel an ominous sense of evil magic from there.\nThe tunnel to the west creaks and sighs as if alive.  To the south you\nsmell a hint of fresh air.",
+      "description": "To the north you enter the burial grounds.  a trail of blood leads that\ndirection.  Also you feel an ominous sense of evil magic from there.\nThe tunnel to the west creaks and sighs as if alive.  To the south you\nsmell a hint of fresh air.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5292,7 +5292,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel heads north and south.  North you see an intersection and\nfar to the south you sense light and smell a fresh breeze.",
+      "description": "The tunnel heads north and south.  North you see an intersection and\nfar to the south you sense light and smell a fresh breeze.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5372,7 +5372,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel slopes noticeably down to the north and you sense the surface\ncould be reached to the south.",
+      "description": "The tunnel slopes noticeably down to the north and you sense the surface\ncould be reached to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5452,7 +5452,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Through a trapdoor above you streams light.  Through a doorway to\nthe south streams darkness.  A message has been scrawled upon the wall\nhere.  The message reads:\n     Adventure for the strong yet calculating\n     Death for the weak and shallow\n     Treasure for the smart and lucky\n     Death for the stupid and accursed\nAn ancient Glyph above the entrance keeps monsters from wandering up\nfrom the catacombs.",
+      "description": "Through a trapdoor above you streams light.  Through a doorway to\nthe south streams darkness.  A message has been scrawled upon the wall\nhere.  The message reads:\n     Adventure for the strong yet calculating\n     Death for the weak and shallow\n     Treasure for the smart and lucky\n     Death for the stupid and accursed\nAn ancient Glyph above the entrance keeps monsters from wandering up\nfrom the catacombs.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5532,7 +5532,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Oh dear you seem to have lost your way.  You look back from whence you\ncame but there's no exit there anymore.  There are exits in other\ndirections but you have a feeling that you are hopelessly lost.",
+      "description": "Oh dear you seem to have lost your way.  You look back from whence you\ncame but there's no exit there anymore.  There are exits in other\ndirections but you have a feeling that you are hopelessly lost.\n",
       "exit": [
         null,
         {
@@ -5612,7 +5612,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Oh dear you seem to have lost your way.  You look back from whence you\ncame but there's no exit there anymore.  There are exits in other\ndirections but you have a feeling that you are hopelessly lost.",
+      "description": "Oh dear you seem to have lost your way.  You look back from whence you\ncame but there's no exit there anymore.  There are exits in other\ndirections but you have a feeling that you are hopelessly lost.\n",
       "exit": [
         null,
         null,
@@ -5692,7 +5692,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Oh dear you seem to have lost your way.  You look back from whence you\ncame but there's no exit there anymore.  There are exits in other\ndirections but you have a feeling that you are hopelessly lost.",
+      "description": "Oh dear you seem to have lost your way.  You look back from whence you\ncame but there's no exit there anymore.  There are exits in other\ndirections but you have a feeling that you are hopelessly lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5772,7 +5772,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Oh dear you seem to have lost your way.  You look back from whence you\ncame but there's no exit there anymore.  There are exits in other\ndirections but you have a feeling that you are hopelessly lost.",
+      "description": "Oh dear you seem to have lost your way.  You look back from whence you\ncame but there's no exit there anymore.  There are exits in other\ndirections but you have a feeling that you are hopelessly lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {

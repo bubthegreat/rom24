@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -500,
       "area": "Plains",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Aruncus is a tall, skinny druid with a face marked by nature.\nHe seems to be in peace with himself and his surroundings.",
+      "description": "Aruncus is a tall, skinny druid with a face marked by nature.\nHe seems to be in peace with himself and his surroundings.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "Aruncus the Druid is walking around here, searching for herbs.",
+      "long_descr": "Aruncus the Druid is walking around here, searching for herbs.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -115,7 +115,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle druid aruncus",
+      "name": "oldstyle druid Aruncus",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 0,
       "area": "Plains",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "Sorbus bares the marks of a long, hard life in solitude.\nHe is dressed in simple clothing and looks like he has little\nor nothing to say.",
+      "description": "Sorbus bares the marks of a long, hard life in solitude.\nHe is dressed in simple clothing and looks like he has little\nor nothing to say.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "Sorbus the Hermit is sitting here, roasting a rabbit.",
+      "long_descr": "Sorbus the Hermit is sitting here, roasting a rabbit.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 0,
       "area": "Plains",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He seems like a nice person with no interest in harming you or others.\nHe wears normal, light clothing and has an anonymous face.",
+      "description": "He seems like a nice person with no interest in harming you or others.\nHe wears normal, light clothing and has an anonymous face.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "There is a citizen of Ofcol here glaring at you ... stranger!",
+      "long_descr": "There is a citizen of Ofcol here glaring at you ... stranger!\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 0,
       "area": "Plains",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She seems like a nice person with no interest in harming you or others.\nShe wears a minimum of clothing and has big ... eyes.",
+      "description": "She seems like a nice person with no interest in harming you or others.\nShe wears a minimum of clothing and has big ... eyes.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "There is a citizen of Ofcol here glaring at you ... stranger!",
+      "long_descr": "There is a citizen of Ofcol here glaring at you ... stranger!\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": -1000,
       "area": "Plains",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Shudde-M'ell is about 15 ft long and is surrounded by an evil stench,\nThe worm is the protector of the treasure of G'harne and has been so\nfor as long anyone can remember.",
+      "description": "Shudde-M'ell is about 15 ft long and is surrounded by an evil stench,\nThe worm is the protector of the treasure of G'harne and has been so\nfor as long anyone can remember.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 24,
-      "long_descr": "Shudde-M'ell the Giant worm of G'harne is guarding his treasure.",
+      "long_descr": "Shudde-M'ell the Giant worm of G'harne is guarding his treasure.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -1171,7 +1171,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle worm shudde-m'ell",
+      "name": "oldstyle worm Shudde-M'ell",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 400,
       "area": "Plains",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Luxan is dressed in a strange jacket.\nHe looks like a mean trader from the outskirts of Midgaard.\nHis life is seems to be totally occupied with trading.\nHe looks very fit and capable of protecting his goods.",
+      "description": "Luxan is dressed in a strange jacket.\nHe looks like a mean trader from the outskirts of Midgaard.\nHis life is seems to be totally occupied with trading.\nHe looks very fit and capable of protecting his goods.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "Luxan the Shopkeeper is here, eager to sell you anything.",
+      "long_descr": "Luxan the Shopkeeper is here, eager to sell you anything.\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -100,
       "area": "Plains",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Innkeeper looks skilled in brewing different beers and mixing the\nwierdest drinks known. He also looks very big.",
+      "description": "The Innkeeper looks skilled in brewing different beers and mixing the\nwierdest drinks known. He also looks very big.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "An Innkeeper is here waiting for your order.",
+      "long_descr": "An Innkeeper is here waiting for your order.\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 0,
       "area": "Plains",
       "armor": [
-        9,
-        9,
-        9,
-        10
+        90,
+        90,
+        90,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It is a small, furry creature with long ears and big feet.",
+      "description": "It is a small, furry creature with long ears and big feet.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A cute rabbit is here.",
+      "long_descr": "A cute rabbit is here.\n",
       "mana": 100,
       "mana_dice": [
         0,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the cute rabbit",
       "silver": 0,
       "size": 2,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196739,
+          "bits": 131203,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 1000,
       "area": "Plains",
       "armor": [
-        2,
-        2,
-        2,
-        6
+        20,
+        20,
+        20,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Ravan's pet dragon is about 3 ft. tall with small pointy teeth.\nThe small wings are eagerly trying to lift her from the ground,\nbut so far they haven't succeeded.",
+      "description": "Ravan's pet dragon is about 3 ft. tall with small pointy teeth.\nThe small wings are eagerly trying to lift her from the ground,\nbut so far they haven't succeeded.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "Ravan's pet dragon is bouncing around here flapping her cute wings.",
+      "long_descr": "Ravan's pet dragon is bouncing around here flapping her cute wings.\n",
       "mana": 100,
       "mana_dice": [
         10,

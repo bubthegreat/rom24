@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the small village street in Ofcol.\nFrom here you see small houses and only few people.\nNorth of here the village street continues up to the small\nsquare where some people are gathered as always.",
+      "description": "You stand at the small village street in Ofcol.\nFrom here you see small houses and only few people.\nNorth of here the village street continues up to the small\nsquare where some people are gathered as always.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You look up the village street noticing nothing special at all.",
+            "description": "You look up the village street noticing nothing special at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -31,7 +31,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The wide road leads south here towards the T-crossing.",
+            "description": "The wide road leads south here towards the T-crossing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,11 +88,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the village street of Ofcol.\nEast from here is a small alley and north you enter the village\nsquare. Towards the south you can leave Ofcol.",
+      "description": "You are standing on the village street of Ofcol.\nEast from here is a small alley and north you enter the village\nsquare. Towards the south you can leave Ofcol.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The village square is as usual not overcrowded.",
+            "description": "The village square is as usual not overcrowded.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -110,7 +110,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The small alley looks relative peaceful.",
+            "description": "The small alley looks relative peaceful.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -128,7 +128,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the village street eventually becoming the wide road.",
+            "description": "You see the village street eventually becoming the wide road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -185,11 +185,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The village square is a place where inhabitants of Ofcol gather\nto talk, trade and sell items and just have a good time.\nYou see a small shop to the west and the local inn to the north.\nIf you leave south you go to village street.",
+      "description": "The village square is a place where inhabitants of Ofcol gather\nto talk, trade and sell items and just have a good time.\nYou see a small shop to the west and the local inn to the north.\nIf you leave south you go to village street.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a local inn called 'The Ofcol Local Inn'. Looks nice.",
+            "description": "You see a local inn called 'The Ofcol Local Inn'. Looks nice.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -208,7 +208,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the village street of Ofcol.",
+            "description": "You see the village street of Ofcol.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -226,7 +226,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small shop with the sign 'Luxan's Mixed goods' hanging in front of it.",
+            "description": "A small shop with the sign 'Luxan's Mixed goods' hanging in front of it.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -282,12 +282,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small, quiet alley.  From here you see the village street\nto the west and a small room lies to the south.",
+      "description": "You are in a small, quiet alley.  From here you see the village street\nto the west and a small room lies to the south.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a big intersection.",
+            "description": "You see a big intersection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -305,7 +305,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "It looks like the future site of a training room.",
+            "description": "It looks like the future site of a training room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -323,7 +323,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice nothing but the village street.",
+            "description": "You notice nothing but the village street.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -379,11 +379,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the future site of a training room.  The only exit is north\nleading to the small alley.",
+      "description": "This is the future site of a training room.  The only exit is north\nleading to the small alley.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You are able to see the small alley, really not very interesting.",
+            "description": "You are able to see the small alley, really not very interesting.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -442,12 +442,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in a small shop, filled with all kinds of goods.\nHere you might be able to find just the thing you're looking for.\nThe only exit is east to village square.",
+      "description": "You are standing in a small shop, filled with all kinds of goods.\nHere you might be able to find just the thing you're looking for.\nThe only exit is east to village square.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The village square is as usual not overcrowded.",
+            "description": "The village square is as usual not overcrowded.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -505,13 +505,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the local inn, where the peaceful citizens of Ofcol\ngather to have a drink or 5 if they have dry throats.\nYou can't help thinking that Ofcol is a dry city, when you see the\nmany people here.\nThe only exit is south to the village square.",
+      "description": "You are in the local inn, where the peaceful citizens of Ofcol\ngather to have a drink or 5 if they have dry throats.\nYou can't help thinking that Ofcol is a dry city, when you see the\nmany people here.\nThe only exit is south to the village square.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The village square is as usual not overcrowded.",
+            "description": "The village square is as usual not overcrowded.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -568,7 +568,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This place is a small, cosy place where no one disturbs you all\nthe time. The room has little decoration except for some pictures\non the wall.\nYou notice that there are no exits from this room.",
+      "description": "This place is a small, cosy place where no one disturbs you all\nthe time. The room has little decoration except for some pictures\non the wall.\nYou notice that there are no exits from this room.\n",
       "exit": [
         null,
         null,
@@ -580,20 +580,20 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The list include such prominent names as : God, Lottie, Kurgan,\nEzzard, Mike, Sprocket and Stormbringer.",
-            "keyword": "friend friends"
+            "description": "These pictures show the friend's and foe's of Ravan.\nThey are easy to separate, as most of the foe's have the letters\nR.I.P. inscripted underneath them.\n",
+            "keyword": "pictures picture decoration"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "There is only one picture yet... Dim.\nIt pictures him hanging from a gallow, north of the town.\nIt has the letters R.I.P. inscripted underneath.",
+            "description": "There is only one picture yet... Dim.\nIt pictures him hanging from a gallow, north of the town.\nIt has the letters R.I.P. inscripted underneath.\n",
             "keyword": "foe foes enemies"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "These pictures show the friend's and foe's of Ravan.\nThey are easy to separate, as most of the foe's have the letters\nR.I.P. inscripted underneath them.",
-            "keyword": "pictures picture decoration"
+            "description": "The list include such prominent names as : God, Lottie, Kurgan,\nEzzard, Mike, Sprocket and Stormbringer.\n",
+            "keyword": "friend friends"
           }
         }
       ],

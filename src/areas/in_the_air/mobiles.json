@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196673,
+          "bits": 131137,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 500,
       "area": "In the Air",
       "armor": [
-        6,
-        6,
-        6,
-        8
+        60,
+        60,
+        60,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It's a cute little multi-colored dragon...about 2 foot long.\nIt gracefully dances around your head.",
+      "description": "It's a cute little multi-colored dragon...about 2 foot long.\nIt gracefully dances around your head.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A fairy dragon is fluttering around here looking for something to do...",
+      "long_descr": "A fairy dragon is fluttering around here looking for something to do...\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "A fairy dragon",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 300,
       "area": "In the Air",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Golden maned and black all over.  It's quite a beautiful creature if not\nfor the fact it is hungry and is attacking you!",
+      "description": "Golden maned and black all over.  It's quite a beautiful creature if not\nfor the fact it is hungry and is attacking you!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A large black winged griffin swoops into an attack.",
+      "long_descr": "A large black winged griffin swoops into an attack.\n",
       "mana": 100,
       "mana_dice": [
         4,

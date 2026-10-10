@@ -11,7 +11,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 1,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -32,7 +32,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a mace of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a mace of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "mace"
           }
         }
@@ -115,7 +115,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -136,7 +136,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a dagger of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a dagger of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "dagger"
           }
         }
@@ -219,7 +219,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 1,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -240,7 +240,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a sword of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a sword of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "sword"
           }
         }
@@ -331,7 +331,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a vest of great but cheap craftsmanship.  Stamped on the side is:\nMerc Industries",
+            "description": "You see a vest of great but cheap craftsmanship.  Stamped on the side is:\nMerc Industries\n",
             "keyword": "vest"
           }
         }
@@ -422,7 +422,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a shield of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a shield of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "shield"
           }
         }
@@ -513,7 +513,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a cloak of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a cloak of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "cloak"
           }
         }
@@ -605,7 +605,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a helmet of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a helmet of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "helmet"
           }
         }
@@ -696,7 +696,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see leggings of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see leggings of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "leggings"
           }
         }
@@ -787,7 +787,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see boots of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see boots of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "boots"
           }
         }
@@ -878,7 +878,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see gloves of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see gloves of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "gloves"
           }
         }
@@ -969,7 +969,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see sleeves of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see sleeves of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "sleeves"
           }
         }
@@ -1060,7 +1060,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a cape of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a cape of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "cape"
           }
         }
@@ -1151,7 +1151,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a belt of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a belt of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "belt"
           }
         }
@@ -1242,7 +1242,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a bracer of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a bracer of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "bracer"
           }
         }
@@ -1408,8 +1408,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
+            "level": 0,
+            "location": 5,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1420,8 +1420,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 5,
+            "level": 0,
+            "location": 4,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1441,7 +1441,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This document shows that you have graduated from Mud School.\nIt also has magical effects on your abilities if you hold it!\n\nMerc Industries",
+            "description": "This document shows that you have graduated from Mud School.\nIt also has magical effects on your abilities if you hold it!\n\nMerc Industries\n",
             "keyword": "diploma"
           }
         }
@@ -1525,8 +1525,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
+            "level": 0,
+            "location": 20,
             "modifier": -1,
             "type": -1,
             "valid": true,
@@ -1537,8 +1537,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
+            "level": 0,
+            "location": 17,
             "modifier": -1,
             "type": -1,
             "valid": true,
@@ -1558,7 +1558,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is the official Merc war banner to see you through the darkest realm!",
+            "description": "This is the official Merc war banner to see you through the darkest realm!\n",
             "keyword": "banner"
           }
         }
@@ -1642,7 +1642,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 1,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -1663,7 +1663,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a spear of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a spear of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "spear"
           }
         }
@@ -1746,9 +1746,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 1,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1758,9 +1758,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 1,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1779,7 +1779,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a staff of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a staff of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "staff"
           }
         }
@@ -1864,7 +1864,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 1,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -1885,7 +1885,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see an axe of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see an axe of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "axe"
           }
         }
@@ -1968,7 +1968,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 1,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -1989,7 +1989,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a flail of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a flail of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "flail"
           }
         }
@@ -2072,7 +2072,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 1,
             "location": 18,
             "modifier": 2,
             "type": -1,
@@ -2093,7 +2093,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a whip of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a whip of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "whip"
           }
         }
@@ -2176,7 +2176,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 1,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -2197,7 +2197,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a glaive of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a glaive of great but cheap craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "glaive"
           }
         }

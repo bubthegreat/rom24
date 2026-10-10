@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -400,
       "area": "Mega City One",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a tall, thin boy.  He is looking for his gang mates.  He and his\nmates have cost city authorities many millions of creds a week in\nvandalism repairs.",
+      "description": "He is a tall, thin boy.  He is looking for his gang mates.  He and his\nmates have cost city authorities many millions of creds a week in\nvandalism repairs.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A juve is standing here plotting mischief.",
+      "long_descr": "A juve is standing here plotting mischief.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -500,
       "area": "Mega City One",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This punk is from one of the rowdiest, scruffiest, and definitely most\nfashionable of all gangs -- the Grunge Mongers.",
+      "description": "This punk is from one of the rowdiest, scruffiest, and definitely most\nfashionable of all gangs -- the Grunge Mongers.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A punk is here plotting a crime wave.",
+      "long_descr": "A punk is here plotting a crime wave.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 0,
       "area": "Mega City One",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A sad victim of Future Shock, this man is immensely dangerous and will\nnot be stopped by anyone who tries to deter him from revenge upon the\nJustice Department.",
+      "description": "A sad victim of Future Shock, this man is immensely dangerous and will\nnot be stopped by anyone who tries to deter him from revenge upon the\nJustice Department.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 17,
-      "long_descr": "A Futsie is here reciting Monty Python sketches.",
+      "long_descr": "A Futsie is here reciting Monty Python sketches.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -643,7 +643,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle futsie",
+      "name": "oldstyle Futsie",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 0,
       "area": "Mega City One",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A member of a local Block's Citi-Def militia, this man is well-armed\nand undersupervised.",
+      "description": "A member of a local Block's Citi-Def militia, this man is well-armed\nand undersupervised.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 16,
-      "long_descr": "A Citi-Def Militiaman is here contemplating a Block War.",
+      "long_descr": "A Citi-Def Militiaman is here contemplating a Block War.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -907,7 +907,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle citi-def militiaman",
+      "name": "oldstyle Citi-Def Militiaman",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327877,
+          "bits": 262341,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": -150,
       "area": "Mega City One",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He blends into the crowd as his hand travels into another citizen's pocket.",
+      "description": "He blends into the crowd as his hand travels into another citizen's pocket.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A dunk is here blending into the crowd.",
+      "long_descr": "A dunk is here blending into the crowd.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -400,
       "area": "Mega City One",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A practitioner in Mega-City One's largest growth industry, mugging, is\nlooking you over for a possible business transaction.",
+      "description": "A practitioner in Mega-City One's largest growth industry, mugging, is\nlooking you over for a possible business transaction.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "A tap is here eyeing your belongings.",
+      "long_descr": "A tap is here eyeing your belongings.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 300,
       "area": "Mega City One",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A member of Mega-City One's Justice Department is here considering what\ncrimes you have committed.  Being a rookie he will probably be easier on\nyou though.",
+      "description": "A member of Mega-City One's Justice Department is here considering what\ncrimes you have committed.  Being a rookie he will probably be easier on\nyou though.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A Rookie judge is on his first beat here.",
+      "long_descr": "A Rookie judge is on his first beat here.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": -600,
       "area": "Mega City One",
       "armor": [
-        -5,
-        -5,
-        -5,
-        7
+        -50,
+        -50,
+        -50,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Wallaby Gleep is a heavy-set man who gives you the impression that he is\nunintelligent and unimaginative, but looks can be deceiving.",
+      "description": "Wallaby Gleep is a heavy-set man who gives you the impression that he is\nunintelligent and unimaginative, but looks can be deceiving.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Mr. Gleep is here wanting to know what you want.",
+      "long_descr": "Mr. Gleep is here wanting to know what you want.\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -1963,7 +1963,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle wallaby gleep",
+      "name": "oldstyle Wallaby Gleep",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": -900,
       "area": "Mega City One",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a thin angular crook, pretty close to everyone's idea of Ebeneezer\nScrooge.  Indeed, the only thing guaranteed to bring a spark to his dead\neyes is the mention of money.",
+      "description": "He is a thin angular crook, pretty close to everyone's idea of Ebeneezer\nScrooge.  Indeed, the only thing guaranteed to bring a spark to his dead\neyes is the mention of money.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "Pinky Throt is here Wringing his hands.",
+      "long_descr": "Pinky Throt is here Wringing his hands.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -2227,7 +2227,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle pinkerton throt",
+      "name": "oldstyle Pinkerton Throt",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": -400,
       "area": "Mega City One",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Ramirez is a dour man who knows that he's never going to get a better\ndeal out of life.  He is content to run the bite fights for Throt and\nGleep.",
+      "description": "Ramirez is a dour man who knows that he's never going to get a better\ndeal out of life.  He is content to run the bite fights for Throt and\nGleep.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 19,
-      "long_descr": "Ernie Ramirez is here collecting for the mob.",
+      "long_descr": "Ernie Ramirez is here collecting for the mob.\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -2491,7 +2491,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle ernie ramirez",
+      "name": "oldstyle Ernie Ramirez",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": 300,
       "area": "Mega City One",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a dedicated, if somewhat pessimistic Judge.  He is the Senior Judge\nof the Downtown Quadrant.",
+      "description": "He is a dedicated, if somewhat pessimistic Judge.  He is the Senior Judge\nof the Downtown Quadrant.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Judge Eckersely is here shaking down a Perp.",
+      "long_descr": "Judge Eckersely is here shaking down a Perp.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -2755,7 +2755,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle judge eckersely",
+      "name": "oldstyle Judge Eckersely",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 500,
       "area": "Mega City One",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Beddows is a clone from the same stock as the ex-Chief Judge McGruder.\nShe is fanatically dedicated to her job and has no ambitions other than\nto enforce the LAW.",
+      "description": "Beddows is a clone from the same stock as the ex-Chief Judge McGruder.\nShe is fanatically dedicated to her job and has no ambitions other than\nto enforce the LAW.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "Judge Beddows is here calling Resyk.",
+      "long_descr": "Judge Beddows is here calling Resyk.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -3019,7 +3019,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle judge beddows",
+      "name": "oldstyle Judge Beddows",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -400,
       "area": "Mega City One",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A bite fighter is here with sharpened teeth and a bad attitude.",
+      "description": "A bite fighter is here with sharpened teeth and a bad attitude.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A bite fighter is here sharpening his teeth.",
+      "long_descr": "A bite fighter is here sharpening his teeth.\n",
       "mana": 100,
       "mana_dice": [
         10,

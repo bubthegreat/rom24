@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327749,
+          "bits": 262213,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 0,
       "area": "Galaxy",
       "armor": [
-        7,
-        7,
-        7,
-        9
+        70,
+        70,
+        70,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You will become him if you are not careful.",
+      "description": "You will become him if you are not careful.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A poor mudder, lost in this place.",
+      "long_descr": "A poor mudder, lost in this place.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 500,
       "area": "Galaxy",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You can't tell what the star looks like, she is too bright!",
+      "description": "You can't tell what the star looks like, she is too bright!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A beautiful white star smiles at you.",
+      "long_descr": "A beautiful white star smiles at you.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 200,
       "area": "Galaxy",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It hasn't got a definite shape, it is just a cloud of mist.",
+      "description": "It hasn't got a definite shape, it is just a cloud of mist.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A young nebula, waiting to become a star.",
+      "long_descr": "A young nebula, waiting to become a star.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -500,
       "area": "Galaxy",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see the offspring of Halley's comet, here just to wipe everything out.",
+      "description": "You see the offspring of Halley's comet, here just to wipe everything out.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A speedy comet is waiting to crush your head in.",
+      "long_descr": "A speedy comet is waiting to crush your head in.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65731,
+          "bits": 195,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 0,
       "area": "Galaxy",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 4,
-      "description": "You notice the giant is not as tough as his name sounds ...\nStill he can be very powerful.",
+      "description": "You notice the giant is not as tough as his name sounds ...\nStill he can be very powerful.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "An enormous, red supergiant is forced to protect the galaxy.",
+      "long_descr": "An enormous, red supergiant is forced to protect the galaxy.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 0,
       "area": "Galaxy",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Like the red giant, he is also appointed to stand guard for the galaxy.\nBut somehow he manages to escape.  Though tiny, it can take a lot of hits!",
+      "description": "Like the red giant, he is also appointed to stand guard for the galaxy.\nBut somehow he manages to escape.  Though tiny, it can take a lot of hits!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A tiny white dwarf is trying to sneak away from duty.",
+      "long_descr": "A tiny white dwarf is trying to sneak away from duty. \n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -1000,
       "area": "Galaxy",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "You can only make out its shape from the darkness.  He was cursed to stay in\nhere and his face may never be seen by anyone again.",
+      "description": "You can only make out its shape from the darkness.  He was cursed to stay in\nhere and his face may never be seen by anyone again.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 18,
-      "long_descr": "A huge nebula is here, resembling a horsehead.",
+      "long_descr": "A huge nebula is here, resembling a horsehead.\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65619,
+          "bits": 83,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She was once a princess of beauty.  However, her beauty has led to a Goddess's\njealousy and she has to suffer here endlessly until Perseus comes.",
+      "description": "She was once a princess of beauty.  However, her beauty has led to a Goddess's\njealousy and she has to suffer here endlessly until Perseus comes.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 18,
-      "long_descr": "The poor Andromeda is chained to the wall, suffering ...",
+      "long_descr": "The poor Andromeda is chained to the wall, suffering ...\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He has been put to do the Ten Labours -- ten impossible tasks, by Hera, the\nqueen goddess, who disliked him.  But he finished them all and at the end was\ngranted immortality. He is a very brave and strong fighter.",
+      "description": "He has been put to do the Ten Labours -- ten impossible tasks, by Hera, the\nqueen goddess, who disliked him.  But he finished them all and at the end was\ngranted immortality. He is a very brave and strong fighter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 19,
-      "long_descr": "The Mighty Hercules is working hard on his extra Labours for the Gods.",
+      "long_descr": "The Mighty Hercules is working hard on his extra Labours for the Gods.\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65731,
+          "bits": 195,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 300,
       "area": "Galaxy",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It is the legendary horse with wings on its back.",
+      "description": "It is the legendary horse with wings on its back.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 17,
-      "long_descr": "The wild pegasus is grazing peacefully.",
+      "long_descr": "The wild pegasus is grazing peacefully.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -2524,7 +2524,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the wild Pegasus",
       "silver": 0,
       "size": 2,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": 300,
       "area": "Galaxy",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is the legendary hunter who almost defeated Taurus the bull, but got\nkilled by Scorpio.  The gods put them both up as constellations but one\nappears on one side of the sky and the other the other side so they will\nnever meet.",
+      "description": "He is the legendary hunter who almost defeated Taurus the bull, but got\nkilled by Scorpio.  The gods put them both up as constellations but one\nappears on one side of the sky and the other the other side so they will\nnever meet. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 19,
-      "long_descr": "Orion is still hunting for Scorpio.",
+      "long_descr": "Orion is still hunting for Scorpio.\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 300,
       "area": "Galaxy",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "These are the seven sisters of the Myths, and as for why they are here, no\none knows; even the Gods themselves have forgotten.",
+      "description": "These are the seven sisters of the Myths, and as for why they are here, no\none knows; even the Gods themselves have forgotten.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "The Pleiades are here, weeping for the loss of their sisters.",
+      "long_descr": "The Pleiades are here, weeping for the loss of their sisters.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65635,
+          "bits": 99,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -1000,
       "area": "Galaxy",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This evil-looking head is even larger than a giant.  He is the last guardian\nbefore entering the inner galaxy.  His neck is flexing in a random fashion so\nhitting the head is certainly not easy.",
+      "description": "This evil-looking head is even larger than a giant.  He is the last guardian \nbefore entering the inner galaxy.  His neck is flexing in a random fashion so \nhitting the head is certainly not easy.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "The gigantic Head of Draco lurks out from beneath and prepares to roast you.",
+      "long_descr": "The gigantic Head of Draco lurks out from beneath and prepares to roast you.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Head of Draco",
       "silver": 0,
       "size": 2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65733,
+          "bits": 197,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -700,
       "area": "Galaxy",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a tiny creature which looks like a dragon except that its body\nresembles a snake.  Gosh, is this a draco, you wonder, is this the thing\nwe are on now?",
+      "description": "You see a tiny creature which looks like a dragon except that its body\nresembles a snake.  Gosh, is this a draco, you wonder, is this the thing\nwe are on now?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A baby draco is crawling on the Draco's body.",
+      "long_descr": "A baby draco is crawling on the Draco's body.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a baby draco",
       "silver": 0,
       "size": 2,
@@ -3726,10 +3726,10 @@
       "alignment": 700,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "You see a white goat here, the first guardian of the Zodiac,\nalso the ruler of Spring. He looks as if he is expecting you.",
+      "description": "You see a white goat here, the first guardian of the Zodiac,\nalso the ruler of Spring. He looks as if he is expecting you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Aries is sitting here, welcoming you.",
+      "long_descr": "Aries is sitting here, welcoming you.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -3990,10 +3990,10 @@
       "alignment": -100,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a wild-looking bull with a bad temper.  He is well-built and looks like\nhe can fight well ... indeed he has fought with Orion before and survived.",
+      "description": "You see a wild-looking bull with a bad temper.  He is well-built and looks like \nhe can fight well ... indeed he has fought with Orion before and survived.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Taurus wants to leave, but has been forced to stay as a guardian here.",
+      "long_descr": "Taurus wants to leave, but has been forced to stay as a guardian here.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -4254,10 +4254,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As soon as you see him you know that he is the most perfect man you have seen.\nYou can't find any imperfections on him.",
+      "description": "As soon as you see him you know that he is the most perfect man you have seen.\nYou can't find any imperfections on him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Gemini is looking for his brother; have you seen him?",
+      "long_descr": "Gemini is looking for his brother; have you seen him?\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -4518,10 +4518,10 @@
       "alignment": -1000,
       "area": "Galaxy",
       "armor": [
-        -2,
-        -2,
-        -2,
-        6
+        -20,
+        -20,
+        -20,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As soon as you see him you see the most imperfect man you have ever seen.\nHow can there be such a contrast?  You wonder ...",
+      "description": "As soon as you see him you see the most imperfect man you have ever seen.\nHow can there be such a contrast?  You wonder ...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "Gemini is hiding from his brother, grinning evilly at you.",
+      "long_descr": "Gemini is hiding from his brother, grinning evilly at you.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -4782,10 +4782,10 @@
       "alignment": 0,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a gigantic crab (YES, it is bigger than you!) with a crushed shell.\nLegend is that he was crushed by Hercules when he was sent by Hera to kill him.\nSo Hera made Cancer a constellation for his work.",
+      "description": "You see a gigantic crab (YES, it is bigger than you!) with a crushed shell.\nLegend is that he was crushed by Hercules when he was sent by Hera to kill him.\nSo Hera made Cancer a constellation for his work. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Cancer the crab is here, hoarding the treasure away from you.",
+      "long_descr": "Cancer the crab is here, hoarding the treasure away from you.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -5046,10 +5046,10 @@
       "alignment": -100,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "His metallic skin means that he could be the one which was killed by Hercules\nduring his first Labour.  His skin is so weapon-proof that Hercules had to use\nhis bare hands to tear the lion into two from its mouth!",
+      "description": "His metallic skin means that he could be the one which was killed by Hercules\nduring his first Labour.  His skin is so weapon-proof that Hercules had to use\nhis bare hands to tear the lion into two from its mouth!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Leo the lion is roaring at you, ready for a strike!",
+      "long_descr": "Leo the lion is roaring at you, ready for a strike!\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -5310,10 +5310,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "From what you have seen, you now realize that legends are legends, and Virgo\nmay not be the maid of chastity and purity at all!  But still she looks\ngorgeous and is waiting for your first move, whatever it is ...",
+      "description": "From what you have seen, you now realize that legends are legends, and Virgo\nmay not be the maid of chastity and purity at all!  But still she looks\ngorgeous and is waiting for your first move, whatever it is ...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Virgo is sitting here, winking at you suggestively ... you are alarmed!",
+      "long_descr": "Virgo is sitting here, winking at you suggestively ... you are alarmed!\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -5574,10 +5574,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a wise old man and can see people's thoughts through their eyes....\nNow all he can see from you is greed and bloodshed.",
+      "description": "He is a wise old man and can see people's thoughts through their eyes....\nNow all he can see from you is greed and bloodshed.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Libra, the fair and just, is staring at you, weighing up the sins of your past.",
+      "long_descr": "Libra, the fair and just, is staring at you, weighing up the sins of your past.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -5838,10 +5838,10 @@
       "alignment": -200,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Ever since he killed Orion in the myths, he has been punished by having\nSagittarius' arrow aimed at his heart forever.",
+      "description": "Ever since he killed Orion in the myths, he has been punished by having \nSagittarius' arrow aimed at his heart forever.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Scorpio is moving his tail towards you, waiting to put an end to some mortals.",
+      "long_descr": "Scorpio is moving his tail towards you, waiting to put an end to some mortals.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -6102,10 +6102,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a centaur and a well trained archer. No one can escape his arrows.",
+      "description": "He is a centaur and a well trained archer. No one can escape his arrows.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Sagittarius the centaur is waiting to let go of his well aimed arrow ...",
+      "long_descr": "Sagittarius the centaur is waiting to let go of his well aimed arrow ...\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -6366,10 +6366,10 @@
       "alignment": 700,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6395,7 +6395,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a mean-looking ram here.  He used to be a fierce fighter in the ancient\nwar but now the gods have decided to put him here, to live out the rest of his\ndays in peace.",
+      "description": "You see a mean-looking ram here.  He used to be a fierce fighter in the ancient\nwar but now the gods have decided to put him here, to live out the rest of his \ndays in peace.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Capricorn is here, feeling bored ... he wants a fight!",
+      "long_descr": "Capricorn is here, feeling bored ... he wants a fight!\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -6630,10 +6630,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6659,7 +6659,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The pretty Water Bearer is smiling at you, you think you'd better give her a\nhand with holding the vessel.",
+      "description": "The pretty Water Bearer is smiling at you, you think you'd better give her a \nhand with holding the vessel. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "The beautiful Aquarius is standing here, holding THE vessel.",
+      "long_descr": "The beautiful Aquarius is standing here, holding THE vessel.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -6894,10 +6894,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6923,7 +6923,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "She has been forced to serve her husband, who had been cursed to turn into a\nfish and she deserves your pity.",
+      "description": "She has been forced to serve her husband, who had been cursed to turn into a\nfish and she deserves your pity.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6958,7 +6958,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Pisces the mermaid is sitting here, waiting for your help.",
+      "long_descr": "Pisces the mermaid is sitting here, waiting for your help.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -7158,10 +7158,10 @@
       "alignment": -1000,
       "area": "Galaxy",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7187,7 +7187,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He was once a very handsome man but now has turned into an ugly big fish.\nSo he becomes jealous of any living thing which is more handsome than him.",
+      "description": "He was once a very handsome man but now has turned into an ugly big fish.\nSo he becomes jealous of any living thing which is more handsome than him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7222,7 +7222,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "Pisces the fish, is jealous of your approach...",
+      "long_descr": "Pisces the fish, is jealous of your approach...\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -7422,10 +7422,10 @@
       "alignment": 0,
       "area": "Galaxy",
       "armor": [
-        -8,
-        -8,
-        -8,
-        4
+        -80,
+        -80,
+        -80,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7451,7 +7451,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Huge Bear which resides in the northern skies is here.\nYou think you'd better turn back.  At least you have got a chance of survival.",
+      "description": "The Huge Bear which resides in the northern skies is here. \nYou think you'd better turn back.  At least you have got a chance of survival.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7486,7 +7486,7 @@
       "killed": 0,
       "leader": null,
       "level": 27,
-      "long_descr": "Ursa Major the bear is the last defense against any intruders.",
+      "long_descr": "Ursa Major the bear is the last defense against any intruders.\n",
       "mana": 100,
       "mana_dice": [
         27,
@@ -7540,7 +7540,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "Ursa Major the bear",
       "silver": 0,
       "size": 2,
@@ -7669,7 +7669,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196675,
+          "bits": 131139,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7686,10 +7686,10 @@
       "alignment": 700,
       "area": "Galaxy",
       "armor": [
-        -7,
-        -7,
-        -7,
-        2
+        -70,
+        -70,
+        -70,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7715,7 +7715,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "She is the Queen of Dignity; facing her you feel all your dignity has gone.",
+      "description": "She is the Queen of Dignity; facing her you feel all your dignity has gone.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7750,7 +7750,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "Cassiopeia, the queen of the Universe, is sitting on her throne.",
+      "long_descr": "Cassiopeia, the queen of the Universe, is sitting on her throne.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -7933,7 +7933,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196675,
+          "bits": 131139,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7950,10 +7950,10 @@
       "alignment": 700,
       "area": "Galaxy",
       "armor": [
-        -7,
-        -7,
-        -7,
-        2
+        -70,
+        -70,
+        -70,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7979,7 +7979,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "He is the King of Might as well as of the Universe. You suddenly feel very\nweak and useless in front of him.",
+      "description": "He is the King of Might as well as of the Universe. You suddenly feel very\nweak and useless in front of him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8014,7 +8014,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "Cepheus, the king of the Universe, is sitting on his throne.",
+      "long_descr": "Cepheus, the king of the Universe, is sitting on his throne.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -8197,7 +8197,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8214,10 +8214,10 @@
       "alignment": 1000,
       "area": "Galaxy",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8243,7 +8243,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is the Master of the Universe, (NOT He-Man!), the most powerful!\nEven the King and the Queen obey him.  As you look at him you notice he is\nactually a STAR, with dazzling bright light ... maybe you shouldn't have come\nhere at all?",
+      "description": "He is the Master of the Universe, (NOT He-Man!), the most powerful!  \nEven the King and the Queen obey him.  As you look at him you notice he is \nactually a STAR, with dazzling bright light ... maybe you shouldn't have come\nhere at all?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8278,7 +8278,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Polaris, the polar star, who commands the whole Universe, stands before you!",
+      "long_descr": "Polaris, the polar star, who commands the whole Universe, stands before you!\n",
       "mana": 100,
       "mana_dice": [
         15,

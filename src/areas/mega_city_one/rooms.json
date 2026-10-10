@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A road begins here in the glowing sands.  You follow it through a gate\nin a Plasteen wall onto the Megway of Mega-City One.",
+      "description": "A road begins here in the glowing sands.  You follow it through a gate\nin a Plasteen wall onto the Megway of Mega-City One.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the glowing sand of the badlands.",
+            "description": "You see the glowing sand of the badlands.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -31,7 +31,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,11 +88,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on one mile of over 13 and a half billion kilometers of\nroadway in Mega-City One.  The Megway continues north and south.",
+      "description": "You are on one mile of over 13 and a half billion kilometers of\nroadway in Mega-City One.  The Megway continues north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The entrance to Mega-City One is in this direction.",
+            "description": "The entrance to Mega-City One is in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -111,7 +111,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is an intersection ahead.",
+            "description": "There is an intersection ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -168,11 +168,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The Megway intersects with Junket Way here.  Junket Way is to the east,\nthe Megway continues north and south, and the Pustule Palace Cafe is\nto the west.",
+      "description": "The Megway intersects with Junket Way here.  Junket Way is to the east,\nthe Megway continues north and south, and the Pustule Palace Cafe is\nto the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -190,7 +190,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Junket way continues in this direction.",
+            "description": "Junket way continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -208,7 +208,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -226,7 +226,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Pustule Palace Cafe is in this direction.",
+            "description": "The Pustule Palace Cafe is in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -282,11 +282,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The traffic here is really congested due in part to the over 11 million\npeople driving Mo-Pads, the mobile homes which are constantly on the\nmove until their owners can find an apartment in one of the City-blocks.\nThe Megway continues north and south.",
+      "description": "The traffic here is really congested due in part to the over 11 million\npeople driving Mo-Pads, the mobile homes which are constantly on the\nmove until their owners can find an apartment in one of the City-blocks.\nThe Megway continues north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection lies in this direction.",
+            "description": "An intersection lies in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -305,7 +305,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -362,11 +362,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The Megway continues north and south.  On the off-ramps here you see\nmany of the citizens of Mega-City One doing nothing.  You see of\nevery hundred citizens, it can be guaranteed that 87 of them will\nbe totally unemployed, and that a further five will not work more\nthan ten hours a week.  To the east there is a dark alley and to the\nwest is Rietzik's Shuggy Hall.",
+      "description": "The Megway continues north and south.  On the off-ramps here you see\nmany of the citizens of Mega-City One doing nothing.  You see of\nevery hundred citizens, it can be guaranteed that 87 of them will\nbe totally unemployed, and that a further five will not work more\nthan ten hours a week.  To the east there is a dark alley and to the\nwest is Rietzik's Shuggy Hall.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -384,7 +384,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A dark alley lies to the east.",
+            "description": "A dark alley lies to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -402,7 +402,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A large plaza is in this direction.",
+            "description": "A large plaza is in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -420,7 +420,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A building is in this direction.",
+            "description": "A building is in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -476,11 +476,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the Central Plaza of the downtown district.  There are a couple\nof juves Boingging (tm) in the air above you.  Max Jaffa Boulevard goes\neast, the Megway continues north and south, and Bazza's Home for the\nTerminally Sarky is to the west.",
+      "description": "You are at the Central Plaza of the downtown district.  There are a couple\nof juves Boingging (tm) in the air above you.  Max Jaffa Boulevard goes\neast, the Megway continues north and south, and Bazza's Home for the\nTerminally Sarky is to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -498,7 +498,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Max Jaffa Boulevard goes in this direction.",
+            "description": "Max Jaffa Boulevard goes in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -516,7 +516,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -534,7 +534,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A home for Sarky people is to the west.",
+            "description": "A home for Sarky people is to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -590,11 +590,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Another major intersection which is being negotiated by vehicles that\nare bound to minimum speed limits.  Many Slow Driving offenses are being\nhanded out by the Judges.  The Megway goes north and south, a Parkway\ngoes east, and Nu Phisog Parlour is west.",
+      "description": "Another major intersection which is being negotiated by vehicles that\nare bound to minimum speed limits.  Many Slow Driving offenses are being\nhanded out by the Judges.  The Megway goes north and south, a Parkway\ngoes east, and Nu Phisog Parlour is west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A plaza is to the north.",
+            "description": "A plaza is to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -612,7 +612,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Ed Hilldreth Mem. Parkwy is to the east.",
+            "description": "Ed Hilldreth Mem. Parkwy is to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -630,7 +630,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -648,7 +648,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A City Block lies to the west.",
+            "description": "A City Block lies to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -704,11 +704,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As you travel the Megway you notice many citizens participating in their\nfavorite hobbies such as spot welding and metalwork, scratch building\nfashion Kneepads, giving blood, or just looking out the window.  The\nMegway continues north and south.",
+      "description": "As you travel the Megway you notice many citizens participating in their\nfavorite hobbies such as spot welding and metalwork, scratch building\nfashion Kneepads, giving blood, or just looking out the window.  The\nMegway continues north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -727,7 +727,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway continues in this direction.",
+            "description": "The Megway continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -784,11 +784,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The Megway ends here.  To the west is Ziggi Piggi's Home for the\nSemi-Stiff, to the east and south are construction areas, and the\nMegway goes north.",
+      "description": "The Megway ends here.  To the west is Ziggi Piggi's Home for the\nSemi-Stiff, to the east and south are construction areas, and the\nMegway goes north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Megway is ahead.",
+            "description": "The Megway is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -806,7 +806,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is construction this way.",
+            "description": "There is construction this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -824,7 +824,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is construction ahead.",
+            "description": "There is construction ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -842,7 +842,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Ziggi Piggi's Home the Semi-Stiff is ahead.",
+            "description": "Ziggi Piggi's Home the Semi-Stiff is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -898,12 +898,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Junket Way a small Skedway continues east and west.",
+      "description": "Junket Way a small Skedway continues east and west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -922,7 +922,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -978,12 +978,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a very dark and seedy alley.  This is just the right place for\na bite fight.  Bite fighting is an illegal activity where both combatants\ncan only use their sharpened teeth as weapons.",
+      "description": "You are in a very dark and seedy alley.  This is just the right place for\na bite fight.  Bite fighting is an illegal activity where both combatants\ncan only use their sharpened teeth as weapons.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1002,7 +1002,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1058,12 +1058,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Max Jaffa Boulevard continues east and west.",
+      "description": "Max Jaffa Boulevard continues east and west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1082,7 +1082,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A large plaza is to the west.",
+            "description": "A large plaza is to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1138,12 +1138,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The Parkway goes east and west.",
+      "description": "The Parkway goes east and west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1162,7 +1162,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1189,7 +1189,7 @@
       "is_living": false,
       "is_room": true,
       "mana_rate": 100,
-      "name": "Ed Hilldreth Memorial Parkway",
+      "name": "Ed Hilldreth Memorial Parkway ",
       "old_exit": [
         null,
         null,
@@ -1218,14 +1218,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A Mega-City One City Block is being constructed at this site.  A\ntypical block is from 100 to 1000 stories high with hundreds of\nthousands inhabitants.",
+      "description": "A Mega-City One City Block is being constructed at this site.  A\ntypical block is from 100 to 1000 stories high with hundreds of\nthousands inhabitants.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1281,13 +1281,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There is a second-hand kneepad stall is doing a brisk business with a\ngroup of juves on their way to school.  Junket Way goes west and Threep\nLane travels south.",
+      "description": "There is a second-hand kneepad stall is doing a brisk business with a\ngroup of juves on their way to school.  Junket Way goes west and Threep\nLane travels south.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Threep Lane continues ahead.",
+            "description": "Threep Lane continues ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1305,7 +1305,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Junket Way is ahead.",
+            "description": "Junket Way is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1361,11 +1361,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Threep Lane continues north and south.  There is a building to the east\nwith a sign next to the door.",
+      "description": "Threep Lane continues north and south.  There is a building to the east\nwith a sign next to the door.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1383,7 +1383,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A door to the east bodes ill.",
+            "description": "A door to the east bodes ill.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1401,7 +1401,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Threep Lane continues south.",
+            "description": "Threep Lane continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1424,7 +1424,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Throt and Gleep's Megger Store est. 2107",
+            "description": "Throt and Gleep's Megger Store est. 2107\n",
             "keyword": "sign"
           }
         }
@@ -1465,11 +1465,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Threep Lane continues north and south.  There is a dark alley to the west.",
+      "description": "Threep Lane continues north and south.  There is a dark alley to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Threep Lane continues north.",
+            "description": "Threep Lane continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1488,7 +1488,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection is ahead.",
+            "description": "An intersection is ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1506,7 +1506,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A dark alley is west.",
+            "description": "A dark alley is west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1562,11 +1562,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A proprietor of Uncle Sumpty's Ugly Emporium meanders by.  Threep Lane\ncontinues north and south while Max Jaffa Boulevard goes west.",
+      "description": "A proprietor of Uncle Sumpty's Ugly Emporium meanders by.  Threep Lane\ncontinues north and south while Max Jaffa Boulevard goes west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Threep Lane continues north.",
+            "description": "Threep Lane continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1585,7 +1585,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Threep Lane continues south.",
+            "description": "Threep Lane continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1603,7 +1603,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Max Jaffa Blvd continues west",
+            "description": "Max Jaffa Blvd continues west\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1659,11 +1659,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Threep Lane goes north from here while Ed Hilldreth Memorial Parkway goes\nwest.",
+      "description": "Threep Lane goes north from here while Ed Hilldreth Memorial Parkway goes\nwest.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Threep Lane continues north.",
+            "description": "Threep Lane continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1683,7 +1683,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Ed Hilldreth continues west.",
+            "description": "Ed Hilldreth continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1739,11 +1739,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Construction is under way for the Black Atlantic Tunnel to connect\nMega-City One and Brit-Cit One.",
+      "description": "Construction is under way for the Black Atlantic Tunnel to connect\nMega-City One and Brit-Cit One.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection lies north.",
+            "description": "An intersection lies north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1802,12 +1802,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A scabrous hole.  Run by Ernie Ramirez, an ex-perp, it is a meeting place\nfor the low-life in the area.",
+      "description": "A scabrous hole.  Run by Ernie Ramirez, an ex-perp, it is a meeting place\nfor the low-life in the area.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection lies east.",
+            "description": "An intersection lies east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1865,12 +1865,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A sleazy dive and the meeting place of a lot of perps.  Shuggy is a\ntwenty-second Century version of pool, played on a hilly table, usually\nwith large side bets.",
+      "description": "A sleazy dive and the meeting place of a lot of perps.  Shuggy is a\ntwenty-second Century version of pool, played on a hilly table, usually\nwith large side bets.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection lies east.",
+            "description": "An intersection lies east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1928,12 +1928,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is an experimental psychiatric home.  Named after a 20th Century\nvid-critic, the home attempts, by various methods, to readjust the\nsocially unacceptable attitudes of the inmates.",
+      "description": "This is an experimental psychiatric home.  Named after a 20th Century\nvid-critic, the home attempts, by various methods, to readjust the\nsocially unacceptable attitudes of the inmates.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A large plaza lies east.",
+            "description": "A large plaza lies east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1991,12 +1991,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Opened as a direct rival to the New You Face Parlour chain to offer quick\nand cheap face-changing facilities to the general public.  However,\nsince the closure of Sump's Ugly clinics, the craze for face-changing has\ndied down.",
+      "description": "Opened as a direct rival to the New You Face Parlour chain to offer quick\nand cheap face-changing facilities to the general public.  However,\nsince the closure of Sump's Ugly clinics, the craze for face-changing has\ndied down.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection lies east.",
+            "description": "An intersection lies east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2054,12 +2054,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The only suspended animation parlour in the area.  It has a high turnover\nrate.  It is rumored that the patrons are being used in body sharking and\norgan legging activities.",
+      "description": "The only suspended animation parlour in the area.  It has a high turnover\nrate.  It is rumored that the patrons are being used in body sharking and\norgan legging activities.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An intersection lies east.",
+            "description": "An intersection lies east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2117,14 +2117,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This place promises to provide everything that the citizens don't need,\nwith the utmost discourtesy.  Of course, something as crazy as this was\nbound to succeed.  There is a door to the north with a slot next to it.\nThere is also a sign next to the slot.",
+      "description": "This place promises to provide everything that the citizens don't need,\nwith the utmost discourtesy.  Of course, something as crazy as this was\nbound to succeed.  There is a door to the north with a slot next to it.\nThere is also a sign next to the slot.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2163,7 +2163,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "To open insert card.",
+            "description": "To open insert card.\n",
             "keyword": "sign"
           }
         }
@@ -2204,14 +2204,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Many useless items stock the shelves of this stockroom.  A door leads\nsouth and large vault door is to the north.",
+      "description": "Many useless items stock the shelves of this stockroom.  A door leads\nsouth and large vault door is to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2230,7 +2230,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2250,7 +2250,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This vault seems impervious to breaking.  There is a keyhole in the lock\nhowever.",
+            "description": "This vault seems impervious to breaking.  There is a keyhole in the lock\nhowever.\n",
             "keyword": "vault door"
           }
         }
@@ -2291,7 +2291,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The vault is musty with a slight smell of ozone in the air.",
+      "description": "The vault is musty with a slight smell of ozone in the air.\n",
       "exit": [
         null,
         null,
@@ -2300,7 +2300,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },

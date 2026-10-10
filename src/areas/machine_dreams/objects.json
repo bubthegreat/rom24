@@ -19,14 +19,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "'Time on the ground is time wasted.'",
-            "keyword": "motto"
+            "description": "These are a set of sturdy leather leggings with small brass bells sewn on.\nThey look like the leggings worn by Morris dancers.  There is a motto tooled\ninto the leather.\n",
+            "keyword": "bells morris"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "These are a set of sturdy leather leggings with small brass bells sewn on.\nThey look like the leggings worn by Morris dancers.  There is a motto tooled\ninto the leather.",
-            "keyword": "bells morris"
+            "description": "'Time on the ground is time wasted.'\n",
+            "keyword": "motto"
           }
         }
       ],
@@ -115,7 +115,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is a fine linen handkerchief used for ritual Morris dances.",
+            "description": "This is a fine linen handkerchief used for ritual Morris dances.\n",
             "keyword": "handkerchief hankie kerchief"
           }
         }
@@ -206,7 +206,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is a fine linen sash used for ritual Morris dances.",
+            "description": "This is a fine linen sash used for ritual Morris dances.\n",
             "keyword": "sash"
           }
         }
@@ -296,7 +296,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Made from the wood of a Yule Tree, this staff is about one meter long and\nhighly polished.  It looks more like a ritual device than a weapon.",
+            "description": "Made from the wood of a Yule Tree, this staff is about one meter long and\nhighly polished.  It looks more like a ritual device than a weapon.\n",
             "keyword": "stick staff"
           }
         }

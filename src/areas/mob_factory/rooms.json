@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find that you have entered a strange factory. This factory doesn't\nmake cars or computers or something - it makes mobs! The sound of\nmachinery can be heard in the background; the grinding gears drive you\ncrazy! To the north you see the storage area, to the south the\nforeman's office, to the east the entrance hallway, and to the west the\nfamiliar paving of wall road.",
+      "description": "You find that you have entered a strange factory. This factory doesn't\nmake cars or computers or something - it makes mobs! The sound of\nmachinery can be heard in the background; the grinding gears drive you\ncrazy! To the north you see the storage area, to the south the\nforeman's office, to the east the entrance hallway, and to the west the\nfamiliar paving of wall road.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -122,7 +122,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is where the raw materials from which mobs are manufactured are\nstored. You see sacks of sawdust, cans of pink paint, a large box\ncontaining wigs and a bottle mysteriously labelled \"solution x\". Exits\nare more of storage to the east and north, and entrance to the mob\nfactory to the south.",
+      "description": "This is where the raw materials from which mobs are manufactured are\nstored. You see sacks of sawdust, cans of pink paint, a large box\ncontaining wigs and a bottle mysteriously labelled \"solution x\". Exits\nare more of storage to the east and north, and entrance to the mob\nfactory to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -219,7 +219,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is where the raw materials from which mobs are manufactured are\nstored. You see sacks of sawdust, cans of pink paint, a large box\ncontaining wigs and a bottle mysteriously labelled \"solution X\". Exits\nare more of storage to the east and south.",
+      "description": "This is where the raw materials from which mobs are manufactured are\nstored. You see sacks of sawdust, cans of pink paint, a large box\ncontaining wigs and a bottle mysteriously labelled \"solution X\". Exits\nare more of storage to the east and south.\n",
       "exit": [
         null,
         {
@@ -299,7 +299,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the office of the mob factory foreman. The room is sparsely\nfurnished with a metal desk, a couple of chairs, a shelf with helmets\nof various sizes and a Sports Illustrated Swimsuit calendar on the west\nwall. Exits lead north to the mob factory entrance and south to the\nforeman's bathroom.",
+      "description": "This is the office of the mob factory foreman. The room is sparsely\nfurnished with a metal desk, a couple of chairs, a shelf with helmets\nof various sizes and a Sports Illustrated Swimsuit calendar on the west\nwall. Exits lead north to the mob factory entrance and south to the\nforeman's bathroom.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -379,7 +379,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the place where the foreman makes frequent visits. The smell\nhere is very strong and reminds you of bovine excrement! There is a\nshower to the back, and a urinal to the left. On the floor you can\nsee stains of a very suspicious nature. The only exit leads north to\nthe foreman's office.",
+      "description": "This is the place where the foreman makes frequent visits. The smell\nhere is very strong and reminds you of bovine excrement! There is a\nshower to the back, and a urinal to the left. On the floor you can\nsee stains of a very suspicious nature. The only exit leads north to\nthe foreman's office.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -442,7 +442,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is where the raw materials from which mobs are manufactured are\nstored. You see sacks of sawdust, cans of pink paint, a large box\ncontaining wigs and a bottle mysteriously labelled \"solution X\". Exits\nare more of storage to the west and south, and an inspection room to\nthe east.",
+      "description": "This is where the raw materials from which mobs are manufactured are\nstored. You see sacks of sawdust, cans of pink paint, a large box\ncontaining wigs and a bottle mysteriously labelled \"solution X\". Exits\nare more of storage to the west and south, and an inspection room to\nthe east.\n",
       "exit": [
         null,
         {
@@ -539,7 +539,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is where the raw materials from which mobs are manufactured are\nstored. You see sacks of sawdust, cans of pink paint, a large box\ncontaining wigs and a bottle mysteriously labelled \"solution X\". Exits\nare more of storage to the west and north, an inspection room to the\neast and the entrance hallway to the south.",
+      "description": "This is where the raw materials from which mobs are manufactured are\nstored. You see sacks of sawdust, cans of pink paint, a large box\ncontaining wigs and a bottle mysteriously labelled \"solution X\". Exits\nare more of storage to the west and north, an inspection room to the\neast and the entrance hallway to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -653,7 +653,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the entrance hallway of the mob factory. The sound\nof machinery gets louder now, and you can hear people shouting in the\ndistance. Every once in a while you get creepy feeling that a pair of\neyes is observing you...... Exits are north to the storage area, east\nto the entrance hallway, south to the cafeteria and west to the mob\nfactory entrance.",
+      "description": "You are standing in the entrance hallway of the mob factory. The sound\nof machinery gets louder now, and you can hear people shouting in the\ndistance. Every once in a while you get creepy feeling that a pair of\neyes is observing you...... Exits are north to the storage area, east\nto the entrance hallway, south to the cafeteria and west to the mob\nfactory entrance.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -767,7 +767,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find that you have entered the cafeteria of the mob factory. There\nare many workers eating at the numerous tables placed around the room.\nThe food doesn't look too appetising, but the factory workers don't\nseem to care. There are many places where food and drink have been\nspilled on the ground. Exits are north to the entrance hallway and\nsouth to the mob factory cafeteria.",
+      "description": "You find that you have entered the cafeteria of the mob factory. There\nare many workers eating at the numerous tables placed around the room.\nThe food doesn't look too appetising, but the factory workers don't\nseem to care. There are many places where food and drink have been\nspilled on the ground. Exits are north to the entrance hallway and\nsouth to the mob factory cafeteria.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -847,7 +847,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find that you have entered the cafeteria of the mob factory. There\nare many workers eating at the numerous tables placed around the room.\nThe food doesn't look too appetising, but the factory workers don't\nseem to care. There are many places where food and drink have been\nspilled on the ground. The only exit is north to the mob factory\ncafeteria.",
+      "description": "You find that you have entered the cafeteria of the mob factory. There\nare many workers eating at the numerous tables placed around the room.\nThe food doesn't look too appetising, but the factory workers don't\nseem to care. There are many places where food and drink have been\nspilled on the ground. The only exit is north to the mob factory\ncafeteria.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -910,7 +910,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the mob factory inspections room. This is where the\nmobs manufactured on the assembly lines are inspected for defects. A\nwhole team of inspectors from the Midgaard Inspections Bureau is\nstanding around, trying to look busy. Exits are south to the mob\nfactory inspection room, east to the primary assembly line and west to\nthe storage area.",
+      "description": "You have entered the mob factory inspections room. This is where the\nmobs manufactured on the assembly lines are inspected for defects. A\nwhole team of inspectors from the Midgaard Inspections Bureau is\nstanding around, trying to look busy. Exits are south to the mob\nfactory inspection room, east to the primary assembly line and west to\nthe storage area.\n",
       "exit": [
         null,
         {
@@ -1007,7 +1007,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the mob factory inspections room. This is where the\nmobs manufactured on the assembly lines are inspected for defects. A\nwhole team of inspectors from the Midgaard Inspections Bureau is\nstanding around, trying to look busy. Exits are south to the mob\nfactory inspection room, east to the primary assembly line and west to\nthe storage area.",
+      "description": "You have entered the mob factory inspections room. This is where the\nmobs manufactured on the assembly lines are inspected for defects. A\nwhole team of inspectors from the Midgaard Inspections Bureau is\nstanding around, trying to look busy. Exits are south to the mob\nfactory inspection room, east to the primary assembly line and west to\nthe storage area.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1121,7 +1121,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the entrance hallway of the mob factory. The sound\nof machinery gets louder now, and you can hear people shouting in the\ndistance. Every once in a while you get creepy feeling that a pair of\neyes is observing you...... Exits are north to the inspection room,\neast to the primary assembly line, south to the reject room and west\nto the entrance hallway.",
+      "description": "You are standing in the entrance hallway of the mob factory. The sound\nof machinery gets louder now, and you can hear people shouting in the\ndistance. Every once in a while you get creepy feeling that a pair of\neyes is observing you...... Exits are north to the inspection room,\neast to the primary assembly line, south to the reject room and west\nto the entrance hallway.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1235,7 +1235,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the factory reject room. All the mobs that are manufactured\nincorrectly or have some defect are placed here before subsequent\ndestruction. You shudder at the many deformed and grotesque shapes\npresent before you. Exits are south to the reject room and north to\nthe entrance hallway.",
+      "description": "This is the factory reject room. All the mobs that are manufactured\nincorrectly or have some defect are placed here before subsequent\ndestruction. You shudder at the many deformed and grotesque shapes\npresent before you. Exits are south to the reject room and north to\nthe entrance hallway.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1315,7 +1315,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the factory reject room. All the mobs that are manufactured\nincorrectly or have some defect are placed here before subsequent\ndestruction. You shudder at the many deformed and grotesque shapes\npresent before you. The only exit is north to the reject room.",
+      "description": "This is the factory reject room. All the mobs that are manufactured\nincorrectly or have some defect are placed here before subsequent\ndestruction. You shudder at the many deformed and grotesque shapes\npresent before you. The only exit is north to the reject room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1378,7 +1378,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line, south to the primary assembly\nline and west to the inspection room.",
+      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line, south to the primary assembly\nline and west to the inspection room.\n",
       "exit": [
         null,
         {
@@ -1475,7 +1475,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line, north and south to the primary\nassembly line and west to the inspection room.",
+      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line, north and south to the primary\nassembly line and west to the inspection room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1589,7 +1589,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line, north and south to the primary\nassembly line and west to the entrance hallway.",
+      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line, north and south to the primary\nassembly line and west to the entrance hallway.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1703,7 +1703,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line, north and south to the primary\nassembly line.",
+      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line, north and south to the primary\nassembly line.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1800,7 +1800,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line and north to the primary\nassembly line.",
+      "description": "This is the primary assembly line of the mob factory. Here, all the\nmobs seen roaming around the city of Midgaard are manufactured from\nraw materials. There is a big conveyor belt present which makes a lot\nof noise! It seems that the workers are making drunks today. Exits are\neast to the secondary assembly line and north to the primary\nassembly line.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1880,7 +1880,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are south to the secondary assembly\nline and west to the primary assembly line.",
+      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are south to the secondary assembly\nline and west to the primary assembly line.\n",
       "exit": [
         null,
         null,
@@ -1960,7 +1960,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are north and south to the secondary\nassembly line and west to the primary assembly line.",
+      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are north and south to the secondary\nassembly line and west to the primary assembly line.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2057,7 +2057,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are north and south to the secondary\nassembly line and west to the primary assembly line.",
+      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are north and south to the secondary\nassembly line and west to the primary assembly line.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2154,7 +2154,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are north and south to the secondary\nassembly line and west to the primary assembly line.",
+      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are north and south to the secondary\nassembly line and west to the primary assembly line.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2251,7 +2251,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are north to the secondary\nassembly line and west to the primary assembly line.",
+      "description": "This is the secondary asembly line of the mob factory. You are\nsurprised to see cityguard heads come floating on the conveyor belt!\nThe very sight is sickening, but the workers seem to be quite\ncheerful about their work. Exits are north to the secondary\nassembly line and west to the primary assembly line.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {

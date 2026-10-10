@@ -11,7 +11,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 1,
             "modifier": -2,
             "type": -1,
@@ -32,7 +32,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It feels heavy.",
+            "description": "It feels heavy.\n",
             "keyword": "ring"
           }
         }
@@ -123,7 +123,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Ew.  This must have been the mapper that was lost in Moria.  His rotted hand\nstill clutches a partially digested map...",
+            "description": "Ew.  This must have been the mapper that was lost in Moria.  His rotted hand\nstill clutches a partially digested map...\n",
             "keyword": "corpse"
           }
         }
@@ -285,7 +285,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 18,
             "modifier": -1,
             "type": -1,
@@ -306,7 +306,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's old and rusted, but it still has a good edge.",
+            "description": "It's old and rusted, but it still has a good edge.\n",
             "keyword": "dagger"
           }
         }
@@ -388,7 +388,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 3,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -484,7 +484,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 14,
             "location": 18,
             "modifier": -2,
             "type": -1,
@@ -505,7 +505,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is the biggest club you have ever seen!  The giant didn't even bother to\ntrim the roots off the end.",
+            "description": "This is the biggest club you have ever seen!  The giant didn't even bother to\ntrim the roots off the end.\n",
             "keyword": "club tree"
           }
         }
@@ -589,7 +589,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 8,
             "location": 2,
             "modifier": -1,
             "type": -1,
@@ -610,7 +610,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They're heavy and smelly and would probably slow you down...but they do look\nlike good armor.",
+            "description": "They're heavy and smelly and would probably slow you down...but they do look\nlike good armor.\n",
             "keyword": "furs"
           }
         }
@@ -700,7 +700,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks rather strange!",
+            "description": "It looks rather strange!\n",
             "keyword": "potion purple"
           }
         }
@@ -782,7 +782,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 20,
             "modifier": -1,
             "type": -1,
@@ -887,7 +887,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Let's put it this way - I wouldn't eat it !",
+            "description": "Let's put it this way - I wouldn't eat it !\n",
             "keyword": "mushroom"
           }
         }
@@ -967,8 +967,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 8,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -979,8 +979,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 8,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1000,7 +1000,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a medium sized, beautifully crafted dirk made from grey alloy.\nIts blade is double-edged and very thin ... this looks like a good\nthieves weapon.",
+            "description": "It's a medium sized, beautifully crafted dirk made from grey alloy.\nIts blade is double-edged and very thin ... this looks like a good\nthieves weapon.\n",
             "keyword": "dirk"
           }
         }
@@ -1083,7 +1083,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 12,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -1104,7 +1104,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has an edge sharp enough to cut a passing thought. A good find, this.",
+            "description": "It has an edge sharp enough to cut a passing thought. A good find, this.\n",
             "keyword": "axe"
           }
         }
@@ -1195,7 +1195,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's much heavier than a long sword, but not as well balanced.",
+            "description": "It's much heavier than a long sword, but not as well balanced.\n",
             "keyword": "sword"
           }
         }
@@ -1277,9 +1277,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": 1,
+            "level": 3,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1289,9 +1289,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 3,
+            "location": 17,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1310,7 +1310,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a stout wooden rod with two spiked balls attached, each weighing over 2\npounds.  It's a little worn for wear, but looks most painful.",
+            "description": "It's a stout wooden rod with two spiked balls attached, each weighing over 2\npounds.  It's a little worn for wear, but looks most painful.\n",
             "keyword": "flail"
           }
         }
@@ -1392,7 +1392,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 6,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -1413,7 +1413,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A metal shaft mounted with an iron head, shaped into armor-shattering form.",
+            "description": "A metal shaft mounted with an iron head, shaped into armor-shattering form.\n",
             "keyword": "mace"
           }
         }
@@ -1503,7 +1503,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's curved like a scimitar, only with no recurved blade and a tip designed\nfor piercing as well as slashing.",
+            "description": "It's curved like a scimitar, only with no recurved blade and a tip designed\nfor piercing as well as slashing.\n",
             "keyword": "falchion"
           }
         }
@@ -1585,7 +1585,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 10,
             "location": 17,
             "modifier": -1,
             "type": -1,
@@ -1606,7 +1606,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks a lot like a staff with a pruning knife tied to the end, but it's\nquite effective.",
+            "description": "It looks a lot like a staff with a pruning knife tied to the end, but it's\nquite effective.\n",
             "keyword": "voulge"
           }
         }
@@ -1698,7 +1698,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You'll become as evil as the weapon, if you use it!",
+            "description": "You'll become as evil as the weapon, if you use it!\n",
             "keyword": "blade"
           }
         }
@@ -1787,8 +1787,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 7,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1799,8 +1799,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 7,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1904,7 +1904,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks informative.",
+            "description": "It looks informative.\n",
             "keyword": "scroll"
           }
         }
@@ -1995,7 +1995,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It wasn't meant to be food, - Certainly not for humans.",
+            "description": "It wasn't meant to be food, - Certainly not for humans.\n",
             "keyword": "slime mold"
           }
         }
@@ -2084,7 +2084,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It wasn't meant to be food, - Certainly not for humans.",
+            "description": "It wasn't meant to be food, - Certainly not for humans.\n",
             "keyword": "slime mold"
           }
         }
@@ -2165,7 +2165,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 10,
             "location": 17,
             "modifier": -2,
             "type": -1,
@@ -2186,7 +2186,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a superb weapon for warrior or mage.",
+            "description": "It's a superb weapon for warrior or mage.\n",
             "keyword": "staff"
           }
         }
@@ -2278,7 +2278,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks healthy.",
+            "description": "It looks healthy.\n",
             "keyword": "potion black"
           }
         }
@@ -2361,7 +2361,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 13,
             "location": 12,
             "modifier": -20,
             "type": -1,
@@ -2382,14 +2382,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The runes says : Funthark.",
-            "keyword": "runes"
+            "description": "You see it has some sort of runes on it.\n",
+            "keyword": "staff oak"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see it has some sort of runes on it.",
-            "keyword": "staff oak"
+            "description": "The runes says : Funthark.\n",
+            "keyword": "runes"
           }
         }
       ],
@@ -2471,9 +2471,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -1,
+            "level": 7,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2483,9 +2483,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 7,
+            "location": 17,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2504,7 +2504,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like an excellent weapon for thieves.",
+            "description": "It looks like an excellent weapon for thieves.\n",
             "keyword": "dagger light silver"
           }
         }
@@ -2586,9 +2586,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
+            "level": 9,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2598,9 +2598,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 9,
+            "location": 2,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2619,7 +2619,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a huge length of wood studded with iron spikes and bands. You wouldn't\nwant to meet this in a dark alley...",
+            "description": "It's a huge length of wood studded with iron spikes and bands. You wouldn't\nwant to meet this in a dark alley...\n",
             "keyword": "star morning"
           }
         }
@@ -2709,7 +2709,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n    * * * MORIA - Map 2 * * *\n     = = =============== = =\n\nMaze--Maze\n |     |    (Map 1)\n |    Maze--Tunnel*\n |\nMaze--Maze--Maze--Maze\n              |\n     Large--Large\n     Cave   Cave\n      |       |\n     Large--Large--Tunnel--End of\n     Cave    Cave    |     Tunnel\n                   *Hole\n                  (Map 3)",
+            "description": ".\n    * * * MORIA - Map 2 * * *\n     = = =============== = =\n\nMaze--Maze\n |     |    (Map 1)\n |    Maze--Tunnel*\n |\nMaze--Maze--Maze--Maze\n              |\n     Large--Large\n     Cave   Cave\n      |       |\n     Large--Large--Tunnel--End of\n     Cave    Cave    |     Tunnel\n                   *Hole\n                  (Map 3)\n",
             "keyword": "map moria second"
           }
         }
@@ -2797,7 +2797,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n                                                   (Map 1*)\n                             Long                     |\n        Tunnel----Tunnel----Tunnel--Tunnel--Tunnel--Tunnel\n          |                   |\n          |                  Gold--Gold\n          |                  Cave  Cave\n          |                   |      |\n          |                  Gold--Gold---Passage\n          |                  Cave  Cave      |\n          |                   |           Passage--Tunnel--Tunnel--Tunnel\n          |          Dark*---Gold            |\n          |         Passage  Cave            |     Secret\n          |                               Passage  Chamber\n          |                      Hole        |       |\n          |                        |      Passage  Secret\n        Large   Large   Large    Small       |     Chamber--Cave--Cave\n        Tunnel--Tunnel--Tunnel--Passage      |                |      |\n          |                        |      Passage-----------Cave--Cave\n          |                       Long\n          |                      Tunnel\n         Wet    Small  Small       |\n        Tunnel--Maze---Maze   Inscription\n          |       |      |         |\n         Wet    Small--Small-----Small\n        Tunnel  Maze   Maze      Maze\n          |       |                |\n          |      Wet    Wet      End of\n        Water    Maze---Maze-----Tunnel\n          |       |      |\n        Water---Water  End of\n                       Maze*\n                      (Map 2)",
+            "description": ".\n                                                   (Map 1*)\n                             Long                     |\n        Tunnel----Tunnel----Tunnel--Tunnel--Tunnel--Tunnel\n          |                   |\n          |                  Gold--Gold\n          |                  Cave  Cave\n          |                   |      |\n          |                  Gold--Gold---Passage\n          |                  Cave  Cave      |\n          |                   |           Passage--Tunnel--Tunnel--Tunnel\n          |          Dark*---Gold            |\n          |         Passage  Cave            |     Secret\n          |                               Passage  Chamber\n          |                      Hole        |       |\n          |                        |      Passage  Secret\n        Large   Large   Large    Small       |     Chamber--Cave--Cave\n        Tunnel--Tunnel--Tunnel--Passage      |                |      |\n          |                        |      Passage-----------Cave--Cave\n          |                       Long\n          |                      Tunnel\n         Wet    Small  Small       |\n        Tunnel--Maze---Maze   Inscription\n          |       |      |         |\n         Wet    Small--Small-----Small\n        Tunnel  Maze   Maze      Maze\n          |       |                |\n          |      Wet    Wet      End of\n        Water    Maze---Maze-----Tunnel\n          |       |      |\n        Water---Water  End of\n                       Maze*\n                      (Map 2)\n",
             "keyword": "map moria third"
           }
         }

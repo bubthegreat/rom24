@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -900,
       "area": "Dragon Tower",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This small dragon hisses at you as you enter the room.  Although it is only a\nfew feet long, its sharp teeth make you think twice about petting it.",
+      "description": "This small dragon hisses at you as you enter the room.  Although it is only a\nfew feet long, its sharp teeth make you think twice about petting it.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A dragon hatchling is here, chewing on a bone.",
+      "long_descr": "A dragon hatchling is here, chewing on a bone.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -143,12 +143,12 @@
       "reply": 0,
       "res_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 146,
+          "bits": 18,
           "flags_ref": "imm_flags"
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the dragon hatchling",
       "silver": 0,
       "size": 2,
@@ -244,7 +244,7 @@
       "vnum": 2200,
       "vuln_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 288,
+          "bits": 32,
           "flags_ref": "imm_flags"
         }
       },
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -900,
       "area": "Dragon Tower",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This horrible creature is a bizarre cross between a man and a dragon.  He\nhas black scales and a seven foot wingspan.  He scowls at you and hefts his\nspear as you enter the room.",
+      "description": "This horrible creature is a bizarre cross between a man and a dragon.  He \nhas black scales and a seven foot wingspan.  He scowls at you and hefts his \nspear as you enter the room.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "The Draconian is standing here.",
+      "long_descr": "The Draconian is standing here.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": -1000,
       "area": "Dragon Tower",
       "armor": [
-        -8,
-        -8,
-        -8,
-        6
+        -80,
+        -80,
+        -80,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He doesn't look happy to see you.",
+      "description": "He doesn't look happy to see you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 27,
-      "long_descr": "The lord of this crypt is here.",
+      "long_descr": "The lord of this crypt is here.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196611,
+          "bits": 131075,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -900,
       "area": "Dragon Tower",
       "armor": [
-        -5,
-        -5,
-        -5,
-        3
+        -50,
+        -50,
+        -50,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A powerful looking mage is standing in this room studying his spells.  You are\nsurprised at the fact that he is human, and realize that he must be very\npowerful to have been accepted by the creatures which live here.",
+      "description": "A powerful looking mage is standing in this room studying his spells.  You are\nsurprised at the fact that he is human, and realize that he must be very\npowerful to have been accepted by the creatures which live here.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "A man is here, studying some books.",
+      "long_descr": "A man is here, studying some books.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -1086,10 +1086,10 @@
       "alignment": -900,
       "area": "Dragon Tower",
       "armor": [
-        -5,
-        -5,
-        -5,
-        5
+        -50,
+        -50,
+        -50,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A Draconian stands here, dressed in simple robes.  Around his neck you\nnotice a golden medallion in the shape of a five headed dragon.",
+      "description": "A Draconian stands here, dressed in simple robes.  Around his neck you \nnotice a golden medallion in the shape of a five headed dragon.  \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "A Draconian is here, deep in thought.",
+      "long_descr": "A Draconian is here, deep in thought.          \n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -900,
       "area": "Dragon Tower",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The king of the draconians sits here on a golden throne.  He looks as\nthough he could crush your head with a single blow.  Yet you sense that he\nis controlled by a greater power.",
+      "description": "The king of the draconians sits here on a golden throne.  He looks as \nthough he could crush your head with a single blow.  Yet you sense that he \nis controlled by a greater power. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "A Draconian wearing fine clothes is here, pondering his greatness.",
+      "long_descr": "A Draconian wearing fine clothes is here, pondering his greatness.          \n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -500,
       "area": "Dragon Tower",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is a concubine of the king.  She is lounging here, wearing nothing at\nall.  You find yourself strangely repulsed as she draws a knife and\nprepares to defend herself.",
+      "description": "This is a concubine of the king.  She is lounging here, wearing nothing at \nall.  You find yourself strangely repulsed as she draws a knife and \nprepares to defend herself. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A concubine is resting here.",
+      "long_descr": "A concubine is resting here. \n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": -800,
       "area": "Dragon Tower",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This creature has devoted its life to defending the king.  Your intrusion has\nnot pleased it.",
+      "description": "This creature has devoted its life to defending the king.  Your intrusion has\nnot pleased it.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 18,
-      "long_descr": "A bodyguard is here, staring at you menacingly.",
+      "long_descr": "A bodyguard is here, staring at you menacingly. \n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": -1000,
       "area": "Dragon Tower",
       "armor": [
-        -22,
-        -22,
-        -22,
-        2
+        -220,
+        -220,
+        -220,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see before you the master of this Tower, Tiamat.  She frowns at you as she\nprepares to make you pay for your insolence ... with your lives!",
+      "description": "You see before you the master of this Tower, Tiamat.  She frowns at you as she\nprepares to make you pay for your insolence ... with your lives!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 52,
-      "long_descr": "A five headed dragon hisses at you as you enter this room.",
+      "long_descr": "A five headed dragon hisses at you as you enter this room.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": -1000,
       "area": "Dragon Tower",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This huge red dragon dominates the chamber.  As you turn to flee, he grins at\nyou and invites you to stay ... forever!",
+      "description": "This huge red dragon dominates the chamber.  As you turn to flee, he grins at\nyou and invites you to stay ... forever! \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 45,
-      "long_descr": "A red dragon is here, contemplating your existence.",
+      "long_descr": "A red dragon is here, contemplating your existence. \n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -2519,7 +2519,7 @@
       "reply": 0,
       "res_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 146,
+          "bits": 18,
           "flags_ref": "imm_flags"
         }
       },
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -900,
       "area": "Dragon Tower",
       "armor": [
-        -13,
-        -13,
-        -13,
-        5
+        -130,
+        -130,
+        -130,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This huge black wyrm laughs at your puny weapons.  You realize that he is not\ngoing to roll over and die for you.",
+      "description": "This huge black wyrm laughs at your puny weapons.  You realize that he is not\ngoing to roll over and die for you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 39,
-      "long_descr": "A black dragon is here, laughing at your insolence.",
+      "long_descr": "A black dragon is here, laughing at your insolence. \n",
       "mana": 100,
       "mana_dice": [
         19,
@@ -2783,7 +2783,7 @@
       "reply": 0,
       "res_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 146,
+          "bits": 18,
           "flags_ref": "imm_flags"
         }
       },
@@ -2884,7 +2884,7 @@
       "vnum": 2222,
       "vuln_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 800,
+          "bits": 544,
           "flags_ref": "imm_flags"
         }
       },
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -1000,
       "area": "Dragon Tower",
       "armor": [
-        -12,
-        -12,
-        -12,
-        5
+        -120,
+        -120,
+        -120,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This dragon towers over you.  Recalling your previous experiences with white\ndragons, you are not afraid.  She smiles at you and says 'I think you will find\nme a greater challenge than my offspring.'",
+      "description": "This dragon towers over you.  Recalling your previous experiences with white\ndragons, you are not afraid.  She smiles at you and says 'I think you will find\nme a greater challenge than my offspring.'\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 37,
-      "long_descr": "A white dragon is here, waiting for you.",
+      "long_descr": "A white dragon is here, waiting for you. \n",
       "mana": 100,
       "mana_dice": [
         18,
@@ -3047,7 +3047,7 @@
       "reply": 0,
       "res_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 146,
+          "bits": 18,
           "flags_ref": "imm_flags"
         }
       },
@@ -3148,7 +3148,7 @@
       "vnum": 2223,
       "vuln_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 416,
+          "bits": 160,
           "flags_ref": "imm_flags"
         }
       },
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -1000,
       "area": "Dragon Tower",
       "armor": [
-        -14,
-        -14,
-        -14,
-        4
+        -140,
+        -140,
+        -140,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This huge beast appears to be the most directly related to the draconians.\nShe looks at you with sorrow in her eyes and says 'You have slaughtered my\nchildren.  Prepare to die.'",
+      "description": "This huge beast appears to be the most directly related to the draconians. \nShe looks at you with sorrow in her eyes and says 'You have slaughtered my \nchildren.  Prepare to die.'\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 41,
-      "long_descr": "A green dragon is here, looking distraught.",
+      "long_descr": "A green dragon is here, looking distraught. \n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -3311,7 +3311,7 @@
       "reply": 0,
       "res_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 146,
+          "bits": 18,
           "flags_ref": "imm_flags"
         }
       },
@@ -3412,7 +3412,7 @@
       "vnum": 2225,
       "vuln_flags": {
         "__class__/rom24.bit.Bit": {
-          "bits": 33056,
+          "bits": 32800,
           "flags_ref": "imm_flags"
         }
       },
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -800,
       "area": "Dragon Tower",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A hydra is here, guarding the entrance to a sealed vault.  You have the feeling\nit isn't happy to see you.",
+      "description": "A hydra is here, guarding the entrance to a sealed vault.  You have the feeling\nit isn't happy to see you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 18,
-      "long_descr": "A hydra is here, blocking the doorway.",
+      "long_descr": "A hydra is here, blocking the doorway. \n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a large hydra",
       "silver": 0,
       "size": 2,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327683,
+          "bits": 262147,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 0,
       "area": "Dragon Tower",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks like he's under a lot of stress.  He would probably like it if you\nleft him alone.",
+      "description": "He looks like he's under a lot of stress.  He would probably like it if you\nleft him alone.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A Human slave is here, hard at work.",
+      "long_descr": "A Human slave is here, hard at work.          \n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -400,
       "area": "Dragon Tower",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This used to be one of the warriors of this tribe.  He was denied his final\nrest, however, and now guards this corridor tirelessly as a zombie.",
+      "description": "This used to be one of the warriors of this tribe.  He was denied his final\nrest, however, and now guards this corridor tirelessly as a zombie.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A Draconian zombie is here, staring at nothing in particular.",
+      "long_descr": "A Draconian zombie is here, staring at nothing in particular.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -4108,7 +4108,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a Draconian zombie",
       "silver": 0,
       "size": 2,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65765,
+          "bits": 229,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": -300,
       "area": "Dragon Tower",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This small dragon looks like he's up to no good.",
+      "description": "This small dragon looks like he's up to no good. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A Phase Dragon is darting around the room.",
+      "long_descr": "A Phase Dragon is darting around the room.          \n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327873,
+          "bits": 262337,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": 0,
       "area": "Dragon Tower",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This dragon man looks VERY foolish, dressed in a green and blue striped\nsuit.  As you enter the room, he points at you and laughs.",
+      "description": "This dragon man looks VERY foolish, dressed in a green and blue striped \nsuit.  As you enter the room, he points at you and laughs. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A Fool is here, making fun of you.",
+      "long_descr": "A Fool is here, making fun of you.          \n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": -600,
       "area": "Dragon Tower",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This draconian looks VERY busy as she orders her slaves around.  You think\nit might be a good idea to leave her alone.",
+      "description": "This draconian looks VERY busy as she orders her slaves around.  You think \nit might be a good idea to leave her alone. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A Female Draconian sits, here, looking very important.",
+      "long_descr": "A Female Draconian sits, here, looking very important.          \n",
       "mana": 100,
       "mana_dice": [
         10,

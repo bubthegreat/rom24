@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is large, yet gracefully made, obviously of Scandinavian design.",
+            "description": "It is large, yet gracefully made, obviously of Scandinavian design.\n",
             "keyword": "closet"
           }
         }
@@ -186,7 +186,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "*        *         *\n      *      *       *\n****   AAAHHHH-TSHOU!   ****\n      *      *       *\n    *        *         *",
+            "description": "*        *         *\n      *      *       *\n****   AAAHHHH-TSHOU!   ****\n      *      *       *\n    *        *         *\n",
             "keyword": "powder"
           }
         }
@@ -241,8 +241,8 @@
       "timer": 0,
       "valid": false,
       "value": [
-        0,
-        0,
+        -2,
+        -2,
         0,
         0,
         0
@@ -274,7 +274,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Look fairly dull...",
+            "description": "Look fairly dull...\n",
             "keyword": "kernel kernels"
           }
         }
@@ -364,7 +364,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks old and worn, but You can still make out a faint lettering on it,\nwritten in a strange, alien hand:\n\no    WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING!   o\no                                                                     o\no    MSGS: MATRIX CONTROL      TO   SUBSYSTEMS/<ALL>                  o\no    ACT : REQUIRED            T:   NOW                               o\no                                                                     o\no    RECENT DATAQUAKE EVALUATED... EVALUATION FOLLOWS...              o\no    MASSIVE SEGMENTATION HAS OCCURRED... ALL SUBSIDIARY SECTORS      o\no    SHUTDOWN... CENTRAL SHUTDOWN: AUTOMATICS ENGAGED...              o\no                                                                     o\no    DATALEAK DETECTED... DIRECTION:FOREIGN VIRTUAL REALITY, CODENAME o\no    ASSIGNED: 'Midgaard'...                                          o\no    SPECIFIC LOCATION: UNCERTAIN, BEING WITHIN 'Midgaard' SUBSECTOR  o\no    CODENAME ASSIGNED: 'Holy Grove'...                               o\no    BEWARE INTRUSIONS POSSIBLE. ADVISE EXTREME CAUTION...            o\no    .                                                                o\no    .                                                                o\no    .                                                                o\no                                                                     o\no    MSGS: MATRIX CONTROL      TO   SUBSYSTEMS/<Sark>                 o\no                                              <101110101101>         o\no                                              <1101111010101101>     o\no    ACT : URGENT              T:   IMMEDIATE                         o\no                                                                     o\no    INTRUDERS DETECTED IN MAIN MATRIX... DIRECTIVE SEARCH AND        o\no    ELIMINATE...                                                     o\no    .                                                                o\no    .                                                                o\no                                                                     o",
+            "description": "It looks old and worn, but You can still make out a faint lettering on it, \nwritten in a strange, alien hand:\n\no    WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING!   o\no                                                                     o\no    MSGS: MATRIX CONTROL      TO   SUBSYSTEMS/<ALL>                  o\no    ACT : REQUIRED            T:   NOW                               o\no                                                                     o\no    RECENT DATAQUAKE EVALUATED... EVALUATION FOLLOWS...              o\no    MASSIVE SEGMENTATION HAS OCCURRED... ALL SUBSIDIARY SECTORS      o\no    SHUTDOWN... CENTRAL SHUTDOWN: AUTOMATICS ENGAGED...              o\no                                                                     o\no    DATALEAK DETECTED... DIRECTION:FOREIGN VIRTUAL REALITY, CODENAME o\no    ASSIGNED: 'Midgaard'...                                          o\no    SPECIFIC LOCATION: UNCERTAIN, BEING WITHIN 'Midgaard' SUBSECTOR  o\no    CODENAME ASSIGNED: 'Holy Grove'...                               o\no    BEWARE INTRUSIONS POSSIBLE. ADVISE EXTREME CAUTION...            o\no    .                                                                o\no    .                                                                o\no    .                                                                o\no                                                                     o\no    MSGS: MATRIX CONTROL      TO   SUBSYSTEMS/<Sark>                 o\no                                              <101110101101>         o\no                                              <1101111010101101>     o\no    ACT : URGENT              T:   IMMEDIATE                         o\no                                                                     o\no    INTRUDERS DETECTED IN MAIN MATRIX... DIRECTIVE SEARCH AND        o\no    ELIMINATE...                                                     o\no    .                                                                o\no    .                                                                o\no                                                                     o\n",
             "keyword": "paper wad"
           }
         }
@@ -454,7 +454,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This oaken staff is very hefty but balanced.",
+            "description": "This oaken staff is very hefty but balanced.\n",
             "keyword": "staff wooden"
           }
         }
@@ -540,7 +540,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 16,
             "location": 12,
             "modifier": 10,
             "type": -1,
@@ -561,7 +561,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This robe is rough, but appears quite durable.",
+            "description": "This robe is rough, but appears quite durable.\n",
             "keyword": "robe brown cloth"
           }
         }

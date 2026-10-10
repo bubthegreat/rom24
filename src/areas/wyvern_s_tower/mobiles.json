@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65635,
+          "bits": 99,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -300,
       "area": "Wyvern's Tower",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The killer frog looks ravenous.",
+      "description": "The killer frog looks ravenous.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A killer frog rises up out of the water.",
+      "long_descr": "A killer frog rises up out of the water.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a killer frog",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65763,
+          "bits": 227,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -400,
       "area": "Wyvern's Tower",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you look, the figure seems to shift and move ...",
+      "description": "As you look, the figure seems to shift and move ...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A stone gargoyle looms over you.",
+      "long_descr": "A stone gargoyle looms over you.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": -600,
       "area": "Wyvern's Tower",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks ready to attack!",
+      "description": "He looks ready to attack!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "An angry gargoyle glares at you.",
+      "long_descr": "An angry gargoyle glares at you.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -825,7 +825,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He snarls at you and says LEAVE OR DIE!",
+      "description": "He snarls at you and says LEAVE OR DIE!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "An elite gargoyle guards this room against intrusion.",
+      "long_descr": "An elite gargoyle guards this room against intrusion.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -1086,10 +1086,10 @@
       "alignment": -900,
       "area": "Wyvern's Tower",
       "armor": [
-        -1,
-        -1,
-        -1,
-        7
+        -10,
+        -10,
+        -10,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She says 'I can SEE you! I have been waiting ...'.",
+      "description": "She says 'I can SEE you! I have been waiting ...'.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "The gargoyle shaman is here, preparing to do battle.",
+      "long_descr": "The gargoyle shaman is here, preparing to do battle.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65635,
+          "bits": 99,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 0,
       "area": "Wyvern's Tower",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The plant looks something like a Venus fly-trap, only MUCH larger.",
+      "description": "The plant looks something like a Venus fly-trap, only MUCH larger.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "Amidst the jungle here, a huge Carnivorous plant reaches out to grab you!",
+      "long_descr": "Amidst the jungle here, a huge Carnivorous plant reaches out to grab you!\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a carnivorous plant",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -200,
       "area": "Wyvern's Tower",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It thinks that perhaps you would make a better meal.",
+      "description": "It thinks that perhaps you would make a better meal.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A huge, gruesome ogre is sprawled here, gnawing some strange meat.",
+      "long_descr": "A huge, gruesome ogre is sprawled here, gnawing some strange meat.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1732,7 +1732,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a gruesome ogre",
       "silver": 0,
       "size": 2,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": -1000,
       "area": "Wyvern's Tower",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Shadow is vaguely humanoid. Two glowing pinpoints look at you.",
+      "description": "The Shadow is vaguely humanoid. Two glowing pinpoints look at you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A dark shadow moves about the room.",
+      "long_descr": "A dark shadow moves about the room.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a shadow",
       "silver": 0,
       "size": 2,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2145,7 +2145,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He glares at you savagely and charges!",
+      "description": "He glares at you savagely and charges!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "An evil wight lurks in the shadows!",
+      "long_descr": "An evil wight lurks in the shadows!\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": -600,
       "area": "Wyvern's Tower",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This powerful creature wonders whether to kill you or not ...",
+      "description": "This powerful creature wonders whether to kill you or not ...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "A burly minotaur watches you solemnly.",
+      "long_descr": "A burly minotaur watches you solemnly.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -600,
       "area": "Wyvern's Tower",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks up at you and screams 'SO! Coming to steal my hoard!'",
+      "description": "He looks up at you and screams 'SO! Coming to steal my hoard!'\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A bloodthirsty minotaur slowly counts his loot",
+      "long_descr": "A bloodthirsty minotaur slowly counts his loot\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -900,
       "area": "Wyvern's Tower",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks at you, and a sinister grin slowly spreads on his face ...",
+      "description": "He looks at you, and a sinister grin slowly spreads on his face ...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 17,
-      "long_descr": "Sitting here in this room is the Minotaur Captain.",
+      "long_descr": "Sitting here in this room is the Minotaur Captain.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -1000,
       "area": "Wyvern's Tower",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It is a huge black blob that oozes about the room. Its heading toward YOU!",
+      "description": "It is a huge black blob that oozes about the room. Its heading toward YOU!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A huge black pudding fills the center of the room!!",
+      "long_descr": "A huge black pudding fills the center of the room!!\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the black pudding",
       "silver": 0,
       "size": 2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": 0,
       "area": "Wyvern's Tower",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The golem appears to be made of some kind of clay, enchanted to come to life!",
+      "description": "The golem appears to be made of some kind of clay, enchanted to come to life!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 16,
-      "long_descr": "A lesser Golem stands guarding the entrance.",
+      "long_descr": "A lesser Golem stands guarding the entrance.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a lesser golem",
       "silver": 0,
       "size": 2,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": -1000,
       "area": "Wyvern's Tower",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 5,
-      "description": "It thunders loudly 'I must protect my Master's wealth!'",
+      "description": "It thunders loudly 'I must protect my Master's wealth!'\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 18,
-      "long_descr": "An enormous, ancient wyvern stares down at your tiny form...",
+      "long_descr": "An enormous, ancient wyvern stares down at your tiny form...\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -1000,
       "area": "Wyvern's Tower",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Terror fills your heart as you view this master of the undead.",
+      "description": "Terror fills your heart as you view this master of the undead.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 19,
-      "long_descr": "A spectre has begun to materialize in front of you!",
+      "long_descr": "A spectre has begun to materialize in front of you!\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": 0,
       "area": "Wyvern's Tower",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The trapper is clad mostly in the fur of various animals he's caught.",
+      "description": "The trapper is clad mostly in the fur of various animals he's caught.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A trapper stands here, bartering his pelts.",
+      "long_descr": "A trapper stands here, bartering his pelts.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": 0,
       "area": "Wyvern's Tower",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The hunter is rugged and sturdy from his occupation.",
+      "description": "The hunter is rugged and sturdy from his occupation.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A hunter rests in here, carrying a fresh kill.",
+      "long_descr": "A hunter rests in here, carrying a fresh kill.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4785,7 +4785,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The years of wanderings have left the ranger hardened and strong.",
+      "description": "The years of wanderings have left the ranger hardened and strong.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A grim ranger reclines at a table.",
+      "long_descr": "A grim ranger reclines at a table.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": 300,
       "area": "Wyvern's Tower",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This individual has quite a reputation at the local trading posts!",
+      "description": "This individual has quite a reputation at the local trading posts!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A leader of the Rangers is watching you solemnly.",
+      "long_descr": "A leader of the Rangers is watching you solemnly.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": 400,
       "area": "Wyvern's Tower",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "The Lord of the Rangers catches your eye.",
+      "long_descr": "The Lord of the Rangers catches your eye.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,10 +5574,10 @@
       "alignment": 200,
       "area": "Wyvern's Tower",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The centaur has the upper torso of a man and lower body of a horse.",
+      "description": "The centaur has the upper torso of a man and lower body of a horse.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A male centaur wanders about this area.",
+      "long_descr": "A male centaur wanders about this area.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,10 +5838,10 @@
       "alignment": 200,
       "area": "Wyvern's Tower",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The centaur has the upper torso of a woman and lower body of a horse.",
+      "description": "The centaur has the upper torso of a woman and lower body of a horse.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A female centaur wanders about this area.",
+      "long_descr": "A female centaur wanders about this area.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6102,10 +6102,10 @@
       "alignment": 200,
       "area": "Wyvern's Tower",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 5,
-      "description": "This centaur has lived a full life.",
+      "description": "This centaur has lived a full life.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "An old centaur is resting in a corner.",
+      "long_descr": "An old centaur is resting in a corner.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -6349,7 +6349,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6366,10 +6366,10 @@
       "alignment": 200,
       "area": "Wyvern's Tower",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6395,7 +6395,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The elders act as counselors and advisors to the chief.",
+      "description": "The elders act as counselors and advisors to the chief.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "One of the centaur elders is here, watching you.",
+      "long_descr": "One of the centaur elders is here, watching you.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -6613,7 +6613,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6630,10 +6630,10 @@
       "alignment": 200,
       "area": "Wyvern's Tower",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6659,7 +6659,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He appears to be blocking entrance to the next room.",
+      "description": "He appears to be blocking entrance to the next room.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A strong centaur is standing guard here.",
+      "long_descr": "A strong centaur is standing guard here.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -6877,7 +6877,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6897,7 +6897,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6923,7 +6923,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He has been the leader of this tribe for many years, and has acquired much\nwisdom.",
+      "description": "He has been the leader of this tribe for many years, and has acquired much\nwisdom.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6958,7 +6958,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "The chief of the centaur villagers reclines here.",
+      "long_descr": "The chief of the centaur villagers reclines here.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -7141,7 +7141,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7158,10 +7158,10 @@
       "alignment": 0,
       "area": "Wyvern's Tower",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7187,7 +7187,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you watch this strange creature, its position seems to flicker and shift.",
+      "description": "As you watch this strange creature, its position seems to flicker and shift.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7222,7 +7222,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A displacer beast is grazing nearby.",
+      "long_descr": "A displacer beast is grazing nearby.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -7276,7 +7276,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a displacer beast",
       "silver": 0,
       "size": 2,

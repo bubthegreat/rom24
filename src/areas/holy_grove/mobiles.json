@@ -30,10 +30,10 @@
       "alignment": 1000,
       "area": "Holy Grove",
       "armor": [
-        -4,
-        -4,
-        -4,
-        6
+        -40,
+        -40,
+        -40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a very old man, dressed in an old robe; but from the glint in his\nclear blue eyes you can see that He is aware of the world, and wise to its\ntraps and pitfalls.",
+      "description": "He is a very old man, dressed in an old robe; but from the glint in his\nclear blue eyes you can see that He is aware of the world, and wise to its\ntraps and pitfalls.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "The old Hierophant of the holy grove is here, gathering hollies.",
+      "long_descr": "The old Hierophant of the holy grove is here, gathering hollies.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -294,10 +294,10 @@
       "alignment": 1000,
       "area": "Holy Grove",
       "armor": [
-        -4,
-        -4,
-        -4,
-        6
+        -40,
+        -40,
+        -40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She is a very old woman, dressed in an old gown; but from the glint in her\nclear blue eyes you can see that She is aware of the world, and wise to its\ntraps and pitfalls.",
+      "description": "She is a very old woman, dressed in an old gown; but from the glint in her\nclear blue eyes you can see that She is aware of the world, and wise to its\ntraps and pitfalls.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "The old Hierophant of the holy grove is here, gathering ivy.",
+      "long_descr": "The old Hierophant of the holy grove is here, gathering ivy.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -558,10 +558,10 @@
       "alignment": 1000,
       "area": "Holy Grove",
       "armor": [
-        -1,
-        -1,
-        -1,
-        7
+        -10,
+        -10,
+        -10,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks ageless, as do all druids.  His grey beard contrasts strongly with\nhis lack of wrinkles.",
+      "description": "He looks ageless, as do all druids.  His grey beard contrasts strongly with\nhis lack of wrinkles.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "An elder druid stands here, watching the local flora and wildlife.",
+      "long_descr": "An elder druid stands here, watching the local flora and wildlife.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -822,10 +822,10 @@
       "alignment": 1000,
       "area": "Holy Grove",
       "armor": [
-        -1,
-        -1,
-        -1,
-        7
+        -10,
+        -10,
+        -10,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She looks ageless, as do all druids.  She smiles a beautiful smile at you.",
+      "description": "She looks ageless, as do all druids.  She smiles a beautiful smile at you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "An elder druidess stands here, watching the local fauna and feeding rabbits.",
+      "long_descr": "An elder druidess stands here, watching the local fauna and feeding rabbits.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 0,
       "area": "Holy Grove",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This peaceful creature looks at you with big dark eyes.  Her nose twitches as\nshe sniffs at you, but she goes back to chewing some grass.",
+      "description": "This peaceful creature looks at you with big dark eyes.  Her nose twitches as\nshe sniffs at you, but she goes back to chewing some grass.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A doe is here, munching on grass.",
+      "long_descr": "A doe is here, munching on grass.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 0,
       "area": "Holy Grove",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The deer looks angered at your intrusion.  He butts his head against you,\nalbeit ineffectively.",
+      "description": "The deer looks angered at your intrusion.  He butts his head against you, \nalbeit ineffectively.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A deer is here, staring back at you.",
+      "long_descr": "A deer is here, staring back at you.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65761,
+          "bits": 225,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 0,
       "area": "Holy Grove",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He eyes you with contained anger.  You'd better leave him alone!",
+      "description": "He eyes you with contained anger.  You'd better leave him alone!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A large deer stag is here, protecting his territory.",
+      "long_descr": "A large deer stag is here, protecting his territory.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 0,
       "area": "Holy Grove",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This bunny looks so adorable, you wished you had one just like this!",
+      "description": "This bunny looks so adorable, you wished you had one just like this!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 2,
-      "long_descr": "A small bunny is here, poking from bush to bush.",
+      "long_descr": "A small bunny is here, poking from bush to bush.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a small bunny",
       "silver": 0,
       "size": 2,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65761,
+          "bits": 225,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 0,
       "area": "Holy Grove",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Upon careful inspection, you are sure it is NOT a cobra!",
+      "description": "Upon careful inspection, you are sure it is NOT a cobra!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A small snake slithers between the grass.",
+      "long_descr": "A small snake slithers between the grass.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -2260,7 +2260,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a harmless snake",
       "silver": 0,
       "size": 2,
@@ -2406,10 +2406,10 @@
       "alignment": 1000,
       "area": "Holy Grove",
       "armor": [
-        1,
-        1,
-        1,
-        7
+        10,
+        10,
+        10,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He doesn't like you bothering him, but is too polite to ask you to leave.",
+      "description": "He doesn't like you bothering him, but is too polite to ask you to leave.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A druid is here in meditation.",
+      "long_descr": "A druid is here in meditation.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -2670,10 +2670,10 @@
       "alignment": 1000,
       "area": "Holy Grove",
       "armor": [
-        1,
-        1,
-        1,
-        7
+        10,
+        10,
+        10,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She wonders why you are staring at her, and how you got in here.",
+      "description": "She wonders why you are staring at her, and how you got in here.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A druidess is here, peering at you.",
+      "long_descr": "A druidess is here, peering at you.\n",
       "mana": 100,
       "mana_dice": [
         10,

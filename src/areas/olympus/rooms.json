@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are climbing a large mountain which towers over Ofcol.  The path\ncontinues up the mountain, but part of it is gone.  There is no way to\ncontinue by land.",
+      "description": "You are climbing a large mountain which towers over Ofcol.  The path\ncontinues up the mountain, but part of it is gone.  There is no way to\ncontinue by land.\n",
       "exit": [
         null,
         null,
@@ -88,7 +88,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are making your way up the mountain.  The rigorous climb has left you\ntired, and you are ready to take a break.",
+      "description": "You are making your way up the mountain.  The rigorous climb has left you\ntired, and you are ready to take a break.\n",
       "exit": [
         null,
         null,
@@ -168,7 +168,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have finally reached the top of the mountain.  The air here is so thin\nthat you must gasp for breath.  To the north, you see what seems to be the\nentrance to a city.",
+      "description": "You have finally reached the top of the mountain.  The air here is so thin\nthat you must gasp for breath.  To the north, you see what seems to be the\nentrance to a city.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -248,7 +248,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entrance to a huge city.  As you look around, you realize\nthat the inhabitants of this city must be very wealthy indeed - you have never\nseen a city with such beautiful buildings.",
+      "description": "You are at the entrance to a huge city.  As you look around, you realize\nthat the inhabitants of this city must be very wealthy indeed - you have never\nseen a city with such beautiful buildings.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -328,11 +328,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking down a huge street.  You notice that there are not many\npeople in this town.  On a corner, you see a sign marked 'Zeus Street'.\nTo the west, you see a small store.",
+      "description": "You are walking down a huge street.  You notice that there are not many\npeople in this town.  On a corner, you see a sign marked 'Zeus Street'.\nTo the west, you see a small store.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The street continues.",
+            "description": "The street continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -425,7 +425,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking down what appears to be the main street of this city.\nYou see large residences to the east and west, while the street continues\nto the north and south.",
+      "description": "You are walking down what appears to be the main street of this city.\nYou see large residences to the east and west, while the street continues\nto the north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -465,7 +465,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The street continues.",
+            "description": "The street continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -539,7 +539,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the main street of this town, called Zeus street. There is some\nsort of store to the west.",
+      "description": "You are on the main street of this town, called Zeus street. There is some\nsort of store to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -636,7 +636,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are still on the main thoroughfare of this town.  To the north, you see\na large castle.  To the east there is a smaller road.",
+      "description": "You are still on the main thoroughfare of this town.  To the north, you see\na large castle.  To the east there is a smaller road.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -733,7 +733,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the entryway of a large castle.  It is very beautiful, with\nlarge paintings and a lovely carpet.  You hear jovial laughter to the north,\nwhile smaller corridors branch off to the east and west.",
+      "description": "You are in the entryway of a large castle.  It is very beautiful, with\nlarge paintings and a lovely carpet.  You hear jovial laughter to the north,\nwhile smaller corridors branch off to the east and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -847,7 +847,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stop dead in your tracks as you enter this room.  Before you is Zeus,\nin all his glory, sitting on a huge golden throne.  You had thought him to be\njust a myth, but here he is ... you wonder who else lives in this castle.",
+      "description": "You stop dead in your tracks as you enter this room.  Before you is Zeus,\nin all his glory, sitting on a huge golden throne.  You had thought him to be \njust a myth, but here he is ... you wonder who else lives in this castle.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -910,7 +910,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This huge golden throne looks as if it has been here for ages.  As you study it\ncarefully, you notice that it is not firmly attached to the floor ... perhaps\nyou could slide it?",
+            "description": "This huge golden throne looks as if it has been here for ages.  As you study it\ncarefully, you notice that it is not firmly attached to the floor ... perhaps\nyou could slide it?\n",
             "keyword": "throne"
           }
         }
@@ -951,7 +951,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the western wing of the castle.  You see the entrance to the\neast, while this hallway continues to the west.",
+      "description": "You are in the western wing of the castle.  You see the entrance to the\neast, while this hallway continues to the west.\n",
       "exit": [
         null,
         {
@@ -1031,7 +1031,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the western wing of the castle.  The hallway continues to the\nnorth, while there are private rooms to the west and south.",
+      "description": "You are in the western wing of the castle.  The hallway continues to the\nnorth, while there are private rooms to the west and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1145,7 +1145,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the western wing of the castle.  This hallway continues to the\nsouth, and you hear pots and pans rattling to the north.",
+      "description": "You are in the western wing of the castle.  This hallway continues to the\nsouth, and you hear pots and pans rattling to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1225,7 +1225,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the kitchen of this castle, and it is a hotbed of\nactivity.  Servants are bustling about, preparing food for the Gods themselves.",
+      "description": "You have entered the kitchen of this castle, and it is a hotbed of\nactivity.  Servants are bustling about, preparing food for the Gods themselves.\n",
       "exit": [
         null,
         null,
@@ -1288,7 +1288,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the eastern wing of the castle.  The hall continues to the\neast, while the entrance is back to the west.",
+      "description": "You are in the eastern wing of the castle.  The hall continues to the\neast, while the entrance is back to the west.\n",
       "exit": [
         null,
         {
@@ -1368,7 +1368,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the eastern wing of the castle.  The hall turns to the north\nhere, while there are private rooms to the east and the south.",
+      "description": "You are in the eastern wing of the castle.  The hall turns to the north\nhere, while there are private rooms to the east and the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1482,7 +1482,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the eastern wing of the castle.  You hear animals to the north,\nwhile the hallway continues to the south.",
+      "description": "You are in the eastern wing of the castle.  You hear animals to the north,\nwhile the hallway continues to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1562,7 +1562,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in Zeus's Dungeon.  You wonder what creatures are so terrible that\neven mighty Zeus fears them enough to imprison them.",
+      "description": "You are in Zeus's Dungeon.  You wonder what creatures are so terrible that\neven mighty Zeus fears them enough to imprison them.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1642,14 +1642,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in Zeus's Dungeon.  There are cells to the north, west, and east.\nFrom the east and west, you hear guttural noises.  From the north, nothing ...",
+      "description": "You are in Zeus's Dungeon.  There are cells to the north, west, and east. \nFrom the east and west, you hear guttural noises.  From the north, nothing ...\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1667,7 +1667,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1703,7 +1703,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1756,7 +1756,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small, cramped, dirty cell.  It is a horrid place.",
+      "description": "You are in a small, cramped, dirty cell.  It is a horrid place.\n",
       "exit": [
         null,
         null,
@@ -1765,7 +1765,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1819,7 +1819,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small, cramped, dirty cell.  It is a horrid place.",
+      "description": "You are in a small, cramped, dirty cell.  It is a horrid place.\n",
       "exit": [
         null,
         {
@@ -1827,7 +1827,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1882,7 +1882,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small, cramped, dirty cell.  It is a horrid place.",
+      "description": "You are in a small, cramped, dirty cell.  It is a horrid place.\n",
       "exit": [
         null,
         null,
@@ -1892,7 +1892,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1945,7 +1945,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have come to a large stairway leading up.  To the south, you see the\nthrone room of Zeus.",
+      "description": "You have come to a large stairway leading up.  To the south, you see the\nthrone room of Zeus.\n",
       "exit": [
         null,
         null,
@@ -2025,7 +2025,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small store which supplies the residents of this town with\ntheir food.  It smells wonderful in here!",
+      "description": "You are in the small store which supplies the residents of this town with\ntheir food.  It smells wonderful in here!\n",
       "exit": [
         null,
         {
@@ -2088,7 +2088,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the residence of one of the inhabitants of this town.  She\nlooks vaguely familiar, but you can't place her name ...",
+      "description": "You are in the residence of one of the inhabitants of this town.  She\nlooks vaguely familiar, but you can't place her name ...\n",
       "exit": [
         null,
         null,
@@ -2151,7 +2151,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the residence of one of the inhabitants of this town.  He looks\nvaguely familiar, but you can't place his name ...",
+      "description": "You are in the residence of one of the inhabitants of this town.  He looks\nvaguely familiar, but you can't place his name ...\n",
       "exit": [
         null,
         {
@@ -2214,7 +2214,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the store which provides the citizens here with whichever\narcane objects they may need.",
+      "description": "You are in the store which provides the citizens here with whichever\narcane objects they may need.\n",
       "exit": [
         null,
         {
@@ -2277,7 +2277,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a smaller road which branches off from the main street.  On a\nsign, you notice that the name of this road is Ares Street.",
+      "description": "You are on a smaller road which branches off from the main street.  On a\nsign, you notice that the name of this road is Ares Street.\n",
       "exit": [
         null,
         {
@@ -2357,7 +2357,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered private quarters which are reserved for visitors to the\ncastle.  You nearly faint as you recognize the occupant of this chamber as Odin\nhimself, patron God of Midgaard.  He must be visiting Zeus.",
+      "description": "You have entered private quarters which are reserved for visitors to the\ncastle.  You nearly faint as you recognize the occupant of this chamber as Odin\nhimself, patron God of Midgaard.  He must be visiting Zeus.\n",
       "exit": [
         null,
         {
@@ -2420,7 +2420,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a storage room of the castle.  There isn't much here, just a\nfew boxes filled with old junk.",
+      "description": "You are in a storage room of the castle.  There isn't much here, just a\nfew boxes filled with old junk.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2483,7 +2483,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a room reserved for visitors to this castle.  You are\namazed as you recognize the occupant - Ra, the Egyptian Sun God.  He must be\nvisiting Zeus.",
+      "description": "You have entered a room reserved for visitors to this castle.  You are\namazed as you recognize the occupant - Ra, the Egyptian Sun God.  He must be\nvisiting Zeus.\n",
       "exit": [
         null,
         null,
@@ -2546,7 +2546,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a storage room of the castle.  There isn't much here, just a lot\nof dust.",
+      "description": "You are in a storage room of the castle.  There isn't much here, just a lot\nof dust.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2609,7 +2609,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the stable of the castle.  Rather than the horses which you\nexpected to find, it is filled with a wide variety of creatures which you\nthought were mythical.  Obviously, you were wrong.",
+      "description": "You are in the stable of the castle.  Rather than the horses which you\nexpected to find, it is filled with a wide variety of creatures which you\nthought were mythical.  Obviously, you were wrong.\n",
       "exit": [
         null,
         null,
@@ -2672,7 +2672,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have reached the end of Ares Street.  To the south you see an armoury,\nwhile there is a weapons shop to the east.  To the north, you hear the sounds\nof a blacksmith.",
+      "description": "You have reached the end of Ares Street.  To the south you see an armoury,\nwhile there is a weapons shop to the east.  To the north, you hear the sounds\nof a blacksmith.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2786,7 +2786,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small store is almost empty.  It seems as if there is not much here,\nbut the shopkeeper doesn't want to do business with you anyways.",
+      "description": "This small store is almost empty.  It seems as if there is not much here,\nbut the shopkeeper doesn't want to do business with you anyways.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2849,7 +2849,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a small store with a modest selection of weapons.  You\nget the feeling that there is not a very wide selection here, but the\nshopkeeper doesn't want to do business with you anyways.",
+      "description": "You have entered a small store with a modest selection of weapons.  You\nget the feeling that there is not a very wide selection here, but the\nshopkeeper doesn't want to do business with you anyways.\n",
       "exit": [
         null,
         null,
@@ -2912,7 +2912,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This large room is so noisy, you can barely hear yourself think.  All the\noccupants are hard at work, crafting high quality weapons and armor.  Something\nis strange about the west wall, although you can't quite tell what it is.",
+      "description": "This large room is so noisy, you can barely hear yourself think.  All the\noccupants are hard at work, crafting high quality weapons and armor.  Something\nis strange about the west wall, although you can't quite tell what it is.\n",
       "exit": [
         null,
         null,
@@ -2936,7 +2936,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a concealed door!",
+            "description": "You see a concealed door!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2992,7 +2992,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a large room dominated by a huge table with a large map\non it.  Several men are gathered around the table, studying the map carefully.\nYou hear the barking of dogs to the north.",
+      "description": "You have entered a large room dominated by a huge table with a large map\non it.  Several men are gathered around the table, studying the map carefully.\nYou hear the barking of dogs to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3072,7 +3072,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the second floor of this castle.  You are numb from your\ndiscoveries on the first floor, and wonder what secrets the upper floor of this\ncastle holds.  Hallways extend in all directions, and you see a small, closed\nhatch above you.",
+      "description": "You are on the second floor of this castle.  You are numb from your\ndiscoveries on the first floor, and wonder what secrets the upper floor of this\ncastle holds.  Hallways extend in all directions, and you see a small, closed \nhatch above you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3148,7 +3148,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a sign on the hatch.  It reads 'Private Property. No trespassing!'",
+            "description": "You see a sign on the hatch.  It reads 'Private Property. No trespassing!'\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -3220,7 +3220,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the northern hallway.  There is a private room to the north,\nand the stairs leading down are to the south.",
+      "description": "You are in the northern hallway.  There is a private room to the north,\nand the stairs leading down are to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3300,7 +3300,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the southern hallway.  There is a private room to the south,\nand the stairs leading down are to the north.",
+      "description": "You are in the southern hallway.  There is a private room to the south,\nand the stairs leading down are to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3380,7 +3380,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the western hallway.  There is a private room to the west, and\nthe stairs leading down are to the east.",
+      "description": "You are in the western hallway.  There is a private room to the west, and\nthe stairs leading down are to the east.\n",
       "exit": [
         null,
         {
@@ -3460,7 +3460,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the eastern hallway.  There is a private room to the east, and\nthe stairs leading down are to the west.",
+      "description": "You are in the eastern hallway.  There is a private room to the east, and\nthe stairs leading down are to the west.\n",
       "exit": [
         null,
         {
@@ -3540,7 +3540,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the bed room of a God!  This one seems to be empty.",
+      "description": "You are in the bed room of a God!  This one seems to be empty.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3603,7 +3603,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the bed room of a God!",
+      "description": "You are in the bed room of a God!\n",
       "exit": [
         null,
         {
@@ -3666,7 +3666,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the bed room of a God!",
+      "description": "You are in the bed room of a God!\n",
       "exit": [
         null,
         null,
@@ -3729,7 +3729,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the bed room of a God!",
+      "description": "You are in the bed room of a God!\n",
       "exit": [
         null,
         null,
@@ -3792,7 +3792,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the most sacred of places, the hall of true Gods.  If you\nare a mortal, it would probably be a good idea to leave NOW!  Exits leave in\nall directions.",
+      "description": "You have entered the most sacred of places, the hall of true Gods.  If you\nare a mortal, it would probably be a good idea to leave NOW!  Exits leave in\nall directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3872,7 +3872,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A sign reads: Beware of the unexpected and don't expect too much.",
+      "description": "A sign reads: Beware of the unexpected and don't expect too much.\n",
       "exit": [
         null,
         null,
@@ -3935,7 +3935,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A voice whispers, 'before the time has passed, enjoy your life.'",
+      "description": "A voice whispers, 'before the time has passed, enjoy your life.'\n",
       "exit": [
         null,
         null,

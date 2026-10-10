@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a path away from the Plains of Ofcol.  The path doesn't look well\ntread, but it is relatively well kept.  To the south are the Plains of Ofcol,\nwhile this path leads north.",
+      "description": "You are on a path away from the Plains of Ofcol.  The path doesn't look well\ntread, but it is relatively well kept.  To the south are the Plains of Ofcol,\nwhile this path leads north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues north.",
+            "description": "The path continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -31,7 +31,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the Plains of Ofcol.",
+            "description": "You see the Plains of Ofcol.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,11 +88,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the path away from the Plains of Ofcol.  The main path leads north\nto an overlook and south back toward the Plains of Ofcol.  Western and eastern\nside paths can be seen, probably deer trails by the width of them.",
+      "description": "You are on the path away from the Plains of Ofcol.  The main path leads north\nto an overlook and south back toward the Plains of Ofcol.  Western and eastern\nside paths can be seen, probably deer trails by the width of them.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the overlook.",
+            "description": "You see the overlook.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -110,7 +110,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the small trail.",
+            "description": "You see the small trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -128,7 +128,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the path back toward Ofcol.",
+            "description": "You see the path back toward Ofcol.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -146,7 +146,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the small trail.",
+            "description": "You see the small trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -202,11 +202,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small deer trail leads north and east.",
+      "description": "This small deer trail leads north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues north.",
+            "description": "The trail continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -224,7 +224,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The main path is to the east.",
+            "description": "The main path is to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -282,11 +282,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small deer trail leads north and west.",
+      "description": "This small deer trail leads north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues north.",
+            "description": "The trail continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -306,7 +306,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The main path is to the west.",
+            "description": "The main path is to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -362,13 +362,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are above a large valley.  Below you, you see humanoid forms wandering\naround the valley.  Rich green grass covers the valley, with some small trees\ndotting the landscape.  To the south is the trail back toward Ofcol.",
+      "description": "You are above a large valley.  Below you, you see humanoid forms wandering\naround the valley.  Rich green grass covers the valley, with some small trees\ndotting the landscape.  To the south is the trail back toward Ofcol.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the path back toward Ofcol.",
+            "description": "You see the path back toward Ofcol.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -388,7 +388,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the entrance to the valley.",
+            "description": "You see the entrance to the valley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -442,11 +442,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entrance to the Valley of the Elves.  Elves stare at your\nintrusion, but most are too busy to bother with you.  The valley spreads to\nthe north, while enlarging toward the east and west.",
+      "description": "You are at the entrance to the Valley of the Elves.  Elves stare at your\nintrusion, but most are too busy to bother with you.  The valley spreads to\nthe north, while enlarging toward the east and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -464,7 +464,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -483,7 +483,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -501,7 +501,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The overlook is above you.",
+            "description": "The overlook is above you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -556,11 +556,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues north and east.",
+      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -578,7 +578,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The entrance to the valley is to the east.",
+            "description": "The entrance to the valley is to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -636,11 +636,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues north and west.",
+      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -660,7 +660,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The entrance to the valley is to the west.",
+            "description": "The entrance to the valley is to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -716,11 +716,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues north and east.",
+      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -738,7 +738,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -796,11 +796,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -818,7 +818,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -836,7 +836,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -854,7 +854,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -910,11 +910,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\nThe entrance to the valley is towards the south.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\nThe entrance to the valley is towards the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -932,7 +932,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -950,7 +950,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the entrance to the valley.",
+            "description": "You see the entrance to the valley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -968,7 +968,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1024,11 +1024,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1046,7 +1046,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1064,7 +1064,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1082,7 +1082,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1138,11 +1138,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues north and west.",
+      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1162,7 +1162,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1218,11 +1218,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  A steep trail leads up toward\nthe deer trail circling the valley.  The valley continues north, south, and\neast.",
+      "description": "You are at the edge of the Valley of the Elves.  A steep trail leads up toward\nthe deer trail circling the valley.  The valley continues north, south, and\neast.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1240,7 +1240,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1258,7 +1258,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1277,7 +1277,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The steep trail leads up.",
+            "description": "The steep trail leads up.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1332,11 +1332,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1354,7 +1354,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1372,7 +1372,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1390,7 +1390,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1446,11 +1446,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1468,7 +1468,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1486,7 +1486,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1504,7 +1504,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1560,11 +1560,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1582,7 +1582,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1600,7 +1600,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1618,7 +1618,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1674,11 +1674,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  A steep trail leads up toward\nthe deer trail circling the valley.  The valley continues north, south, and\nwest.",
+      "description": "You are at the edge of the Valley of the Elves.  A steep trail leads up toward\nthe deer trail circling the valley.  The valley continues north, south, and\nwest.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1697,7 +1697,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1715,7 +1715,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1733,7 +1733,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The steep trail leads up.",
+            "description": "The steep trail leads up.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1788,12 +1788,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a\nsmall trail circling the entire valley.  The valley continues south and east.",
+      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a\nsmall trail circling the entire valley.  The valley continues south and east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1811,7 +1811,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1868,11 +1868,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1890,7 +1890,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1908,7 +1908,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1926,7 +1926,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1982,11 +1982,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2004,7 +2004,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2022,7 +2022,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2040,7 +2040,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2096,11 +2096,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues north.",
+            "description": "The valley continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2118,7 +2118,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2136,7 +2136,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2154,7 +2154,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2210,13 +2210,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues south and west.",
+      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues south and west.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2234,7 +2234,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2290,12 +2290,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues south and east.",
+      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues south and east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2313,7 +2313,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south",
+            "description": "The valley continues south\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2370,11 +2370,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\nTo the north, a small, narrow trail leads away from the valley.",
+      "description": "You are in the Valley of the Elves.  The valley continues in all directions.\nTo the north, a small, narrow trail leads away from the valley.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small trail leads away from the valley.",
+            "description": "A small trail leads away from the valley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2392,7 +2392,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues east.",
+            "description": "The valley continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2410,7 +2410,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2428,7 +2428,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2484,13 +2484,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues south and west.",
+      "description": "You are at the edge of the Valley of the Elves.  High above you, you see a small\ntrail circling the entire valley.  The valley continues south and west.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues south.",
+            "description": "The valley continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2508,7 +2508,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues west.",
+            "description": "The valley continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2564,11 +2564,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail leading away from the Valley of the Elves.  This\ntrail leads north and south.  A rope ladder leads up to a rope bridge.",
+      "description": "You are on a narrow trail leading away from the Valley of the Elves.  This\ntrail leads north and south.  A rope ladder leads up to a rope bridge.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues north.",
+            "description": "The trail continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2587,7 +2587,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail leads back to the valley.",
+            "description": "The trail leads back to the valley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2606,7 +2606,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the rope bridge above you.",
+            "description": "You see the rope bridge above you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2661,12 +2661,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail away from the Valley of the Elves.  The hills around you\nkeep this trail narrow.  The trail continues east, south, and west.",
+      "description": "You are on the trail away from the Valley of the Elves.  The hills around you\nkeep this trail narrow.  The trail continues east, south, and west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues east.",
+            "description": "The trail continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2684,7 +2684,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues south back toward the valley.",
+            "description": "The trail continues south back toward the valley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2702,7 +2702,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues west.",
+            "description": "The trail continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2758,11 +2758,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail away from the Valley of the Elves.  The hills around you\nkeep this trail narrow.  The trail continues north and back west.",
+      "description": "You are on the trail away from the Valley of the Elves.  The hills around you\nkeep this trail narrow.  The trail continues north and back west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small valley north.",
+            "description": "You see a small valley north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2782,7 +2782,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail goes back to the west.",
+            "description": "The trail goes back to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2838,11 +2838,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in another valley within these hills. To the north, you can see a\nbuilding, and to the south you see the trail away from this valley.  The\nwest and east paths surround this building.",
+      "description": "You are in another valley within these hills. To the north, you can see a\nbuilding, and to the south you see the trail away from this valley.  The\nwest and east paths surround this building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the building.",
+            "description": "You see the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2860,7 +2860,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail around the building.",
+            "description": "You see the trail around the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2878,7 +2878,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail leading away from this valley.",
+            "description": "You see the trail leading away from this valley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2896,7 +2896,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail around the building.",
+            "description": "You see the trail around the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2952,11 +2952,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\neast.  To the north-east is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\neast.  To the north-east is a building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2974,7 +2974,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3032,12 +3032,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads west and\neast.  To the north is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads west and\neast.  To the north is a building.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3056,7 +3056,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3112,11 +3112,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nsouth.  To the east is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nsouth.  To the east is a building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3135,7 +3135,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3192,11 +3192,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nwest.  To the north-west is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nwest.  To the north-west is a building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3216,7 +3216,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3272,11 +3272,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the home of the valley elves.  The building continues to the north\nand the east, and the exit is to the south.",
+      "description": "You are in the home of the valley elves.  The building continues to the north\nand the east, and the exit is to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The building continues to the north.",
+            "description": "The building continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3294,7 +3294,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The building continues to the east.",
+            "description": "The building continues to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3312,7 +3312,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The exit is to the south.",
+            "description": "The exit is to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -3369,11 +3369,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a community kitchen for this valley elven home.  Pots and pans line\nthe walls, along with shelves filled with many foodstuffs.  A big oven is to one\nside, and you can smell elfcakes being baked.\nThere is a doorway to the north and one to the west.",
+      "description": "You are in a community kitchen for this valley elven home.  Pots and pans line\nthe walls, along with shelves filled with many foodstuffs.  A big oven is to one\nside, and you can smell elfcakes being baked.\nThere is a doorway to the north and one to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The building continues to the north.",
+            "description": "The building continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3393,7 +3393,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The building continues to the west.",
+            "description": "The building continues to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3449,11 +3449,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nsouth.  To the west is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nsouth.  To the west is a building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3472,7 +3472,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3529,11 +3529,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nsouth.  To the east is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nsouth.  To the east is a building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3552,7 +3552,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3609,12 +3609,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the living room of the elven home.  Mats cover the floor, and a\non a table is a bowl full of fruits.  Through the window you can see the\nvalley, with its wild flowers and tall, green grasses.",
+      "description": "You are in the living room of the elven home.  Mats cover the floor, and a\non a table is a bowl full of fruits.  Through the window you can see the\nvalley, with its wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The building continues to the east.",
+            "description": "The building continues to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3632,7 +3632,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The entrance is to the south.",
+            "description": "The entrance is to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3689,13 +3689,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the storage room of the elven home.  Sacks of flour cover one side,\nand cleaning accessories cover the other side.  You find nothing of use here.\nA staircase leads up.",
+      "description": "You are in the storage room of the elven home.  Sacks of flour cover one side,\nand cleaning accessories cover the other side.  You find nothing of use here.\nA staircase leads up.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The building continues to the south.",
+            "description": "The building continues to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3713,7 +3713,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The building continues to the west.",
+            "description": "The building continues to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3731,7 +3731,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the second floor.",
+            "description": "You see the second floor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3786,11 +3786,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nsouth.  To the west is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads north and\nsouth.  To the west is a building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3809,7 +3809,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3866,12 +3866,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads south and\neast.  To the south-east is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads south and\neast.  To the south-east is a building.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3889,7 +3889,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3946,12 +3946,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads west and\neast.  To the south is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads west and\neast.  To the south is a building.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3970,7 +3970,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4026,12 +4026,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads east and\nwest.  To the south is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads east and\nwest.  To the south is a building.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4050,7 +4050,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4106,13 +4106,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the trail in the Valley of the Elves.  This trail leads south and\nwest.  To the south-west is a building.",
+      "description": "You are on the trail in the Valley of the Elves.  This trail leads south and\nwest.  To the south-west is a building.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4130,7 +4130,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4186,11 +4186,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the room of the valley elf elders.  Books written in strange\nlanguages line the numerous shelves, and scrolls cover a table.  There is a\nsmooth spheric object in the center of the room.",
+      "description": "You are in the room of the valley elf elders.  Books written in strange\nlanguages line the numerous shelves, and scrolls cover a table.  There is a\nsmooth spheric object in the center of the room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see another room.",
+            "description": "You see another room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -4208,7 +4208,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see another room.",
+            "description": "You see another room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -4266,11 +4266,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a storage room.  Many useless (to you) items fill this room.",
+      "description": "You are in a storage room.  Many useless (to you) items fill this room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see another room.",
+            "description": "You see another room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -4290,7 +4290,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see another room.",
+            "description": "You see another room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -4346,12 +4346,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the sleeping quarters of the valley elves.  Cots line the floor,\nwith two windows showing a view of the valley.  Books in strange languages\nline the shelves, but nothing of interest is here.",
+      "description": "You are in the sleeping quarters of the valley elves.  Cots line the floor,\nwith two windows showing a view of the valley.  Books in strange languages\nline the shelves, but nothing of interest is here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see another room.",
+            "description": "You see another room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -4369,7 +4369,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see another room.",
+            "description": "You see another room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -4426,13 +4426,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the study room of the valley elves.  Comfortable mats are on the\nfloor, and musical instruments are neatly stacked on shelves.  Books in\nstrange languages line some other elves.  A stairway leads down to the\nfirst floor.",
+      "description": "You are in the study room of the valley elves.  Comfortable mats are on the\nfloor, and musical instruments are neatly stacked on shelves.  Books in\nstrange languages line some other elves.  A stairway leads down to the\nfirst floor.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see another room.",
+            "description": "You see another room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -4450,7 +4450,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see another room.",
+            "description": "You see another room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -4469,7 +4469,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the first floor.",
+            "description": "You see the first floor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4523,7 +4523,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         {
@@ -4566,7 +4566,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4620,7 +4620,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4663,7 +4663,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4717,7 +4717,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         {
@@ -4760,7 +4760,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4814,7 +4814,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4857,7 +4857,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4911,7 +4911,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\nA safe trail leads down into the valley.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\nA safe trail leads down into the valley.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4954,7 +4954,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down looks safe.",
+            "description": "The trail down looks safe.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5008,7 +5008,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         null,
@@ -5051,7 +5051,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5105,7 +5105,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5148,7 +5148,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5202,7 +5202,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         null,
@@ -5245,7 +5245,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5299,7 +5299,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         {
@@ -5342,7 +5342,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5396,7 +5396,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the rope bridge.  From here, you can see the whole Valley of the\nElves.  To the south, you see the main valley.  To the north-east, you see a\nsmaller valley with a building in the center of it.  To the north-west, you\ncan see a very small valley with a shack in it's center.  A rope ladder\nleads down into a trail.",
+      "description": "You are on the rope bridge.  From here, you can see the whole Valley of the\nElves.  To the south, you see the main valley.  To the north-east, you see a\nsmaller valley with a building in the center of it.  To the north-west, you\ncan see a very small valley with a shack in it's center.  A rope ladder\nleads down into a trail.\n",
       "exit": [
         null,
         {
@@ -5439,7 +5439,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5493,12 +5493,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a rope bridge.",
+            "description": "You see a rope bridge.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5536,7 +5536,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5590,7 +5590,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         {
@@ -5633,7 +5633,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5687,7 +5687,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5730,7 +5730,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5784,7 +5784,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         {
@@ -5827,7 +5827,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5881,7 +5881,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\nA safe trail leads down into the valley.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\nA safe trail leads down into the valley.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5924,7 +5924,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down looks safe.",
+            "description": "The trail down looks safe.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5978,7 +5978,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6021,7 +6021,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6075,7 +6075,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         null,
@@ -6118,7 +6118,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6172,7 +6172,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6215,7 +6215,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6269,7 +6269,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.",
+      "description": "You are on a narrow trail on the rim of the Valley of the Elves.  Below you,\nyou can see the valley, filled with wild flowers and tall, green grasses.\n",
       "exit": [
         null,
         null,
@@ -6312,7 +6312,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail down doesn't look safe to travel on at all.",
+            "description": "The trail down doesn't look safe to travel on at all.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6366,11 +6366,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a bend in the trail leading from the main valley.  The hills around\nyou make this trail quite narrow.",
+      "description": "You are on a bend in the trail leading from the main valley.  The hills around\nyou make this trail quite narrow.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues north.",
+            "description": "The trail continues north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6388,7 +6388,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues east.",
+            "description": "The trail continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6446,13 +6446,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a bend in the trail leading from the main valley.  The hills around\nyou make this trail quite narrow.  To the west, you can see an even smaller\nvalley, with looks like a small shack in the center of it.",
+      "description": "You are on a bend in the trail leading from the main valley.  The hills around\nyou make this trail quite narrow.  To the west, you can see an even smaller\nvalley, with looks like a small shack in the center of it.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues south.",
+            "description": "The trail continues south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6470,7 +6470,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The entrance to the small valley is to the west.",
+            "description": "The entrance to the small valley is to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6526,11 +6526,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  The exit from this valley is to the east, and\nthe entrance to the shack is to the west.",
+      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  The exit from this valley is to the east, and\nthe entrance to the shack is to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the north.",
+            "description": "The valley continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6548,7 +6548,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The exit from this small valley is to the east.",
+            "description": "The exit from this small valley is to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6566,7 +6566,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the south.",
+            "description": "The valley continues to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6584,7 +6584,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the small shack.",
+            "description": "You see the small shack.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6640,13 +6640,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the south-west is a small shack.",
+      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the south-west is a small shack.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the south.",
+            "description": "The valley continues to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6664,7 +6664,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the west.",
+            "description": "The valley continues to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6720,11 +6720,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the north-west is a small shack.",
+      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the north-west is a small shack.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the north.",
+            "description": "The valley continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6744,7 +6744,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the west.",
+            "description": "The valley continues to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6800,12 +6800,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the south is a small shack.",
+      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the south is a small shack.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the east.",
+            "description": "The valley continues to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6824,7 +6824,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the west.",
+            "description": "The valley continues to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6880,12 +6880,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the south-east is a small shack.",
+      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the south-east is a small shack.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the east.",
+            "description": "The valley continues to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6903,7 +6903,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the south.",
+            "description": "The valley continues to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6960,11 +6960,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the east is a small shack.",
+      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the east is a small shack.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the north.",
+            "description": "The valley continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6983,7 +6983,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the south.",
+            "description": "The valley continues to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7040,11 +7040,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the north-east is a small shack.",
+      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the north-east is a small shack.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the north.",
+            "description": "The valley continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7062,7 +7062,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the east.",
+            "description": "The valley continues to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7120,12 +7120,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the north is a small shack.",
+      "description": "You are in the small valley.  Strangely, tall trees grow here, almost as if some\nmagic was used to help them grow.  To the north is a small shack.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the east.",
+            "description": "The valley continues to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7144,7 +7144,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The valley continues to the west.",
+            "description": "The valley continues to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7200,12 +7200,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the small shack.  A small stove is on the side, with soup\ncooking over it.  You see nothing valuable.",
+      "description": "You are inside the small shack.  A small stove is on the side, with soup\ncooking over it.  You see nothing valuable.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the valley outside.",
+            "description": "You see the valley outside.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7226,7 +7226,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a trap door!",
+            "description": "You see a trap door!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7280,13 +7280,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are beneath the small shack, in a tunnel that leads south.  It feels\nquite warm down here.",
+      "description": "You are beneath the small shack, in a tunnel that leads south.  It feels\nquite warm down here.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The room looks reddish down there.",
+            "description": "The room looks reddish down there.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7305,7 +7305,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Back to known territory!",
+            "description": "Back to known territory!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7360,11 +7360,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the den of the pyrohydra.  All the walls are charred, and this\nroom is filled with a smell close to that of burning tar.",
+      "description": "You are in the den of the pyrohydra.  All the walls are charred, and this\nroom is filled with a smell close to that of burning tar.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the relative safety to the north.",
+            "description": "You see the relative safety to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7382,7 +7382,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see breaks in the charred rock to the east.",
+            "description": "You see breaks in the charred rock to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7401,7 +7401,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a door to the west.",
+            "description": "You see a door to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7457,7 +7457,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room looks like it is used for magical studies.  Potions bubble over\nburners, and the whole room spells of herbs and dead animal flesh.  A furnace\nto the side casts a bright light in this room.  The whole room radiates with\na magical aura.",
+      "description": "This room looks like it is used for magical studies.  Potions bubble over\nburners, and the whole room spells of herbs and dead animal flesh.  A furnace\nto the side casts a bright light in this room.  The whole room radiates with\na magical aura.\n",
       "exit": [
         null,
         {
@@ -7520,7 +7520,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is used to store scrolls, potions, and other magical items.  The\nwhole room radiates with a magical aura.",
+      "description": "This room is used to store scrolls, potions, and other magical items.  The\nwhole room radiates with a magical aura.\n",
       "exit": [
         null,
         null,
@@ -7583,7 +7583,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have fallen trying to go down this steep hill.  Maybe that wasn't that\ngood an idea, huh?\n\n\nYou've fallen, and you can't get up!",
+      "description": "You have fallen trying to go down this steep hill.  Maybe that wasn't that\ngood an idea, huh?\n\n\nYou've fallen, and you can't get up!\n",
       "exit": [
         null,
         null,

@@ -30,10 +30,10 @@
       "alignment": 1000,
       "area": "mud school",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He's big and bad.  Don't mess with him.",
+      "description": "He's big and bad.  Don't mess with him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "An acolyte of Zump welcomes you to mud school.",
+      "long_descr": "An acolyte of Zump welcomes you to mud school.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is big, he is bad.  You don't want to fight him when he isn't chained up.\nPerhaps now would be a good time to flee from him!!!  If you don't flee, you\nwould really suffer the consequences.",
+      "description": "He is big, he is bad.  You don't want to fight him when he isn't chained up.\nPerhaps now would be a good time to flee from him!!!  If you don't flee, you\nwould really suffer the consequences.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "The blob is here, waiting to eat you up.",
+      "long_descr": "The blob is here, waiting to eat you up.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -412,7 +412,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the blob",
       "silver": 0,
       "size": 3,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks mean, but you feel comfortable that you can kill him, especially since\nhe is leashed up, and you are not.",
+      "description": "He looks mean, but you feel comfortable that you can kill him, especially since\nhe is leashed up, and you are not.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "There is a monster leashed here.",
+      "long_descr": "There is a monster leashed here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the monster",
       "silver": 0,
       "size": 2,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114243,
+          "bits": 1048707,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks wimpy.  You feel comfortable that you can kill him, especially since\nhe is leashed up, and you are not.",
+      "description": "He looks wimpy.  You feel comfortable that you can kill him, especially since\nhe is leashed up, and you are not.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "There is a wimpy monster leashed here.",
+      "long_descr": "There is a wimpy monster leashed here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the wimpy monster",
       "silver": 0,
       "size": 2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114147,
+          "bits": 1048611,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks mean, but you feel comfortable that you can kill him, especially since\nhe is leashed up, and you are not.",
+      "description": "He looks mean, but you feel comfortable that you can kill him, especially since\nhe is leashed up, and you are not.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "There is an aggressive monster leashed here.",
+      "long_descr": "There is an aggressive monster leashed here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the aggressive monster",
       "silver": 0,
       "size": 2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114275,
+          "bits": 1048739,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks mean, but you feel comfortable that you can kill him, especially since\nhe is leashed up, and you are not.",
+      "description": "He looks mean, but you feel comfortable that you can kill him, especially since\nhe is leashed up, and you are not.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "There is a wimpy aggressive monster leashed here.",
+      "long_descr": "There is a wimpy aggressive monster leashed here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the wimpy aggressive monster",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks mean, and you just might have a small problem killing him, but he\nlooks like a great prize!!!",
+      "description": "He looks mean, and you just might have a small problem killing him, but he\nlooks like a great prize!!!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 2,
-      "long_descr": "There is a big creature hulking over your form.",
+      "long_descr": "There is a big creature hulking over your form.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1732,7 +1732,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the big creature",
       "silver": 0,
       "size": 2,
@@ -1878,10 +1878,10 @@
       "alignment": 1000,
       "area": "mud school",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She is big and bad.  Don't mess with her.",
+      "description": "She is big and bad.  Don't mess with her.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "An adept of the mighty goddess Satin is here, contemplating your progress.",
+      "long_descr": "An adept of the mighty goddess Satin is here, contemplating your progress.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2142,10 +2142,10 @@
       "alignment": 1000,
       "area": "mud school",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is big and bad.  Don't mess with him.",
+      "description": "He is big and bad.  Don't mess with him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "An adept of Alander is here, smiling at you.",
+      "long_descr": "An adept of Alander is here, smiling at you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114305,
+          "bits": 1048769,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 100,
       "area": "mud school",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The rabbit smiles at you, completely harmless!",
+      "description": "The rabbit smiles at you, completely harmless!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A rabbit is bouncing around here.",
+      "long_descr": "A rabbit is bouncing around here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2524,7 +2524,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the rabbit",
       "silver": 0,
       "size": 0,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114177,
+          "bits": 1048641,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -100,
       "area": "mud school",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It smiles at you, and tries to eat your leg.",
+      "description": "It smiles at you, and tries to eat your leg.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 2,
-      "long_descr": "A lizard slithers up to you.",
+      "long_descr": "A lizard slithers up to you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2788,7 +2788,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the lizard",
       "silver": 0,
       "size": 1,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114177,
+          "bits": 1048641,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        7,
-        7,
-        7,
-        9
+        70,
+        70,
+        70,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It grunts at you.",
+      "description": "It grunts at you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A boar tries to run you over.",
+      "long_descr": "A boar tries to run you over.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3052,7 +3052,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the boar",
       "silver": 0,
       "size": 2,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114305,
+          "bits": 1048769,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": 100,
       "area": "mud school",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It's fur might be worth money.",
+      "description": "It's fur might be worth money.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A fox is here staring at you.",
+      "long_descr": "A fox is here staring at you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the fox",
       "silver": 0,
       "size": 1,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114177,
+          "bits": 1048641,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You don't see much but slime about it.",
+      "description": "You don't see much but slime about it.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 0,
-      "long_descr": "A snail is trying to get out of your way.",
+      "long_descr": "A snail is trying to get out of your way.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the snail",
       "silver": 0,
       "size": 0,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1638433,
+          "bits": 1572897,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        5,
-        5,
-        5,
-        8
+        50,
+        50,
+        50,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It looks mean.  You'd better run.",
+      "description": "It looks mean.  You'd better run.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A beast tries to feed off of you.",
+      "long_descr": "A beast tries to feed off of you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3844,7 +3844,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the beast",
       "silver": 0,
       "size": 3,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114177,
+          "bits": 1048641,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        6,
-        5,
-        6,
-        7
+        60,
+        50,
+        60,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The bear must be bigger than you!  It wants to rip your head off.",
+      "description": "The bear must be bigger than you!  It wants to rip your head off.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A bear is here growling at you.",
+      "long_descr": "A bear is here growling at you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4108,7 +4108,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the bear",
       "silver": 0,
       "size": 3,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114177,
+          "bits": 1048641,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The wolf doesn't want to be bothered.",
+      "description": "The wolf doesn't want to be bothered.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A wolf is here snarling at you.",
+      "long_descr": "A wolf is here snarling at you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4372,7 +4372,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the wolf",
       "silver": 0,
       "size": 2,
@@ -4518,10 +4518,10 @@
       "alignment": 1000,
       "area": "mud school",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is big and bad.  Don't mess with him.",
+      "description": "He is big and bad.  Don't mess with him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "An adept of Selene is here, grinning and selling you things.",
+      "long_descr": "An adept of Selene is here, grinning and selling you things.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4782,10 +4782,10 @@
       "alignment": 1000,
       "area": "mud school",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is big and bad.  Don't mess with him.",
+      "description": "He is big and bad.  Don't mess with him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "An adept of Furey is here, training young students.",
+      "long_descr": "An adept of Furey is here, training young students.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5046,10 +5046,10 @@
       "alignment": 1000,
       "area": "mud school",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is big and bad.  Don't mess with him.",
+      "description": "He is big and bad.  Don't mess with him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The priest of Circe is ready to help you practice.",
+      "long_descr": "The priest of Circe is ready to help you practice.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": 0,
       "area": "mud school",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This horrible creature is your final test for mud school.  Kill him, and the\ndiploma is yours.",
+      "description": "This horrible creature is your final test for mud school.  Kill him, and the\ndiploma is yours.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "The hideous diploma beast is here, holding your graduation present!",
+      "long_descr": "The hideous diploma beast is here, holding your graduation present!\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5428,7 +5428,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the diploma beast",
       "silver": 0,
       "size": 2,

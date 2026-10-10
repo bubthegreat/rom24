@@ -11,9 +11,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 7,
+            "location": 17,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -23,9 +23,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -1,
+            "level": 7,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -121,9 +121,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 15,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -133,9 +133,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 15,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -154,7 +154,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is indeed a mysterious rod.  It is dark black at the base but has four\nvery sharp purple tentacles at the end.",
+            "description": "This is indeed a mysterious rod.  It is dark black at the base but has four\nvery sharp purple tentacles at the end.\n",
             "keyword": "devil rod"
           }
         }
@@ -239,7 +239,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 8,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -260,7 +260,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The mace is pretty large with a weight of 10 lbs.  The head is actually four\npurple tentacles tied together.",
+            "description": "The mace is pretty large with a weight of 10 lbs.  The head is actually four\npurple tentacles tied together.\n",
             "keyword": "large mace"
           }
         }
@@ -343,7 +343,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 8,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -364,7 +364,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This weapon doesn't look like it does a lot of damage, but then you never know.\nIt consists of a black handle and a purple head.",
+            "description": "This weapon doesn't look like it does a lot of damage, but then you never know.\nIt consists of a black handle and a purple head.\n",
             "keyword": "small mace"
           }
         }
@@ -447,7 +447,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 15,
             "location": 20,
             "modifier": -1,
             "type": -1,
@@ -708,7 +708,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 2,
             "modifier": -4,
             "type": -1,
@@ -729,14 +729,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You read the number '666'.",
-            "keyword": "writing text"
+            "description": "The skull has two small horns in the forehead. You notice some writing on\nthe inside.\n",
+            "keyword": "white skull"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The skull has two small horns in the forehead. You notice some writing on\nthe inside.",
-            "keyword": "white skull"
+            "description": "You read the number '666'.\n",
+            "keyword": "writing text"
           }
         }
       ],
@@ -828,14 +828,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It reads 'Hold me'.",
-            "keyword": "letters letter"
+            "description": "The small stick does not look interesting at all.  But just as you are going\nto throw it away you notice some small letters.\n",
+            "keyword": "small stick"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The small stick does not look interesting at all.  But just as you are going\nto throw it away you notice some small letters.",
-            "keyword": "small stick"
+            "description": "It reads 'Hold me'.\n",
+            "keyword": "letters letter"
           }
         }
       ],
@@ -917,7 +917,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 7,
             "location": 2,
             "modifier": 1,
             "type": -1,
@@ -1029,7 +1029,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This looks like a whole lot of coins.",
+            "description": "This looks like a whole lot of coins.\n",
             "keyword": "treasure"
           }
         }
@@ -1109,7 +1109,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -1205,9 +1205,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 5,
+            "level": 31,
+            "location": 17,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1217,9 +1217,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": 2,
+            "level": 31,
+            "location": 19,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1238,7 +1238,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This big claw looks like a part of a dragon.",
+            "description": "This big claw looks like a part of a dragon.\n",
             "keyword": "claw red redclaw"
           }
         }
@@ -1321,7 +1321,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 32,
             "location": 1,
             "modifier": 3,
             "type": -1,
@@ -1342,7 +1342,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "On the breast plate you notice a relief of large rose. The metal seems to be\nsome kind of silver or platinum.",
+            "description": "On the breast plate you notice a relief of large rose. The metal seems to be \nsome kind of silver or platinum.\n",
             "keyword": "plate breast silvery"
           }
         }
@@ -1429,7 +1429,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 32,
             "location": 3,
             "modifier": 3,
             "type": -1,
@@ -1450,7 +1450,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They seem to be made from silver or platinum.  You see the outline of a rose.",
+            "description": "They seem to be made from silver or platinum.  You see the outline of a rose.\n",
             "keyword": "leg plates silvery"
           }
         }
@@ -1537,9 +1537,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 27,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1549,9 +1549,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 27,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1570,7 +1570,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The gloves are made of silver threads.",
+            "description": "The gloves are made of silver threads.\n",
             "keyword": "gloves silvery"
           }
         }
@@ -1657,7 +1657,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 32,
             "location": 4,
             "modifier": 3,
             "type": -1,
@@ -1678,7 +1678,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The helmet is made from platinum or silver and has a white fur brush attached\non the top.",
+            "description": "The helmet is made from platinum or silver and has a white fur brush attached\non the top.\n",
             "keyword": "helmet silvery"
           }
         }
@@ -1765,7 +1765,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 30,
             "location": 17,
             "modifier": -7,
             "type": -1,
@@ -1786,7 +1786,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "On the shield you see a clear and perfect painting of a dark red rose on a white\nbackground. You also notice the inscription :'Pax Est Sanctuum'.",
+            "description": "On the shield you see a clear and perfect painting of a dark red rose on a white\nbackground. You also notice the inscription :'Pax Est Sanctuum'.\n",
             "keyword": "shield"
           }
         }
@@ -1873,7 +1873,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 32,
             "location": 2,
             "modifier": 3,
             "type": -1,
@@ -1894,7 +1894,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The boots are made from a silvery metal.",
+            "description": "The boots are made from a silvery metal.\n",
             "keyword": "boots silvery"
           }
         }
@@ -1981,7 +1981,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 32,
             "location": 5,
             "modifier": 3,
             "type": -1,
@@ -2002,7 +2002,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They seem to be made from silver or platinum. You see the outline of a rose.",
+            "description": "They seem to be made from silver or platinum. You see the outline of a rose.\n",
             "keyword": "plates arm silvery"
           }
         }
@@ -2089,7 +2089,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 31,
             "location": 20,
             "modifier": -2,
             "type": -1,
@@ -2110,7 +2110,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is a very fine made cloak from an unknown material, in a bright white\ncolor.",
+            "description": "This is a very fine made cloak from an unknown material, in a bright white\ncolor.\n",
             "keyword": "cloak white"
           }
         }
@@ -2205,7 +2205,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Looks like a LOT of coins.",
+            "description": "Looks like a LOT of coins.\n",
             "keyword": "treasure"
           }
         }
@@ -2293,7 +2293,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is a very nice little weapon.",
+            "description": "This is a very nice little weapon.\n",
             "keyword": "short sword"
           }
         }
@@ -2541,8 +2541,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
+            "level": 21,
+            "location": 3,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -2553,8 +2553,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 3,
+            "level": 21,
+            "location": 4,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -2652,9 +2652,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 29,
+            "location": 2,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2664,9 +2664,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
+            "level": 29,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2763,9 +2763,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 29,
+            "location": 2,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2775,9 +2775,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
+            "level": 29,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2973,9 +2973,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 2,
+            "level": 29,
+            "location": 2,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2985,7 +2985,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 29,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -2997,9 +2997,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
+            "level": 29,
+            "location": 4,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3096,7 +3096,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 35,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -3195,9 +3195,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
+            "level": 29,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3207,9 +3207,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 29,
+            "location": 2,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3306,9 +3306,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
+            "level": 29,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3318,9 +3318,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 29,
+            "location": 2,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1

@@ -40,10 +40,9 @@ def do_help(ctx):
             output += SEPARATOR
         if pHelp.level >= 0 and argall != "imotd":
             output += pHelp.keyword + "\n"
-        # Strip leading '.' to allow initial blanks. Stock help text ends in
-        # a newline; the port's help files drop it, so add it back.
-        text = pHelp.text[1:] if pHelp.text.startswith(".") else pHelp.text
-        output += text + "\n"
+        # Strip leading '.' to allow initial blanks. Help text ends in its
+        # own newline (db.c fread_string keeps it); stock adds none.
+        output += pHelp.text[1:] if pHelp.text.startswith(".") else pHelp.text
         found = True
         # small hack :)
         if (

@@ -285,13 +285,11 @@ def show_char_to_char_0(victim, ch):
         buf += "(THIEF) "
 
     if victim.is_npc() and victim.position == victim.start_pos and victim.long_descr:
-        # Stock 265-270 sends the long description as it is: it ends in a
-        # newline, and stock adds none. The JSON areas drop that newline,
-        # so add it back only when it is missing.
+        # Stock 265-270 sends the long description as it is: area text
+        # ends in a newline (db.c fread_string keeps it), and stock adds
+        # none.
         buf += victim.long_descr
-        if not buf.endswith("\n"):
-            buf += "\n"
-        if ch.act.is_set(merc.PLR_OMNI):
+        if ch.act.is_set(merc.PLR_OMNI) and buf.endswith("\n"):
             buf = buf[:-1] + "(%d)\n" % victim.vnum
         ch.send(buf)
         return
@@ -383,10 +381,9 @@ def show_char_to_char_1(victim, ch):
             handler_game.act("$n looks at $N.", ch, None, victim, merc.TO_NOTVICT)
     if victim.description:
         # Stock 426-429 sends the description as it is; it ends in a
-        # newline. A player's description keeps its newline, but the JSON
-        # areas drop it, so add it back only when it is missing.
-        text = victim.description
-        ch.send(text if text.endswith("\n") else text + "\n")
+        # newline (do_description adds one, and db.c fread_string keeps
+        # an area's).
+        ch.send(victim.description)
     else:
         handler_game.act(
             "You see nothing special about $M.", ch, None, victim, merc.TO_CHAR

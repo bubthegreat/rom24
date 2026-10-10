@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The wizard looks old and senile, and yet he looks like a very powerful\nwizard. He is equipped with fine clothing, and is wearing many fine\nrings and bracelets.",
+      "description": "The wizard looks old and senile, and yet he looks like a very powerful\nwizard. He is equipped with fine clothing, and is wearing many fine\nrings and bracelets.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A wizard walks around behind the counter, talking to himself.",
+      "long_descr": "A wizard walks around behind the counter, talking to himself.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A fat, nice looking baker. But you can see that he has many scars on his\nbody.",
+      "description": "A fat, nice looking baker. But you can see that he has many scars on his\nbody.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "The baker looks at you calmly, wiping flour from his face with one hand.",
+      "long_descr": "The baker looks at you calmly, wiping flour from his face with one hand.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A tall grocer, who moves two 200 pounds bag of flour around on his shoulders.",
+      "description": "A tall grocer, who moves two 200 pounds bag of flour around on his shoulders.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A grocer stands at the counter, with a slightly impatient look on his face.",
+      "long_descr": "A grocer stands at the counter, with a slightly impatient look on his face.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2686979,
+          "bits": 2621443,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A young weaponsmith, who still has lots to learn.",
+      "description": "A young weaponsmith, who still has lots to learn.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A weaponsmith.",
+      "long_descr": "A weaponsmith.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "An old but very strong armourer, he has made more armours in his\nlifetime than you have ever seen.",
+      "description": "An old but very strong armourer, he has made more armours in his\nlifetime than you have ever seen.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "An armourer stands here.",
+      "long_descr": "An armourer stands here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327813,
+          "bits": 262277,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -100,
       "area": "Midgaard",
       "armor": [
-        2,
-        4,
-        3,
-        7
+        20,
+        40,
+        30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Well COUNT your money!",
+      "description": "Well COUNT your money!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A thief, all dressed in black.",
+      "long_descr": "A thief, all dressed in black.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the thief",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2686979,
+          "bits": 2621443,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This captain has killed more sharks than you have eaten peas.",
+      "description": "This captain has killed more sharks than you have eaten peas.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A retired captain stands here, selling boats.",
+      "long_descr": "A retired captain stands here, selling boats.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2687491,
+          "bits": 2621955,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks like a strong, fit sailor.",
+      "description": "He looks like a strong, fit sailor.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A sailor stands here, waiting to train you.",
+      "long_descr": "A sailor stands here, waiting to train you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is young and close-cropped and looks quite happy.",
+      "description": "He is young and close-cropped and looks quite happy.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A pet shop boy is here, humming gently.",
+      "long_descr": "A pet shop boy is here, humming gently.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is fat and has a content although watchful look on his face.",
+      "description": "He is fat and has a content although watchful look on his face.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "The jeweller is standing behind the desk.",
+      "long_descr": "The jeweller is standing behind the desk.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She looks as an honest, hard-working artisan who only just earns enough to\nkeep herself going.",
+      "description": "She looks as an honest, hard-working artisan who only just earns enough to\nkeep herself going.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "The leather worker is sitting by the table, sewing a leather cap.",
+      "long_descr": "The leather worker is sitting by the table, sewing a leather cap.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2686979,
+          "bits": 2621443,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -25,
-        -25,
-        -25,
-        -15
+        -250,
+        -250,
+        -250,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Big. Very big.\nStupid. Very stupid.\n\nHassan, the guardian of  the Temple of Mota, towers over you.  He's over 12\nfeet tall, every inch of it muscle. It would be a Bad Thing to commit a crime\nin his presence.",
+      "description": "Big. Very big.\nStupid. Very stupid.\n\nHassan, the guardian of  the Temple of Mota, towers over you.  He's over 12 \nfeet tall, every inch of it muscle. It would be a Bad Thing to commit a crime\nin his presence.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 45,
-      "long_descr": "Hassan is here, waiting to dispense some justice.",
+      "long_descr": "Hassan is here, waiting to dispense some justice.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3019,7 +3019,7 @@
         0
       ],
       "move": 100,
-      "name": "hassan",
+      "name": "Hassan",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -3198,10 +3198,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Although retired from adventuring, the healer still lends a hand.\nType 'heal' to see a listing of spells.",
+      "description": "Although retired from adventuring, the healer still lends a hand.\nType 'heal' to see a listing of spells.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 40,
-      "long_descr": "A healer is here, selling spells.",
+      "long_descr": "A healer is here, selling spells.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2294787,
+          "bits": 2229251,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Even though your guildmaster looks old and tired, you can clearly see the\nvast amount of knowledge she possesses. She is wearing fine magic clothing,\nand you notice that she is surrounded by a blue shimmering aura.",
+      "description": "Even though your guildmaster looks old and tired, you can clearly see the\nvast amount of knowledge she possesses. She is wearing fine magic clothing,\nand you notice that she is surrounded by a blue shimmering aura.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 36,
-      "long_descr": "Your guildmaster is standing here.",
+      "long_descr": "Your guildmaster is standing here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3726,10 +3726,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You are in no doubt that this guildmaster is truly close to your god; he has\na peaceful, loving look. You notice that he is surrounded by a white aura.",
+      "description": "You are in no doubt that this guildmaster is truly close to your god; he has\na peaceful, loving look. You notice that he is surrounded by a white aura.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 36,
-      "long_descr": "Your guildmaster is standing here.",
+      "long_descr": "Your guildmaster is standing here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2425859,
+          "bits": 2360323,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 36,
-      "long_descr": "Your guildmaster is standing here.",
+      "long_descr": "Your guildmaster is standing here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2688003,
+          "bits": 2622467,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -20,
-        -20,
-        -20,
-        -20
+        -200,
+        -200,
+        -200,
+        -200
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is your master. A short, strong dwarf with bulging muscles.  Several scars\nacross his body prove that he was using arms before you were born.  He\nhas a calm look on his face.",
+      "description": "This is your master. A short, strong dwarf with bulging muscles.  Several scars\nacross his body prove that he was using arms before you were born.  He\nhas a calm look on his face.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 36,
-      "long_descr": "Your guildmaster is standing here.",
+      "long_descr": "Your guildmaster is standing here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2818051,
+          "bits": 2752515,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": 800,
       "area": "Midgaard",
       "armor": [
-        -10,
-        -10,
-        -10,
-        -8
+        -100,
+        -100,
+        -100,
+        -80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is an experienced mage who has specialized in the field of Combat Magic.\nHe is here to guard the Mage's Guild and his superior knowledge of offensive\nas well as defensive spells make him a deadly opponent.",
+      "description": "He is an experienced mage who has specialized in the field of Combat Magic.\nHe is here to guard the Mage's Guild and his superior knowledge of offensive\nas well as defensive spells make him a deadly opponent.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "A sorcerer is guarding the entrance.",
+      "long_descr": "A sorcerer is guarding the entrance.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4782,10 +4782,10 @@
       "alignment": 800,
       "area": "Midgaard",
       "armor": [
-        -10,
-        -10,
-        -10,
-        -7
+        -100,
+        -100,
+        -100,
+        -70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a specially trained warrior belonging to the military order of the Faith.\nHis duty is to protect the faithful from persecution and infidel attacks and\nhis religious devotion combined with his superior skill makes him a deadly\nopponent.",
+      "description": "He is a specially trained warrior belonging to the military order of the Faith.\nHis duty is to protect the faithful from persecution and infidel attacks and\nhis religious devotion combined with his superior skill makes him a deadly\nopponent.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "A knight templar is guarding the entrance.",
+      "long_descr": "A knight templar is guarding the entrance.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2949123,
+          "bits": 2883587,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": 800,
       "area": "Midgaard",
       "armor": [
-        -12,
-        -12,
-        -12,
-        -6
+        -120,
+        -120,
+        -120,
+        -60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a thief who has specialized in killing others as effectively as possible,\nusing all sorts of weapons.  His superior knowledge of how and where to use\nthem combined with his extraordinary stealth makes him a deadly opponent.",
+      "description": "He is a thief who has specialized in killing others as effectively as possible,\nusing all sorts of weapons.  His superior knowledge of how and where to use\nthem combined with his extraordinary stealth makes him a deadly opponent.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "An assassin is guarding the entrance.",
+      "long_descr": "An assassin is guarding the entrance.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2686979,
+          "bits": 2621443,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": 800,
       "area": "Midgaard",
       "armor": [
-        -10,
-        -10,
-        -10,
-        -4
+        -100,
+        -100,
+        -100,
+        -40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is an expert warrior who has attained knighthood through countless\nchivalrous deeds.  His duty is to protect the Guild of Swordsmen and his\nextreme skill combined with his experience in warfare makes him a deadly\nopponent.",
+      "description": "He is an expert warrior who has attained knighthood through countless\nchivalrous deeds.  His duty is to protect the Guild of Swordsmen and his\nextreme skill combined with his experience in warfare makes him a deadly\nopponent.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "A knight is guarding the entrance.",
+      "long_descr": "A knight is guarding the entrance.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,9 +5574,9 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -6,
-        -6,
-        -6,
+        -60,
+        -60,
+        -60,
         0
       ],
       "available_light": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A tired looking Bartender who hates trouble in his bar.",
+      "description": "A tired looking Bartender who hates trouble in his bar.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A bartender watches you calmly, while he skillfully mixes a drink.",
+      "long_descr": "A bartender watches you calmly, while he skillfully mixes a drink.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,9 +5838,9 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -6,
-        -6,
-        -6,
+        -60,
+        -60,
+        -60,
         0
       ],
       "available_light": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A tired looking waiter.",
+      "description": "A tired looking waiter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A waiter is going around from one place to another.",
+      "long_descr": "A waiter is going around from one place to another.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2293763,
+          "bits": 2228227,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6102,9 +6102,9 @@
       "alignment": 600,
       "area": "Midgaard",
       "armor": [
-        -6,
-        -6,
-        -6,
+        -60,
+        -60,
+        -60,
         0
       ],
       "available_light": 0,
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A man who in his young days was a famous sorcerer but now leads a quiet,\npeaceful life as a waiter.",
+      "long_descr": "A man who in his young days was a famous sorcerer but now leads a quiet,\npeaceful life as a waiter.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6366,9 +6366,9 @@
       "alignment": 600,
       "area": "Midgaard",
       "armor": [
-        -6,
-        -6,
-        -6,
+        -60,
+        -60,
+        -60,
         0
       ],
       "available_light": 0,
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A waiter who seems to have reached contact with God.",
+      "long_descr": "A waiter who seems to have reached contact with God.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6613,7 +6613,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2424835,
+          "bits": 2359299,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6630,9 +6630,9 @@
       "alignment": 600,
       "area": "Midgaard",
       "armor": [
-        -6,
-        -6,
-        -6,
+        -60,
+        -60,
+        -60,
         0
       ],
       "available_light": 0,
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A waiter who knows where all his customers keep their money.",
+      "long_descr": "A waiter who knows where all his customers keep their money.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6877,7 +6877,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2686979,
+          "bits": 2621443,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6894,9 +6894,9 @@
       "alignment": 600,
       "area": "Midgaard",
       "armor": [
-        -6,
-        -6,
-        -6,
+        -60,
+        -60,
+        -60,
         0
       ],
       "available_light": 0,
@@ -6958,7 +6958,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "A waiter who easily could kill you, and still carry quite a few firebreathers.",
+      "long_descr": "A waiter who easily could kill you, and still carry quite a few firebreathers.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -7141,7 +7141,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2424835,
+          "bits": 2359299,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7158,10 +7158,10 @@
       "alignment": 600,
       "area": "Midgaard",
       "armor": [
-        -8,
-        -8,
-        -8,
-        -4
+        -80,
+        -80,
+        -80,
+        -40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7187,7 +7187,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Filthy looks real, ehm, dirty. He likes to keep his costumers happy,\nbut do not mess with him or else he'll get upset.",
+      "description": "Filthy looks real, ehm, dirty. He likes to keep his costumers happy,\nbut do not mess with him or else he'll get upset.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7222,7 +7222,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "Filthy is standing here, eager to serve you a special drink.",
+      "long_descr": "Filthy is standing here, eager to serve you a special drink.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -7405,7 +7405,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589893,
+          "bits": 524357,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7425,7 +7425,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7451,7 +7451,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A big, strong, helpful, trustworthy guard.",
+      "description": "A big, strong, helpful, trustworthy guard.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7486,7 +7486,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A cityguard stands here.",
+      "long_descr": "A cityguard stands here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -7540,7 +7540,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the cityguard",
       "silver": 0,
       "size": 2,
@@ -7669,7 +7669,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7686,10 +7686,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7750,7 +7750,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A janitor is walking around, cleaning up.",
+      "long_descr": "A janitor is walking around, cleaning up.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -7804,7 +7804,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the janitor",
       "silver": 0,
       "size": 2,
@@ -7933,7 +7933,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114337,
+          "bits": 1048801,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7950,10 +7950,10 @@
       "alignment": -200,
       "area": "Midgaard",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7979,7 +7979,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Fido is a small dog that has a foul smell and pieces of rotted meat hanging\naround its teeth.",
+      "description": "Fido is a small dog that has a foul smell and pieces of rotted meat hanging\naround its teeth.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8014,7 +8014,7 @@
       "killed": 0,
       "leader": null,
       "level": 0,
-      "long_descr": "A beastly fido is here.",
+      "long_descr": "A beastly fido is here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -8068,7 +8068,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the beastly fido",
       "silver": 0,
       "size": 1,
@@ -8197,7 +8197,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327685,
+          "bits": 262149,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8214,10 +8214,10 @@
       "alignment": -200,
       "area": "Midgaard",
       "armor": [
-        7,
-        5,
-        5,
-        10
+        70,
+        50,
+        50,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8243,7 +8243,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks pretty mean.",
+      "description": "He looks pretty mean.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8278,7 +8278,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A vagabond is here, looking for victims.",
+      "long_descr": "A vagabond is here, looking for victims.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -8461,7 +8461,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8478,10 +8478,10 @@
       "alignment": 400,
       "area": "Midgaard",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8507,7 +8507,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A drunk who seems to be too happy, and to carry too much money.",
+      "description": "A drunk who seems to be too happy, and to carry too much money.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8542,7 +8542,7 @@
       "killed": 0,
       "leader": null,
       "level": 2,
-      "long_descr": "A singing, happy drunk wanders around, singing about Moria.",
+      "long_descr": "A singing, happy drunk wanders around, singing about Moria.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -8725,7 +8725,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8742,10 +8742,10 @@
       "alignment": 400,
       "area": "Midgaard",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8771,7 +8771,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The beggar looks like she is fed up with life.",
+      "description": "The beggar looks like she is fed up with life.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8806,7 +8806,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A beggar is here, asking for a few coins.",
+      "long_descr": "A beggar is here, asking for a few coins.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -8989,7 +8989,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114337,
+          "bits": 1048801,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9006,10 +9006,10 @@
       "alignment": -200,
       "area": "Midgaard",
       "armor": [
-        8,
-        8,
-        8,
-        9
+        80,
+        80,
+        80,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9035,7 +9035,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The alley cat is half starved and more than a little feral.",
+      "description": "The alley cat is half starved and more than a little feral.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9070,7 +9070,7 @@
       "killed": 0,
       "leader": null,
       "level": 0,
-      "long_descr": "An alley cat hisses at you.",
+      "long_descr": "An alley cat hisses at you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -9124,7 +9124,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "an alley cat",
       "silver": 0,
       "size": 1,
@@ -9253,7 +9253,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589827,
+          "bits": 524291,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9273,7 +9273,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9299,7 +9299,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A big, strong, helpful, trustworthy guard.",
+      "description": "A big, strong, helpful, trustworthy guard.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9334,7 +9334,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A cityguard is here, guarding the gate.",
+      "long_descr": "A cityguard is here, guarding the gate.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -9388,7 +9388,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the cityguard",
       "silver": 0,
       "size": 2,
@@ -9517,7 +9517,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589827,
+          "bits": 524291,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9537,7 +9537,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9563,7 +9563,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A big, strong, helpful, trustworthy guard.",
+      "description": "A big, strong, helpful, trustworthy guard.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9598,7 +9598,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A cityguard is here, guarding the gate.",
+      "long_descr": "A cityguard is here, guarding the gate.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -9652,7 +9652,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the cityguard",
       "silver": 0,
       "size": 2,
@@ -9781,7 +9781,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589827,
+          "bits": 524291,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9798,9 +9798,9 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -4,
-        -6,
-        -6,
+        -40,
+        -60,
+        -60,
         0
       ],
       "available_light": 0,
@@ -9827,7 +9827,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A big, strong, helpful, trustworthy guard.",
+      "description": "A big, strong, helpful, trustworthy guard.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9862,7 +9862,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A cityguard is here, guarding the mayor.",
+      "long_descr": "A cityguard is here, guarding the mayor.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -9916,7 +9916,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the cityguard",
       "silver": 0,
       "size": 2,
@@ -10062,10 +10062,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -10091,7 +10091,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks very dangerous.  I wouldn't try to rob him.",
+      "description": "He looks very dangerous.  I wouldn't try to rob him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -10126,7 +10126,7 @@
       "killed": 0,
       "leader": null,
       "level": 32,
-      "long_descr": "An old man eyes you greedily.\nThe old man says, 'Would you like to buy a nice love potion?'",
+      "long_descr": "An old man eyes you greedily.\nThe old man says, 'Would you like to buy a nice love potion?'\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -10309,7 +10309,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589827,
+          "bits": 524291,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -10329,7 +10329,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -10355,7 +10355,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A big, strong, helpful, trustworthy guard.",
+      "description": "A big, strong, helpful, trustworthy guard.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -10390,7 +10390,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A cityguard is here, guarding the gate alertly.",
+      "long_descr": "A cityguard is here, guarding the gate alertly.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -10444,7 +10444,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the cityguard",
       "silver": 0,
       "size": 2,
@@ -10573,7 +10573,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589827,
+          "bits": 524291,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -10593,7 +10593,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -10619,7 +10619,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A big, strong, helpful, trustworthy guard.",
+      "description": "A big, strong, helpful, trustworthy guard.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -10654,7 +10654,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A cityguard is here, guarding the gate.  He is half asleep.",
+      "long_descr": "A cityguard is here, guarding the gate.  He is half asleep.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -10708,7 +10708,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the cityguard",
       "silver": 0,
       "size": 2,
@@ -10837,7 +10837,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -10854,10 +10854,10 @@
       "alignment": 400,
       "area": "Midgaard",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -10883,7 +10883,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The kitten looks like a cute, little, fierce fighter.",
+      "description": "The kitten looks like a cute, little, fierce fighter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -10918,7 +10918,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A small loyal kitten is here.",
+      "long_descr": "A small loyal kitten is here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -10972,7 +10972,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the kitten",
       "silver": 0,
       "size": 0,
@@ -11101,7 +11101,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -11118,10 +11118,10 @@
       "alignment": 400,
       "area": "Midgaard",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -11147,7 +11147,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The puppy looks like a cute, little, fierce fighter.",
+      "description": "The puppy looks like a cute, little, fierce fighter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -11182,7 +11182,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A small loyal puppy is here.",
+      "long_descr": "A small loyal puppy is here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -11236,7 +11236,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the puppy",
       "silver": 0,
       "size": 1,
@@ -11365,7 +11365,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -11382,10 +11382,10 @@
       "alignment": 400,
       "area": "Midgaard",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -11411,7 +11411,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The beagle looks like a fierce fighter.",
+      "description": "The beagle looks like a fierce fighter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -11446,7 +11446,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A small, quick, loyal beagle is here.",
+      "long_descr": "A small, quick, loyal beagle is here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -11500,7 +11500,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the beagle",
       "silver": 0,
       "size": 1,
@@ -11629,7 +11629,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -11646,10 +11646,10 @@
       "alignment": 400,
       "area": "Midgaard",
       "armor": [
-        4,
-        4,
-        4,
-        8
+        40,
+        40,
+        40,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -11675,7 +11675,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The rottweiler looks like a strong, fierce fighter.",
+      "description": "The rottweiler looks like a strong, fierce fighter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -11710,7 +11710,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A large, loyal rottweiler is here.",
+      "long_descr": "A large, loyal rottweiler is here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -11764,7 +11764,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the rottweiler",
       "silver": 0,
       "size": 2,
@@ -11893,7 +11893,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -11910,10 +11910,10 @@
       "alignment": 0,
       "area": "Midgaard",
       "armor": [
-        4,
-        4,
-        4,
-        8
+        40,
+        40,
+        40,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -11939,7 +11939,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The wolf looks like a strong, fearless fighter.",
+      "description": "The wolf looks like a strong, fearless fighter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -11974,7 +11974,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A large, trained wolf is here.",
+      "long_descr": "A large, trained wolf is here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -12028,7 +12028,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the wolf",
       "silver": 0,
       "size": 2,
@@ -12157,7 +12157,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114371,
+          "bits": 1048835,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -12177,7 +12177,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -12203,7 +12203,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The eagle looks like a strong fierce fighter.",
+      "description": "The eagle looks like a strong fierce fighter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -12238,7 +12238,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A loyal eagle circles overhead.",
+      "long_descr": "A loyal eagle circles overhead.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -12292,7 +12292,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the eagle",
       "silver": 0,
       "size": 1,
@@ -12421,7 +12421,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114371,
+          "bits": 1048835,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -12438,10 +12438,10 @@
       "alignment": 0,
       "area": "Midgaard",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -12467,7 +12467,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The great lion looks very fierce.",
+      "description": "The great lion looks very fierce.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -12502,7 +12502,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A large, faithful lion is here.",
+      "long_descr": "A large, faithful lion is here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -12556,7 +12556,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the lion",
       "silver": 0,
       "size": 2,
@@ -12685,7 +12685,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114371,
+          "bits": 1048835,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -12702,10 +12702,10 @@
       "alignment": 0,
       "area": "Midgaard",
       "armor": [
-        -4,
-        -4,
-        -4,
-        6
+        -40,
+        -40,
+        -40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -12731,7 +12731,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The large, striped tiger looks like a savage fighter.",
+      "description": "The large, striped tiger looks like a savage fighter.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -12766,7 +12766,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A great, loyal tiger is here.",
+      "long_descr": "A great, loyal tiger is here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -12820,7 +12820,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the tiger",
       "silver": 0,
       "size": 2,
@@ -12949,7 +12949,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -12966,10 +12966,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -12995,7 +12995,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She is very beautiful with golden hair, and deep blue eyes. A good reason\nfor coming here more often.",
+      "description": "She is very beautiful with golden hair, and deep blue eyes. A good reason\nfor coming here more often.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -13030,7 +13030,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "The maid is waiting for your order.",
+      "long_descr": "The maid is waiting for your order.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -13213,7 +13213,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65667,
+          "bits": 131,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -13230,10 +13230,10 @@
       "alignment": 800,
       "area": "Midgaard",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -13259,7 +13259,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "The sexton looks like he is relaxing after another grave-digging job.",
+      "description": "The sexton looks like he is relaxing after another grave-digging job.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -13294,7 +13294,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A sexton is sitting here, drinking hot tea.",
+      "long_descr": "A sexton is sitting here, drinking hot tea.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -13477,7 +13477,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -13494,10 +13494,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -13523,7 +13523,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The white swan is very elegant.",
+      "description": "The white swan is very elegant.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -13558,7 +13558,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A swan is swimming around in the pond.",
+      "long_descr": "A swan is swimming around in the pond.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -13612,7 +13612,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the swan",
       "silver": 0,
       "size": 1,
@@ -13741,7 +13741,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -13758,10 +13758,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -13787,7 +13787,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The duckling is adorable, it looks most of all like a tiny furball.",
+      "description": "The duckling is adorable, it looks most of all like a tiny furball.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -13822,7 +13822,7 @@
       "killed": 0,
       "leader": null,
       "level": 0,
-      "long_descr": "A duckling is swimming around in the pond.",
+      "long_descr": "A duckling is swimming around in the pond.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -13876,7 +13876,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the duckling",
       "silver": 0,
       "size": 0,
@@ -14005,7 +14005,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114305,
+          "bits": 1048769,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -14022,10 +14022,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -14051,7 +14051,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The sparrow looks like it is enjoying life.",
+      "description": "The sparrow looks like it is enjoying life.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -14086,7 +14086,7 @@
       "killed": 0,
       "leader": null,
       "level": 0,
-      "long_descr": "A sparrow is flapping around on the ground.",
+      "long_descr": "A sparrow is flapping around on the ground.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -14140,7 +14140,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the sparrow",
       "silver": 0,
       "size": 0,
@@ -14269,7 +14269,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114177,
+          "bits": 1048641,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -14286,10 +14286,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -14315,7 +14315,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The duck is quite fat.  It looks like it is enjoying life.",
+      "description": "The duck is quite fat.  It looks like it is enjoying life.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -14350,7 +14350,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A duck is here, quacking happily.",
+      "long_descr": "A duck is here, quacking happily.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -14404,7 +14404,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the duck",
       "silver": 0,
       "size": 1,
@@ -14533,7 +14533,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589863,
+          "bits": 524327,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -14550,10 +14550,10 @@
       "alignment": 1000,
       "area": "Midgaard",
       "armor": [
-        -2,
-        -2,
-        -2,
-        6
+        -20,
+        -20,
+        -20,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -14579,7 +14579,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A big, strong, angry captain.",
+      "description": "A big, strong, angry captain.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -14614,7 +14614,7 @@
       "killed": 0,
       "leader": null,
       "level": 17,
-      "long_descr": "The captain of the guard is looking very upset.",
+      "long_descr": "The captain of the guard is looking very upset.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -14797,7 +14797,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589863,
+          "bits": 524327,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -14817,7 +14817,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -14843,7 +14843,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A big, strong, angry guard.",
+      "description": "A big, strong, angry guard.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -14878,7 +14878,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A cityguard stands here, looking very upset.",
+      "long_descr": "A cityguard stands here, looking very upset.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -14932,7 +14932,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the cityguard",
       "silver": 0,
       "size": 2,
@@ -15061,7 +15061,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -15081,7 +15081,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -15107,7 +15107,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "She looks very busy.\nThe Secretary says 'Sorry, but the Mayor is extremely busy today'.\nThe Secretary says 'Please sit down and have a seat in the meantime'.",
+      "description": "She looks very busy.\nThe Secretary says 'Sorry, but the Mayor is extremely busy today'.\nThe Secretary says 'Please sit down and have a seat in the meantime'.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -15142,7 +15142,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A secretary is sitting at the desk.",
+      "long_descr": "A secretary is sitting at the desk.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -15325,7 +15325,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -15342,10 +15342,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -15371,7 +15371,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a stocky, middle-aged man with thin, grey hair.",
+      "description": "He is a stocky, middle-aged man with thin, grey hair.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -15406,7 +15406,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "The mayor is here.  He shakes your hand.",
+      "long_descr": "The mayor is here.  He shakes your hand.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -15589,7 +15589,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -15606,10 +15606,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        10,
-        10,
-        10,
-        10
+        100,
+        100,
+        100,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -15635,7 +15635,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is very good at his job - completely dissolved in tears.",
+      "description": "He is very good at his job - completely dissolved in tears.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -15670,7 +15670,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "The town crier is here, weeping quietly.",
+      "long_descr": "The town crier is here, weeping quietly.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -15853,7 +15853,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -15870,10 +15870,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -15899,7 +15899,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Esme brushes a lock of dark hair away from her wire-rimmed glasess and\nsmiles warmly at you.",
+      "description": "Esme brushes a lock of dark hair away from her wire-rimmed glasess and\nsmiles warmly at you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -15934,7 +15934,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "Esme the waitress hums to herself and wonders what you'd like to order.",
+      "long_descr": "Esme the waitress hums to herself and wonders what you'd like to order.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -16117,7 +16117,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -16134,10 +16134,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -16163,7 +16163,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Ragged brown hair frames a ghostly, pale face.  Puffy eyelids surround two\nsky blue, haunting eyes.  An old, brown robe is wrapped around her frail\nframe.  She looks up from her pile of papers and maps and looks inquiringly\nat you, smiling faintly.",
+      "description": "Ragged brown hair frames a ghostly, pale face.  Puffy eyelids surround two\nsky blue, haunting eyes.  An old, brown robe is wrapped around her frail \nframe.  She looks up from her pile of papers and maps and looks inquiringly\nat you, smiling faintly.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -16198,7 +16198,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "Melancholy is here, digging through a pile of scrolls, papers, and maps.",
+      "long_descr": "Melancholy is here, digging through a pile of scrolls, papers, and maps.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -16219,7 +16219,7 @@
         0
       ],
       "move": 100,
-      "name": "melancholy",
+      "name": "Melancholy",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -16381,7 +16381,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2162691,
+          "bits": 2097155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -16398,10 +16398,10 @@
       "alignment": 200,
       "area": "Midgaard",
       "armor": [
-        -6,
-        -5,
-        -2,
-        4
+        -60,
+        -50,
+        -20,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -16427,7 +16427,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is Melancholy's pet tree snake, Lister.  Something seems odd about his\njaw, almost as if he were smiling at you.  He's quite friendly, but don't\nget him drunk.",
+      "description": "This is Melancholy's pet tree snake, Lister.  Something seems odd about his \njaw, almost as if he were smiling at you.  He's quite friendly, but don't\nget him drunk.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -16462,7 +16462,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A green tree snake is sitting here on a pile of books.",
+      "long_descr": "A green tree snake is sitting here on a pile of books.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -16645,7 +16645,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 539033603,
+          "bits": 538968067,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -16662,10 +16662,10 @@
       "alignment": 900,
       "area": "Midgaard",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -16691,7 +16691,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Otho is grotesquely fat man dressed in rich clothes.  Apparently the money\nchanging business pays quite well in this busy city, or possibly the rumors\nof his fencing services are true...",
+      "description": "Otho is grotesquely fat man dressed in rich clothes.  Apparently the money\nchanging business pays quite well in this busy city, or possibly the rumors\nof his fencing services are true...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -16726,7 +16726,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "Otho the Money Changer sits behind his desk, waiting for your coins.",
+      "long_descr": "Otho the Money Changer sits behind his desk, waiting for your coins.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -16909,7 +16909,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327813,
+          "bits": 262277,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -16926,10 +16926,10 @@
       "alignment": -100,
       "area": "Midgaard",
       "armor": [
-        2,
-        4,
-        3,
-        7
+        20,
+        40,
+        30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -16955,7 +16955,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Well COUNT your money!",
+      "description": "Well COUNT your money!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -16990,7 +16990,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "A thief, all dressed in black.",
+      "long_descr": "A thief, all dressed in black.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -17044,7 +17044,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the thief",
       "silver": 0,
       "size": 2,

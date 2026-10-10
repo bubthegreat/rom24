@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -33,7 +33,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 5,
-      "description": "It sure looks like something out of a horror movie. It strongly resembles\na huge figure made up from mud alone, and it sure looks like it had human\nflesh for breakfast and is strongly intent on having the same for dinner.",
+      "description": "It sure looks like something out of a horror movie. It strongly resembles\na huge figure made up from mud alone, and it sure looks like it had human \nflesh for breakfast and is strongly intent on having the same for dinner.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A horrifying mudmonster is slowly evolving from the mud ...",
+      "long_descr": "A horrifying mudmonster is slowly evolving from the mud ...\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the horrifying mudmonster",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -500,
       "area": "Sewers",
       "armor": [
-        9,
-        9,
-        9,
-        10
+        90,
+        90,
+        90,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 4,
-      "description": "You have never in your entire life seen such a mean looking small creature,\nthough it looks rather peaceful, hanging there. The thought of arousing this\ncruel creature doesn't seem appealing.",
+      "description": "You have never in your entire life seen such a mean looking small creature,\nthough it looks rather peaceful, hanging there. The thought of arousing this\ncruel creature doesn't seem appealing.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "The small fierce-looking bat is hanging from the ceiling.",
+      "long_descr": "The small fierce-looking bat is hanging from the ceiling.\n",
       "mana": 100,
       "mana_dice": [
         0,
@@ -412,7 +412,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the small bat",
       "silver": 0,
       "size": 2,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65569,
+          "bits": 33,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": -1000,
       "area": "Sewers",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "The huge hungry-looking sewer rat sits here.",
+      "long_descr": "The huge hungry-looking sewer rat sits here.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65569,
+          "bits": 33,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -700,
       "area": "Sewers",
       "armor": [
-        9,
-        9,
-        9,
-        10
+        90,
+        90,
+        90,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "The small hairy spider.",
+      "long_descr": "The small hairy spider.\n",
       "mana": 100,
       "mana_dice": [
         0,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": -300,
       "area": "Sewers",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "The giant mean-looking earth beetle crawls towards you.",
+      "long_descr": "The giant mean-looking earth beetle crawls towards you.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 300,
       "area": "Sewers",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "The giant maggot crawls toward you.",
+      "long_descr": "The giant maggot crawls toward you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65569,
+          "bits": 33,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -500,
       "area": "Sewers",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "The snake slithers towards you.",
+      "long_descr": "The snake slithers towards you.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -1732,7 +1732,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the slithering snake",
       "silver": 0,
       "size": 2,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65669,
+          "bits": 133,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": -1000,
       "area": "Sewers",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The evil wanderer is very thin.  He is dressed in a grey cloak.",
+      "description": "The evil wanderer is very thin.  He is dressed in a grey cloak.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "The evil wanderer stares at you.",
+      "long_descr": "The evil wanderer stares at you.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": -780,
       "area": "Sewers",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Homonculus appears in a man-like form, about 18'' tall, it has a\ngreenish, reptilian skin, leathery wings, and a bat-like mouth, with\nteeth gleaming yellow.",
+      "description": "The Homonculus appears in a man-like form, about 18'' tall, it has a\ngreenish, reptilian skin, leathery wings, and a bat-like mouth, with\nteeth gleaming yellow.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "The homonculus is here, looking at you with an evil look.",
+      "long_descr": "The homonculus is here, looking at you with an evil look.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -2260,7 +2260,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the homonculus",
       "silver": 0,
       "size": 2,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65669,
+          "bits": 133,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2409,7 +2409,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The head and torso of a chreffn is copper-covered, with yellow,\nglowing eyes. The lower body is in an orange shading.",
+      "description": "The head and torso of a chreffn is copper-covered, with yellow,\nglowing eyes. The lower body is in an orange shading.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "The chreffn are crawling here, looking around with their yellow eyes.",
+      "long_descr": "The chreffn are crawling here, looking around with their yellow eyes.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -2524,7 +2524,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the evil chreffn",
       "silver": 0,
       "size": 2,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65697,
+          "bits": 161,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -900,
       "area": "Sewers",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It's a five feet tall, shadow monster. The shape of this creature lies\nsomewhere between a human and a rat. It breaths very heavily, while staring\nat you with such a glint in the eyes that reminds you of immense hunger.",
+      "description": "It's a five feet tall, shadow monster. The shape of this creature lies\nsomewhere between a human and a rat. It breaths very heavily, while staring\nat you with such a glint in the eyes that reminds you of immense hunger.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "The morkoth is standing here, waiting for someone to KILL!",
+      "long_descr": "The morkoth is standing here, waiting for someone to KILL!\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -2788,7 +2788,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the shadowy morkoth",
       "silver": 0,
       "size": 2,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2937,7 +2937,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 5,
-      "description": "It sure looks like something out of a horror movie. It strongly resembles\na huge figure made up from mud alone, and it sure looks like it had human\nflesh for breakfast and is strongly intent on having the same for dinner.",
+      "description": "It sure looks like something out of a horror movie. It strongly resembles\na huge figure made up from mud alone, and it sure looks like it had human \nflesh for breakfast and is strongly intent on having the same for dinner.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A horrifying mudmonster is slowly evolving from the mud ...",
+      "long_descr": "A horrifying mudmonster is slowly evolving from the mud ...\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -3052,7 +3052,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the horrifying mudmonster",
       "silver": 0,
       "size": 2,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -1000,
       "area": "Sewers",
       "armor": [
-        -10,
-        -10,
-        -10,
-        5
+        -100,
+        -100,
+        -100,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The red dragon stares at you, angrily, as it wakes when you\narrives.  It says 'Oh, human YOU woke me up ... Hsss', while\nit moves closer.  'Can one NEVER sleep in peace ... Hsss'.",
+      "description": "The red dragon stares at you, angrily, as it wakes when you\narrives.  It says 'Oh, human YOU woke me up ... Hsss', while\nit moves closer.  'Can one NEVER sleep in peace ... Hsss'.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 32,
-      "long_descr": "The red fierce-looking dragon stares at you angrily.",
+      "long_descr": "The red fierce-looking dragon stares at you angrily.\n",
       "mana": 100,
       "mana_dice": [
         16,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the red dragon",
       "silver": 0,
       "size": 2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65569,
+          "bits": 33,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -800,
       "area": "Sewers",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The sea hag is so ghastly looking that you feel the deepest fear.\nBig yellow eyes and sharp teeth.  Its ears are very big,\nand it has small sharp horns.  It hates beauty.",
+      "description": "The sea hag is so ghastly looking that you feel the deepest fear.\nBig yellow eyes and sharp teeth.  Its ears are very big,\nand it has small sharp horns.  It hates beauty.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "The sea hag is swimming around here.",
+      "long_descr": "The sea hag is swimming around here.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -3729,7 +3729,7 @@
         0,
         0,
         0,
-        7
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The naga are a snake-liked creature. She is covered in green-gold\nscale with silvery triangles along her back. Her eyes are golden.\nShe notice that you look at her, and she says: 'Watch out. This way\nleads to some evil creatures'.",
+      "description": "The naga are a snake-liked creature. She is covered in green-gold\nscale with silvery triangles along her back. Her eyes are golden.\nShe notice that you look at her, and she says: 'Watch out. This way\nleads to some evil creatures'.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "The guardian naga looks kindly at you.",
+      "long_descr": "The guardian naga looks kindly at you.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65573,
+          "bits": 37,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -250,
       "area": "Sewers",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The basilisk is a reptilian monster. It has eight legs, and a strong\ntoothy jaws. It is dull brown with yellowish underbelly. It's eyes are\nglowing pale green.",
+      "description": "The basilisk is a reptilian monster. It has eight legs, and a strong\ntoothy jaws. It is dull brown with yellowish underbelly. It's eyes are\nglowing pale green.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "The scaled basilisk crawls towards you slowly.",
+      "long_descr": "The scaled basilisk crawls towards you slowly.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65569,
+          "bits": 33,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": -500,
       "area": "Sewers",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This looks like a vaguely human blob. Big black yellow eyes, and a\nmouth going a little bit out from the face. The lemure does not look\ninterested in you at all, but anyway it attacks. It looks like it's\nmind has been burned out.",
+      "description": "This looks like a vaguely human blob. Big black yellow eyes, and a\nmouth going a little bit out from the face. The lemure does not look\ninterested in you at all, but anyway it attacks. It looks like it's\nmind has been burned out.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "The lemure blob slithers terribly precisely towards you for an attack!",
+      "long_descr": "The lemure blob slithers terribly precisely towards you for an attack!\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -4372,7 +4372,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the lemure blob",
       "silver": 0,
       "size": 2,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65573,
+          "bits": 37,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": -480,
       "area": "Sewers",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 5,
-      "description": "At the first sight you thought Jones was an orc, but when it came\ncloser you saw his second head. He wears an animal skin dress,\nfilthy and moth eaten. Jones really stinks...",
+      "description": "At the first sight you thought Jones was an orc, but when it came\ncloser you saw his second head. He wears an animal skin dress,\nfilthy and moth eaten. Jones really stinks...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "Jones 'Cruncher' the ettin is standing here glaring at you.",
+      "long_descr": "Jones 'Cruncher' the ettin is standing here glaring at you.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": 200,
       "area": "Sewers",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 5,
-      "description": "When you look at Herald, you feel pity. His dress are really poor,\nand the one of his heads hangs down. At the rope around his stomach\nhangs dead mouses and rats. He does not smell good.",
+      "description": "When you look at Herald, you feel pity. His dress are really poor,\nand the one of his heads hangs down. At the rope around his stomach\nhangs dead mouses and rats. He does not smell good.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "Herald 'Mouse-Killer' the ettin is standing here looking confused at you.",
+      "long_descr": "Herald 'Mouse-Killer' the ettin is standing here looking confused at you.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196645,
+          "bits": 131109,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": -800,
       "area": "Sewers",
       "armor": [
-        -1,
-        -1,
-        -1,
-        5
+        -10,
+        -10,
+        -10,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It's a seven foot tall humanoid dressed in a purple cloak, and swinging a\nblack and purple rod above its head as if it was going to attack you any\nmoment now. In the middle of its head are four tentacles with sharp points.",
+      "description": "It's a seven foot tall humanoid dressed in a purple cloak, and swinging a\nblack and purple rod above its head as if it was going to attack you any\nmoment now. In the middle of its head are four tentacles with sharp points.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "The master mindflayer is here, looking at you with an evil look.",
+      "long_descr": "The master mindflayer is here, looking at you with an evil look.\n",
       "mana": 100,
       "mana_dice": [
         14,
@@ -5164,7 +5164,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the master mindflayer",
       "silver": 0,
       "size": 2,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196645,
+          "bits": 131109,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": -600,
       "area": "Sewers",
       "armor": [
-        4,
-        4,
-        4,
-        7
+        40,
+        40,
+        40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is a horrifying monster indeed, 6'6\" high. Dressed in purple and black,\nand carrying a large mace in its hand. In the center of its head are four large\ntentacles with very sharp points.",
+      "description": "This is a horrifying monster indeed, 6'6\" high. Dressed in purple and black,\nand carrying a large mace in its hand. In the center of its head are four large\ntentacles with very sharp points.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "The senior mindflayer walks around here, looking for something useful.",
+      "long_descr": "The senior mindflayer walks around here, looking for something useful.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -5428,7 +5428,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the senior mindflayer",
       "silver": 0,
       "size": 2,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196645,
+          "bits": 131109,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,10 +5574,10 @@
       "alignment": -350,
       "area": "Sewers",
       "armor": [
-        5,
-        5,
-        5,
-        8
+        50,
+        50,
+        50,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This mindflayer is six foot high. It has a small mace in its belt, and is\ndressed in purple and black cloth. It has four small tentacles in the\ncenter of its head.",
+      "description": "This mindflayer is six foot high. It has a small mace in its belt, and is\ndressed in purple and black cloth. It has four small tentacles in the \ncenter of its head.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "The junior mindflayer is here, watching you carefully from the corner.",
+      "long_descr": "The junior mindflayer is here, watching you carefully from the corner.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -5692,7 +5692,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the junior mindflayer",
       "silver": 0,
       "size": 2,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,10 +5838,10 @@
       "alignment": -700,
       "area": "Sewers",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The wererat is about four foot tall. It looks very much like rat, except\nthat it is standing.",
+      "description": "The wererat is about four foot tall. It looks very much like rat, except\nthat it is standing.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "An ugly wererat is here, looking at you with a strange flick in his eyes.",
+      "long_descr": "An ugly wererat is here, looking at you with a strange flick in his eyes.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -5956,7 +5956,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the ugly wererat",
       "silver": 0,
       "size": 2,
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6105,7 +6105,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The gigantic rat is about ten foot long from head to tail and has claws\nthe size of your head looking very nasty.",
+      "description": "The gigantic rat is about ten foot long from head to tail and has claws\nthe size of your head looking very nasty.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "There is a gigantic rat here, looking at you with a hungry look.",
+      "long_descr": "There is a gigantic rat here, looking at you with a hungry look.\n",
       "mana": 100,
       "mana_dice": [
         6,

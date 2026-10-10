@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A beast is the size of the largest common dog.  It has a greenish coat with\nbrown spots.  Its shape, along with its colors, make this cooshee almost\nundetectable as it moves.",
+      "description": "A beast is the size of the largest common dog.  It has a greenish coat with\nbrown spots.  Its shape, along with its colors, make this cooshee almost\nundetectable as it moves.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A rather large dog is here, wandering the valley.",
+      "long_descr": "A rather large dog is here, wandering the valley.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a cooshee",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65765,
+          "bits": 229,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This elf is almost as tall as you are, but much slimmer and agile.  You see\nhatred in his eyes, and you try to avoid his stare.  His tense body looks ready\nto spring upon you, like a mountain lion stalking its prey.  He sees you\nnoticing him, and quietly disappears.",
+      "description": "This elf is almost as tall as you are, but much slimmer and agile.  You see\nhatred in his eyes, and you try to avoid his stare.  His tense body looks ready\nto spring upon you, like a mountain lion stalking its prey.  He sees you\nnoticing him, and quietly disappears.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A valley elf wanders here, cautious of your intrusion.",
+      "long_descr": "A valley elf wanders here, cautious of your intrusion.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65765,
+          "bits": 229,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This elf is almost as tall as you are, but much slimmer and more agile.\nShe glares at you, then quickly disappears before you see more of her.",
+      "description": "This elf is almost as tall as you are, but much slimmer and more agile.\nShe glares at you, then quickly disappears before you see more of her.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A female valley elf wanders here, skirting between the tall grasses.",
+      "long_descr": "A female valley elf wanders here, skirting between the tall grasses.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This elf is almost as tall as you are, but much slimmer and more agile.\nHe glares at your intrusion and attacks with menace.",
+      "description": "This elf is almost as tall as you are, but much slimmer and more agile.\nHe glares at your intrusion and attacks with menace.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A valley elf sentry stands here, then noticing you, attacks quickly!",
+      "long_descr": "A valley elf sentry stands here, then noticing you, attacks quickly!\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This elf is almost as tall as you are, but much slimmer and more agile.\nShe glares at your intrusion and attacks with menace.",
+      "description": "This elf is almost as tall as you are, but much slimmer and more agile.\nShe glares at your intrusion and attacks with menace.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A valley elf sentry stands here, then noticing you, attacks quickly!",
+      "long_descr": "A valley elf sentry stands here, then noticing you, attacks quickly!\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The elf notices your intrusion and attacks with determination.",
+      "description": "The elf notices your intrusion and attacks with determination.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A valley elf scout wanders the valley, searching for intruders like you!",
+      "long_descr": "A valley elf scout wanders the valley, searching for intruders like you!\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She is currently doing some menial chores, and ignores your intrusion except\nwhen you are in her way.",
+      "description": "She is currently doing some menial chores, and ignores your intrusion except\nwhen you are in her way.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A valley elf is here, doing her duties.",
+      "long_descr": "A valley elf is here, doing her duties.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -1878,10 +1878,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        -2,
-        -2,
-        -2,
-        6
+        -20,
+        -20,
+        -20,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This elf looks quite old, probably twenty or more times your age.  He looks\nquite potent, though.",
+      "description": "This elf looks quite old, probably twenty or more times your age.  He looks\nquite potent, though.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A valley elf elder is here, studying.  He notices you.\nA valley elf elder shouts 'You have intruded wrongly.  Be prepared to die!'",
+      "long_descr": "A valley elf elder is here, studying.  He notices you.\nA valley elf elder shouts 'You have intruded wrongly.  Be prepared to die!'\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196647,
+          "bits": 131111,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        -1,
-        -1,
-        -1,
-        5
+        -10,
+        -10,
+        -10,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This elf looks quite old, probably twenty or more times your age.  She looks\nquite potent, though.",
+      "description": "This elf looks quite old, probably twenty or more times your age.  She looks\nquite potent, though.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A valley elf elder is here, studying.  She notices you.\nA valley elf elder says 'Your arrogance will be your end, human.'",
+      "long_descr": "A valley elf elder is here, studying.  She notices you.\nA valley elf elder says 'Your arrogance will be your end, human.'\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This big beast looks like a small red dragon, but has many more heads than a\nregular dragon, too.  It doesn't look happy.",
+      "description": "This big beast looks like a small red dragon, but has many more heads than a\nregular dragon, too.  It doesn't look happy.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A big beast with many heads, each breathing fire, stares at you with malice.",
+      "long_descr": "A big beast with many heads, each breathing fire, stares at you with malice.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -2524,7 +2524,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the pyrohydra",
       "silver": 0,
       "size": 2,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65671,
+          "bits": 135,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks old and feeble.",
+      "description": "He looks old and feeble.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "An old hermit sits here, smoking a pipe.",
+      "long_descr": "An old hermit sits here, smoking a pipe.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196647,
+          "bits": 131111,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        -6,
-        -6,
-        -6,
-        2
+        -60,
+        -60,
+        -60,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Talemon looks harmless, but the fireballs he throws at you don't.",
+      "description": "Talemon looks harmless, but the fireballs he throws at you don't.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "An old mage busies himself with some chemicals.",
+      "long_descr": "An old mage busies himself with some chemicals.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -500,
       "area": "Valley of the Elves",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This daemon is unhappy with its summoned job, and is willing to take out it's\nanger at you!",
+      "description": "This daemon is unhappy with its summoned job, and is willing to take out it's\nanger at you!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "A huge guardian daemon is here, watching the treasure.",
+      "long_descr": "A huge guardian daemon is here, watching the treasure.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the guardian daemon",
       "silver": 0,
       "size": 2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65697,
+          "bits": 161,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The wolf is covered with brown hair.  It looks at you with fright.",
+      "description": "The wolf is covered with brown hair.  It looks at you with fright.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A wolf is here, looking for small prey.",
+      "long_descr": "A wolf is here, looking for small prey.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a wolf",
       "silver": 0,
       "size": 2,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 0,
       "area": "Valley of the Elves",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "With horns and spots over coarse, brown hair, this beast is the spit and\nimage of ... an antelope.",
+      "description": "With horns and spots over coarse, brown hair, this beast is the spit and\nimage of ... an antelope.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "An antelope is here, peacefully munching on grass.",
+      "long_descr": "An antelope is here, peacefully munching on grass.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -3844,7 +3844,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "an antelope",
       "silver": 0,
       "size": 2,

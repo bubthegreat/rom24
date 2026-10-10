@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589827,
+          "bits": 524291,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 0,
       "area": "Astral Plane",
       "armor": [
-        -12,
-        -12,
-        -12,
-        5
+        -120,
+        -120,
+        -120,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a slate grey vaguely humanoid shape, devoid of any true features.\nIt stands before you with arms folded, seemingly uninterested in you.",
+      "description": "You see a slate grey vaguely humanoid shape, devoid of any true features.\nIt stands before you with arms folded, seemingly uninterested in you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 37,
-      "long_descr": "A grey figure guards the entrance to the astral plane.",
+      "long_descr": "A grey figure guards the entrance to the astral plane.\n",
       "mana": 100,
       "mana_dice": [
         18,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The Astral Guardian",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65545,
+          "bits": 9,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -950,
       "area": "Astral Plane",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The nightmare is a wholly evil being, sent out by the rulers of the lower\nplanes to torment mortals.  It vaguely resembles a horse, with a hide blacker\nthan the darkest night, and hooves that burn with unholy fires.",
+      "description": "The nightmare is a wholly evil being, sent out by the rulers of the lower \nplanes to torment mortals.  It vaguely resembles a horse, with a hide blacker\nthan the darkest night, and hooves that burn with unholy fires.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 18,
-      "long_descr": "A nightmare is here, kicking at you with its flaming hooves.",
+      "long_descr": "A nightmare is here, kicking at you with its flaming hooves.\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -412,7 +412,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "A pitch-black nightmare",
       "silver": 0,
       "size": 2,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196649,
+          "bits": 131113,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": -1000,
       "area": "Astral Plane",
       "armor": [
-        -6,
-        -6,
-        -6,
-        2
+        -60,
+        -60,
+        -60,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a shadowy creature with long talons and an evil grin, whose sole\npurpose is to hunt down and slay mortals in order to obtain souls for her foul\nmaster to torment.",
+      "description": "You see a shadowy creature with long talons and an evil grin, whose sole \npurpose is to hunt down and slay mortals in order to obtain souls for her foul\nmaster to torment.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 24,
-      "long_descr": "A night hag reaches out to steal your soul.",
+      "long_descr": "A night hag reaches out to steal your soul.\n",
       "mana": 100,
       "mana_dice": [
         24,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65545,
+          "bits": 9,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 200,
       "area": "Astral Plane",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see only a wavy distortion in the air.  You reach out to touch it, and\nfeel nothing, not even the slightest of motions.",
+      "description": "You see only a wavy distortion in the air.  You reach out to touch it, and\nfeel nothing, not even the slightest of motions.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 17,
-      "long_descr": "You see a wavy distortion in the air.",
+      "long_descr": "You see a wavy distortion in the air.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "An invisible stalker",
       "silver": 0,
       "size": 2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 0,
       "area": "Astral Plane",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This unfortunate being has had its very soul torn from its body.  It now roams\nmindlessly, unaware of its surroundings.",
+      "description": "This unfortunate being has had its very soul torn from its body.  It now roams\nmindlessly, unaware of its surroundings.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "The soulless one wanders mindlessly.",
+      "long_descr": "The soulless one wanders mindlessly.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "A poor soulless being",
       "silver": 0,
       "size": 2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327685,
+          "bits": 262149,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -500,
       "area": "Astral Plane",
       "armor": [
-        1,
-        1,
-        1,
-        7
+        10,
+        10,
+        10,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a leathery-skinned humanoid creature that stands almost as tall as a\nnormal man.  Like all githyanki, his teeth are fanged and his eyes hollow\nand sunken.",
+      "description": "You see a leathery-skinned humanoid creature that stands almost as tall as a\nnormal man.  Like all githyanki, his teeth are fanged and his eyes hollow\nand sunken.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A githyanki hunter searches for signs of the githzerai.",
+      "long_descr": "A githyanki hunter searches for signs of the githzerai.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -500,
       "area": "Astral Plane",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a leathery-skinned humanoid creature that stands as tall as a normal\nman.  Like all githyanki, his teeth are fanged and his eyes hollow and sunken.\nHe is clad in ornately designed splinted armor, and wields a sword that\nwhistles through the air as it slices towards your neck.",
+      "description": "You see a leathery-skinned humanoid creature that stands as tall as a normal\nman.  Like all githyanki, his teeth are fanged and his eyes hollow and sunken.\nHe is clad in ornately designed splinted armor, and wields a sword that\nwhistles through the air as it slices towards your neck.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "You see a humanoid figure clad in splinted armor.",
+      "long_descr": "You see a humanoid figure clad in splinted armor.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": -500,
       "area": "Astral Plane",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a leathery-skinned humanoid creature that stands as tall as a normal\nman.  Like all githyanki, his teeth are fanged and his eyes hollow and sunken.\nHe is clad in ornately designed splinted armor, and wields a sword that\nwhistles through the air as it slices towards your neck.",
+      "description": "You see a leathery-skinned humanoid creature that stands as tall as a normal\nman.  Like all githyanki, his teeth are fanged and his eyes hollow and sunken.\nHe is clad in ornately designed splinted armor, and wields a sword that\nwhistles through the air as it slices towards your neck.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A humanoid figure clad in splinted armor blocks your way.",
+      "long_descr": "A humanoid figure clad in splinted armor blocks your way.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": -500,
       "area": "Astral Plane",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a leathery-skinned humanoid creature that stands a full foot taller\nthan a normal man.  His features are obscured by a suit of ornately designed\nsplinted armor -- you only hear the hissing of his breath and the scraping\nof his sword against its scabbard as it is unsheathed.",
+      "description": "You see a leathery-skinned humanoid creature that stands a full foot taller\nthan a normal man.  His features are obscured by a suit of ornately designed\nsplinted armor -- you only hear the hissing of his breath and the scraping\nof his sword against its scabbard as it is unsheathed.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "A tall figure armored in black observes you quietly.",
+      "long_descr": "A tall figure armored in black observes you quietly.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": -500,
       "area": "Astral Plane",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a leathery-skinned humanoid creature that stands a full foot taller\nthan a normal man.  His features are obscured by a suit of ornately designed\nsplinted armor -- you only hear the hissing of his breath and the scraping\nof his sword against its scabbard as it is unsheathed.",
+      "description": "You see a leathery-skinned humanoid creature that stands a full foot taller\nthan a normal man.  His features are obscured by a suit of ornately designed\nsplinted armor -- you only hear the hissing of his breath and the scraping\nof his sword against its scabbard as it is unsheathed.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "A black knight of the githyanki protects his queen.",
+      "long_descr": "A black knight of the githyanki protects his queen.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196609,
+          "bits": 131073,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -500,
       "area": "Astral Plane",
       "armor": [
-        1,
-        1,
-        1,
-        6
+        10,
+        10,
+        10,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a leathery-skinned humanoid creature that stands nearly as tall as a\nnormal man.  Like all githyanki, his teeth are fanged and his eyes hollow and\nsunken.  The gish are well-versed in the arcane arts, unlike the normal gith\npeople.  You notice this from the blast of lightning headed towards you.",
+      "description": "You see a leathery-skinned humanoid creature that stands nearly as tall as a\nnormal man.  Like all githyanki, his teeth are fanged and his eyes hollow and\nsunken.  The gish are well-versed in the arcane arts, unlike the normal gith\npeople.  You notice this from the blast of lightning headed towards you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A small githyanki laughs at you through fanged teeth.",
+      "long_descr": "A small githyanki laughs at you through fanged teeth.\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196645,
+          "bits": 131109,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -500,
       "area": "Astral Plane",
       "armor": [
-        1,
-        1,
-        1,
-        6
+        10,
+        10,
+        10,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a leathery-skinned humanoid creature that stands nearly as tall as a\nnormal man.  Like all githyanki, his teeth are fanged and his eyes hollow and\nsunken.  The gish are well-versed in the arcane arts, unlike the normal gith\npeople.  You notice this from the blast of lightning headed towards you.",
+      "description": "You see a leathery-skinned humanoid creature that stands nearly as tall as a\nnormal man.  Like all githyanki, his teeth are fanged and his eyes hollow and\nsunken.  The gish are well-versed in the arcane arts, unlike the normal gith\npeople.  You notice this from the blast of lightning headed towards you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A gish laughs as flame leaps from his hands towards your face.",
+      "long_descr": "A gish laughs as flame leaps from his hands towards your face.\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196641,
+          "bits": 131105,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -500,
       "area": "Astral Plane",
       "armor": [
-        -4,
-        -4,
-        -4,
-        3
+        -40,
+        -40,
+        -40,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a leathery-skinned creature, clad all in black and bearing a silvery-\ncolored sword.  Like all githyanki, his teeth are fanged and his eyes hollow\nand sunken.  As you turn to flee, you feel the impact of a fireball against\nyour back.",
+      "description": "You see a leathery-skinned creature, clad all in black and bearing a silvery-\ncolored sword.  Like all githyanki, his teeth are fanged and his eyes hollow\nand sunken.  As you turn to flee, you feel the impact of a fireball against\nyour back.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A humanoid figure stands here, holding a silvery sword.",
+      "long_descr": "A humanoid figure stands here, holding a silvery sword.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -750,
       "area": "Astral Plane",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The lich-queen of the githyanki was once human, but no longer.  Her skin has\ncompletely shrunken around her skull, held together solely by the force of\nunholy magic and the powers of this plane of existence.  The cold glare of her\nhollow eyes sends you into paroxysms of fright.",
+      "description": "The lich-queen of the githyanki was once human, but no longer.  Her skin has\ncompletely shrunken around her skull, held together solely by the force of\nunholy magic and the powers of this plane of existence.  The cold glare of her\nhollow eyes sends you into paroxysms of fright.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The evil lich-queen of the Gith reaches out to destroy you.",
+      "long_descr": "The evil lich-queen of the Gith reaches out to destroy you.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": -900,
       "area": "Astral Plane",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Lord Gith is the dead savior of the githyanki people, the warrior who led them\nto freedom from their former enslavers, the mind flayers.  He has been dead\nfor centuries and stands before you now due to an unholy alliance with powers\nbeyond mortal ken.\n\nHe gestures towards you.  You feel your heart tremble and your throat begin\nto tighten.  You are about to die.",
+      "description": "Lord Gith is the dead savior of the githyanki people, the warrior who led them\nto freedom from their former enslavers, the mind flayers.  He has been dead\nfor centuries and stands before you now due to an unholy alliance with powers\nbeyond mortal ken.\n\nHe gestures towards you.  You feel your heart tremble and your throat begin\nto tighten.  You are about to die.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 35,
-      "long_descr": "Lord Gith suddenly forms from a cloud of blackness.\nHe stares right through you with deadly, cold eyes.",
+      "long_descr": "Lord Gith suddenly forms from a cloud of blackness.\nHe stares right through you with deadly, cold eyes.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -1000,
       "area": "Astral Plane",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The ghost makes no sound.  It is a shadowy shell of its former self, cursed\nnow to roam forever without rest.  The mind of this creature has been twisted\nand destroyed in this torment, and it now envys and intends to destroy all the\ntrue living beings it encounters, including you.",
+      "description": "The ghost makes no sound.  It is a shadowy shell of its former self, cursed\nnow to roam forever without rest.  The mind of this creature has been twisted\nand destroyed in this torment, and it now envys and intends to destroy all the\ntrue living beings it encounters, including you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 16,
-      "long_descr": "A ghost wanders here, intent on destroying all life.",
+      "long_descr": "A ghost wanders here, intent on destroying all life.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -4108,7 +4108,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "An insubstantial ghost",
       "silver": 0,
       "size": 2,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": -250,
       "area": "Astral Plane",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a conniving humanoid, a descendant of a race of humans once enslaved\nby the mindflayers and related to the githyanki.  Unfortunately, the two races\nare bitter enemies, and this one happened to get caught.  He intends to escape.",
+      "description": "You see a conniving humanoid, a descendant of a race of humans once enslaved\nby the mindflayers and related to the githyanki.  Unfortunately, the two races\nare bitter enemies, and this one happened to get caught.  He intends to escape.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A githzerai plots his escape plan.",
+      "long_descr": "A githzerai plots his escape plan.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196611,
+          "bits": 131075,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": 0,
       "area": "Astral Plane",
       "armor": [
-        4,
-        4,
-        4,
-        7
+        40,
+        40,
+        40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a formerly tall humanoid creature, with four tentacles hanging from the\nmiddle of its head.  It is hunched over, bent and scarred from torture inflicted\nby the githyanki.  It cringes as you approach.",
+      "description": "You see a formerly tall humanoid creature, with four tentacles hanging from the\nmiddle of its head.  It is hunched over, bent and scarred from torture inflicted\nby the githyanki.  It cringes as you approach.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A mindflayer lies here, scarred from the torture inflicted by the Gith.",
+      "long_descr": "A mindflayer lies here, scarred from the torture inflicted by the Gith.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -4636,7 +4636,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "A tortured mindflayer prisoner",
       "silver": 0,
       "size": 2,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196611,
+          "bits": 131075,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": -400,
       "area": "Astral Plane",
       "armor": [
-        -8,
-        -8,
-        -8,
-        1
+        -80,
+        -80,
+        -80,
+        10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The mighty scaled beast has been magically bound and subdued by the residents\nof the keep.  Nevertheless, he is still an impressive sight, some twenty feet\nin length with an even more massive wingspan.  He watches you, smoke drifting\nfrom his open mouth.",
+      "description": "The mighty scaled beast has been magically bound and subdued by the residents\nof the keep.  Nevertheless, he is still an impressive sight, some twenty feet\nin length with an even more massive wingspan.  He watches you, smoke drifting\nfrom his open mouth.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 28,
-      "long_descr": "A giant red dragon is chained here, his breath heating the furnace.",
+      "long_descr": "A giant red dragon is chained here, his breath heating the furnace.\n",
       "mana": 100,
       "mana_dice": [
         28,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65579,
+          "bits": 43,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": 0,
       "area": "Astral Plane",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The fire feeds on your skin like a living being, licking out at your hair.",
+      "description": "The fire feeds on your skin like a living being, licking out at your hair.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "The fires of the furnace burn away at your skin!",
+      "long_descr": "The fires of the furnace burn away at your skin!\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -5164,7 +5164,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "A massive blast of fire",
       "silver": 0,
       "size": 2,

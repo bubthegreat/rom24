@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 2686979,
+          "bits": 2621443,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 1000,
       "area": "Valhalla",
       "armor": [
-        -20,
-        -20,
-        -20,
-        -10
+        -200,
+        -200,
+        -200,
+        -100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Standing over 7 feet tall and muscled as only a god can be, Heimdall keeps\nhis unsleeping gaze over the Rainbow bridge.  His trusty Gjallor-horn never\nleaves his side, and shall remain unwinded until the dread ship Naglfar sails\ntowards Valhalla on the dawn of Ragnarok.",
+      "description": "Standing over 7 feet tall and muscled as only a god can be, Heimdall keeps\nhis unsleeping gaze over the Rainbow bridge.  His trusty Gjallor-horn never\nleaves his side, and shall remain unwinded until the dread ship Naglfar sails\ntowards Valhalla on the dawn of Ragnarok.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 57,
-      "long_descr": "Heimdall, guardian of Bifrost, stands guard over the Rainbow Bridge.",
+      "long_descr": "Heimdall, guardian of Bifrost, stands guard over the Rainbow Bridge.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -115,7 +115,7 @@
         0
       ],
       "move": 100,
-      "name": "heimdall",
+      "name": "Heimdall",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {

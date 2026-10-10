@@ -11,9 +11,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -2,
+            "level": 18,
+            "location": 4,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -23,9 +23,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 2,
+            "level": 18,
+            "location": 17,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -121,9 +121,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 5,
-            "modifier": 2,
+            "level": 17,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -133,9 +133,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 17,
+            "location": 5,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -320,7 +320,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has a nice sky blue colour and a smell like peppermint.",
+            "description": "It has a nice sky blue colour and a smell like peppermint.\n",
             "keyword": "potion blue"
           }
         }

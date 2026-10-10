@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This path is made of crushed granite with curious blue streaks in it.\nThe path continues north to a village, or south to the eastern road.",
+      "description": "This path is made of crushed granite with curious blue streaks in it.\nThe path continues north to a village, or south to the eastern road.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues toward the village.",
+            "description": "The path continues toward the village.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -31,7 +31,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path heads back toward the eastern road.",
+            "description": "The path heads back toward the eastern road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,11 +88,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This section of the road is badly worn and frequently traversed.  There is\nfaint singing to the north.  The path back to the road lies to the south.",
+      "description": "This section of the road is badly worn and frequently traversed.  There is\nfaint singing to the north.  The path back to the road lies to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues toward the village.",
+            "description": "The path continues toward the village.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -111,7 +111,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dimly lit path.",
+            "description": "The dimly lit path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -168,11 +168,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This section of the road is badly worn and frequently traversed.  Singing is\ngetting stronger to the north.  The path back to the road lies to the south.",
+      "description": "This section of the road is badly worn and frequently traversed.  Singing is\ngetting stronger to the north.  The path back to the road lies to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The entrance to smurf village.",
+            "description": "The entrance to smurf village.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -191,7 +191,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dimly lit path.",
+            "description": "The dimly lit path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -248,11 +248,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the entrance to a tiny village.  You can see across the whole\nvillage easily.  Little blue creatures with white hats and boots and little\nfluffy tails scamper about.  They sing continuously.  The singing is getting\non your nerves and you have the urge to squash them.",
+      "description": "You stand at the entrance to a tiny village.  You can see across the whole\nvillage easily.  Little blue creatures with white hats and boots and little \nfluffy tails scamper about.  They sing continuously.  The singing is getting\non your nerves and you have the urge to squash them.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -271,7 +271,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Dimly Lit Path",
+            "description": "Dimly Lit Path\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -328,11 +328,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are way too big to be using this road.  But who cares.  Who's gonna stop\nyou?  These little blue smurfs?  The singing is growing intense.  Your ears\nare starting to ring.  Smurfy Road continues to the north, west, and east.\nThere is still time to turn back and go south.",
+      "description": "You are way too big to be using this road.  But who cares.  Who's gonna stop\nyou?  These little blue smurfs?  The singing is growing intense.  Your ears\nare starting to ring.  Smurfy Road continues to the north, west, and east.\nThere is still time to turn back and go south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -350,7 +350,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -368,7 +368,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Entrance to smurf village",
+            "description": "Entrance to smurf village\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -386,7 +386,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -442,11 +442,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You continue to travel down Smurfy Road.  Isn't it just smurfy?  Smurfy road\ncontinues its smurfy path to the smurfy north, smurfy west, and smurfy south.\nA smurfy home lies to the smurfy east.",
+      "description": "You continue to travel down Smurfy Road.  Isn't it just smurfy?  Smurfy road\ncontinues its smurfy path to the smurfy north, smurfy west, and smurfy south.\nA smurfy home lies to the smurfy east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -464,7 +464,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Home",
+            "description": "Smurfy Home\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -482,7 +482,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -500,7 +500,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -556,11 +556,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Oh boy, another smurfy road!  Smurfy Road goes north and south here.  There\nis a smurfy, mushroom home to the west.  A beautiful smurfberry patch is to\nthe east.",
+      "description": "Oh boy, another smurfy road!  Smurfy Road goes north and south here.  There\nis a smurfy, mushroom home to the west.  A beautiful smurfberry patch is to\nthe east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -578,7 +578,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfberry Patch",
+            "description": "Smurfberry Patch\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -596,7 +596,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -614,7 +614,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A Smurfy Home",
+            "description": "A Smurfy Home\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -670,11 +670,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Smurfy Road continues to smurf here.  It smurfs to the south and smurfs to\nan end to the north.  A smurfberry patch is to the east.  A stone path lies\nto the west.",
+      "description": "Smurfy Road continues to smurf here.  It smurfs to the south and smurfs to\nan end to the north.  A smurfberry patch is to the east.  A stone path lies\nto the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -692,7 +692,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfberry patch",
+            "description": "Smurfberry patch\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -710,7 +710,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -728,7 +728,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A stone path",
+            "description": "A stone path\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -784,12 +784,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A smurfy well lies here in the middle of Smurfy Road.  A fence separates\nthe smurfs from harm to the north.  A berry patch is to the east.  Smurfy\nRoad continues to to the south and west.",
+      "description": "A smurfy well lies here in the middle of Smurfy Road.  A fence separates\nthe smurfs from harm to the north.  A berry patch is to the east.  Smurfy\nRoad continues to to the south and west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfberry Patch",
+            "description": "Smurfberry Patch\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -807,7 +807,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -825,7 +825,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -847,7 +847,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A small well is here.  Just the right size if you're a smurf.  But big\nenough for you to get some water from.  I'm sure the smurfs wont mind.",
+            "description": "A small well is here.  Just the right size if you're a smurf.  But big\nenough for you to get some water from.  I'm sure the smurfs wont mind.\n",
             "keyword": "smurfy well"
           }
         }
@@ -888,11 +888,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A corner of smurfy road is where you stand.  A smurfy fence blocks passage\nto the east or south.  A smurfy home is to the north.  Smurfy Road goes back\nto the west.",
+      "description": "A corner of smurfy road is where you stand.  A smurfy fence blocks passage\nto the east or south.  A smurfy home is to the north.  Smurfy Road goes back\nto the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Home",
+            "description": "Smurfy Home\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -912,7 +912,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -968,11 +968,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Western corner of Smurfy Road.  You can continue to smurf down the road\nto the east and north.  You can also smurf into a smurfy home to the south.",
+      "description": "Western corner of Smurfy Road.  You can continue to smurf down the road\nto the east and north.  You can also smurf into a smurfy home to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -990,7 +990,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1008,7 +1008,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Home",
+            "description": "Smurfy Home\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1065,12 +1065,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There's no place like smurf.  There's no place like smurf.  Sorry wrong\nmovie.  A smurfy home is to the west.  Papa Smurf's backyard is to the\nnorth but you can't go there.  Smurfy Road continues to the south and\neast.",
+      "description": "There's no place like smurf.  There's no place like smurf.  Sorry wrong\nmovie.  A smurfy home is to the west.  Papa Smurf's backyard is to the\nnorth but you can't go there.  Smurfy Road continues to the south and\neast.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1088,7 +1088,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1106,7 +1106,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Home",
+            "description": "Smurfy Home\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1162,12 +1162,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking along a cute little stone path.  To the south lies Papa\nSmurf's house.  A Smurfy house is to the west.  Smurfy road is to the east.\nEverything is so peaceful here.  You could stay forever.",
+      "description": "You are walking along a cute little stone path.  To the south lies Papa\nSmurf's house.  A Smurfy house is to the west.  Smurfy road is to the east.\nEverything is so peaceful here.  You could stay forever.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1185,7 +1185,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Papa Smurf's House",
+            "description": "Papa Smurf's House\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1203,7 +1203,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy House",
+            "description": "Smurfy House\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1259,12 +1259,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Yet another part of Smurfy Road.  Hey if you go west its the last\nsection of Smurfy Road.  You can go back to the smurfy well to the east.",
+      "description": "Yet another part of Smurfy Road.  Hey if you go west its the last\nsection of Smurfy Road.  You can go back to the smurfy well to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1283,7 +1283,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1339,11 +1339,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The last piece of Smurfy Road.  You can go back to Smurfy Road to the east.\nA nice, beautiful, smurfy, mushroom home is to the south.  In the distance to\nthe north you can see Gargamel's Castle.",
+      "description": "The last piece of Smurfy Road.  You can go back to Smurfy Road to the east.\nA nice, beautiful, smurfy, mushroom home is to the south.  In the distance to\nthe north you can see Gargamel's Castle.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Path to Gargamel's Castle",
+            "description": "Path to Gargamel's Castle\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1361,7 +1361,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1379,7 +1379,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Home",
+            "description": "Smurfy Home\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1436,11 +1436,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Delicious smurfberries grow here.  You could probably eat a year's worth of\nsmurfberries in one sitting.  Smurfy Road is back to the west.  Another\nsmurfberry patch is to the north.",
+      "description": "Delicious smurfberries grow here.  You could probably eat a year's worth of\nsmurfberries in one sitting.  Smurfy Road is back to the west.  Another\nsmurfberry patch is to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfberry Patch",
+            "description": "Smurfberry Patch\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1460,7 +1460,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1516,11 +1516,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Another patch of smurfberries is growing here.  The smell is driving your\nnostrils crazy.  It almost, ALMOST, makes you forget all the singing going\non.  Smurfy Road is to the west, while smurfberry patches are to the north\nand south.",
+      "description": "Another patch of smurfberries is growing here.  The smell is driving your\nnostrils crazy.  It almost, ALMOST, makes you forget all the singing going\non.  Smurfy Road is to the west, while smurfberry patches are to the north\nand south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfberry Patch",
+            "description": "Smurfberry Patch\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1539,7 +1539,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfberry Patch",
+            "description": "Smurfberry Patch\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1557,7 +1557,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1613,13 +1613,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The northernmost of the smurfberry patches grows here.  It looks just\nas scrumptious as all the rest.  Just take a few; they'll never know.  Smurfy\nRoad is to the west.  A smurfberry patch is to the south.",
+      "description": "The northernmost of the smurfberry patches grows here.  It looks just\nas scrumptious as all the rest.  Just take a few; they'll never know.  Smurfy\nRoad is to the west.  A smurfberry patch is to the south.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfberry Patch",
+            "description": "Smurfberry Patch\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1637,7 +1637,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1693,13 +1693,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You rip the roof of the home to get a good look inside.  You see\nmany smurfy books.  The print is so small you couldn't even read it\nwith a magnifying glass.  I wonder if Brainy Smurf minds if you\ndestroy his home?  Smurfy Road is back to the south.",
+      "description": "You rip the roof of the home to get a good look inside.  You see\nmany smurfy books.  The print is so small you couldn't even read it\nwith a magnifying glass.  I wonder if Brainy Smurf minds if you\ndestroy his home?  Smurfy Road is back to the south.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1756,14 +1756,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This home was well built.  Of course, until you rip it apart you big meany\nyou.  Tools are all over the place.  Too small for you to use.  Smurfy Road is\nback to the west.",
+      "description": "This home was well built.  Of course, until you rip it apart you big meany\nyou.  Tools are all over the place.  Too small for you to use.  Smurfy Road is\nback to the west.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1819,11 +1819,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Hefty is anything but wimpy.  So is his house.  It actually took you a\ncouple of minutes to destroy his house.  Better watch out -- he might be\na little mad at you.  Smurfy Road is back to the north.",
+      "description": "Hefty is anything but wimpy.  So is his house.  It actually took you a \ncouple of minutes to destroy his house.  Better watch out -- he might be\na little mad at you.  Smurfy Road is back to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1882,12 +1882,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Be vewy vewy quiet.  Sleepy Smurf is probably sleeping.  You see so many\nbeds you can't even tell if he is here.  Maybe you should quietly go back to\nSmurfy Road to the east.",
+      "description": "Be vewy vewy quiet.  Sleepy Smurf is probably sleeping.  You see so many\nbeds you can't even tell if he is here.  Maybe you should quietly go back to\nSmurfy Road to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1945,12 +1945,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is Grumpy Smurf's home.  He is pissed at you.  Of course, he is pissed\nat everyone.  So don't take it bad.  Maybe you'd better leave before he really\ngets mad.  Smurfy Road to the east is your only salvation.",
+      "description": "This is Grumpy Smurf's home.  He is pissed at you.  Of course, he is pissed\nat everyone.  So don't take it bad.  Maybe you'd better leave before he really\ngets mad.  Smurfy Road to the east is your only salvation.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2008,11 +2008,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You pull the top of his house and it explodes in your face.  That Jokey\nSmurf, what a kidder.  You can hear his laughter as you wipe the ashes off\nyour face.  You better get even.  Smurfy Road is to the north.",
+      "description": "You pull the top of his house and it explodes in your face.  That Jokey\nSmurf, what a kidder.  You can hear his laughter as you wipe the ashes off\nyour face.  You better get even.  Smurfy Road is to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2071,11 +2071,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It's the home of the leader of the smurfs.  Papa Smurf has a nicely decorated\nhome.  He takes pride in his work.  You could get to know him or just squash\nhim.  If Papa Smurf is not here he is probably at Smurfette's putting the\nmoves on her.  A stone path lies to the north.",
+      "description": "It's the home of the leader of the smurfs.  Papa Smurf has a nicely decorated\nhome.  He takes pride in his work.  You could get to know him or just squash\nhim.  If Papa Smurf is not here he is probably at Smurfette's putting the\nmoves on her.  A stone path lies to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Stone Path",
+            "description": "Stone Path\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2134,11 +2134,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking along a path to Gargamel's Castle to the North.\nSmurfy Road lies to the south.",
+      "description": "You are walking along a path to Gargamel's Castle to the North.\nSmurfy Road lies to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Outside Gargamel's Castle",
+            "description": "Outside Gargamel's Castle\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2157,7 +2157,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2214,11 +2214,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing outside Gargamel's Castle.  You can hear him screaming at\nAzreal from inside.  You can also him cursing out those wretched smurfs.\nHis Castle is to the north while Smurfy Road is to the south.",
+      "description": "You are standing outside Gargamel's Castle.  You can hear him screaming at\nAzreal from inside.  You can also him cursing out those wretched smurfs.\nHis Castle is to the north while Smurfy Road is to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Gargamel's Castle",
+            "description": "Gargamel's Castle\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2237,7 +2237,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Path to Gargamel's Castle",
+            "description": "Path to Gargamel's Castle\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2294,13 +2294,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is Gargamel's Castle.  His big black kettle is in the middle of the room.\nWhere else would he put it?  The place has only one room.",
+      "description": "This is Gargamel's Castle.  His big black kettle is in the middle of the room.\nWhere else would he put it?  The place has only one room.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Outside Gargamel's Castle",
+            "description": "Outside Gargamel's Castle\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2357,12 +2357,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This house is conveniently next to Papa Smurfs.  Makes it easier for Papa\nSmurf to sneak over at night.  I hope he uses protection.  I would hate to\nhave little smurfs running around.  The only exit is to the east.",
+      "description": "This house is conveniently next to Papa Smurfs.  Makes it easier for Papa\nSmurf to sneak over at night.  I hope he uses protection.  I would hate to\nhave little smurfs running around.  The only exit is to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Smurfy Road",
+            "description": "Smurfy Road\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,

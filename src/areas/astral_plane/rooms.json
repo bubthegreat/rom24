@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing before a shimmering rainbow arching high up into the\nsky.  You feel somehow separated from the natural world, even though the\ntemple spire is only a few meters below you.",
+      "description": "You are standing before a shimmering rainbow arching high up into the\nsky.  You feel somehow separated from the natural world, even though the\ntemple spire is only a few meters below you.\n",
       "exit": [
         null,
         null,
@@ -16,7 +16,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends above you, fading out of existence only meters away.",
+            "description": "The rainbow extends above you, fading out of existence only meters away.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -34,7 +34,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can see the Temple of Midgaard below you.",
+            "description": "You can see the Temple of Midgaard below you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -54,7 +54,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The rainbow softly glows with beams of light, in colours that defie\ndescription.",
+            "description": "The rainbow softly glows with beams of light, in colours that defie \ndescription.\n",
             "keyword": "rainbow"
           }
         }
@@ -95,7 +95,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the rainbow, surrounded by many beams of multicoloured\nlight.  Through the bottom of the rainbow you can barely make out the Temple\nof Midgaard, which is now quite far away.",
+      "description": "You are standing on the rainbow, surrounded by many beams of multicoloured\nlight.  Through the bottom of the rainbow you can barely make out the Temple\nof Midgaard, which is now quite far away.\n",
       "exit": [
         null,
         null,
@@ -103,7 +103,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends far above you, slowly fading into darkness.",
+            "description": "The rainbow extends far above you, slowly fading into darkness.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -121,7 +121,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends below you towards Midgaard.",
+            "description": "The rainbow extends below you towards Midgaard.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -141,7 +141,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The rainbow softly glows with beams of light, in colours that defie\ndescription.",
+            "description": "The rainbow softly glows with beams of light, in colours that defie \ndescription.\n",
             "keyword": "rainbow"
           }
         }
@@ -182,7 +182,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the rainbow, surrounded by many beams of multicoloured\nlight.  Through the bottom of the rainbow you see the City of Midgaard and the\nland surrounding it.  It seems to be miles below you.",
+      "description": "You are standing on the rainbow, surrounded by many beams of multicoloured\nlight.  Through the bottom of the rainbow you see the City of Midgaard and the \nland surrounding it.  It seems to be miles below you.\n",
       "exit": [
         null,
         null,
@@ -190,7 +190,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends far above you, slowly fading into darkness.",
+            "description": "The rainbow extends far above you, slowly fading into darkness.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -208,7 +208,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends below you towards the land you once knew as home.",
+            "description": "The rainbow extends below you towards the land you once knew as home.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -228,7 +228,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The rainbow softly glows with beams of light, in colours that\ndefie description.",
+            "description": "The rainbow softly glows with beams of light, in colours that\ndefie description.\n",
             "keyword": "rainbow"
           }
         }
@@ -269,7 +269,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the rainbow, surrounded by many beams of multicoloured\nlight.  The rainbow extends above and below you as far as you can see.",
+      "description": "You are standing on the rainbow, surrounded by many beams of multicoloured\nlight.  The rainbow extends above and below you as far as you can see.\n",
       "exit": [
         null,
         null,
@@ -277,7 +277,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends far above you.  You see a glowing white light at the\nrainbow's end.",
+            "description": "The rainbow extends far above you.  You see a glowing white light at the \nrainbow's end.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -295,7 +295,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends far below you, slowly fading into darkness.",
+            "description": "The rainbow extends far below you, slowly fading into darkness.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -315,7 +315,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The rainbow brightly glows with beams of light, in colours that defie any\ndescription.",
+            "description": "The rainbow brightly glows with beams of light, in colours that defie any\ndescription.\n",
             "keyword": "rainbow"
           }
         }
@@ -356,7 +356,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are nearing the end of the rainbow.  The beams of multicoloured\nlight have begun to merge and solidify.  All around you you see glowing\nstarlike motes of dust.  Ahead of you is a bridge.",
+      "description": "You are nearing the end of the rainbow.  The beams of multicoloured\nlight have begun to merge and solidify.  All around you you see glowing\nstarlike motes of dust.  Ahead of you is a bridge.\n",
       "exit": [
         null,
         null,
@@ -364,7 +364,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends above you, merging into a brilliant glowing\nbridge.",
+            "description": "The rainbow extends above you, merging into a brilliant glowing\nbridge.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -382,7 +382,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow extends far below you, slowly fading into darkness.",
+            "description": "The rainbow extends far below you, slowly fading into darkness.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -402,20 +402,20 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The colors of the rainbow seem to converge into a glowing bridge that leads\nto a massive white gate.",
-            "keyword": "bridge"
+            "description": "The rainbow brilliantly glows with beams of blinding light, in colours that \nsweep together and merge before your eyes.\n",
+            "keyword": "rainbow"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The star-like motes dance before your eyes.  They are incredibly beautiful yet\nintangible -- your hand passes right through them.",
+            "description": "The star-like motes dance before your eyes.  They are incredibly beautiful yet\nintangible -- your hand passes right through them.\n",
             "keyword": "motes star stars dust"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The rainbow brilliantly glows with beams of blinding light, in colours that\nsweep together and merge before your eyes.",
-            "keyword": "rainbow"
+            "description": "The colors of the rainbow seem to converge into a glowing bridge that leads\nto a massive white gate.\n",
+            "keyword": "bridge"
           }
         }
       ],
@@ -455,11 +455,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "After a long climb you have reached the end of the rainbow.  The brilliant\ncolours have twisted and merged into a beautiful glowing bridge that leads\ntoward a massive white gate to the north.  All around you is a soft, peaceful\nglow interrupted only by the passing of starlike dust motes before your eyes.",
+      "description": "After a long climb you have reached the end of the rainbow.  The brilliant\ncolours have twisted and merged into a beautiful glowing bridge that leads\ntoward a massive white gate to the north.  All around you is a soft, peaceful \nglow interrupted only by the passing of starlike dust motes before your eyes.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The bridge leads on to a massive white gate.  You see a large grey figure\nstanding there.",
+            "description": "The bridge leads on to a massive white gate.  You see a large grey figure\nstanding there.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -481,7 +481,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The bridge disassociates into a beautiful spectrum of colours that\ndrop out of sight below you.",
+            "description": "The bridge disassociates into a beautiful spectrum of colours that\ndrop out of sight below you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -501,26 +501,26 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The gate towers tens of feet above your heads.  Beyond it is a field of utter\nblackness, from which the motes of light seem to issue forth.",
-            "keyword": "gate"
+            "description": "The rainbow seems to be forming directly from the light of the bridge.  It\ndrops out of sight below you.\n",
+            "keyword": "rainbow"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The bridge glows with an unearthly light.",
-            "keyword": "bridge"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The star-like motes dance before your eyes.  They are incredibly beautiful yet\nintangible -- your hand passes right through them.",
+            "description": "The star-like motes dance before your eyes.  They are incredibly beautiful yet\nintangible -- your hand passes right through them.\n",
             "keyword": "motes star stars dust"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The rainbow seems to be forming directly from the light of the bridge.  It\ndrops out of sight below you.",
-            "keyword": "rainbow"
+            "description": "The bridge glows with an unearthly light.\n",
+            "keyword": "bridge"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "The gate towers tens of feet above your heads.  Beyond it is a field of utter\nblackness, from which the motes of light seem to issue forth.\n",
+            "keyword": "gate"
           }
         }
       ],
@@ -560,11 +560,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here the bridge ends before a massive, pearly-coloured gate beyond which\nyou can see a field of blackness filled with silvery snake-like tendrils,\nstars, and occasional flashes of of light.",
+      "description": "Here the bridge ends before a massive, pearly-coloured gate beyond which\nyou can see a field of blackness filled with silvery snake-like tendrils,\nstars, and occasional flashes of of light.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Through the gate you see a massive field of blackness that extends as far\nas you can see.",
+            "description": "Through the gate you see a massive field of blackness that extends as far\nas you can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -583,7 +583,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The bridge extends towards the rainbow, which drops out of sight\nbelow you.",
+            "description": "The bridge extends towards the rainbow, which drops out of sight\nbelow you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -606,14 +606,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The plaque reads:\n\nLet this gate stand to protect mortal man for all time against the perils of\nthe outer planes of existence and the creatures fair and foul that dwell within.\n\n(The Astral Plane and Githyanki Keep were written by Andersen.)",
-            "keyword": "plaque"
+            "description": "You see a huge, glowing gate wrought from an incredibly hard translucent \nmaterial.  Each of the intricately carved bars of this mighty gate are about \nas thick as a man's wrist, rising from the floor to a height of forty feet.  \nA plaque is inset into the wall next to one side of the gate.\n",
+            "keyword": "gate"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a huge, glowing gate wrought from an incredibly hard translucent\nmaterial.  Each of the intricately carved bars of this mighty gate are about\nas thick as a man's wrist, rising from the floor to a height of forty feet.\nA plaque is inset into the wall next to one side of the gate.",
-            "keyword": "gate"
+            "description": "The plaque reads: \n\nLet this gate stand to protect mortal man for all time against the perils of \nthe outer planes of existence and the creatures fair and foul that dwell within.\n\n(The Astral Plane and Githyanki Keep were written by Andersen.) \n",
+            "keyword": "plaque"
           }
         }
       ],
@@ -653,11 +653,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You step through the gate, and into another reality...\n\n   You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, although it is not too late to return\nthrough the gate to the south.",
+      "description": "You step through the gate, and into another reality...\n\n   You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, although it is not too late to return\nthrough the gate to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -675,7 +675,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -693,7 +693,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral gate leads back to your world.",
+            "description": "The astral gate leads back to your world.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -711,7 +711,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -729,7 +729,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -747,7 +747,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -767,7 +767,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ">From here the pearly-coloured gate seems very small and insubstantial.  Through\nits bars you can see the Astral Guardian, protecting your world from the perils\nof this plane of existence.",
+            "description": ">From here the pearly-coloured gate seems very small and insubstantial.  Through\nits bars you can see the Astral Guardian, protecting your world from the perils\nof this plane of existence.\n",
             "keyword": "gate"
           }
         }
@@ -808,11 +808,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your\nbearings and sense of direction.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your \nbearings and sense of direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -830,7 +830,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -848,7 +848,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -866,7 +866,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -885,7 +885,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -939,11 +939,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your\nbearings and sense of direction.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your \nbearings and sense of direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -961,7 +961,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -980,7 +980,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -998,7 +998,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1016,7 +1016,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1070,11 +1070,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your\nbearings and sense of direction.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your \nbearings and sense of direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1092,7 +1092,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1111,7 +1111,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1129,7 +1129,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1147,7 +1147,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1201,11 +1201,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your\nbearings and sense of direction.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your \nbearings and sense of direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1223,7 +1223,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1242,7 +1242,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1260,7 +1260,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1278,7 +1278,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1332,11 +1332,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your\nbearings and sense of direction.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is very disorienting, and it is difficult to maintain your \nbearings and sense of direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1354,7 +1354,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1373,7 +1373,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1391,7 +1391,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1409,7 +1409,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1463,11 +1463,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting.\n   All exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1485,7 +1485,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1503,7 +1503,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1521,7 +1521,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1539,7 +1539,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1557,7 +1557,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1611,11 +1611,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting.\n   All exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1633,7 +1633,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1651,7 +1651,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1669,7 +1669,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1687,7 +1687,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1705,7 +1705,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1759,11 +1759,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting, though your instincts say you are\nclose to home.\n   All exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting, though your instincts say you are \nclose to home.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1781,7 +1781,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1799,7 +1799,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1817,7 +1817,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1835,7 +1835,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1853,7 +1853,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1907,11 +1907,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting, though your instincts say you are\nclose to home.\n   All exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting, though your instincts say you are \nclose to home.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1929,7 +1929,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1947,7 +1947,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1965,7 +1965,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1983,7 +1983,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2001,7 +2001,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2055,11 +2055,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting, though your instincts say you are\nclose to home.\n   All exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is somewhat disorienting, though your instincts say you are \nclose to home.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2077,7 +2077,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2095,7 +2095,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2113,7 +2113,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2131,7 +2131,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2149,7 +2149,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2203,11 +2203,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2225,7 +2225,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2243,7 +2243,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2261,7 +2261,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2279,7 +2279,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2297,7 +2297,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2351,11 +2351,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2373,7 +2373,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2391,7 +2391,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2409,7 +2409,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2427,7 +2427,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2445,7 +2445,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2499,11 +2499,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2521,7 +2521,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2539,7 +2539,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2557,7 +2557,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2575,7 +2575,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2593,7 +2593,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2647,11 +2647,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2669,7 +2669,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2687,7 +2687,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2705,7 +2705,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2723,7 +2723,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2741,7 +2741,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2795,11 +2795,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is highly disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2818,7 +2818,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2836,7 +2836,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2854,7 +2854,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2872,7 +2872,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2926,11 +2926,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2948,7 +2948,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2966,7 +2966,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2984,7 +2984,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3002,7 +3002,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3020,7 +3020,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3074,11 +3074,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3096,7 +3096,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3114,7 +3114,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3132,7 +3132,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3150,7 +3150,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3168,7 +3168,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3222,11 +3222,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3244,7 +3244,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3262,7 +3262,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3280,7 +3280,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3298,7 +3298,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3316,7 +3316,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3370,11 +3370,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3392,7 +3392,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3410,7 +3410,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3428,7 +3428,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3446,7 +3446,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3464,7 +3464,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3518,11 +3518,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.",
+      "description": "You find yourself floating in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting.  Nearby you see a large silvery\nstrand of light.\n   Most exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3540,7 +3540,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3558,7 +3558,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3576,7 +3576,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3594,7 +3594,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3612,7 +3612,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tangible strand of silvery light.",
+            "description": "You see a tangible strand of silvery light.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3666,11 +3666,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble\nkeeping your sense of direction.\n   All exits lead off into the astral field.",
+      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble \nkeeping your sense of direction.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3688,7 +3688,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3706,7 +3706,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3724,7 +3724,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3742,7 +3742,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3760,7 +3760,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3814,11 +3814,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble\nkeeping your sense of direction.\n   All exits lead off into the astral field.",
+      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble \nkeeping your sense of direction.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3836,7 +3836,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3854,7 +3854,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3872,7 +3872,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3890,7 +3890,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3908,7 +3908,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3962,11 +3962,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble\nkeeping your sense of direction.\n   All exits lead off into the astral field.",
+      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble \nkeeping your sense of direction.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3984,7 +3984,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4002,7 +4002,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4020,7 +4020,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4038,7 +4038,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4056,7 +4056,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4110,11 +4110,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble\nkeeping your sense of direction.\n   All exits lead off into the astral field.",
+      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble \nkeeping your sense of direction.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4132,7 +4132,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4150,7 +4150,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4168,7 +4168,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4186,7 +4186,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4204,7 +4204,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4258,11 +4258,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble\nkeeping your sense of direction.\n   All exits lead off into the astral field.",
+      "description": "You find yourself deep within in a dark field filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is extremely disorienting, and you are having trouble \nkeeping your sense of direction.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4280,7 +4280,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4298,7 +4298,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4316,7 +4316,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4334,7 +4334,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into the depths.",
+            "description": "The astral field leads off into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4352,7 +4352,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4406,11 +4406,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself in in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is incredibly disorienting, and you are having trouble\nkeeping your senses straight.\n   All exits lead off into the astral field.",
+      "description": "You find yourself in in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is incredibly disorienting, and you are having trouble \nkeeping your senses straight.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4428,7 +4428,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4447,7 +4447,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4465,7 +4465,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4483,7 +4483,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4537,11 +4537,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself in in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is incredibly disorienting, and you are having trouble\nkeeping your senses straight.\n   All exits lead off into the astral field.",
+      "description": "You find yourself in in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is incredibly disorienting, and you are having trouble \nkeeping your senses straight.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4559,7 +4559,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4578,7 +4578,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4596,7 +4596,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4614,7 +4614,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4668,11 +4668,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself in in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is incredibly disorienting, and you are having trouble\nkeeping your senses straight.\n   All exits lead off into the astral field.",
+      "description": "You find yourself in in a field of blackness, filled with tiny tendrils\nof silvery light and insubstantial shining motes of dust.  The weightlessness\nof this environment is incredibly disorienting, and you are having trouble \nkeeping your senses straight.\n   All exits lead off into the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4690,7 +4690,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4709,7 +4709,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4727,7 +4727,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4745,7 +4745,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads off into infinity.",
+            "description": "The astral field leads off into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4799,11 +4799,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The strand of light twists and turns out of sight.",
+            "description": "The strand of light twists and turns out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4824,7 +4824,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4879,11 +4879,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4902,7 +4902,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The strand of light twists and turns out of sight.",
+            "description": "The strand of light twists and turns out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4959,12 +4959,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The strand of light twists and turns out of sight.",
+            "description": "The strand of light twists and turns out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4984,7 +4984,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5039,14 +5039,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The strand of light twists and turns out of sight.",
+            "description": "The strand of light twists and turns out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5064,7 +5064,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5119,12 +5119,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The strand of light twists and turns out of sight.",
+            "description": "The strand of light twists and turns out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5144,7 +5144,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5199,13 +5199,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5223,7 +5223,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The strand of light twists and turns out of sight.",
+            "description": "The strand of light twists and turns out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5279,11 +5279,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The strand of light twists and turns out of sight.",
+            "description": "The strand of light twists and turns out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5301,7 +5301,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5359,13 +5359,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The strand of light twists and turns out of sight.",
+            "description": "The strand of light twists and turns out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5385,7 +5385,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5439,7 +5439,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.",
+      "description": "You are standing atop a silvery strand of light that twists and turns\nthrough the astral field.\n",
       "exit": [
         null,
         null,
@@ -5447,7 +5447,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the endless expanse of the astral field.",
+            "description": "You see the endless expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5465,7 +5465,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the infinite expanse of the astral field.",
+            "description": "You see the infinite expanse of the astral field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5519,11 +5519,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.",
+      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5541,7 +5541,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5559,7 +5559,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The nexial link has been blocked by the gods for your protection.",
+            "description": "The nexial link has been blocked by the gods for your protection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5577,7 +5577,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5595,7 +5595,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Through the nexial link you can see a stony keep.",
+            "description": "Through the nexial link you can see a stony keep.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5613,7 +5613,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5667,11 +5667,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.",
+      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5689,7 +5689,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The nexial link has been blocked by the gods for your protection.",
+            "description": "The nexial link has been blocked by the gods for your protection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5707,7 +5707,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5725,7 +5725,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5743,7 +5743,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5761,7 +5761,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5815,11 +5815,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.",
+      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5837,7 +5837,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5855,7 +5855,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5873,7 +5873,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5891,7 +5891,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The nexial link has been blocked by the gods for your protection.",
+            "description": "The nexial link has been blocked by the gods for your protection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5909,7 +5909,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5963,11 +5963,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.",
+      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5985,7 +5985,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6003,7 +6003,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6021,7 +6021,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The nexial link has been blocked by the gods for your protection.",
+            "description": "The nexial link has been blocked by the gods for your protection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6039,7 +6039,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6057,7 +6057,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6111,11 +6111,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.",
+      "description": "You have travelled deep inside the astral field.  Here the fabric of the\nfield has become twisted and warped due to the proximity of another plane of\nexistence.  Some of the tendrils of light that line the astral field have been\nwarped and twisted into portals to other worlds.\n   Take care before you step through one -- you might never return.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6133,7 +6133,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6151,7 +6151,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into the depths.",
+            "description": "The astral field leads on into the depths.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6169,7 +6169,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The astral field leads on into infinity.",
+            "description": "The astral field leads on into infinity.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6187,7 +6187,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The nexial link has been blocked by the gods for your protection.",
+            "description": "The nexial link has been blocked by the gods for your protection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6205,7 +6205,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The nexial link has been blocked by the gods for your protection.",
+            "description": "The nexial link has been blocked by the gods for your protection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6259,11 +6259,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing just inside a nexial portal that leads out onto the\nAstral Plane.  It seems that you have found the lair of the Githyanki,\nthe once-human followers of Lord Gith.  Ahead of you stands a steel door\nleading into the keep hewn from stone.",
+      "description": "You are standing just inside a nexial portal that leads out onto the\nAstral Plane.  It seems that you have found the lair of the Githyanki,\nthe once-human followers of Lord Gith.  Ahead of you stands a steel door\nleading into the keep hewn from stone.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a rusty steel door which leads into the keep.",
+            "description": "You see a rusty steel door which leads into the keep.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6285,7 +6285,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Below you is the nexial portal that leads into the astral plane.",
+            "description": "Below you is the nexial portal that leads into the astral plane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6305,7 +6305,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from a set of rusting steel plates set deep into the stone.",
+            "description": "The door is made from a set of rusting steel plates set deep into the stone.\n",
             "keyword": "steel"
           }
         }
@@ -6346,12 +6346,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small building just inside the keep.  Doors lead out to the east\nand west.  Some small weapons hang on hooks on the walls, for use in defense\nof the keep.\n   Doors stand in all directions save north.",
+      "description": "This is a small building just inside the keep.  Doors lead out to the east\nand west.  Some small weapons hang on hooks on the walls, for use in defense\nof the keep.\n   Doors stand in all directions save north.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an iron door which leads out onto a grey stone road.",
+            "description": "You see an iron door which leads out onto a grey stone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6369,7 +6369,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a rusty steel door which leads out to the nexial link.",
+            "description": "You see a rusty steel door which leads out to the nexial link.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6387,7 +6387,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an iron door which leads out onto a grey stone road.",
+            "description": "You see an iron door which leads out onto a grey stone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6409,14 +6409,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from a set of iron plates set deep into the stone.",
-            "keyword": "door iron"
+            "description": "The door is made from a set of rusting steel plates set deep into the stone.\n",
+            "keyword": "steel"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from a set of rusting steel plates set deep into the stone.",
-            "keyword": "steel"
+            "description": "The door is made from a set of iron plates set deep into the stone.\n",
+            "keyword": "door iron"
           }
         }
       ],
@@ -6456,11 +6456,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road turns to the north, ending to the east at an iron door.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road turns to the north, ending to the east at an iron door.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6478,7 +6478,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an iron door which leads into a small stone building set into the wall\nof the keep.",
+            "description": "You see an iron door which leads into a small stone building set into the wall\nof the keep.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6502,7 +6502,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from a set of iron plates set deep into the stone.",
+            "description": "The door is made from a set of iron plates set deep into the stone.\n",
             "keyword": "door iron"
           }
         }
@@ -6543,11 +6543,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road continues to the north and south.  Doors to the east\nand west lead into stone buildings.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road continues to the north and south.  Doors to the east\nand west lead into stone buildings.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6565,7 +6565,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small stone building with a wooden door.",
+            "description": "You see a small stone building with a wooden door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6583,7 +6583,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6601,7 +6601,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An iron door blocks your entrance into a large stone building.",
+            "description": "An iron door blocks your entrance into a large stone building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6623,14 +6623,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is fashioned from many iron plates and set deep into the stone wall.",
-            "keyword": "door iron"
+            "description": "The door is thick, made from a knotted and twisted greyish wood.\n",
+            "keyword": "door wooden"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is thick, made from a knotted and twisted greyish wood.",
-            "keyword": "door wooden"
+            "description": "The door is fashioned from many iron plates and set deep into the stone wall.\n",
+            "keyword": "door iron"
           }
         }
       ],
@@ -6670,12 +6670,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n  The cobblestone road turns to the south and continues on to the east.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n  The cobblestone road turns to the south and continues on to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6693,7 +6693,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6750,11 +6750,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n  The cobblestone road continues to the east and west.  To the north you see a\nmassive building and a pair of large doors.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n  The cobblestone road continues to the east and west.  To the north you see a \nmassive building and a pair of large doors.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Looming before you is a forbidding pair of metal doors.",
+            "description": "Looming before you is a forbidding pair of metal doors.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6772,7 +6772,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6791,7 +6791,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6813,7 +6813,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The doors are formed from a silvery substance that feels very hard yet almost\nslippery to the touch.  They are covered in images in bas-relief, depicting\nscenes of combat between humans and strange tentacle-mouthed humanoids.",
+            "description": "The doors are formed from a silvery substance that feels very hard yet almost\nslippery to the touch.  They are covered in images in bas-relief, depicting\nscenes of combat between humans and strange tentacle-mouthed humanoids.\n",
             "keyword": "doors metal"
           }
         }
@@ -6854,12 +6854,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n  The cobblestone road continues to the east and west.  A door to the south\nleads into a tall stone building.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n  The cobblestone road continues to the east and west.  A door to the south\nleads into a tall stone building.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6877,7 +6877,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tall stone building with a wooden door.",
+            "description": "You see a tall stone building with a wooden door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6895,7 +6895,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6917,7 +6917,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is thick, made from a knotted and twisted greyish wood.",
+            "description": "The door is thick, made from a knotted and twisted greyish wood.\n",
             "keyword": "door wooden"
           }
         }
@@ -6958,11 +6958,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road turns to the west and continues to the south.  A door\nto the north leads into a tall stone building.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road turns to the west and continues to the south.  A door\nto the north leads into a tall stone building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tall stone building with a wooden door.",
+            "description": "You see a tall stone building with a wooden door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6981,7 +6981,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6999,7 +6999,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7021,7 +7021,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is thick, made from a knotted and twisted greyish wood.",
+            "description": "The door is thick, made from a knotted and twisted greyish wood.\n",
             "keyword": "door wooden"
           }
         }
@@ -7062,11 +7062,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road continues to the north and south.  To the east is a\ndoor in a large stone building.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road continues to the north and south.  To the east is a\ndoor in a large stone building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7084,7 +7084,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An iron door blocks your entrance into a large stone building.",
+            "description": "An iron door blocks your entrance into a large stone building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7102,7 +7102,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7125,7 +7125,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from many hammered iron plates, set deep into the stone wall.",
+            "description": "The door is made from many hammered iron plates, set deep into the stone wall.\n",
             "keyword": "door iron"
           }
         }
@@ -7166,11 +7166,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road continues to the north and south.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road continues to the north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7189,7 +7189,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7246,11 +7246,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road turns to the north and continues on to the west.  To\nthe east is a door in a large stone building.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road turns to the north and continues on to the west.  To\nthe east is a door in a large stone building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7268,7 +7268,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An iron door blocks your entrance into a large stone building.",
+            "description": "An iron door blocks your entrance into a large stone building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7287,7 +7287,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7309,7 +7309,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from many hammered iron plates, set deep into the stone wall.",
+            "description": "The door is made from many hammered iron plates, set deep into the stone wall.\n",
             "keyword": "door iron"
           }
         }
@@ -7350,11 +7350,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road goes on to the east, ending to the west at an iron door.\nA door to the north leads into a small stone building.",
+      "description": "The ground beneath your feet is a uniformly grey cobblestone.  A dull red\nsun hangs in an orange sky above your head; you hear none of the sounds you\nwould commonly associate with a normal city.\n   The cobblestone road goes on to the east, ending to the west at an iron door.\nA door to the north leads into a small stone building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small stone building with a wooden door.",
+            "description": "You see a small stone building with a wooden door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7372,7 +7372,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The grey cobblestones continue.",
+            "description": "The grey cobblestones continue.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7391,7 +7391,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an iron door which leads into a small stone building set into the wall\nof the keep.",
+            "description": "You see an iron door which leads into a small stone building set into the wall\nof the keep.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7413,14 +7413,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from a set of iron plates set deep into the stone.",
-            "keyword": "door iron"
+            "description": "The door is thick, made from a knotted and twisted greyish wood.\n",
+            "keyword": "door wooden"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is thick, made from a knotted and twisted greyish wood.",
-            "keyword": "door wooden"
+            "description": "The door is made from a set of iron plates set deep into the stone.\n",
+            "keyword": "door iron"
           }
         }
       ],
@@ -7460,14 +7460,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have stepped inside a dimly lit building, which apparently serves as\nliving quarters for several githyanki gish.  The walls are heavy stone blocks,\ncovered with panels of strangely knotted and twisted wood.  A couple of candles\nburn dimly in sconces here and there.",
+      "description": "You have stepped inside a dimly lit building, which apparently serves as\nliving quarters for several githyanki gish.  The walls are heavy stone blocks, \ncovered with panels of strangely knotted and twisted wood.  A couple of candles\nburn dimly in sconces here and there.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The wooden door leads back out onto the grey cobblestone road.",
+            "description": "The wooden door leads back out onto the grey cobblestone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7489,7 +7489,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is thick, made from a knotted and twisted greyish wood.",
+            "description": "The door is thick, made from a knotted and twisted greyish wood.\n",
             "keyword": "door wooden"
           }
         }
@@ -7530,13 +7530,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have stepped inside a dimly lit building, which apparently serves as\nliving quarters for several githyanki gish.  The walls are heavy stone blocks,\ncovered with panels of strangely knotted and twisted wood.  A couple of candles\nburn dimly in sconces here and there.",
+      "description": "You have stepped inside a dimly lit building, which apparently serves as\nliving quarters for several githyanki gish.  The walls are heavy stone blocks, \ncovered with panels of strangely knotted and twisted wood.  A couple of candles\nburn dimly in sconces here and there.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The wooden door leads back out onto the grey cobblestone road.",
+            "description": "The wooden door leads back out onto the grey cobblestone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7559,7 +7559,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is thick, made from a knotted and twisted greyish wood.",
+            "description": "The door is thick, made from a knotted and twisted greyish wood.\n",
             "keyword": "door wooden"
           }
         }
@@ -7600,11 +7600,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have stepped inside a dimly lit building with vaulted ceilings and high\nwindows.  The walls are heavy stone blocks that rise tens of feet above your\nhead, covered with panels of strangely knotted and twisted wood.  On the floor\nare charcoal stencils of pentagrams and various other ominous sigils.",
+      "description": "You have stepped inside a dimly lit building with vaulted ceilings and high\nwindows.  The walls are heavy stone blocks that rise tens of feet above your\nhead, covered with panels of strangely knotted and twisted wood.  On the floor\nare charcoal stencils of pentagrams and various other ominous sigils.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The wooden door leads back out onto the grey cobblestone road.",
+            "description": "The wooden door leads back out onto the grey cobblestone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7629,7 +7629,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is thick, made from a knotted and twisted greyish wood.",
+            "description": "The door is thick, made from a knotted and twisted greyish wood.\n",
             "keyword": "door wooden"
           }
         }
@@ -7670,11 +7670,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A large chamber, full of weapons in various states of completion.  Strange\nglowing blocks of silvery metal are being pounded and rolled out into deadly\nrazor-sharp knives, daggers, and swords.\n   Sounds of hammering and blasts of heat and strange smells come from the open\ndoorway to the north.  An iron door stands to the west.",
+      "description": "A large chamber, full of weapons in various states of completion.  Strange\nglowing blocks of silvery metal are being pounded and rolled out into deadly \nrazor-sharp knives, daggers, and swords.\n   Sounds of hammering and blasts of heat and strange smells come from the open\ndoorway to the north.  An iron door stands to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a massive forgeroom, lit by a white-hot furnace.",
+            "description": "You see a massive forgeroom, lit by a white-hot furnace.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7694,7 +7694,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The iron door leads back out onto the grey cobblestone road.",
+            "description": "The iron door leads back out onto the grey cobblestone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7716,7 +7716,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from many hammered iron plates, set deep into the stone wall.",
+            "description": "The door is made from many hammered iron plates, set deep into the stone wall.\n",
             "keyword": "door iron"
           }
         }
@@ -7757,11 +7757,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "In the center of the room is a massive furnace which emits great gouts of\nheat and a strange smell which comes from the melting of the silvery metal used\nby the githyanki.  A large trough of icy water stands to the west, used for\nquenching hot metal.\n   Doorways stand to the north and south.  The furnace door lies to the east.",
+      "description": "In the center of the room is a massive furnace which emits great gouts of\nheat and a strange smell which comes from the melting of the silvery metal used\nby the githyanki.  A large trough of icy water stands to the west, used for \nquenching hot metal.\n   Doorways stand to the north and south.  The furnace door lies to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the armoury.",
+            "description": "You see the armoury.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7779,7 +7779,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Through the grille in the furnace door you see only flames.",
+            "description": "Through the grille in the furnace door you see only flames.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7797,7 +7797,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the weaponry.",
+            "description": "You see the weaponry.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7820,7 +7820,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The entire furnace is glowing white-hot to the touch.\nThe furnace door looks too hot to even attempt to open.",
+            "description": "The entire furnace is glowing white-hot to the touch.\nThe furnace door looks too hot to even attempt to open.\n",
             "keyword": "door furnace"
           }
         }
@@ -7861,13 +7861,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A large chamber, full of suits of armor in various states of completion.  In\nthis chamber the hard steels of the githyanki are shaped into ornately fashioned\nsuits of mail.\n   Sounds of hammering and blasts of heat and strange smells come from the open\ndoorway to the south.  An iron door stands to the west.",
+      "description": "A large chamber, full of suits of armor in various states of completion.  In\nthis chamber the hard steels of the githyanki are shaped into ornately fashioned\nsuits of mail.\n   Sounds of hammering and blasts of heat and strange smells come from the open\ndoorway to the south.  An iron door stands to the west.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a massive forgeroom, lit by a white-hot furnace.",
+            "description": "You see a massive forgeroom, lit by a white-hot furnace.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7885,7 +7885,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The iron door leads back out onto the grey cobblestone road.",
+            "description": "The iron door leads back out onto the grey cobblestone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7907,7 +7907,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is made from many hammered iron plates, set deep into the stone wall.",
+            "description": "The door is made from many hammered iron plates, set deep into the stone wall.\n",
             "keyword": "door iron"
           }
         }
@@ -7948,11 +7948,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You gasp for breath and choke on toxic sulphur and brimstone.  The sweat\non your forehead is instantly vaporized by the flames that surround you.  You\nbegin to feel faint and dizzy from the heat...\n\n... you'd better leave before you pass out and burn to a cinder!",
+      "description": "You gasp for breath and choke on toxic sulphur and brimstone.  The sweat\non your forehead is instantly vaporized by the flames that surround you.  You\nbegin to feel faint and dizzy from the heat...\n\n... you'd better leave before you pass out and burn to a cinder!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The flames blind you and obscure your vision.",
+            "description": "The flames blind you and obscure your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7970,7 +7970,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The flames blind you and obscure your vision.",
+            "description": "The flames blind you and obscure your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7988,7 +7988,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The flames blind you and obscure your vision.",
+            "description": "The flames blind you and obscure your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -8006,7 +8006,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The flames blind you and obscure your vision.",
+            "description": "The flames blind you and obscure your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8062,12 +8062,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in a small, fairly empty building that serves as the prison\nfor the keep.  The building is small because the githyanki do not make a habit\nof taking prisoners, and those that they do capture do not last long.\n   The cellblock lies to the west and the grey stone road is to the east.",
+      "description": "You are standing in a small, fairly empty building that serves as the prison\nfor the keep.  The building is small because the githyanki do not make a habit \nof taking prisoners, and those that they do capture do not last long.\n   The cellblock lies to the west and the grey stone road is to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an iron door which leads back out onto the grey cobblestone road.",
+            "description": "You see an iron door which leads back out onto the grey cobblestone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8086,7 +8086,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the cellblock.",
+            "description": "You see the cellblock.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -8108,7 +8108,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is fashioned from many iron plates and set deep into the stone wall.",
+            "description": "The door is fashioned from many iron plates and set deep into the stone wall.\n",
             "keyword": "door iron"
           }
         }
@@ -8149,11 +8149,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A torch flickers in the western wall, providing some illumination for this\ndim corridor.  Some whips, manacles, and chains hang on the walls -- they seem\nto have been used recently.\n   Cell doors stand to the north and south.  The guard station is to the east.",
+      "description": "A torch flickers in the western wall, providing some illumination for this\ndim corridor.  Some whips, manacles, and chains hang on the walls -- they seem\nto have been used recently.\n   Cell doors stand to the north and south.  The guard station is to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small cell.",
+            "description": "You see a small cell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8171,7 +8171,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the guard station.",
+            "description": "You see the guard station.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -8189,7 +8189,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small cell.",
+            "description": "You see a small cell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8212,7 +8212,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The cell door is wooden and about 4' high, with a slot in the bottom to pass\nfood underneath to the prisoner.",
+            "description": "The cell door is wooden and about 4' high, with a slot in the bottom to pass\nfood underneath to the prisoner.\n",
             "keyword": "door cell"
           }
         }
@@ -8253,13 +8253,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a tiny, cold, dank cell.\n  The only exit is back through the door to the south.",
+      "description": "You are in a tiny, cold, dank cell.\n  The only exit is back through the door to the south.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the cellblock.",
+            "description": "You see the cellblock.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8282,7 +8282,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The cell door is wooden and about 4' high, with a slot in the bottom to pass\nfood underneath to the prisoner.",
+            "description": "The cell door is wooden and about 4' high, with a slot in the bottom to pass\nfood underneath to the prisoner.\n",
             "keyword": "door cell"
           }
         }
@@ -8323,11 +8323,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a cold, dank, cramped cell.\n   The only exit is back through the door to the north.",
+      "description": "You are in a cold, dank, cramped cell.\n   The only exit is back through the door to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the cellblock.",
+            "description": "You see the cellblock.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8352,7 +8352,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The cell door is wooden and about 4' high, with a slot in the bottom to pass\nfood underneath to the prisoner.",
+            "description": "The cell door is wooden and about 4' high, with a slot in the bottom to pass\nfood underneath to the prisoner.\n",
             "keyword": "door cell"
           }
         }
@@ -8393,13 +8393,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have stepped inside a dimly lit building with vaulted ceilings and high\nwindows.  The walls are heavy stone blocks that rise tens of feet above your\nhead, covered with panels of strangely knotted and twisted wood.  On the floor\nare charcoal stencils of pentagrams and various other ominous sigils.",
+      "description": "You have stepped inside a dimly lit building with vaulted ceilings and high\nwindows.  The walls are heavy stone blocks that rise tens of feet above your\nhead, covered with panels of strangely knotted and twisted wood.  On the floor\nare charcoal stencils of pentagrams and various other ominous sigils.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The wooden door leads back out onto the grey cobblestone road.",
+            "description": "The wooden door leads back out onto the grey cobblestone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8422,7 +8422,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door is thick, made from a knotted and twisted greyish wood.",
+            "description": "The door is thick, made from a knotted and twisted greyish wood.\n",
             "keyword": "door wooden"
           }
         }
@@ -8463,11 +8463,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a massive stone hall, lit by flaming blue stones set into the walls.\nMassive suits of armor line the walls, holding weapons fashioned from a strange\nsilvery metal.\n   The great hall continues to the north and ends in a pair of huge metal doors\nto the south.",
+      "description": "This is a massive stone hall, lit by flaming blue stones set into the walls.\nMassive suits of armor line the walls, holding weapons fashioned from a strange\nsilvery metal.\n   The great hall continues to the north and ends in a pair of huge metal doors\nto the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The great hall continues to the north.",
+            "description": "The great hall continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -8486,7 +8486,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The metal doors lead out onto the grey cobblestone road.",
+            "description": "The metal doors lead out onto the grey cobblestone road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8509,20 +8509,20 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The doors are formed from a silvery substance that feels very hard yet almost\nslippery to the touch.  They are covered in images in bas-relief, depicting\nscenes of combat between humans and strange tentacle-mouthed humanoids.",
-            "keyword": "doors metal"
+            "description": "The suits of armor are very intricately and ornately fashioned splint mail.\n",
+            "keyword": "armor suits"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Massive pole arms, spears, mighty swords, all kinds of death-dealing devices.",
+            "description": "Massive pole arms, spears, mighty swords, all kinds of death-dealing devices.\n",
             "keyword": "weapons"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The suits of armor are very intricately and ornately fashioned splint mail.",
-            "keyword": "armor suits"
+            "description": "The doors are formed from a silvery substance that feels very hard yet almost\nslippery to the touch.  They are covered in images in bas-relief, depicting\nscenes of combat between humans and strange tentacle-mouthed humanoids.\n",
+            "keyword": "doors metal"
           }
         }
       ],
@@ -8562,11 +8562,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a massive stone hall, lit by flaming blue stones set into the walls.\nMassive suits of armor line the walls, holding weapons fashioned from a strange\nsilvery metal.\n   The great hall continues to the south.  An archway leads into a dimly lit\nroom to the north.",
+      "description": "This is a massive stone hall, lit by flaming blue stones set into the walls.\nMassive suits of armor line the walls, holding weapons fashioned from a strange\nsilvery metal.\n   The great hall continues to the south.  An archway leads into a dimly lit\nroom to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You think you can see some steps leading up to an altar...",
+            "description": "You think you can see some steps leading up to an altar...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8585,7 +8585,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The great hall continues to the south.",
+            "description": "The great hall continues to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -8608,20 +8608,20 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The archway is shrouded in a strange black mist that obscures your vision.",
-            "keyword": "arch archway door"
+            "description": "The suits of armor are very intricately and ornately fashioned splint mail.\n",
+            "keyword": "armor suits"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Massive pole arms, spears, mighty swords, all kinds of death-dealing devices.",
+            "description": "Massive pole arms, spears, mighty swords, all kinds of death-dealing devices.\n",
             "keyword": "weapons"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The suits of armor are very intricately and ornately fashioned splint mail.",
-            "keyword": "armor suits"
+            "description": "The archway is shrouded in a strange black mist that obscures your vision.\n",
+            "keyword": "arch archway door"
           }
         }
       ],
@@ -8661,11 +8661,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Your eyes have trouble adjusting to the dim lighting.  All around you are\ncolumnar statues of githyanki turned towards the altar standing at the top\nof a series of steps.",
+      "description": "Your eyes have trouble adjusting to the dim lighting.  All around you are\ncolumnar statues of githyanki turned towards the altar standing at the top\nof a series of steps.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The steps lead north and up to a massive sacrificial altar.",
+            "description": "The steps lead north and up to a massive sacrificial altar.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -8684,7 +8684,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You think you can see the hall.",
+            "description": "You think you can see the hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8707,7 +8707,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The archway is shrouded in a strange black mist that obscures your vision.",
+            "description": "The archway is shrouded in a strange black mist that obscures your vision.\n",
             "keyword": "arch archway door"
           }
         }
@@ -8748,13 +8748,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have climbed the mighty steps of the altar chamber and stand before a\nhuge altar use to pay tribute to Lord Gish, long-dead ruler of the githyanki.\nThe altar is covered in blood and radiates unspeakable power that is absorbed\nby the horrible presence which stands before you.",
+      "description": "You have climbed the mighty steps of the altar chamber and stand before a\nhuge altar use to pay tribute to Lord Gish, long-dead ruler of the githyanki.\nThe altar is covered in blood and radiates unspeakable power that is absorbed\nby the horrible presence which stands before you.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The steps lie to the south, leading back down to the altar chamber floor.",
+            "description": "The steps lie to the south, leading back down to the altar chamber floor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -8774,7 +8774,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The floor of the altar is pockmarked with small holes, draining blood.",
+            "description": "The floor of the altar is pockmarked with small holes, draining blood.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8794,20 +8794,20 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The holes have passed countless amounts of blood down below the altar.",
-            "keyword": "hole holes"
+            "description": "The altar is a huge sacrificial altar covered in bloodstains.\n",
+            "keyword": "altar"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The stains of blood run down off the altar towards your feet, oozing quietly.",
+            "description": "The stains of blood run down off the altar towards your feet, oozing quietly.\n",
             "keyword": "blood bloodstains stains"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The altar is a huge sacrificial altar covered in bloodstains.",
-            "keyword": "altar"
+            "description": "The holes have passed countless amounts of blood down below the altar.\n",
+            "keyword": "hole holes"
           }
         }
       ],
@@ -8847,7 +8847,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You step through the tiny hole in the altar, and stand before a swirling\nfield of blackness.  Through the field you can hear the howls of lost souls\nand long-dead beings.",
+      "description": "You step through the tiny hole in the altar, and stand before a swirling\nfield of blackness.  Through the field you can hear the howls of lost souls\nand long-dead beings.\n",
       "exit": [
         null,
         null,
@@ -8855,7 +8855,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the altar chamber.",
+            "description": "You see the altar chamber.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -8873,10 +8873,10 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You look down into the field of blackness, and feel a tangible wave of evil wash\nover you.  Stepping into the field would be a bad idea.",
+            "description": "You look down into the field of blackness, and feel a tangible wave of evil wash\nover you.  Stepping into the field would be a bad idea.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -8893,14 +8893,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The field pulses and feeds on the blood dripping from above.\n\nA tangible wave of hatred washes over you, striking fear into your very soul.",
-            "keyword": "field gateway"
+            "description": "The blood drips from above your head and falls through the field...\n",
+            "keyword": "blood"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The blood drips from above your head and falls through the field...",
-            "keyword": "blood"
+            "description": "The field pulses and feeds on the blood dripping from above.\n\nA tangible wave of hatred washes over you, striking fear into your very soul.\n",
+            "keyword": "field gateway"
           }
         }
       ],
@@ -8940,7 +8940,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It is pitch black...\n\n  You are overwhelmed by the sensation of death and horrible pain as a shape\nbegins to coalesce before you.",
+      "description": "It is pitch black...\n\n  You are overwhelmed by the sensation of death and horrible pain as a shape\nbegins to coalesce before you.\n",
       "exit": [
         null,
         null,

@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65761,
+          "bits": 225,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -700,
       "area": "Mob Factory",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a mutant beastly fido, glaring at you with green eyes!  You wonder if\nthis factory meets ASPCA guidlines....",
+      "description": "You see a mutant beastly fido, glaring at you with green eyes!  You wonder if\nthis factory meets ASPCA guidlines....\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "The mutant beastly fido is here, his eyes glowing green!",
+      "long_descr": "The mutant beastly fido is here, his eyes glowing green!\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -297,7 +297,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see Foreman Floyd of the Mob factory -- a sterling example of what comes\nof dedicated Mudding!  Rewarded for his years of dedication as a monster\nslayer, Floyd now creates the beasts for other adventurers to fight.",
+      "description": "You see Foreman Floyd of the Mob factory -- a sterling example of what comes\nof dedicated Mudding!  Rewarded for his years of dedication as a monster\nslayer, Floyd now creates the beasts for other adventurers to fight.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "Foreman Floyd is here, making plans for the factory's future.",
+      "long_descr": "Foreman Floyd is here, making plans for the factory's future.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 0,
       "area": "Mob Factory",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a Cityguard head floating around without a care in the world.\nObviously, this one got past quality control!  Careful, those teeth look\nsharp...",
+      "description": "You see a Cityguard head floating around without a care in the world.\nObviously, this one got past quality control!  Careful, those teeth look\nsharp...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "The Cityguard head floats around aimlessly.",
+      "long_descr": "The Cityguard head floats around aimlessly.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The Cityguard head",
       "silver": 0,
       "size": 2,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65733,
+          "bits": 197,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 1,
       "area": "Mob Factory",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see and smell a drunk who looks much like other drunks...but he is spinning\nin place!  Someone should tell him that he is a REVOLTING drunk.",
+      "description": "You see and smell a drunk who looks much like other drunks...but he is spinning\nin place!  Someone should tell him that he is a REVOLTING drunk.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 2,
-      "long_descr": "The Revolving drunk is here, spinning in place.",
+      "long_descr": "The Revolving drunk is here, spinning in place.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 0,
       "area": "Mob Factory",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "Yick.  Looks like someone had digestion problems!  Either that, or the\nhydraulic fluid is leaking again.",
+      "description": "Yick.  Looks like someone had digestion problems!  Either that, or the \nhydraulic fluid is leaking again.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A pool of toxic slime lies on  the floor.",
+      "long_descr": "A pool of toxic slime lies on  the floor.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The toxic slime",
       "silver": 0,
       "size": 2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 100,
       "area": "Mob Factory",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The worker wears a bright orange pair of overalls, with the words \"Mob\nFactory\" written in a bright purple starburst.  Fashion plate, he's not.",
+      "description": "The worker wears a bright orange pair of overalls, with the words \"Mob\nFactory\" written in a bright purple starburst.  Fashion plate, he's not.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A Mob Factory worker is standing here, looking bored.",
+      "long_descr": "A Mob Factory worker is standing here, looking bored.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65667,
+          "bits": 131,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 150,
       "area": "Mob Factory",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "If Floyd walks in, you can bet there'll be trouble.  Guess she shouldn't have\nworked the late shift!",
+      "description": "If Floyd walks in, you can bet there'll be trouble.  Guess she shouldn't have\nworked the late shift!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A Mob Factory worker is here, asleep in a chair.",
+      "long_descr": "A Mob Factory worker is here, asleep in a chair.\n",
       "mana": 100,
       "mana_dice": [
         1,

@@ -8,12 +8,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above the ground north of the city.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above the ground north of the city.\nIt seems like you can see forever!\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -31,7 +31,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -50,7 +50,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -105,11 +105,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 20 meters above the inside wall of West Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 20 meters above the inside wall of West Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -127,7 +127,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -145,7 +145,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -164,7 +164,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -219,11 +219,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 20 meters above the west gate of Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 20 meters above the west gate of Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -241,7 +241,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -259,7 +259,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -278,7 +278,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -333,11 +333,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above Wall Road.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above Wall Road.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -355,7 +355,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -373,7 +373,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -392,7 +392,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -447,11 +447,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above Wall Road.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above Wall Road.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -469,7 +469,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -489,7 +489,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -544,12 +544,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above the ground north of Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above the ground north of Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -567,7 +567,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -585,7 +585,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -603,7 +603,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -658,11 +658,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 20 meters above the magic shop.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 20 meters above the magic shop.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -680,7 +680,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -698,7 +698,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -716,7 +716,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -734,7 +734,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -789,11 +789,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above Main Street.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above Main Street.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -811,7 +811,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -829,7 +829,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -847,7 +847,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -865,7 +865,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -920,11 +920,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 20 meters above the Mage Guild Hall.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 20 meters above the Mage Guild Hall.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -942,7 +942,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -960,7 +960,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -978,7 +978,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -996,7 +996,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1051,11 +1051,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above Poor Alley.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above Poor Alley.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1073,7 +1073,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1092,7 +1092,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1110,7 +1110,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1165,12 +1165,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above the ground north of Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above the ground north of Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1188,7 +1188,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1206,7 +1206,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1224,7 +1224,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1279,11 +1279,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 20 meters above the bakery.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 20 meters above the bakery.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1301,7 +1301,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1319,7 +1319,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1337,7 +1337,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1355,7 +1355,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1410,11 +1410,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above Main Street.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above Main Street.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1432,7 +1432,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1450,7 +1450,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1468,7 +1468,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1486,7 +1486,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1541,11 +1541,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 20 meters above Armoury.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 20 meters above Armoury.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1563,7 +1563,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1581,7 +1581,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1599,7 +1599,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1617,7 +1617,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1672,11 +1672,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above Poor Alley.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above Poor Alley.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1694,7 +1694,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1713,7 +1713,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1731,7 +1731,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1786,13 +1786,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 10 meters above the temple spire of Midgaard\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 10 meters above the temple spire of Midgaard\nIt seems like you can see forever!\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1810,7 +1810,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1828,7 +1828,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1883,11 +1883,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above the Temple Square.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above the Temple Square.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1906,7 +1906,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1924,7 +1924,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1942,7 +1942,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1960,7 +1960,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same",
+            "description": "More of the same\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2014,11 +2014,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above Market Square.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above Market Square.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2037,7 +2037,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2055,7 +2055,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2073,7 +2073,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2128,11 +2128,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above Market and Commons.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above Market and Commons.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2151,7 +2151,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2169,7 +2169,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2187,7 +2187,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2242,11 +2242,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above ground, overlooking the Common Square.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above ground, overlooking the Common Square.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2266,7 +2266,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2284,7 +2284,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2339,12 +2339,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above the ground just north of Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above the ground just north of Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2362,7 +2362,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2382,7 +2382,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2436,11 +2436,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above the west gate of Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above the west gate of Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2458,7 +2458,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2476,7 +2476,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2496,7 +2496,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2550,11 +2550,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above west gate of Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above west gate of Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2572,7 +2572,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2590,7 +2590,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2610,7 +2610,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2664,11 +2664,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above wall road.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above wall road.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2686,7 +2686,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2704,7 +2704,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2724,7 +2724,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2778,11 +2778,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above wall road.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above wall road.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2800,7 +2800,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2821,7 +2821,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2875,12 +2875,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above the ground north of Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above the ground north of Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2898,7 +2898,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2916,7 +2916,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2935,7 +2935,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2989,11 +2989,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above the magic shop.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above the magic shop.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3011,7 +3011,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3029,7 +3029,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3047,7 +3047,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3066,7 +3066,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3120,11 +3120,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above main street.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above main street.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3142,7 +3142,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3160,7 +3160,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3178,7 +3178,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3197,7 +3197,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3251,11 +3251,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above the mage guild.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above the mage guild.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3273,7 +3273,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3291,7 +3291,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3309,7 +3309,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3328,7 +3328,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3382,11 +3382,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above poor alley.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above poor alley.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3404,7 +3404,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3423,7 +3423,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3442,7 +3442,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3496,12 +3496,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above the ground north of Midgaard.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above the ground north of Midgaard.\nIt seems like you can see forever!\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3519,7 +3519,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3537,7 +3537,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3556,7 +3556,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3610,11 +3610,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above bakery and cleric guild.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above bakery and cleric guild.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3632,7 +3632,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3650,7 +3650,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3668,7 +3668,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3687,7 +3687,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3741,11 +3741,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above main street.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above main street.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3763,7 +3763,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3781,7 +3781,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3799,7 +3799,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3818,7 +3818,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3872,11 +3872,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 40 meters above the armoury.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 40 meters above the armoury.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3894,7 +3894,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3912,7 +3912,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3930,7 +3930,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3949,7 +3949,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4003,11 +4003,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above poor alley.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above poor alley.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4025,7 +4025,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4044,7 +4044,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4063,7 +4063,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4117,13 +4117,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 30 meters above the temple spire.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 30 meters above the temple spire.\nIt seems like you can see forever!\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4141,7 +4141,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4159,7 +4159,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The rainbow leads onward and upward into the sky.\nIt looks safe to travel on.",
+            "description": "The rainbow leads onward and upward into the sky.\nIt looks safe to travel on.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4177,7 +4177,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4231,11 +4231,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above the temple square.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above the temple square.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4254,7 +4254,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4272,7 +4272,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4291,7 +4291,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4345,11 +4345,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above market square.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above market square.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4368,7 +4368,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4386,7 +4386,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4405,7 +4405,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4459,11 +4459,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above market square and commons square.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above market square and commons square.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4482,7 +4482,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4500,7 +4500,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4519,7 +4519,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4573,11 +4573,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are flying!\nCurrently you are about 60 meters above commoners square and the dump.\nIt seems like you can see forever!",
+      "description": "You are flying!\nCurrently you are about 60 meters above commoners square and the dump.\nIt seems like you can see forever!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4597,7 +4597,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4616,7 +4616,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "More of the same.",
+            "description": "More of the same.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,

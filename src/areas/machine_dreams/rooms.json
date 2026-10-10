@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -30,7 +30,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -48,7 +48,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -66,7 +66,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -84,7 +84,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -102,7 +102,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -156,11 +156,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -178,7 +178,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -196,7 +196,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -214,7 +214,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -232,7 +232,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -250,7 +250,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -304,11 +304,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -326,7 +326,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -344,7 +344,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -362,7 +362,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -380,7 +380,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -398,7 +398,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -452,11 +452,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -474,7 +474,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -492,7 +492,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -510,7 +510,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -528,7 +528,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -546,7 +546,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -600,11 +600,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -622,7 +622,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -640,7 +640,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -658,7 +658,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -676,7 +676,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -694,7 +694,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an abandoned warehouse.",
+            "description": "You see an abandoned warehouse.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -748,11 +748,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -770,7 +770,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -788,7 +788,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -806,7 +806,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -824,7 +824,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -842,7 +842,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -896,11 +896,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -918,7 +918,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -936,7 +936,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -954,7 +954,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -972,7 +972,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -990,7 +990,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1044,11 +1044,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1066,7 +1066,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1084,7 +1084,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1102,7 +1102,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1120,7 +1120,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1138,7 +1138,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1192,11 +1192,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1214,7 +1214,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1232,7 +1232,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1250,7 +1250,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1268,7 +1268,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1286,7 +1286,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1340,11 +1340,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1362,7 +1362,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1380,7 +1380,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1398,7 +1398,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1416,7 +1416,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1434,7 +1434,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1488,11 +1488,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the Road to Newfane.",
+            "description": "You see the Road to Newfane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1510,7 +1510,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1528,7 +1528,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1546,7 +1546,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1564,7 +1564,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1582,7 +1582,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1636,11 +1636,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1658,7 +1658,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1676,7 +1676,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1694,7 +1694,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1712,7 +1712,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1730,7 +1730,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1784,11 +1784,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1806,7 +1806,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1824,7 +1824,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1842,7 +1842,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road by a pond.",
+            "description": "You see a road by a pond.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1860,7 +1860,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1878,7 +1878,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1932,11 +1932,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1954,7 +1954,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1972,7 +1972,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1990,7 +1990,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2008,7 +2008,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2026,7 +2026,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2080,11 +2080,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2102,7 +2102,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large dance hall.",
+            "description": "You see a large dance hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2120,7 +2120,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2138,7 +2138,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2156,7 +2156,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2174,7 +2174,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2228,11 +2228,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2250,7 +2250,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2268,7 +2268,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2286,7 +2286,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2304,7 +2304,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2322,7 +2322,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2376,11 +2376,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2398,7 +2398,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2416,7 +2416,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small hall.",
+            "description": "You see a small hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2434,7 +2434,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2452,7 +2452,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2470,7 +2470,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2524,11 +2524,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2546,7 +2546,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2564,7 +2564,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2582,7 +2582,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2600,7 +2600,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2618,7 +2618,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2672,11 +2672,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2694,7 +2694,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2712,7 +2712,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2730,7 +2730,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2748,7 +2748,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2766,7 +2766,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2820,11 +2820,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2842,7 +2842,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2860,7 +2860,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2878,7 +2878,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2896,7 +2896,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2914,7 +2914,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2968,11 +2968,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2990,7 +2990,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3008,7 +3008,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3026,7 +3026,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3044,7 +3044,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3062,7 +3062,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3116,11 +3116,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3138,7 +3138,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3156,7 +3156,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3174,7 +3174,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3192,7 +3192,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3210,7 +3210,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3264,11 +3264,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3286,7 +3286,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3304,7 +3304,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3322,7 +3322,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3340,7 +3340,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a mountain ridge against the sky.",
+            "description": "You see a mountain ridge against the sky.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3358,7 +3358,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3412,11 +3412,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3434,7 +3434,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3452,7 +3452,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3470,7 +3470,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3488,7 +3488,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3506,7 +3506,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3560,11 +3560,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3582,7 +3582,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3600,7 +3600,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3618,7 +3618,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3636,7 +3636,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3654,7 +3654,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3708,11 +3708,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3730,7 +3730,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3748,7 +3748,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3766,7 +3766,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3784,7 +3784,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3802,7 +3802,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3856,11 +3856,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3878,7 +3878,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3896,7 +3896,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3914,7 +3914,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3932,7 +3932,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3950,7 +3950,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4004,11 +4004,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a gently curving north-south road.  On your east side a youthful\nriver sparkles blue and rushes in the sunlight.  On the west, green leaves and\ngreen ferns burst against the rich brown earth.  You feel the heat of your\nhealthy muscles as you travel swiftly down the well-paved road.\nYou may recall now if you like.",
+      "description": "You are on a gently curving north-south road.  On your east side a youthful\nriver sparkles blue and rushes in the sunlight.  On the west, green leaves and\ngreen ferns burst against the rich brown earth.  You feel the heat of your\nhealthy muscles as you travel swiftly down the well-paved road.\nYou may recall now if you like.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a village square.",
+            "description": "You see a village square.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4027,7 +4027,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4084,13 +4084,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the lawn of the village square of Newfane, resting against an oak\nafter your vigorous journey.  The late spring breeze feels warm and sensuous\non your body.  An Ale is in progress: you spy more than a dozen fiddlers and\nhundreds of Morris Dancers dressed in white cotton and wearing colorful hats\nand bells.",
+      "description": "You are on the lawn of the village square of Newfane, resting against an oak\nafter your vigorous journey.  The late spring breeze feels warm and sensuous\non your body.  An Ale is in progress: you spy more than a dozen fiddlers and\nhundreds of Morris Dancers dressed in white cotton and wearing colorful hats\nand bells.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the Road to Newfane.",
+            "description": "You see the Road to Newfane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4147,14 +4147,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a large dance hall with a very polished, very slippery wooden\nfloor.  You see three long lines of dancers, alternating men and women, in\nsome sort of progressive country dance.  Two fiddlers, a flautist, and a\nharpsichord player provide the music.  You hear scattered screams of joy\nfrom the dancers.\nYou may recall now if you like.",
+      "description": "You are inside a large dance hall with a very polished, very slippery wooden\nfloor.  You see three long lines of dancers, alternating men and women, in\nsome sort of progressive country dance.  Two fiddlers, a flautist, and a\nharpsichord player provide the music.  You hear scattered screams of joy\nfrom the dancers.\nYou may recall now if you like.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4176,7 +4176,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The dancers have been here all night and intend to dance until dawn.",
+            "description": "The dancers have been here all night and intend to dance until dawn.\n",
             "keyword": "dancer dancers"
           }
         }
@@ -4217,11 +4217,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a small hall with a rough wooden floor.  You see dozens of\npeople in the hall chasing one poor man who is yelling at the top of\nhis lungs.  Wait a minute.  These people are all holding hands and smiling!\nThe man in front is leading them in a spiral!  They're DANCING!  And you\nthought people didn't dance like this any more!\nYou may recall now if you like.",
+      "description": "You are inside a small hall with a rough wooden floor.  You see dozens of\npeople in the hall chasing one poor man who is yelling at the top of\nhis lungs.  Wait a minute.  These people are all holding hands and smiling!\nThe man in front is leading them in a spiral!  They're DANCING!  And you\nthought people didn't dance like this any more!\nYou may recall now if you like.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4280,12 +4280,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are passing by a large pond, almost a small lake.  You notice a small\nwooden shack by the side of the road.\nYou may recall now if you like.",
+      "description": "You are passing by a large pond, almost a small lake.  You notice a small\nwooden shack by the side of the road.\nYou may recall now if you like.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4304,7 +4304,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a wooden church set back among the trees.",
+            "description": "You see a wooden church set back among the trees.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4326,7 +4326,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The shack looks hand-made by an amateur.",
+            "description": "The shack looks hand-made by an amateur.\n",
             "keyword": "shack"
           }
         }
@@ -4367,12 +4367,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As you enter the hall, you see the largest crowd of people you've ever seen in\nyour life.  They're also the noisiest crowd you've ever heard, and as they\npress around you, the SWEATIEST crowd you've ever felt!  At the front of the\nhall, a group of musicians are playing 'Chorus Jig'.",
+      "description": "As you enter the hall, you see the largest crowd of people you've ever seen in\nyour life.  They're also the noisiest crowd you've ever heard, and as they\npress around you, the SWEATIEST crowd you've ever felt!  At the front of the\nhall, a group of musicians are playing 'Chorus Jig'.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road by a pond.",
+            "description": "You see a road by a pond.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4430,7 +4430,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are following a road at the top of a mountain ridge with sky all around\nyou.  Distant valleys are spread out below you on both sides.  There are\nmany horsemen and horsewomen on this road, riding hell-for-leather out of\nsheer exhilaration.  You wish you had a horse!\nYou may recall now if you like.",
+      "description": "You are following a road at the top of a mountain ridge with sky all around\nyou.  Distant valleys are spread out below you on both sides.  There are\nmany horsemen and horsewomen on this road, riding hell-for-leather out of\nsheer exhilaration.  You wish you had a horse!\nYou may recall now if you like.\n",
       "exit": [
         null,
         null,
@@ -4438,7 +4438,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see several acres of thickly planted, very young Yule Trees.",
+            "description": "You see several acres of thickly planted, very young Yule Trees.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4456,7 +4456,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see machine dreams and taste violet phosphor.",
+            "description": "You see machine dreams and taste violet phosphor.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4510,7 +4510,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the Yule Tree Farm at the top of Mountain Road.  All around you,\nyoung Yule Trees saturate your senses with dark green needles and pine\nessence.",
+      "description": "This is the Yule Tree Farm at the top of Mountain Road.  All around you,\nyoung Yule Trees saturate your senses with dark green needles and pine\nessence.\n",
       "exit": [
         null,
         null,
@@ -4519,7 +4519,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a mountain ridge against the sky.",
+            "description": "You see a mountain ridge against the sky.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4573,7 +4573,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.",
+      "description": "You are suspended in cool electric space above a translucent plain.  You feel\nsynesthesia invading your nerves and reshuffling your senses.  The sky is the\nsame obsidian color as the ground and you can't find a horizon.\n",
       "exit": [
         null,
         null,

@@ -695,12 +695,16 @@ def test_description_minus_removes_the_last_line(booted_world):
         assert run(pc, "description -") == "Description cleared.\n"
         assert pc.description == ""
         assert run(pc, "description -") == "No lines left to remove.\n"
-        # Area text has lost its final line end; stock's still has it.
+        # Only "string desc" leaves a description with no final line end
+        # (area text keeps its own; Task 16). Stock then takes the last
+        # line end found as the final one, and "+" runs on after the text.
         pc.description = "line one\nline two"
+        assert run(pc, "description -") == "Description cleared.\n"
+        pc.description = "line one\nline two\nline three"
         assert run(pc, "description -") == "Your description is:\nline one\n"
         pc.description = "line one\nline two"
         run(pc, "description + line three")
-        assert pc.description == "line one\nline two\nline three\n"
+        assert pc.description == "line one\nline twoline three\n"
     finally:
         _gone(pc)
 

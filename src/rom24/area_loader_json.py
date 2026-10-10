@@ -52,18 +52,17 @@ def _area_dirs(areas_dir):
 def _load_globals(areas_dir):
     gdir = os.path.join(areas_dir, "_global")
 
+    # Stock db.c load_helps (428-458): each help joins the end of the list
+    # in file order (do_help walks it), and two may share a keyword. A
+    # keyword of "greeting" (str_cmp: any case) is the login greeting.
     helps = _load(os.path.join(gdir, "helps.json"))
     instance.helps.clear()
-    instance.helps.update(helps)
-    # do_help reads merc.help_list; the "$" terminator entry is excluded (as the
-    # legacy loader did), and GREETING entries also feed greeting_list.
     merc.help_list.clear()
     merc.greeting_list.clear()
-    for keyword, h in instance.helps.items():
-        if keyword == "$":
-            continue
+    for h in helps:
+        instance.helps.setdefault(h.keyword, h)
         merc.help_list.append(h)
-        if h.keyword == "GREETING":
+        if h.keyword.lower() == "greeting":
             merc.greeting_list.append(h)
 
     socials = _load(os.path.join(gdir, "socials.json"))

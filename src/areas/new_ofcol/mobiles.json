@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589829,
+          "bits": 524293,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This guard is surely a trained and skilled fighter.  He is fully armed and\narmored, and he uses his equipment with a practiced precision.  Luckily for\nyou, this guard will only use his deadly skills for the good of the citizens of\nOfcol.",
+      "description": "This guard is surely a trained and skilled fighter.  He is fully armed and\narmored, and he uses his equipment with a practiced precision.  Luckily for \nyou, this guard will only use his deadly skills for the good of the citizens of\nOfcol.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 19,
-      "long_descr": "An Ofcol cityguard is standing here, making sure there is no trouble.",
+      "long_descr": "An Ofcol cityguard is standing here, making sure there is no trouble.\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -294,10 +294,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -11,
-        -11,
-        -11,
-        3
+        -110,
+        -110,
+        -110,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Diana is a beautiful, powerfully built woman.  She wears platinum armor for\nthree reasons.  The first is to show she is strong enough to withstand the\nweight.  The second is to show her rank of office.  The third is that platinum\nis the hardest metal she can find.  She is willing to defend Ofcol to her\ndeath.",
+      "description": "Diana is a beautiful, powerfully built woman.  She wears platinum armor for\nthree reasons.  The first is to show she is strong enough to withstand the\nweight.  The second is to show her rank of office.  The third is that platinum\nis the hardest metal she can find.  She is willing to defend Ofcol to her \ndeath.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 33,
-      "long_descr": "Diana, the Marshall of Ofcol, stands here proudly.",
+      "long_descr": "Diana, the Marshall of Ofcol, stands here proudly.\n",
       "mana": 100,
       "mana_dice": [
         33,
@@ -558,10 +558,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -8,
-        -8,
-        -8,
-        4
+        -80,
+        -80,
+        -80,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Derrick is a very big man.  He has acquired this station, not by brains or\ncharm, but by brute strength.  He had fought in three orc wars and is a\ndescendent of a surviving cityguard of old Thalos.  He believes that everything\nhas to be hard won to be kept, and that laxity is for the weak.",
+      "description": "Derrick is a very big man.  He has acquired this station, not by brains or\ncharm, but by brute strength.  He had fought in three orc wars and is a\ndescendent of a surviving cityguard of old Thalos.  He believes that everything\nhas to be hard won to be kept, and that laxity is for the weak.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 27,
-      "long_descr": "Derrick, Captain of the Guard, is here disciplining his guards.",
+      "long_descr": "Derrick, Captain of the Guard, is here disciplining his guards.\n",
       "mana": 100,
       "mana_dice": [
         27,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196611,
+          "bits": 131075,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -7,
-        -7,
-        -7,
-        2
+        -70,
+        -70,
+        -70,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Jacklyn is pale and wiry, but then, so are most other witches.  The fact that\nJacklyn is a mage and a warrior makes her the perfect captain of the citadel\nguards.  Jacklyn is very beautiful, but whether it is due to her pale softness\nor her magic, no one has ever found out.  She isn't very strong physically, but\nshe need not be.",
+      "description": "Jacklyn is pale and wiry, but then, so are most other witches.  The fact that\nJacklyn is a mage and a warrior makes her the perfect captain of the citadel\nguards.  Jacklyn is very beautiful, but whether it is due to her pale softness\nor her magic, no one has ever found out.  She isn't very strong physically, but\nshe need not be.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 27,
-      "long_descr": "Jacklyn, Captain of the Citadel Guard, is here raising morale.",
+      "long_descr": "Jacklyn, Captain of the Citadel Guard, is here raising morale.\n",
       "mana": 100,
       "mana_dice": [
         27,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Jim is big and brawny, just like what you'd expect of a blacksmith.  He is\nsmiling a very big smile, as he looks at your coins.  You wonder if he likes\nthe metals or the value of the coins.",
+      "description": "Jim is big and brawny, just like what you'd expect of a blacksmith.  He is\nsmiling a very big smile, as he looks at your coins.  You wonder if he likes\nthe metals or the value of the coins.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Jim the Blacksmith is here, selling his latest works of metal.",
+      "long_descr": "Jim the Blacksmith is here, selling his latest works of metal.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Sam is a middle-aged workman.  He looks tired, but never too tired to get that\nlast sale from you.  He grins at you slightly.",
+      "description": "Sam is a middle-aged workman.  He looks tired, but never too tired to get that\nlast sale from you.  He grins at you slightly.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Sam is here, selling his leather works.",
+      "long_descr": "Sam is here, selling his leather works.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Madam Tracy is a bit old, but not to the point of senility.  Besides, she knows\nthe hard ways of this world and is ready for it.  She spends her time at the\nshop, trading little things (for a wee bit of profit).",
+      "description": "Madam Tracy is a bit old, but not to the point of senility.  Besides, she knows\nthe hard ways of this world and is ready for it.  She spends her time at the\nshop, trading little things (for a wee bit of profit).\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "Madam Tracy is here, selling and buying little treasures.",
+      "long_descr": "Madam Tracy is here, selling and buying little treasures.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Marty is a big man.  He used to hunt the animals he sells, but now he lets his\nson, Jim, raise and slaughter the animals for him.  Marty still knows how to\nkill, though.",
+      "description": "Marty is a big man.  He used to hunt the animals he sells, but now he lets his\nson, Jim, raise and slaughter the animals for him.  Marty still knows how to\nkill, though.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Marty the meat store owner is here, selling you his choice meats.",
+      "long_descr": "Marty the meat store owner is here, selling you his choice meats.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Elizabeth is a very happy woman.  She can't believe the nice weather here in\nOfcol, and the great vegetables this land produces is unbelievable to her too.\nFarmer Elizabeth smiles at you nicely, but you bet she is doing that just to\nget a good price off of you!",
+      "description": "Elizabeth is a very happy woman.  She can't believe the nice weather here in\nOfcol, and the great vegetables this land produces is unbelievable to her too.\nFarmer Elizabeth smiles at you nicely, but you bet she is doing that just to\nget a good price off of you!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "Farmer Elizabeth is here, selling the latest crop.",
+      "long_descr": "Farmer Elizabeth is here, selling the latest crop.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 500,
       "area": "New Ofcol",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Granny Jenkins is a feeble woman, but she knows her brew.  She might be very\nold, but she is still in charge of the still.  She cackles lightly at herself\nevery time she tastes her whiskey, which is quite often!\nGranny Jenkins cackles again.",
+      "description": "Granny Jenkins is a feeble woman, but she knows her brew.  She might be very\nold, but she is still in charge of the still.  She cackles lightly at herself\nevery time she tastes her whiskey, which is quite often!\nGranny Jenkins cackles again.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "Granny Jenkins is here, running the still.",
+      "long_descr": "Granny Jenkins is here, running the still.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65699,
+          "bits": 163,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2673,7 +2673,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Jack is the son of Marty, and you can see the family resemblance (especially in\ntheir shared affinity for slaughtering animals.)  Jack leers at you as you\nenter.  \"Came by to watch, eh?\", he asks.",
+      "description": "Jack is the son of Marty, and you can see the family resemblance (especially in\ntheir shared affinity for slaughtering animals.)  Jack leers at you as you\nenter.  \"Came by to watch, eh?\", he asks.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "Jack is here slaughtering away at the animals.",
+      "long_descr": "Jack is here slaughtering away at the animals.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65667,
+          "bits": 131,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 800,
       "area": "New Ofcol",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Farmer Sara is all covered with bits of straw and grime, but underneath all\nthat, she doesn't look that bad.  She smiles at you demurely, and goes back to\nher work.",
+      "description": "Farmer Sara is all covered with bits of straw and grime, but underneath all\nthat, she doesn't look that bad.  She smiles at you demurely, and goes back to\nher work.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "Farmer Sara is here, milking the cows.",
+      "long_descr": "Farmer Sara is here, milking the cows.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -3019,7 +3019,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle sarah farmer",
+      "name": "oldstyle Sarah farmer",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65921,
+          "bits": 385,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": 0,
       "area": "New Ofcol",
       "armor": [
-        9,
-        9,
-        9,
-        10
+        90,
+        90,
+        90,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The hen has yellow feathers and small wings.  It looks like a chicken, if\nyou've ever seen one.",
+      "description": "The hen has yellow feathers and small wings.  It looks like a chicken, if\nyou've ever seen one.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A hen is here, squawking at your intrusion.",
+      "long_descr": "A hen is here, squawking at your intrusion.\n",
       "mana": 100,
       "mana_dice": [
         0,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65793,
+          "bits": 257,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": 0,
       "area": "New Ofcol",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The cow is here happily grazing.  It moos at you and goes back to grazing.",
+      "description": "The cow is here happily grazing.  It moos at you and goes back to grazing.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A cow is here, munching on grass.",
+      "long_descr": "A cow is here, munching on grass.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the cow",
       "silver": 0,
       "size": 2,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65795,
+          "bits": 259,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 0,
       "area": "New Ofcol",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The cow is just standing here.  She moos at you and otherwise ignores you.",
+      "description": "The cow is just standing here.  She moos at you and otherwise ignores you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A cow is here, waiting to be milked.",
+      "long_descr": "A cow is here, waiting to be milked.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65953,
+          "bits": 417,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": 0,
       "area": "New Ofcol",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The horse whinnies at you, then runs around you a few times, then just goes\nback to grazing.",
+      "description": "The horse whinnies at you, then runs around you a few times, then just goes\nback to grazing.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A young horse is here, grazing.",
+      "long_descr": "A young horse is here, grazing.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -4108,7 +4108,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the young horse",
       "silver": 0,
       "size": 2,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65795,
+          "bits": 259,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": 0,
       "area": "New Ofcol",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The pig looks dirty.  It snorts and sniffs at you, then goes back to its slop.",
+      "description": "The pig looks dirty.  It snorts and sniffs at you, then goes back to its slop.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A pig is playing here, getting itself and you dirty.",
+      "long_descr": "A pig is playing here, getting itself and you dirty.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -4372,7 +4372,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the pig",
       "silver": 0,
       "size": 2,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": 500,
       "area": "New Ofcol",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The citizen smiles at you.  He is having a great day, and he wishes the same\nfor you.  He looks at you strangely, though, wondering why you are so armed and\narmored.",
+      "description": "The citizen smiles at you.  He is having a great day, and he wishes the same\nfor you.  He looks at you strangely, though, wondering why you are so armed and\narmored.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A citizen is here, smiling at you.",
+      "long_descr": "A citizen is here, smiling at you.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": 500,
       "area": "New Ofcol",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The citizen smiles at you.  She is having a great day, and she wishes the same\nfor you.  She looks at you strangely, though, wondering why you are so armed\nand armored.",
+      "description": "The citizen smiles at you.  She is having a great day, and she wishes the same\nfor you.  She looks at you strangely, though, wondering why you are so armed\nand armored.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A citizen is here, smiling at you.",
+      "long_descr": "A citizen is here, smiling at you.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": 500,
       "area": "New Ofcol",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The little boy looks up at you and says, 'Hi.  Can I have a piece of candy?'\nHe then smiles and runs away, remembering his game.",
+      "description": "The little boy looks up at you and says, 'Hi.  Can I have a piece of candy?'\nHe then smiles and runs away, remembering his game.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A boy is here, playing tag and other kids' games.",
+      "long_descr": "A boy is here, playing tag and other kids' games.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": 500,
       "area": "New Ofcol",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The little girl looks up at you and says, 'Hi.  Can I have a pretty little\ncoin?'  She then smiles and runs away, remembering her game.",
+      "description": "The little girl looks up at you and says, 'Hi.  Can I have a pretty little\ncoin?'  She then smiles and runs away, remembering her game.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A girl is here, playing jump jacks and other kids' games.",
+      "long_descr": "A girl is here, playing jump jacks and other kids' games.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,10 +5574,10 @@
       "alignment": 500,
       "area": "New Ofcol",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The maid startles at your presence.  'You are ruining my floors!  Wait till\nMaster and Mistress come back.  You will get me in trouble!  Shoo!', she says.\nShe hits you with her broom.",
+      "description": "The maid startles at your presence.  'You are ruining my floors!  Wait till\nMaster and Mistress come back.  You will get me in trouble!  Shoo!', she says.\nShe hits you with her broom.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A maid is here, cleaning the house and preparing the next meal.",
+      "long_descr": "A maid is here, cleaning the house and preparing the next meal.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,10 +5838,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Nyles is a hefty guy, who looks like he's waiting for the next bar fight to\njoin in.  He keeps an eye on you and his glasses, making sure you don't steal\nany.",
+      "description": "Nyles is a hefty guy, who looks like he's waiting for the next bar fight to\njoin in.  He keeps an eye on you and his glasses, making sure you don't steal\nany.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Nyles the Bartender is here, ready to serve you up a good brew.",
+      "long_descr": "Nyles the Bartender is here, ready to serve you up a good brew.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -5923,7 +5923,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle nyles",
+      "name": "oldstyle Nyles",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589827,
+          "bits": 524291,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6102,10 +6102,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This guard is surely a trained and skilled fighter.  He is fully armed and\narmored, and he uses his equipment with a practiced precision.  Luckily for\nyou, this guard will only use his deadly skills for the good of the citizens of\nOfcol.",
+      "description": "This guard is surely a trained and skilled fighter.  He is fully armed and\narmored, and he uses his equipment with a practiced precision.  Luckily for \nyou, this guard will only use his deadly skills for the good of the citizens of\nOfcol.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 19,
-      "long_descr": "An Ofcol cityguard is posted here to guard the gate.",
+      "long_descr": "An Ofcol cityguard is posted here to guard the gate.\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -6349,7 +6349,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6366,10 +6366,10 @@
       "alignment": 800,
       "area": "New Ofcol",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6395,7 +6395,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "After years of traveling around the world, this bard has decided to stay in the\npeaceful city of Ofcol, and to sing of its unmatched glories.  He smiles at\nyou, hinting toward a tip from you in ever a subtle way.",
+      "description": "After years of traveling around the world, this bard has decided to stay in the\npeaceful city of Ofcol, and to sing of its unmatched glories.  He smiles at\nyou, hinting toward a tip from you in ever a subtle way.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "A bard is here, singing of the glories of Ofcol.",
+      "long_descr": "A bard is here, singing of the glories of Ofcol.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -6613,7 +6613,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6630,10 +6630,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6659,7 +6659,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The servant smiles good-naturedly at you, then goes on his duties.",
+      "description": "The servant smiles good-naturedly at you, then goes on his duties.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A servant is here, carrying the duties of the Keeper of the Golden Citadel.",
+      "long_descr": "A servant is here, carrying the duties of the Keeper of the Golden Citadel.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -6877,7 +6877,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6894,10 +6894,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6923,7 +6923,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This young man smiles at you, but is too busy to chat.",
+      "description": "This young man smiles at you, but is too busy to chat.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6958,7 +6958,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A squire is here, scurrying from duty to duty.",
+      "long_descr": "A squire is here, scurrying from duty to duty.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -7141,7 +7141,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7158,10 +7158,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7187,7 +7187,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The page smiles for you, asking if he can do you a favor too.",
+      "description": "The page smiles for you, asking if he can do you a favor too.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7222,7 +7222,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A page is here, sending a message to his knight.",
+      "long_descr": "A page is here, sending a message to his knight.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -7405,7 +7405,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7422,10 +7422,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7451,7 +7451,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Priestess of Ofcol is an old woman, perfectly at peace with herself and\nwith the world.  She devotes all her time to help teach you the ways of her\ngod, Bahamut.  The dragon symbol around her neck looks almost alive.",
+      "description": "The Priestess of Ofcol is an old woman, perfectly at peace with herself and \nwith the world.  She devotes all her time to help teach you the ways of her\ngod, Bahamut.  The dragon symbol around her neck looks almost alive.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7486,7 +7486,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The Priestess of Ofcol is here, blessing you\nwith her beatific smile.",
+      "long_descr": "The Priestess of Ofcol is here, blessing you \nwith her beatific smile.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -7669,7 +7669,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589889,
+          "bits": 524353,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7686,10 +7686,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7715,7 +7715,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He smiles at you, with the enthusiasm of a little kid.  \"What're you doing just\nSTANDING here, young man?  Go help that other squire there!\", he yells.  He\nturns to you and with a consipatory tone, whispers, \"Kids!\"",
+      "description": "He smiles at you, with the enthusiasm of a little kid.  \"What're you doing just\nSTANDING here, young man?  Go help that other squire there!\", he yells.  He\nturns to you and with a consipatory tone, whispers, \"Kids!\"\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7750,7 +7750,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "Jerrold, the chaplain of this Citadel, is here\ndirecting the activities of the people around here.",
+      "long_descr": "Jerrold, the chaplain of this Citadel, is here \ndirecting the activities of the people around here.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -7771,7 +7771,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle chaplain jerrold",
+      "name": "oldstyle chaplain Jerrold",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -7933,7 +7933,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7950,10 +7950,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7979,7 +7979,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This person looks almost like a dragon itself.  His golden scales gleam with\npower.  He smiles at you with a vicious grin.  You're happy that he doesn't\nlook upset at your presence.",
+      "description": "This person looks almost like a dragon itself.  His golden scales gleam with\npower.  He smiles at you with a vicious grin.  You're happy that he doesn't\nlook upset at your presence. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8014,7 +8014,7 @@
       "killed": 0,
       "leader": null,
       "level": 29,
-      "long_descr": "A knight wearing the scales of a dragon stands here.",
+      "long_descr": "A knight wearing the scales of a dragon stands here.\n",
       "mana": 100,
       "mana_dice": [
         14,
@@ -8197,7 +8197,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8214,10 +8214,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -14,
-        -14,
-        -14,
-        4
+        -140,
+        -140,
+        -140,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8243,7 +8243,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This dragon's head is taller than you.  He is annoyed at your disturbance, but\nrealizing that you're no danger to him, he ignores you.  He waves to one of\nhis attendants to escort you away.",
+      "description": "This dragon's head is taller than you.  He is annoyed at your disturbance, but\nrealizing that you're no danger to him, he ignores you.  He waves to one of\nhis attendants to escort you away.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8278,7 +8278,7 @@
       "killed": 0,
       "leader": null,
       "level": 42,
-      "long_descr": "An old dragon shimmering with the colors of this\ncavern peers at you sleepily.",
+      "long_descr": "An old dragon shimmering with the colors of this \ncavern peers at you sleepily.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -8461,7 +8461,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196611,
+          "bits": 131075,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8478,10 +8478,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -4,
-        -4,
-        -4,
-        3
+        -40,
+        -40,
+        -40,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8507,7 +8507,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This elder servant to the Gold Dragon is very loyal to him, willing to risk\nhis life for his liege.",
+      "description": "This elder servant to the Gold Dragon is very loyal to him, willing to risk\nhis life for his liege.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8542,7 +8542,7 @@
       "killed": 0,
       "leader": null,
       "level": 21,
-      "long_descr": "A person robed in gold is attending to the Keeper of the Citadel.",
+      "long_descr": "A person robed in gold is attending to the Keeper of the Citadel.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -8725,7 +8725,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8742,10 +8742,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -5,
-        -5,
-        -5,
-        7
+        -50,
+        -50,
+        -50,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8771,7 +8771,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This person looks like a dragon itself.  His golden scales gleam with power.\nHe smiles at you, showing very sharp teeth.",
+      "description": "This person looks like a dragon itself.  His golden scales gleam with power.\nHe smiles at you, showing very sharp teeth.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8806,7 +8806,7 @@
       "killed": 0,
       "leader": null,
       "level": 21,
-      "long_descr": "A person dressed in the scales of a gold dragon\nstands here, guarding the Golden Citadel.",
+      "long_descr": "A person dressed in the scales of a gold dragon \nstands here, guarding the Golden Citadel.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -8989,7 +8989,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589827,
+          "bits": 524291,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9006,10 +9006,10 @@
       "alignment": 1000,
       "area": "New Ofcol",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9035,7 +9035,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This guard is surely a trained and skilled fighter.  He is fully armed and\narmored, and he uses his equipment with a practiced precision.  Luckily for\nyou, this guard will only use his deadly skills for the good of the citizens of\nOfcol.",
+      "description": "This guard is surely a trained and skilled fighter.  He is fully armed and\narmored, and he uses his equipment with a practiced precision.  Luckily for \nyou, this guard will only use his deadly skills for the good of the citizens of\nOfcol.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9070,7 +9070,7 @@
       "killed": 0,
       "leader": null,
       "level": 19,
-      "long_descr": "An Ofcol cityguard is posted here to guard the gate.",
+      "long_descr": "An Ofcol cityguard is posted here to guard the gate.\n",
       "mana": 100,
       "mana_dice": [
         9,

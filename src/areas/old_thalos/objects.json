@@ -448,7 +448,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see the most beautiful fountain in the world.  The white marble glistens\nas sunlight hits its wet surfaces.  Fish swim around in the inner fountain, and\nan exterior fountain is reserved just for drinking.",
+            "description": "You see the most beautiful fountain in the world.  The white marble glistens\nas sunlight hits its wet surfaces.  Fish swim around in the inner fountain, and\nan exterior fountain is reserved just for drinking.\n",
             "keyword": "fountain"
           }
         }
@@ -534,7 +534,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The sea shell desk here is just gorgeous.  The creamy white of the table\nsurface makes you dream of being in a pool swimming among mermaids.",
+            "description": "The sea shell desk here is just gorgeous.  The creamy white of the table\nsurface makes you dream of being in a pool swimming among mermaids.\n",
             "keyword": "desk"
           }
         }
@@ -620,7 +620,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A cabinet made of oak and mahogany, this piece of woodmanship is just splendid\nto view.  The wood is varnished with a very strong stain that looks as if it\nwould last longer than the cabinet itself.",
+            "description": "A cabinet made of oak and mahogany, this piece of woodmanship is just splendid \nto view.  The wood is varnished with a very strong stain that looks as if it\nwould last longer than the cabinet itself.\n",
             "keyword": "cabinet"
           }
         }
@@ -782,7 +782,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 7,
             "location": 2,
             "modifier": -2,
             "type": -1,
@@ -879,7 +879,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 9,
             "location": 2,
             "modifier": -2,
             "type": -1,
@@ -1382,8 +1382,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 14,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -1394,8 +1394,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 14,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -1415,7 +1415,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a sword of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a sword of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "sword"
           }
         }
@@ -1498,8 +1498,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 15,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -1510,8 +1510,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 15,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -1531,7 +1531,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a mace of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a mace of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "mace"
           }
         }
@@ -1622,7 +1622,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a chest plate of great craftsmanship.  Stamped on the side is:\nMerc Industries",
+            "description": "You see a chest plate of great craftsmanship.  Stamped on the side is:\nMerc Industries\n",
             "keyword": "chest plate"
           }
         }
@@ -1712,7 +1712,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a shield of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a shield of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "shield"
           }
         }
@@ -1802,7 +1802,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a cloak of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a cloak of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "cloak"
           }
         }
@@ -1893,7 +1893,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a helm of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a helm of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "helm"
           }
         }
@@ -1983,7 +1983,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see plate leggings of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see plate leggings of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "plate leggings"
           }
         }
@@ -2073,7 +2073,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see plate boots of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see plate boots of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "plate boots"
           }
         }
@@ -2163,7 +2163,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see plate gloves of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see plate gloves of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "plate gloves"
           }
         }
@@ -2253,7 +2253,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see plate sleeves of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see plate sleeves of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "plate sleeves"
           }
         }
@@ -2343,7 +2343,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a cape of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a cape of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "cape"
           }
         }
@@ -2433,7 +2433,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a belt of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a belt of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "belt"
           }
         }
@@ -2523,7 +2523,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a metal bracer of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a metal bracer of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "metal bracer"
           }
         }
@@ -2606,9 +2606,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 17,
+            "modifier": -4,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2618,9 +2618,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -4,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2717,7 +2717,7 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 17,
+            "location": 20,
             "modifier": -2,
             "type": -1,
             "valid": true,
@@ -2729,7 +2729,7 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 20,
+            "location": 17,
             "modifier": -2,
             "type": -1,
             "valid": true,
@@ -2749,7 +2749,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is the official Merc war banner to see you through the darkest realm!",
+            "description": "This is the official Merc war banner to see you through the darkest realm!\n",
             "keyword": "banner"
           }
         }
@@ -2810,7 +2810,7 @@
       "value": [
         0,
         0,
-        0,
+        -1,
         0,
         0
       ],
@@ -2833,9 +2833,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 3,
+            "level": 34,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2845,9 +2845,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 34,
+            "location": 19,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1

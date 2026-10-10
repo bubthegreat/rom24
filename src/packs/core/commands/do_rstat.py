@@ -10,10 +10,6 @@ from rom24 import state_checks
 from rom24 import instance
 
 
-def _with_newline(text):
-    return text if text.endswith("\n") else text + "\n"
-
-
 def do_rstat(ctx):
     """Stock act_wiz.c do_rstat (1101-1200)."""
     ch = ctx.ch
@@ -43,11 +39,11 @@ def do_rstat(ctx):
             location.mana_rate,
         )
     )
-    # Stock area text ends in a newline; the JSON areas lost it (wave-4
-    # backlog item 8), so it is added back when missing, as act_info does.
+    # Stock prints the description as it is; area text ends in its own
+    # newline (db.c fread_string keeps it).
     ch.send(
         "Room flags: %d.\nDescription:\n%s"
-        % (location.room_flags, _with_newline(location.description))
+        % (location.room_flags, location.description)
     )
     if location.extra_descr:
         # Stock: a space between the keywords, none after the last.
@@ -77,7 +73,7 @@ def do_rstat(ctx):
                     -1 if pexit.key is None else pexit.key,
                     pexit.exit_info,
                     pexit.keyword,
-                    _with_newline(pexit.description) if pexit.description else "(none).\n",
+                    pexit.description if pexit.description else "(none).\n",
                 )
             )
     return

@@ -424,7 +424,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is quite heavy.  The blade is made of some metal that you can't even\nspell.  The edge of the blade looks as if it could cut through anything\nor anyone.",
+            "description": "It is quite heavy.  The blade is made of some metal that you can't even\nspell.  The edge of the blade looks as if it could cut through anything\nor anyone.\n",
             "keyword": "scimitar blade"
           }
         }
@@ -681,7 +681,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is where you put money and items to help Doz expand this shrine and\nconvert more people to the belief of Mota, lord of the gods.",
+            "description": "This is where you put money and items to help Doz expand this shrine and\nconvert more people to the belief of Mota, lord of the gods.\n",
             "keyword": "pit"
           }
         }
@@ -1334,7 +1334,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 3,
             "location": 18,
             "modifier": -1,
             "type": -1,
@@ -1430,7 +1430,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 6,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -1777,7 +1777,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 9,
             "location": 17,
             "modifier": -2,
             "type": -1,
@@ -1875,7 +1875,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 1,
             "location": 17,
             "modifier": 1,
             "type": -1,
@@ -2062,14 +2062,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They say, \"Use 'hold lantern' to activate.\"",
-            "keyword": "letters"
+            "description": "It is a large and robust but somewhat battered oil lantern made from brass,\nequipped with a handle to make it handy and a hood to protect its flame.\nSome letters have been scratched on its bottom.\n",
+            "keyword": "lantern"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large and robust but somewhat battered oil lantern made from brass,\nequipped with a handle to make it handy and a hood to protect its flame.\nSome letters have been scratched on its bottom.",
-            "keyword": "lantern"
+            "description": "They say, \"Use 'hold lantern' to activate.\"\n",
+            "keyword": "letters"
           }
         }
       ],
@@ -2320,7 +2320,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Use this scroll to remove magical curses.",
+            "description": "Use this scroll to remove magical curses.\n",
             "keyword": "scroll"
           }
         }
@@ -2411,7 +2411,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scroll has a magic formula drawn upon it:\n     ???\n    ?   ?\n       ?\n      ?\n      ?\n      *",
+            "description": "The scroll has a magic formula drawn upon it:\n     ???\n    ?   ?\n       ?\n      ?\n      ?\n      *\n",
             "keyword": "scroll identify"
           }
         }
@@ -2502,7 +2502,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The potion has a small label 'Detect The Invisible'.",
+            "description": "The potion has a small label 'Detect The Invisible'.\n",
             "keyword": "potion yellow"
           }
         }
@@ -2593,7 +2593,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scroll has written a formula of 'Word of Recall' upon it.",
+            "description": "The scroll has written a formula of 'Word of Recall' upon it.\n",
             "keyword": "scroll"
           }
         }
@@ -2676,9 +2676,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 8,
+            "location": 17,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2688,9 +2688,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -2,
+            "level": 8,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2709,7 +2709,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a silver ring set with a gleaming moonstone.",
+            "description": "It's a silver ring set with a gleaming moonstone.\n",
             "keyword": "ring"
           }
         }
@@ -2801,7 +2801,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has a little note that says 'point this end at target'.",
+            "description": "It has a little note that says 'point this end at target'.\n",
             "keyword": "wand"
           }
         }
@@ -3141,7 +3141,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The raft looks very primitive.",
+            "description": "The raft looks very primitive.\n",
             "keyword": "raft"
           }
         }
@@ -3229,7 +3229,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The canoe is fairly light.",
+            "description": "The canoe is fairly light.\n",
             "keyword": "canoe"
           }
         }
@@ -6242,7 +6242,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a small simple cup.",
+            "description": "It is a small simple cup.\n",
             "keyword": "cup"
           }
         }
@@ -6330,7 +6330,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a small simple cup.",
+            "description": "It is a small simple cup.\n",
             "keyword": "cup"
           }
         }
@@ -6418,7 +6418,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large simple cup.",
+            "description": "It is a large simple cup.\n",
             "keyword": "cup"
           }
         }
@@ -7338,7 +7338,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The iron key is not special.",
+            "description": "The iron key is not special.\n",
             "keyword": "key iron"
           }
         }
@@ -7426,7 +7426,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The key is a fairly large rusty key.  You notice some fresh dirt on it.",
+            "description": "The key is a fairly large rusty key.  You notice some fresh dirt on it.\n",
             "keyword": "key rusty"
           }
         }
@@ -7514,7 +7514,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The wooden key is not special.",
+            "description": "The wooden key is not special.\n",
             "keyword": "key wooden"
           }
         }
@@ -7602,7 +7602,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The brass key is small and looks like it fits a very complicated lock.",
+            "description": "The brass key is small and looks like it fits a very complicated lock.\n",
             "keyword": "key brass"
           }
         }
@@ -7690,7 +7690,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is the ceremonial sword of the Mayor of Midgaard.\nA\n13 20\nA\n12 20",
+            "description": "This is the ceremonial sword of the Mayor of Midgaard.\nA\n13 20\nA\n12 20\n",
             "keyword": "sword long"
           }
         }
@@ -7865,14 +7865,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You notice a keyhole in the drawer.",
-            "keyword": "drawer"
+            "description": "The desk looks very sparse, there is a drawer on the left side.\n",
+            "keyword": "desk"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The desk looks very sparse, there is a drawer on the left side.",
-            "keyword": "desk"
+            "description": "You notice a keyhole in the drawer.\n",
+            "keyword": "drawer"
           }
         }
       ],
@@ -7957,7 +7957,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The safe is very heavy.",
+            "description": "The safe is very heavy.\n",
             "keyword": "safe"
           }
         }
@@ -8043,7 +8043,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Looks like at least a thousand coins.",
+            "description": "Looks like at least a thousand coins.\n",
             "keyword": "silver"
           }
         }
@@ -8131,7 +8131,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is probably the biggest key you have seen in your life. It is made from\npolished gold and has various patterns on it along with the Midgaard Coat of\nArms.",
+            "description": "It is probably the biggest key you have seen in your life. It is made from\npolished gold and has various patterns on it along with the Midgaard Coat of\nArms.\n",
             "keyword": "city key"
           }
         }
@@ -8219,7 +8219,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a quite heavy but very comfortable bench.  It is placed with its front\ntowards the river so you can sit and watch the river and the houses on the\nother side.",
+            "description": "It is a quite heavy but very comfortable bench.  It is placed with its front\ntowards the river so you can sit and watch the river and the houses on the\nother side.\n",
             "keyword": "bench"
           }
         }
@@ -8305,7 +8305,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is very nice.  Made from fine white marble.",
+            "description": "It is very nice.  Made from fine white marble.\n",
             "keyword": "fountain"
           }
         }
@@ -8472,7 +8472,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A key of this size must fit a very strong lock.",
+            "description": "A key of this size must fit a very strong lock.\n",
             "keyword": "key steel"
           }
         }
@@ -8641,7 +8641,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The letter is written in a bold and feminine Carolinian hand.\n\n    To whom it may concern,\n\n        Merc Industries has installed a new no-rent save and quit\n        system.  Apparently one can now save and quit at any time\n        from anywhere inside a town or out.  My services here are\n        no longer required.\n\n    Diana the Receptionist",
+            "description": "The letter is written in a bold and feminine Carolinian hand.\n\n    To whom it may concern,\n\n        Merc Industries has installed a new no-rent save and quit\n        system.  Apparently one can now save and quit at any time\n        from anywhere inside a town or out.  My services here are\n        no longer required.\n\n    Diana the Receptionist\n",
             "keyword": "letter resignation"
           }
         }
@@ -8727,7 +8727,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The letter is written in a reserved and dignified Spencer hand.\n\n    To whom it may concern,\n\n        Merc Industries has charmed your money.  Apparently one's\n        gold will remain close, even beyond death. We are closing\n        down our offices and ATM machines.  Our services here are\n        no longer required.\n\n    Midgaard City Bank",
+            "description": "The letter is written in a reserved and dignified Spencer hand.\n\n    To whom it may concern,\n\n        Merc Industries has charmed your money.  Apparently one's\n        gold will remain close, even beyond death. We are closing\n        down our offices and ATM machines.  Our services here are\n        no longer required.\n\n    Midgaard City Bank\n",
             "keyword": "notice liquidation bank"
           }
         }
@@ -8813,7 +8813,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a nice flavorful blend, just right for late-night mudding sessions.",
+            "description": "It's a nice flavorful blend, just right for late-night mudding sessions.\n",
             "keyword": "coffee"
           }
         }
@@ -8901,7 +8901,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This looks like just the thing for a cold!",
+            "description": "This looks like just the thing for a cold!\n",
             "keyword": "soup"
           }
         }
@@ -8989,7 +8989,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is Kate's special stew, guaranteed to keep hunger pangs away for many\nhours.  Care for a bite?",
+            "description": "This is Kate's special stew, guaranteed to keep hunger pangs away for many\nhours.  Care for a bite?\n",
             "keyword": "stew bowl"
           }
         }
@@ -9077,7 +9077,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A nice, soft biscuit with just enough butter.  Better buy two.",
+            "description": "A nice, soft biscuit with just enough butter.  Better buy two.\n",
             "keyword": "biscuit"
           }
         }
@@ -9165,7 +9165,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a fine beer for serious drinkers, complete with the famous horse head\nlogo.  Worth every penny.",
+            "description": "It's a fine beer for serious drinkers, complete with the famous horse head\nlogo.  Worth every penny.\n",
             "keyword": "beer bottle"
           }
         }
@@ -9336,7 +9336,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n                        * * * MIDGAARD * * *\n                         = = ========== = =\n\n                                     Rainbow Bridge (Asgard and Valhalla)\n                                    /\n          North            Temple Altar   Mud School <--- ** NEWBIES **\n            |   /Up        (Healer, Pit)      |           ** GO HERE **\n            | /                  |       /Entrance to\n     West---+---East             |     /  Mud School\n          / |                 Temple of       |\n    Down/   |                   Mota        Arena\n          South               (Recall)\n                                 |\n                                 |   /In the Air   /Defunct Reception\n                  Cleric         | /             /\n       Northern   Guild----Temple Square---Grunting---Bar    Northern\n       Midgaard              (Fountain)    Boar Inn          Midgaard\n     (Clan Road) Magic           |                          (Clan Road)\n           |     Shop   Bakery   |    Grocer    Weaponsmith     |\n           |       |      |      |       |           |          |\nTo    <---West---Main-Street---Market----Main-Street-+--------East--->Cross\nShire,    Gate     |      |    Square    |           |        Gate    Roads\nForest of  |     Mage  Armoury   |     Jeweler    Warrior       |\nHaon-Dor   |     Guild           |                 Guild     Wall Road\n          Wall                   |                              |\n          Road  Leather  Map     |    Grebe's  Pet   Apothecary |\n           |     Shop    Shop    |    Tavern   Shop  (Potions)  |\n           |      |       |    Common   |       |       |       |\n          Wall---Poor-Alley----Square---Dark-Alley------+----Wall Road\n          Road    |       |      |      |       |       |       |\n           |   Temple   Grubby   |   Thieves  Levee   Warehouse |\n           |  Of Stupid  Inn     |    Guild   (Boats) (Sailor)  |\n           |                    Dump            |               |\n          Wall  Mob      Sewers/ |              |             Wall\n          Road--Factory          |              |             Road\n           |                   South         Midgaard           |         To the\n         Bridge                Bridge         River---------> Bridge <--> Sands\n           |                     |                              |           of\n        Southern              Southern                       Southern     Sorrow\n        Midgaard              Midgaard                       Midgaard",
+            "description": ".\n                        * * * MIDGAARD * * *\n                         = = ========== = =\n \n                                     Rainbow Bridge (Asgard and Valhalla)\n                                    /\n          North            Temple Altar   Mud School <--- ** NEWBIES **\n            |   /Up        (Healer, Pit)      |           ** GO HERE **\n            | /                  |       /Entrance to\n     West---+---East             |     /  Mud School\n          / |                 Temple of       |\n    Down/   |                   Mota        Arena\n          South               (Recall)\n                                 |\n                                 |   /In the Air   /Defunct Reception\n                  Cleric         | /             /\n       Northern   Guild----Temple Square---Grunting---Bar    Northern\n       Midgaard              (Fountain)    Boar Inn          Midgaard\n     (Clan Road) Magic           |                          (Clan Road)\n           |     Shop   Bakery   |    Grocer    Weaponsmith     |\n           |       |      |      |       |           |          |\nTo    <---West---Main-Street---Market----Main-Street-+--------East--->Cross\nShire,    Gate     |      |    Square    |           |        Gate    Roads\nForest of  |     Mage  Armoury   |     Jeweler    Warrior       |\nHaon-Dor   |     Guild           |                 Guild     Wall Road\n          Wall                   |                              |\n          Road  Leather  Map     |    Grebe's  Pet   Apothecary |\n           |     Shop    Shop    |    Tavern   Shop  (Potions)  |\n           |      |       |    Common   |       |       |       |\n          Wall---Poor-Alley----Square---Dark-Alley------+----Wall Road\n          Road    |       |      |      |       |       |       |\n           |   Temple   Grubby   |   Thieves  Levee   Warehouse |\n           |  Of Stupid  Inn     |    Guild   (Boats) (Sailor)  |\n           |                    Dump            |               |\n          Wall  Mob      Sewers/ |              |             Wall\n          Road--Factory          |              |             Road\n           |                   South         Midgaard           |         To the\n         Bridge                Bridge         River---------> Bridge <--> Sands\n           |                     |                              |           of\n        Southern              Southern                       Southern     Sorrow\n        Midgaard              Midgaard                       Midgaard\n",
             "keyword": "map midgaard"
           }
         }
@@ -9424,7 +9424,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n                         * * * Northern Thera  * * *\n                          = = ================== = =\n\n                                                   Moria\n                             Olympus          New    |    Dwarven--Mines\nMage            Elven Valley    |     Ofcol--Ofcol   +----Kingdom\nTower                       \\   |       |            |       |    \\Catacombs\n  |    Dragon Tower          Plains-----+            |   Day-Care\n  |   /                         |       |            |             Void---Old\nShadow                      Northern  Stones of      |   Nirvana\\    |   Thalos\nGrove---Galaxy              Midgaard   G'harne       |            \\Holy\n  |                             |                    |     Smurf   Grove\n   \\  Arachnos    Shire  Asgard | In the Air         |    Village    |\n     \\   |          |         \\ | /                  |       |       |    Check\n      Forest Of-----+-------Midgaard---------------Cross---Eastern Road---Point\n      Haon Dor              / | | | \\              Roads             |\n     /     |     Mob Factory  | | |  Machine            \\        Gnome Village\n  Old    Troll               /  | |  Dreams               \\\n Marsh    Den           Sewer   |  \\            Ruins of---Dwarf---Frigid Waste\n                                |    \\Midgaard   Thalos    Forest         |\n       Redferne's---Chain---Southern    River                |  \\      Keep of\n       Residence            Midgaard         \\       Wyvern--+  Drow   Mahn-tor\n           |                  / | \\          Sands of Tower  |  City\n         Clouds      Gang Land  | Graveyard  Sorrow          |\n        (Harpies)               |      \\           \\       Elemental\n                            Miden'nir   Church   Mega-City  Canyon\n                            (Goblins)  Catacombs    One\n\nThis map shows just about all the major areas on ROM.  This map is NOT drawn\nto scale, some of the directions were changed to make everything fit.  This\nmap shows the GENERAL location of an area with respect to the other areas.\nType \"areas\" for a complete list with suggested levels and the authors.",
+            "description": ".\n                         * * * Northern Thera  * * *\n                          = = ================== = =\n \n                                                   Moria\n                             Olympus          New    |    Dwarven--Mines\nMage            Elven Valley    |     Ofcol--Ofcol   +----Kingdom\nTower                       \\   |       |            |       |    \\Catacombs\n  |    Dragon Tower          Plains-----+            |   Day-Care\n  |   /                         |       |            |             Void---Old\nShadow                      Northern  Stones of      |   Nirvana\\    |   Thalos\nGrove---Galaxy              Midgaard   G'harne       |            \\Holy\n  |                             |                    |     Smurf   Grove\n   \\  Arachnos    Shire  Asgard | In the Air         |    Village    |\n     \\   |          |         \\ | /                  |       |       |    Check\n      Forest Of-----+-------Midgaard---------------Cross---Eastern Road---Point\n      Haon Dor              / | | | \\              Roads             |\n     /     |     Mob Factory  | | |  Machine            \\        Gnome Village\n  Old    Troll               /  | |  Dreams               \\\n Marsh    Den           Sewer   |  \\            Ruins of---Dwarf---Frigid Waste\n                                |    \\Midgaard   Thalos    Forest         |\n       Redferne's---Chain---Southern    River                |  \\      Keep of\n       Residence            Midgaard         \\       Wyvern--+  Drow   Mahn-tor\n           |                  / | \\          Sands of Tower  |  City\n         Clouds      Gang Land  | Graveyard  Sorrow          |\n        (Harpies)               |      \\           \\       Elemental\n                            Miden'nir   Church   Mega-City  Canyon\n                            (Goblins)  Catacombs    One\n \nThis map shows just about all the major areas on ROM.  This map is NOT drawn\nto scale, some of the directions were changed to make everything fit.  This\nmap shows the GENERAL location of an area with respect to the other areas.\nType \"areas\" for a complete list with suggested levels and the authors.\n",
             "keyword": "map thera"
           }
         }
@@ -9512,7 +9512,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n                         * * * SOUTHERN MIDGAARD * * *\n                          = = =================== = =\n\n West                          South             Kate's                   East\nBridge                         Bridge            Diner                   Bridge\n  |                              |                 |                       |\nNorthwest                        |              Austral                Northeast\nConcourse---Promenade--------Promenade----------Square-----------------Concourse\n    |           |                |                 |                       |\n    |           |                |                 |          Fountain     |\n    |           |                |              Emerald           |        |\nConcourse     Park              Park-----Park     Ave----Penny--Penny--Concourse\n    |         Road            Entrance   Cafe      |     Lane   Lane       |\n    |           |                |              Emerald                    |\n    |           |                |                Ave                      |\n    |           |                |                 |                       |\n    |  Guard  Park     Park     The      Park   Emerald   Town             |\n    |   HQ----Road---Entrance---Park---Entrance---Ave-----Hall             |\n    |           |                                  |                       |\n    |         Park              Emerald---------Emerald--------------Gang  |\n    |         Road                Ave             Ave                |  |  |\n    |           |                  |                                 |  |  |\n    |         Park----------------Road----------Park            Elm--Land  |\n    |         Road             /Crossing        Road           Street      |\n    |                     Chain    |              |              |         |\nConcourse                /         |            Park----Elm-----Elm----Concourse\n    |       (Redferne's, Harpies)  |            Road   Street  Street      |\n    |                              |              |              |         |\n    |                Emerald--Emerald            Park        Graveyard     |\n    |                  Ave      Ave             Road    (Church Catacombs) |\n    |                   |                         |                        |\n    |                Emerald                    Park                       |\n    |                  Ave                      Road                       |\n    |                   |                         |                        |\nConcourse-----------Concourse------Inside-----Concourse----------------Concourse\n                                 South Gate\n                                     |\n                                 Miden'Nir\n                                 (Goblins)",
+            "description": ".\n                         * * * SOUTHERN MIDGAARD * * *\n                          = = =================== = =\n \n West                          South             Kate's                   East\nBridge                         Bridge            Diner                   Bridge\n  |                              |                 |                       |\nNorthwest                        |              Austral                Northeast\nConcourse---Promenade--------Promenade----------Square-----------------Concourse\n    |           |                |                 |                       |\n    |           |                |                 |          Fountain     |\n    |           |                |              Emerald           |        |\nConcourse     Park              Park-----Park     Ave----Penny--Penny--Concourse\n    |         Road            Entrance   Cafe      |     Lane   Lane       |\n    |           |                |              Emerald                    |\n    |           |                |                Ave                      |\n    |           |                |                 |                       |\n    |  Guard  Park     Park     The      Park   Emerald   Town             |\n    |   HQ----Road---Entrance---Park---Entrance---Ave-----Hall             |\n    |           |                                  |                       |\n    |         Park              Emerald---------Emerald--------------Gang  |\n    |         Road                Ave             Ave                |  |  |\n    |           |                  |                                 |  |  |\n    |         Park----------------Road----------Park            Elm--Land  |\n    |         Road             /Crossing        Road           Street      |\n    |                     Chain    |              |              |         |\nConcourse                /         |            Park----Elm-----Elm----Concourse\n    |       (Redferne's, Harpies)  |            Road   Street  Street      |\n    |                              |              |              |         |\n    |                Emerald--Emerald            Park        Graveyard     |\n    |                  Ave      Ave             Road    (Church Catacombs) |\n    |                   |                         |                        |\n    |                Emerald                    Park                       |\n    |                  Ave                      Road                       |\n    |                   |                         |                        |\nConcourse-----------Concourse------Inside-----Concourse----------------Concourse\n                                 South Gate\n                                     |\n                                 Miden'Nir\n                                 (Goblins)\n\n",
             "keyword": "map southern midgaard"
           }
         }
@@ -9600,7 +9600,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n                         * * * The Dwarven Kingdom * * *\n                          = = ===================== = =\n\n                    Dwarven\n                    Hospital\n                       |                                              *Path to\n         North of---Path by---Path by---Barracks     Guard--Door to----Castle\n          Shops     Hospital  Barracks  Entrance     House  Kingdom  Strangelove\nGranite     |                              |                   |\nHead's---Path North                      First               Narrow\nBakery    of Shop                       Barracks              Path\n            |                              |                   |\n         Hide and    Turn               Back of     Bend in--Narrow\n        Tooth Shop--in Road             Barracks     Path     Path\n                       |                    \\         |\n                    Path to               Dwarven   Narrow\n                    Village              Catacombs   Path\n                       |                              |\n             Store  *Inside    Entrance     Top of   Dark   *Mine\n             Room---Entrance--To Mountain--Mountain--Path--Entrance\n                \\                             |                 \\\n               Wine                        Middle of          Dwarven\n              Cellar                       Mountain            Mines\n                  \\                            |\n                Dwarven                    Base of\n               Catacombs    Moria          Mountain           North\n                              |               |           Up\\   |\n                              |            Path to            \\ |\n                            Plains--Hills--Dwarven      West----+----East\n                              |            Kingdom              | \\\n                              |               |                 |   \\Down\n              Midgaard <----Cross          Dwarven            South\n                            Roads          Drop-off\n                                          (Day-Care)\n\n*key required",
+            "description": ".\n                         * * * The Dwarven Kingdom * * *\n                          = = ===================== = =\n \n                    Dwarven\n                    Hospital\n                       |                                              *Path to\n         North of---Path by---Path by---Barracks     Guard--Door to----Castle\n          Shops     Hospital  Barracks  Entrance     House  Kingdom  Strangelove\nGranite     |                              |                   |\nHead's---Path North                      First               Narrow\nBakery    of Shop                       Barracks              Path\n            |                              |                   |\n         Hide and    Turn               Back of     Bend in--Narrow\n        Tooth Shop--in Road             Barracks     Path     Path\n                       |                    \\         |\n                    Path to               Dwarven   Narrow\n                    Village              Catacombs   Path\n                       |                              |\n             Store  *Inside    Entrance     Top of   Dark   *Mine\n             Room---Entrance--To Mountain--Mountain--Path--Entrance\n                \\                             |                 \\\n               Wine                        Middle of          Dwarven\n              Cellar                       Mountain            Mines\n                  \\                            |\n                Dwarven                    Base of\n               Catacombs    Moria          Mountain           North\n                              |               |           Up\\   |\n                              |            Path to            \\ |\n                            Plains--Hills--Dwarven      West----+----East\n                              |            Kingdom              | \\\n                              |               |                 |   \\Down\n              Midgaard <----Cross          Dwarven            South\n                            Roads          Drop-off\n                                          (Day-Care)\n \n*key required\n",
             "keyword": "map dwarven kingdom dwarf"
           }
         }
@@ -9688,7 +9688,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "* * * MORIA - Map 1 * * *                                           To Mahn-Tor\n = = =============== = =                                                 |\nTalk about a mess!                                                   Foothills\n                                                                         |\nThis is as far as our courageous, noble, brave           Light Cave    Valley\nand apparently quite deceased cartographers                   |           |\ncould get.  Perhaps more maps could be found             Smelly Tunnel  Cave\nin the depths of Moria itself.                                |           |\n                                                  Cave---Many Tunnels---Tunnel\n                                                    |         |           |\n         West End--Large Cave--East End           Cave      Tunnel      *Hole\n            |          |                            |         |        (Map 2)\n            |        Tunnel---------Tunnel--------Tunnel----Tunnel\n            |                                       |\n *Hole----Damp----Damp  Tunnel--Tunnel--Tunnel    Tunnel\n(Map 3)  Tunnel  Tunnel   |               |         |\n                   |      |            (*Map 3)  The Cave\n                   |      |                         |\n                   |    Tunnel--Light--Maze      End of\n                   |            Cave    |        The Path\n                   |                  Light         |\n                   |                  Cave      The Hills--> Dwarven Kingdom\n                   |                    |           |\n                 Tunnel----Tunnel-----Light     The Plains\n                                      Cave          |\n                                                 The Lane\n                                                    |\n                                      Midgaard <--Cross--> Eastern Road\n                                                  Roads\n                                                    |\n                                               Dwarf Forest",
+            "description": "* * * MORIA - Map 1 * * *                                           To Mahn-Tor\n = = =============== = =                                                 |\nTalk about a mess!                                                   Foothills\n                                                                         |\nThis is as far as our courageous, noble, brave           Light Cave    Valley\nand apparently quite deceased cartographers                   |           |\ncould get.  Perhaps more maps could be found             Smelly Tunnel  Cave\nin the depths of Moria itself.                                |           |\n                                                  Cave---Many Tunnels---Tunnel\n                                                    |         |           |\n         West End--Large Cave--East End           Cave      Tunnel      *Hole\n            |          |                            |         |        (Map 2)\n            |        Tunnel---------Tunnel--------Tunnel----Tunnel\n            |                                       |\n *Hole----Damp----Damp  Tunnel--Tunnel--Tunnel    Tunnel\n(Map 3)  Tunnel  Tunnel   |               |         |\n                   |      |            (*Map 3)  The Cave\n                   |      |                         |\n                   |    Tunnel--Light--Maze      End of\n                   |            Cave    |        The Path\n                   |                  Light         |\n                   |                  Cave      The Hills--> Dwarven Kingdom\n                   |                    |           |\n                 Tunnel----Tunnel-----Light     The Plains\n                                      Cave          |\n                                                 The Lane\n                                                    |\n                                      Midgaard <--Cross--> Eastern Road\n                                                  Roads\n                                                    |\n                                               Dwarf Forest\n",
             "keyword": "map moria first"
           }
         }
@@ -9776,7 +9776,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n           * * * **************** New Thalos ***************** * * *\n                   \"Not Thalos or Old Thalos but New Thalos\"\n            = = =============================================== = =\n\n                                   Plains\n                                     |\nNorthwest--West Casbah-------------North-----------------Casbah--------Northeast\n  Tower     |                       Gate                    |            Tower\n          Alley                      |                      |              |\n            |    Guard            Sultan's                  |  Library----Kali\n          Alley  House              Walk                    |             Row\n                   |                 |      Dancing         |              |\n     Sultan's----Grand----Palace--Sultan's--Daemon          |   Dance-----Kali\n      Palace    Entrance   Gate     Walk      Inn           |   Hall      Row\n                   |                 |                      |\n                 Guard               |         Bowyer--Guildsman's--Mason's\n                 House               |         Guild       Row      Guild\n High                                |                      |\nPriest                               |         Weaver--Guildsman's--Craftsman\nChamber  Altar                    Sultan's     Guild       Row        Guild\n  |        |                        Walk                    |\nInside--Inside--Donation             |         Tanner--Guildsman's--Museum\nTemple  Temple    Room               |         Guild       Row      of the\n  |        |                         |                      |       Greater\nCleric     |                         |                 Guildsman's---Gods\nGuild     /                          |                     Row\n        /                            |                      |\n     Temple             Ahkeem's  Sultan's  Vera's     Guildsman's         Mage\n     Gates                Stuff     Walk   Veggies         Row             Tower\n       |     Alley--Alley    |       |       |              |                |\n     Temple    |           Market--Market--Market           | Witch's  Magic |\n     Square  Alley   Bank--Square  Square  Square--Butchery |  Brew    Shop  |\n       |       |             |       |       |              |    |      |    |\nWest--West---West---West---Market--Center--Market---East--East--East--East--East\nGate  Main   Main   Main   Square  Square  Square   Main  Main  Main  Main  Gate\n  |    |       |             |       |       |              |    |\n  |  Repair  Alley  Store--Market--Market--Market--Abdul's  | Mercenary--Thieves\n  |   Shop     |           Square  Square  Sqaure   Armor   |   Guild     Guild\n  |          Alley--Alley    |       |       |             Alley\nWarrior's                  Bread   Medina  Igor's  Leather  |           Smuggler\n  Guild                    Stand     |    Weapons   Shop---Alley--Alley---Inn\n                                   Medina                        /\n      Warehouse    Shipwright        |     Forge  Stables      /    Cass's  Dump\n       |     |          |          Common    |       |        |       |      |\n       +-----West Ishtar Drive-----Square----+---East Ishtar Drive----+------+\n                        |            |\n                    Boat Ramp        |\n                        |          South\n===================Ishtar River====Bridge======================> To Dragon Sea\n                                     |\n                                   South\n                                   Gate",
+            "description": ".\n           * * * **************** New Thalos ***************** * * *\n                   \"Not Thalos or Old Thalos but New Thalos\"\n            = = =============================================== = =\n\n                                   Plains\n                                     |\nNorthwest--West Casbah-------------North-----------------Casbah--------Northeast\n  Tower     |                       Gate                    |            Tower\n          Alley                      |                      |              |\n            |    Guard            Sultan's                  |  Library----Kali\n          Alley  House              Walk                    |             Row\n                   |                 |      Dancing         |              |\n     Sultan's----Grand----Palace--Sultan's--Daemon          |   Dance-----Kali\n      Palace    Entrance   Gate     Walk      Inn           |   Hall      Row\n                   |                 |                      |\n                 Guard               |         Bowyer--Guildsman's--Mason's\n                 House               |         Guild       Row      Guild\n High                                |                      |\nPriest                               |         Weaver--Guildsman's--Craftsman\nChamber  Altar                    Sultan's     Guild       Row        Guild\n  |        |                        Walk                    |\nInside--Inside--Donation             |         Tanner--Guildsman's--Museum\nTemple  Temple    Room               |         Guild       Row      of the\n  |        |                         |                      |       Greater\nCleric     |                         |                 Guildsman's---Gods\nGuild     /                          |                     Row\n        /                            |                      |\n     Temple             Ahkeem's  Sultan's  Vera's     Guildsman's         Mage\n     Gates                Stuff     Walk   Veggies         Row             Tower\n       |     Alley--Alley    |       |       |              |                |\n     Temple    |           Market--Market--Market           | Witch's  Magic |\n     Square  Alley   Bank--Square  Square  Square--Butchery |  Brew    Shop  |\n       |       |             |       |       |              |    |      |    |\nWest--West---West---West---Market--Center--Market---East--East--East--East--East\nGate  Main   Main   Main   Square  Square  Square   Main  Main  Main  Main  Gate\n  |    |       |             |       |       |              |    |\n  |  Repair  Alley  Store--Market--Market--Market--Abdul's  | Mercenary--Thieves\n  |   Shop     |           Square  Square  Sqaure   Armor   |   Guild     Guild\n  |          Alley--Alley    |       |       |             Alley\nWarrior's                  Bread   Medina  Igor's  Leather  |           Smuggler\n  Guild                    Stand     |    Weapons   Shop---Alley--Alley---Inn\n                                   Medina                        /\n      Warehouse    Shipwright        |     Forge  Stables      /    Cass's  Dump\n       |     |          |          Common    |       |        |       |      |\n       +-----West Ishtar Drive-----Square----+---East Ishtar Drive----+------+\n                        |            |\n                    Boat Ramp        |\n                        |          South\n===================Ishtar River====Bridge======================> To Dragon Sea\n                                     |\n                                   South\n                                   Gate\n",
             "keyword": "map new thalos"
           }
         }
@@ -9826,7 +9826,7 @@
         }
       },
       "reset_num": 0,
-      "short_descr": "a map of New Thalos",
+      "short_descr": "a map of New Thalos ",
       "size": 0,
       "timer": 0,
       "valid": false,
@@ -9864,7 +9864,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n                               *****OLYMPUS*****\n                               =================\n\n                                   Bedroom\n                                      |\n                                   Northern\n                                     Hall\n                        Western       |         Eastern\n              Bedroom----Hall----Second Floor----Hall----Bedroom\n                                /     |\n                         Stairway  Southern\n                             |       Hall                    North\n                        Throne Room   |                        |  /Up\n                             |      Bedroom                    |/\n                             |                          West---+---East\n                  Kitchen    |     Stable                     /|\n                     |       |       |                  Down/  |\n        Guest     Western  Castle  Eastern   Guest           South\n       Quarters----Wing----Entry----Wing----Quarters\n                     |       |       |\n                  Storage   Z|    Storage\n                   Room     e|S    Room   Smithy\n                            u|t             |\n                            s+--Ares Street-+--Weapon\n                    Mystery  |              |   Shop\n                    Shop-----+           Armoury\n                             |\n                   Residence-+-Residence\n                             |\n                     Bakery--+\n                             |\n                       **Entrance**\n                            /\n                      Mountain",
+            "description": ".\n                               *****OLYMPUS*****\n                               =================\n \n                                   Bedroom\n                                      |\n                                   Northern\n                                     Hall\n                        Western       |         Eastern\n              Bedroom----Hall----Second Floor----Hall----Bedroom\n                                /     |\n                         Stairway  Southern\n                             |       Hall                    North\n                        Throne Room   |                        |  /Up\n                             |      Bedroom                    |/\n                             |                          West---+---East\n                  Kitchen    |     Stable                     /|\n                     |       |       |                  Down/  |\n        Guest     Western  Castle  Eastern   Guest           South\n       Quarters----Wing----Entry----Wing----Quarters\n                     |       |       |\n                  Storage   Z|    Storage\n                   Room     e|S    Room   Smithy\n                            u|t             |\n                            s+--Ares Street-+--Weapon\n                    Mystery  |              |   Shop\n                    Shop-----+           Armoury\n                             |\n                   Residence-+-Residence\n                             |\n                     Bakery--+\n                             |\n                       **Entrance**\n                            /\n                      Mountain\n",
             "keyword": "map olympus"
           }
         }
@@ -10193,7 +10193,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scroll has a magic formula drawn upon it:\n     ???\n    ?   ?\n       ?\n      ?\n      ?\n      *",
+            "description": "The scroll has a magic formula drawn upon it:\n     ???\n    ?   ?\n       ?\n      ?\n      ?\n      *\n",
             "keyword": "scroll identify"
           }
         }
@@ -10284,7 +10284,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The potion has a small label 'Detect The Invisible'.",
+            "description": "The potion has a small label 'Detect The Invisible'.\n",
             "keyword": "potion yellow"
           }
         }
@@ -10375,7 +10375,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scroll has written a formula of 'Word of Recall' upon it.",
+            "description": "The scroll has written a formula of 'Word of Recall' upon it.\n",
             "keyword": "scroll"
           }
         }
@@ -11556,8 +11556,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 29,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -11568,8 +11568,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 29,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -11589,7 +11589,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks exceptionally sharp and well-balanced. Maybe you should keep it.",
+            "description": "It looks exceptionally sharp and well-balanced. Maybe you should keep it.\n",
             "keyword": "long sword"
           }
         }
@@ -11671,8 +11671,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 16,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -11683,8 +11683,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 16,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -11704,7 +11704,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a sword of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a sword of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "sword"
           }
         }
@@ -11787,8 +11787,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 8,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -11799,8 +11799,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 8,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -11820,7 +11820,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a dagger of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a dagger of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "dagger"
           }
         }
@@ -11903,9 +11903,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 7,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -11915,9 +11915,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 7,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -11936,7 +11936,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a mace of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a mace of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "mace"
           }
         }
@@ -12027,7 +12027,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a vest of great craftsmanship.  Stamped on the side is:\nMerc Industries",
+            "description": "You see a vest of great craftsmanship.  Stamped on the side is:\nMerc Industries\n",
             "keyword": "vest"
           }
         }
@@ -12117,7 +12117,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a shield of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a shield of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "shield"
           }
         }
@@ -12207,7 +12207,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a cloak of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a cloak of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "cloak"
           }
         }
@@ -12298,7 +12298,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a helmet of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a helmet of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "helmet"
           }
         }
@@ -12388,7 +12388,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see leggings of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see leggings of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "leggings"
           }
         }
@@ -12478,7 +12478,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see boots of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see boots of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "boots"
           }
         }
@@ -12568,7 +12568,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see gloves of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see gloves of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "gloves"
           }
         }
@@ -12658,7 +12658,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see sleeves of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see sleeves of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "sleeves"
           }
         }
@@ -12748,7 +12748,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a cape of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a cape of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "cape"
           }
         }
@@ -12838,7 +12838,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a bronze belt of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a bronze belt of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "belt standard merc"
           }
         }
@@ -12928,7 +12928,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a bracer of great craftsmanship.  Imprinted on the side is:\nMerc Industries",
+            "description": "You see a bracer of great craftsmanship.  Imprinted on the side is:\nMerc Industries\n",
             "keyword": "bracer"
           }
         }
@@ -13011,9 +13011,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 17,
+            "modifier": -4,
             "type": -1,
             "valid": true,
             "where": 1
@@ -13023,9 +13023,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -4,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -13121,9 +13121,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -2,
+            "level": 8,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -13133,9 +13133,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 8,
+            "location": 17,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -13154,7 +13154,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is the official Merc war banner to see you through the darkest realm!",
+            "description": "This is the official Merc war banner to see you through the darkest realm!\n",
             "keyword": "banner"
           }
         }
@@ -13259,7 +13259,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A slender gold band set with a marquise-cut four carat blue-white solitaire.\nInscribed on the inside of the band is: 'Your loving husband, House'.",
+            "description": "A slender gold band set with a marquise-cut four carat blue-white solitaire.\nInscribed on the inside of the band is: 'Your loving husband, House'.\n",
             "keyword": "ring diamond wedding"
           }
         }
@@ -13364,7 +13364,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A wide, plain circle of gold inscribed: 'Your loving wife, Vanya'.",
+            "description": "A wide, plain circle of gold inscribed: 'Your loving wife, Vanya'.\n",
             "keyword": "band gold wedding"
           }
         }

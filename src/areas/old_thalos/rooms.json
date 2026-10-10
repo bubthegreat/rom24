@@ -8,12 +8,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the archway of a gigantic stone archway. The two\nsteel gates look indestructible, yet they are elaborate in engravings.  You can\nhear laughter and good cheer from the other side of these gates.  Obviously,\nthe city is teeming with activity!  There is a small gold plaque on mounted\non the archway.",
+      "description": "You stand in the archway of a gigantic stone archway. The two\nsteel gates look indestructible, yet they are elaborate in engravings.  You can\nhear laughter and good cheer from the other side of these gates.  Obviously, \nthe city is teeming with activity!  There is a small gold plaque on mounted\non the archway.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You are saddened at the thought of leaving this beautiful place.",
+            "description": "You are saddened at the thought of leaving this beautiful place.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -32,7 +32,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see happiness everywhere. Houses cover your vision. You see strange cute\nbeasts walking hand in hand with people.",
+            "description": "You see happiness everywhere. Houses cover your vision. You see strange cute\nbeasts walking hand in hand with people.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -54,7 +54,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This zone has been heavily modified by Kahn and Hatchet of MERC Industries\nand integrated by Kahn of MERC Industries.\ncopyright 1993",
+            "description": "This zone has been heavily modified by Kahn and Hatchet of MERC Industries\nand integrated by Kahn of MERC Industries.\ncopyright 1993\n",
             "keyword": "plaque sign"
           }
         }
@@ -95,11 +95,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a magnificent street, immaculate all over. The streets are filled\nwith people rushing from building to building and a balmy zephyr blows by\nyou.  The whole city is teeming with activity.  A cobbled alley leads north\nand south.  Children run pass you as they play tag.",
+      "description": "This is a magnificent street, immaculate all over. The streets are filled\nwith people rushing from building to building and a balmy zephyr blows by\nyou.  The whole city is teeming with activity.  A cobbled alley leads north\nand south.  Children run pass you as they play tag.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "It's a cobbled alley.",
+            "description": "It's a cobbled alley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -117,7 +117,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The entrance to the city lies this way.",
+            "description": "The entrance to the city lies this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -135,7 +135,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "It's a cobbled alley.",
+            "description": "It's a cobbled alley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -153,7 +153,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Main Street lies this way.",
+            "description": "Main Street lies this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -209,11 +209,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a magnificent street, immaculate all over.  The streets are filled\nwith people rushing from building to building and a balmy zephyr blows by you.\nThe whole city is teeming with activity.  On one side is a beautiful house\nwhile on the other is the entrance to a large mansion.  Sounds of people hard\nat work echo within the mansion.  Near the center of town you see a large\ndomed building, magnificent and immense.",
+      "description": "This is a magnificent street, immaculate all over.  The streets are filled\nwith people rushing from building to building and a balmy zephyr blows by you.\nThe whole city is teeming with activity.  On one side is a beautiful house \nwhile on the other is the entrance to a large mansion.  Sounds of people hard\nat work echo within the mansion.  Near the center of town you see a large \ndomed building, magnificent and immense.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A store lies this way.",
+            "description": "A store lies this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -231,7 +231,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Main Street continues back east.",
+            "description": "Main Street continues back east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -249,7 +249,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The main building in the city, the City Hall is there.",
+            "description": "The main building in the city, the City Hall is there.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -267,7 +267,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A lush, green garden path lies this way.",
+            "description": "A lush, green garden path lies this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -323,11 +323,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A circular path surrounds a magnificent domed temple in the center\nof the city. Flowers grow on the sides of the path and the lush trees are\nladen with fruit.  Vines and ivy snake up the sides of the temple, making this\ntemple truly a blend of nature and man's work of art.",
+      "description": "A circular path surrounds a magnificent domed temple in the center\nof the city. Flowers grow on the sides of the path and the lush trees are \nladen with fruit.  Vines and ivy snake up the sides of the temple, making this\ntemple truly a blend of nature and man's work of art.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The garden path continues around the building.",
+            "description": "The garden path continues around the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -345,7 +345,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "This is the main street leading to the city's entrance.",
+            "description": "This is the main street leading to the city's entrance.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -363,7 +363,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The garden path continues around the building.",
+            "description": "The garden path continues around the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -381,7 +381,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can hear music coming from within the temple.",
+            "description": "You can hear music coming from within the temple.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -437,11 +437,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A circular path surrounds a magnificent domed temple in the center\nof the city. Flowers grow on the sides of the path and the lush trees are\nladen with fruit.  Vines and ivy snake up the sides of the temple, making this\ntemple truly a blend of nature and man's work of art.",
+      "description": "A circular path surrounds a magnificent domed temple in the center\nof the city. Flowers grow on the sides of the path and the lush trees are\nladen with fruit.  Vines and ivy snake up the sides of the temple, making this\ntemple truly a blend of nature and man's work of art.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A side street leads off to the northern half of the city.",
+            "description": "A side street leads off to the northern half of the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -460,7 +460,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The garden path continues around the building.",
+            "description": "The garden path continues around the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -478,7 +478,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The garden path continues around the building.",
+            "description": "The garden path continues around the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -534,12 +534,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A circular path surrounds a magnificent domed temple in the center\nof the city. Flowers grow on the sides of the path and the lush trees are\nladen with fruit.  Vines and ivy snake up the sides of the temple, making this\ntemple truly a blend of nature and man's work of art.",
+      "description": "A circular path surrounds a magnificent domed temple in the center\nof the city. Flowers grow on the sides of the path and the lush trees are\nladen with fruit.  Vines and ivy snake up the sides of the temple, making this\ntemple truly a blend of nature and man's work of art.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The garden path continues around the building.",
+            "description": "The garden path continues around the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -557,7 +557,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can hear music coming from within the temple.",
+            "description": "You can hear music coming from within the temple.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -614,11 +614,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A circular path surrounds a magnificent domed temple in the center\nof the city. Flowers grow on the sides of the path and the lush trees are\nladen with fruit.  Vines and ivy snake up the sides of the temple, making this\ntemple truly a blend of nature and man's work of art.",
+      "description": "A circular path surrounds a magnificent domed temple in the center\nof the city. Flowers grow on the sides of the path and the lush trees are\nladen with fruit.  Vines and ivy snake up the sides of the temple, making this\ntemple truly a blend of nature and man's work of art.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The garden path continues around the building.",
+            "description": "The garden path continues around the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -637,7 +637,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street leads to the southern half of the city.",
+            "description": "A small side street leads to the southern half of the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -694,11 +694,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the middle of a large square lined on each side with\nbaskets, carts, and stands of all shapes and sizes.  The little shops are\nfilled with goods sold to the demanding public.",
+      "description": "You stand in the middle of a large square lined on each side with\nbaskets, carts, and stands of all shapes and sizes.  The little shops are \nfilled with goods sold to the demanding public.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small table is here, laden with fine jewelery and gems sold by the jeweler.",
+            "description": "A small table is here, laden with fine jewelery and gems sold by the jeweler.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -717,7 +717,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Fruits and vegetables are piled on boxes waiting to be sold and eaten.",
+            "description": "Fruits and vegetables are piled on boxes waiting to be sold and eaten.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -735,7 +735,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The market place continues.",
+            "description": "The market place continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -791,11 +791,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the middle of a large square lined on each side with\nbaskets, carts, and stands of all shapes and sizes.  The little shops are\nfilled with goods sold to the demanding public.",
+      "description": "You stand in the middle of a large square lined on each side with\nbaskets, carts, and stands of all shapes and sizes.  The little shops are\nfilled with goods sold to the demanding public.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Beautiful carpets and enormous bales of silk are being stared with awe by\nthe citizens.",
+            "description": "Beautiful carpets and enormous bales of silk are being stared with awe by\nthe citizens.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -813,7 +813,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The center of the market lies this way.",
+            "description": "The center of the market lies this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -831,7 +831,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": ">From the great smell, the meat and poultry stand must be south!",
+            "description": ">From the great smell, the meat and poultry stand must be south!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -888,7 +888,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small side street leads east and west into back alleys while\nto the south you see a beautifully designed temple. Shrieks of little\nchildren playing games in the distance catch your attention.",
+      "description": "This small side street leads east and west into back alleys while\nto the south you see a beautifully designed temple. Shrieks of little\nchildren playing games in the distance catch your attention.\n",
       "exit": [
         null,
         {
@@ -985,7 +985,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the common section of the city. More buildings made of\nclay and stone be dazzles you. Most of these homes are designed so\nbeautifully you just cant keep your eyes off them.  The street\ncontinues north and south and buildings line the street.",
+      "description": "You are in the common section of the city. More buildings made of\nclay and stone be dazzles you. Most of these homes are designed so\nbeautifully you just cant keep your eyes off them.  The street\ncontinues north and south and buildings line the street.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1007,7 +1007,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small doorway leads into a little humble dwelling.",
+            "description": "A small doorway leads into a little humble dwelling.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1043,7 +1043,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small clay dwelling sits here.",
+            "description": "A small clay dwelling sits here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1099,7 +1099,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small side street leads away from the garden path to the south.\nAround you stand large numbers of commoners' houses.  Many citizens\npass by you with a friendly hello.  You almost feel like home here.",
+      "description": "This small side street leads away from the garden path to the south.\nAround you stand large numbers of commoners' houses.  Many citizens\npass by you with a friendly hello.  You almost feel like home here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1121,7 +1121,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An unusually tall dwelling stands looming over you.",
+            "description": "An unusually tall dwelling stands looming over you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1139,7 +1139,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A garden path circles around the temple.",
+            "description": "A garden path circles around the temple.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1157,7 +1157,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Here lies a small stone house with a thatched roof.",
+            "description": "Here lies a small stone house with a thatched roof.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1213,11 +1213,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small side street leads south away from the temple into the\nbusiness section of town. To the east is the famous City Hall of Thalos.\nWell disciplined guards stand at attention, watching over the city hall, but\nyou don't see any source of threats in THIS city.  North is a garden path,\nwest is a smithy, and this side street continues south.",
+      "description": "This small side street leads south away from the temple into the\nbusiness section of town. To the east is the famous City Hall of Thalos.  \nWell disciplined guards stand at attention, watching over the city hall, but\nyou don't see any source of threats in THIS city.  North is a garden path,\nwest is a smithy, and this side street continues south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small garden path encircles the temple.",
+            "description": "A small garden path encircles the temple.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1235,7 +1235,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see what is most definitely city hall.  This building is the most\nelaborate of all the building here in Thalos.",
+            "description": "You see what is most definitely city hall.  This building is the most\nelaborate of all the building here in Thalos.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1271,7 +1271,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Inside the building you see long pieces of metal, an oven, and some\nanvils.  Obviously a smithy.",
+            "description": "Inside the building you see long pieces of metal, an oven, and some\nanvils.  Obviously a smithy.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1327,7 +1327,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small side street is lined with great beautifully designed\nbuildings. To the north is the magnificent temple while to the\neast lies the entrance to a small friendly tavern. The street continues\nnorth and south.",
+      "description": "This small side street is lined with great beautifully designed\nbuildings. To the north is the magnificent temple while to the\neast lies the entrance to a small friendly tavern. The street continues\nnorth and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1349,7 +1349,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "From the looks of it, this is a very impressive two story abode.\nThe entire first floor is covered with a huge marble bar with merry men\ntelling tall tales and drinking their fill.",
+            "description": "From the looks of it, this is a very impressive two story abode.\nThe entire first floor is covered with a huge marble bar with merry men\ntelling tall tales and drinking their fill.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1385,7 +1385,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "This seems to be the only guild house in the entire city. You feel uneasy\nabout this building.  For some reason it seems not to belong.",
+            "description": "This seems to be the only guild house in the entire city. You feel uneasy\nabout this building.  For some reason it seems not to belong.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1441,7 +1441,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a long street leading to the center of the city.\nA long alley runs east and west.",
+      "description": "You are at the end of a long street leading to the center of the city.\nA long alley runs east and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1555,7 +1555,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the base of a tall ivy covered watchtower built to\nprotect the city from invaders.  You get the feeling of safety here in\nThalos.",
+      "description": "You stand at the base of a tall ivy covered watchtower built to\nprotect the city from invaders.  You get the feeling of safety here in\nThalos.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1652,11 +1652,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This alley leads to the rear of meat stand. The aroma of fresh and\nchar-broiled meat catches your sense of smell.  You wipe the drool\noff your chin the instant you know it is there.",
+      "description": "This alley leads to the rear of meat stand. The aroma of fresh and\nchar-broiled meat catches your sense of smell.  You wipe the drool\noff your chin the instant you know it is there.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the back-side of the market place meat stand.",
+            "description": "You see the back-side of the market place meat stand.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1675,7 +1675,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A tall watchtower stands a silent vigil over the city.",
+            "description": "A tall watchtower stands a silent vigil over the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1732,11 +1732,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A large stand has been set up here with metal hooks and wooden racks\nin the background.  Hanging on the hooks are huge slabs of meat\nand other game.  This stand is packed with produce, and a sudden burst\nof laughter catches you by surprise as little children play around\nyour ankles.",
+      "description": "A large stand has been set up here with metal hooks and wooden racks\nin the background.  Hanging on the hooks are huge slabs of meat\nand other game.  This stand is packed with produce, and a sudden burst\nof laughter catches you by surprise as little children play around\nyour ankles.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The market place lies this way.",
+            "description": "The market place lies this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1754,7 +1754,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "This is a cart full of fresh vegetables and fruits.  You are almost\ntempted to take some.",
+            "description": "This is a cart full of fresh vegetables and fruits.  You are almost\ntempted to take some.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1829,12 +1829,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow alley leads east to a wider street and west to one of\nthe city watchtowers.",
+      "description": "A narrow alley leads east to a wider street and west to one of\nthe city watchtowers.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street welcomes you.",
+            "description": "A small side street welcomes you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1853,7 +1853,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A tall watchtower stands a silent vigil over the city.",
+            "description": "A tall watchtower stands a silent vigil over the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1909,12 +1909,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in this city's ONLY guild house.  Tables and chairs\nare set about for the occupants' comfort.  Weapons are stacked neatly on the\nweapons rack.  Each weapon looks polished, sharpened, and oiled.\nDraped along the back wall is the proud banner of Thalos in all its glory.",
+      "description": "You are standing in this city's ONLY guild house.  Tables and chairs\nare set about for the occupants' comfort.  Weapons are stacked neatly on the\nweapons rack.  Each weapon looks polished, sharpened, and oiled.\nDraped along the back wall is the proud banner of Thalos in all its glory.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street runs past the building.",
+            "description": "A small side street runs past the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1972,11 +1972,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A large cart sits here carrying fresh fruit and vegetables.\nHungry children swarm all about the tasty treats the merchants are\ngiving out for free.",
+      "description": "A large cart sits here carrying fresh fruit and vegetables.\nHungry children swarm all about the tasty treats the merchants are\ngiving out for free.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The market place is jammed packed with people scurrying about.",
+            "description": "The market place is jammed packed with people scurrying about.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1996,7 +1996,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A strong aromatic smell emanates from the meat stand next to you.",
+            "description": "A strong aromatic smell emanates from the meat stand next to you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2052,12 +2052,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "In here you find tools and anvils used to make various weapons\nand items. The walls are fully stocked with pieces of armor and weaponry.",
+      "description": "In here you find tools and anvils used to make various weapons\nand items. The walls are fully stocked with pieces of armor and weaponry.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street runs past the building.",
+            "description": "A small side street runs past the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2115,7 +2115,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Beautiful tapestries and rugs hang all over the walls.  Fancy\nrobes and various articles of clothing hang about for sale. You stare with\nawe at how much work must have been put into these cloths.",
+      "description": "Beautiful tapestries and rugs hang all over the walls.  Fancy\nrobes and various articles of clothing hang about for sale. You stare with\nawe at how much work must have been put into these cloths.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2137,7 +2137,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A fine jewelry stand lies majestically next to you.",
+            "description": "A fine jewelry stand lies majestically next to you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2155,7 +2155,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The market place is swarming with people scurrying about.",
+            "description": "The market place is swarming with people scurrying about.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2212,11 +2212,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow alley leads north to one of the city watchtowers while\nto the south there lies a market stand full of expensive clothes and rugs.",
+      "description": "A narrow alley leads north to one of the city watchtowers while\nto the south there lies a market stand full of expensive clothes and rugs.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A tall watchtower stands a silent vigil over the city.",
+            "description": "A tall watchtower stands a silent vigil over the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2292,7 +2292,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand under one of the city watchtowers built to protect\nthe city from invaders.  You know that you are safe from any danger.",
+      "description": "You stand under one of the city watchtowers built to protect\nthe city from invaders.  You know that you are safe from any danger.\n",
       "exit": [
         null,
         {
@@ -2334,7 +2334,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Above you stands a tall watchtower.",
+            "description": "Above you stands a tall watchtower.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2389,13 +2389,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A table stands covered with fine jewelery and gems.  The jeweler\nstands proudly over his collection as he polishes and cleans each one.",
+      "description": "A table stands covered with fine jewelery and gems.  The jeweler\nstands proudly over his collection as he polishes and cleans each one.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The market place is packed with people scurrying about doing their\nbusiness.",
+            "description": "The market place is packed with people scurrying about doing their\nbusiness.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2413,7 +2413,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Next to you is a stand full of fine clothes and expensive rugs.",
+            "description": "Next to you is a stand full of fine clothes and expensive rugs.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2469,12 +2469,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a very plain house with a few chairs and a bed.\nA warmed and lit fireplace suggests that the dwelling is currently\noccupied.  You should leave before the owner finds you here.",
+      "description": "This is a very plain house with a few chairs and a bed.\nA warmed and lit fireplace suggests that the dwelling is currently\noccupied.  You should leave before the owner finds you here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Outside is a small side street.",
+            "description": "Outside is a small side street.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2532,12 +2532,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small house is the dwelling of a humble citizen of Thalos.\nA few rafters stand with thatched straw blowing with the wind gusts\nblowing through the city.",
+      "description": "This small house is the dwelling of a humble citizen of Thalos.\nA few rafters stand with thatched straw blowing with the wind gusts\nblowing through the city.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street runs past the house.",
+            "description": "A small side street runs past the house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2595,7 +2595,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow alley leads east to one of the city watchtowers and west to\na small side street.",
+      "description": "A narrow alley leads east to one of the city watchtowers and west to\na small side street.\n",
       "exit": [
         null,
         {
@@ -2675,11 +2675,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "From the outside this place looks like an ordinary building,\nbut inside these cramped quarters you discover a shop filled with\narmor, weapons, and various other goods. A small sign posted on the wall\nflutters in the wind.",
+      "description": "From the outside this place looks like an ordinary building,\nbut inside these cramped quarters you discover a shop filled with\narmor, weapons, and various other goods. A small sign posted on the wall\nflutters in the wind.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street runs past the shop.",
+            "description": "A small side street runs past the shop.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2738,14 +2738,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A glorious place, this tavern is second home for many citizens of\nThalos.  Tables and chairs are set in rows, bottles and glasses filled, and\na small performance stage teaming with dazzling entertainment. Musical\ninstruments and personal belongings lie in piles belonging to each member\nof this room.",
+      "description": "A glorious place, this tavern is second home for many citizens of\nThalos.  Tables and chairs are set in rows, bottles and glasses filled, and\na small performance stage teaming with dazzling entertainment. Musical\ninstruments and personal belongings lie in piles belonging to each member\nof this room.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street runs past the tavern.",
+            "description": "A small side street runs past the tavern.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2801,11 +2801,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a large room attached to this end of the hallway which\nleads back north to the reception area. Pedestals and columns stand\nfaithfully.  Valuable items hang from the walls each to be admired\nby onlookers.  Chairs lie around, and a large curved desk. To the east\nis a vine-covered archway leading out into a private courtyard.",
+      "description": "You stand in a large room attached to this end of the hallway which\nleads back north to the reception area. Pedestals and columns stand\nfaithfully.  Valuable items hang from the walls each to be admired\nby onlookers.  Chairs lie around, and a large curved desk. To the east\nis a vine-covered archway leading out into a private courtyard.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The long hallway leads back to the main reception area of the city hall.",
+            "description": "The long hallway leads back to the main reception area of the city hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2881,11 +2881,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the main reception area of Thalos' city hall. The walls have\nbeen painted in pure white and thick lush carpet line the floor wall to wall.\nA side door on the west wall allows you to go out to one of the city's side\nstreets.  Hallways lead south and east.",
+      "description": "This is the main reception area of Thalos' city hall. The walls have\nbeen painted in pure white and thick lush carpet line the floor wall to wall.\nA side door on the west wall allows you to go out to one of the city's side \nstreets.  Hallways lead south and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Main street runs past the city hall.",
+            "description": "Main street runs past the city hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2903,7 +2903,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A hallway leads to the east wing of the city hall.",
+            "description": "A hallway leads to the east wing of the city hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2921,7 +2921,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A hallway leads to the south wing of the city hall.",
+            "description": "A hallway leads to the south wing of the city hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2995,7 +2995,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here lies fancy office, possibly the mayor's. A few green plants\nand pieces of furniture make this place breathtaking.  There is a large\nglass cabinet along the wall. A long hallway leads west back to the\nreception area and an ivy-covered archway leads south into a private\ncourtyard.",
+      "description": "Here lies fancy office, possibly the mayor's. A few green plants\nand pieces of furniture make this place breathtaking.  There is a large\nglass cabinet along the wall. A long hallway leads west back to the\nreception area and an ivy-covered archway leads south into a private\ncourtyard.\n",
       "exit": [
         null,
         null,
@@ -3075,7 +3075,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stare in awe as the beauty of this place takes you by\nsurprise.  Exotic flowers and trees are planted in neat rows and lawn\nbenches line the walk ways.  A large marble fountain in the center of the\ncourtyard stands. Above stands one of the four watchtowers. Archways\nnorth and west lead back into the city hall.",
+      "description": "You stare in awe as the beauty of this place takes you by\nsurprise.  Exotic flowers and trees are planted in neat rows and lawn\nbenches line the walk ways.  A large marble fountain in the center of the\ncourtyard stands. Above stands one of the four watchtowers. Archways\nnorth and west lead back into the city hall.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3155,12 +3155,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the barracks for Thalos' cityguards.  Guards populate this\nshack ready, willing, and able to ward off any trouble.  This small\nshack stands guarding both to the entrance to the city and to the city hall.",
+      "description": "This is the barracks for Thalos' cityguards.  Guards populate this\nshack ready, willing, and able to ward off any trouble.  This small\nshack stands guarding both to the entrance to the city and to the city hall.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The alley runs by this building.",
+            "description": "The alley runs by this building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3218,13 +3218,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This house houses the Defender of Thalos.  He represents all that\nis good and right in this city.  As the most skilled fighting machine,\nhe is the commander of the guard.",
+      "description": "This house houses the Defender of Thalos.  He represents all that\nis good and right in this city.  As the most skilled fighting machine,\nhe is the commander of the guard.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Main street runs past this dwelling.",
+            "description": "Main street runs past this dwelling.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3281,12 +3281,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This seems to be the tallest structure in the city.  Rows and rows of books\nline the 20 foot tall bookcases, and a quiet serenity can be felt by all here.",
+      "description": "This seems to be the tallest structure in the city.  Rows and rows of books\nline the 20 foot tall bookcases, and a quiet serenity can be felt by all here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Another room in the library is here.",
+            "description": "Another room in the library is here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3305,7 +3305,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street winds past this building.",
+            "description": "A small side street winds past this building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3323,7 +3323,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a second floor to the library.",
+            "description": "You see a second floor to the library.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3378,14 +3378,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There are more shelves and tables here.  Vials of strange potions line a\nsection of the wall, and books and other items of power line another.  The exit\nis to the west.",
+      "description": "There are more shelves and tables here.  Vials of strange potions line a\nsection of the wall, and books and other items of power line another.  The exit\nis to the west.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The main room of the library is there.",
+            "description": "The main room of the library is there.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3441,11 +3441,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow back alley goes south to main street and north towards\na watchtower.  People quietly pass you by.",
+      "description": "A narrow back alley goes south to main street and north towards\na watchtower.  People quietly pass you by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a mighty watchtower north.",
+            "description": "You see a mighty watchtower north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3464,7 +3464,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Main street runs past here.",
+            "description": "Main street runs past here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3521,11 +3521,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow back alley leads north to one of the city watchtowers\nand south towards main street.  The shade cast by the watchtower is very\nrefreshing.",
+      "description": "A narrow back alley leads north to one of the city watchtowers\nand south towards main street.  The shade cast by the watchtower is very\nrefreshing.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A tall watchtower stands a silent vigil over the city.",
+            "description": "A tall watchtower stands a silent vigil over the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3544,7 +3544,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The cobbled alley continues on.",
+            "description": "The cobbled alley continues on.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3601,7 +3601,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand under a tall watchtower. Narrow back alleys lead west and\nsouth and a sturdy ladder leads up into the tower.",
+      "description": "You stand under a tall watchtower. Narrow back alleys lead west and\nsouth and a sturdy ladder leads up into the tower.\n",
       "exit": [
         null,
         null,
@@ -3643,7 +3643,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see up the powerful watchtower.",
+            "description": "You see up the powerful watchtower.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3698,11 +3698,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the bath house for the commoners of the city. Hot steamy water\nwells up from a hole in the floor. Obviously there is a hot spring located\nunder the city (making the decision to put a city here seem much more\nreasonable). To the west is another room.",
+      "description": "This is the bath house for the commoners of the city. Hot steamy water \nwells up from a hole in the floor. Obviously there is a hot spring located \nunder the city (making the decision to put a city here seem much more \nreasonable). To the west is another room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A cobbled alley is there.",
+            "description": "A cobbled alley is there.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3722,7 +3722,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Another resting room is here.",
+            "description": "Another resting room is here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3778,12 +3778,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow back alley leads west to a small side street and east to one\nof the city watchtowers. Great amounts of steam issue forth from the\nbuilding to the south.  It looks very inviting.",
+      "description": "A narrow back alley leads west to a small side street and east to one\nof the city watchtowers. Great amounts of steam issue forth from the\nbuilding to the south.  It looks very inviting.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A watchtower stands a silent vigil over the city.",
+            "description": "A watchtower stands a silent vigil over the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3801,7 +3801,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You hear laughter and splashing.",
+            "description": "You hear laughter and splashing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3819,7 +3819,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A side street greets you.",
+            "description": "A side street greets you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3875,7 +3875,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a resting room.  Soft mats line the floor, and you see many\npeople just relaxing on them.  The comfort of this place is so inviting, you\nwant to join them.  Great amounts of steam issue forth from the hole in the\neast wall.",
+      "description": "You are in a resting room.  Soft mats line the floor, and you see many\npeople just relaxing on them.  The comfort of this place is so inviting, you \nwant to join them.  Great amounts of steam issue forth from the hole in the \neast wall.\n",
       "exit": [
         null,
         {
@@ -3899,7 +3899,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street runs past the building.",
+            "description": "A small side street runs past the building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3955,7 +3955,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see more books here.  Through windows, you have a glorious view of\na nearby bay.  Birds fly by your window.",
+      "description": "You see more books here.  Through windows, you have a glorious view of\na nearby bay.  Birds fly by your window.\n",
       "exit": [
         null,
         null,
@@ -4018,7 +4018,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand atop one of the city watchtowers. The view is magnificent\nfrom here and you can see all the way to the western mountains.  You are\nconfident nothing can touch this tower.",
+      "description": "You stand atop one of the city watchtowers. The view is magnificent\nfrom here and you can see all the way to the western mountains.  You are \nconfident nothing can touch this tower.\n",
       "exit": [
         null,
         null,
@@ -4027,7 +4027,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The city lies below.",
+            "description": "The city lies below.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4081,7 +4081,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand atop one of the city watchtowers. The view is magnificent\nfrom here and you can see all the way to the western mountains. To the\nsouth bay stretches to the horizon.  You are confident nothing can touch this\ntower.",
+      "description": "You stand atop one of the city watchtowers. The view is magnificent\nfrom here and you can see all the way to the western mountains. To the\nsouth bay stretches to the horizon.  You are confident nothing can touch this\ntower.\n",
       "exit": [
         null,
         null,
@@ -4090,7 +4090,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The city lies below.",
+            "description": "The city lies below.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4144,7 +4144,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand atop one of the city watchtowers. The view is magnificent\nfrom here.  Green fields stretch to the horizon.  You are confident nothing\ncan touch this tower.",
+      "description": "You stand atop one of the city watchtowers. The view is magnificent\nfrom here.  Green fields stretch to the horizon.  You are confident nothing\ncan touch this tower.\n",
       "exit": [
         null,
         null,
@@ -4153,7 +4153,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The city lies below.",
+            "description": "The city lies below.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4207,11 +4207,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand within one of the most holy places in the realm. This stunning\ndomed temple houses the city's worshipers en masse. Long benches line the\naisles and the altar glistens with the gold and platinum inlay.The walls and\nroof are all made of ceramic, making this place reflect the sun well.\n    The greenery around the temple itself makes this place a great blend of\nnature and man's works of art.",
+      "description": "You stand within one of the most holy places in the realm. This stunning \ndomed temple houses the city's worshipers en masse. Long benches line the \naisles and the altar glistens with the gold and platinum inlay.The walls and \nroof are all made of ceramic, making this place reflect the sun well.  \n    The greenery around the temple itself makes this place a great blend of\nnature and man's works of art.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A side street leads to the northern half of the city.",
+            "description": "A side street leads to the northern half of the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4229,7 +4229,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Main street leads out to the main gate of the city.",
+            "description": "Main street leads out to the main gate of the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4287,12 +4287,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow alley leads east to a wider street and west to one of\nthe city watchtowers.  Little kids play tag around you.",
+      "description": "A narrow alley leads east to a wider street and west to one of\nthe city watchtowers.  Little kids play tag around you.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A tall watchtower stands a silent vigil over the city.",
+            "description": "A tall watchtower stands a silent vigil over the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4311,7 +4311,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small side street greets you.",
+            "description": "A small side street greets you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4367,7 +4367,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the base of a tall watchtower built to protect the city\nfrom invaders.  From the looks of things, its doing a great job.",
+      "description": "You stand at the base of a tall watchtower built to protect the city\nfrom invaders.  From the looks of things, its doing a great job.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4464,11 +4464,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow alley leads south to one of the city watchtowers.",
+      "description": "A narrow alley leads south to one of the city watchtowers.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The alley continues to the north.",
+            "description": "The alley continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4487,7 +4487,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A tall watchtower stands a silent vigil over the city.",
+            "description": "A tall watchtower stands a silent vigil over the city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4544,7 +4544,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand atop one of the city watchtowers. The view is magnificent\nfrom here and you can see all the way to the western mountains. To the\nsouth the you see the bay.  You're confident nothing can touch this tower.",
+      "description": "You stand atop one of the city watchtowers. The view is magnificent\nfrom here and you can see all the way to the western mountains. To the\nsouth the you see the bay.  You're confident nothing can touch this tower.\n",
       "exit": [
         null,
         null,
@@ -4553,7 +4553,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The city lies below.",
+            "description": "The city lies below.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4607,11 +4607,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A narrow alley leads north to the main street, and south toward a tall\nwatchtower.  A building is to the west.",
+      "description": "A narrow alley leads north to the main street, and south toward a tall\nwatchtower.  A building is to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see main street.",
+            "description": "You see main street.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4648,7 +4648,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a little building.",
+            "description": "You see a little building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4704,12 +4704,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The trail ends here, with tall, leafy, green trees all around you.\nTo the west, you can see a huge beautiful and radiant city.  Something\nabout it gives you a relaxed feeling.  To the east is your way back home.",
+      "description": "The trail ends here, with tall, leafy, green trees all around you.\nTo the west, you can see a huge beautiful and radiant city.  Something\nabout it gives you a relaxed feeling.  To the east is your way back home.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail.",
+            "description": "You see the trail.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4728,7 +4728,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Thalos!",
+            "description": "You see Thalos!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4784,12 +4784,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A side trail here leads from the dwarf forest.  It is definitely milder\nhere.  The trail continues to the east from here.",
+      "description": "A side trail here leads from the dwarf forest.  It is definitely milder\nhere.  The trail continues to the east from here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the bend ahead of you.",
+            "description": "You see the bend ahead of you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4808,7 +4808,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continue on.",
+            "description": "You see the trail continue on.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4864,11 +4864,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see tall, healthy green trees here.  The trail bends north to\nwest from here.",
+      "description": "You see tall, healthy green trees here.  The trail bends north to\nwest from here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail bend north.",
+            "description": "You see the trail bend north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4888,7 +4888,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail bend west.",
+            "description": "You see the trail bend west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4944,11 +4944,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see more big green trees here.  It looks almost as if this place was\nblessed by a god to be green and mild.  The trail leads north and south.",
+      "description": "You see more big green trees here.  It looks almost as if this place was\nblessed by a god to be green and mild.  The trail leads north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continue north.",
+            "description": "You see the trail continue north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4967,7 +4967,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continue south.",
+            "description": "You see the trail continue south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5024,11 +5024,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see more big green trees here.  It looks almost as if this place was\nblessed by a god to be green and mild.  The trail leads north and south.",
+      "description": "You see more big green trees here.  It looks almost as if this place was\nblessed by a god to be green and mild.  The trail leads north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continue north.",
+            "description": "You see the trail continue north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5047,7 +5047,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continue south.",
+            "description": "You see the trail continue south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5104,11 +5104,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see many big green trees here.  You see many leaves on these huge\ntrees.  Grass layer the ground with 2 inches of padding.",
+      "description": "You see many big green trees here.  You see many leaves on these huge\ntrees.  Grass layer the ground with 2 inches of padding.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continue north.",
+            "description": "You see the trail continue north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5127,7 +5127,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continue south.",
+            "description": "You see the trail continue south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5184,7 +5184,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The roads cross here.  Midgaard is to the west.  To the east, you see the\nstately oaks and poplars of the holy grove.  A wide path leads south through\nthe dwarven forest.  To the north is a very desolate trail.",
+      "description": "The roads cross here.  Midgaard is to the west.  To the east, you see the\nstately oaks and poplars of the holy grove.  A wide path leads south through\nthe dwarven forest.  To the north is a very desolate trail.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5298,7 +5298,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are strolling along a pleasant, shady lane. The road is lined on both\nsides by tall, stately trees which lend the scene with a sense of quiet\nserenity. You can follow the road north or south.",
+      "description": "You are strolling along a pleasant, shady lane. The road is lined on both\nsides by tall, stately trees which lend the scene with a sense of quiet\nserenity. You can follow the road north or south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5378,7 +5378,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on the outskirts of a construction site - Midgaard; the capital\nof this land. The road leads east into the peace and quiet - and dangers -\nof the forest; and to the west it becomes the main street of the town;\nsurrounded by building foundations of unfinished shops, houses, and temple.",
+      "description": "You stand on the outskirts of a construction site - Midgaard; the capital\nof this land. The road leads east into the peace and quiet - and dangers -\nof the forest; and to the west it becomes the main street of the town;\nsurrounded by building foundations of unfinished shops, houses, and temple. \n",
       "exit": [
         null,
         {
@@ -5458,7 +5458,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the plains. This is a vast desolate place where the\nwind can howl undisturbed since nothing but you bars its way. However you\nare not the first to wander here. Before you somebody has left footprints.\nThe footprints make a path that looks rather bewildered and is not the kind\nof path to lead to anywhere significant or important but it seems to have\nmade up its mind to enter the hills far away north.  A little distance\nfurther, you lose the trail and decide not to get lost.",
+      "description": "You are standing on the plains. This is a vast desolate place where the\nwind can howl undisturbed since nothing but you bars its way. However you\nare not the first to wander here. Before you somebody has left footprints.\nThe footprints make a path that looks rather bewildered and is not the kind\nof path to lead to anywhere significant or important but it seems to have\nmade up its mind to enter the hills far away north.  A little distance\nfurther, you lose the trail and decide not to get lost.\n",
       "exit": [
         null,
         null,
@@ -5521,12 +5521,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing amidst the ancient oaks and poplars in the holy grove. You\ncan feel a strange sensation of contentedness and relief seeping through You,\nas if great burdens have been lifted from Your shoulders. From here, friendly-\nlooking paths lead east and south.",
+      "description": "You are standing amidst the ancient oaks and poplars in the holy grove. You\ncan feel a strange sensation of contentedness and relief seeping through You,\nas if great burdens have been lifted from Your shoulders. From here, friendly-\nlooking paths lead east and south.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, disappearing out of sight.",
+            "description": "The path wind its way through the tall trees, disappearing out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5544,7 +5544,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, disappearing out of sight.",
+            "description": "The path wind its way through the tall trees, disappearing out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5601,12 +5601,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing amidst the ancient oaks and poplars in the holy grove. You\nfeel unusually happy here, as if great burdens have been lifted from Your\nshoulders. From here, pleasant-looking paths lead east, west and south.",
+      "description": "You are standing amidst the ancient oaks and poplars in the holy grove. You\nfeel unusually happy here, as if great burdens have been lifted from Your\nshoulders. From here, pleasant-looking paths lead east, west and south.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, towards a clearing faintly seen.",
+            "description": "The path wind its way through the tall trees, towards a clearing faintly seen.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5624,7 +5624,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, towards an open area barely\nvisible in the distance.",
+            "description": "The path wind its way through the tall trees, towards an open area barely\nvisible in the distance.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5642,7 +5642,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, disappearing out of sight.",
+            "description": "The path wind its way through the tall trees, disappearing out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5698,11 +5698,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in a clearing in the light woods. Somehow, this place\nseems powerfully DIFFERENT from the rest of the forest, as if something is\nseverely strained in the fabric of reality here.",
+      "description": "You are standing in a clearing in the light woods. Somehow, this place\nseems powerfully DIFFERENT from the rest of the forest, as if something is\nseverely strained in the fabric of reality here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small, narrow path winds north, and is quickly lost in the bushes. It\nlooks quite a wilderness there!",
+            "description": "A small, narrow path winds north, and is quickly lost in the bushes. It\nlooks quite a wilderness there!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5721,7 +5721,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a path winding its way south through the tall poplars, disappearing\nout of sight some 100 yds. away.",
+            "description": "There is a path winding its way south through the tall poplars, disappearing\nout of sight some 100 yds. away.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5739,7 +5739,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a friendly-looking path leading west through the tall trees.",
+            "description": "There is a friendly-looking path leading west through the tall trees.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5795,11 +5795,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing amidst the ancient oaks and poplars in the holy grove. You\nfeel calm and relaxed here, as if great burdens have been lifted from Your\nshoulders. From here, pleasant-looking paths lead east, north and south. To\nthe west, through the trees, You can see the road to Midgaard's construction\nsite.",
+      "description": "You are standing amidst the ancient oaks and poplars in the holy grove. You\nfeel calm and relaxed here, as if great burdens have been lifted from Your\nshoulders. From here, pleasant-looking paths lead east, north and south. To\nthe west, through the trees, You can see the road to Midgaard's construction\nsite.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, disappearing out of sight.",
+            "description": "The path wind its way through the tall trees, disappearing out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5817,7 +5817,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, towards a clearing faintly seen.",
+            "description": "The path wind its way through the tall trees, towards a clearing faintly seen.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5835,7 +5835,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, into the grove.",
+            "description": "The path wind its way through the tall trees, into the grove.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5853,7 +5853,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Through the trees, you can see the Midgaard road. Far to the west, You can\nbarely glimpse the construction of the city itself.",
+            "description": "Through the trees, you can see the Midgaard road. Far to the west, You can\nbarely glimpse the construction of the city itself.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5909,11 +5909,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the middle of the sacred glades, where the citizens of\nThalos come to celebrate the spring, where farmers give thanks for bountiful\nharvest in the fall, and where lovers stroll in summer. You feel seasons of\nremembered happiness and joy taking Your sorrows and worries away from You,\nleaving You calm and invigorate, ready for the world. Paths lead into the\nholy grove to the east, north and west, while to the south a wide, sunny field\nslopes down to a sparkling lake.",
+      "description": "You are standing in the middle of the sacred glades, where the citizens of\nThalos come to celebrate the spring, where farmers give thanks for bountiful\nharvest in the fall, and where lovers stroll in summer. You feel seasons of\nremembered happiness and joy taking Your sorrows and worries away from You,\nleaving You calm and invigorate, ready for the world. Paths lead into the\nholy grove to the east, north and west, while to the south a wide, sunny field\nslopes down to a sparkling lake.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way north, disappearing through the tall trees.",
+            "description": "The path wind its way north, disappearing through the tall trees.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5931,7 +5931,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, disappearing out of sight.",
+            "description": "The path wind its way through the tall trees, disappearing out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5949,7 +5949,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south, a wide, sunny field stretch out, sloping down towards a brightly\nglittering lake.",
+            "description": "To the south, a wide, sunny field stretch out, sloping down towards a brightly\nglittering lake.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5967,7 +5967,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way west between stately poplars and oaks.",
+            "description": "The path wind its way west between stately poplars and oaks.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6023,11 +6023,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing amidst the ancient oaks and poplars in the holy grove. You\ncan feel a strange sensation of joy and calm seeping through You, as if great\nburdens have been lifted from Your shoulders. To the south, You glimpse an open\narea through the trees, while paths lead away north and west.",
+      "description": "You are standing amidst the ancient oaks and poplars in the holy grove. You\ncan feel a strange sensation of joy and calm seeping through You, as if great\nburdens have been lifted from Your shoulders. To the south, You glimpse an open\narea through the trees, while paths lead away north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, disappearing out of sight.",
+            "description": "The path wind its way through the tall trees, disappearing out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6046,7 +6046,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south, just beyond the trees, you can see a wide green lawn, and past\nthe lawn, a softly shimmering, rainbow-colored dome covering the foundation\nfor a structure.",
+            "description": "To the south, just beyond the trees, you can see a wide green lawn, and past\nthe lawn, a softly shimmering, rainbow-colored dome covering the foundation\nfor a structure.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6064,7 +6064,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path wind its way through the tall trees, disappearing out of sight.",
+            "description": "The path wind its way through the tall trees, disappearing out of sight.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6086,7 +6086,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The foundation looks like it is for a sprawling, two-story affair with three\nwings.  On the ground is some building material, marble would do, if marble\nchanged color slowly, continuously, through the entire spectrum.  There are\nalso large panes of glass stacked over near one of the corners of the\nfoundation.",
+            "description": "The foundation looks like it is for a sprawling, two-story affair with three\nwings.  On the ground is some building material, marble would do, if marble\nchanged color slowly, continuously, through the entire spectrum.  There are\nalso large panes of glass stacked over near one of the corners of the\nfoundation.\n",
             "keyword": "foundation"
           }
         }
@@ -6127,11 +6127,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing amidst the tall, majestic trees in the southern end of the\nholy grove. Paths lead north and east. To the east, You can see a wide, open\nfield, sloping gently down towards a bright, glittering lake. Somehow, here\nyou feel an inexplicable happiness, as if the world's troubles no longer\nreally matter to you.",
+      "description": "You are standing amidst the tall, majestic trees in the southern end of the\nholy grove. Paths lead north and east. To the east, You can see a wide, open\nfield, sloping gently down towards a bright, glittering lake. Somehow, here\nyou feel an inexplicable happiness, as if the world's troubles no longer\nreally matter to you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path leading north is soon lost out of sight amongst the ancient oaks and\npoplars.",
+            "description": "The path leading north is soon lost out of sight amongst the ancient oaks and\npoplars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6149,7 +6149,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east, the path leads out into a wide, sunny summer's field, sloping\nsouth towards a beautiful lake. Past the field You can see the construction\nof a large foundation for a structure shimmering gently in all the rainbow's\ncolours.",
+            "description": "To the east, the path leads out into a wide, sunny summer's field, sloping\nsouth towards a beautiful lake. Past the field You can see the construction\nof a large foundation for a structure shimmering gently in all the rainbow's\ncolours.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6173,7 +6173,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The foundation looks like it is for a sprawling, two-story affair with three\nwings.  On the ground is some building material, marble would do, if marble\nchanged color slowly, continuously, through the entire spectrum.  There are\nalso large panes of glass stacked over near one of the corners of the\nfoundation.",
+            "description": "The foundation looks like it is for a sprawling, two-story affair with three\nwings.  On the ground is some building material, marble would do, if marble\nchanged color slowly, continuously, through the entire spectrum.  There are\nalso large panes of glass stacked over near one of the corners of the\nfoundation.\n",
             "keyword": "foundation construction"
           }
         }
@@ -6214,11 +6214,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the middle of a wide, summery, sunlit field. There is a\nfragrance of spring in the air, a sound of summer and a feeling of eternal\nSaturday afternoon. To the south is a clear, sparkling lake, and to the north\nand west is the holy grove. In the wood's edge, to the east, is construction,\nshimmering softly through the colors of the rainbow. You feel as if You\ncould spend the rest of your life here, lying on your back and looking at the\npatterns of the clouds as they gently drift across the sky.",
+      "description": "You are standing in the middle of a wide, summery, sunlit field. There is a\nfragrance of spring in the air, a sound of summer and a feeling of eternal\nSaturday afternoon. To the south is a clear, sparkling lake, and to the north\nand west is the holy grove. In the wood's edge, to the east, is construction,\nshimmering softly through the colors of the rainbow. You feel as if You\ncould spend the rest of your life here, lying on your back and looking at the\npatterns of the clouds as they gently drift across the sky.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a path leading north towards the sacred glade.",
+            "description": "There is a path leading north towards the sacred glade.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6238,7 +6238,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a small path leading into the woods to the west.",
+            "description": "There is a small path leading into the woods to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6260,7 +6260,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The foundation looks like it is for a sprawling, two-story affair with three\nwings.  On the ground is some building material, marble would do, if marble\nchanged color slowly, continuously, through the entire spectrum.  There are\nalso large panes of glass stacked over near one of the corners of the\nfoundation.",
+            "description": "The foundation looks like it is for a sprawling, two-story affair with three\nwings.  On the ground is some building material, marble would do, if marble\nchanged color slowly, continuously, through the entire spectrum.  There are\nalso large panes of glass stacked over near one of the corners of the\nfoundation.\n",
             "keyword": "dome construction structure east e"
           }
         }
@@ -6301,11 +6301,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on a immaculately manicured green lawn, the kind you only\nget after 200 years of meticulous work. There is a winding stone path leading\nfrom the wood's edge to the north, to the softly shimmering, rainbow-colored\ndome covering construction to the south. This place enjoys a perpetual cool,\nsunny summers after-noon.",
+      "description": "You are standing on a immaculately manicured green lawn, the kind you only\nget after 200 years of meticulous work. There is a winding stone path leading\nfrom the wood's edge to the north, to the softly shimmering, rainbow-colored\ndome covering construction to the south. This place enjoys a perpetual cool,\nsunny summers after-noon.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the north, the winding stone path leads into the holy grove.",
+            "description": "To the north, the winding stone path leads into the holy grove.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6330,7 +6330,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The foundation looks like it is for a sprawling, two-story affair with three\nwings.  On the ground is some building material, marble would do, if marble\nchanged color slowly, continuously, through the entire spectrum.  There are\nalso large panes of glass stacked over near one of the corners of the\nfoundation.",
+            "description": "The foundation looks like it is for a sprawling, two-story affair with three\nwings.  On the ground is some building material, marble would do, if marble\nchanged color slowly, continuously, through the entire spectrum.  There are\nalso large panes of glass stacked over near one of the corners of the\nfoundation.\n",
             "keyword": "dome construction south s"
           }
         }
@@ -6371,12 +6371,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the middle of something you cannot explain.  You see\nstars yet you cannot see what you are standing on.  You are not standing\non any sort of physical 'ground' as you can see yet you are not floating\neither.  Occasionally, the starry 'sky' fades into a fuzzy, yet bright,\nrainbow then back to its normal state.  In the middle of this room is\na ladder standing vertical.",
+      "description": "You are standing in the middle of something you cannot explain.  You see\nstars yet you cannot see what you are standing on.  You are not standing\non any sort of physical 'ground' as you can see yet you are not floating\neither.  Occasionally, the starry 'sky' fades into a fuzzy, yet bright,\nrainbow then back to its normal state.  In the middle of this room is\na ladder standing vertical.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6394,7 +6394,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a fuzzy portal of some sort and a little green.",
+            "description": "You see a fuzzy portal of some sort and a little green.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6412,7 +6412,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6430,7 +6430,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6448,7 +6448,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6502,11 +6502,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the middle of something you cannot explain.  You see\nstars yet you cannot see what you are standing on.  You are not standing\non any sort of physical 'ground' as you can see yet you are not floating\neither.  Occasionally, the starry 'sky' fades into a fuzzy, yet bright,\nrainbow then back to its normal state.",
+      "description": "You are standing in the middle of something you cannot explain.  You see\nstars yet you cannot see what you are standing on.  You are not standing\non any sort of physical 'ground' as you can see yet you are not floating\neither.  Occasionally, the starry 'sky' fades into a fuzzy, yet bright,\nrainbow then back to its normal state.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6524,7 +6524,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6542,7 +6542,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6560,7 +6560,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6578,7 +6578,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6596,7 +6596,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6650,11 +6650,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the middle of something you cannot explain.  You see\nstars yet you cannot see what you are standing on.  You are not standing\non any sort of physical 'ground' as you can see yet you are not floating\neither.  Occasionally, the starry 'sky' fades into a fuzzy, yet bright,\nrainbow then back to its normal state.",
+      "description": "You are standing in the middle of something you cannot explain.  You see\nstars yet you cannot see what you are standing on.  You are not standing\non any sort of physical 'ground' as you can see yet you are not floating\neither.  Occasionally, the starry 'sky' fades into a fuzzy, yet bright,\nrainbow then back to its normal state.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6672,7 +6672,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6690,7 +6690,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6708,7 +6708,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6726,7 +6726,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6744,7 +6744,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6798,12 +6798,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the middle of something you cannot explain.  You see\nstars yet you cannot see what you are standing on.  You are not standing\non any sort of physical 'ground' as you can see yet you are not floating\neither.  Occasionally, the starry 'sky' fades into a fuzzy, yet bright,\nrainbow then back to its normal state.  In the middle of this room is\na ladder standing vertical.",
+      "description": "You are standing in the middle of something you cannot explain.  You see\nstars yet you cannot see what you are standing on.  You are not standing\non any sort of physical 'ground' as you can see yet you are not floating\neither.  Occasionally, the starry 'sky' fades into a fuzzy, yet bright,\nrainbow then back to its normal state.  In the middle of this room is\na ladder standing vertical.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6821,7 +6821,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a fuzzy portal of some sort and a little green.",
+            "description": "You see a fuzzy portal of some sort and a little green.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6839,7 +6839,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6857,7 +6857,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6875,7 +6875,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see stars.",
+            "description": "You see stars.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6929,11 +6929,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the southern end of the temple hall in the Temple of Midgaard.\nThe temple has been constructed from giant marble blocks, eternal in\nappearance, and most of the walls are covered by ancient wall paintings\npicturing Gods, Giants and peasants.\n   Large steps lead down through the grand temple gate, descending the huge\nmound upon which the temple is built and ends on the temple square below.\n   You notice that this building is quite new.  A small plaque is on this wall.",
+      "description": "You are in the southern end of the temple hall in the Temple of Midgaard.\nThe temple has been constructed from giant marble blocks, eternal in\nappearance, and most of the walls are covered by ancient wall paintings\npicturing Gods, Giants and peasants.\n   Large steps lead down through the grand temple gate, descending the huge\nmound upon which the temple is built and ends on the temple square below.\n   You notice that this building is quite new.  A small plaque is on this wall.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "At the northern end of the temple hall is a statue and a huge altar.",
+            "description": "At the northern end of the temple hall is a statue and a huge altar.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6952,7 +6952,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the temple square.",
+            "description": "You see the temple square.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6975,7 +6975,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This entire world has been integrated, modified, debugged, and enhanced by\nHatchet, Kahn, and Furey of MERC Industries to be run by any MERC Mud.\n1992 December 17",
+            "description": "This entire world has been integrated, modified, debugged, and enhanced by\nHatchet, Kahn, and Furey of MERC Industries to be run by any MERC Mud.\n1992 December 17\n",
             "keyword": "plaque"
           }
         }
@@ -7016,11 +7016,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the temple square.  Huge marble steps lead up to the\ntemple gate.  The ground is just dirt but there are plans to make the road\ncobble stone.  Just south of here you see a blooming market square, the\ncenter of Midgaard.",
+      "description": "You are standing on the temple square.  Huge marble steps lead up to the\ntemple gate.  The ground is just dirt but there are plans to make the road\ncobble stone.  Just south of here you see a blooming market square, the\ncenter of Midgaard.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the temple.",
+            "description": "You see the temple.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7039,7 +7039,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the Market Square.",
+            "description": "You see the Market Square.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7096,11 +7096,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the market square, the Square of Midgaard.  It seems\nthat a large, peculiar looking statue is being built here in the middle of\nthe square.  Roads lead to the north and east, north to the temple square,\neast is the main street.",
+      "description": "You are standing on the market square, the Square of Midgaard.  It seems\nthat a large, peculiar looking statue is being built here in the middle of\nthe square.  Roads lead to the north and east, north to the temple square,\neast is the main street.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the temple square.",
+            "description": "You see the temple square.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7118,7 +7118,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the main street.",
+            "description": "You see the main street.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7142,7 +7142,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "What you see is an uncompleted statue of what you think is the Midgaard\nmascot.",
+            "description": "What you see is an uncompleted statue of what you think is the Midgaard\nmascot.\n",
             "keyword": "statue"
           }
         }
@@ -7183,12 +7183,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on Main Street crossing through this booming town.  The main\nstreet continues east.  To the west you see and hear a small market place.",
+      "description": "You are on Main Street crossing through this booming town.  The main\nstreet continues east.  To the west you see and hear a small market place.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Main Street.",
+            "description": "You see Main Street.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7207,7 +7207,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the market square.",
+            "description": "You see the market square.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7263,12 +7263,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The main street, to the east you leave town and to the west the street\nleads to the market square.",
+      "description": "The main street, to the east you leave town and to the west the street\nleads to the market square.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the city gate.",
+            "description": "You see the city gate.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7287,7 +7287,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the main street leading to the market square.",
+            "description": "You see the main street leading to the market square.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7343,12 +7343,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are by two small newly built towers that have been built into the\ncity wall and connected with a footbridge across the heavy wooden gate.\nMain Street leads west from here.",
+      "description": "You are by two small newly built towers that have been built into the\ncity wall and connected with a footbridge across the heavy wooden gate.\nMain Street leads west from here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the city gate.",
+            "description": "You see the city gate.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7389,26 +7389,26 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is built from large grey rocks that have been fastened to each other with\nsome kind of mortar.  It is far too high to climb.",
-            "keyword": "wall"
+            "description": "It is too high up to reach but it looks as if one easily could walk across it\nfrom one tower to the other.\n",
+            "keyword": "bridge footbridge"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Both of the towers are built from large grey rocks that have been fastened to\neach other with some kind of mortar, just like the city wall.",
-            "keyword": "tower towers"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a set of very big double doors made from hard wood.  They have been\nreinforced with large iron bands to make them even more sturdy.  One of the\ndoors is equipped with a very big lock.",
+            "description": "It is a set of very big double doors made from hard wood.  They have been\nreinforced with large iron bands to make them even more sturdy.  One of the\ndoors is equipped with a very big lock.\n",
             "keyword": "gate"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is too high up to reach but it looks as if one easily could walk across it\nfrom one tower to the other.",
-            "keyword": "bridge footbridge"
+            "description": "Both of the towers are built from large grey rocks that have been fastened to\neach other with some kind of mortar, just like the city wall.\n",
+            "keyword": "tower towers"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "It is built from large grey rocks that have been fastened to each other with\nsome kind of mortar.  It is far too high to climb.\n",
+            "keyword": "wall"
           }
         }
       ],
@@ -7448,7 +7448,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are by two small towers that have been built into the city wall and\nconnected with a footbridge across the heavy wooden gate.  To the east the\nplains stretch out in the distance.",
+      "description": "You are by two small towers that have been built into the city wall and\nconnected with a footbridge across the heavy wooden gate.  To the east the\nplains stretch out in the distance.\n",
       "exit": [
         null,
         {
@@ -7472,7 +7472,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the city gate.",
+            "description": "You see the city gate.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -7494,26 +7494,26 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is built from large grey rocks that have been fastened to each other with\nsome kind of mortar.  It is far too high to climb.",
-            "keyword": "wall"
+            "description": "It is too high up to reach but it looks as if one easily could walk across it\nfrom one tower to the other.\n",
+            "keyword": "bridge footbridge"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Both of the towers are built from large grey rocks that have been fastened to\neach other with some kind of mortar, just like the city wall.",
-            "keyword": "tower towers"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a set of very big double doors made from hard wood.  They have been\nreinforced with large iron bands to make them even more sturdy.  One of the\ndoors is equipped with a very big lock.",
+            "description": "It is a set of very big double doors made from hard wood.  They have been\nreinforced with large iron bands to make them even more sturdy.  One of the\ndoors is equipped with a very big lock.\n",
             "keyword": "gate"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is too high up to reach but it looks as if one easily could walk across it\nfrom one tower to the other.",
-            "keyword": "bridge footbridge"
+            "description": "Both of the towers are built from large grey rocks that have been fastened to\neach other with some kind of mortar, just like the city wall.\n",
+            "keyword": "tower towers"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "It is built from large grey rocks that have been fastened to each other with\nsome kind of mortar.  It is far too high to climb.\n",
+            "keyword": "wall"
           }
         }
       ],
@@ -7553,13 +7553,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are by the temple altar in the northern end of the Temple of Midgaard.\nA huge altar made from white polished marble is standing in front of you and\nbehind it is a ten foot tall sitting statue of Odin, the King of the Gods.",
+      "description": "You are by the temple altar in the northern end of the Temple of Midgaard.\nA huge altar made from white polished marble is standing in front of you and\nbehind it is a ten foot tall sitting statue of Odin, the King of the Gods.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the southern end of the temple.",
+            "description": "You see the southern end of the temple.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7582,14 +7582,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The statue represents the one-eyed Odin sitting on a his throne.  He has\nlong, grey hair and beard and a strict look on his face.  On top of the\nthrone, just above his shoulders, his two ravens Hugin and Munin are sitting\nand at his feet are his wolves Gere and Freke.",
-            "keyword": "statue odin king god"
+            "description": "Even though the altar is more than ten feet long it appears to be made from a\nsingle block of white virgin marble.\n",
+            "keyword": "altar"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Even though the altar is more than ten feet long it appears to be made from a\nsingle block of white virgin marble.",
-            "keyword": "altar"
+            "description": "The statue represents the one-eyed Odin sitting on a his throne.  He has\nlong, grey hair and beard and a strict look on his face.  On top of the\nthrone, just above his shoulders, his two ravens Hugin and Munin are sitting\nand at his feet are his wolves Gere and Freke.\n",
+            "keyword": "statue odin king god"
           }
         }
       ],

@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on a dusty path that leads north and east.  To the east you hear\nthe sounds of a small village.",
+      "description": "You stand on a dusty path that leads north and east.  To the east you hear\nthe sounds of a small village.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A dusty path heads towards the eastern road.",
+            "description": "A dusty path heads towards the eastern road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -30,7 +30,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dusty path.",
+            "description": "You see a dusty path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,11 +88,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a path leading into the village.  It continues east and west and\nthere is a small house to the north.",
+      "description": "This is a path leading into the village.  It continues east and west and\nthere is a small house to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small house.",
+            "description": "You see a small house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -110,7 +110,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -129,7 +129,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -185,11 +185,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.",
+      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -207,7 +207,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -225,7 +225,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -243,7 +243,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -299,11 +299,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a dusty path on the far side of the village.  Houses are to the\nnorth and south, while the path continues east.  There is a sign here.",
+      "description": "You are on a dusty path on the far side of the village.  Houses are to the\nnorth and south, while the path continues east.  There is a sign here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a house.",
+            "description": "You see a house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -321,7 +321,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -339,7 +339,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a house.",
+            "description": "You see a house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -357,7 +357,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -379,7 +379,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Warning:  The area to the east was written mostly by Vougon\n                    (giggle)    - Sandman",
+            "description": "Warning:  The area to the east was written mostly by Vougon\n                    (giggle)    - Sandman\n",
             "keyword": "sign"
           }
         }
@@ -420,11 +420,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.",
+      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -442,7 +442,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a house.",
+            "description": "You see a house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -460,7 +460,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -478,7 +478,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a house.",
+            "description": "You see a house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -534,11 +534,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.",
+      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -557,7 +557,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -614,11 +614,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.",
+      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -637,7 +637,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -655,7 +655,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a shop.",
+            "description": "You see a shop.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -711,11 +711,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.",
+      "description": "This road runs north and south through the center of the village.  There\nare a few people moving around, but not many.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -733,7 +733,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a shop.",
+            "description": "You see a shop.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -751,7 +751,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small path.",
+            "description": "You see a small path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -769,7 +769,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a shop.",
+            "description": "You see a shop.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -825,13 +825,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.",
+      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -888,12 +888,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.",
+      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -951,14 +951,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.",
+      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1014,13 +1014,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.",
+      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1077,11 +1077,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.",
+      "description": "This is a small suburban house made from quality wood.  You can see the\nexpert workmanship that went into making it, but it lacks creativity.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1140,12 +1140,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in one of the several shops of this fine town.  The wares look fine,\nbut unfortunately the gnomes don't do business with outsiders.",
+      "description": "You are in one of the several shops of this fine town.  The wares look fine,\nbut unfortunately the gnomes don't do business with outsiders.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1203,12 +1203,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in one of the several shops of this fine town.  The wares look fine,\nbut unfortunately the gnomes don't do business with outsiders.",
+      "description": "You are in one of the several shops of this fine town.  The wares look fine,\nbut unfortunately the gnomes don't do business with outsiders.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1266,14 +1266,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in one of the several shops of this fine town.  The wares look fine,\nbut unfortunately the gnomes don't do business with outsiders.",
+      "description": "You are in one of the several shops of this fine town.  The wares look fine,\nbut unfortunately the gnomes don't do business with outsiders.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1329,11 +1329,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a small path leading north and west, that is surrounded on the\nother two sides by a small stream.  The water looks mighty cold.",
+      "description": "You are on a small path leading north and west, that is surrounded on the\nother two sides by a small stream.  The water looks mighty cold.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1352,7 +1352,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the stream.",
+            "description": "You see the stream.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1370,7 +1370,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small path.",
+            "description": "You see a small path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1392,7 +1392,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The stream is pretty small, but it looks too cold to swim.",
+            "description": "The stream is pretty small, but it looks too cold to swim.\n",
             "keyword": "stream"
           }
         }
@@ -1433,12 +1433,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a small east-west path.  The path shows new grass, as if it\nhas stopped being used sometime in the recent past.  A river is to the south,\nand a small hut is to the west.",
+      "description": "You are on a small east-west path.  The path shows new grass, as if it\nhas stopped being used sometime in the recent past.  A river is to the south,\nand a small hut is to the west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small path.",
+            "description": "You see a small path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1456,7 +1456,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the stream.",
+            "description": "You see the stream.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1474,7 +1474,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small hut that is starting to fall apart.",
+            "description": "You see a small hut that is starting to fall apart.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1496,14 +1496,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The hut looks well built, but it seems to have taken some damage.",
-            "keyword": "hut"
+            "description": "The stream is pretty small, but it looks too cold to swim.\n",
+            "keyword": "stream"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The stream is pretty small, but it looks too cold to swim.",
-            "keyword": "stream"
+            "description": "The hut looks well built, but it seems to have taken some damage.\n",
+            "keyword": "hut"
           }
         }
       ],
@@ -1543,12 +1543,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The hut is a mess!  Blood has stained the grass walls into a dark rich\ncrimson color.  Torn clothes and trash lie all around, and you think you\nsee a skeleton in the corner.",
+      "description": "The hut is a mess!  Blood has stained the grass walls into a dark rich\ncrimson color.  Torn clothes and trash lie all around, and you think you\nsee a skeleton in the corner.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small path.",
+            "description": "You see a small path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1572,7 +1572,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The skeleton still has a little flesh clinging to it and it is definitely\nhumanoid.  The skull has been cracked open, but it is otherwise undamaged,\nexcept by time.",
+            "description": "The skeleton still has a little flesh clinging to it and it is definitely\nhumanoid.  The skull has been cracked open, but it is otherwise undamaged,\nexcept by time.\n",
             "keyword": "skeleton"
           }
         }
@@ -1613,11 +1613,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stream is cold and frigid, yet it supports plenty of life beneath its\nsurface.  The current trickles west and there is a field to the south.",
+      "description": "The stream is cold and frigid, yet it supports plenty of life beneath its\nsurface.  The current trickles west and there is a field to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small path.",
+            "description": "You see a small path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1636,7 +1636,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1654,7 +1654,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small stream.",
+            "description": "You see a small stream.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1710,11 +1710,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The current here flows from the east, but a logjam blocks you from\ncontinuing onward.",
+      "description": "The current here flows from the east, but a logjam blocks you from \ncontinuing onward.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small path.",
+            "description": "You see a small path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1732,7 +1732,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small stream.",
+            "description": "You see a small stream.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1790,11 +1790,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a large green field of waist high grass.  You feel something\nscurry over your feet.  There is a cave to the east.",
+      "description": "This is a large green field of waist high grass.  You feel something\nscurry over your feet.  There is a cave to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small stream.",
+            "description": "You see a small stream.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1812,7 +1812,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark mysterious cave.",
+            "description": "You see a dark mysterious cave.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1870,7 +1870,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The cave gleams as your light reflects off of it.  As you squint your eyes\nand try to look ahead, you think you see something move.",
+      "description": "The cave gleams as your light reflects off of it.  As you squint your eyes\nand try to look ahead, you think you see something move.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1894,7 +1894,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1950,7 +1950,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The cave gets even darker as your terror grows stronger.  You fear for your\nlife as something emerges out of the shadows.",
+      "description": "The cave gets even darker as your terror grows stronger.  You fear for your\nlife as something emerges out of the shadows.\n",
       "exit": [
         null,
         null,
@@ -2013,11 +2013,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a well traveled path that leads in many directions.  To the north\nis a large house, and to the west is a fortress.",
+      "description": "You are on a well traveled path that leads in many directions.  To the north\nis a large house, and to the west is a fortress.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large white house.",
+            "description": "You see a large white house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2036,7 +2036,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a road.",
+            "description": "You see a road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2054,7 +2054,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the gateway to a large fortress.",
+            "description": "You see the gateway to a large fortress.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2076,7 +2076,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The fortress is a large gnome stronghold to defend the city.",
+            "description": "The fortress is a large gnome stronghold to defend the city.\n",
             "keyword": "fortress"
           }
         }
@@ -2117,12 +2117,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the entrance to the gnome fortress.  The place seems to be\nwell fortified.",
+      "description": "You stand at the entrance to the gnome fortress.  The place seems to be\nwell fortified.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small path.",
+            "description": "You see a small path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2141,7 +2141,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a long hallway.",
+            "description": "You see a long hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2197,11 +2197,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are now inside of the fortress; you must be lucky that the guards\nhaven't killed you.  As you glance around, you notice that the walls and\nfloors are spotlessly cleaned.  The barracks are to the north and a\nstorage room is to the south.",
+      "description": "You are now inside of the fortress; you must be lucky that the guards \nhaven't killed you.  As you glance around, you notice that the walls and\nfloors are spotlessly cleaned.  The barracks are to the north and a\nstorage room is to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the barracks.",
+            "description": "You see the barracks.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2219,7 +2219,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the gateway.",
+            "description": "You see the gateway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2237,7 +2237,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a storage room.",
+            "description": "You see a storage room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2255,7 +2255,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a long hallway.",
+            "description": "You see a long hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2311,12 +2311,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are now inside of the fortress; you must be lucky that the guards\nhaven't killed you.  As you glance around, you notice that the walls and\nfloors are spotlessly cleaned.  A mess hall is to the south.",
+      "description": "You are now inside of the fortress; you must be lucky that the guards \nhaven't killed you.  As you glance around, you notice that the walls and\nfloors are spotlessly cleaned.  A mess hall is to the south.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a long hallway.",
+            "description": "You see a long hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2334,7 +2334,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the mess hall.",
+            "description": "You see the mess hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2352,7 +2352,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small room.",
+            "description": "You see a small room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2408,12 +2408,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You now stand in the sleeping quarters of the gnome guards.  Every bed is\nmade perfectly, and not single article of clothing is on the floor.  There\nis a small storage room to the east.",
+      "description": "You now stand in the sleeping quarters of the gnome guards.  Every bed is\nmade perfectly, and not single article of clothing is on the floor.  There\nis a small storage room to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small storage room.",
+            "description": "You see a small storage room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2431,7 +2431,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a long hallway.",
+            "description": "You see a long hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2488,14 +2488,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is where the gnomes store all their spare clothing and armor.\nThere is not much here, but you might come up with something.",
+      "description": "This is where the gnomes store all their spare clothing and armor.\nThere is not much here, but you might come up with something.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the barracks.",
+            "description": "You see the barracks.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2551,11 +2551,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is where the gnomes store all their spare weapons.  A door leads off\nto the east.",
+      "description": "This is where the gnomes store all their spare weapons.  A door leads off\nto the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a long hallway.",
+            "description": "You see a long hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2573,7 +2573,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small room.",
+            "description": "You see a small room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2631,14 +2631,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is yet another room for storing gnome stuff.  Maps and battle plans\nare stored in neat stacks on the shelves.",
+      "description": "This is yet another room for storing gnome stuff.  Maps and battle plans\nare stored in neat stacks on the shelves.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small room.",
+            "description": "You see a small room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2694,11 +2694,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the room where the guards come to get their grub.  The benches\nand tables are neatly cleaned and straightened, while shiny plates line\nthe walls.",
+      "description": "You are in the room where the guards come to get their grub.  The benches \nand tables are neatly cleaned and straightened, while shiny plates line\nthe walls.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a long hallway.",
+            "description": "You see a long hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2757,12 +2757,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small plain room.  Its only interesting feature is a ladder down.",
+      "description": "This is a small plain room.  Its only interesting feature is a ladder down.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a long hallway.",
+            "description": "You see a long hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2783,7 +2783,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see darkness.",
+            "description": "You see darkness.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2837,15 +2837,15 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a small room in an unused section of the fortress.  The whole\nroom is coated with dust and cobwebs.  The ladder leads back up, and\na rusty door is to the east.",
+      "description": "You stand in a small room in an unused section of the fortress.  The whole\nroom is coated with dust and cobwebs.  The ladder leads back up, and\na rusty door is to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a rusty door.",
+            "description": "You see a rusty door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2862,7 +2862,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small room.",
+            "description": "You see a small room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2917,7 +2917,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself in a very old section of the fortress.  You must be the\nfirst person to pass through here in years.  The hallway continues south\nand a door leads off to the east.",
+      "description": "You find yourself in a very old section of the fortress.  You must be the\nfirst person to pass through here in years.  The hallway continues south\nand a door leads off to the east.\n",
       "exit": [
         null,
         {
@@ -2958,10 +2958,10 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a rusty door.",
+            "description": "You see a rusty door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3014,7 +3014,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a room that was once used to extract lies out of helpless victims.\nThe machines look unused, but could still work.",
+      "description": "This is a room that was once used to extract lies out of helpless victims.\nThe machines look unused, but could still work.\n",
       "exit": [
         null,
         null,
@@ -3043,7 +3043,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The machine consists of a large rack with winches on each end.  You can\nalmost feel them pulling your arms out of their sockets.",
+            "description": "The machine consists of a large rack with winches on each end.  You can \nalmost feel them pulling your arms out of their sockets.\n",
             "keyword": "machine"
           }
         }
@@ -3084,7 +3084,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The hall continues in a north-south direction.  The floor is coated with\nsome kind of molded slime.  Doors lead east and west.",
+      "description": "The hall continues in a north-south direction.  The floor is coated with\nsome kind of molded slime.  Doors lead east and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3198,7 +3198,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The hall continues in a north-south direction.  The floor is coated with\nsome kind of molded slime.  Doors lead east and west.",
+      "description": "The hall continues in a north-south direction.  The floor is coated with\nsome kind of molded slime.  Doors lead east and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3312,7 +3312,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark and nasty prison cell.  Bodies lying on the floor give off\nan unbearable stench.",
+      "description": "You are in a dark and nasty prison cell.  Bodies lying on the floor give off\nan unbearable stench.\n",
       "exit": [
         null,
         {
@@ -3375,7 +3375,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark and nasty prison cell.  Bodies lying on the floor give off\nan unbearable stench.",
+      "description": "You are in a dark and nasty prison cell.  Bodies lying on the floor give off\nan unbearable stench.\n",
       "exit": [
         null,
         null,
@@ -3438,7 +3438,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark and nasty prison cell.  Bodies lying on the floor give off\nan unbearable stench.",
+      "description": "You are in a dark and nasty prison cell.  Bodies lying on the floor give off\nan unbearable stench.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3501,7 +3501,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark and nasty prison cell.  Bodies lying on the floor give off\nan unbearable stench.",
+      "description": "You are in a dark and nasty prison cell.  Bodies lying on the floor give off\nan unbearable stench.\n",
       "exit": [
         null,
         null,
@@ -3564,7 +3564,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have reached the end of the dark hallway and maybe the end of your puny\nlife.  Something lumbers its way out of the shadows.",
+      "description": "You have reached the end of the dark hallway and maybe the end of your puny\nlife.  Something lumbers its way out of the shadows.\n",
       "exit": [
         null,
         {
@@ -3588,10 +3588,10 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a decaying door.",
+            "description": "You see a decaying door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3644,15 +3644,15 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have come into a vertical tunnel with a ladder.",
+      "description": "You have come into a vertical tunnel with a ladder.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a decaying door.",
+            "description": "You see a decaying door.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3724,7 +3724,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a new lair in the fortress.  Anything could be lurking\naround the corner.",
+      "description": "You have entered a new lair in the fortress.  Anything could be lurking\naround the corner.\n",
       "exit": [
         null,
         null,
@@ -3804,7 +3804,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.",
+      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3901,7 +3901,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.",
+      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.\n",
       "exit": [
         null,
         null,
@@ -3981,7 +3981,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.",
+      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4061,7 +4061,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.",
+      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.\n",
       "exit": [
         null,
         {
@@ -4141,7 +4141,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.",
+      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4221,7 +4221,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.",
+      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4301,7 +4301,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.",
+      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4398,7 +4398,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.",
+      "description": "You are wandering in a dark, damp, twisting hallway.  The temperature\nseems to be greater here, as well as your fear.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4478,7 +4478,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You make your way out of the hallway, just to find yourself in greater\ndanger.  Before you looms the source of the great heat.",
+      "description": "You make your way out of the hallway, just to find yourself in greater\ndanger.  Before you looms the source of the great heat.\n",
       "exit": [
         null,
         {
@@ -4558,7 +4558,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You finally reach the end of the maze.  There is a great altar here in the\nshape of a bat.  A passageway leads off to the west.",
+      "description": "You finally reach the end of the maze.  There is a great altar here in the\nshape of a bat.  A passageway leads off to the west.\n",
       "exit": [
         null,
         null,
@@ -4621,13 +4621,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You enter into a large and luxurious house.  The floor is coated with carpets\nand the walls are covered in paintings.  You feel privileged just for stepping\ninside.",
+      "description": "You enter into a large and luxurious house.  The floor is coated with carpets\nand the walls are covered in paintings.  You feel privileged just for stepping\ninside.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4684,12 +4684,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are now on a fairly unused path that leads east out of the village.\nYou wonder what could be out this way.",
+      "description": "You are now on a fairly unused path that leads east out of the village.  \nYou wonder what could be out this way.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4708,7 +4708,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4764,12 +4764,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As the path continues on, the grass grows higher.  You can't imagine\nwhat could possibly be out this way.",
+      "description": "As the path continues on, the grass grows higher.  You can't imagine\nwhat could possibly be out this way.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a clearing.",
+            "description": "You see a clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4788,7 +4788,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4844,11 +4844,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Your progress is suddenly stopped by mountains on all sides.  The path leads\nback to the west, and there appears to be an old mine shaft to the north.",
+      "description": "Your progress is suddenly stopped by mountains on all sides.  The path leads\nback to the west, and there appears to be an old mine shaft to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a mine shaft.",
+            "description": "You see a mine shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4868,7 +4868,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path.",
+            "description": "You see a path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4924,12 +4924,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As you enter the mine shaft, you get a sudden fear of the walls closing\nin on you.  You are surprised to notice that you don't need a light.",
+      "description": "As you enter the mine shaft, you get a sudden fear of the walls closing\nin on you.  You are surprised to notice that you don't need a light.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4947,7 +4947,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the clearing.",
+            "description": "You see the clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5004,11 +5004,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This mine shaft looks stable, at least in this area.  The wooden supports are\nthick and strong.  Torches line the walls.  Exits lead in all directions.",
+      "description": "This mine shaft looks stable, at least in this area.  The wooden supports are\nthick and strong.  Torches line the walls.  Exits lead in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small mine shaft.",
+            "description": "You see a small mine shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5026,7 +5026,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5044,7 +5044,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5062,7 +5062,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the entrance.",
+            "description": "You see the entrance.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5118,11 +5118,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This mine shaft looks stable, at least in this area.  The wooden supports are\nthick and strong.  Torches line the walls.  Exits lead in all directions.",
+      "description": "This mine shaft looks stable, at least in this area.  The wooden supports are\nthick and strong.  Torches line the walls.  Exits lead in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5140,7 +5140,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5158,7 +5158,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5176,7 +5176,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5232,12 +5232,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This mine shaft looks stable, at least in this area.  The wooden supports are\nthick and strong.  Torches line the walls.  Exits lead in all directions\nexcept north.",
+      "description": "This mine shaft looks stable, at least in this area.  The wooden supports are\nthick and strong.  Torches line the walls.  Exits lead in all directions\nexcept north.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the walkway.",
+            "description": "You see the walkway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5255,7 +5255,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5273,7 +5273,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5329,13 +5329,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a well built path in the middle of a mountain.  You sense something\ngreat up ahead, considering the hard work that must have gone into creating\nthis passage.",
+      "description": "You are on a well built path in the middle of a mountain.  You sense something\ngreat up ahead, considering the hard work that must have gone into creating\nthis passage.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the walkway.",
+            "description": "You see the walkway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5353,7 +5353,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5409,11 +5409,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a well built path in the middle of a mountain.  You sense something\ngreat up ahead, considering the hard work that must have gone into creating\nthis passage.",
+      "description": "You are on a well built path in the middle of a mountain.  You sense something\ngreat up ahead, considering the hard work that must have gone into creating\nthis passage.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the walkway.",
+            "description": "You see the walkway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5432,7 +5432,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large hall.",
+            "description": "You see a large hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5489,11 +5489,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have stepped into the Grand Hall of the hobgoblin kingdom; your luck\nmust be running low by now.  Golden pillars span the hallway, and you\nnotice a red carpet beneath your feet.",
+      "description": "You have stepped into the Grand Hall of the hobgoblin kingdom; your luck\nmust be running low by now.  Golden pillars span the hallway, and you\nnotice a red carpet beneath your feet.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the walkway.",
+            "description": "You see the walkway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5512,7 +5512,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5569,11 +5569,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is large bright room filled with Hobgoblins.  To the south there is\na large golden throne against the wall.",
+      "description": "This is large bright room filled with Hobgoblins.  To the south there is\na large golden throne against the wall.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large hall.",
+            "description": "You see a large hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5632,11 +5632,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the hobgoblin's treasury.  Your eyes are almost blinded by the\ngold, silver and copper coins.",
+      "description": "You are inside the hobgoblin's treasury.  Your eyes are almost blinded by the\ngold, silver and copper coins.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5695,11 +5695,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a well guarded room.  The place is slightly better built than\nthe mine shafts, and is lit by lanterns.",
+      "description": "You are inside a well guarded room.  The place is slightly better built than\nthe mine shafts, and is lit by lanterns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5718,7 +5718,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5775,11 +5775,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a well guarded room.  The place is slightly better built than\nthe mine shafts, and is lit by lanterns.",
+      "description": "You are inside a well guarded room.  The place is slightly better built than\nthe mine shafts, and is lit by lanterns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5798,7 +5798,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5855,11 +5855,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The guards store their spare weapons and armor here.  There are rusty swords\non rotting shelves, and armor hanging from hooks or laying on the floor.",
+      "description": "The guards store their spare weapons and armor here.  There are rusty swords\non rotting shelves, and armor hanging from hooks or laying on the floor.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5918,11 +5918,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You enter a part of the mine shaft where the torches have grown dim\nand are almost ready to go out.  From what you can see, there are plenty\nof cobwebs on the walls and rats at your feet.",
+      "description": "You enter a part of the mine shaft where the torches have grown dim\nand are almost ready to go out.  From what you can see, there are plenty\nof cobwebs on the walls and rats at your feet.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5941,7 +5941,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark and nasty room.",
+            "description": "You see a dark and nasty room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5998,11 +5998,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The floor dips slightly as you walk into this dark and nasty place.  Your\nskin crawls as you look at the filth on the walls and see it move.  Most\nof the exits lead into jail cells.",
+      "description": "The floor dips slightly as you walk into this dark and nasty place.  Your\nskin crawls as you look at the filth on the walls and see it move.  Most\nof the exits lead into jail cells.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6020,7 +6020,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cell.",
+            "description": "You see a cell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6038,7 +6038,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark and nasty room.",
+            "description": "You see a dark and nasty room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6056,7 +6056,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cell.",
+            "description": "You see a cell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6112,11 +6112,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the deepest and darkest part of the mine shafts.  The light from\nthe torches barely reaches to where you are.  Most directions from here\nlead to jail cells.",
+      "description": "You are in the deepest and darkest part of the mine shafts.  The light from\nthe torches barely reaches to where you are.  Most directions from here\nlead to jail cells.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark and nasty room.",
+            "description": "You see a dark and nasty room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6134,7 +6134,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cell.",
+            "description": "You see a cell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6152,7 +6152,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cell.",
+            "description": "You see a cell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6170,7 +6170,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cell.",
+            "description": "You see a cell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6226,14 +6226,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.",
+      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark and nasty room.",
+            "description": "You see a dark and nasty room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6289,14 +6289,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.",
+      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark and nasty room.",
+            "description": "You see a dark and nasty room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6352,11 +6352,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.",
+      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark and nasty room.",
+            "description": "You see a dark and nasty room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6415,12 +6415,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.",
+      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark and nasty room.",
+            "description": "You see a dark and nasty room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6478,12 +6478,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.",
+      "description": "You are in a musty, dark jail cell.  Wet and dirty straw covers the floor.\nThe walls glisten with slime.  You see something stir in the straw.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark and nasty room.",
+            "description": "You see a dark and nasty room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6541,11 +6541,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small extension of the mine shaft.  The dust on the floor is\nundisturbed by footprints.",
+      "description": "You are in a small extension of the mine shaft.  The dust on the floor is\nundisturbed by footprints.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small mine shaft.",
+            "description": "You see a small mine shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6564,7 +6564,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the shaft.",
+            "description": "You see the shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6621,11 +6621,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are suddenly surrounded by a small army of hobgoblin guards.  The room\nitself is a mess with clothes and armor everywhere.  The beds are unmade and\nstained.",
+      "description": "You are suddenly surrounded by a small army of hobgoblin guards.  The room\nitself is a mess with clothes and armor everywhere.  The beds are unmade and\nstained.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6643,7 +6643,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the mess hall.",
+            "description": "You see the mess hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6661,7 +6661,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the mine shaft.",
+            "description": "You see the mine shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6718,7 +6718,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Yech!  As you continue forward, the smell just keeps getting worse.\nWhat are you DOING here?",
+      "description": "Yech!  As you continue forward, the smell just keeps getting worse.\nWhat are you DOING here?\n",
       "exit": [
         null,
         null,
@@ -6781,11 +6781,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the hobgoblin eating area.  There are a few rotting tables\nand many broken dishes scattered around the room.  You almost slip on a\nrotten piece of meat, but catch yourself just in time.",
+      "description": "You stand in the hobgoblin eating area.  There are a few rotting tables\nand many broken dishes scattered around the room.  You almost slip on a\nrotten piece of meat, but catch yourself just in time.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small room.",
+            "description": "You see a small room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6803,7 +6803,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a kitchen.",
+            "description": "You see a kitchen.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6822,7 +6822,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large room.",
+            "description": "You see a large room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6878,13 +6878,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a small room filled with flour, grain, fruit, and bat droppings.",
+      "description": "You stand in a small room filled with flour, grain, fruit, and bat droppings.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the mess hall.",
+            "description": "You see the mess hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -6941,14 +6941,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This kitchen hasn't been cleaned since the creation of humans.  The trash and\nspoiled food laying on the floor reach up to your knees.  Off to the side a\npot is boiling over.  A human hand floats in it.",
+      "description": "This kitchen hasn't been cleaned since the creation of humans.  The trash and\nspoiled food laying on the floor reach up to your knees.  Off to the side a\npot is boiling over.  A human hand floats in it.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the mess hall.",
+            "description": "You see the mess hall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7004,11 +7004,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You come to a place in the mine shaft where a tunnel leads down.  The\nsmall passage continues north and south.",
+      "description": "You come to a place in the mine shaft where a tunnel leads down.  The\nsmall passage continues north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see an almost caved in area.",
+            "description": "You see an almost caved in area.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7027,7 +7027,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small mine shaft.",
+            "description": "You see a small mine shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7047,7 +7047,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a hole.",
+            "description": "You see a hole.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7101,13 +7101,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small section where the mine wall has collapsed to reveal a\ntiny one-room cave.  The area is barely lit, but you can make out something\nmoving towards you.",
+      "description": "You are in a small section where the mine wall has collapsed to reveal a\ntiny one-room cave.  The area is barely lit, but you can make out something\nmoving towards you.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small mine shaft.",
+            "description": "You see a small mine shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7164,7 +7164,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a hole.",
+      "description": "You are in a hole.\n",
       "exit": [
         null,
         null,
@@ -7172,7 +7172,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small mine shaft.",
+            "description": "You see a small mine shaft.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,

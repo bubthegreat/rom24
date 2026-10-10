@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The mace is formed from solid brass, and engraved in strange hieroglyphs.",
+            "description": "The mace is formed from solid brass, and engraved in strange hieroglyphs.\n",
             "keyword": "egyptian mace"
           }
         }
@@ -109,7 +109,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The robes are colored a sandy off-white, and are in fact caked and covered\nwith sand as well.  You don't seem to be able to remove all of the sand, no\nmatter how much you try.",
+            "description": "The robes are colored a sandy off-white, and are in fact caked and covered\nwith sand as well.  You don't seem to be able to remove all of the sand, no\nmatter how much you try.\n",
             "keyword": "sand robes"
           }
         }
@@ -191,7 +191,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 15,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -212,7 +212,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The blade of the dirk is black, glassy obsidian, chipped razor sharp.",
+            "description": "The blade of the dirk is black, glassy obsidian, chipped razor sharp.\n",
             "keyword": "obsidian dirk"
           }
         }
@@ -295,9 +295,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 13,
+            "location": 2,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -307,9 +307,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 1,
+            "level": 13,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -328,7 +328,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The turban used to be white cloth, now it is covered with oil and dirt from\nthe head and hair of its previous owner, who must not have bathed much.",
+            "description": "The turban used to be white cloth, now it is covered with oil and dirt from\nthe head and hair of its previous owner, who must not have bathed much.\n",
             "keyword": "cloth turban"
           }
         }
@@ -419,7 +419,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The cloth wrappings are old, wrinkled, and stink of embalming fluid.",
+            "description": "The cloth wrappings are old, wrinkled, and stink of embalming fluid.\n",
             "keyword": "cloth wrappings"
           }
         }
@@ -509,7 +509,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The bottle is dusty and the fluid has a strange sickly-sweet smell to it.",
+            "description": "The bottle is dusty and the fluid has a strange sickly-sweet smell to it.\n",
             "keyword": "bottle fluid"
           }
         }
@@ -597,7 +597,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The jar is sticky and smells really bad.",
+            "description": "The jar is sticky and smells really bad.\n",
             "keyword": "jar formaldehyde"
           }
         }
@@ -678,8 +678,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 14,
-            "modifier": 20,
+            "location": 13,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -690,8 +690,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 13,
-            "modifier": 10,
+            "location": 14,
+            "modifier": 20,
             "type": -1,
             "valid": true,
             "where": 1
@@ -710,7 +710,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The ball of fire is hot to the touch and very very bright.",
+            "description": "The ball of fire is hot to the touch and very very bright.\n",
             "keyword": "ball fire"
           }
         }
@@ -772,7 +772,7 @@
       "value": [
         0,
         0,
-        0,
+        -1,
         0,
         0
       ],
@@ -796,8 +796,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -808,8 +808,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -828,7 +828,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scimitar is formed from solid stone, chipped and carved to perfection,\nwith a sharp, cold blade that is marred only by a few nicks here and there.",
+            "description": "The scimitar is formed from solid stone, chipped and carved to perfection,\nwith a sharp, cold blade that is marred only by a few nicks here and there.\n",
             "keyword": "stone scimitar"
           }
         }
@@ -920,7 +920,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The key is made from stone, but is otherwise unremarkable.",
+            "description": "The key is made from stone, but is otherwise unremarkable.\n",
             "keyword": "stone key"
           }
         }
@@ -1008,7 +1008,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The sarcophagus is engraved on the sides with the images of pharoahs,\ngreat wars fought long ago, mighty pyramids being constructed...\n\nA raised image atop the sarcophagus is formed in the visage of one of\nthe mighty pharoahs, painted in gold and studded with precious gems.\n\nYou see a small keyhole in the side of the sarcophagus.",
+            "description": "The sarcophagus is engraved on the sides with the images of pharoahs,\ngreat wars fought long ago, mighty pyramids being constructed...\n\nA raised image atop the sarcophagus is formed in the visage of one of\nthe mighty pharoahs, painted in gold and studded with precious gems.\n\nYou see a small keyhole in the side of the sarcophagus.\n",
             "keyword": "stone sarcophagus"
           }
         }
@@ -1094,7 +1094,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The dust is old.  As you sift it through your hands you find tiny chips\nof aged bone inside -- it must be the ancient remains of something.",
+            "description": "The dust is old.  As you sift it through your hands you find tiny chips\nof aged bone inside -- it must be the ancient remains of something.\n",
             "keyword": "dust"
           }
         }
@@ -1182,7 +1182,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scarab is intricately detailed, down to the tiny hairs on its\ninsectile legs and the faceting of the emeralds in its eyes.",
+            "description": "The scarab is intricately detailed, down to the tiny hairs on its\ninsectile legs and the faceting of the emeralds in its eyes.\n",
             "keyword": "scarab"
           }
         }
@@ -1263,8 +1263,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "location": 17,
+            "modifier": -5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1275,8 +1275,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 17,
-            "modifier": -5,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1295,7 +1295,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The lamp is quite old and tarnished.  You rub at it to get some of the\ngrime off, but it doesn't seem like anybody is home.",
+            "description": "The lamp is quite old and tarnished.  You rub at it to get some of the\ngrime off, but it doesn't seem like anybody is home.\n",
             "keyword": "lamp"
           }
         }
@@ -1382,9 +1382,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 1,
+            "level": 14,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1394,7 +1394,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 14,
             "location": 3,
             "modifier": 1,
             "type": -1,
@@ -1406,9 +1406,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 14,
+            "location": 4,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1427,7 +1427,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The ankh is a small brass symbol of an ancient religion.\nIt glows with a soft bright light that is soothing to you.",
+            "description": "The ankh is a small brass symbol of an ancient religion.\nIt glows with a soft bright light that is soothing to you.\n",
             "keyword": "ankh"
           }
         }
@@ -1520,7 +1520,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The book has well-worn pages, containing many befuddling riddles\nto surprise, confuse, and amuse you.  You find yourself bewildered\nby its contents and put it down to sort your head out.",
+            "description": "The book has well-worn pages, containing many befuddling riddles\nto surprise, confuse, and amuse you.  You find yourself bewildered\nby its contents and put it down to sort your head out.\n",
             "keyword": "book riddles"
           }
         }
@@ -1600,9 +1600,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 26,
+            "location": 5,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1612,7 +1612,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 26,
             "location": 18,
             "modifier": 2,
             "type": -1,
@@ -1624,9 +1624,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 5,
-            "modifier": 1,
+            "level": 26,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1645,7 +1645,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The massive paw has straps on it formed of bronze, so that it will\nfit snugly over your hand.  As you put it on, it melds with your hand,\nbecoming an extension of your arm.",
+            "description": "The massive paw has straps on it formed of bronze, so that it will\nfit snugly over your hand.  As you put it on, it melds with your hand,\nbecoming an extension of your arm.\n",
             "keyword": "lion paw"
           }
         }
@@ -1736,7 +1736,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You cannot decipher the strange hieroglyphics that cover the\nsheet of parchment.",
+            "description": "You cannot decipher the strange hieroglyphics that cover the\nsheet of parchment.\n",
             "keyword": "answer hieroglyphics"
           }
         }
@@ -1826,7 +1826,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The treasure is incredibly large, filled with gold coins and valuables, more\nwealth than you could ever possibly imagine accumulated in one place.",
+            "description": "The treasure is incredibly large, filled with gold coins and valuables, more \nwealth than you could ever possibly imagine accumulated in one place.\n",
             "keyword": "treasure"
           }
         }
@@ -1914,7 +1914,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You think you see some coins and valuables glinting amongst the grains of sand.",
+            "description": "You think you see some coins and valuables glinting amongst the grains of sand.\n",
             "keyword": "pile sand"
           }
         }
@@ -1994,32 +1994,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 14,
-            "modifier": -100,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": -50,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 5,
+            "level": 0,
+            "location": 1,
             "modifier": -3,
             "type": -1,
             "valid": true,
@@ -2030,7 +2006,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 2,
             "modifier": -3,
             "type": -1,
@@ -2042,9 +2018,33 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
+            "level": 0,
+            "location": 5,
             "modifier": -3,
+            "type": -1,
+            "valid": true,
+            "where": 1
+          }
+        },
+        {
+          "__class__/rom24.handler_game.AFFECT_DATA": {
+            "bitvector": 0,
+            "duration": -1,
+            "level": 0,
+            "location": 13,
+            "modifier": -50,
+            "type": -1,
+            "valid": true,
+            "where": 1
+          }
+        },
+        {
+          "__class__/rom24.handler_game.AFFECT_DATA": {
+            "bitvector": 0,
+            "duration": -1,
+            "level": 0,
+            "location": 14,
+            "modifier": -100,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2063,7 +2063,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Rumor has it that whomever disturbs the grave of the mummy shall be\ncursed for all eternity, and that the descendents of that person shall\nlikewise be cursed for ten generations to follow.",
+            "description": "Rumor has it that whomever disturbs the grave of the mummy shall be \ncursed for all eternity, and that the descendents of that person shall\nlikewise be cursed for ten generations to follow.\n",
             "keyword": "curse mummy"
           }
         }
@@ -2158,7 +2158,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The elixir is deceptively small.  Something tells you that its\ncontents are truly quite potent.  Perhaps too potent for ordinary\nmortals to attempt to consume.",
+            "description": "The elixir is deceptively small.  Something tells you that its\ncontents are truly quite potent.  Perhaps too potent for ordinary\nmortals to attempt to consume.\n",
             "keyword": "small elixir"
           }
         }
@@ -2239,9 +2239,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 33,
+            "location": 12,
+            "modifier": 25,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2251,19 +2251,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 14,
-            "modifier": 30,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
+            "level": 33,
             "location": 13,
             "modifier": 10,
             "type": -1,
@@ -2275,9 +2263,21 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 25,
+            "level": 33,
+            "location": 14,
+            "modifier": 30,
+            "type": -1,
+            "valid": true,
+            "where": 1
+          }
+        },
+        {
+          "__class__/rom24.handler_game.AFFECT_DATA": {
+            "bitvector": 0,
+            "duration": -1,
+            "level": 33,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2296,7 +2296,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This beautiful mask was shaped from solid gold and magically enchanted\nto perfectly fit the face of any who choose to wear it, its golden features\nand turquoise highlights even moving to match the expressions of the face\nof the wearer.",
+            "description": "This beautiful mask was shaped from solid gold and magically enchanted\nto perfectly fit the face of any who choose to wear it, its golden features\nand turquoise highlights even moving to match the expressions of the face\nof the wearer.\n",
             "keyword": "golden mask"
           }
         }
@@ -2387,7 +2387,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Aha!\n\nYou see a multifaceted gemstone, which strangely reflects no\nlight, making it very hard to see when it lies on the ground.",
+            "description": "Aha!\n\nYou see a multifaceted gemstone, which strangely reflects no\nlight, making it very hard to see when it lies on the ground.\n",
             "keyword": "diamond"
           }
         }
@@ -2467,7 +2467,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 24,
             "location": 20,
             "modifier": -2,
             "type": -1,
@@ -2488,7 +2488,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This small brass shaft is a holy weapon used by the ancient people of\nthis land to defend against the deadliest of foes.  It shines with the\nbrilliant blazing light of the sun.",
+            "description": "This small brass shaft is a holy weapon used by the ancient people of \nthis land to defend against the deadliest of foes.  It shines with the \nbrilliant blazing light of the sun.\n",
             "keyword": "sun wand"
           }
         }
@@ -2573,8 +2573,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 12,
-            "modifier": 20,
+            "location": 3,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2585,8 +2585,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 3,
-            "modifier": 1,
+            "location": 12,
+            "modifier": 20,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2605,7 +2605,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The ring is small, smooth, sandy-colored and unremarkable, save that\nit gives off a continuous low humming noise that tickles your fingertips.",
+            "description": "The ring is small, smooth, sandy-colored and unremarkable, save that\nit gives off a continuous low humming noise that tickles your fingertips.\n",
             "keyword": "sandy ring"
           }
         }
@@ -2690,7 +2690,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 4,
             "modifier": 1,
             "type": -1,
@@ -2711,7 +2711,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The golden sphinx is incredibly detailed and very small, fitting easily\ninto the palm of your hand.  You can even make out the expression\nof wisdom and peace on its face.",
+            "description": "The golden sphinx is incredibly detailed and very small, fitting easily\ninto the palm of your hand.  You can even make out the expression\nof wisdom and peace on its face.\n",
             "keyword": "golden sphinx"
           }
         }
@@ -2794,9 +2794,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 14,
-            "modifier": 30,
+            "level": 32,
+            "location": 1,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2806,9 +2806,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 2,
+            "level": 32,
+            "location": 14,
+            "modifier": 30,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2827,7 +2827,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "These magically fashioned leggings impart the strength and stamina\nof the mightiest of the ancient sphinxes.  You feel ancient power\nemanating from them; they seem to be almost alive.",
+            "description": "These magically fashioned leggings impart the strength and stamina\nof the mightiest of the ancient sphinxes.  You feel ancient power \nemanating from them; they seem to be almost alive.\n",
             "keyword": "sphinxian leggings"
           }
         }

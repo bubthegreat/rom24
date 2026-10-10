@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196771,
+          "bits": 131235,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -870,
       "area": "Thalos",
       "armor": [
-        -6,
-        -6,
-        -6,
-        2
+        -60,
+        -60,
+        -60,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It has a large central eye that projects an anti-magic ray and ten\neyestalks atop the round body which can do anything from charm you\nto disintegrate you.  Beholders are not known for their personality.",
+      "description": "It has a large central eye that projects an anti-magic ray and ten\neyestalks atop the round body which can do anything from charm you\nto disintegrate you.  Beholders are not known for their personality.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "You meet a beholder's deadly gaze!",
+      "long_descr": "You meet a beholder's deadly gaze!\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The mighty beholder",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -999,
       "area": "Thalos",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is a creature with the upper torso of a beautiful woman, but the lower\nbody of a four-legged beast.  She licks her lips as she looks at you greedily.",
+      "description": "This is a creature with the upper torso of a beautiful woman, but the lower\nbody of a four-legged beast.  She licks her lips as she looks at you greedily.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A strange lamia stands here waiting for her next meal.",
+      "long_descr": "A strange lamia stands here waiting for her next meal.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65767,
+          "bits": 231,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 10,
       "area": "Thalos",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A strong, wooden chest bound with iron straps and a heavy pad-lock on the\nfront.",
+      "description": "A strong, wooden chest bound with iron straps and a heavy pad-lock on the\nfront.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A strong chest lies in one corner of the room.",
+      "long_descr": "A strong chest lies in one corner of the room.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The mimic",
       "silver": 0,
       "size": 2,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65767,
+          "bits": 231,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -10,
       "area": "Thalos",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "Two skeletons lie crushed under a large boulder.",
+      "long_descr": "Two skeletons lie crushed under a large boulder.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The mimic",
       "silver": 0,
       "size": 2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65767,
+          "bits": 231,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": -140,
       "area": "Thalos",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "The stone floor of this house has been ripped apart.",
+      "long_descr": "The stone floor of this house has been ripped apart.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The mimic",
       "silver": 0,
       "size": 2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65767,
+          "bits": 231,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 200,
       "area": "Thalos",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "Some broken shards of pottery lie strewn about the floor.",
+      "long_descr": "Some broken shards of pottery lie strewn about the floor.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The mimic",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65767,
+          "bits": 231,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 0,
       "area": "Thalos",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A few wooden planks lie stacked on a low shelf.",
+      "long_descr": "A few wooden planks lie stacked on a low shelf.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1732,7 +1732,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The mimic",
       "silver": 0,
       "size": 2,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 0,
       "area": "Thalos",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A cute little lizard, that is, if you like reptiles!",
+      "description": "A cute little lizard, that is, if you like reptiles!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A small horned lizard flicks his tongue and slithers away.",
+      "long_descr": "A small horned lizard flicks his tongue and slithers away.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The horned lizard",
       "silver": 0,
       "size": 2,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 600,
       "area": "Thalos",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It is a big chunk of rock that has been magically formed into a giant\nstone creature. He stands here still guarding the city.",
+      "description": "It is a big chunk of rock that has been magically formed into a giant\nstone creature. He stands here still guarding the city.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "In the corner you see a large, stone golem faithfully standing watch.",
+      "long_descr": "In the corner you see a large, stone golem faithfully standing watch.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -2260,7 +2260,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The stone golem",
       "silver": 0,
       "size": 2,

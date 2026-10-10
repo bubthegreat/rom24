@@ -11,7 +11,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 35,
             "location": 1,
             "modifier": 1,
             "type": -1,
@@ -111,9 +111,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 3,
+            "level": 50,
+            "location": 4,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -123,9 +123,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": -1,
+            "level": 50,
+            "location": 18,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -225,7 +225,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 35,
             "location": 2,
             "modifier": 2,
             "type": -1,
@@ -325,8 +325,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 48,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -337,8 +337,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 48,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -432,7 +432,20 @@
       "_equipped_to": null,
       "_equips_to": null,
       "_room_vnum": null,
-      "affected": [],
+      "affected": [
+        {
+          "__class__/rom24.handler_game.AFFECT_DATA": {
+            "bitvector": 524288,
+            "duration": -1,
+            "level": 25,
+            "location": 0,
+            "modifier": 0,
+            "type": -1,
+            "valid": true,
+            "where": 0
+          }
+        }
+      ],
       "area": "Olympus",
       "available_light": 0,
       "carry_number": 0,
@@ -611,7 +624,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 47,
             "location": 4,
             "modifier": 2,
             "type": -1,
@@ -713,8 +726,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 47,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -725,8 +738,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 47,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -827,7 +840,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 27,
             "location": 13,
             "modifier": 25,
             "type": -1,
@@ -1012,7 +1025,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 25,
             "location": 12,
             "modifier": 25,
             "type": -1,
@@ -1113,9 +1126,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 3,
+            "level": 35,
+            "location": 4,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1125,9 +1138,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 2,
+            "level": 35,
+            "location": 19,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1226,7 +1239,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 30,
             "location": 4,
             "modifier": 1,
             "type": -1,
@@ -2061,7 +2074,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 40,
             "location": 12,
             "modifier": 50,
             "type": -1,
@@ -2162,7 +2175,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 50,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -2262,7 +2275,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 17,
             "location": 13,
             "modifier": 15,
             "type": -1,
@@ -2619,7 +2632,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".\n                              The Secret Map Of\n                               *****OLYMPUS*****\n\n                                   (Hermes)\n                                   Bedroom    The Portal\n                                      |           |\n                                   Northern  Hall of Gods\n                                     Hall    /\n                        Western       |    /    Eastern\n              Bedroom----Hall----Second Floor----Hall----Bedroom\n              (Hera)            /     |                 (Poseidon)\n                         Stairway  Southern\n          (Prometheus)       |       Hall                    North\n              Cell    /Throne Room    |                        |  /Up\n                |   /     (Zeus)   Bedroom                     |/\n       Cell-Dungeon-Cell     |                          West---+---East\n  (Chimera)(Jailor)(Chimera) |                                /|\n                             |                          Down/  |\n                  Kitchen    |     Stable                    South\n        (Odin)       |       |       |       (Ra)\n        Guest     Western  Castle  Eastern   Guest      ()Mob Location\n       Quarters----Wing----Entry----Wing----Quarters\n                     |       |       |\n                  Storage   Z|   Storage Room\n                   Room     e|\n                            u|  Believer\n                            s|     |    (Hephaestus)\n                             |  Planning---Smithy\n                            S|  Room(Ares)   |\n                            t|               |  (Clive)\n                 (Alchemist) +--Ares Street--+--Weapon\n                    Mystery  |               |   Shop\n                    Shop-----+               |\n                             |            Armoury\n                   Residence-+-Residence  (Samuel)\n                   (Apollo)  |  (Athena)\n                             |\n             (Julius)Bakery--+\n                             |\n                       **Entrance**\n                            /\n                      Mountain",
+            "description": ".\n                              The Secret Map Of\n                               *****OLYMPUS*****\n \n                                   (Hermes)\n                                   Bedroom    The Portal\n                                      |           |\n                                   Northern  Hall of Gods\n                                     Hall    /\n                        Western       |    /    Eastern\n              Bedroom----Hall----Second Floor----Hall----Bedroom\n              (Hera)            /     |                 (Poseidon)\n                         Stairway  Southern\n          (Prometheus)       |       Hall                    North\n              Cell    /Throne Room    |                        |  /Up\n                |   /     (Zeus)   Bedroom                     |/\n       Cell-Dungeon-Cell     |                          West---+---East\n  (Chimera)(Jailor)(Chimera) |                                /|\n                             |                          Down/  |\n                  Kitchen    |     Stable                    South\n        (Odin)       |       |       |       (Ra)\n        Guest     Western  Castle  Eastern   Guest      ()Mob Location\n       Quarters----Wing----Entry----Wing----Quarters\n                     |       |       |\n                  Storage   Z|   Storage Room\n                   Room     e|\n                            u|  Believer\n                            s|     |    (Hephaestus)\n                             |  Planning---Smithy\n                            S|  Room(Ares)   |\n                            t|               |  (Clive)\n                 (Alchemist) +--Ares Street--+--Weapon\n                    Mystery  |               |   Shop\n                    Shop-----+               |\n                             |            Armoury\n                   Residence-+-Residence  (Samuel)\n                   (Apollo)  |  (Athena)\n                             |\n             (Julius)Bakery--+\n                             |\n                       **Entrance**\n                            /\n                      Mountain\n",
             "keyword": "map olympus secret"
           }
         }

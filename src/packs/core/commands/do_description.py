@@ -12,21 +12,20 @@ def do_description(ctx):
     ch = ctx.ch
     argument = ctx.arg
     # Stock act_info.c do_description (2412-2486). Stock ends each line
-    # with "\n\r"; the port keeps "\n". Stock text always ends in a line
-    # end; a mob's JSON area text has lost its last one, so put it back.
+    # with "\n\r"; the port keeps "\n".
     desc = ch.description
-    if desc and not desc.endswith("\n"):
-        desc += "\n"
     if argument:
         argument = game_utils.smash_tilde(argument)
         if argument[0] == "-":
             if not desc:
                 ch.send("No lines left to remove.\n")
                 return
-            # Stock walks back past the last line end to the one before it
-            # and cuts there: the last line goes. With no earlier line end,
-            # the whole description is cleared.
-            cut = desc.rfind("\n", 0, len(desc) - 1)
+            # Stock walks back to the last line end, then to the one before
+            # it, and cuts there: the last line goes. With no earlier line
+            # end, the whole description is cleared. (A description always
+            # ends in a line end, except one set by "string desc".)
+            last = desc.rfind("\n")
+            cut = desc.rfind("\n", 0, last) if last >= 0 else -1
             if cut >= 0:
                 ch.description = desc[: cut + 1]
                 ch.send("Your description is:\n")

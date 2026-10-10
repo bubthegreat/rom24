@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 0,
       "area": "Arachnos",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks freshly hatched and sprightly.  His young fangs are just\ngrowing in as of late.",
+      "description": "He looks freshly hatched and sprightly.  His young fangs are just\ngrowing in as of late.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "The young spider is ballooning by you.",
+      "long_descr": "The young spider is ballooning by you.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65607,
+          "bits": 71,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -1000,
       "area": "Arachnos",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Old, scaly, but still with a lot of bite in him left.",
+      "description": "Old, scaly, but still with a lot of bite in him left.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 24,
-      "long_descr": "Yevaud the Usurper of Midgaard is here, grinning evilly at you.",
+      "long_descr": "Yevaud the Usurper of Midgaard is here, grinning evilly at you.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -379,7 +379,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle dragon yevaud",
+      "name": "oldstyle dragon Yevaud",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": -300,
       "area": "Arachnos",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Wolf Spider is hairy, very hairy.",
+      "description": "The Wolf Spider is hairy, very hairy.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "The Wolf Spider is here, licking its bloody fangs.",
+      "long_descr": "The Wolf Spider is here, licking its bloody fangs.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -400,
       "area": "Arachnos",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You notice an evil look in his eyes.",
+      "description": "You notice an evil look in his eyes.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "The orc is stuck in the web and he can't get out.",
+      "long_descr": "The orc is stuck in the web and he can't get out.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1089,7 +1089,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You notice a glazed look in her eyes.",
+      "description": "You notice a glazed look in her eyes.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "The Queen Wasp is here, thinking that you would make a tasty offering\nto her master.",
+      "long_descr": "The Queen Wasp is here, thinking that you would make a tasty offering\nto her master.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -300,
       "area": "Arachnos",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "An ordinary drone spider.",
+      "description": "An ordinary drone spider.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "The drone spider walks around doing her master's bidding.",
+      "long_descr": "The drone spider walks around doing her master's bidding.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 1000,
       "area": "Arachnos",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She winks in and out.",
+      "description": "She winks in and out.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "The ethereal spider strides here, traveling to different worlds.",
+      "long_descr": "The ethereal spider strides here, traveling to different worlds.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 0,
       "area": "Arachnos",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The slave does not mind you, but will fight like a warrior if attacked.",
+      "description": "The slave does not mind you, but will fight like a warrior if attacked.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "The slave works here relentlessly.",
+      "long_descr": "The slave works here relentlessly.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65685,
+          "bits": 149,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 1000,
       "area": "Arachnos",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Demoniac in nature, but more mischievous.  He twiddles his thumbs\nand creates a magical treasure!",
+      "description": "Demoniac in nature, but more mischievous.  He twiddles his thumbs\nand creates a magical treasure!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "The quasit blinks in and out, grinning at you.",
+      "long_descr": "The quasit blinks in and out, grinning at you.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": -800,
       "area": "Arachnos",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Bird Spider has very powerful jaws.",
+      "description": "The Bird Spider has very powerful jaws.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "The Bird Spider snaps its powerful jaws.",
+      "long_descr": "The Bird Spider snaps its powerful jaws.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -400,
       "area": "Arachnos",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A dishevelled veteran warrior in disguise is what he is, but he\nmeans well.",
+      "description": "A dishevelled veteran warrior in disguise is what he is, but he\nmeans well.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "The Hermit sits here and warns, \"Go back before it's too late!\"",
+      "long_descr": "The Hermit sits here and warns, \"Go back before it's too late!\"\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 1000,
       "area": "Arachnos",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He delves deeper into you as you stare at him.",
+      "description": "He delves deeper into you as you stare at him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "The Donjonkeeper eyes you and wonders how pure your soul is.",
+      "long_descr": "The Donjonkeeper eyes you and wonders how pure your soul is.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": 250,
       "area": "Arachnos",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 4,
-      "description": "He looks like a lazy bum who sleeps half the time.",
+      "description": "He looks like a lazy bum who sleeps half the time.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 17,
-      "long_descr": "The guardian is obviously not doing his job.",
+      "long_descr": "The guardian is obviously not doing his job.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -1000,
       "area": "Arachnos",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She is a very attractive spider with an ornate gown.  She tempts you\ninto being one of her many slaves.  She does not possess the venomous\nfangs of normal spiders, but then, as you realize, she does not need\nthem.",
+      "description": "She is a very attractive spider with an ornate gown.  She tempts you\ninto being one of her many slaves.  She does not possess the venomous\nfangs of normal spiders, but then, as you realize, she does not need\nthem.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "Arachnos the Empress of Spiders welcomes you with an evil smile.",
+      "long_descr": "Arachnos the Empress of Spiders welcomes you with an evil smile.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 1000,
       "area": "Arachnos",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She is the last bastion of good in this realm.  Her mission is to\nsomeday free the slaves of the Empress.",
+      "description": "She is the last bastion of good in this realm.  Her mission is to\nsomeday free the slaves of the Empress.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "The Ki-Rin smiles good-naturedly to you.",
+      "long_descr": "The Ki-Rin smiles good-naturedly to you.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": 1000,
       "area": "Arachnos",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Rather small, you almost feel sad in killing it.",
+      "description": "Rather small, you almost feel sad in killing it.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A wormkin with no teeth plays here.",
+      "long_descr": "A wormkin with no teeth plays here.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": 100,
       "area": "Arachnos",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A medium-sized dragon--seems it hasn't killed anything yet by itself.",
+      "description": "A medium-sized dragon--seems it hasn't killed anything yet by itself.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "A wormkin that has grown a bit stares at you inquisitively.",
+      "long_descr": "A wormkin that has grown a bit stares at you inquisitively.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": -350,
       "area": "Arachnos",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This disgusting creature is at the size of a human crawling on all four.  It\nhas eight hairy legs that gives it a tremendous speed on almost any surface and\nsharp poisonous fangs to paralyze or kill its prey.",
+      "description": "This disgusting creature is at the size of a human crawling on all four.  It\nhas eight hairy legs that gives it a tremendous speed on almost any surface and\nsharp poisonous fangs to paralyze or kill its prey.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A huge, poisonous spider is here.",
+      "long_descr": "A huge, poisonous spider is here.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -4636,7 +4636,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the huge, poisonous spider",
       "silver": 0,
       "size": 2,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": -1000,
       "area": "Arachnos",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This disgusting creature is at the size of a small elephant.  It has eight\nhuge, hairy legs that would give it a tremendous speed on almost any surface\nif it wasn't so immensely fat.  Its large, bulbous eyes stare back at you.",
+      "description": "This disgusting creature is at the size of a small elephant.  It has eight\nhuge, hairy legs that would give it a tremendous speed on almost any surface\nif it wasn't so immensely fat.  Its large, bulbous eyes stare back at you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "The huge, bulky Queen Spider is here.",
+      "long_descr": "The huge, bulky Queen Spider is here.\n",
       "mana": 100,
       "mana_dice": [
         7,

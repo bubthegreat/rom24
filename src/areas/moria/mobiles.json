@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -200,
       "area": "Moria",
       "armor": [
-        -1,
+        -10,
         0,
-        3,
-        6
+        30,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It sways back and forth contemplating whether or not to eat you.",
+      "description": "It sways back and forth contemplating whether or not to eat you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "The huge python rears its head and hisses at you.",
+      "long_descr": "The huge python rears its head and hisses at you. \n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the huge python",
       "silver": 0,
       "size": 3,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        2,
-        3,
-        5,
-        8
+        20,
+        30,
+        50,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It looks harmless enough.  Or is it?",
+      "description": "It looks harmless enough.  Or is it?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A small green garter snake slithers along the floor.",
+      "long_descr": "A small green garter snake slithers along the floor.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -412,7 +412,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the garter snake",
       "silver": 0,
       "size": 1,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 100,
       "area": "Moria",
       "armor": [
-        6,
-        7,
-        9,
-        10
+        60,
+        70,
+        90,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It looks completely harmless but who knows for sure?",
+      "description": "It looks completely harmless but who knows for sure?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A small centipede here is looking for vegetation.",
+      "long_descr": "A small centipede here is looking for vegetation.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the centipede",
       "silver": 0,
       "size": 0,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589893,
+          "bits": 524357,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It looks ugly enough to scare its own mother.",
+      "description": "It looks ugly enough to scare its own mother.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "An ugly kobold mumbles something under its breath.",
+      "long_descr": "An ugly kobold mumbles something under its breath.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the kobold",
       "silver": 0,
       "size": 1,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589925,
+          "bits": 524389,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": -400,
       "area": "Moria",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You notice a slight tinge of madness in his eyes.",
+      "description": "You notice a slight tinge of madness in his eyes.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "This orc is frothing around the mouth.  Better stay away.",
+      "long_descr": "This orc is frothing around the mouth.  Better stay away.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589893,
+          "bits": 524357,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -500,
       "area": "Moria",
       "armor": [
-        4,
-        5,
-        5,
-        8
+        40,
+        50,
+        50,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The orc says, \"Whatcha look'n at?\"",
+      "description": "The orc says, \"Whatcha look'n at?\"\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "This large orc is looking for someone small to pick on.",
+      "long_descr": "This large orc is looking for someone small to pick on.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the large orc",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589863,
+          "bits": 524327,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -300,
       "area": "Moria",
       "armor": [
-        1,
-        -1,
-        2,
-        5
+        10,
+        -10,
+        20,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He's surely a strong, brainless fighter.  Like you.",
+      "description": "He's surely a strong, brainless fighter.  Like you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "This tall warrior has more scars than even you!",
+      "long_descr": "This tall warrior has more scars than even you!\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589861,
+          "bits": 524325,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": -400,
       "area": "Moria",
       "armor": [
-        4,
-        5,
-        4,
-        8
+        40,
+        50,
+        40,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He seems to know his way with weapons.  And he wants\nto show you what he can do!",
+      "description": "He seems to know his way with weapons.  And he wants\nto show you what he can do!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "This veteran warrior is old enough to be your father.",
+      "long_descr": "This veteran warrior is old enough to be your father.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 590021,
+          "bits": 524485,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": -300,
       "area": "Moria",
       "armor": [
-        6,
-        5,
-        5,
-        8
+        60,
+        50,
+        50,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Looking into the eyes of this poor soul makes you feel\nsad as you see the terror and fear in its eyes.  Why\ndon't you put it out of its misery?",
+      "description": "Looking into the eyes of this poor soul makes you feel\nsad as you see the terror and fear in its eyes.  Why\ndon't you put it out of its misery?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A small beat-up hobgoblin cringes in the corner.",
+      "long_descr": "A small beat-up hobgoblin cringes in the corner.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114147,
+          "bits": 1048611,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2407,9 +2407,9 @@
       "area": "Moria",
       "armor": [
         0,
-        2,
-        2,
-        5
+        20,
+        20,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A closer look reveals a hungry demeanor.  Don't get too close!",
+      "description": "A closer look reveals a hungry demeanor.  Don't get too close!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A sickly brown snake watches you with caution.",
+      "long_descr": "A sickly brown snake watches you with caution.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2524,7 +2524,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the snake",
       "silver": 0,
       "size": 2,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        4,
-        7,
-        5,
-        10
+        40,
+        70,
+        50,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The centipede doesn't really seem to notice you.",
+      "description": "The centipede doesn't really seem to notice you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A white centipede crawls along the cave floors randomly.",
+      "long_descr": "A white centipede crawls along the cave floors randomly.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2788,7 +2788,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the centipede",
       "silver": 0,
       "size": 1,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589893,
+          "bits": 524357,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -500,
       "area": "Moria",
       "armor": [
-        2,
-        2,
-        1,
-        5
+        20,
+        20,
+        10,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Red, bloodshot eyes and drool dripping from its mouth makes you\nwonder just how far away you should be.",
+      "description": "Red, bloodshot eyes and drool dripping from its mouth makes you\nwonder just how far away you should be.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A large hobgoblin is here wondering if he should tear you apart.",
+      "long_descr": "A large hobgoblin is here wondering if he should tear you apart.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589925,
+          "bits": 524389,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -800,
       "area": "Moria",
       "armor": [
-        3,
-        3,
-        2,
-        5
+        30,
+        30,
+        20,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you already know, orcs have quite a ravenous appetite.\nCare to be dinner?",
+      "description": "As you already know, orcs have quite a ravenous appetite.  \nCare to be dinner?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "An orc is here, looking for something (or perhaps someone) to eat.",
+      "long_descr": "An orc is here, looking for something (or perhaps someone) to eat.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the orc",
       "silver": 0,
       "size": 2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3465,7 +3465,7 @@
         0,
         0,
         0,
-        4
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Huge claws and big teeth make quite a fearsome opponent for\nthe weary.  Are you next?",
+      "description": "Huge claws and big teeth make quite a fearsome opponent for\nthe weary.  Are you next?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A mountain lion bears its teeth at the sight of more food.",
+      "long_descr": "A mountain lion bears its teeth at the sight of more food.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the mountain lion",
       "silver": 0,
       "size": 3,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589889,
+          "bits": 524353,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3727,9 +3727,9 @@
       "area": "Moria",
       "armor": [
         0,
-        -2,
+        -20,
         0,
-        4
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The hill giant looks like he's about 9 feet tall. By his actions you\ncome to the conclusion that he's not very intelligent.  A perfect\nplaymate for you.",
+      "description": "The hill giant looks like he's about 9 feet tall. By his actions you\ncome to the conclusion that he's not very intelligent.  A perfect\nplaymate for you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "A hill giant is here tossing rocks around.  Marbles perhaps?",
+      "long_descr": "A hill giant is here tossing rocks around.  Marbles perhaps?\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196647,
+          "bits": 131111,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        -2,
-        -2,
-        -2,
-        2
+        -20,
+        -20,
+        -20,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This guy can ace the SAT with his frontal lobe tied behind his back.",
+      "description": "This guy can ace the SAT with his frontal lobe tied behind his back.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "A small intelligent looking mage is standing here. It looks like he\nknows his way with magic.",
+      "long_descr": "A small intelligent looking mage is standing here. It looks like he\nknows his way with magic. \n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589863,
+          "bits": 524327,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4255,9 +4255,9 @@
       "area": "Moria",
       "armor": [
         0,
-        -3,
-        2,
-        6
+        -30,
+        20,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Whilst you look at this troll, you realize he is trying to\nfigure just how tender you are.",
+      "description": "Whilst you look at this troll, you realize he is trying to\nfigure just how tender you are.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "This large mean-looking troll wants to take a closer look at you.",
+      "long_descr": "This large mean-looking troll wants to take a closer look at you.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4520,8 +4520,8 @@
       "armor": [
         0,
         0,
-        2,
-        6
+        20,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You take a closer look at this large snake while it tries to\nbite your head off!",
+      "description": "You take a closer look at this large snake while it tries to\nbite your head off!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A large green snake is guardian for something.",
+      "long_descr": "A large green snake is guardian for something.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4636,7 +4636,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the guardian snake",
       "silver": 0,
       "size": 2,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327813,
+          "bits": 262277,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        2,
-        4,
-        3,
-        7
+        20,
+        40,
+        30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Well COUNT your money!",
+      "description": "Well COUNT your money!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A thief, all dressed in black.",
+      "long_descr": "A thief, all dressed in black.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4900,7 +4900,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the thief",
       "silver": 0,
       "size": 2,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 590053,
+          "bits": 524517,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": -200,
       "area": "Moria",
       "armor": [
-        4,
-        5,
-        5,
-        8
+        40,
+        50,
+        50,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Yrkk..  He belches in your face!",
+      "description": "Yrkk..  He belches in your face!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "An ugly orc is standing here waiting for someone to practice on.",
+      "long_descr": "An ugly orc is standing here waiting for someone to practice on.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114115,
+          "bits": 1048579,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": 300,
       "area": "Moria",
       "armor": [
-        3,
-        6,
-        4,
-        10
+        30,
+        60,
+        40,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It doesn't seem to pay any attention towards you.  You are probably\nnot important.",
+      "description": "It doesn't seem to pay any attention towards you.  You are probably\nnot important.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A small harmless centipede is here looking for some vegetation to eat.",
+      "long_descr": "A small harmless centipede is here looking for some vegetation to eat.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5428,7 +5428,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a centipede",
       "silver": 0,
       "size": 1,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589925,
+          "bits": 524389,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,10 +5574,10 @@
       "alignment": -300,
       "area": "Moria",
       "armor": [
-        3,
-        2,
-        4,
-        6
+        30,
+        20,
+        40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He doesn't look friendly at all...  He is no Mr. Rogers!",
+      "description": "He doesn't look friendly at all...  He is no Mr. Rogers!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A human warrior grins an evil grin in your face.",
+      "long_descr": "A human warrior grins an evil grin in your face.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589925,
+          "bits": 524389,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,10 +5838,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        5,
-        5,
-        5,
-        10
+        50,
+        50,
+        50,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It looks a little sick.  Something he ate maybe?",
+      "description": "It looks a little sick.  Something he ate maybe?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A green kobold hobbles along the cave walls puking periodically.",
+      "long_descr": "A green kobold hobbles along the cave walls puking periodically.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -5956,7 +5956,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the green kobold",
       "silver": 0,
       "size": 1,
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6102,10 +6102,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        4,
-        4,
-        4,
-        6
+        40,
+        40,
+        40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Bzzzt.  Zap.  Crackle.  Speak about static electricity!",
+      "description": "Bzzzt.  Zap.  Crackle.  Speak about static electricity!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A blue bat flies in circles while electrical charges arc here and there.",
+      "long_descr": "A blue bat flies in circles while electrical charges arc here and there.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6220,7 +6220,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the blue bat",
       "silver": 0,
       "size": 0,
@@ -6349,7 +6349,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6366,10 +6366,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        4,
-        4,
-        4,
-        6
+        40,
+        40,
+        40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6395,7 +6395,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You can definitely feel some heat from this thing.  A fever perhaps?",
+      "description": "You can definitely feel some heat from this thing.  A fever perhaps?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A red bat hangs upside down from the ceiling, glowing.",
+      "long_descr": "A red bat hangs upside down from the ceiling, glowing.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6484,7 +6484,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the red bat",
       "silver": 0,
       "size": 0,
@@ -6613,7 +6613,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6630,10 +6630,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        4,
-        4,
-        4,
-        6
+        40,
+        40,
+        40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6659,7 +6659,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Whew!  What a stinker!",
+      "description": "Whew!  What a stinker!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A green bat flies from wall to wall leaving an awful smell.",
+      "long_descr": "A green bat flies from wall to wall leaving an awful smell.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6748,7 +6748,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the green bat",
       "silver": 0,
       "size": 0,
@@ -6877,7 +6877,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6894,10 +6894,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        4,
-        4,
-        4,
-        6
+        40,
+        40,
+        40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6923,7 +6923,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Brrr!  You almost can't distinguish this bat from an ice cube.",
+      "description": "Brrr!  You almost can't distinguish this bat from an ice cube.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6958,7 +6958,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A white bat rests on the ceiling.  You wonder where the cold is coming from.",
+      "long_descr": "A white bat rests on the ceiling.  You wonder where the cold is coming from.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -7012,7 +7012,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the white bat",
       "silver": 0,
       "size": 0,
@@ -7141,7 +7141,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7158,10 +7158,10 @@
       "alignment": -100,
       "area": "Moria",
       "armor": [
-        4,
-        4,
-        4,
-        6
+        40,
+        40,
+        40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7187,7 +7187,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Amazing!  This bat is grooming itself with acid!",
+      "description": "Amazing!  This bat is grooming itself with acid!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7222,7 +7222,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A black bat flies from wall to wall leaving something hissing behind.",
+      "long_descr": "A black bat flies from wall to wall leaving something hissing behind.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -7276,7 +7276,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the black bat",
       "silver": 0,
       "size": 0,
@@ -7405,7 +7405,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327749,
+          "bits": 262213,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7422,10 +7422,10 @@
       "alignment": 400,
       "area": "Moria",
       "armor": [
-        2,
+        20,
         0,
         0,
-        6
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7451,7 +7451,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He definitely knows what he's doing.  Trust him.",
+      "description": "He definitely knows what he's doing.  Trust him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7486,7 +7486,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A sneaky thief appears and disappears within the shadows.",
+      "long_descr": "A sneaky thief appears and disappears within the shadows.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -7669,7 +7669,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589863,
+          "bits": 524327,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7686,10 +7686,10 @@
       "alignment": -700,
       "area": "Moria",
       "armor": [
-        -1,
-        -3,
-        -1,
-        4
+        -10,
+        -30,
+        -10,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7715,7 +7715,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks quite mean.  Don't mess with him.",
+      "description": "He looks quite mean.  Don't mess with him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7750,7 +7750,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "A large ugly troll is here mumbling something.",
+      "long_descr": "A large ugly troll is here mumbling something.\n",
       "mana": 100,
       "mana_dice": [
         14,
@@ -7933,7 +7933,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196709,
+          "bits": 131173,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7953,7 +7953,7 @@
         0,
         0,
         0,
-        2
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7979,7 +7979,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "His little head is buried into his magic books.  He'd be very\nangry should you bother his studies.",
+      "description": "His little head is buried into his magic books.  He'd be very\nangry should you bother his studies.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8014,7 +8014,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A small man is here researching magical incantations.",
+      "long_descr": "A small man is here researching magical incantations.\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -8197,7 +8197,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 1114147,
+          "bits": 1048611,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8214,10 +8214,10 @@
       "alignment": 200,
       "area": "Moria",
       "armor": [
-        1,
-        3,
-        3,
-        6
+        10,
+        30,
+        30,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8243,7 +8243,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 7,
-      "description": "Sickly brown as it is, you know what it really wants is you\nfor dinner.",
+      "description": "Sickly brown as it is, you know what it really wants is you\nfor dinner.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8278,7 +8278,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A brown snake hisses at you.",
+      "long_descr": "A brown snake hisses at you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -8332,7 +8332,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the snake",
       "silver": 0,
       "size": 2,
@@ -8461,7 +8461,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589925,
+          "bits": 524389,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8478,10 +8478,10 @@
       "alignment": -300,
       "area": "Moria",
       "armor": [
-        3,
-        1,
-        3,
-        6
+        30,
+        10,
+        30,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8507,7 +8507,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is so happy, you are disgusted.  Kill him now!",
+      "description": "He is so happy, you are disgusted.  Kill him now!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8542,7 +8542,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A 'small' troll is here happily dancing.  Trala-la-la.  La-la.",
+      "long_descr": "A 'small' troll is here happily dancing.  Trala-la-la.  La-la.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -8725,7 +8725,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589925,
+          "bits": 524389,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8742,10 +8742,10 @@
       "alignment": -200,
       "area": "Moria",
       "armor": [
-        2,
-        2,
-        1,
-        5
+        20,
+        20,
+        10,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8771,7 +8771,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is just looking for a fight isn't he?",
+      "description": "He is just looking for a fight isn't he?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8806,7 +8806,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A large orc growls in your face.",
+      "long_descr": "A large orc growls in your face.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -8860,7 +8860,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": 0,
+      "sex": 3,
       "short_descr": "the orc",
       "silver": 0,
       "size": 2,

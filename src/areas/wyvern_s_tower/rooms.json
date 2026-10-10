@@ -8,12 +8,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a very rough and overgrown path heading east-west over rugged\nterrain.  To the east the path passes between low hills.",
+      "description": "You are on a very rough and overgrown path heading east-west over rugged\nterrain.  To the east the path passes between low hills.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The road heads into low hills this way.",
+            "description": "The road heads into low hills this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -32,7 +32,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The cross-roads and a trading post lie in this direction.",
+            "description": "The cross-roads and a trading post lie in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,12 +88,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here the path passes between low hills. The going is very rough, but\nto the east the ground is smoother. In that direction a pair of tower\nlooms above the hills.",
+      "description": "Here the path passes between low hills. The going is very rough, but\nto the east the ground is smoother. In that direction a pair of tower\nlooms above the hills.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a pair of tall towers in the distance.",
+            "description": "You see a pair of tall towers in the distance.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -112,7 +112,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The road continues.",
+            "description": "The road continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -168,12 +168,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a path through an open area. East of here loom two tall towers,\njoined by a barbican and surrounded by a murky moat. West the path passes\nbetween low hills.",
+      "description": "You are on a path through an open area. East of here loom two tall towers,\njoined by a barbican and surrounded by a murky moat. West the path passes\nbetween low hills.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Two fantastic towers surrounded by a moat rise before you.",
+            "description": "Two fantastic towers surrounded by a moat rise before you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -192,7 +192,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The road continues.",
+            "description": "The road continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -248,11 +248,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on the west side of a moat that encircles two towers, each\nover 50 feet high. You will need a boat to go east across the moat. A\nrugged path heads west, and another one heads north to a cluster of low\nbuildings.",
+      "description": "You stand on the west side of a moat that encircles two towers, each\nover 50 feet high. You will need a boat to go east across the moat. A\nrugged path heads west, and another one heads north to a cluster of low \nbuildings.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A worn path leads to a cluster of low buildings.",
+            "description": "A worn path leads to a cluster of low buildings.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -270,7 +270,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Towers loom directly over you, just beyond the moat.",
+            "description": "The Towers loom directly over you, just beyond the moat.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -289,7 +289,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An old ill-kept roads leads away to the west.",
+            "description": "An old ill-kept roads leads away to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -345,11 +345,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk on a faint path heading south toward the west side of the moat,\nand north to three small buildings.",
+      "description": "You walk on a faint path heading south toward the west side of the moat,\nand north to three small buildings.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Several low buildings lie this way.",
+            "description": "Several low buildings lie this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -368,7 +368,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path ends west of the moat.",
+            "description": "The path ends west of the moat.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -425,11 +425,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the middle of a cluster of small buildings. There is a building\nto the north, east, and west.  A sign over the eastern building says\n'House of Pancakes'.",
+      "description": "You are in the middle of a cluster of small buildings. There is a building\nto the north, east, and west.  A sign over the eastern building says\n'House of Pancakes'.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is an entrance to a building.",
+            "description": "There is an entrance to a building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -447,7 +447,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A sign over the door reads 'House of Pancakes'.",
+            "description": "A sign over the door reads 'House of Pancakes'.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -465,7 +465,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A path heads south toward the west side of the towers.",
+            "description": "A path heads south toward the west side of the towers.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -483,7 +483,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is an entrance to a building here.",
+            "description": "There is an entrance to a building here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -539,7 +539,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The moment you enter this room, the ceiling descends and crushes you\ninto a pancake.  Don't you hate it when that happens?",
+      "description": "The moment you enter this room, the ceiling descends and crushes you\ninto a pancake.  Don't you hate it when that happens?\n",
       "exit": [
         null,
         null,
@@ -585,7 +585,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered what appears to be an old storeroom. Most of the items\nthat were in here appear to have been ruined long ago.",
+      "description": "You have entered what appears to be an old storeroom. Most of the items\nthat were in here appear to have been ruined long ago.\n",
       "exit": [
         null,
         {
@@ -648,7 +648,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room appears to be completely empty. The only exit seems to be the\nway you came.  There are some scratches around the floor.",
+      "description": "This room appears to be completely empty. The only exit seems to be the\nway you came.  There are some scratches around the floor.\n",
       "exit": [
         null,
         null,
@@ -674,7 +674,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a concealed opening leading down.",
+            "description": "You see a concealed opening leading down.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -728,7 +728,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a secret chamber under the empty room. In this room is\nthe worn but cared-for gear and trappings of some large humanoid.",
+      "description": "You have entered a secret chamber under the empty room. In this room is\nthe worn but cared-for gear and trappings of some large humanoid.\n",
       "exit": [
         null,
         null,
@@ -791,7 +791,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the middle of the moat, on the west side of the tower.  There is a\nlanding on both sides of the moat.  Deep throated 'ribbids' come from the\nwater all around you.",
+      "description": "You are in the middle of the moat, on the west side of the tower.  There is a\nlanding on both sides of the moat.  Deep throated 'ribbids' come from the\nwater all around you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -905,7 +905,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the middle of the moat, on the north side of the tower.  There is\nno place to land here.  Deep throated 'ribbids' come from the water all\naround you.",
+      "description": "You are in the middle of the moat, on the north side of the tower.  There is\nno place to land here.  Deep throated 'ribbids' come from the water all\naround you.\n",
       "exit": [
         null,
         null,
@@ -968,7 +968,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the middle of the moat, on the south side of the tower.  There is\nno place to land here.  Deep throated 'ribbids' come from the water all\naround you.",
+      "description": "You are in the middle of the moat, on the south side of the tower.  There is\nno place to land here.  Deep throated 'ribbids' come from the water all\naround you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1031,7 +1031,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a foyer on the west side of the structure. The moat is west of\nhere. There is also a large door eastward into the structure.  You notice that\nthe walls are ornately decorated with very life-like stone gargoyles.",
+      "description": "You are on a foyer on the west side of the structure. The moat is west of \nhere. There is also a large door eastward into the structure.  You notice that\nthe walls are ornately decorated with very life-like stone gargoyles.\n",
       "exit": [
         null,
         {
@@ -1111,7 +1111,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a vast lobby. This lobby appears to have once been very\nornately furnished, but now everything is decayed and moldering.  A highly\nornate balcony surrounds the lobby. To the east, below the balcony, is an\nopening. The door leading out is west.  You notice that the balcony is\ncovered in highly ornate and life-like stone gargoyles.",
+      "description": "You have entered a vast lobby. This lobby appears to have once been very\nornately furnished, but now everything is decayed and moldering.  A highly\nornate balcony surrounds the lobby. To the east, below the balcony, is an\nopening. The door leading out is west.  You notice that the balcony is\ncovered in highly ornate and life-like stone gargoyles.\n",
       "exit": [
         null,
         {
@@ -1191,7 +1191,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the center of the Western tower's base. Torch brackets occupy\nthe four corners of this huge room. Above each torch is a lifelike ornate\nstone gargoyle.  There are doors north and south, and passages east and west.",
+      "description": "You stand in the center of the Western tower's base. Torch brackets occupy\nthe four corners of this huge room. Above each torch is a lifelike ornate\nstone gargoyle.  There are doors north and south, and passages east and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1305,7 +1305,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking along a musty east-west corridor joining the two towers.\nThere are room on each side of the corridor, and openings at each end.",
+      "description": "You are walking along a musty east-west corridor joining the two towers.\nThere are room on each side of the corridor, and openings at each end.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1419,7 +1419,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered what must once have been a kitchen. The rusting remains of\nvarious utensils lie on countertops. There is also an old wash basin and a\npot-belly stove.  There is a door south, and a serving hatch east.",
+      "description": "You have entered what must once have been a kitchen. The rusting remains of\nvarious utensils lie on countertops. There is also an old wash basin and a\npot-belly stove.  There is a door south, and a serving hatch east.\n",
       "exit": [
         null,
         null,
@@ -1482,7 +1482,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the tower's private conservatory. However, through years of neglect,\nthe plants have grown into a hideous jungle.  The only exit is north.",
+      "description": "You are in the tower's private conservatory. However, through years of neglect,\nthe plants have grown into a hideous jungle.  The only exit is north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1545,7 +1545,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a fabulous dining hall.  The wrecked remains of a long table\ndominate the room. A horrible odor pervades the room, like some foul-smelling\nbeast has been eating and shitting in here.  There is a serving hatch west and\na door south.",
+      "description": "You have entered a fabulous dining hall.  The wrecked remains of a long table\ndominate the room. A horrible odor pervades the room, like some foul-smelling\nbeast has been eating and shitting in here.  There is a serving hatch west and\na door south.\n",
       "exit": [
         null,
         null,
@@ -1608,7 +1608,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the ruined remains of an art gallery. Everything appears to\nhave been stolen long ago, however.  The only exit is north.",
+      "description": "You are in the ruined remains of an art gallery. Everything appears to\nhave been stolen long ago, however.  The only exit is north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1671,7 +1671,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the center of the Eastern tower's base. Torch brackets occupy the\nfour corners of this huge room.  Above each torch is a lifelike ornate stone\ngargoyle.  There are are open doors to the north and south, and passages east\nand west.  In addition, a spiral staircase leads up to the next level of this\ntower.",
+      "description": "You stand in the center of the Eastern tower's base. Torch brackets occupy the\nfour corners of this huge room.  Above each torch is a lifelike ornate stone\ngargoyle.  There are are open doors to the north and south, and passages east\nand west.  In addition, a spiral staircase leads up to the next level of this\ntower.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1730,7 +1730,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a spiral staircase leading up.",
+            "description": "You see a spiral staircase leading up.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1785,7 +1785,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in what must once have been a common room for all residents of the\ntower. There is a huge fire pit with a chimney in the center, and the smashed\nremains of a great many table and chairs.  The exit is south.",
+      "description": "You are in what must once have been a common room for all residents of the\ntower. There is a huge fire pit with a chimney in the center, and the smashed\nremains of a great many table and chairs.  The exit is south.\n",
       "exit": [
         null,
         null,
@@ -1811,7 +1811,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice a grate in the bottom of the fire pit.  Maybe it's an opening ...",
+            "description": "You notice a grate in the bottom of the fire pit.  Maybe it's an opening ...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1865,7 +1865,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in what once was the servant's quarters, as evidenced by the shabby\nbelongings and decor. What little remains is rotting and of little value\nanyway.  The only exit is north.",
+      "description": "You are in what once was the servant's quarters, as evidenced by the shabby\nbelongings and decor. What little remains is rotting and of little value\nanyway.  The only exit is north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1928,7 +1928,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large, murky cellar. An almost tangible air of horror pervades\nthe room.  A thin layer of nitre covers the walls and ceiling.  Rotting\nfurniture looms obliquely about the room.",
+      "description": "You are in a large, murky cellar. An almost tangible air of horror pervades\nthe room.  A thin layer of nitre covers the walls and ceiling.  Rotting\nfurniture looms obliquely about the room.\n",
       "exit": [
         null,
         null,
@@ -1991,7 +1991,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a Spiral staircase connecting the first and second levels of\nthe eastern tower. You can go up or down.",
+      "description": "You are on a Spiral staircase connecting the first and second levels of\nthe eastern tower. You can go up or down.\n",
       "exit": [
         null,
         null,
@@ -2071,7 +2071,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the center of the second level of the Eastern tower. This large\nroom appears quite empty, except for the candle abras firmly fixed to the\nwalls.  An opening leads westward, and a spiral staircase leads down.",
+      "description": "You are in the center of the second level of the Eastern tower. This large\nroom appears quite empty, except for the candle abras firmly fixed to the\nwalls.  An opening leads westward, and a spiral staircase leads down.\n",
       "exit": [
         null,
         null,
@@ -2151,7 +2151,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in what was once a elegant hall, although everything is moldering now.\nThe rotted remains of a plush carpet covers the floor, while several moldy\ntapestries adorn the each side of the hall.  There are door north and south,\nand openings east and west.",
+      "description": "You are in what was once a elegant hall, although everything is moldering now.\nThe rotted remains of a plush carpet covers the floor, while several moldy\ntapestries adorn the each side of the hall.  There are door north and south,\nand openings east and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2265,7 +2265,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered an elegantly furnished room that looks to be still in use!\nCostly paintings and pieces of furniture are tastefully situated.  On the\nnorth wall is an altar to Knar, the ghastly patron of Gargoyles.  The only\nexit is south.",
+      "description": "You have entered an elegantly furnished room that looks to be still in use!\nCostly paintings and pieces of furniture are tastefully situated.  On the\nnorth wall is an altar to Knar, the ghastly patron of Gargoyles.  The only\nexit is south.\n",
       "exit": [
         null,
         null,
@@ -2328,7 +2328,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room appears to have been a library.  Empty book shelves line each wall.\nThe only exit is north.",
+      "description": "This room appears to have been a library.  Empty book shelves line each wall.\nThe only exit is north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2391,7 +2391,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the center of the western tower's second floor.  A large spiral\nstaircase of 29 steps connects this level with the third.  There are doors\nto the east and west.  Except for a torch bracket in each corner, the\nroom is barren.",
+      "description": "You are in the center of the western tower's second floor.  A large spiral \nstaircase of 29 steps connects this level with the third.  There are doors\nto the east and west.  Except for a torch bracket in each corner, the \nroom is barren.\n",
       "exit": [
         null,
         {
@@ -2433,7 +2433,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the spiral staircase leading up.",
+            "description": "You see the spiral staircase leading up.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2488,7 +2488,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the balcony overlooking the Grand lobby.  You have a fabulous\nview of the entire room.  The only exit is the way you came in.",
+      "description": "You are on the balcony overlooking the Grand lobby.  You have a fabulous\nview of the entire room.  The only exit is the way you came in.\n",
       "exit": [
         null,
         {
@@ -2551,7 +2551,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a large spiral staircase of 29 steps, leading between the\nsecond and third floors.  You can go up or down.",
+      "description": "You are on a large spiral staircase of 29 steps, leading between the \nsecond and third floors.  You can go up or down.\n",
       "exit": [
         null,
         null,
@@ -2631,7 +2631,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the center of the western tower's third floor.  This large room\nglows mysteriously with a strange light all its own.  From a door to the east\ncomes a strange inky blackness.  A spiral staircase leads down.",
+      "description": "You stand in the center of the western tower's third floor.  This large room\nglows mysteriously with a strange light all its own.  From a door to the east\ncomes a strange inky blackness.  A spiral staircase leads down.\n",
       "exit": [
         null,
         {
@@ -2825,7 +2825,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "In this room, which has somehow evaded the ravages of time, are neatly stored\nracks of common weapons.  They appear to be quite ordinary; however, a chest\nin one corner catches your eye.  The only exit is the way you came in.",
+      "description": "In this room, which has somehow evaded the ravages of time, are neatly stored\nracks of common weapons.  They appear to be quite ordinary; however, a chest\nin one corner catches your eye.  The only exit is the way you came in.\n",
       "exit": [
         null,
         null,
@@ -2888,7 +2888,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a lavish but functional room decked out in a military style.\nMurals on the wall show battle scenes in gargoyles, minotaurs, and huge,\nflying snake-like reptiles with poisonous tails fight humans and dwarves.\nVarious objects in the room give evidence that it is occupied by individuals\nof authority.  The only door is north.",
+      "description": "You have entered a lavish but functional room decked out in a military style.\nMurals on the wall show battle scenes in gargoyles, minotaurs, and huge,\nflying snake-like reptiles with poisonous tails fight humans and dwarves.\nVarious objects in the room give evidence that it is occupied by individuals\nof authority.  The only door is north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2951,7 +2951,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the center of the Eastern Tower's third floor.  The room you are in\nglows with a mysterious light that has no source.  In the center of the room a\nladder climbs up to a hatchway in the ceiling.  The hatchway is a strange\nlooking keyhole.  There is also a door to the west.",
+      "description": "You are in the center of the Eastern Tower's third floor.  The room you are in\nglows with a mysterious light that has no source.  In the center of the room a\nladder climbs up to a hatchway in the ceiling.  The hatchway is a strange\nlooking keyhole.  There is also a door to the west.\n",
       "exit": [
         null,
         null,
@@ -2976,7 +2976,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The hatchway appears securely fastened.  In it is a strange keyhole.",
+            "description": "The hatchway appears securely fastened.  In it is a strange keyhole.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -3031,14 +3031,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the turret of the eastern tower.  A huge hole has been\nmade in the roof by some enormous beast, letting the daylight (or moonlight)\nin.  There is a hatchway in the floor, and an opening to the west leading out\nonto a catwalk.",
+      "description": "You stand in the turret of the eastern tower.  A huge hole has been\nmade in the roof by some enormous beast, letting the daylight (or moonlight)\nin.  There is a hatchway in the floor, and an opening to the west leading out\nonto a catwalk.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a small opening this way.",
+            "description": "There is a small opening this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3111,7 +3111,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are outdoors on a catwalk between the turrets of the eastern and\nwestern towers.  There is a 40 foot drop to the north and south.  You have\na fabulous view of the surrounding countryside, which consists of a bleak\nwilderness.  At the east end of the catwalk is a small opening leading\ninside the eastern turret.  At the western end, a strange mirror-like portal\nleads into the western turret.",
+      "description": "You are outdoors on a catwalk between the turrets of the eastern and \nwestern towers.  There is a 40 foot drop to the north and south.  You have\na fabulous view of the surrounding countryside, which consists of a bleak\nwilderness.  At the east end of the catwalk is a small opening leading\ninside the eastern turret.  At the western end, a strange mirror-like portal\nleads into the western turret.\n",
       "exit": [
         null,
         {
@@ -3135,7 +3135,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A mirror-like portal glimmers, allowing entry into the western turret.",
+            "description": "A mirror-like portal glimmers, allowing entry into the western turret.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3191,7 +3191,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the turret of the western tower.  You feel very strange here.\nScattered about this room are a great many coins and valuable articles.\nYet you can't get rid of a feeling of dread!  A mirror-like portal is in the\nwestern wall.",
+      "description": "You are in the turret of the western tower.  You feel very strange here.\nScattered about this room are a great many coins and valuable articles.\nYet you can't get rid of a feeling of dread!  A mirror-like portal is in the\nwestern wall.\n",
       "exit": [
         null,
         {
@@ -3215,7 +3215,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A mirror-like portal glimmers in this wall.",
+            "description": "A mirror-like portal glimmers in this wall.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3271,7 +3271,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are outdoors on a catwalk between the turrets of the Eastern and Western\ntowers.  There is no opening into the western tower of any kind.  You have a\nfabulous view of your surroundings, a murky city partially obscured by strange\nsmoke that creeps along the ground instead of rising. The city stretches as far\nas the eye can see under the conditions.",
+      "description": "You are outdoors on a catwalk between the turrets of the Eastern and Western\ntowers.  There is no opening into the western tower of any kind.  You have a\nfabulous view of your surroundings, a murky city partially obscured by strange\nsmoke that creeps along the ground instead of rising. The city stretches as far\nas the eye can see under the conditions.\n",
       "exit": [
         null,
         {
@@ -3351,7 +3351,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small carpeted chamber. The chamber is empty except for a single\nchair facing a mirror on the wall.",
+      "description": "You are in a small carpeted chamber. The chamber is empty except for a single\nchair facing a mirror on the wall.\n",
       "exit": [
         null,
         {
@@ -3414,12 +3414,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the old Eastern Road.  The crossroads to the east joins ANOTHER\nnorthern route to this road, which continues east.  South of the crossroads is\nan old building.  The area around here is lightly timbered.",
+      "description": "You are on the old Eastern Road.  The crossroads to the east joins ANOTHER\nnorthern route to this road, which continues east.  South of the crossroads is\nan old building.  The area around here is lightly timbered.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a cross roads and an old building.",
+            "description": "You see a cross roads and an old building.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3494,11 +3494,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a crossroads to the wilderness areas east and north of here,\nand the more civilized areas to the west. The main road is west, an\nolder road continues east, and a simple trail heads north.  To the south,\nan old ram-shackle building is being used as a trading post for the\nsurrounding wilderness.",
+      "description": "You are at a crossroads to the wilderness areas east and north of here,\nand the more civilized areas to the west. The main road is west, an\nolder road continues east, and a simple trail heads north.  To the south,\nan old ram-shackle building is being used as a trading post for the\nsurrounding wilderness. \n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a trail leading north.",
+            "description": "You see a trail leading north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3516,7 +3516,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The old Eastern road continues this way.",
+            "description": "The old Eastern road continues this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3534,7 +3534,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An old, ram-shackle building serves as a trading post here.",
+            "description": "An old, ram-shackle building serves as a trading post here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3608,11 +3608,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a trading post just south of the crossroads, where rangers,\ntrappers and hunters from the surrounding area come to buy, sell, and\nbarter goods.",
+      "description": "You are in a trading post just south of the crossroads, where rangers,\ntrappers and hunters from the surrounding area come to buy, sell, and\nbarter goods.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The door opens out on the crossroads.",
+            "description": "The door opens out on the crossroads.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3671,11 +3671,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a primitive north-south trail. South of here is a major cross-\nroads and an old building. To the north the trail continues toward a\ndeep, dark forest.",
+      "description": "You are on a primitive north-south trail. South of here is a major cross-\nroads and an old building. To the north the trail continues toward a\ndeep, dark forest.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues toward a deep, dark, forest.",
+            "description": "The trail continues toward a deep, dark, forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3694,7 +3694,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A major crossroads and a building lie in this direction.",
+            "description": "A major crossroads and a building lie in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3751,11 +3751,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a primitive north-south trail.  Just north of here looms the\nentrance to a deep, dark forest. To the south the trail continues.",
+      "description": "You are on a primitive north-south trail.  Just north of here looms the\nentrance to a deep, dark forest. To the south the trail continues.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail enters a dark forest of thick oaks this way.",
+            "description": "The trail enters a dark forest of thick oaks this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3774,7 +3774,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The trail continues.",
+            "description": "The trail continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3831,11 +3831,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entrance to dark forest comprised mostly of huge black oak\nand towering firs.  A trail from the south continues north on into the\nwoods at this point.",
+      "description": "You are at the entrance to dark forest comprised mostly of huge black oak\nand towering firs.  A trail from the south continues north on into the\nwoods at this point.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continuing into the forest.",
+            "description": "You see the trail continuing into the forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3854,7 +3854,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail head back on south.",
+            "description": "You see the trail head back on south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3911,11 +3911,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The trail here passes through groves of closely knit Black Oak. Some of\nthese trees are of enormous size.  Rustling and other low noises come\nfrom the forest on either side of the trail.  The trail continues on north\nand south.",
+      "description": "The trail here passes through groves of closely knit Black Oak. Some of\nthese trees are of enormous size.  Rustling and other low noises come\nfrom the forest on either side of the trail.  The trail continues on north\nand south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the trail continue into thick, dark forest.",
+            "description": "You see the trail continue into thick, dark forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3934,7 +3934,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The edge of the forest is visible in this direction.",
+            "description": "The edge of the forest is visible in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3991,12 +3991,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the midst of a deep dark forest of huge oak trees.  There is a\njunction of trails here, with paths leading south, west and east.",
+      "description": "You are in the midst of a deep dark forest of huge oak trees.  There is a\njunction of trails here, with paths leading south, west and east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A path disappears into thick forest.",
+            "description": "A path disappears into thick forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4014,7 +4014,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A path disappears into thick forest.",
+            "description": "A path disappears into thick forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4032,7 +4032,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the path to the Centaur village.",
+            "description": "You see the path to the Centaur village.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4088,12 +4088,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on an east-west path in the forest.  Here the forest is mostly\ntowering firs, not quite as dense as the oak groves that can be seen eastward.\nWestward, the trail heads toward a small clearing.",
+      "description": "You are on an east-west path in the forest.  Here the forest is mostly\ntowering firs, not quite as dense as the oak groves that can be seen eastward.\nWestward, the trail heads toward a small clearing.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A path disappears into thick forest.",
+            "description": "A path disappears into thick forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4112,7 +4112,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a small clearing in this direction.",
+            "description": "There is a small clearing in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4168,11 +4168,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the east side of a clearing.  Small primitive huts are scattered\nabout the edges of this clearing.  Beyond these on all sides are towering\nfir trees.  A path leads east out of the clearing. The clearing continues to\nthe west.",
+      "description": "You are on the east side of a clearing.  Small primitive huts are scattered\nabout the edges of this clearing.  Beyond these on all sides are towering\nfir trees.  A path leads east out of the clearing. The clearing continues to\nthe west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a hut here.",
+            "description": "There is a hut here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4190,7 +4190,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A path leads away through the forest.",
+            "description": "A path leads away through the forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4208,7 +4208,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a hut here.",
+            "description": "There is a hut here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4226,7 +4226,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the west side of the clearing.",
+            "description": "You see the west side of the clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4282,11 +4282,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the west side of the clearing in the center of the Centaur village.\nHuts surround the clearing on all sides, and beyond are towering firs.  The\nclearing continues to the east.  To the west is a very large hut.",
+      "description": "You are on the west side of the clearing in the center of the Centaur village.\nHuts surround the clearing on all sides, and beyond are towering firs.  The\nclearing continues to the east.  To the west is a very large hut.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a hut here.",
+            "description": "There is a hut here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4304,7 +4304,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the east side of the clearing.",
+            "description": "You see the east side of the clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4322,7 +4322,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a hut here.",
+            "description": "There is a hut here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4340,7 +4340,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a hut here.",
+            "description": "There is a hut here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4396,13 +4396,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a smallish hut, the home of a family of Centaurs.  The hut\nis sparsely furnished, mostly the trappings of survival.",
+      "description": "You are inside a smallish hut, the home of a family of Centaurs.  The hut\nis sparsely furnished, mostly the trappings of survival.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The opening leads out onto the clearing.",
+            "description": "The opening leads out onto the clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4459,11 +4459,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a smallish hut, the home of a family of Centaurs.  The hut\nis sparsely furnished, mostly the trappings of survival.",
+      "description": "You are inside a smallish hut, the home of a family of Centaurs.  The hut\nis sparsely furnished, mostly the trappings of survival.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The opening leads out onto the clearing.",
+            "description": "The opening leads out onto the clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4522,13 +4522,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a smallish hut, the home of a family of Centaurs.  The hut\nis sparsely furnished, mostly the trappings of survival.",
+      "description": "You are inside a smallish hut, the home of a family of Centaurs.  The hut\nis sparsely furnished, mostly the trappings of survival.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The opening leads out onto the clearing.",
+            "description": "The opening leads out onto the clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4585,11 +4585,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a smallish hut, the home of a family of Centaurs.  The hut\nis sparsely furnished, mostly the trappings of survival.",
+      "description": "You are inside a smallish hut, the home of a family of Centaurs.  The hut\nis sparsely furnished, mostly the trappings of survival.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The opening leads out onto the clearing.",
+            "description": "The opening leads out onto the clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4648,12 +4648,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the entry foyer of a large hut.  A curtain separates this section\nof the hut from the next section to the west.  To the east is an opening out\nonto the clearing.",
+      "description": "You are in the entry foyer of a large hut.  A curtain separates this section\nof the hut from the next section to the west.  To the east is an opening out\nonto the clearing.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The opening leads out onto the clearing.",
+            "description": "The opening leads out onto the clearing.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4672,7 +4672,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a curtain here separating this section from the next.",
+            "description": "There is a curtain here separating this section from the next.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4728,12 +4728,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the back of a large hut.  A curtain separates this section from\nthe front of the hut to the east.  This room is finely decorated, if\nsomewhat primitive.  The decor suggests someone of authority lives here.",
+      "description": "You are in the back of a large hut.  A curtain separates this section from\nthe front of the hut to the east.  This room is finely decorated, if\nsomewhat primitive.  The decor suggests someone of authority lives here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a curtain here separating this room from the front of the hut.",
+            "description": "There is a curtain here separating this room from the front of the hut.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4791,14 +4791,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on an east-west path through extremely old growths of oak.  The path\nis fairly faint here.  Undergrowth closes in so closely that little can\nbe seen in any direction.",
+      "description": "You are on an east-west path through extremely old growths of oak.  The path\nis fairly faint here.  Undergrowth closes in so closely that little can\nbe seen in any direction.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues west through thick forest.",
+            "description": "The path continues west through thick forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,

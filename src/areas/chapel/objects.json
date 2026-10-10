@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a rather old-looking three-armed candlestick made from pewter.  Its\ncandles are a yellowish white colour.",
+            "description": "It is a rather old-looking three-armed candlestick made from pewter.  Its\ncandles are a yellowish white colour.\n",
             "keyword": "candlestick"
           }
         }
@@ -102,9 +102,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 7,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -114,9 +114,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 7,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -135,7 +135,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A horrid black mass of gooey tentacles obviously ripped from the corpse\nof a nightgaunt ... disgusting.",
+            "description": "A horrid black mass of gooey tentacles obviously ripped from the corpse\nof a nightgaunt ... disgusting.\n",
             "keyword": "tickler"
           }
         }
@@ -227,7 +227,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Yuck, mossy and wet.  It looks like some sort of webbing.",
+            "description": "Yuck, mossy and wet.  It looks like some sort of webbing.\n",
             "keyword": "plasma webbing"
           }
         }
@@ -320,7 +320,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This rod looks sort of octagonal, and sort of like a key and crowbar.  You\nrecognize that it will probably fit the lock at the entrance of the tombs.",
+            "description": "This rod looks sort of octagonal, and sort of like a key and crowbar.  You\nrecognize that it will probably fit the lock at the entrance of the tombs.\n",
             "keyword": "rod key"
           }
         }
@@ -408,7 +408,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "One of those traditional old lock type keys ... except huge, black and\nfilthy ... hmm ... like it has been buried for some time ...",
+            "description": "One of those traditional old lock type keys ... except huge, black and\nfilthy ... hmm ... like it has been buried for some time ...\n",
             "keyword": "large black dirty key"
           }
         }
@@ -496,7 +496,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "ACK! It's half eaten away ... yet it is whole ... in fact I think it can be\nopened and closed ... is there something in its teeth!?!?!? ACK you do it!",
+            "description": "ACK! It's half eaten away ... yet it is whole ... in fact I think it can be\nopened and closed ... is there something in its teeth!?!?!? ACK you do it!\n",
             "keyword": "head jubal mummy"
           }
         }
@@ -578,9 +578,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": 1,
+            "level": 3,
+            "location": 14,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -590,9 +590,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 14,
-            "modifier": 10,
+            "level": 3,
+            "location": 20,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -611,7 +611,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is pitch black and has beautiful swirls characteristic of marble all\nthrough it.",
+            "description": "It is pitch black and has beautiful swirls characteristic of marble all\nthrough it.\n",
             "keyword": "black marble ring"
           }
         }
@@ -697,9 +697,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 16,
+            "location": 2,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -709,9 +709,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 2,
+            "level": 16,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -730,7 +730,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It seems so thin that it would be useless but at the same time it looks deadly.",
+            "description": "It seems so thin that it would be useless but at the same time it looks deadly.\n",
             "keyword": "thin rapier"
           }
         }
@@ -821,7 +821,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A well crafted, if dusty and ancient, home for the afterworld, it seems\nto be able to be opened but needs a key.",
+            "description": "A well crafted, if dusty and ancient, home for the afterworld, it seems\nto be able to be opened but needs a key.\n",
             "keyword": "sarcophagus coffin"
           }
         }
@@ -907,7 +907,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks to be a very heavy old iron key.",
+            "description": "It looks to be a very heavy old iron key.\n",
             "keyword": "key iron heavy"
           }
         }
@@ -995,7 +995,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A nice leather wineflask that has somehow survived the ages in a coffin.\nThe wine should be nicely aged.",
+            "description": "A nice leather wineflask that has somehow survived the ages in a coffin.\nThe wine should be nicely aged.\n",
             "keyword": "wineflask flask"
           }
         }
@@ -1166,7 +1166,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Neat you have the key to the coffin...is is a soft orange color\nand burns in your hand a bit.",
+            "description": "Neat you have the key to the coffin...is is a soft orange color\nand burns in your hand a bit.\n",
             "keyword": "key"
           }
         }
@@ -1254,7 +1254,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Ah HA!  A hidden compartment!",
+            "description": "Ah HA!  A hidden compartment!\n",
             "keyword": "rathcor"
           }
         }
@@ -1342,7 +1342,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Very rusty and old...it has a wide blade and chunks missing from\nits cutting edge.",
+            "description": "Very rusty and old...it has a wide blade and chunks missing from\nits cutting edge.\n",
             "keyword": "rusty sword scimitar"
           }
         }
@@ -1432,7 +1432,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "ICK! This is a piece of slug-like brownish green slime...\nBlech!",
+            "description": "ICK! This is a piece of slug-like brownish green slime...\nBlech!\n",
             "keyword": "slime piece"
           }
         }
@@ -1520,7 +1520,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has paint and little shavings of different materials all over it.\nIt is very old an smells of paint, mildew, and rot.",
+            "description": "It has paint and little shavings of different materials all over it.\nIt is very old an smells of paint, mildew, and rot.\n",
             "keyword": "smock"
           }
         }
@@ -1610,7 +1610,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is tightly wound. The writing on the inside when opened up is very\nunreadable but the scroll has a seal on it with a grey :\n\n    88\n    88\n8888  8888\n    88\n    88",
+            "description": "It is tightly wound. The writing on the inside when opened up is very\nunreadable but the scroll has a seal on it with a grey :\n\n    88\n    88\n8888  8888\n    88\n    88\n\n",
             "keyword": "scroll tightly rolled"
           }
         }
@@ -1701,7 +1701,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You gaze into the orb and are almost lost in the swirling mists of color\ninside of this rare and beautiful object.",
+            "description": "You gaze into the orb and are almost lost in the swirling mists of color\ninside of this rare and beautiful object.\n",
             "keyword": "auburn orb"
           }
         }
@@ -1793,7 +1793,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A nice little brick of gold...very dusty and old... it has some emblem\non it...The emblem is a large 'J'",
+            "description": "A nice little brick of gold...very dusty and old... it has some emblem\non it...The emblem is a large 'J'\n",
             "keyword": "bar gold"
           }
         }
@@ -1873,8 +1873,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
+            "level": 0,
+            "location": 13,
             "modifier": 10,
             "type": -1,
             "valid": true,
@@ -1885,8 +1885,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
+            "level": 0,
+            "location": 17,
             "modifier": 10,
             "type": -1,
             "valid": true,
@@ -1906,7 +1906,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The cape is gently flows and pulls in the light so evenly and perfectly\nthat the cape seems to be simply a void of blackness. It is quite beautiful",
+            "description": "The cape is gently flows and pulls in the light so evenly and perfectly\nthat the cape seems to be simply a void of blackness. It is quite beautiful\n",
             "keyword": "dark black cape"
           }
         }
@@ -1989,7 +1989,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 28,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -2010,7 +2010,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This sword is amazing! It almost wields itself! As you test it out, the\nflames seems to roar brighter as you go thru basic swordsman routines.\nit is obviously a great find!",
+            "description": "This sword is amazing! It almost wields itself! As you test it out, the\nflames seems to roar brighter as you go thru basic swordsman routines.\nit is obviously a great find!\n",
             "keyword": "flaming sword long longsword"
           }
         }
@@ -2104,7 +2104,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Though this piece of armour is worn and dented it looks very usable.",
+            "description": "Though this piece of armour is worn and dented it looks very usable.\n",
             "keyword": "breast dented plate worn"
           }
         }
@@ -2194,7 +2194,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "for the altar...",
+            "description": "for the altar...\n",
             "keyword": "key silver"
           }
         }

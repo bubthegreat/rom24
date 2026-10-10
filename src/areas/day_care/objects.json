@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A small label says 'made in Taiwan'.",
+            "description": "A small label says 'made in Taiwan'.\n",
             "keyword": "axe toy"
           }
         }
@@ -101,9 +101,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 4,
+            "level": 3,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -113,9 +113,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 3,
+            "location": 13,
+            "modifier": 4,
             "type": -1,
             "valid": true,
             "where": 1
@@ -134,7 +134,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "How strange...it's made of ice, but it doesn't melt. It feels pleasantly\ncool to the touch.",
+            "description": "How strange...it's made of ice, but it doesn't melt. It feels pleasantly \ncool to the touch.\n",
             "keyword": "ring pink ice"
           }
         }
@@ -218,9 +218,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 5,
+            "level": 7,
+            "location": 4,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -230,9 +230,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 1,
+            "level": 7,
+            "location": 12,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -251,7 +251,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It radiates an aura of peace and wisdom.  The perfect garb for a teacher.",
+            "description": "It radiates an aura of peace and wisdom.  The perfect garb for a teacher.\n",
             "keyword": "robe linen"
           }
         }
@@ -334,8 +334,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 4,
+            "location": 17,
             "modifier": -1,
             "type": -1,
             "valid": true,
@@ -346,8 +346,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
+            "level": 4,
+            "location": 18,
             "modifier": -1,
             "type": -1,
             "valid": true,
@@ -367,7 +367,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's worn and tired, probably from swatting too many children.",
+            "description": "It's worn and tired, probably from swatting too many children.\n",
             "keyword": "broom"
           }
         }
@@ -621,7 +621,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a tight-stoppered glass bottle with a thick amber liquid inside. It\ntastes kind of like whiskey.",
+            "description": "It's a tight-stoppered glass bottle with a thick amber liquid inside. It\ntastes kind of like whiskey.\n",
             "keyword": "potion"
           }
         }
@@ -701,7 +701,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 4,
             "location": 17,
             "modifier": -1,
             "type": -1,
@@ -722,7 +722,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's just a toy...but the point looks kind of sharp.\nYou'll put your eye out, kid!",
+            "description": "It's just a toy...but the point looks kind of sharp.\nYou'll put your eye out, kid!\n",
             "keyword": "gun toy"
           }
         }

@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small, dark chapel.  The dark brown glass in the tiny windows\ndo not let much light through.  A few rows of worn wooden benches stand here.",
+      "description": "You are in a small, dark chapel.  The dark brown glass in the tiny windows\ndo not let much light through.  A few rows of worn wooden benches stand here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The chapel door is made of dark wood.",
+            "description": "The chapel door is made of dark wood.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -37,7 +37,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -54,14 +54,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The benches are not of the comfortable kind.",
-            "keyword": "benches rows"
+            "description": "The windows must be meant to be dark.  At least they are completely clean.\n",
+            "keyword": "glass windows"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The windows must be meant to be dark.  At least they are completely clean.",
-            "keyword": "glass windows"
+            "description": "The benches are not of the comfortable kind.\n",
+            "keyword": "benches rows"
           }
         }
       ],
@@ -101,7 +101,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You sense even more danger coming from below but are urged onward ...",
+      "description": "You sense even more danger coming from below but are urged onward ...\n",
       "exit": [
         null,
         null,
@@ -181,7 +181,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is why you were not welcomed at the entrance by the tomb's faithful\nservants ... blood and gore is ankle deep in here.\nOh NO! the door shut behind you!  It's a trap!\nA bloodied corpse of an acolyte is lying here ...\nA bloodied corpse of an acolyte is lying here ...\nA bloodied corpse of an acolyte is lying here ...",
+      "description": "This is why you were not welcomed at the entrance by the tomb's faithful\nservants ... blood and gore is ankle deep in here.\nOh NO! the door shut behind you!  It's a trap!\nA bloodied corpse of an acolyte is lying here ...\nA bloodied corpse of an acolyte is lying here ...\nA bloodied corpse of an acolyte is lying here ...\n",
       "exit": [
         null,
         null,
@@ -193,7 +193,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Mauled and torn apart ... throats were ripped out and guts spilled on the\nfloor ... you slip and land, planting yourself firmly in the slick wetness\nand splattering yourself with offal.",
+            "description": "Mauled and torn apart ... throats were ripped out and guts spilled on the\nfloor ... you slip and land, planting yourself firmly in the slick wetness\nand splattering yourself with offal.\n",
             "keyword": "corpse corpses"
           }
         }
@@ -234,7 +234,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         {
@@ -314,7 +314,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -377,7 +377,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the west end of the Grand Hall of Kings.  There is a doorway to the\nsouth with something strange written above it.  Also on the floor are dried\nblood stains, but their color seems a little wrong.",
+      "description": "You are at the west end of the Grand Hall of Kings.  There is a doorway to the\nsouth with something strange written above it.  Also on the floor are dried\nblood stains, but their color seems a little wrong.\n",
       "exit": [
         null,
         {
@@ -400,7 +400,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A door to the south",
+            "description": "A door to the south\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -423,14 +423,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Above the door is some strange writing!  It is worn with age, but it refers\nto an ancient ruler named 'Shohan'.",
-            "keyword": "door writing"
+            "description": "That's odd ... they seem a little GREEN.\n",
+            "keyword": "stain stains"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "That's odd ... they seem a little GREEN.",
-            "keyword": "stain stains"
+            "description": "Above the door is some strange writing!  It is worn with age, but it refers\nto an ancient ruler named 'Shohan'.\n",
+            "keyword": "door writing"
           }
         }
       ],
@@ -470,7 +470,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "BLOOD EVERYWHERE!\nThe walls are coated with blood, bits of bloody flesh lie at your feet,\nand torn clothing is scattered about.  It wouldn't disturb you in the least\nexcept that it is all FRESH!  What ever used to pass as an altar here,\nlies overturned and smashed.  Doors lead to the south and to the north.",
+      "description": "BLOOD EVERYWHERE!\nThe walls are coated with blood, bits of bloody flesh lie at your feet,\nand torn clothing is scattered about.  It wouldn't disturb you in the least\nexcept that it is all FRESH!  What ever used to pass as an altar here,\nlies overturned and smashed.  Doors lead to the south and to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -550,7 +550,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Once beautiful, this place has been turned into a slaughterhouse by the hands\nof evil beings ... even more blood and dead, rotting flesh.  This place looks\nlike the feeding grounds of beasts and monsters.  The overturned sarcophagus\nof the once powerful King Shohan lies here.  A door leads to the north and a\ndoorway has been hewn to the east.",
+      "description": "Once beautiful, this place has been turned into a slaughterhouse by the hands\nof evil beings ... even more blood and dead, rotting flesh.  This place looks\nlike the feeding grounds of beasts and monsters.  The overturned sarcophagus\nof the once powerful King Shohan lies here.  A door leads to the north and a\ndoorway has been hewn to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -596,7 +596,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Now destroyed ... there is writing on it: 'All hail the new king; we serve\nthe Roch'tar, the Undying One!  Those who decline his worship shall be\nslaughtered!'",
+            "description": "Now destroyed ... there is writing on it: 'All hail the new king; we serve\nthe Roch'tar, the Undying One!  Those who decline his worship shall be\nslaughtered!'\n",
             "keyword": "coffin sarcophagus"
           }
         }
@@ -637,7 +637,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         {
@@ -734,7 +734,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You can tell that this area wasn't a part of the original construction.\nThe walls have been hewn by a mighty force look as though they were CLAWED.\nThe passage slopes upward here and also continues to the north.",
+      "description": "You can tell that this area wasn't a part of the original construction.\nThe walls have been hewn by a mighty force look as though they were CLAWED.\nThe passage slopes upward here and also continues to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -780,7 +780,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Something BIG must have done this job!  There are traces of BLOOD in the\nclaw marks.",
+            "description": "Something BIG must have done this job!  There are traces of BLOOD in the\nclaw marks.\n",
             "keyword": "walls"
           }
         }
@@ -821,7 +821,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the western wing of the Grand Hall of Kings.  Your only exits are to\nthe east and west in this gloomy hallway.",
+      "description": "This is the western wing of the Grand Hall of Kings.  Your only exits are to\nthe east and west in this gloomy hallway.\n",
       "exit": [
         null,
         {
@@ -901,7 +901,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Different than the rest, this place has not been desecrated.  An altar still\nstands here and the walls show scenes from the life of Cristis the Kind,\na ruler of the outlying regions west of Midgaard.  There is a stone staircase\nleading down.  The Ghost of Cristis the Kind stands here.",
+      "description": "Different than the rest, this place has not been desecrated.  An altar still\nstands here and the walls show scenes from the life of Cristis the Kind,\na ruler of the outlying regions west of Midgaard.  There is a stone staircase\nleading down.  The Ghost of Cristis the Kind stands here.\n",
       "exit": [
         null,
         null,
@@ -947,14 +947,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "His rest has been disturbed by evil creatures who have invaded his domain\nand grave.  He holds up a parchment for you to read:\n\n     Hello stranger and last hope for Midgaard and this tomb!\n   This is a plea for aid by a man long since dead from this Earth.\n     The forces of evil have taken control of this tomb and the\n   Kings of old need your aid to free us and deliver us to peace\n   once again.  I think that I alone have been able to appear and\n   communicate with the mortal world.\n     Roch'tar, the reincarnate Vampire, now rules these tombs.\n   You must find and defeat him and his minions!\n     May God bless you on your Quest!",
-            "keyword": "ghost cristis"
+            "description": "It stands 2 feet high with the remnants of candle-wax on top.  There is\nan inscription on the side:  'Praise the almighty Cristis the bringer of\ngood and justice to the world.  He who fought the evilest finally is at\npeace.  May the Gods remember him forever ...'\n",
+            "keyword": "altar"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It stands 2 feet high with the remnants of candle-wax on top.  There is\nan inscription on the side:  'Praise the almighty Cristis the bringer of\ngood and justice to the world.  He who fought the evilest finally is at\npeace.  May the Gods remember him forever ...'",
-            "keyword": "altar"
+            "description": "His rest has been disturbed by evil creatures who have invaded his domain\nand grave.  He holds up a parchment for you to read:\n\n     Hello stranger and last hope for Midgaard and this tomb!\n   This is a plea for aid by a man long since dead from this Earth.\n     The forces of evil have taken control of this tomb and the\n   Kings of old need your aid to free us and deliver us to peace\n   once again.  I think that I alone have been able to appear and\n   communicate with the mortal world.\n     Roch'tar, the reincarnate Vampire, now rules these tombs.\n   You must find and defeat him and his minions!\n     May God bless you on your Quest!\n",
+            "keyword": "ghost cristis"
           }
         }
       ],
@@ -994,7 +994,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Everything here has simply been destroyed.   Exits lead north and west.",
+      "description": "Everything here has simply been destroyed.   Exits lead north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1074,7 +1074,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         {
@@ -1154,13 +1154,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Whoever built this place must have been very rich indeed!  Though you did\nenter through a rather small door this place has enough room to hold several\nscore of people.  The floor has a beautifully woven carpet, and the walls are\ncovered in finely crafted tapestries. You can tell that these things must have\nbeen worth much but they have not lasted well throughout the ages.  Massive\ndoors lead off to the south and a large stone staircase leads up.",
+      "description": "Whoever built this place must have been very rich indeed!  Though you did\nenter through a rather small door this place has enough room to hold several\nscore of people.  The floor has a beautifully woven carpet, and the walls are\ncovered in finely crafted tapestries. You can tell that these things must have\nbeen worth much but they have not lasted well throughout the ages.  Massive\ndoors lead off to the south and a large stone staircase leads up.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Finely polished oak doors stand to the south.",
+            "description": "Finely polished oak doors stand to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1179,10 +1179,10 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large set of stone stairs leading upwards to a small stone door at\nthe top.",
+            "description": "You see a large set of stone stairs leading upwards to a small stone door at\nthe top. \n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1200,32 +1200,32 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "'Beware here all of man, because past here lies only death.'\n\n    Insho'rkthon brsskra-lehsn Roch'tar\n\nBeneath, there are two criss-crossing scratchmarks in an X formation that\nlook like someone (or something) raked their claws across the wood.",
-            "keyword": "letters graffiti"
+            "description": "It's rather small and looks quite heavy but maybe with some kind of leverage\nyou could move it.  It has a queerly shaped hole that looks big enough\nfor an equally queerly shaped pole to fit inside.  If only you had it!\n",
+            "keyword": "stone door trapdoor"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They're HUGE!  They are at least 12 feet tall and about 10 feet wide.\nIf not for one thing they would be perfectly preserved.  There appears\nto be some letters crudely scratched into the wood.",
-            "keyword": "oak"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Though quite cracked they do look very stable.",
-            "keyword": "staircase stairs"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The tapestries were woven into beautiful and exciting scenes of battles\nlong ago.  One on the left your shows the historic battle between Jubal the\nBenevolent and Hroth Kragen's forces that eventually Jubal's army won (of\ncourse).",
+            "description": "The tapestries were woven into beautiful and exciting scenes of battles\nlong ago.  One on the left your shows the historic battle between Jubal the\nBenevolent and Hroth Kragen's forces that eventually Jubal's army won (of\ncourse).\n",
             "keyword": "tapestry tapestries"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's rather small and looks quite heavy but maybe with some kind of leverage\nyou could move it.  It has a queerly shaped hole that looks big enough\nfor an equally queerly shaped pole to fit inside.  If only you had it!",
-            "keyword": "stone door trapdoor"
+            "description": "Though quite cracked they do look very stable.\n",
+            "keyword": "staircase stairs"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "They're HUGE!  They are at least 12 feet tall and about 10 feet wide.\nIf not for one thing they would be perfectly preserved.  There appears\nto be some letters crudely scratched into the wood.\n",
+            "keyword": "oak"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "'Beware here all of man, because past here lies only death.'\n\n    Insho'rkthon brsskra-lehsn Roch'tar\n\nBeneath, there are two criss-crossing scratchmarks in an X formation that\nlook like someone (or something) raked their claws across the wood.\n",
+            "keyword": "letters graffiti"
           }
         }
       ],
@@ -1265,7 +1265,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A long hallway stretches east and west.  On the southern side of the hall\nthere are many doors, each with the name of a king who has died and is\nentombed here.  The hallway is beautiful yet chilling.  Even though the area\nhas been kept well by acolytes, there remains a stench of the undead.",
+      "description": "A long hallway stretches east and west.  On the southern side of the hall\nthere are many doors, each with the name of a king who has died and is\nentombed here.  The hallway is beautiful yet chilling.  Even though the area\nhas been kept well by acolytes, there remains a stench of the undead.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1305,7 +1305,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The door has written above it: 'May all the lands thank Crotus the Victor.\nWithout his guidance this kingdom would not have stood.'",
+            "description": "The door has written above it: 'May all the lands thank Crotus the Victor.\nWithout his guidance this kingdom would not have stood.'\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1379,7 +1379,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Mostly rubble, this place used to be the shrine of the famous king Crotus,\nwho saved the northern regions from being overrun by the goblin hordes of\n100 years ago.  If not for him, Midgaard of course would have eventually been\nconquered as well.  Though Crotus was a goodly king, it was rumored that he\nturned to the dark ways in his dying years ... and died an evil man.",
+      "description": "Mostly rubble, this place used to be the shrine of the famous king Crotus,\nwho saved the northern regions from being overrun by the goblin hordes of\n100 years ago.  If not for him, Midgaard of course would have eventually been\nconquered as well.  Though Crotus was a goodly king, it was rumored that he\nturned to the dark ways in his dying years ... and died an evil man.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1459,7 +1459,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A sarcophagus lies in the middle of the room and seems undisturbed.\nA hole has been knocked into the east wall.",
+      "description": "A sarcophagus lies in the middle of the room and seems undisturbed.\nA hole has been knocked into the east wall.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1539,7 +1539,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         null,
@@ -1619,7 +1619,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1699,7 +1699,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the western part of the Grand Hall of Kings.  To the south is a\ndoor and to the east and west the hall continues.",
+      "description": "You are in the western part of the Grand Hall of Kings.  To the south is a\ndoor and to the east and west the hall continues.\n",
       "exit": [
         null,
         {
@@ -1796,7 +1796,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Mitnar was a gruesome beast of a man ... he loved battle ... and nothing\nelse.  Warriors did love Mitnar, and all fighting men honored him.\nOn the wall is depicted battle after battle after battle.\nA small opening has been shaped carefully to the east.",
+      "description": "Mitnar was a gruesome beast of a man ... he loved battle ... and nothing\nelse.  Warriors did love Mitnar, and all fighting men honored him.\nOn the wall is depicted battle after battle after battle.\nA small opening has been shaped carefully to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1893,7 +1893,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The wall paintings show men and women warriors alike bowing down to Mitnar,\nprisoners of war being put to the sword by Mitnar, and great heaps of gold\nand weapons under the feet of Mitnar.  Where his coffin was, there is now\nonly a rectangular blemish on the floor of the dusty room.",
+      "description": "The wall paintings show men and women warriors alike bowing down to Mitnar,\nprisoners of war being put to the sword by Mitnar, and great heaps of gold\nand weapons under the feet of Mitnar.  Where his coffin was, there is now\nonly a rectangular blemish on the floor of the dusty room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1973,7 +1973,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         {
@@ -2070,7 +2070,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2150,7 +2150,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are still walking through the gloomy hallway.",
+      "description": "You are still walking through the gloomy hallway.\n",
       "exit": [
         null,
         {
@@ -2230,7 +2230,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Little chunks of dried meat are spattered throughout this room.  The walls\nare covered in gore.  Almost as if they were painted ... ICK!  You can\nalmost make out the design!",
+      "description": "Little chunks of dried meat are spattered throughout this room.  The walls\nare covered in gore.  Almost as if they were painted ... ICK!  You can\nalmost make out the design!\n",
       "exit": [
         null,
         {
@@ -2310,7 +2310,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "UGH!  The sarcophagus is opened up and the mummified body lies out in the\nopen, ripped to pieces.  Gnawed pieces of flesh and bone are strewn here.",
+      "description": "UGH!  The sarcophagus is opened up and the mummified body lies out in the\nopen, ripped to pieces.  Gnawed pieces of flesh and bone are strewn here.\n",
       "exit": [
         null,
         null,
@@ -2373,7 +2373,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         {
@@ -2470,7 +2470,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2567,7 +2567,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the western end of the Grand Hall of Kings.  There is a\ndoor leading north and the hallway continues west.",
+      "description": "You are at the western end of the Grand Hall of Kings.  There is a\ndoor leading north and the hallway continues west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2647,7 +2647,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This was once beautiful.  Now the huge tapestries have been torn down and the\ncarpeting pulled up ... the paintings on the ceiling are unreadable and the\naltar is crumbled.",
+      "description": "This was once beautiful.  Now the huge tapestries have been torn down and the\ncarpeting pulled up ... the paintings on the ceiling are unreadable and the\naltar is crumbled.\n",
       "exit": [
         null,
         null,
@@ -2727,7 +2727,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The smell coming off of the opened sarcophagus is nauseating.  The floor is\nslightly crumpled and walls are raked ... but the worst part is the mummy ...\nJubal the Benevolent is missing his head!",
+      "description": "The smell coming off of the opened sarcophagus is nauseating.  The floor is\nslightly crumpled and walls are raked ... but the worst part is the mummy ...\nJubal the Benevolent is missing his head!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2807,7 +2807,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         {
@@ -2904,7 +2904,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3001,7 +3001,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         {
@@ -3081,7 +3081,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3161,7 +3161,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3241,7 +3241,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         null,
@@ -3321,7 +3321,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3418,7 +3418,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3515,7 +3515,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room has been totally hollowed out and smoothed, and a pit has been\ndrilled in the center of the floor.  There are extensive gruesome paintings\nof beasts and monsters terrorizing the countryside; vampires sucking the\nblood of beasts and humans alike.",
+      "description": "This room has been totally hollowed out and smoothed, and a pit has been\ndrilled in the center of the floor.  There are extensive gruesome paintings\nof beasts and monsters terrorizing the countryside; vampires sucking the\nblood of beasts and humans alike.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3544,7 +3544,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "There is a tiny painting of a vault in this mural ... and it seems to be a\nreflected picture of the vault ... the word in tiny print is 'rathcor'.",
+            "description": "There is a tiny painting of a vault in this mural ... and it seems to be a\nreflected picture of the vault ... the word in tiny print is 'rathcor'.\n",
             "keyword": "painting paintings mural"
           }
         }
@@ -3585,7 +3585,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stench of death is heavy in these caverns.",
+      "description": "The stench of death is heavy in these caverns.\n",
       "exit": [
         null,
         {
@@ -3593,7 +3593,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3665,11 +3665,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the forbidden catacombs.  This cave system must have been\nbuilt long ago.  The air is dank and smells of something dead ...  or maybe\nundead.  Enter here at your own risk ... something evil abides.",
+      "description": "You have entered the forbidden catacombs.  This cave system must have been\nbuilt long ago.  The air is dank and smells of something dead ...  or maybe\nundead.  Enter here at your own risk ... something evil abides.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3687,7 +3687,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3705,7 +3705,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3723,7 +3723,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3796,12 +3796,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3819,7 +3819,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3876,11 +3876,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3900,7 +3900,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3956,11 +3956,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4019,12 +4019,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4082,13 +4082,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4106,7 +4106,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4162,11 +4162,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4184,7 +4184,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4242,13 +4242,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4266,7 +4266,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4322,7 +4322,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4345,7 +4345,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see unfathomable blackness to the south ...",
+            "description": "You see unfathomable blackness to the south ...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4363,7 +4363,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4419,12 +4419,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4443,7 +4443,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see something's den.",
+            "description": "You see something's den.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4499,12 +4499,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Your mind whirls in the hideous madness of this place.  The stench\nis horrendous and dead bodies, sucked of life, lay all over.  One coffin\nlies in the center of the room ... waiting for YOU!",
+      "description": "Your mind whirls in the hideous madness of this place.  The stench\nis horrendous and dead bodies, sucked of life, lay all over.  One coffin\nlies in the center of the room ... waiting for YOU!\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4525,10 +4525,10 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A jet black coffin ... who knows what lurks beneath.",
+            "description": "A jet black coffin ... who knows what lurks beneath.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -4579,12 +4579,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4602,7 +4602,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4659,13 +4659,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4683,7 +4683,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark too tell.",
+            "description": "Too dark too tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4739,11 +4739,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4761,7 +4761,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4819,7 +4819,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stone walls, musty air ... the earth seems to moan softly.",
+      "description": "Stone walls, musty air ... the earth seems to moan softly.\n",
       "exit": [
         null,
         {
@@ -4842,7 +4842,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4860,7 +4860,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4916,11 +4916,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Wow!  Although this hallway is quite filthy and dusty, it is noticeably\ndifferent than the rest of the catacombs ... but you don't feel safe yet.\nThe walls faintly show ancient detailed etchings in gold and silver of\nancient rituals ... not all of which seem pleasant.  The hallway continues\nnorth into the catacombs and further south as long as you can see.",
+      "description": "Wow!  Although this hallway is quite filthy and dusty, it is noticeably\ndifferent than the rest of the catacombs ... but you don't feel safe yet.\nThe walls faintly show ancient detailed etchings in gold and silver of\nancient rituals ... not all of which seem pleasant.  The hallway continues\nnorth into the catacombs and further south as long as you can see.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The glow of your light reflects off the walls and you see the catacombs.",
+            "description": "The glow of your light reflects off the walls and you see the catacombs.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4939,7 +4939,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The glow of your light reflects off the walls ... the gilded hallway.",
+            "description": "The glow of your light reflects off the walls ... the gilded hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4962,7 +4962,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Beautiful yet disturbing, they urge you to move onward.",
+            "description": "Beautiful yet disturbing, they urge you to move onward.\n",
             "keyword": "etchings"
           }
         }
@@ -5003,11 +5003,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Ancient etchings and writing in intricate gold and silver designs fill these\nwalls.  You are tempted to linger and examine them closely.  Your light source\nflickers off the walls showing you exits north and south.",
+      "description": "Ancient etchings and writing in intricate gold and silver designs fill these\nwalls.  You are tempted to linger and examine them closely.  Your light source\nflickers off the walls showing you exits north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your light reveals more of the hallway.",
+            "description": "Your light reveals more of the hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5026,7 +5026,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your light reveals more of the hallway.",
+            "description": "Your light reveals more of the hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5049,7 +5049,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Beautiful yet disturbing, they urge you to move onward.",
+            "description": "Beautiful yet disturbing, they urge you to move onward.\n",
             "keyword": "etchings"
           }
         }
@@ -5090,11 +5090,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Ancient etchings and writing in intricate gold and silver designs fill these\nwalls.  You are tempted to linger and examine them closely.  Your light source\nflickers off the walls showing you exits north and south.",
+      "description": "Ancient etchings and writing in intricate gold and silver designs fill these\nwalls.  You are tempted to linger and examine them closely.  Your light source\nflickers off the walls showing you exits north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your light reveals more of the hallway.",
+            "description": "Your light reveals more of the hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5113,7 +5113,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your light reveals more of the hallway.",
+            "description": "Your light reveals more of the hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5136,7 +5136,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Beautiful yet disturbing, they urge you to move onward.",
+            "description": "Beautiful yet disturbing, they urge you to move onward.\n",
             "keyword": "etchings"
           }
         }
@@ -5177,11 +5177,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Ancient etchings and writing in intricate gold and silver designs fill these\nwalls.  You are tempted to linger and examine them closely.  Your light source\nflickers off the walls showing you exits north and south.",
+      "description": "Ancient etchings and writing in intricate gold and silver designs fill these\nwalls.  You are tempted to linger and examine them closely.  Your light source\nflickers off the walls showing you exits north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your light reveals more of the hallway.",
+            "description": "Your light reveals more of the hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5200,7 +5200,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your light reveals more of the hallway.",
+            "description": "Your light reveals more of the hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5223,7 +5223,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Beautiful yet disturbing, they urge you to move onward.",
+            "description": "Beautiful yet disturbing, they urge you to move onward.\n",
             "keyword": "etchings"
           }
         }
@@ -5264,11 +5264,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Ancient etchings and writing in intricate gold and silver designs fill these\nwalls.  You are tempted to linger and examine them closely.  Your light source\nflickers off the walls showing you exits north.",
+      "description": "Ancient etchings and writing in intricate gold and silver designs fill these\nwalls.  You are tempted to linger and examine them closely.  Your light source\nflickers off the walls showing you exits north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Your light reveals more of the hallway.",
+            "description": "Your light reveals more of the hallway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5293,7 +5293,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Beautiful yet disturbing, they urge you to move onward.",
+            "description": "Beautiful yet disturbing, they urge you to move onward.\n",
             "keyword": "etchings"
           }
         }
@@ -5334,13 +5334,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A secret passage!  You wonder where it may lead!",
+      "description": "A secret passage!  You wonder where it may lead!\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5363,7 +5363,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The door closed on you so softly that you didn't even notice!",
+            "description": "The door closed on you so softly that you didn't even notice!\n",
             "keyword": "east secret door"
           }
         }
@@ -5404,11 +5404,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A secret passage!  You wonder where it may lead!",
+      "description": "A secret passage!  You wonder where it may lead!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Too dark to tell.",
+            "description": "Too dark to tell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5467,11 +5467,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You fall ...\n            hmm .... it's getting really HOT!\nYou fall ...\n                        you fall ...\n     Slowly you are cooking as you fall further ... your skin is burning and\nyour hair evaporates ...\n\n                                           you fall ...\n\n                 and fall ...\n\n                                     and STOP...!!\n\nWelcome to HELL!\n\nBut even in Hell we give you another chance.",
+      "description": "You fall ...\n            hmm .... it's getting really HOT!\nYou fall ...\n                        you fall ...\n     Slowly you are cooking as you fall further ... your skin is burning and\nyour hair evaporates ...\n\n                                           you fall ...\n\n                 and fall ...\n\n                                     and STOP...!!\n\nWelcome to HELL!\n\nBut even in Hell we give you another chance.\n\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The fires of hell grow hotter to the north...",
+            "description": "The fires of hell grow hotter to the north...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -5530,7 +5530,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a coffin.  It seems rather cramped in here.  You can climb\nup out of the coffin, or you can wait for here the real occupant to join you.",
+      "description": "You are inside a coffin.  It seems rather cramped in here.  You can climb\nup out of the coffin, or you can wait for here the real occupant to join you.\n",
       "exit": [
         null,
         null,

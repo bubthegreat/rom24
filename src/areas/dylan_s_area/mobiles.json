@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65573,
+          "bits": 37,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -500,
       "area": "Dylan's Area",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The harpy looks at you with blood in her eyes.  Her entire body is\ncaked in filth and grime and she stinks to high heaven.  Her razor-\nsharp talons flex as she considers you for her dinner.",
+      "description": "The harpy looks at you with blood in her eyes.  Her entire body is\ncaked in filth and grime and she stinks to high heaven.  Her razor-\nsharp talons flex as she considers you for her dinner.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "The screaming, filthy harpy claws madly at your face!",
+      "long_descr": "The screaming, filthy harpy claws madly at your face!\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -750,
       "area": "Dylan's Area",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The harpy leader looks at you and grins menacingly.  She stretches\nher wings and you see insects crawling around them.  Her hair is\nmatted and greasy and you are sickened by the stench that pervades\nher presence.",
+      "description": "The harpy leader looks at you and grins menacingly.  She stretches\nher wings and you see insects crawling around them.  Her hair is\nmatted and greasy and you are sickened by the stench that pervades\nher presence.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "The screaming harpy leader tries to scratch your eyes out!",
+      "long_descr": "The screaming harpy leader tries to scratch your eyes out!\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65573,
+          "bits": 37,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 0,
       "area": "Dylan's Area",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The air elemental is hard to see.  You know that it is there\nbecause objects behind it seem to waver and are slightly blurred.",
+      "description": "The air elemental is hard to see.  You know that it is there\nbecause objects behind it seem to waver and are slightly blurred.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "The ghostly air elemental.",
+      "long_descr": "The ghostly air elemental.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the ghostly air elemental",
       "silver": 0,
       "size": 2,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -100,
       "area": "Dylan's Area",
       "armor": [
-        -8,
-        -8,
-        -8,
-        6
+        -80,
+        -80,
+        -80,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The efreeti towers menacingly over you.  It is dressed in the\nfinest ghostly silks and a headdress with an elaborate brooch.",
+      "description": "The efreeti towers menacingly over you.  It is dressed in the\nfinest ghostly silks and a headdress with an elaborate brooch.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 27,
-      "long_descr": "The mysterious efreeti grins in delight at its new prey.",
+      "long_descr": "The mysterious efreeti grins in delight at its new prey.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the mysterious efreeti",
       "silver": 0,
       "size": 2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 50,
       "area": "Dylan's Area",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 24,
-      "long_descr": "The gigantic roc.",
+      "long_descr": "The gigantic roc.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 50,
       "area": "Dylan's Area",
       "armor": [
-        -8,
-        -8,
-        -8,
-        6
+        -80,
+        -80,
+        -80,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This bird has a wingspan that stretches several spear-lengths.  It\nmoves surprisingly fast for something of its size.",
+      "description": "This bird has a wingspan that stretches several spear-lengths.  It\nmoves surprisingly fast for something of its size.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 28,
-      "long_descr": "The gigantic roc stares menacingly at you.",
+      "long_descr": "The gigantic roc stares menacingly at you.\n",
       "mana": 100,
       "mana_dice": [
         14,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -600,
       "area": "Dylan's Area",
       "armor": [
-        -10,
-        -10,
-        -10,
-        5
+        -100,
+        -100,
+        -100,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The witch has jet black hair and sickly green skin.  She is covered\nwith warts and boils.  Her nails are long and sharp and look like\nthey would be quite painful.  Her eyes pierce your very soul.",
+      "description": "The witch has jet black hair and sickly green skin.  She is covered\nwith warts and boils.  Her nails are long and sharp and look like\nthey would be quite painful.  Her eyes pierce your very soul.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 31,
-      "long_descr": "The ugly, wicked witch cackles maniacally.",
+      "long_descr": "The ugly, wicked witch cackles maniacally.\n",
       "mana": 100,
       "mana_dice": [
         15,

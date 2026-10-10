@@ -19,14 +19,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It reads: \"Hi Conan.  No more coins from here, pal. :) Signed, Redferne\".",
-            "keyword": "writing letters"
+            "description": "Looks like a LOT of coins.  One of them has writing on it.\n",
+            "keyword": "treasure"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Looks like a LOT of coins.  One of them has writing on it.",
-            "keyword": "treasure"
+            "description": "It reads: \"Hi Conan.  No more coins from here, pal. :) Signed, Redferne\".\n",
+            "keyword": "writing letters"
           }
         }
       ],
@@ -80,7 +80,7 @@
       "timer": 0,
       "valid": false,
       "value": [
-        0,
+        -100,
         0,
         0,
         0,
@@ -113,7 +113,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a robust chest made from short, heavy planks that have been fastened\ntogether with tenons.  It is equipped with a simple brass lock.",
+            "description": "It is a robust chest made from short, heavy planks that have been fastened\ntogether with tenons.  It is equipped with a simple brass lock.\n",
             "keyword": "chest"
           }
         }
@@ -201,7 +201,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a small, simple brass key with no inscriptions or marks of any kind.",
+            "description": "It is a small, simple brass key with no inscriptions or marks of any kind.\n",
             "keyword": "key"
           }
         }

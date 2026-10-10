@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room is filled with bone shards and fragments.  Something (or things)\nvery big lives here.  A small plaque is on the wall.",
+      "description": "This room is filled with bone shards and fragments.  Something (or things)\nvery big lives here.  A small plaque is on the wall.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You reach civilization again.",
+            "description": "You reach civilization again.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -31,7 +31,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You find the stench is stronger inside.",
+            "description": "You find the stench is stronger inside.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -54,7 +54,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This zone (trollden) is created by MERC for any MERC Mud.\ncopyright 1992",
+            "description": "This zone (trollden) is created by MERC for any MERC Mud.\ncopyright 1992\n",
             "keyword": "plaque"
           }
         }
@@ -95,12 +95,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room has blood and grime all over the walls.  You see maggots and other\ninsects crawling up them.  The resident is definitely uncivilized.  Half-eaten\nand rotting body parts scatter the floor, each having its own colony of flies,\nworms, and maggots.",
+      "description": "This room has blood and grime all over the walls.  You see maggots and other\ninsects crawling up them.  The resident is definitely uncivilized.  Half-eaten\nand rotting body parts scatter the floor, each having its own colony of flies,\nworms, and maggots.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You welcome the fresh breeze coming from the east, but wrinkle your nose when\nthe stench bears down on you once more.",
+            "description": "You welcome the fresh breeze coming from the east, but wrinkle your nose when\nthe stench bears down on you once more.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -124,7 +124,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "YUCK!  You find worms crawling in and out this poor unfortunate former human.",
+            "description": "YUCK!  You find worms crawling in and out this poor unfortunate former human.\n",
             "keyword": "Half-eaten body rotting corpse"
           }
         }
@@ -165,11 +165,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small cave opens to the north, south, east, and west.  You are\novercome by the stench and consider turning around.",
+      "description": "This small cave opens to the north, south, east, and west.  You are\novercome by the stench and consider turning around.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is a trail of bone shards and fragments leading north.",
+            "description": "There is a trail of bone shards and fragments leading north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -187,7 +187,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Good God!  You spy corpses all over the floor in there.  It looks like a\nvirtual graveyard in there.",
+            "description": "Good God!  You spy corpses all over the floor in there.  It looks like a\nvirtual graveyard in there.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -205,7 +205,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Whoa!  You reel back from the stench.  You believe you have found the source\nof this bad smell.",
+            "description": "Whoa!  You reel back from the stench.  You believe you have found the source\nof this bad smell.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -223,7 +223,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You puke as you watch worms crawl between this room and the room west of here\nas they bore new holes into a corpse laying on the far wall of the west room.",
+            "description": "You puke as you watch worms crawl between this room and the room west of here\nas they bore new holes into a corpse laying on the far wall of the west room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -279,14 +279,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The walls are covered with blood (and body parts!?!?).  Plastered on the far\nwall you see what looks like a human arm.  A half-eaten body lies here with\nits chest ripped out.  The predator seems disinterested in it.",
+      "description": "The walls are covered with blood (and body parts!?!?).  Plastered on the far\nwall you see what looks like a human arm.  A half-eaten body lies here with\nits chest ripped out.  The predator seems disinterested in it.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You welcome the fresh breeze coming from the west, but wrinkle your nose when\nthe stench bears down on you once more.",
+            "description": "You welcome the fresh breeze coming from the west, but wrinkle your nose when\nthe stench bears down on you once more.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -308,7 +308,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This reminds you of what a baby would do to its formula during dinnertime,\nplastering it on the wall.",
+            "description": "This reminds you of what a baby would do to its formula during dinnertime,\nplastering it on the wall.\n",
             "keyword": "arm rotting"
           }
         }
@@ -349,11 +349,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Obviously something REALLY big lives here.  The stench is quite unbearable.\nThere are piles and piles of rotten and half-eaten body parts of animals,\norcs, (and humans?) strewn across the floor.  There is a larger, more\nprominent pile of rotten parts over in a corner.  It seems to have been\nflattened by something.",
+      "description": "Obviously something REALLY big lives here.  The stench is quite unbearable.\nThere are piles and piles of rotten and half-eaten body parts of animals,\norcs, (and humans?) strewn across the floor.  There is a larger, more\nprominent pile of rotten parts over in a corner.  It seems to have been\nflattened by something.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You welcome the fresh breeze coming from the north, but wrinkle your nose when\nthe stench bears down on you once more.",
+            "description": "You welcome the fresh breeze coming from the north, but wrinkle your nose when\nthe stench bears down on you once more.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,

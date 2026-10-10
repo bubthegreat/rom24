@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are balancing carefully on the giant sticky threads that holds the giant\nweb in place.  To the south leads a strand to a cave-like structure made from\nmany layers of a spider web.  Another silky strand continues to the north.",
+      "description": "You are balancing carefully on the giant sticky threads that holds the giant\nweb in place.  To the south leads a strand to a cave-like structure made from\nmany layers of a spider web.  Another silky strand continues to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -54,7 +54,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The immense spider web moves softly.",
+            "description": "The immense spider web moves softly.\n",
             "keyword": "web"
           }
         }
@@ -95,7 +95,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are balancing carefully on the giant sticky threads that holds the giant\nweb in place.  To the north leads a strand to a cave-like structure made from\nmany layers of a spider web.",
+      "description": "You are balancing carefully on the giant sticky threads that holds the giant\nweb in place.  To the north leads a strand to a cave-like structure made from\nmany layers of a spider web.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -124,7 +124,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The immense spider web moves softly.",
+            "description": "The immense spider web moves softly.\n",
             "keyword": "web"
           }
         }
@@ -165,7 +165,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are balancing carefully on the giant sticky threads that holds the giant\nweb in place.  To the east leads a strand to a cave-like structure made from\nmany layers of a spider web.",
+      "description": "You are balancing carefully on the giant sticky threads that holds the giant\nweb in place.  To the east leads a strand to a cave-like structure made from\nmany layers of a spider web.\n",
       "exit": [
         null,
         {
@@ -194,7 +194,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The immense spider web moves softly.",
+            "description": "The immense spider web moves softly.\n",
             "keyword": "web"
           }
         }
@@ -235,7 +235,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are balancing carefully on the giant sticky threads that holds the giant\nweb in place. A single silky strand lead to the south, while another leads\noff into the northern direction.",
+      "description": "You are balancing carefully on the giant sticky threads that holds the giant\nweb in place. A single silky strand lead to the south, while another leads\noff into the northern direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -281,7 +281,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The immense spider web moves softly.",
+            "description": "The immense spider web moves softly.\n",
             "keyword": "web"
           }
         }
@@ -322,7 +322,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Sticky, sticky, sticky!  The ground is cluttered with leaves, decayed\nremains of webbed crickets, beetle, rats, dogs (?), and even humans.\nYou begin to wonder about what lies ahead.  The air is damp here,\nand even the little light that shines through the canopy seems\nabsorbed into the webbing.",
+      "description": "Sticky, sticky, sticky!  The ground is cluttered with leaves, decayed\nremains of webbed crickets, beetle, rats, dogs (?), and even humans.\nYou begin to wonder about what lies ahead.  The air is damp here,\nand even the little light that shines through the canopy seems\nabsorbed into the webbing.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -402,7 +402,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find that footing here is very good, almost too good.  The\nlimbs are coated with cobwebs and seem unusually strong for tree\nbranches.  Paths lead in four directions.  The eastward path goes\ndown a bit.",
+      "description": "You find that footing here is very good, almost too good.  The\nlimbs are coated with cobwebs and seem unusually strong for tree\nbranches.  Paths lead in four directions.  The eastward path goes\ndown a bit.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -516,7 +516,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Drones scuttle about in this room.  The cells on the walls\nare honeycomb in shape and many of the maggots and wasps you see\nhave fang-marks on there bodies.  You sense some order in their markings.",
+      "description": "Drones scuttle about in this room.  The cells on the walls\nare honeycomb in shape and many of the maggots and wasps you see\nhave fang-marks on there bodies.  You sense some order in their markings.\n",
       "exit": [
         null,
         {
@@ -579,7 +579,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Another webby passage, all sticky and wet.  Tiny ballooning\nspiders fill the air.  It seems that these young ones are newborns.",
+      "description": "Another webby passage, all sticky and wet.  Tiny ballooning\nspiders fill the air.  It seems that these young ones are newborns.\n",
       "exit": [
         null,
         null,
@@ -642,7 +642,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You hear the sounds of crawling arachnids above.  The rhythms of\nthe footsteps suggest a primitive order in their movement.  The light\nseems brighter upwards.",
+      "description": "You hear the sounds of crawling arachnids above.  The rhythms of\nthe footsteps suggest a primitive order in their movement.  The light\nseems brighter upwards.\n",
       "exit": [
         null,
         null,
@@ -722,7 +722,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Spiders, spiders, everywhere!  It is almost ant-like in efficiency\nwith one big difference.  The spiders here are carrying ant-corpses,\nas well as rats, wolves, and humans.",
+      "description": "Spiders, spiders, everywhere!  It is almost ant-like in efficiency\nwith one big difference.  The spiders here are carrying ant-corpses,\nas well as rats, wolves, and humans.\n",
       "exit": [
         null,
         null,
@@ -802,7 +802,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Spiders, spiders, everywhere!  It is almost ant-like in efficiency\nwith one big difference.  The spiders here are carrying ant-corpses,\nas well as cats, wolves, and humans.",
+      "description": "Spiders, spiders, everywhere!  It is almost ant-like in efficiency\nwith one big difference.  The spiders here are carrying ant-corpses,\nas well as cats, wolves, and humans.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -882,7 +882,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Spiders, spiders, everywhere!  It is almost ant-like in efficiency\nwith one big difference.  The spiders here are carrying ant-corpses,\nas well as cats, dogs, and humans.",
+      "description": "Spiders, spiders, everywhere!  It is almost ant-like in efficiency\nwith one big difference.  The spiders here are carrying ant-corpses,\nas well as cats, dogs, and humans.\n",
       "exit": [
         null,
         {
@@ -962,7 +962,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As always, there is a split in the road.  One road is strewn\nwith cricket feelers.  The other is well-kept and suitable for smooth\ntravelling.  The webbing that was prevalent in earlier rooms is almost\nnon-existent now.",
+      "description": "As always, there is a split in the road.  One road is strewn\nwith cricket feelers.  The other is well-kept and suitable for smooth\ntravelling.  The webbing that was prevalent in earlier rooms is almost\nnon-existent now.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1059,7 +1059,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a \"fuzzy\" tree limb.  Interesting, since the branches\nseem to have \"hairs\" sprouting from its bark.  As you look\ncloser you see millions of aphids covering each limb.",
+      "description": "You are on a \"fuzzy\" tree limb.  Interesting, since the branches\nseem to have \"hairs\" sprouting from its bark.  As you look\ncloser you see millions of aphids covering each limb.\n",
       "exit": [
         null,
         null,
@@ -1139,7 +1139,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You feel that you can rest here safely.  There is evidence of\nwebbing here, but it is of a finer quality.",
+      "description": "You feel that you can rest here safely.  There is evidence of\nwebbing here, but it is of a finer quality.\n",
       "exit": [
         null,
         {
@@ -1219,7 +1219,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It seems the inhabitant of this place does not web her\nvictims, as evidenced by the remains before you.  The area\nis cluttered with desiccated corpses, apparently bitten\nbut unwebbed, and drained of their life juices.",
+      "description": "It seems the inhabitant of this place does not web her\nvictims, as evidenced by the remains before you.  The area\nis cluttered with desiccated corpses, apparently bitten\nbut unwebbed, and drained of their life juices.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1299,7 +1299,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Very dark, as all lairs of spiders are.  Not much of furnishings\nsave an exit.  The wolf spider keeps no corpses here, but rather\nthrows them out at her leisure.",
+      "description": "Very dark, as all lairs of spiders are.  Not much of furnishings\nsave an exit.  The wolf spider keeps no corpses here, but rather\nthrows them out at her leisure.\n",
       "exit": [
         null,
         {
@@ -1362,7 +1362,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Strange.  No webbing here.  In fact, no sounds whatsoever.\nThe path continues northward, where you find that you may have to\ntightrope your way across a ravine.",
+      "description": "Strange.  No webbing here.  In fact, no sounds whatsoever.\nThe path continues northward, where you find that you may have to\ntightrope your way across a ravine.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1442,7 +1442,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Stranger still.  Your feet get a real firm grip on the spiderline.\nYou are above a deep ravine.  This line connects you between two trees.\nBelow you can see a prismatic web with lots of animal bones caught in it:\nsome bear and small deer bones in fact.  No human skeletons are visible\n(yet).",
+      "description": "Stranger still.  Your feet get a real firm grip on the spiderline.\nYou are above a deep ravine.  This line connects you between two trees.\nBelow you can see a prismatic web with lots of animal bones caught in it:\nsome bear and small deer bones in fact.  No human skeletons are visible\n(yet).\n",
       "exit": [
         null,
         {
@@ -1539,7 +1539,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the rainbow web--each strand, each link, a hue of violently\nsharp colors and contrasts.  The resident here seems to have a command\nof light as well.",
+      "description": "This is the rainbow web--each strand, each link, a hue of violently\nsharp colors and contrasts.  The resident here seems to have a command\nof light as well.\n",
       "exit": [
         null,
         null,
@@ -1602,7 +1602,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The trees here take on a different appearance--they are not trees\nanymore, but disjointed make-shift silken made shafts, sticky to the touch,\nand webby in texture.  This is another world it would appear.",
+      "description": "The trees here take on a different appearance--they are not trees\nanymore, but disjointed make-shift silken made shafts, sticky to the touch,\nand webby in texture.  This is another world it would appear.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1682,7 +1682,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the slave pit.  A voice blares in the distance,\n\"Get back to work, maggots!\"  Rails upon rails of mined gold and silver\nclutter the trail beneath you.",
+      "description": "You have entered the slave pit.  A voice blares in the distance,\n\"Get back to work, maggots!\"  Rails upon rails of mined gold and silver\nclutter the trail beneath you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1762,7 +1762,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Another tether path just like the rest of them.  Surprisingly well\n-lit by the golden orbs that hang from the sides, you can see the paths\nbecome finer and finer in quality.",
+      "description": "Another tether path just like the rest of them.  Surprisingly well\n-lit by the golden orbs that hang from the sides, you can see the paths\nbecome finer and finer in quality.\n",
       "exit": [
         null,
         {
@@ -1842,7 +1842,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Another shifty little strand of webs, almost ethereal in nature.",
+      "description": "Another shifty little strand of webs, almost ethereal in nature.\n",
       "exit": [
         null,
         null,
@@ -1922,7 +1922,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This strand is weightier, more sturdy.  It shimmers as you step on\nit.  You are definitely not in the Midgaardian realms anymore.  Just\nwhere you are you can't tell.  It feels like you're moving through\nether.  You can still get back down to more surer lands.",
+      "description": "This strand is weightier, more sturdy.  It shimmers as you step on\nit.  You are definitely not in the Midgaardian realms anymore.  Just\nwhere you are you can't tell.  It feels like you're moving through\nether.  You can still get back down to more surer lands.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2002,7 +2002,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entrance to ethereal web.  Flickering in and out,\nin and out, each strand reveals a different hue from black to green\nto blue.",
+      "description": "You are at the entrance to ethereal web.  Flickering in and out,\nin and out, each strand reveals a different hue from black to green\nto blue.\n",
       "exit": [
         null,
         null,
@@ -2082,7 +2082,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A playpen of sorts, with maggots of wasps and other baby vermin\nlying about.  You feel that humans have been played with here too,\nand eaten later.  You sense that the maker of this place has\nan appetite for dragon meat, and uses this room as a breeding\narea.",
+      "description": "A playpen of sorts, with maggots of wasps and other baby vermin\nlying about.  You feel that humans have been played with here too,\nand eaten later.  You sense that the maker of this place has\nan appetite for dragon meat, and uses this room as a breeding\narea.\n",
       "exit": [
         null,
         null,
@@ -2145,7 +2145,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Large strands connect at this point.  The node shimmers and\nflickers within the ether.  You see many flying creatures--\ninsects, pegasi, and dragon wormkins--navigate the dangerous\npassages of the web.  Exits go in many directions.",
+      "description": "Large strands connect at this point.  The node shimmers and\nflickers within the ether.  You see many flying creatures--\ninsects, pegasi, and dragon wormkins--navigate the dangerous\npassages of the web.  Exits go in many directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2242,7 +2242,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This part of the web intersects through the branches of some\ntrees.  Various leaves and other debris that the many drones\nhave not picked up yet lie here.",
+      "description": "This part of the web intersects through the branches of some\ntrees.  Various leaves and other debris that the many drones\nhave not picked up yet lie here.\n",
       "exit": [
         null,
         null,
@@ -2305,7 +2305,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You can see all of Midgaard in this ethereal web.  Many\nof the larger dragons that do wish to fly seem to fly\naway from the sticky strands of the web.",
+      "description": "You can see all of Midgaard in this ethereal web.  Many\nof the larger dragons that do wish to fly seem to fly\naway from the sticky strands of the web.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2402,7 +2402,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Rather thick in consistency.  You realize this is not\na typical cloud, but it might be the nest of an aerial creature.",
+      "description": "Rather thick in consistency.  You realize this is not\na typical cloud, but it might be the nest of an aerial creature.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2465,7 +2465,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is another link in the ethereal web.  Various creatures\nseem to get caught (or hypnotized) by its sticky strands.",
+      "description": "This is another link in the ethereal web.  Various creatures\nseem to get caught (or hypnotized) by its sticky strands.\n",
       "exit": [
         null,
         {
@@ -2545,7 +2545,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Very windy here since it goes up into the sky somewhat.\nStill, it's safe enough to move around.",
+      "description": "Very windy here since it goes up into the sky somewhat.\nStill, it's safe enough to move around.\n",
       "exit": [
         null,
         {
@@ -2642,7 +2642,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A more mature wormkin it seems resides here.  Various tomes of\narcane lore clutter the area, along with shards of armor and weaponry.",
+      "description": "A more mature wormkin it seems resides here.  Various tomes of\narcane lore clutter the area, along with shards of armor and weaponry.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2705,7 +2705,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Once again the web crosses another tree limb.  To the side you\nsee the possible entrance to another creatures lair.",
+      "description": "Once again the web crosses another tree limb.  To the side you\nsee the possible entrance to another creatures lair.\n",
       "exit": [
         null,
         {
@@ -2802,7 +2802,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a big game hunter among most spiders.  Crush jewels\nand other weapons suggest the inhabitant must have powerful jaws.\nBeware!",
+      "description": "This is a big game hunter among most spiders.  Crush jewels\nand other weapons suggest the inhabitant must have powerful jaws.\nBeware!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2865,7 +2865,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is another link in the ethereal web.  Various creatures\nseem to get caught (or hypnotized) by its sticky strands.",
+      "description": "This is another link in the ethereal web.  Various creatures\nseem to get caught (or hypnotized) by its sticky strands.\n",
       "exit": [
         null,
         {
@@ -2962,7 +2962,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here is a quiet tree top.",
+      "description": "Here is a quiet tree top.\n",
       "exit": [
         null,
         {
@@ -3042,7 +3042,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "RRRRRRRRRRROOOOOOOOOOOOOAAAAAAAAAAAAAARR!  You hear the roar\nof a powerful beast.  Dragon, you think.  You shiver in your boots\nas you tiptoe on this section of the web.",
+      "description": "RRRRRRRRRRROOOOOOOOOOOOOAAAAAAAAAAAAAARR!  You hear the roar\nof a powerful beast.  Dragon, you think.  You shiver in your boots\nas you tiptoe on this section of the web.\n",
       "exit": [
         null,
         {
@@ -3122,7 +3122,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A wise ki-rin was entrapped here many years ago.  It is from her\nthat the ruler of this realm steals his magical strength.",
+      "description": "A wise ki-rin was entrapped here many years ago.  It is from her\nthat the ruler of this realm steals his magical strength.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3185,7 +3185,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is another link in the ethereal web.  Various creatures\nseem to get caught (or hypnotized) by its sticky strands.  To\nthe north you sense the heavy breathing of a fiery animal.",
+      "description": "This is another link in the ethereal web.  Various creatures\nseem to get caught (or hypnotized) by its sticky strands.  To\nthe north you sense the heavy breathing of a fiery animal.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3282,7 +3282,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Yevaud, the Usurper of Midgaard, resides here.  A voice cries\nout, \"BEWARE, the Usurper of Midgaard lives here!  FLEE while you can!\"\nBut even Yevaud has his master...or so you deduce.",
+      "description": "Yevaud, the Usurper of Midgaard, resides here.  A voice cries\nout, \"BEWARE, the Usurper of Midgaard lives here!  FLEE while you can!\"\nBut even Yevaud has his master...or so you deduce.\n",
       "exit": [
         null,
         {
@@ -3345,7 +3345,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is another link in the ethereal web.  Various creatures\nseem to get caught (or hypnotized) by its sticky strands.  A single\nspider line lies to the north, while ghastly seemings are due\nsouthward.  The grim entrance of Arachnos' Lair is downward.",
+      "description": "This is another link in the ethereal web.  Various creatures\nseem to get caught (or hypnotized) by its sticky strands.  A single\nspider line lies to the north, while ghastly seemings are due\nsouthward.  The grim entrance of Arachnos' Lair is downward.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3459,7 +3459,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A dark path at the end of the web strand, you see ahead\na torch lit chamber where the souls of unavenged adventurers\ncome and gnash their teeth.  The howls and screams of many echo\nthrough the hall ways.  You see one definite path ahead.",
+      "description": "A dark path at the end of the web strand, you see ahead\na torch lit chamber where the souls of unavenged adventurers\ncome and gnash their teeth.  The howls and screams of many echo\nthrough the hall ways.  You see one definite path ahead.\n",
       "exit": [
         null,
         {
@@ -3522,7 +3522,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A chair sits here for a tireless guardian who ensures that no\nsoul escapes.  The room is undecorated.",
+      "description": "A chair sits here for a tireless guardian who ensures that no\nsoul escapes.  The room is undecorated.\n",
       "exit": [
         null,
         {
@@ -3568,7 +3568,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "An ordinary chair, well used, glued to the ground by spiderweb.",
+            "description": "An ordinary chair, well used, glued to the ground by spiderweb.\n",
             "keyword": "chair"
           }
         }
@@ -3609,7 +3609,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here you see many misguided souls who think they still live.\nThey search for those who killed them without warrant, and seek the\nfree souls of living beings to inhabit and perhaps adventure once\nmore.",
+      "description": "Here you see many misguided souls who think they still live.\nThey search for those who killed them without warrant, and seek the\nfree souls of living beings to inhabit and perhaps adventure once\nmore.\n",
       "exit": [
         null,
         {
@@ -3689,7 +3689,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here you see many misguided souls who think they still live.\nThey search for those who killed them without warrant, and seek the\nfree souls of living beings to inhabit and perhaps adventure once\nmore.",
+      "description": "Here you see many misguided souls who think they still live.\nThey search for those who killed them without warrant, and seek the\nfree souls of living beings to inhabit and perhaps adventure once\nmore.\n",
       "exit": [
         null,
         {
@@ -3769,7 +3769,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "No souls have ever lived in this place.  The wails of slaves\nand the howls of wolves are the only way you can describe the sounds\nyou hear.  The walls are thin and wispy.  The only light you receive\nis the shimmering from the strand of the ethereal web you used to get\nhere.",
+      "description": "No souls have ever lived in this place.  The wails of slaves\nand the howls of wolves are the only way you can describe the sounds\nyou hear.  The walls are thin and wispy.  The only light you receive\nis the shimmering from the strand of the ethereal web you used to get\nhere.\n",
       "exit": [
         null,
         {
@@ -3849,7 +3849,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A single spider line supports you once more.  As you look\nacross the ether you seen a single shack up ahead with a light in\nthe window.  You sense a great evil coming from the east and feel\ninclined to go back on the ethereal web and take your chances there.",
+      "description": "A single spider line supports you once more.  As you look\nacross the ether you seen a single shack up ahead with a light in\nthe window.  You sense a great evil coming from the east and feel\ninclined to go back on the ethereal web and take your chances there.\n",
       "exit": [
         null,
         {
@@ -3929,7 +3929,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A single spider line supports you once more.  The shack comes\ncloser into view and you are even more inclined to go back now.",
+      "description": "A single spider line supports you once more.  The shack comes\ncloser into view and you are even more inclined to go back now.\n",
       "exit": [
         null,
         {
@@ -4009,7 +4009,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here you see evidence of a vagrant's abode.  The shack is to the\neast, if you dare enter it.  You get the sneaking feeling you should\ngo back now.  The skies above you darken and roar with the laughter\nof thunder.",
+      "description": "Here you see evidence of a vagrant's abode.  The shack is to the\neast, if you dare enter it.  You get the sneaking feeling you should\ngo back now.  The skies above you darken and roar with the laughter\nof thunder.\n",
       "exit": [
         null,
         {
@@ -4089,7 +4089,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Mahatma, that silly thief, is here, and he steals everything you\nhave.  He says, 'Here, have a quick trip to the Temple of Midgaard.'\nHe plunges a black dagger into your back ...",
+      "description": "Mahatma, that silly thief, is here, and he steals everything you\nhave.  He says, 'Here, have a quick trip to the Temple of Midgaard.'\nHe plunges a black dagger into your back ...\n",
       "exit": [
         null,
         null,
@@ -4135,7 +4135,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "All strands inevitably lead here, the center of the web, the\nentrance to Arachnos' Lair.",
+      "description": "All strands inevitably lead here, the center of the web, the\nentrance to Arachnos' Lair.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4215,7 +4215,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You can still bail out since your knees are shaking from the\nanticipation (or is it fear?).  The sky is clear on this strand of\nweb, surprisingly unsticky.  The strand does not vibrate like the\nothers.  A few ballooning spiders pass by, cackling \"You're gonna\ndie, you're gonna fry.  Good bye!\"",
+      "description": "You can still bail out since your knees are shaking from the\nanticipation (or is it fear?).  The sky is clear on this strand of\nweb, surprisingly unsticky.  The strand does not vibrate like the\nothers.  A few ballooning spiders pass by, cackling \"You're gonna\ndie, you're gonna fry.  Good bye!\"\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4295,7 +4295,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Before you you see a large, web-like door.  Various designs\nof ancient runes and names of Midgaard heroes are etched into\nthe webwork.  Perhaps lists of victims?  You can't tell.",
+      "description": "Before you you see a large, web-like door.  Various designs\nof ancient runes and names of Midgaard heroes are etched into\nthe webwork.  Perhaps lists of victims?  You can't tell.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4375,7 +4375,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the lair of the Empress Spider, Arachnos.  A lavishly\nadorned rainbow web, her lair allows her to move to any universe\nshe wishes by using her magical strands to the Prime Material Plane.\nCoffers upon coffers of gold, magical jewels and gems await.  Unfor-\ntunately Arachnos is a baggy spider too, and webs all her treasures\nto her beautiful silken body.",
+      "description": "This is the lair of the Empress Spider, Arachnos.  A lavishly\nadorned rainbow web, her lair allows her to move to any universe\nshe wishes by using her magical strands to the Prime Material Plane.\nCoffers upon coffers of gold, magical jewels and gems await.  Unfor-\ntunately Arachnos is a baggy spider too, and webs all her treasures\nto her beautiful silken body.\n",
       "exit": [
         null,
         null,

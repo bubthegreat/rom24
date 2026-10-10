@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        4,
-        3,
-        4,
-        5
+        40,
+        30,
+        40,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see what appears to be a 3 sided pyramid with spidery arms and legs.",
+      "description": "You see what appears to be a 3 sided pyramid with spidery arms and legs.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A tridrone is here doing a menial task.",
+      "long_descr": "A tridrone is here doing a menial task.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the tridrone",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589921,
+          "bits": 524385,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        1,
+        10,
         0,
-        1,
-        2
+        10,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A cubic creature, with spiny arms and legs.",
+      "description": "A cubic creature, with spiny arms and legs.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A quadrone is here watching for trespassers.",
+      "long_descr": "A quadrone is here watching for trespassers.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -412,7 +412,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the quadrone",
       "silver": 0,
       "size": 2,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589923,
+          "bits": 524387,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        -2,
-        -2,
+        -20,
+        -20,
         0,
-        -1
+        -10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A five-armed creature which resembles a starfish on thin stilt-like legs.",
+      "description": "A five-armed creature which resembles a starfish on thin stilt-like legs.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "The pentadrone is here policing the area.",
+      "long_descr": "The pentadrone is here policing the area.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the pentadrone",
       "silver": 0,
       "size": 2,
@@ -822,10 +822,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        -4,
-        -4,
+        -40,
+        -40,
         0,
-        -2
+        -20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The decaton is a large, ten-tentacled sphere on stumpy legs.",
+      "description": "The decaton is a large, ten-tentacled sphere on stumpy legs.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 17,
-      "long_descr": "A decaton is here overseeing the other modrons.",
+      "long_descr": "A decaton is here overseeing the other modrons.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the decaton",
       "silver": 0,
       "size": 2,
@@ -1086,10 +1086,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        -4,
-        -4,
-        -2,
-        -3
+        -40,
+        -40,
+        -20,
+        -30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A cylidrical modron with 9 tentacles and stubby legs.",
+      "description": "A cylidrical modron with 9 tentacles and stubby legs.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A nonaton is here preserving law and order.",
+      "long_descr": "A nonaton is here preserving law and order.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the nonaton",
       "silver": 0,
       "size": 3,
@@ -1350,10 +1350,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        -5,
-        -5,
-        -3,
-        -4
+        -50,
+        -50,
+        -30,
+        -40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The octon has a collar at shoulder level with 8 tentacled arms growing out of\nit.",
+      "description": "The octon has a collar at shoulder level with 8 tentacled arms growing out of\nit.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "An octon is here governing his ward of responsilbility.",
+      "long_descr": "An octon is here governing his ward of responsilbility.\n",
       "mana": 100,
       "mana_dice": [
         18,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the octon",
       "silver": 0,
       "size": 3,
@@ -1614,10 +1614,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        -6,
-        -6,
-        -6,
-        -4
+        -60,
+        -60,
+        -60,
+        -40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The septon appears as a human with a large bald head. It has a shoulder collar\nwith 7 tentacles coming from it.",
+      "description": "The septon appears as a human with a large bald head. It has a shoulder collar\nwith 7 tentacles coming from it.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 24,
-      "long_descr": "A septon is here preserving order.",
+      "long_descr": "A septon is here preserving order.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -1732,7 +1732,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the septon",
       "silver": 0,
       "size": 2,
@@ -1878,10 +1878,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        -8,
-        -8,
-        -8,
-        -4
+        -80,
+        -80,
+        -80,
+        -40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A hexton appears as a humanoid with 6 arms: 2 large human arms with 6 fingers,\nand 4 tentacles below tipped with sharp claws.",
+      "description": "A hexton appears as a humanoid with 6 arms: 2 large human arms with 6 fingers,\nand 4 tentacles below tipped with sharp claws.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "A hexton is here watching over his armies.",
+      "long_descr": "A hexton is here watching over his armies.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the hexton",
       "silver": 0,
       "size": 3,
@@ -2142,10 +2142,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        -7,
-        -8,
-        -6,
-        -8
+        -70,
+        -80,
+        -60,
+        -80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Quintons look like tall, stocky humanoids with 4 flexible arms jutting from the\nshoulders.  A prehensile tail serves as the creature's 5th arm, and they have\nfan-like wings attached to their shoulders.",
+      "description": "Quintons look like tall, stocky humanoids with 4 flexible arms jutting from the\nshoulders.  A prehensile tail serves as the creature's 5th arm, and they have\nfan-like wings attached to their shoulders.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 28,
-      "long_descr": "A quinton is here keeping records.",
+      "long_descr": "A quinton is here keeping records.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -2260,7 +2260,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the quinton",
       "silver": 0,
       "size": 3,
@@ -2406,10 +2406,10 @@
       "alignment": 300,
       "area": "Nirvana",
       "armor": [
-        -11,
-        -13,
-        -10,
-        -9
+        -110,
+        -130,
+        -100,
+        -90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Tertians look very human, save for their 12 foot size, the horns jutting from\nthe sides of their bald heads, and the long prehensile tail ending in a mace-\nlike ball.",
+      "description": "Tertians look very human, save for their 12 foot size, the horns jutting from\nthe sides of their bald heads, and the long prehensile tail ending in a mace-\nlike ball.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 33,
-      "long_descr": "A tertian is here administering the law.",
+      "long_descr": "A tertian is here administering the law.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -2524,7 +2524,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the tertian",
       "silver": 0,
       "size": 4,
@@ -2670,10 +2670,10 @@
       "alignment": 0,
       "area": "Nirvana",
       "armor": [
-        -11,
-        -14,
-        -11,
-        -12
+        -110,
+        -140,
+        -110,
+        -120
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The secundi is an incredibly thin, tall humanoids with long, narrow faces\nand deepset eyes. It radiates intense power.",
+      "description": "The secundi is an incredibly thin, tall humanoids with long, narrow faces\nand deepset eyes. It radiates intense power.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 36,
-      "long_descr": "A Secundus, one of the Viceroys of Nirvana, is here.",
+      "long_descr": "A Secundus, one of the Viceroys of Nirvana, is here.\n",
       "mana": 100,
       "mana_dice": [
         40,
@@ -2788,7 +2788,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "secundus",
       "silver": 0,
       "size": 4,
@@ -2934,10 +2934,10 @@
       "alignment": 0,
       "area": "Nirvana",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -15
+        -150,
+        -150,
+        -150,
+        -150
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Primus is a huge being who rises out of the energy pool and glares at you with\nviolet eyes. His right hand is wreathed in darkness, his left in light, and\nhe looks very displeased to see you.",
+      "description": "Primus is a huge being who rises out of the energy pool and glares at you with\nviolet eyes. His right hand is wreathed in darkness, his left in light, and\nhe looks very displeased to see you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 40,
-      "long_descr": "Primus, ruler of the Plane of Nirvana, forms out of an energy pool.",
+      "long_descr": "Primus, ruler of the Plane of Nirvana, forms out of an energy pool.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3019,7 +3019,7 @@
         0
       ],
       "move": 100,
-      "name": "primus",
+      "name": "Primus",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -3052,7 +3052,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "Primus",
       "silver": 0,
       "size": 5,

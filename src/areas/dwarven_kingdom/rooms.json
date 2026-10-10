@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "All around you are the mountains of the southern range, home of dwarves and\ngiants.  You can climb back down the mountains to the west and leave these\nrealms, or seek riches in the northern mineshafts.  A dirt road leads south,\ntowards a small building.  You can hear crying and shrieking coming from it.",
+      "description": "All around you are the mountains of the southern range, home of dwarves and \ngiants.  You can climb back down the mountains to the west and leave these \nrealms, or seek riches in the northern mineshafts.  A dirt road leads south, \ntowards a small building.  You can hear crying and shrieking coming from it.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues.",
+            "description": "The path continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -31,7 +31,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You hear the patter of little feet.",
+            "description": "You hear the patter of little feet.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -49,7 +49,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A rocky road leads back to Midgaard and the mines of Moria.",
+            "description": "A rocky road leads back to Midgaard and the mines of Moria.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -105,11 +105,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Now you are at the bottom of a rugged mountain.  The forest around you is\nvery dense, and it seems very dark to the north.",
+      "description": "Now you are at the bottom of a rugged mountain.  The forest around you is\nvery dense, and it seems very dark to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues up the mountain.",
+            "description": "The path continues up the mountain.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -128,7 +128,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path heads toward the main city.",
+            "description": "The path heads toward the main city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -185,11 +185,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Standing on the middle of the mountain, you can easily see the turning\npoint to the south, and the top of the mountain is very near to the north.",
+      "description": "Standing on the middle of the mountain, you can easily see the turning\npoint to the south, and the top of the mountain is very near to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The top of the mountain is easily seen from here.",
+            "description": "The top of the mountain is easily seen from here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -208,7 +208,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The base of the mountain is near.",
+            "description": "The base of the mountain is near.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -265,12 +265,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are now on the top of the mountain.  To the south you see a path\nleading down the mountain.  To the east and west you see entrances to\nwhat seems like mines.",
+      "description": "You are now on the top of the mountain.  To the south you see a path\nleading down the mountain.  To the east and west you see entrances to\nwhat seems like mines.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An entrance to the mountain which seems to lead underground.",
+            "description": "An entrance to the mountain which seems to lead underground.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -288,7 +288,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path leads down the mountain to the main city.",
+            "description": "The path leads down the mountain to the main city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -306,7 +306,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "There is an entrance to the mountain.",
+            "description": "There is an entrance to the mountain.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -362,7 +362,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a narrow path leading to the Dwarven Kingdom.  It looks less\ntravelled than the others, and it is very creepy.  The path opens up\nto the south, and continues to the north.",
+      "description": "This is a narrow path leading to the Dwarven Kingdom.  It looks less\ntravelled than the others, and it is very creepy.  The path opens up\nto the south, and continues to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -442,7 +442,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here is an entrance to the mountain.  The door looks very well built,\nand you can hear noise coming from within.",
+      "description": "Here is an entrance to the mountain.  The door looks very well built,\nand you can hear noise coming from within.\n",
       "exit": [
         null,
         {
@@ -469,7 +469,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -522,7 +522,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a narrow path that bends to the east here.  The trees hang over\nthe path, and it is very overgrown.  The narrow path continues to the\nsouth and to the east.",
+      "description": "This is a narrow path that bends to the east here.  The trees hang over\nthe path, and it is very overgrown.  The narrow path continues to the\nsouth and to the east.\n",
       "exit": [
         null,
         {
@@ -568,7 +568,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They hang over the road in the most ominous of ways.",
+            "description": "They hang over the road in the most ominous of ways.\n",
             "keyword": "tree trees"
           }
         }
@@ -609,7 +609,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This path is very narrow, and it continues to the north and west.",
+      "description": "This path is very narrow, and it continues to the north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -689,7 +689,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This path leads to the north and south.  To the north you can see a\ndoor, and to the south the path continues.",
+      "description": "This path leads to the north and south.  To the north you can see a\ndoor, and to the south the path continues.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -769,7 +769,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here the path turns to the west.  You can see a door in front of you,\nand the path continues to the west and south.",
+      "description": "Here the path turns to the west.  You can see a door in front of you,\nand the path continues to the west and south.\n",
       "exit": [
         null,
         {
@@ -777,7 +777,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -866,7 +866,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a path that will eventually lead to the castle.  It\ncontinues north to the castle, and there is a door on the western wall.",
+      "description": "You are on a path that will eventually lead to the castle.  It\ncontinues north to the castle, and there is a door on the western wall.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -893,7 +893,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -946,7 +946,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are still on the path to the castle, or back to the\nDwarven village, whichever way you wish to go.  The path\ncontinues to the north and south.",
+      "description": "You are still on the path to the castle, or back to the\nDwarven village, whichever way you wish to go.  The path\ncontinues to the north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1026,7 +1026,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here there is a door to the castle to the east.  The castle\nis elegantly designed, and looks much like a roll of toilet paper\nstanding on end.  A sign says:\n\n              ******************************************\n              *  WELCOME TO THE CASTLE OF STRANGELOVE  *\n              *      Here, celibacy is uninvited       *\n              ******************************************",
+      "description": "Here there is a door to the castle to the east.  The castle\nis elegantly designed, and looks much like a roll of toilet paper\nstanding on end.  A sign says:\n\n              ******************************************\n              *  WELCOME TO THE CASTLE OF STRANGELOVE  *\n              *      Here, celibacy is uninvited       *\n              ******************************************\n",
       "exit": [
         null,
         {
@@ -1034,7 +1034,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1106,11 +1106,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Everything here is covered in soot and very grimy.  The path continues\nto the east and north, and there is a door to the west.",
+      "description": "Everything here is covered in soot and very grimy.  The path continues\nto the east and north, and there is a door to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The little underground path continues to the north.",
+            "description": "The little underground path continues to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1128,10 +1128,10 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path leads outside the entrance.",
+            "description": "The path leads outside the entrance.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -1147,7 +1147,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "This looks like an entrance to some type of store room.",
+            "description": "This looks like an entrance to some type of store room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1203,7 +1203,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a path in the dwarven village which leads north to the shops\nand south to the corner of the area.",
+      "description": "You are on a path in the dwarven village which leads north to the shops\nand south to the corner of the area.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1283,7 +1283,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a path that leads to a Hide & Tooth shop to the west, and the\npath continues to the south.",
+      "description": "You are on a path that leads to a Hide & Tooth shop to the west, and the\npath continues to the south.\n",
       "exit": [
         null,
         null,
@@ -1307,7 +1307,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Hide & Tooth shop is seen to the west.",
+            "description": "The Hide & Tooth shop is seen to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1363,7 +1363,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Hide & Tooth shop.  Here you may buy the finest in Dwarven\nweapons and armors. The path continues to the north and east.",
+      "description": "You are in the Hide & Tooth shop.  Here you may buy the finest in Dwarven\nweapons and armors. The path continues to the north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1443,7 +1443,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a path to the north of the Hide & Tooth shop.  The path continues\nto the north, and there is Granite Head's bakery to the west.",
+      "description": "You are on a path to the north of the Hide & Tooth shop.  The path continues\nto the north, and there is Granite Head's bakery to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1540,7 +1540,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here the path bends to the east towards the barracks. To the\nsouth you can see the shops.",
+      "description": "Here the path bends to the east towards the barracks. To the\nsouth you can see the shops.\n",
       "exit": [
         null,
         {
@@ -1620,7 +1620,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here the path passes by the Hospital to the north.  It continues\nto the east to the barracks, and to the west.",
+      "description": "Here the path passes by the Hospital to the north.  It continues\nto the east to the barracks, and to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1717,7 +1717,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here the path continues west, and east to the barracks.",
+      "description": "Here the path continues west, and east to the barracks.\n",
       "exit": [
         null,
         {
@@ -1797,7 +1797,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here there is an entrance to the barracks to the south, and\nthe path continues to the west.",
+      "description": "Here there is an entrance to the barracks to the south, and\nthe path continues to the west.\n",
       "exit": [
         null,
         null,
@@ -1877,7 +1877,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the guard house to the west of the entrance\nto the castle.  There are nude posters covering the walls.",
+      "description": "You are in the guard house to the west of the entrance\nto the castle.  There are nude posters covering the walls.\n",
       "exit": [
         null,
         {
@@ -1906,7 +1906,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "There is a wall poster of a nude Minne Pearl.",
+            "description": "There is a wall poster of a nude Minne Pearl.\n",
             "keyword": "poster"
           }
         }
@@ -1947,7 +1947,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here is the first of two main rooms of barracks.  The\nbarracks continue to the south, and you can leave the room\nto the north.",
+      "description": "Here is the first of two main rooms of barracks.  The\nbarracks continue to the south, and you can leave the room\nto the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2027,7 +2027,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here is the back of the dwarven barracks.  There are rows\nof beds here, and there is a stench that is unbearable.",
+      "description": "Here is the back of the dwarven barracks.  There are rows\nof beds here, and there is a stench that is unbearable.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2107,7 +2107,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are just inside the castle.  It is very tubular in shape,\nand it is very featureless.  There is a set of stairs that lead\nup, and the door leads out of the castle to the west.",
+      "description": "You are just inside the castle.  It is very tubular in shape,\nand it is very featureless.  There is a set of stairs that lead\nup, and the door leads out of the castle to the west.\n",
       "exit": [
         null,
         null,
@@ -2117,7 +2117,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2187,12 +2187,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There is a layer of dust on the floor at least 3 inches thick!  It is\nprobable that not many people have been in here for many months.",
+      "description": "There is a layer of dust on the floor at least 3 inches thick!  It is\nprobable that not many people have been in here for many months.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A lighted area that looks like a well worn path.",
+            "description": "A lighted area that looks like a well worn path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2233,7 +2233,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "After blowing all the dust off the floor, you notice a trapdoor!",
+            "description": "After blowing all the dust off the floor, you notice a trapdoor!\n",
             "keyword": "floor dust"
           }
         }
@@ -2274,7 +2274,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This room smells like wine, and you can only assume it used to be\na wine cellar at one time.",
+      "description": "This room smells like wine, and you can only assume it used to be\na wine cellar at one time.\n",
       "exit": [
         null,
         null,
@@ -2354,7 +2354,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The stairs continue to circle up and down here.",
+      "description": "The stairs continue to circle up and down here.\n",
       "exit": [
         null,
         null,
@@ -2434,7 +2434,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are still circling around on the stairs.  You are starting to\nget dizzy from going around and around and around and around and\naround.  The stairs continue up and down.",
+      "description": "You are still circling around on the stairs.  You are starting to\nget dizzy from going around and around and around and around and\naround.  The stairs continue up and down.\n",
       "exit": [
         null,
         null,
@@ -2514,7 +2514,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the top of the stairs in the castle.  There is an exit\nto the east, and the stairs lead down.",
+      "description": "You are at the top of the stairs in the castle.  There is an exit\nto the east, and the stairs lead down.\n",
       "exit": [
         null,
         {
@@ -2594,14 +2594,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the Queen's waiting room.  Here the men literally\n'wait' for the queen.  You've heard that the queen really likes\nto get to 'know' her people, in the biblical sense.  The queen's\nbedroom is to the north, and you can see stairs to the west.",
+      "description": "This is the Queen's waiting room.  Here the men literally\n'wait' for the queen.  You've heard that the queen really likes\nto get to 'know' her people, in the biblical sense.  The queen's\nbedroom is to the north, and you can see stairs to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2674,7 +2674,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the Queen's bedroom.  The bed is all ruffled, and there\nis a stack of dirty sheets piled in the corner.\n\nA note has been scrawled in lipstick on the mirror:\n\n    I'm out looking for my birth control pills.\n    Why don't you slip into something comfortable while you're waiting?",
+      "description": "This is the Queen's bedroom.  The bed is all ruffled, and there\nis a stack of dirty sheets piled in the corner.\n\nA note has been scrawled in lipstick on the mirror:\n\n    I'm out looking for my birth control pills.\n    Why don't you slip into something comfortable while you're waiting?\n",
       "exit": [
         null,
         null,
@@ -2683,7 +2683,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2737,7 +2737,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the Dwarven Hospital.  It smells like rubbing\nalcohol, and there is blood all over the walls.",
+      "description": "You are inside the Dwarven Hospital.  It smells like rubbing\nalcohol, and there is blood all over the walls.\n",
       "exit": [
         null,
         null,
@@ -2800,7 +2800,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The aroma coming from this room is sensuous.  You can almost taste\nthe pastries dissolving in your mouth.",
+      "description": "The aroma coming from this room is sensuous.  You can almost taste\nthe pastries dissolving in your mouth.\n",
       "exit": [
         null,
         {
@@ -2863,7 +2863,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This path is very well worn, and there is an entrance to the mines to the\neast, while the path continues to the north and west.",
+      "description": "This path is very well worn, and there is an entrance to the mines to the\neast, while the path continues to the north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2888,7 +2888,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2960,7 +2960,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The little path here leads down toward the mines, while the worn path\ncontinues to the west.",
+      "description": "The little path here leads down toward the mines, while the worn path\ncontinues to the west.\n",
       "exit": [
         null,
         null,
@@ -2970,7 +2970,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3040,7 +3040,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There are holes everywhere from the places that the workers blew\naway the rock to get to whatever they were looking for.  A path leads\ndown and up.",
+      "description": "There are holes everywhere from the places that the workers blew\naway the rock to get to whatever they were looking for.  A path leads\ndown and up.\n",
       "exit": [
         null,
         null,
@@ -3120,7 +3120,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are deep inside the mine, and you feel very uncomfortable.  The\npath continues to the east, and leads to the mineshaft to the west.",
+      "description": "You are deep inside the mine, and you feel very uncomfortable.  The\npath continues to the east, and leads to the mineshaft to the west.\n",
       "exit": [
         null,
         {
@@ -3200,14 +3200,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a crossroad in the mine.  There is a door to the north,\nand the path continues to the south, east, and west.",
+      "description": "You are at a crossroad in the mine.  There is a door to the north,\nand the path continues to the south, east, and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3314,7 +3314,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the storage area for the raw materials\nthat are found down here.  The room is very unsturdy as the\nsupports are very rickety.",
+      "description": "You are inside the storage area for the raw materials\nthat are found down here.  The room is very unsturdy as the\nsupports are very rickety.\n",
       "exit": [
         null,
         null,
@@ -3377,7 +3377,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the maze of the mines.  To the east you\ncan see some inscriptions, and you can exit to the south.",
+      "description": "You have entered the maze of the mines.  To the east you\ncan see some inscriptions, and you can exit to the south.\n",
       "exit": [
         null,
         {
@@ -3403,7 +3403,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3457,7 +3457,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the maze, but not far enough in that you could get lost.",
+      "description": "You are inside the maze, but not far enough in that you could get lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3537,7 +3537,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a maze.",
+      "description": "You are in a maze.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3617,7 +3617,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a maze.",
+      "description": "You are in a maze.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3697,7 +3697,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a maze.",
+      "description": "You are in a maze.\n",
       "exit": [
         null,
         null,
@@ -3777,7 +3777,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the storage room for equipment used by the\nDwarven miners.  It is very small, and you can tell that\nnot many miners actually use any equipment.",
+      "description": "This is the storage room for equipment used by the\nDwarven miners.  It is very small, and you can tell that\nnot many miners actually use any equipment.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3840,7 +3840,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have solved the maze.  You can tell by the last few moves\nthat there is no way that a dumb worker could have figured that\nout.  It seems pretty desolate here.  To the south is a bleak room.\nTo the north, you see the maze.  There is a sign above the south exit:\n\n    Those who enter, plan on a timely death.\n    Especially if you're loyal to the queen.",
+      "description": "You have solved the maze.  You can tell by the last few moves\nthat there is no way that a dumb worker could have figured that\nout.  It seems pretty desolate here.  To the south is a bleak room.\nTo the north, you see the maze.  There is a sign above the south exit:\n\n    Those who enter, plan on a timely death.\n    Especially if you're loyal to the queen.\n",
       "exit": [
         null,
         {
@@ -3920,7 +3920,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the Mazekeeper's room.  There are pictures of\nthe Queen with darts thrown in it.  Spray-painted on the wall are\nthings like 'the queen shall suffer' and 'Catholics Rule'.",
+      "description": "You have entered the Mazekeeper's room.  There are pictures of\nthe Queen with darts thrown in it.  Spray-painted on the wall are\nthings like 'the queen shall suffer' and 'Catholics Rule'.\n",
       "exit": [
         null,
         {
@@ -3983,7 +3983,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the bottom of the mineshaft.  The air here is very sooty, and\nit is very hard to breath.  The mineshaft leads up and east.",
+      "description": "You are at the bottom of the mineshaft.  The air here is very sooty, and\nit is very hard to breath.  The mineshaft leads up and east.\n",
       "exit": [
         null,
         {
@@ -4063,12 +4063,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing at the foot of the mountains of the dwarven kingdom, where\ndwarves and giants toil endlessly to pry gems and mithril from the mother\nearth.  Here lies the palace of the dwarven queen, and untold riches.\nBut beware, for the mines are said to be haunted by demon and spirit alike.\nThe dwarven kingdom lies to the east.",
+      "description": "You are standing at the foot of the mountains of the dwarven kingdom, where\ndwarves and giants toil endlessly to pry gems and mithril from the mother \nearth.  Here lies the palace of the dwarven queen, and untold riches.\nBut beware, for the mines are said to be haunted by demon and spirit alike.\nThe dwarven kingdom lies to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dwarven kingdom awaits!",
+            "description": "The dwarven kingdom awaits!\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4087,7 +4087,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the foothills of this mighty mountain range.",
+            "description": "You see the foothills of this mighty mountain range.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,

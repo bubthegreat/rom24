@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This herb smells rather spicy; maybe you should try it?",
+            "description": "This herb smells rather spicy; maybe you should try it?\n",
             "keyword": "herbs herb timian"
           }
         }
@@ -107,7 +107,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This herb smells rather special, but is it poisonous?",
+            "description": "This herb smells rather special, but is it poisonous?\n",
             "keyword": "herbs herb gyvel"
           }
         }
@@ -283,7 +283,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The jar is made of dry clay, covered with markings suggesting its\noccult origin.",
+            "description": "The jar is made of dry clay, covered with markings suggesting its\noccult origin.\n",
             "keyword": "blood jar"
           }
         }
@@ -456,7 +456,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 20,
             "modifier": 5,
             "type": -1,
@@ -477,7 +477,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Judging from the signs inscripted in the amulet, you gather it must\nhave belonged to a druid.  It is weird looking with symbols from nature\ndominating it.",
+            "description": "Judging from the signs inscripted in the amulet, you gather it must\nhave belonged to a druid.  It is weird looking with symbols from nature\ndominating it.\n",
             "keyword": "amulet"
           }
         }
@@ -571,7 +571,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Then staff is about 5 ft long, engraved with mythical signs and figures.\nOtherwise the staff seems of no real interest.",
+            "description": "Then staff is about 5 ft long, engraved with mythical signs and figures.\nOtherwise the staff seems of no real interest.\n",
             "keyword": "staff stick"
           }
         }
@@ -661,7 +661,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Well the rabbit looks rather dead.\nYou guess that this once was a ferocious rabbit who's life now has\nchanged to that of a tasty wabbit woast.",
+            "description": "Well the rabbit looks rather dead.\nYou guess that this once was a ferocious rabbit who's life now has\nchanged to that of a tasty wabbit woast.\n",
             "keyword": "roast rabbit wabbit"
           }
         }
@@ -749,7 +749,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The template is made of an exotic green metal and looks\ncenturies old.\nInscripted upon is the words 'Ep ep fi'hur G'harne\n                             G'harne fhtagn Shudde-M'ell hyas Negg'h'\nAnd beneath the inscription you see horrifying death scenes depicted.",
+            "description": "The template is made of an exotic green metal and looks\ncenturies old.\nInscripted upon is the words 'Ep ep fi'hur G'harne\n                             G'harne fhtagn Shudde-M'ell hyas Negg'h'\nAnd beneath the inscription you see horrifying death scenes depicted.\n",
             "keyword": "template scroll metal"
           }
         }
@@ -840,14 +840,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The leather wrapped around the potion is old and decayed, originating\nfrom an, to you, unknown creature.",
-            "keyword": "leather"
+            "description": "As you examine the potion more, you notice the oddities of this\npotion. When you look through it you notice strange things...\nThe clear potion is certainly not of this world.\n",
+            "keyword": "potion clear"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "As you examine the potion more, you notice the oddities of this\npotion. When you look through it you notice strange things...\nThe clear potion is certainly not of this world.",
-            "keyword": "potion clear"
+            "description": "The leather wrapped around the potion is old and decayed, originating\nfrom an, to you, unknown creature.",
+            "keyword": "leather"
           }
         }
       ],
@@ -935,14 +935,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The drawing pictures people gathered round giant stone formations,\nworshipping a giant worm like creature.\nIt seems they are sacrificing some of their own species.",
-            "keyword": "ritual men drawings"
+            "description": "The scroll is titled 'jhyfrdow' and looks very old.\nAs you examine it closer you notice primitive drawings of\nmen doing some kind of a ritual.\n",
+            "keyword": "scroll jhyfrdow"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The scroll is titled 'jhyfrdow' and looks very old.\nAs you examine it closer you notice primitive drawings of\nmen doing some kind of a ritual.",
-            "keyword": "scroll jhyfrdow"
+            "description": "The drawing pictures people gathered round giant stone formations,\nworshipping a giant worm like creature.\nIt seems they are sacrificing some of their own species.\n",
+            "keyword": "ritual men drawings"
           }
         }
       ],

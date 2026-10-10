@@ -171,7 +171,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 12,
             "location": 1,
             "modifier": 1,
             "type": -1,
@@ -192,7 +192,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is the skin from a huge (and dead) beast.  It looks bad, smells bad,\nand feels bad.",
+            "description": "This is the skin from a huge (and dead) beast.  It looks bad, smells bad,\nand feels bad.\n",
             "keyword": "troll skin"
           }
         }
@@ -295,7 +295,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a full circle of opal, smooth and simple.",
+            "description": "It is a full circle of opal, smooth and simple.\n",
             "keyword": "ring opal"
           }
         }
@@ -387,7 +387,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This old, smelly belt looks like it is barely better than rotting cloth.",
+            "description": "This old, smelly belt looks like it is barely better than rotting cloth.\n",
             "keyword": "leather belt"
           }
         }
@@ -470,8 +470,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 6,
+            "location": 19,
             "modifier": -1,
             "type": -1,
             "valid": true,
@@ -482,8 +482,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 6,
+            "location": 18,
             "modifier": -1,
             "type": -1,
             "valid": true,
@@ -503,7 +503,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This piece of bone looks sturdy enough to be used as a weapon, but you\nwouldn't want to entrust your life to it.",
+            "description": "This piece of bone looks sturdy enough to be used as a weapon, but you\nwouldn't want to entrust your life to it.\n",
             "keyword": "bone"
           }
         }

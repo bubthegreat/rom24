@@ -57,12 +57,6 @@ _DIRECTIONS = {
 }
 
 
-def _with_newline(text):
-    """Stock area text (extra and exit descriptions) ends in a newline; the
-    JSON areas drop it. Add it back when it is missing."""
-    return text if text.endswith("\n") else text + "\n"
-
-
 def do_look(ctx):
     ch = ctx.ch
     argument = ctx.arg
@@ -101,8 +95,10 @@ def do_look(ctx):
         if ch.act.is_set(merc.PLR_OMNI):
             ch.send(" Room[[{room.instance_id}]]".format(room=room))
         ch.send("\n")
+        # Stock 1036-1041: "  " and the description, which ends in its own
+        # newline (db.c fread_string keeps it).
         if not arg1 or (not ch.is_npc() and not ch.comm.is_set(merc.COMM_BRIEF)):
-            ch.send("  %s\n" % room.description)
+            ch.send("  " + room.description)
         if not ch.is_npc() and ch.act.is_set(merc.PLR_AUTOEXIT):
             ch.send("\n")
             ch.do_exits("auto")
@@ -152,7 +148,7 @@ def do_look(ctx):
             if pdesc:
                 count += 1
                 if count == number:
-                    ch.send(_with_newline(pdesc))
+                    ch.send(pdesc)
                     return
                 if carried:
                     continue
@@ -165,7 +161,7 @@ def do_look(ctx):
     if pdesc:
         count += 1
         if count == number:
-            ch.send(_with_newline(pdesc))
+            ch.send(pdesc)
             return
     if count > 0 and count != number:
         if count == 1:
@@ -185,7 +181,7 @@ def do_look(ctx):
         return
 
     if pexit.description:
-        ch.send(_with_newline(pexit.description))
+        ch.send(pexit.description)
     else:
         ch.send("Nothing special there.\n")
     # Stock 1224-1226: no door line when the keyword starts with a space.

@@ -626,7 +626,7 @@ def test_ostat_extra_descriptions_and_unknown_affect(discord, booted_world):
         # The object's own affects with their duration, then the index's.
         assert out.endswith(
             "Affects hit roll by 2, level 5, 3 hours.\nUnknown bit 99: 4\n"
-            "Affects hit roll by 1, level 20.\n"
+            "Affects hit roll by 1, level 1.\n"
         )
         assert discord.drain() == []
     finally:

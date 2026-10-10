@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -900,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The guardian is a stone devil, a hideous creation from the dark laboratories\nof Hell.  Its black eyes stare into your soul with a hunger that makes you\nshiver.  The guardian stands motionless before you.  Its rough grey skin\nlooks impervious to normal weapons.",
+      "description": "The guardian is a stone devil, a hideous creation from the dark laboratories\nof Hell.  Its black eyes stare into your soul with a hunger that makes you\nshiver.  The guardian stands motionless before you.  Its rough grey skin\nlooks impervious to normal weapons.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 45,
-      "long_descr": "A Guardian of Hell stands here, keeping you the Hell out.",
+      "long_descr": "A Guardian of Hell stands here, keeping you the Hell out.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -115,7 +115,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle guardian guard",
+      "name": "oldstyle Guardian guard",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Guardian of Hell",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327683,
+          "bits": 262147,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -9,
-        -9,
-        -9,
-        4
+        -90,
+        -90,
+        -90,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A large sparkly pile of gold coins.",
+      "description": "A large sparkly pile of gold coins.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "A pile of gold coins lies on the ground.",
+      "long_descr": "A pile of gold coins lies on the ground.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -412,7 +412,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the pile of gold coins",
       "silver": 0,
       "size": 2,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -13,
-        -13,
-        -13,
-        5
+        -130,
+        -130,
+        -130,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is the most handsome male you have ever seen.  The well-defined\nmuscles on his naked body make your mouth water.",
+      "description": "This is the most handsome male you have ever seen.  The well-defined\nmuscles on his naked body make your mouth water.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 40,
-      "long_descr": "The male demon Dee lies on the bed, waiting to please you.",
+      "long_descr": "The male demon Dee lies on the bed, waiting to please you.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -13,
-        -13,
-        -13,
-        5
+        -130,
+        -130,
+        -130,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is the most beautiful female you have ever seen. The curves of her\nnaked body make you sweat and babble uncontrollably.",
+      "description": "This is the most beautiful female you have ever seen. The curves of her\nnaked body make you sweat and babble uncontrollably.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 40,
-      "long_descr": "The female demon Dee lies on the bed, waiting to please you.",
+      "long_descr": "The female demon Dee lies on the bed, waiting to please you.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327683,
+          "bits": 262147,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -12,
-        -12,
-        -12,
-        3
+        -120,
+        -120,
+        -120,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This gold bar must be worth bucks!",
+      "description": "This gold bar must be worth bucks!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 37,
-      "long_descr": "A shiny gold bar lies on the ground.",
+      "long_descr": "A shiny gold bar lies on the ground.\n",
       "mana": 100,
       "mana_dice": [
         18,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the gold bar",
       "silver": 0,
       "size": 2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -14,
-        -14,
-        -14,
-        4
+        -140,
+        -140,
+        -140,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a golden-crusted pot pie filled with chicken and vegetables.",
+      "description": "You see a golden-crusted pot pie filled with chicken and vegetables.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 42,
-      "long_descr": "A yummy looking chicken pot pie is here.",
+      "long_descr": "A yummy looking chicken pot pie is here.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a scrumptious chicken pot pie",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -14,
-        -14,
-        -14,
-        4
+        -140,
+        -140,
+        -140,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a golden-crusted pot pie filled with beef and vegetables.",
+      "description": "You see a golden-crusted pot pie filled with beef and vegetables.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 42,
-      "long_descr": "A yummy looking beef pot pie is here.",
+      "long_descr": "A yummy looking beef pot pie is here.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -1732,7 +1732,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a yummy beef pot pie",
       "silver": 0,
       "size": 2,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -14,
-        -14,
-        -14,
-        4
+        -140,
+        -140,
+        -140,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a golden-crusted pot pie filled with vegetables.",
+      "description": "You see a golden-crusted pot pie filled with vegetables.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 42,
-      "long_descr": "A yummy looking vegetable pot pie is here.",
+      "long_descr": "A yummy looking vegetable pot pie is here.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a yummy vegetable pot pie",
       "silver": 0,
       "size": 2,
@@ -2142,10 +2142,10 @@
       "alignment": -700,
       "area": "Hell",
       "armor": [
-        -10,
-        -10,
-        -10,
-        4
+        -100,
+        -100,
+        -100,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see the faint silhouette of a person. Looking closely at it, you can barely\nmake out features that would identify it as the person it was in life.",
+      "description": "You see the faint silhouette of a person. Looking closely at it, you can barely \nmake out features that would identify it as the person it was in life.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 32,
-      "long_descr": "A damned soul wanders aimlessly here.",
+      "long_descr": "A damned soul wanders aimlessly here.\n",
       "mana": 100,
       "mana_dice": [
         32,
@@ -2260,7 +2260,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a damned soul",
       "silver": 0,
       "size": 2,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196611,
+          "bits": 131075,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,9 +2406,9 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -11,
-        -11,
-        -11,
+        -110,
+        -110,
+        -110,
         0
       ],
       "available_light": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a unrecognizable person going through unheard-of and\nindescribable torture. It screams out at you in pain and terror.",
+      "description": "You see a unrecognizable person going through unheard-of and\nindescribable torture. It screams out at you in pain and terror.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 34,
-      "long_descr": "A tortured soul screams out in pain.",
+      "long_descr": "A tortured soul screams out in pain.\n",
       "mana": 100,
       "mana_dice": [
         34,
@@ -2524,7 +2524,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a tortured soul",
       "silver": 0,
       "size": 2,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65547,
+          "bits": 11,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -757,
       "area": "Hell",
       "armor": [
-        -16,
-        -16,
-        -16,
-        4
+        -160,
+        -160,
+        -160,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This poor soul looks as if he has been chewed on and spit out.  He writhes\nHe is in agony and terror as he gasps frantically for Death to answer his\ndesperate plea...",
+      "description": "This poor soul looks as if he has been chewed on and spit out.  He writhes\nHe is in agony and terror as he gasps frantically for Death to answer his\ndesperate plea...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 46,
-      "long_descr": "A half-eaten person lies here, writhing in agony.",
+      "long_descr": "A half-eaten person lies here, writhing in agony.\n",
       "mana": 100,
       "mana_dice": [
         23,
@@ -2788,7 +2788,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the half-eaten person",
       "silver": 0,
       "size": 2,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -20,
-        -20,
-        -20,
-        3
+        -200,
+        -200,
+        -200,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The wall consists of greying and sinewy flesh - faces, hands,\nbroken bones, feet, and toes jutting from the surface. You hear low moans\nof horror, pain, and sorrow issuing from within.",
+      "description": "The wall consists of greying and sinewy flesh - faces, hands,\nbroken bones, feet, and toes jutting from the surface. You hear low moans\nof horror, pain, and sorrow issuing from within.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 50,
-      "long_descr": "A wall stands here. Its surface seems to move and come to life...",
+      "long_descr": "A wall stands here. Its surface seems to move and come to life...\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -3052,7 +3052,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the living wall",
       "silver": 0,
       "size": 2,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65545,
+          "bits": 9,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -743,
       "area": "Hell",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Rotting flesh and gore drop from the bones of this creature.\nIts decaying eyes stare at you intently as it sees only your\ndelicious and juicy brain.",
+      "description": "Rotting flesh and gore drop from the bones of this creature.\nIts decaying eyes stare at you intently as it sees only your\ndelicious and juicy brain.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 35,
-      "long_descr": "A skeletal warrior wanders the planes of Hell.",
+      "long_descr": "A skeletal warrior wanders the planes of Hell.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "skeletal warrior",
       "silver": 0,
       "size": 2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -884,
       "area": "Hell",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The bloody arm of some poor, luckless individual.  The stench of the\ngore-covered limb makes you want to retch.",
+      "description": "The bloody arm of some poor, luckless individual.  The stench of the\ngore-covered limb makes you want to retch.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 33,
-      "long_descr": "A bloody severed arm lies here.",
+      "long_descr": "A bloody severed arm lies here.\n",
       "mana": 100,
       "mana_dice": [
         16,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "bloody severed arm",
       "silver": 0,
       "size": 2,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This bloody foot definitely wasn't a lucky one.",
+      "description": "This bloody foot definitely wasn't a lucky one.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 33,
-      "long_descr": "A bloody severed foot lies here.",
+      "long_descr": "A bloody severed foot lies here.\n",
       "mana": 100,
       "mana_dice": [
         16,
@@ -3844,7 +3844,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "bloody severed foot",
       "silver": 0,
       "size": 2,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "I wonder how the person that lost this smells...Hopefully not as bad as\nthis nose does...",
+      "description": "I wonder how the person that lost this smells...Hopefully not as bad as\nthis nose does...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 33,
-      "long_descr": "A bloody severed nose lies here.",
+      "long_descr": "A bloody severed nose lies here.\n",
       "mana": 100,
       "mana_dice": [
         16,
@@ -4108,7 +4108,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "bloody severed nose",
       "silver": 0,
       "size": 2,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": -950,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see gallons and gallons of thick red blood gurgling in the fountain.",
+      "description": "You see gallons and gallons of thick red blood gurgling in the fountain.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 45,
-      "long_descr": "The blood in the fountain gurgles merrily.",
+      "long_descr": "The blood in the fountain gurgles merrily.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -4372,7 +4372,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the blood from the fountain",
       "silver": 0,
       "size": 2,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196611,
+          "bits": 131075,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": -500,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        -2
+        -150,
+        -150,
+        -150,
+        -20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This soul is definitely clueless to as where he is. He holds a ticket\nthat reads #14349023402342039840293481234900049.",
+      "description": "This soul is definitely clueless to as where he is. He holds a ticket\nthat reads #14349023402342039840293481234900049.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 44,
-      "long_descr": "A lost soul stands here looking lost.",
+      "long_descr": "A lost soul stands here looking lost.\n",
       "mana": 100,
       "mana_dice": [
         44,
@@ -4603,7 +4603,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle lost soul",
+      "name": "oldstyle Lost soul",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -4636,7 +4636,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the lost soul",
       "silver": 0,
       "size": 2,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This was once a person.  Now it is only a charred and smoking hulk that\nis being burned for eternity.  It screams out as the flames lick at its\nbody and devour its flesh...",
+      "description": "This was once a person.  Now it is only a charred and smoking hulk that\nis being burned for eternity.  It screams out as the flames lick at its\nbody and devour its flesh...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 44,
-      "long_descr": "A crispy critter is here, being burned to death.",
+      "long_descr": "A crispy critter is here, being burned to death.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -4900,7 +4900,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the crispy critter",
       "silver": 0,
       "size": 2,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": -700,
       "area": "Hell",
       "armor": [
-        -12,
-        -12,
-        -12,
-        5
+        -120,
+        -120,
+        -120,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Stringy bits of flesh blow gently in the breeze. The bones rattle as you walk\nby them.",
+      "description": "Stringy bits of flesh blow gently in the breeze. The bones rattle as you walk\nby them.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 37,
-      "long_descr": "A decaying pile of bones lies on the ground.",
+      "long_descr": "A decaying pile of bones lies on the ground.\n",
       "mana": 100,
       "mana_dice": [
         18,
@@ -5164,7 +5164,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "pile of bones",
       "silver": 0,
       "size": 2,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": -900,
       "area": "Hell",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A gruesome sub-demon who used to be mortal, this is a semi-intelligent\ncreature who attacks, with nails and teeth, anyone it encounters.  It is\noften fed upon by demon lords and princes.  Its green-and-red blotched\nskin gives it a diseased and decaying look.  It somewhat resembles a\nshadow or a ghost.",
+      "description": "A gruesome sub-demon who used to be mortal, this is a semi-intelligent\ncreature who attacks, with nails and teeth, anyone it encounters.  It is\noften fed upon by demon lords and princes.  Its green-and-red blotched\nskin gives it a diseased and decaying look.  It somewhat resembles a\nshadow or a ghost.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 35,
-      "long_descr": "A manes wanders the planes of Hell, looking for something to kill.",
+      "long_descr": "A manes wanders the planes of Hell, looking for something to kill.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -5428,7 +5428,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the manes",
       "silver": 0,
       "size": 2,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,10 +5574,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is a sad individual. He smells strongly of the rotten food that has been\nthrown at him. He sits here chained to the wall, banished to Hell forever by\nthe gods.",
+      "description": "This is a sad individual. He smells strongly of the rotten food that has been\nthrown at him. He sits here chained to the wall, banished to Hell forever by\nthe gods.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 35,
-      "long_descr": "The prisoner of Hell, Raiden sits here for eternity.",
+      "long_descr": "The prisoner of Hell, Raiden sits here for eternity.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,10 +5838,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -13,
-        -13,
-        -13,
-        5
+        -130,
+        -130,
+        -130,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She is sad-looking, indeed:  cuts and scrapes all over her.  Many scars\nand burns cover her face and arms.  The appalling condition of her once-lovely\nbreasts makes you avert your eyes.",
+      "description": "She is sad-looking, indeed:  cuts and scrapes all over her.  Many scars\nand burns cover her face and arms.  The appalling condition of her once-lovely\nbreasts makes you avert your eyes.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 38,
-      "long_descr": "A sad looking individual sits here, awaiting torture.",
+      "long_descr": "A sad looking individual sits here, awaiting torture.\n",
       "mana": 100,
       "mana_dice": [
         19,
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6102,10 +6102,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -13,
-        -13,
-        -13,
-        5
+        -130,
+        -130,
+        -130,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is sad-looking, indeed:  cuts and scrapes all over him.  Many scars\nand burns cover his face and arms.  One of his arms is broken at the\nelbow and hangs limply by his side.",
+      "description": "He is sad-looking, indeed:  cuts and scrapes all over him.  Many scars\nand burns cover his face and arms.  One of his arms is broken at the\nelbow and hangs limply by his side.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 38,
-      "long_descr": "A sad looking individual sits here ,awaiting torture.",
+      "long_descr": "A sad looking individual sits here ,awaiting torture.\n",
       "mana": 100,
       "mana_dice": [
         19,
@@ -6349,7 +6349,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6366,10 +6366,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -13,
-        -13,
-        -13,
-        5
+        -130,
+        -130,
+        -130,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6395,7 +6395,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This very large demon stands before you, licking his daggerlike teeth.\nYellow spittle runs down the scales of his blackened skin.",
+      "description": "This very large demon stands before you, licking his daggerlike teeth.\nYellow spittle runs down the scales of his blackened skin.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 40,
-      "long_descr": "A demonguard patrols the planes of Hell.",
+      "long_descr": "A demonguard patrols the planes of Hell.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -6484,7 +6484,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "demonguard",
       "silver": 0,
       "size": 2,
@@ -6613,7 +6613,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6630,10 +6630,10 @@
       "alignment": -900,
       "area": "Hell",
       "armor": [
-        -14,
-        -14,
-        -14,
-        4
+        -140,
+        -140,
+        -140,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6659,7 +6659,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You can barely make out anything on it. All you can make out are the flames\nof Hell consuming it, and the smell of burning flesh.",
+      "description": "You can barely make out anything on it. All you can make out are the flames \nof Hell consuming it, and the smell of burning flesh.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 42,
-      "long_descr": "A burning fool is here, crisping away.",
+      "long_descr": "A burning fool is here, crisping away.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -6748,7 +6748,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the burning fool",
       "silver": 0,
       "size": 2,
@@ -6877,7 +6877,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6894,10 +6894,10 @@
       "alignment": -666,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6923,7 +6923,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is the typical construction worker:  T-shirt, jeans, yellow hard hat.\nAs you look closer at the hard hat, you notice that it says:\n             '4th DEMONsion Construction Co.'",
+      "description": "He is the typical construction worker:  T-shirt, jeans, yellow hard hat.\nAs you look closer at the hard hat, you notice that it says:\n             '4th DEMONsion Construction Co.'\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6958,7 +6958,7 @@
       "killed": 0,
       "leader": null,
       "level": 45,
-      "long_descr": "A construction worker is here, welding pipework.",
+      "long_descr": "A construction worker is here, welding pipework.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -7141,7 +7141,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7158,10 +7158,10 @@
       "alignment": -666,
       "area": "Hell",
       "armor": [
-        -16,
-        -16,
-        -16,
-        4
+        -160,
+        -160,
+        -160,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7187,7 +7187,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She is the typical construction worker:  T-shirt, jeans, yellow hard hat.\nAs you look closer at the hard hat, you notice that it says:\n             '4th DEMONsion Construction Co.'",
+      "description": "She is the typical construction worker:  T-shirt, jeans, yellow hard hat.\nAs you look closer at the hard hat, you notice that it says:\n             '4th DEMONsion Construction Co.'\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7222,7 +7222,7 @@
       "killed": 0,
       "leader": null,
       "level": 46,
-      "long_descr": "A construction worker, is here working riviting framework.",
+      "long_descr": "A construction worker, is here working riviting framework.\n",
       "mana": 100,
       "mana_dice": [
         23,
@@ -7405,7 +7405,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7422,10 +7422,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -18,
-        -18,
-        -18,
-        3
+        -180,
+        -180,
+        -180,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7451,7 +7451,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It is an indescribably grotesque creature.  Its pale, green-yellow skin\nerupts with blisters and puss.  As you look at it, it smiles at you with\nsharp, blood-covered teeth.  This is definitely a face only a mother could\nlove.",
+      "description": "It is an indescribably grotesque creature.  Its pale, green-yellow skin\nerupts with blisters and puss.  As you look at it, it smiles at you with\nsharp, blood-covered teeth.  This is definitely a face only a mother could\nlove.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7486,7 +7486,7 @@
       "killed": 0,
       "leader": null,
       "level": 48,
-      "long_descr": "A fire devil stands here with a box of matches, lighting up poor souls.",
+      "long_descr": "A fire devil stands here with a box of matches, lighting up poor souls.\n",
       "mana": 100,
       "mana_dice": [
         24,
@@ -7540,7 +7540,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the fire devil",
       "silver": 0,
       "size": 2,
@@ -7669,7 +7669,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7686,10 +7686,10 @@
       "alignment": -600,
       "area": "Hell",
       "armor": [
-        -16,
-        -16,
-        -16,
-        4
+        -160,
+        -160,
+        -160,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7715,7 +7715,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It is simply a large, door-sized wall of fire.  It slowly inches across the\nroom, burning everything in its path, including the poor souls that are chained\nto the various posts around the room.",
+      "description": "It is simply a large, door-sized wall of fire.  It slowly inches across the\nroom, burning everything in its path, including the poor souls that are chained\nto the various posts around the room.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7750,7 +7750,7 @@
       "killed": 0,
       "leader": null,
       "level": 46,
-      "long_descr": "A wall of fire is here, creeping slowly across the room.",
+      "long_descr": "A wall of fire is here, creeping slowly across the room.\n",
       "mana": 100,
       "mana_dice": [
         23,
@@ -7804,7 +7804,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the wall of fire",
       "silver": 0,
       "size": 2,
@@ -7933,7 +7933,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65547,
+          "bits": 11,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7950,10 +7950,10 @@
       "alignment": -900,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7979,7 +7979,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This freak of a canine is rusty red to red-brown in color. Its eyes glow a\nghastly red. Its sooty black teeth and tongue are covered with green spittle\nthat runs down its dung covered coat.",
+      "description": "This freak of a canine is rusty red to red-brown in color. Its eyes glow a\nghastly red. Its sooty black teeth and tongue are covered with green spittle\nthat runs down its dung covered coat.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8014,7 +8014,7 @@
       "killed": 0,
       "leader": null,
       "level": 45,
-      "long_descr": "A hell hound runs freely through the halls of hell.",
+      "long_descr": "A hell hound runs freely through the halls of hell.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -8068,7 +8068,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the hell hound",
       "silver": 0,
       "size": 2,
@@ -8197,7 +8197,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8214,10 +8214,10 @@
       "alignment": -900,
       "area": "Hell",
       "armor": [
-        -17,
-        -17,
-        -17,
-        4
+        -170,
+        -170,
+        -170,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8243,7 +8243,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you look at the corpse, you recoil when you see that its eyes still\nmove.  They stare intently from its bluish face, as if pleading for your\nhelp.",
+      "description": "As you look at the corpse, you recoil when you see that its eyes still\nmove.  They stare intently from its bluish face, as if pleading for your\nhelp.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8278,7 +8278,7 @@
       "killed": 0,
       "leader": null,
       "level": 47,
-      "long_descr": "A frozen body lies on the ground.",
+      "long_descr": "A frozen body lies on the ground.\n",
       "mana": 100,
       "mana_dice": [
         23,
@@ -8332,7 +8332,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the frozen body",
       "silver": 0,
       "size": 2,
@@ -8461,7 +8461,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8478,10 +8478,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -22,
-        -22,
-        -22,
-        2
+        -220,
+        -220,
+        -220,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8507,7 +8507,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This devil is a mix of bug, bird, humanoid, and who knows what else.\nIts multi-faceted eyes stare everywhere. It goes about its business of\nslowly and painfully freezing the damned souls, quickly thawing them\nand then starting over. Every couple of minutes, it takes time out to\nbreak an appendage off a nearby soul and beat the soul with it.",
+      "description": "This devil is a mix of bug, bird, humanoid, and who knows what else.\nIts multi-faceted eyes stare everywhere. It goes about its business of \nslowly and painfully freezing the damned souls, quickly thawing them\nand then starting over. Every couple of minutes, it takes time out to \nbreak an appendage off a nearby soul and beat the soul with it.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8542,7 +8542,7 @@
       "killed": 0,
       "leader": null,
       "level": 52,
-      "long_descr": "A Greater Ice Devil stands here, cheerfully freezing souls.",
+      "long_descr": "A Greater Ice Devil stands here, cheerfully freezing souls.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -8596,7 +8596,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the ice devil",
       "silver": 0,
       "size": 2,
@@ -8725,7 +8725,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8742,10 +8742,10 @@
       "alignment": -789,
       "area": "Hell",
       "armor": [
-        -19,
-        -19,
-        -19,
-        3
+        -190,
+        -190,
+        -190,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8771,7 +8771,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This poor soul has been incased in ice, almost as though it were caught\nunder an iceflow.  It will desperately gasp for air for a few minutes,\nthen will seem to die briefly.  Always, it is restored and begins thrashing\nabout again.",
+      "description": "This poor soul has been incased in ice, almost as though it were caught\nunder an iceflow.  It will desperately gasp for air for a few minutes,\nthen will seem to die briefly.  Always, it is restored and begins thrashing\nabout again.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8806,7 +8806,7 @@
       "killed": 0,
       "leader": null,
       "level": 49,
-      "long_descr": "A soul trapped under the ice gasps desperately for air.",
+      "long_descr": "A soul trapped under the ice gasps desperately for air.\n",
       "mana": 100,
       "mana_dice": [
         24,
@@ -8860,7 +8860,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the trapped soul",
       "silver": 0,
       "size": 2,
@@ -8989,7 +8989,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9006,10 +9006,10 @@
       "alignment": -876,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9035,7 +9035,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A large meat hook is imbedded deep within the back of the corpse. You\nsee small white maggots eating away at the body. The flesh seems to\nmove and wriggle with a life of its own...",
+      "description": "A large meat hook is imbedded deep within the back of the corpse. You\nsee small white maggots eating away at the body. The flesh seems to\nmove and wriggle with a life of its own...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9070,7 +9070,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A half frozen body hangs on a meat hook.",
+      "long_descr": "A half frozen body hangs on a meat hook.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -9124,7 +9124,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the half frozen body",
       "silver": 0,
       "size": 2,
@@ -9253,7 +9253,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196643,
+          "bits": 131107,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9270,10 +9270,10 @@
       "alignment": -876,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        -5
+        -210,
+        -210,
+        -210,
+        -50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9299,7 +9299,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "What a cute little penguin! Wait, why is it looking at you that way?\nHEY! Penguins don't have teeth!",
+      "description": "What a cute little penguin! Wait, why is it looking at you that way?\nHEY! Penguins don't have teeth!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9334,7 +9334,7 @@
       "killed": 0,
       "leader": null,
       "level": 52,
-      "long_descr": "A small penguin waddles around on the ice.",
+      "long_descr": "A small penguin waddles around on the ice.\n",
       "mana": 100,
       "mana_dice": [
         52,
@@ -9388,7 +9388,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the killer penguin",
       "silver": 0,
       "size": 2,
@@ -9517,7 +9517,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9534,10 +9534,10 @@
       "alignment": -706,
       "area": "Hell",
       "armor": [
-        -22,
-        -22,
-        -22,
-        2
+        -220,
+        -220,
+        -220,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9563,7 +9563,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It moves about so frantically that you can't really get a chance to look at it.\nIt runs about screaming, 'I SCREAM, YOU SCREAM!\n\nWE ALL SCREAM FOR I SCREAM!!!'",
+      "description": "It moves about so frantically that you can't really get a chance to look at it.\nIt runs about screaming, 'I SCREAM, YOU SCREAM!\n\nWE ALL SCREAM FOR I SCREAM!!!'\n\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9598,7 +9598,7 @@
       "killed": 0,
       "leader": null,
       "level": 52,
-      "long_descr": "An I-scream worker runs from machine to machine.",
+      "long_descr": "An I-scream worker runs from machine to machine.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -9619,7 +9619,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle i-scream worker",
+      "name": "oldstyle I-scream worker",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -9652,7 +9652,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the I-scream worker",
       "silver": 0,
       "size": 2,
@@ -9781,7 +9781,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9798,10 +9798,10 @@
       "alignment": -706,
       "area": "Hell",
       "armor": [
-        -22,
-        -22,
-        -22,
-        2
+        -220,
+        -220,
+        -220,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9827,7 +9827,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is dressed in a white jumpsuit with the words,\n\n'Eye Spleen I Screamery'\n\nwritten on it in large, yellow letters.",
+      "description": "He is dressed in a white jumpsuit with the words,\n\n'Eye Spleen I Screamery'\n\nwritten on it in large, yellow letters.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9862,7 +9862,7 @@
       "killed": 0,
       "leader": null,
       "level": 52,
-      "long_descr": "An Ice Screamer is yelling into empty cartons.",
+      "long_descr": "An Ice Screamer is yelling into empty cartons.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -9883,7 +9883,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle ice screamer",
+      "name": "oldstyle Ice Screamer",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -9916,7 +9916,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Ice Screamer",
       "silver": 0,
       "size": 2,
@@ -10045,7 +10045,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589923,
+          "bits": 524387,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -10062,10 +10062,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -23,
-        -23,
-        -23,
-        2
+        -230,
+        -230,
+        -230,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -10091,7 +10091,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This huge demon has somehow managed to fit himself into\na oversized, orange jumpsuit. The words,\n\n'4th DEMONsion Construction Co.' are written on the\nback in large, black letters.\nHe seems none too happy to see you.",
+      "description": "This huge demon has somehow managed to fit himself into\na oversized, orange jumpsuit. The words,\n\n'4th DEMONsion Construction Co.' are written on the \nback in large, black letters.\nHe seems none too happy to see you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -10126,7 +10126,7 @@
       "killed": 0,
       "leader": null,
       "level": 53,
-      "long_descr": "A Demonic Foreman sits here, looking at blueprints.",
+      "long_descr": "A Demonic Foreman sits here, looking at blueprints.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -10147,7 +10147,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle construction foreman demonic",
+      "name": "oldstyle Construction Foreman Demonic",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -10309,7 +10309,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -10326,10 +10326,10 @@
       "alignment": -700,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -10355,7 +10355,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This very sexy secretary seems to be just sitting here amusing herself\nby watching the little lights on the telephone blink. She is oblivious\nto your presence and seems fascinated by the phones.",
+      "description": "This very sexy secretary seems to be just sitting here amusing herself\nby watching the little lights on the telephone blink. She is oblivious\nto your presence and seems fascinated by the phones.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -10390,7 +10390,7 @@
       "killed": 0,
       "leader": null,
       "level": 43,
-      "long_descr": "The Secretary of Hell sits here, watching the phones ring.",
+      "long_descr": "The Secretary of Hell sits here, watching the phones ring.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -10411,7 +10411,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle secretary of hell",
+      "name": "oldstyle Secretary of Hell",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -10573,7 +10573,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327683,
+          "bits": 262147,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -10590,10 +10590,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        2
+        -150,
+        -150,
+        -150,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -10619,7 +10619,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Just looking at him makes your blood boil.\nAAAAAAAAAAaaaaaaaaaaaarrrrrrrrgggggghhhhh!!!!!!!!!!!",
+      "description": "Just looking at him makes your blood boil. \nAAAAAAAAAAaaaaaaaaaaaarrrrrrrrgggggghhhhh!!!!!!!!!!!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -10654,7 +10654,7 @@
       "killed": 0,
       "leader": null,
       "level": 44,
-      "long_descr": "An office worker from Hell is looking for a boss to piss off.",
+      "long_descr": "An office worker from Hell is looking for a boss to piss off.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -10708,7 +10708,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "office worker from Hell",
       "silver": 0,
       "size": 2,
@@ -10837,7 +10837,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -10854,10 +10854,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -10883,7 +10883,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a rather plain-looking office personel here, filing paperwork on\nsomeone.",
+      "description": "You see a rather plain-looking office personel here, filing paperwork on\nsomeone.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -10918,7 +10918,7 @@
       "killed": 0,
       "leader": null,
       "level": 44,
-      "long_descr": "A records worker is here, filing bad reports.",
+      "long_descr": "A records worker is here, filing bad reports.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -10972,7 +10972,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "records worker",
       "silver": 0,
       "size": 2,
@@ -11101,7 +11101,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -11118,10 +11118,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -11147,7 +11147,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It's a jolly old man, with red cheeks and a roly-poly belly and a laugh\nas jolly as you can get. Must be Santa Claus!",
+      "description": "It's a jolly old man, with red cheeks and a roly-poly belly and a laugh\nas jolly as you can get. Must be Santa Claus!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -11182,7 +11182,7 @@
       "killed": 0,
       "leader": null,
       "level": 44,
-      "long_descr": "Santa Claus is here, checking on who has been naughty...",
+      "long_descr": "Santa Claus is here, checking on who has been naughty...\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -11382,10 +11382,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -23,
-        -23,
-        -23,
-        -1
+        -230,
+        -230,
+        -230,
+        -10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -11411,7 +11411,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The dark, black robes hide most of his features, but you can nearly make\nout his emaciated face beneath the hood.",
+      "description": "The dark, black robes hide most of his features, but you can nearly make\nout his emaciated face beneath the hood.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -11446,7 +11446,7 @@
       "killed": 0,
       "leader": null,
       "level": 53,
-      "long_descr": "The High Priest of Hell is here, eating 'I Scream'.",
+      "long_descr": "The High Priest of Hell is here, eating 'I Scream'.\n",
       "mana": 100,
       "mana_dice": [
         53,
@@ -11629,7 +11629,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -11646,10 +11646,10 @@
       "alignment": -900,
       "area": "Hell",
       "armor": [
-        -18,
-        -18,
-        -18,
-        3
+        -180,
+        -180,
+        -180,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -11675,7 +11675,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It is a wooden bowl filled with blood and bits of flesh.",
+      "description": "It is a wooden bowl filled with blood and bits of flesh.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -11710,7 +11710,7 @@
       "killed": 0,
       "leader": null,
       "level": 48,
-      "long_descr": "A bowl of blood sits on the altar.",
+      "long_descr": "A bowl of blood sits on the altar.\n",
       "mana": 100,
       "mana_dice": [
         24,
@@ -11764,7 +11764,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a bowl of blood",
       "silver": 0,
       "size": 2,
@@ -11893,7 +11893,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -11910,10 +11910,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -13,
-        -13,
-        -13,
-        5
+        -130,
+        -130,
+        -130,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -11939,7 +11939,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It seems to be a lesser demon disguised as mortal. Fair trial?  Not likely.",
+      "description": "It seems to be a lesser demon disguised as mortal. Fair trial?  Not likely.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -11974,7 +11974,7 @@
       "killed": 0,
       "leader": null,
       "level": 40,
-      "long_descr": "A jury member sits here with a \"Guilty\" sign, waiting for the trial to begin.",
+      "long_descr": "A jury member sits here with a \"Guilty\" sign, waiting for the trial to begin.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -12028,7 +12028,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "jury member",
       "silver": 0,
       "size": 2,
@@ -12157,7 +12157,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -12174,10 +12174,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -22,
-        -22,
-        -22,
-        2
+        -220,
+        -220,
+        -220,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -12203,7 +12203,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is the High Judge of Hell. He has never found anyone innocent\nand is notorious for his painful and harsh punishments.",
+      "description": "This is the High Judge of Hell. He has never found anyone innocent\nand is notorious for his painful and harsh punishments.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -12238,7 +12238,7 @@
       "killed": 0,
       "leader": null,
       "level": 52,
-      "long_descr": "Judge Whopper sits here, trying to think of a painful sentence.",
+      "long_descr": "Judge Whopper sits here, trying to think of a painful sentence.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -12259,7 +12259,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle judge whopper",
+      "name": "oldstyle Judge Whopper",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -12292,7 +12292,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "Judge Whopper",
       "silver": 0,
       "size": 2,
@@ -12421,7 +12421,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -12438,10 +12438,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -22,
-        -22,
-        -22,
-        2
+        -220,
+        -220,
+        -220,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -12467,7 +12467,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Slimy, sleezy, and with very sharp teeth... A lawyer all right...",
+      "description": "Slimy, sleezy, and with very sharp teeth... A lawyer all right...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -12502,7 +12502,7 @@
       "killed": 0,
       "leader": null,
       "level": 52,
-      "long_descr": "The Lawyer from Hell sits here, playing games on his laptop computer.",
+      "long_descr": "The Lawyer from Hell sits here, playing games on his laptop computer.\n",
       "mana": 100,
       "mana_dice": [
         26,
@@ -12556,7 +12556,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "Lawyer from Hell",
       "silver": 0,
       "size": 2,
@@ -12685,7 +12685,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -12702,10 +12702,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -12731,7 +12731,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She seems not to notice you, but is absorbed in her favorite soap,\n'As The Hell Burns'",
+      "description": "She seems not to notice you, but is absorbed in her favorite soap,\n'As The Hell Burns'\n\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -12766,7 +12766,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "The Complaints Officer is here, watching her favorite soap opera.",
+      "long_descr": "The Complaints Officer is here, watching her favorite soap opera.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -12949,7 +12949,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -12966,10 +12966,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -12995,7 +12995,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks at you and says, 'I think my Kung Fu is no good'\nand then goes back to practicing.\n\nHe is known to buy anything, and to sell anything sold to him.",
+      "description": "He looks at you and says, 'I think my Kung Fu is no good'\nand then goes back to practicing.\n\nHe is known to buy anything, and to sell anything sold to him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -13030,7 +13030,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "The Bastard Hiramoto stands here, trying to learn Kung Fu from a book.",
+      "long_descr": "The Bastard Hiramoto stands here, trying to learn Kung Fu from a book.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -13213,7 +13213,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -13230,10 +13230,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -13259,7 +13259,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is in a yellow jumpsuit with a large nuclear-warning symbol on the back.",
+      "description": "He is in a yellow jumpsuit with a large nuclear-warning symbol on the back.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -13294,7 +13294,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A maintenance worker is here, fixing stuff.",
+      "long_descr": "A maintenance worker is here, fixing stuff.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -13348,7 +13348,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "maintenance worker",
       "silver": 0,
       "size": 2,
@@ -13477,7 +13477,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -13494,10 +13494,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -13,
-        -13,
-        -13,
-        5
+        -130,
+        -130,
+        -130,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -13523,7 +13523,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a nasty yellow-and-purple weed.",
+      "description": "You see a nasty yellow-and-purple weed.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -13558,7 +13558,7 @@
       "killed": 0,
       "leader": null,
       "level": 40,
-      "long_descr": "A weed is growing out of the cement.",
+      "long_descr": "A weed is growing out of the cement.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -13612,7 +13612,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "weeds",
       "silver": 0,
       "size": 2,
@@ -13741,7 +13741,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -13758,10 +13758,10 @@
       "alignment": -1000,
       "area": "Hell",
       "armor": [
-        -24,
-        -24,
-        -24,
-        2
+        -240,
+        -240,
+        -240,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -13787,7 +13787,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is a crafty old fart who looks about 1000 years old, but his figurines\nare pretty well-known.  He was rumored to have disappeared around Solace 100\nyears ago.",
+      "description": "He is a crafty old fart who looks about 1000 years old, but his figurines\nare pretty well-known.  He was rumored to have disappeared around Solace 100\nyears ago.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -13822,7 +13822,7 @@
       "killed": 0,
       "leader": null,
       "level": 54,
-      "long_descr": "Stanley stands here, waiting to sell you one of his wonderful figurines.",
+      "long_descr": "Stanley stands here, waiting to sell you one of his wonderful figurines. \n",
       "mana": 100,
       "mana_dice": [
         27,
@@ -14005,7 +14005,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -14022,10 +14022,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -14051,7 +14051,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is what used to be a horse.  Hmm, maybe - it's hard to tell.  Half\nof it has been digested already.",
+      "description": "This is what used to be a horse.  Hmm, maybe - it's hard to tell.  Half\nof it has been digested already.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -14086,7 +14086,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A half-eaten horse carcass is here being digested.",
+      "long_descr": "A half-eaten horse carcass is here being digested. \n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -14140,7 +14140,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "horse carcass",
       "silver": 0,
       "size": 2,
@@ -14269,7 +14269,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -14286,10 +14286,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -14315,7 +14315,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A large, brown-and-green, slime-covered reptile, its function seems to be\nto move to each food item and barf acid all over it.",
+      "description": "A large, brown-and-green, slime-covered reptile, its function seems to be\nto move to each food item and barf acid all over it.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -14350,7 +14350,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A stomach dragon is here, digesting Big Mouth's food.",
+      "long_descr": "A stomach dragon is here, digesting Big Mouth's food.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -14404,7 +14404,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "stomach dragon",
       "silver": 0,
       "size": 2,
@@ -14533,7 +14533,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -14550,10 +14550,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -14579,7 +14579,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It's one of those really nasty pieces of food in the refrigerator that\ndisappears, and you wonder if it just walked away....",
+      "description": "It's one of those really nasty pieces of food in the refrigerator that\ndisappears, and you wonder if it just walked away....\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -14614,7 +14614,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A rancid turkey leg sits in a pool of slime.",
+      "long_descr": "A rancid turkey leg sits in a pool of slime.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -14668,7 +14668,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "rancid turkey leg",
       "silver": 0,
       "size": 2,
@@ -14797,7 +14797,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -14814,10 +14814,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -14843,7 +14843,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is dressed in a black jumpsuit with a large nuclear-warning symbol on\nthe back.",
+      "description": "He is dressed in a black jumpsuit with a large nuclear-warning symbol on\nthe back.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -14878,7 +14878,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A reactor specialist sits here, checking on the reactor core.",
+      "long_descr": "A reactor specialist sits here, checking on the reactor core.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -15061,7 +15061,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -15078,10 +15078,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -15107,7 +15107,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is dressed in a black jumpsuit with a large lighting bolt symbol on\nthe back.",
+      "description": "He is dressed in a black jumpsuit with a large lighting bolt symbol on\nthe back.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -15142,7 +15142,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A reactor worker sits here, monitoring various screens.",
+      "long_descr": "A reactor worker sits here, monitoring various screens.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -15325,7 +15325,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -15342,10 +15342,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -15371,7 +15371,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A balding fat man with jelly stains on his uniform.\n\nHe suddenly spills his coffee and shouts out, 'DOH!'\nWarning lights blink rapidly as the coffee shorts out the control panel.\nHomer calmly stands up, unplugs the control panel, and sits down\nfor a nap.",
+      "description": "A balding fat man with jelly stains on his uniform.\n\nHe suddenly spills his coffee and shouts out, 'DOH!'\nWarning lights blink rapidly as the coffee shorts out the control panel.\nHomer calmly stands up, unplugs the control panel, and sits down\nfor a nap.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -15406,7 +15406,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "Homer Simpson sits here, eating donuts.",
+      "long_descr": "Homer Simpson sits here, eating donuts.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -15589,7 +15589,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -15606,10 +15606,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -15635,7 +15635,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Mmmmmm...Don't you just want to take a bite?",
+      "description": "Mmmmmm...Don't you just want to take a bite?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -15670,7 +15670,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A nice slice of devil's food cake is here, waiting to be eaten.",
+      "long_descr": "A nice slice of devil's food cake is here, waiting to be eaten.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -15724,7 +15724,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "devil's food cake",
       "silver": 0,
       "size": 2,
@@ -15853,7 +15853,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -15870,10 +15870,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -15899,7 +15899,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He spots you and screams, 'Git awa froom mi food!  I'll kill you!'",
+      "description": "He spots you and screams, 'Git awa froom mi food!  I'll kill you!'\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -15934,7 +15934,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A mad cook is here, cooking up a storm.",
+      "long_descr": "A mad cook is here, cooking up a storm.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -16117,7 +16117,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -16134,10 +16134,10 @@
       "alignment": -600,
       "area": "Hell",
       "armor": [
-        -14,
-        -14,
-        -14,
-        4
+        -140,
+        -140,
+        -140,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -16198,7 +16198,7 @@
       "killed": 0,
       "leader": null,
       "level": 42,
-      "long_descr": "A frantic lady is here, looking in vain for a sale and tearing her hair out.",
+      "long_descr": "A frantic lady is here, looking in vain for a sale and tearing her hair out.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -16381,7 +16381,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -16398,10 +16398,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -16462,7 +16462,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A nuclear technician is here, fiddling with his rad suit.",
+      "long_descr": "A nuclear technician is here, fiddling with his rad suit.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -16645,7 +16645,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -16662,10 +16662,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -16726,7 +16726,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A stray proton is here, whizzing about.",
+      "long_descr": "A stray proton is here, whizzing about.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -16780,7 +16780,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "stray proton",
       "silver": 0,
       "size": 2,
@@ -16909,7 +16909,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -16926,10 +16926,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -16990,7 +16990,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "The radiation in the room does unknown things to you.",
+      "long_descr": "The radiation in the room does unknown things to you.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -17044,7 +17044,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "radiation",
       "silver": 0,
       "size": 2,
@@ -17173,7 +17173,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -17190,10 +17190,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -24,
-        -24,
-        -24,
-        2
+        -240,
+        -240,
+        -240,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -17219,7 +17219,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He kinda reminds you of an old Bart Simpson.  He seems to be enjoying\nthe panic button at the moment, chuckling happily as workers on the\nreactor floor below frantically check dials and gauges, while lights\nare flashing and sirens are screaming in the background.",
+      "description": "He kinda reminds you of an old Bart Simpson.  He seems to be enjoying\nthe panic button at the moment, chuckling happily as workers on the\nreactor floor below frantically check dials and gauges, while lights\nare flashing and sirens are screaming in the background.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -17254,7 +17254,7 @@
       "killed": 0,
       "leader": null,
       "level": 54,
-      "long_descr": "The Chief Engineer of Hell is here, playing with the panic button.",
+      "long_descr": "The Chief Engineer of Hell is here, playing with the panic button.\n",
       "mana": 100,
       "mana_dice": [
         27,
@@ -17437,7 +17437,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -17454,10 +17454,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -17483,7 +17483,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This large, black-scaled demon laughs merrily as he watches poor souls\nscream out in pain. He pokes and picks at the flesh of the damned who\nwere unlucky enough to be tortured close to him.  His black-taloned\nnails rip slowly through their flesh as he cackles with glee at the\nsounds of their unending pain...",
+      "description": "This large, black-scaled demon laughs merrily as he watches poor souls\nscream out in pain. He pokes and picks at the flesh of the damned who\nwere unlucky enough to be tortured close to him.  His black-taloned\nnails rip slowly through their flesh as he cackles with glee at the\nsounds of their unending pain...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -17518,7 +17518,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A Greater Fire Demon stands here, laughing at each scream he hears..",
+      "long_descr": "A Greater Fire Demon stands here, laughing at each scream he hears..\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -17539,7 +17539,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle greater fire demon",
+      "name": "oldstyle Greater Fire Demon",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -17572,7 +17572,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Greater Fire Demon",
       "silver": 0,
       "size": 2,
@@ -17701,7 +17701,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -17718,10 +17718,10 @@
       "alignment": -675,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -17747,7 +17747,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This enormous carcass looks as if it came from a small dragon or a very\nlarge cow.",
+      "description": "This enormous carcass looks as if it came from a small dragon or a very\nlarge cow.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -17782,7 +17782,7 @@
       "killed": 0,
       "leader": null,
       "level": 43,
-      "long_descr": "A frozen side of beef hangs on a hook.",
+      "long_descr": "A frozen side of beef hangs on a hook.\n",
       "mana": 100,
       "mana_dice": [
         21,
@@ -17836,7 +17836,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "side of frozen beef",
       "silver": 0,
       "size": 2,
@@ -17965,7 +17965,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65547,
+          "bits": 11,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -17982,10 +17982,10 @@
       "alignment": -900,
       "area": "Hell",
       "armor": [
-        -15,
-        -15,
-        -15,
-        4
+        -150,
+        -150,
+        -150,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -18011,7 +18011,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A vicious-looking pit bull / demon-dog mix is here, slobbering on the donuts.",
+      "description": "A vicious-looking pit bull / demon-dog mix is here, slobbering on the donuts.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -18046,7 +18046,7 @@
       "killed": 0,
       "leader": null,
       "level": 45,
-      "long_descr": "A guard dog sits here, guarding the break room.",
+      "long_descr": "A guard dog sits here, guarding the break room.\n",
       "mana": 100,
       "mana_dice": [
         22,
@@ -18100,7 +18100,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "guard dog",
       "silver": 0,
       "size": 2,
@@ -18229,7 +18229,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -18246,10 +18246,10 @@
       "alignment": -800,
       "area": "Hell",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -18275,7 +18275,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Mmmmmmm.....Steak....Mmmmmm...You feel your mouth start to water.",
+      "description": "Mmmmmmm.....Steak....Mmmmmm...You feel your mouth start to water.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -18310,7 +18310,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "A mouth-watering, juicy steak is here, steaming.",
+      "long_descr": "A mouth-watering, juicy steak is here, steaming.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -18364,7 +18364,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "juicy steak",
       "silver": 0,
       "size": 2,

@@ -11,9 +11,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 1,
+            "level": 11,
+            "location": 19,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -23,9 +23,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 3,
+            "level": 11,
+            "location": 2,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -123,9 +123,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 3,
-            "modifier": -3,
+            "level": 10,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -135,9 +135,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 10,
+            "location": 3,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -325,8 +325,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 19,
+            "location": 18,
             "modifier": 3,
             "type": -1,
             "valid": true,
@@ -337,8 +337,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 19,
+            "location": 19,
             "modifier": 3,
             "type": -1,
             "valid": true,

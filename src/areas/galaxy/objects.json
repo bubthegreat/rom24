@@ -96,9 +96,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 22,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -108,9 +108,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 22,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -129,7 +129,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "These mighty armors have been worn by this immortal, since the ancient time.",
+            "description": "These mighty armors have been worn by this immortal, since the ancient time.\n",
             "keyword": "arm"
           }
         }
@@ -215,7 +215,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 17,
             "location": 5,
             "modifier": 2,
             "type": -1,
@@ -236,7 +236,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You can immediately see that it belongs to Orion, from the three stars\nengraved on it.",
+            "description": "You can immediately see that it belongs to Orion, from the three stars\nengraved on it.\n",
             "keyword": "belt"
           }
         }
@@ -430,7 +430,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "From a look it resembles the Golden Fleece that exists in the Greek myths.",
+            "description": "From a look it resembles the Golden Fleece that exists in the Greek myths.\n",
             "keyword": "fleece"
           }
         }
@@ -518,8 +518,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "location": 14,
+            "modifier": 20,
             "type": -1,
             "valid": true,
             "where": 1
@@ -530,8 +530,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 14,
-            "modifier": 20,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -550,7 +550,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is with these hooves that Taurus can stand against Orion's attacks.",
+            "description": "It is with these hooves that Taurus can stand against Orion's attacks.\n",
             "keyword": "hoof"
           }
         }
@@ -636,9 +636,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 2,
+            "level": 16,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -648,9 +648,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 16,
+            "location": 2,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -669,7 +669,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You notice the mask has got two faces, one smiling and the other crying.\nYou don't know which way you should wear it.",
+            "description": "You notice the mask has got two faces, one smiling and the other crying.\nYou don't know which way you should wear it.\n",
             "keyword": "mask"
           }
         }
@@ -777,7 +777,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A shell which is dented in the middle, resulting from the Hercules' mighty\npound when the Crab was still an enemy of Hercules in ancient times.",
+            "description": "A shell which is dented in the middle, resulting from the Hercules' mighty\npound when the Crab was still an enemy of Hercules in ancient times.\n",
             "keyword": "shell"
           }
         }
@@ -871,7 +871,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A skin made of metal, which was worn by Hercules during his Ten Labours.",
+            "description": "A skin made of metal, which was worn by Hercules during his Ten Labours.\n",
             "keyword": "skin"
           }
         }
@@ -957,7 +957,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 15,
             "location": 4,
             "modifier": 2,
             "type": -1,
@@ -978,7 +978,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A bracelet of purity and youth, only worn by selected virgins.",
+            "description": "A bracelet of purity and youth, only worn by selected virgins.\n",
             "keyword": "bracelet"
           }
         }
@@ -1065,9 +1065,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 25,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1077,9 +1077,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 25,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1098,7 +1098,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a shield of justice, used in the ancient battle against injustice.",
+            "description": "It is a shield of justice, used in the ancient battle against injustice.\n",
             "keyword": "scale"
           }
         }
@@ -1184,9 +1184,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": -30,
+            "level": 0,
+            "location": 17,
+            "modifier": 6,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1196,9 +1196,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": 6,
+            "level": 0,
+            "location": 13,
+            "modifier": -30,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1217,7 +1217,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a shield of injustice, it picks on the innocent.",
+            "description": "It is a shield of injustice, it picks on the innocent.\n",
             "keyword": "scale"
           }
         }
@@ -1303,9 +1303,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 19,
+            "location": 18,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1315,9 +1315,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 3,
+            "level": 19,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1336,7 +1336,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This dreadful weapon put a lot of mortals to death before Scorpio was banished.",
+            "description": "This dreadful weapon put a lot of mortals to death before Scorpio was banished.\n",
             "keyword": "sting"
           }
         }
@@ -1430,7 +1430,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's an arrow of lightning; it will never miss any target.",
+            "description": "It's an arrow of lightning; it will never miss any target.\n",
             "keyword": "arrow"
           }
         }
@@ -1517,8 +1517,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 19,
-            "modifier": 3,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1529,8 +1529,8 @@
             "bitvector": 0,
             "duration": -1,
             "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "location": 19,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1549,7 +1549,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The gigantic bow used by the Archer; it is a very powerful weapon.",
+            "description": "The gigantic bow used by the Archer; it is a very powerful weapon.\n",
             "keyword": "bow"
           }
         }
@@ -1635,8 +1635,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 22,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -1647,8 +1647,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 22,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -1668,7 +1668,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "These strange horns are the work of gods, shaped to fit on hands.\nThey look powerful indeed.",
+            "description": "These strange horns are the work of gods, shaped to fit on hands.\nThey look powerful indeed.\n",
             "keyword": "horn"
           }
         }
@@ -1762,7 +1762,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This vessel has been carried by the Water Bearer ever since she came to the\nZodiac.",
+            "description": "This vessel has been carried by the Water Bearer ever since she came to the\nZodiac.\n",
             "keyword": "vessel"
           }
         }
@@ -1848,8 +1848,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
+            "level": 21,
+            "location": 17,
             "modifier": -2,
             "type": -1,
             "valid": true,
@@ -1860,8 +1860,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
+            "level": 21,
+            "location": 2,
             "modifier": -2,
             "type": -1,
             "valid": true,
@@ -1881,7 +1881,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This tail can actually be worn by mortals somehow as leggings ... another\nwork of the gods.",
+            "description": "This tail can actually be worn by mortals somehow as leggings ... another\nwork of the gods.\n",
             "keyword": "tail"
           }
         }
@@ -1967,9 +1967,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 3,
-            "modifier": 2,
+            "level": 26,
+            "location": 12,
+            "modifier": 25,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1979,9 +1979,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 25,
+            "level": 26,
+            "location": 3,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2000,7 +2000,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This ring belongs to Cassiopeia, queen of the Universe.\nMortals, do not touch!",
+            "description": "This ring belongs to Cassiopeia, queen of the Universe.\nMortals, do not touch!\n",
             "keyword": "ring"
           }
         }
@@ -2089,8 +2089,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 22,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -2101,8 +2101,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 22,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -2122,7 +2122,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You'd better give it back, or the king of the Universe will punish you.",
+            "description": "You'd better give it back, or the king of the Universe will punish you.\n",
             "keyword": "sceptre"
           }
         }
@@ -2200,7 +2200,7 @@
       "value": [
         0,
         0,
-        0,
+        -1,
         0,
         0
       ],
@@ -2223,9 +2223,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 30,
+            "level": 30,
+            "location": 12,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2235,9 +2235,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 10,
+            "level": 30,
+            "location": 13,
+            "modifier": 30,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2256,7 +2256,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It conceals the power of the universe.",
+            "description": "It conceals the power of the universe.\n",
             "keyword": "ring"
           }
         }
@@ -2344,8 +2344,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 29,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -2356,8 +2356,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 29,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -2797,7 +2797,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They certainly look important!",
+            "description": "They certainly look important!\n",
             "keyword": "chains"
           }
         }

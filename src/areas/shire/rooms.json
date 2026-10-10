@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You tread through the deep, dark forest on a dimly lit path.  Up ahead you\ncan hear the faint sounds of a village.",
+      "description": "You tread through the deep, dark forest on a dimly lit path.  Up ahead you\ncan hear the faint sounds of a village.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dimly lit path leads north through the dense forest.",
+            "description": "The dimly lit path leads north through the dense forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -31,7 +31,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dimly lit path leads south through the light forest.",
+            "description": "The dimly lit path leads south through the light forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,11 +88,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You tread through the deep, dark forest on a dimly lit path.  Up ahead you\ncan hear the faint sounds of a village.",
+      "description": "You tread through the deep, dark forest on a dimly lit path.  Up ahead you\ncan hear the faint sounds of a village.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dimly lit path leads north through the dense forest.",
+            "description": "The dimly lit path leads north through the dense forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -111,7 +111,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dimly lit path leads south through the dense forest.",
+            "description": "The dimly lit path leads south through the dense forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -168,11 +168,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You tread through the deep, dark forest on a dimly lit path.  The forest\nhere seems less dense than to the south.  Northward you see the faint outline\nof a village.",
+      "description": "You tread through the deep, dark forest on a dimly lit path.  The forest\nhere seems less dense than to the south.  Northward you see the faint outline\nof a village.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dimly lit path leads to a village.",
+            "description": "The dimly lit path leads to a village.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -191,7 +191,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The dimly lit path leads south through the dense forest.",
+            "description": "The dimly lit path leads south through the dense forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -248,12 +248,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the entrance to the Shire.  You see halflings, no more than\nwee tall, every which way you look. Bywater Road leads east and west.",
+      "description": "You stand at the entrance to the Shire.  You see halflings, no more than\nwee tall, every which way you look. Bywater Road leads east and west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east runs Bywater Road.",
+            "description": "To the east runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -271,7 +271,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south you see a dimly lit path which leads to a dense forest.",
+            "description": "To the south you see a dimly lit path which leads to a dense forest.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -289,7 +289,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west runs Bywater Road.",
+            "description": "To the west runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -345,11 +345,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east and west while to the north lies the general store.",
+      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east and west while to the north lies the general store.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The general store lies to the north.",
+            "description": "The general store lies to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -367,7 +367,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east runs Bywater Road.",
+            "description": "To the east runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -386,7 +386,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west you see the entrance to the Shire.",
+            "description": "To the west you see the entrance to the Shire.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -442,13 +442,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the general store.  All sorts of goodies are stacked on the\nmany shelves.  Your local friendly shopkeeper is smiling patiently, waiting to\nserve you to the best of his abilities.  The only exit is to the south.",
+      "description": "You are inside the general store.  All sorts of goodies are stacked on the\nmany shelves.  Your local friendly shopkeeper is smiling patiently, waiting to \nserve you to the best of his abilities.  The only exit is to the south.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit lies to the south.",
+            "description": "The only exit lies to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -505,11 +505,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east and west.  To the north, steps lead to a friendly looking\nweaponry/armory while a nursery lies to the south.",
+      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east and west.  To the north, steps lead to a friendly looking\nweaponry/armory while a nursery lies to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Steps lead to a friendly looking weaponry and armory.",
+            "description": "Steps lead to a friendly looking weaponry and armory.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -527,7 +527,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east runs Bywater Road.",
+            "description": "To the east runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -545,7 +545,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south lies Kid'n Keep, the local nursery.",
+            "description": "To the south lies Kid'n Keep, the local nursery.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -563,7 +563,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west runs Bywater Road.",
+            "description": "To the west runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -619,13 +619,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the finest weapons and armour shop in all of Shiredom.  The\nshopkeeper proudly displays his fine wares and humbly offers the best daggers\nthat you have ever laid eyes on.",
+      "description": "You are inside the finest weapons and armour shop in all of Shiredom.  The\nshopkeeper proudly displays his fine wares and humbly offers the best daggers\nthat you have ever laid eyes on.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit lies to the south.",
+            "description": "The only exit lies to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -682,11 +682,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside Kid'n Keep, the convenient one-stop nursery that maintains\nthe youth of the Shire.  Toddlers run every which way while their nursemaids\nsigh in exasperation.  The only exit lies to the north.",
+      "description": "You are inside Kid'n Keep, the convenient one-stop nursery that maintains\nthe youth of the Shire.  Toddlers run every which way while their nursemaids\nsigh in exasperation.  The only exit lies to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit lies to the north.",
+            "description": "The only exit lies to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -745,12 +745,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Bywater Road continues west and south.  A large, imposing building lies\nto the east.  Farther to the south, you can see an Inn of some sort.",
+      "description": "Bywater Road continues west and south.  A large, imposing building lies\nto the east.  Farther to the south, you can see an Inn of some sort.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A large, imposing building lies to the east.  A sign reads 'Shiriff Post'.",
+            "description": "A large, imposing building lies to the east.  A sign reads 'Shiriff Post'.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -768,7 +768,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south runs Bywater Road.",
+            "description": "To the south runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -786,7 +786,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west runs Bywater Road.",
+            "description": "To the west runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -842,12 +842,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Shiriff Post which acts as the nucleus for the three shiriffs\nof the Eastern Shire.  As you examine the shiriffs on duty, you come to realize\nthat the halflings of the Shire are not to be reckoned with.  You cower with\nawe.  A door offers passage to the east.",
+      "description": "You are in the Shiriff Post which acts as the nucleus for the three shiriffs\nof the Eastern Shire.  As you examine the shiriffs on duty, you come to realize\nthat the halflings of the Shire are not to be reckoned with.  You cower with \nawe.  A door offers passage to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A door offers passage to the office of the Thain.",
+            "description": "A door offers passage to the office of the Thain.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -866,7 +866,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west you can see Bywater Road.",
+            "description": "To the west you can see Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -922,14 +922,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside the office of the Thain, the police protectorate of the\ngreat Shire.  The Thain has sworn to protect the Shire from all thieves and\nmurderers with his life, and so eyes you suspiciously.  A door to the west\nleads to the Shiriff Post.",
+      "description": "You stand inside the office of the Thain, the police protectorate of the\ngreat Shire.  The Thain has sworn to protect the Shire from all thieves and\nmurderers with his life, and so eyes you suspiciously.  A door to the west\nleads to the Shiriff Post.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A door offers passage to the Shiriff Post.",
+            "description": "A door offers passage to the Shiriff Post.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -985,11 +985,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the north and south.  To the east you spy the training grounds for\nshiriffs in training.",
+      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the north and south.  To the east you spy the training grounds for\nshiriffs in training.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the north runs Bywater Road.",
+            "description": "To the north runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1007,7 +1007,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Shiriff Training Grounds lies to the east.",
+            "description": "The Shiriff Training Grounds lies to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1025,7 +1025,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south runs Bywater Road.",
+            "description": "To the south runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1082,11 +1082,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the north.  The private residences of Shire inhabitants are to\nthe east and west while to the south lies the Ivy Bush, second only to the\nGreen Dragon for its hospitality and service.",
+      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the north.  The private residences of Shire inhabitants are to\nthe east and west while to the south lies the Ivy Bush, second only to the\nGreen Dragon for its hospitality and service.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the north runs Bywater Road.",
+            "description": "To the north runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1104,7 +1104,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You spy the private dwelling of a Shire folk to the east.",
+            "description": "You spy the private dwelling of a Shire folk to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1122,7 +1122,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south you see the Ivy Bush, a favorite haunt of Shire urbanites and\nseasoned travelers.",
+            "description": "To the south you see the Ivy Bush, a favorite haunt of Shire urbanites and\nseasoned travelers.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1140,7 +1140,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You spy the private dwelling of a Shire folk to the west.",
+            "description": "You spy the private dwelling of a Shire folk to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1196,12 +1196,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a smial, a hole in the ground which serves as the proper\ndwelling place for halflings.  As you look around this private abode, you feel\nas if you were intruding and so quickly cover your eyes.  The only exit lies\nto the east.",
+      "description": "You are inside a smial, a hole in the ground which serves as the proper\ndwelling place for halflings.  As you look around this private abode, you feel\nas if you were intruding and so quickly cover your eyes.  The only exit lies\nto the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit lies to the east.",
+            "description": "The only exit lies to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1259,14 +1259,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a smial, a hole in the ground which serves as the proper\ndwelling place for halflings.  As you look around this private abode, you feel\nas if you were intruding and so quickly cover your eyes.  The only exit lies\nto the west.",
+      "description": "You are inside a smial, a hole in the ground which serves as the proper\ndwelling place for halflings.  As you look around this private abode, you feel\nas if you were intruding and so quickly cover your eyes.  The only exit lies\nto the west.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit lies to the west.",
+            "description": "The only exit lies to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1322,11 +1322,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Ivy Bush, one of the most famous inns in all of Shiredom.\nChique Shire urbanites and seasoned travelers fill the confines of the room\nwith gay and lively talk.  A jovial innkeeper stops all that he is doing to\nawait your command.  The only exit lies to the north.",
+      "description": "You are in the Ivy Bush, one of the most famous inns in all of Shiredom.\nChique Shire urbanites and seasoned travelers fill the confines of the room\nwith gay and lively talk.  A jovial innkeeper stops all that he is doing to\nawait your command.  The only exit lies to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit lies to the north.",
+            "description": "The only exit lies to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1385,14 +1385,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The sounds of mock battle and feigned death cries fill your ears.  Every\nwhich way you turn you see halfling trainees at the prime of their youth.  A\nwizened old battle instructor meets your gaze and asks if he may be of\nservice.  The only exit lies to the west.",
+      "description": "The sounds of mock battle and feigned death cries fill your ears.  Every\nwhich way you turn you see halfling trainees at the prime of their youth.  A\nwizened old battle instructor meets your gaze and asks if he may be of \nservice.  The only exit lies to the west.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit lies to the west.",
+            "description": "The only exit lies to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1448,12 +1448,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east and west.  A large, imposing building lies to the south.\nYou catch a glimpse of the Brandywine River to the north.",
+      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east and west.  A large, imposing building lies to the south.\nYou catch a glimpse of the Brandywine River to the north.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east you see the entrance to the Shire.",
+            "description": "To the east you see the entrance to the Shire.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1471,7 +1471,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A large, imposing building lies to the south.  A sign reads 'Shiriff Post'.",
+            "description": "A large, imposing building lies to the south.  A sign reads 'Shiriff Post'.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1489,7 +1489,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west runs Bywater Road.",
+            "description": "To the west runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1545,11 +1545,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Shiriff Post which acts as the nucleus for the three shiriffs\nof the Bridge.  As you examine the shiriffs on duty, you come to realize that\nthe halflings of the Shire are not to be reckoned with.  You cower with awe.\nThe only exit is to the north.",
+      "description": "You are in the Shiriff Post which acts as the nucleus for the three shiriffs\nof the Bridge.  As you examine the shiriffs on duty, you come to realize that\nthe halflings of the Shire are not to be reckoned with.  You cower with awe.\nThe only exit is to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit is to the north.",
+            "description": "The only exit is to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1608,11 +1608,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east and west.  To the south you spy the Grocer's Delight,\nthe premium grocer's shop in all the realm while to the north lies Brandywine\nBridge.",
+      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east and west.  To the south you spy the Grocer's Delight,\nthe premium grocer's shop in all the realm while to the north lies Brandywine\nBridge.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Brandywine Bridge offers safe passage across the tumultuous river.",
+            "description": "Brandywine Bridge offers safe passage across the tumultuous river.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1630,7 +1630,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east runs Bywater Road.",
+            "description": "To the east runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1648,7 +1648,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the Grocer's Delight to the south.",
+            "description": "You see the Grocer's Delight to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1666,7 +1666,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west runs Bywater Road.",
+            "description": "To the west runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1722,11 +1722,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You tremble with ecstasy as the tempting odors of freshly made pipeweed\nbread fill your lungs.  Rumor has it that the pipeweed bread sold here can\nrestore vitality.  You look around but find no one to take your order.\nYou then peep over the counter and discover a friendly grocer who is too\nshort to be seen over the counter.  The only exit is to the north.",
+      "description": "You tremble with ecstasy as the tempting odors of freshly made pipeweed\nbread fill your lungs.  Rumor has it that the pipeweed bread sold here can\nrestore vitality.  You look around but find no one to take your order.  \nYou then peep over the counter and discover a friendly grocer who is too \nshort to be seen over the counter.  The only exit is to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The only exit is to the north.",
+            "description": "The only exit is to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1785,12 +1785,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east.  A small hill lies to the west while you can see a\nwatermill to the far south.  You catch a glimpse of the Brandywine River to\nthe north.",
+      "description": "You stand on Bywater Road, the busiest street in all of Shiredom.  The road\ncontinues to the east.  A small hill lies to the west while you can see a\nwatermill to the far south.  You catch a glimpse of the Brandywine River to\nthe north.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east runs Bywater Road.",
+            "description": "To the east runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1808,7 +1808,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "An entrance to the watermill lies to the south.",
+            "description": "An entrance to the watermill lies to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1826,7 +1826,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small hill to the west blocks your view.",
+            "description": "A small hill to the west blocks your view.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1882,11 +1882,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the entrance to a watermill.  You hear the bustle of busy\nworkers and the sound of a creaking mill.  Bywater Road is to the north while\nthe watermill continues to the south.",
+      "description": "You stand at the entrance to a watermill.  You hear the bustle of busy\nworkers and the sound of a creaking mill.  Bywater Road is to the north while\nthe watermill continues to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Bywater Road to the north.",
+            "description": "You see Bywater Road to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1905,7 +1905,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A watermill meets your gaze.",
+            "description": "A watermill meets your gaze.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1962,11 +1962,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Halfling workers are scattered everywhere, busy at work.  You see the river\nto the west and get a compelling urge to grab the nearest worker and to toss\nhim into the river.  The entrance stands to the north while a door offers\npassage to the south.",
+      "description": "Halfling workers are scattered everywhere, busy at work.  You see the river\nto the west and get a compelling urge to grab the nearest worker and to toss\nhim into the river.  The entrance stands to the north while a door offers\npassage to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the entrance.",
+            "description": "You see the entrance.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1985,7 +1985,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A wooden door leads to the rear of the watermill.",
+            "description": "A wooden door leads to the rear of the watermill.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2042,11 +2042,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a damp, dimly lit room.  Mildew clings to the walls and it\nappears as if you were the first person to enter the room in ages.  A barely\nvisible portal in the ground catches your eye.",
+      "description": "You stand in a damp, dimly lit room.  Mildew clings to the walls and it\nappears as if you were the first person to enter the room in ages.  A barely\nvisible portal in the ground catches your eye.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A watermill meets your gaze.",
+            "description": "A watermill meets your gaze.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2068,7 +2068,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A hidden portal reveals a passageway down.",
+            "description": "A hidden portal reveals a passageway down.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2122,12 +2122,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on top of Took Hill, named after the legendary Bandobras Took.\nYou feel honored to be standing on a hill named after your hero.  From this\nvantage point you can see all of shiredom.  You get the feeling that with\none stomp you could eliminate their great city.  You can see the outline of\nMidgaard to the far east.  Sounds of joyful celebration are heard from the\nfields west of here.  The Brandywine flows by lazily nearby.",
+      "description": "You stand on top of Took Hill, named after the legendary Bandobras Took.\nYou feel honored to be standing on a hill named after your hero.  From this\nvantage point you can see all of shiredom.  You get the feeling that with\none stomp you could eliminate their great city.  You can see the outline of\nMidgaard to the far east.  Sounds of joyful celebration are heard from the\nfields west of here.  The Brandywine flows by lazily nearby.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east runs Bywater Road.",
+            "description": "To the east runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2146,7 +2146,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field to the west.",
+            "description": "You see a grassy field to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2202,13 +2202,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a grassy field--nothing to get too excited about.  The field\nextends toward the south and the west.  To the east you see Took Hill.",
+      "description": "You stand in a grassy field--nothing to get too excited about.  The field\nextends toward the south and the west.  To the east you see Took Hill.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2265,11 +2265,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the center of a grassy field.  A great birthday party appears\nto be taking place.  Great tables of food are spread out and a young halfling\nbeauty offers you welcome.  You are enticed by her generosity and suggestive\nwinks.",
+      "description": "You stand in the center of a grassy field.  A great birthday party appears\nto be taking place.  Great tables of food are spread out and a young halfling\nbeauty offers you welcome.  You are enticed by her generosity and suggestive\nwinks.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2287,7 +2287,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small hill to the east blocks your view.",
+            "description": "A small hill to the east blocks your view.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2305,7 +2305,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2323,7 +2323,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2379,11 +2379,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a grassy field--nothing to get too excited about.  The field\nextends toward the north and the west.  To the east you see Took Hill.",
+      "description": "You stand in a grassy field--nothing to get too excited about.  The field\nextends toward the north and the west.  To the east you see Took Hill.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2442,12 +2442,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a grassy field--nothing to get too excited about.  The field\nextends every which way but west.",
+      "description": "You stand in a grassy field--nothing to get too excited about.  The field\nextends every which way but west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2505,11 +2505,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on a solidly built bridge.  As you look down you spy gaily\ncolored fish swimming with the current of Brandywine River.  The cool water\nlooks invitingly refreshing and you get a sudden urge to strip and bathe in\nthe river, but you hear the laughter of women nearby and so resist the urge.\nDelving Lane extends to the north while Bywater Road can be seen to the south.",
+      "description": "You stand on a solidly built bridge.  As you look down you spy gaily\ncolored fish swimming with the current of Brandywine River.  The cool water\nlooks invitingly refreshing and you get a sudden urge to strip and bathe in\nthe river, but you hear the laughter of women nearby and so resist the urge.\nDelving Lane extends to the north while Bywater Road can be seen to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2528,7 +2528,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south runs Bywater Road.",
+            "description": "To the south runs Bywater Road.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2585,11 +2585,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Delving Lane runs north and south in this small borough of the Shire.  To\nthe south stands Brandywine Bridge.  The Green Dragon, the undisputed leader\nin the art of innkeeping, offers rest and comfort to the east.  You hear the\nbray of horses from the west.",
+      "description": "Delving Lane runs north and south in this small borough of the Shire.  To \nthe south stands Brandywine Bridge.  The Green Dragon, the undisputed leader\nin the art of innkeeping, offers rest and comfort to the east.  You hear the\nbray of horses from the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2607,7 +2607,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Green Dragon offers food, drink, and above all hospitality for mere gold.",
+            "description": "The Green Dragon offers food, drink, and above all hospitality for mere gold.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2625,7 +2625,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Brandywine Bridge offers safe passage across the tumultuous river.",
+            "description": "Brandywine Bridge offers safe passage across the tumultuous river.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2682,11 +2682,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Delving Lane runs north and south in this small borough of the Shire.  A\nlarge, imposing building lies to the east.  You hear the bray of horses from\nthe west.",
+      "description": "Delving Lane runs north and south in this small borough of the Shire.  A \nlarge, imposing building lies to the east.  You hear the bray of horses from\nthe west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2704,7 +2704,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A large, imposing building lies to the east.  A sign reads 'Shiriff Post'.",
+            "description": "A large, imposing building lies to the east.  A sign reads 'Shiriff Post'.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2722,7 +2722,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2740,7 +2740,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2796,11 +2796,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Delving Lane runs north and south in this small borough of the Shire. There\nis a small house to the west, nothing to the east, and up ahead you see a round\ndoor which leads to a rather impressive abode.",
+      "description": "Delving Lane runs north and south in this small borough of the Shire. There\nis a small house to the west, nothing to the east, and up ahead you see a round\ndoor which leads to a rather impressive abode.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A large, magnificent house meets your steady gaze.  Above the round door a\nsign reads 'Bag End'.",
+            "description": "A large, magnificent house meets your steady gaze.  Above the round door a\nsign reads 'Bag End'.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2819,7 +2819,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2876,12 +2876,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in a comfortably well-equipped house, a palace by humble halfling\nstandards.  On the wall you see a banner which reads \"Home Sweet Home\".\nA solid oak door to the east leads to a pantry while you see a cozy bedroom\nto the west.",
+      "description": "You stand in a comfortably well-equipped house, a palace by humble halfling\nstandards.  On the wall you see a banner which reads \"Home Sweet Home\".\nA solid oak door to the east leads to a pantry while you see a cozy bedroom\nto the west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Through the keyhole you see what looks like a well stocked pantry.",
+            "description": "Through the keyhole you see what looks like a well stocked pantry.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2899,7 +2899,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2917,7 +2917,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a bedroom.  It looks like the beds have recently been slept in.",
+            "description": "You see a bedroom.  It looks like the beds have recently been slept in.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2973,12 +2973,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the private bedroom of Bag End.  There are two beds to the\nside, neither of which are made.  Portraits of halflings hang on the wall,\nand as you gaze upon them you come to the conclusion that the owner of\nBag End comes from a long line of distinguished halflings.  A cozy fire\nin the fireplace keeps the room warm and comfortable.",
+      "description": "You stand in the private bedroom of Bag End.  There are two beds to the\nside, neither of which are made.  Portraits of halflings hang on the wall,\nand as you gaze upon them you come to the conclusion that the owner of\nBag End comes from a long line of distinguished halflings.  A cozy fire\nin the fireplace keeps the room warm and comfortable.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Through the doorway you see the main room of Bag End.",
+            "description": "Through the doorway you see the main room of Bag End.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3036,14 +3036,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the pantry.  Shelves filled with food and drink surround\nyou on all sides.  You wonder why a halfling would need so much to eat.\nThe presence of something unseen chills you to your bones.  On the floor\nyou spy a trapdoor.",
+      "description": "You are inside the pantry.  Shelves filled with food and drink surround\nyou on all sides.  You wonder why a halfling would need so much to eat.\nThe presence of something unseen chills you to your bones.  On the floor\nyou spy a trapdoor.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Beyond the door you see the main room of Bag End.",
+            "description": "Beyond the door you see the main room of Bag End.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -3062,7 +3062,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "It's anyone's guess as to where the trapdoor leads.",
+            "description": "It's anyone's guess as to where the trapdoor leads.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3116,11 +3116,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand upon a grassy field.  A bull stands grazing not far away and\nout of the corner of your eye you can see him considering you.  The sound\nof animals fill the air from the north.  To the south you see a pig pen.",
+      "description": "You stand upon a grassy field.  A bull stands grazing not far away and\nout of the corner of your eye you can see him considering you.  The sound\nof animals fill the air from the north.  To the south you see a pig pen.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large barn.",
+            "description": "You see a large barn.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3138,7 +3138,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3156,7 +3156,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A rather large pig pen is to the south.",
+            "description": "A rather large pig pen is to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3213,11 +3213,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You feel your boots sinking into the mud.  Numerous pigs roam about,\noblivious to your company.  A grassy field is to the north while you see\na small path winding to the west.",
+      "description": "You feel your boots sinking into the mud.  Numerous pigs roam about,\noblivious to your company.  A grassy field is to the north while you see\na small path winding to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3237,7 +3237,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small path winds its way eastward.",
+            "description": "A small path winds its way eastward.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3293,11 +3293,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk on a stony path which leads to a small residence to the north.\nFrom the east you hear the noisy din of pigs.",
+      "description": "You walk on a stony path which leads to a small residence to the north.\nFrom the east you hear the noisy din of pigs.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the north you see a modest house.",
+            "description": "To the north you see a modest house.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3315,7 +3315,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A rather large pig pen is to the east.",
+            "description": "A rather large pig pen is to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3373,13 +3373,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a modest home.  You deduce that this is indeed the home\nof whomever owns the surrounding lands.  The air is somewhat musty and\nthe smell reminds you of a stable.  As you look around disdainfully, you\nthink to yourself that this is more of a shack than a proper residence and\nyou long for the urban riches of the Shire proper.",
+      "description": "You stand inside a modest home.  You deduce that this is indeed the home\nof whomever owns the surrounding lands.  The air is somewhat musty and \nthe smell reminds you of a stable.  As you look around disdainfully, you\nthink to yourself that this is more of a shack than a proper residence and\nyou long for the urban riches of the Shire proper.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small path winding its way southward.",
+            "description": "You see a small path winding its way southward.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3436,11 +3436,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Animals of every sort fill the small barn.  You feel the hot breath of\nhorses and cows on your neck and you feel the sudden need for fresh air.\nOther than that, you feel cozy and protected and don't mind staying for a\nbit longer.  All the warmth and good vibes remind you of the days when your\nmother would hold you in her arms and sing you to sleep.  You find yourself\nwanting to cradle all the animals.",
+      "description": "Animals of every sort fill the small barn.  You feel the hot breath of\nhorses and cows on your neck and you feel the sudden need for fresh air.\nOther than that, you feel cozy and protected and don't mind staying for a\nbit longer.  All the warmth and good vibes remind you of the days when your\nmother would hold you in her arms and sing you to sleep.  You find yourself\nwanting to cradle all the animals.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a chicken coop to the north.",
+            "description": "You see a chicken coop to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3459,7 +3459,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a grassy field.",
+            "description": "You see a grassy field.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3516,13 +3516,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a rather crowded chicken coop.  The cackle of hens fill\nthe air.  The only exit is to the south.",
+      "description": "You stand inside a rather crowded chicken coop.  The cackle of hens fill\nthe air.  The only exit is to the south.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a large barn.",
+            "description": "You see a large barn.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3579,14 +3579,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Welcome to the Green Dragon, the undisputed leader in the art of\ninnkeeping.  A rather charming and friendly hostess stands to the side,\nready to offer you food and drink.  While most of the patrons are halfling\nlocals, you spy an occasional human or two.  As you listen more closely\nto the conversations that fill the inn, you hear the tales of great and\nseasoned adventurers as well as the usual gossip.  You feel as if you've\nfound your second home in the Green Dragon.  You see a stairway leading\nupwards.",
+      "description": "Welcome to the Green Dragon, the undisputed leader in the art of\ninnkeeping.  A rather charming and friendly hostess stands to the side,\nready to offer you food and drink.  While most of the patrons are halfling\nlocals, you spy an occasional human or two.  As you listen more closely\nto the conversations that fill the inn, you hear the tales of great and\nseasoned adventurers as well as the usual gossip.  You feel as if you've\nfound your second home in the Green Dragon.  You see a stairway leading\nupwards.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3604,7 +3604,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the reception.",
+            "description": "You see the reception.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3659,14 +3659,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Shiriff Post which acts as the nucleus for the three shiriffs\nof Delving Lane.  As you examine the shiriffs on duty, you come to realize\nthat the halflings of the Shire are not to be reckoned with.  You cower with\nawe.  The only exit is to the west.",
+      "description": "You are in the Shiriff Post which acts as the nucleus for the three shiriffs\nof Delving Lane.  As you examine the shiriffs on duty, you come to realize\nthat the halflings of the Shire are not to be reckoned with.  You cower with\nawe.  The only exit is to the west.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see Delving Lane.",
+            "description": "You see Delving Lane.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3722,12 +3722,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  You see light from a small\nhole in the ceiling while to the east you see nothing but darkness.",
+      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  You see light from a small\nhole in the ceiling while to the east you see nothing but darkness.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3747,7 +3747,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a portal which leads to a small room.",
+            "description": "You see a portal which leads to a small room.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3802,12 +3802,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  The tunnel continues east and\nwest.  All you can see is darkness.",
+      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  The tunnel continues east and\nwest.  All you can see is darkness.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3826,7 +3826,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3882,12 +3882,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  The tunnel continues east and\nwest.  All you can see is darkness.",
+      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  The tunnel continues east and\nwest.  All you can see is darkness.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3906,7 +3906,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3962,11 +3962,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at an intersection.  The tunnel continues east and west while\nto the north you can barely make out a smaller trail.",
+      "description": "You stand at an intersection.  The tunnel continues east and west while\nto the north you can barely make out a smaller trail.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3984,7 +3984,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4003,7 +4003,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4059,14 +4059,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the end of a dark tunnel.  The underground tunnel continues\nto the west.  From a trapdoor in the ceiling you can hear the din of\nadventurers.",
+      "description": "You stand at the end of a dark tunnel.  The underground tunnel continues\nto the west.  From a trapdoor in the ceiling you can hear the din of\nadventurers.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4084,7 +4084,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You hear the din of adventurers.",
+            "description": "You hear the din of adventurers.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4139,11 +4139,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  The tunnel continues north and\nsouth.  To the west you see a Shirriff Post while to the east lies a small\nhome.  All you can see is darkness.",
+      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  The tunnel continues north and\nsouth.  To the west you see a Shirriff Post while to the east lies a small\nhome.  All you can see is darkness.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4161,7 +4161,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a halfling hole.",
+            "description": "You see a halfling hole.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4179,7 +4179,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4197,7 +4197,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Above a great oak door you see a sign which reads 'Shirriff Post'.",
+            "description": "Above a great oak door you see a sign which reads 'Shirriff Post'.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4253,11 +4253,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a small underground tunnel.  The ceiling is so low that\nyou must crouch to avoid hitting your head.  The tunnel continues north and\nsouth.  To the west lies a small home.  All you can see is darkness.",
+      "description": "You stand inside a small underground tunnel.  The ceiling is so low that \nyou must crouch to avoid hitting your head.  The tunnel continues north and\nsouth.  To the west lies a small home.  All you can see is darkness.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4276,7 +4276,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4294,7 +4294,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a halfling hole.",
+            "description": "You see a halfling hole.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4350,12 +4350,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the shiriff Post which acts as the nucleus for the three shiriffs\nof the Lower Shire.  As you examine the shiriffs on duty, you come to realize\nthat the halflings of the Shire are not to be reckoned with.  You cower with\nawe.  The only exit is to the east.",
+      "description": "You are in the shiriff Post which acts as the nucleus for the three shiriffs \nof the Lower Shire.  As you examine the shiriffs on duty, you come to realize\nthat the halflings of the Shire are not to be reckoned with.  You cower with\nawe.  The only exit is to the east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4413,14 +4413,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a rather crudely built halfling hole.  The many passageways\nand winding paths remind you of a rodent's lair.  The air is musty and damp\nand you feel the need for fresh air.",
+      "description": "You stand inside a rather crudely built halfling hole.  The many passageways\nand winding paths remind you of a rodent's lair.  The air is musty and damp\nand you feel the need for fresh air.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4476,12 +4476,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside a rather crudely built halfling hole.  The many passageways\nand winding paths remind you of a rodent's lair.  The air is musty and damp\nand you feel the need for fresh air.",
+      "description": "You stand inside a rather crudely built halfling hole.  The many passageways\nand winding paths remind you of a rodent's lair.  The air is musty and damp\nand you feel the need for fresh air.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4539,13 +4539,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at one end of a dark tunnel.  The tunnel continues to the south\nwhile on the ceiling you can make out a trapdoor.",
+      "description": "You are at one end of a dark tunnel.  The tunnel continues to the south\nwhile on the ceiling you can make out a trapdoor.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark tunnel.",
+            "description": "You see a dark tunnel.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4564,7 +4564,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A trapdoor on the ceiling reveals a passageway.",
+            "description": "A trapdoor on the ceiling reveals a passageway.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -4619,7 +4619,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the Inn of the Green dragon.  Large paintings of\nhalflings at work, and halflings at play adorn the walls.  Comfortable\nbenches and seats line the walls.  A stairway leads down.",
+      "description": "You are standing in the Inn of the Green dragon.  Large paintings of \nhalflings at work, and halflings at play adorn the walls.  Comfortable \nbenches and seats line the walls.  A stairway leads down.\n",
       "exit": [
         null,
         null,

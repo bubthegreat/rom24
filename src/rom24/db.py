@@ -29,9 +29,11 @@ def boot_db():
     init_instance()
     read.read_tables()
     area_loader_json.load_areas_json()
-    # fix_exits()
-    area_update()
+    # Stock boot_db 375-383: fix_exits, then reset every area once, then
+    # the notes, bans and songs.
+    fix_exits()
     object_creator.setup_exits()
+    area_update()
     notes.load_notes()
     ban.load_bans()
     music.load_songs()
@@ -96,19 +98,42 @@ def init_instance():
 
 
 def fix_exits():
-    for k, r in instance.room_templates.items():
-        for e in r.template_exit[:]:
-            if e and type(e.template_to_room) == int:
-                if e.template_to_room not in instance.room_templates:
-                    logger.error(
-                        "Fix_exits: Failed to find to_room for %d: %d",
-                        r.template_vnum,
-                        e.template_to_room,
-                    )
-                    e.template_to_room = None
-                    r.template_exit.remove(e)
-                else:
-                    e.template_to_room = instance.room_templates[e.template_to_room]
+    """Stock db.c fix_exits (1100-1167). The exit's to_room is set later,
+    by object_creator.setup_exits (an exit to a vnum that is not a room
+    leads nowhere). Here: a room with no exit to a real room gets
+    ROOM_NO_MOB, and an exit whose far room does not lead back is a bug()
+    line, except from Valhalla (1200-1299)."""
+
+    def leads_to(pexit):
+        vnum = pexit.to_room_vnum if pexit else None
+        if vnum is None or vnum <= 0 or vnum not in instance.room_templates:
+            return None
+        return vnum
+
+    for vnum, template in instance.room_templates.items():
+        if not any(leads_to(pexit) for pexit in template.exit):
+            template.room_flags |= merc.ROOM_NO_MOB
+            for room_id in instance.instances_by_room.get(vnum, ()):
+                instance.rooms[room_id].room_flags |= merc.ROOM_NO_MOB
+
+    for vnum, template in instance.room_templates.items():
+        for door, pexit in enumerate(template.exit):
+            to_vnum = leads_to(pexit)
+            if to_vnum is None:
+                continue
+            pexit_rev = instance.room_templates[to_vnum].exit[merc.rev_dir[door]]
+            if pexit_rev is None or leads_to(pexit_rev) == vnum:
+                continue
+            if 1200 <= vnum <= 1299:
+                continue
+            logger.warning(
+                "Fix_exits: %d:%d -> %d:%d -> %d.",
+                vnum,
+                door,
+                to_vnum,
+                merc.rev_dir[door],
+                leads_to(pexit_rev) or 0,
+            )
 
 
 # * Repopulate areas periodically.

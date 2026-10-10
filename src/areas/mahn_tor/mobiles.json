@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -1000,
       "area": "Mahn-Tor",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The ethereal knight is clad in shadowy black armor. It appears as though he\nwas involved in the carnage that occurred here. His soul is trapped here, as\nhe waits for release.",
+      "description": "The ethereal knight is clad in shadowy black armor. It appears as though he\nwas involved in the carnage that occurred here. His soul is trapped here, as\nhe waits for release.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "A dark ethereal knight hovers over the bloody clearing.",
+      "long_descr": "A dark ethereal knight hovers over the bloody clearing.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 250,
       "area": "Mahn-Tor",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The old tree looks as though the wind has battered and torn at it for years.\nVery few leaves remain. Its limbs are crooked and gnarled. It moans as the\nwind pushes it back and forth.",
+      "description": "The old tree looks as though the wind has battered and torn at it for years.\nVery few leaves remain. Its limbs are crooked and gnarled. It moans as the \nwind pushes it back and forth.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A huge, gnarled tree stands here, battered by age and nature.",
+      "long_descr": "A huge, gnarled tree stands here, battered by age and nature.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -412,7 +412,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Old Treant",
       "silver": 0,
       "size": 2,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 0,
       "area": "Mahn-Tor",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The cave dweller looks like a mixture of several disgusting monsters. It has\na bird's beak, huge white eyes, a furry body, and long clawed hands and feet.\nIt sees you and snarls.",
+      "description": "The cave dweller looks like a mixture of several disgusting monsters. It has\na bird's beak, huge white eyes, a furry body, and long clawed hands and feet.\nIt sees you and snarls.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A slimy, gross creature is here munching on a corpse.",
+      "long_descr": "A slimy, gross creature is here munching on a corpse.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Cave Dweller",
       "silver": 0,
       "size": 2,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -250,
       "area": "Mahn-Tor",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "A grey toad. Its about the size of a cow. Small horns grow all over its body.",
+      "description": "A grey toad. Its about the size of a cow. Small horns grow all over its body.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "A rather large rock toad sits here, croaking loudly.",
+      "long_descr": "A rather large rock toad sits here, croaking loudly.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Rock Toad",
       "silver": 0,
       "size": 2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 1000,
       "area": "Mahn-Tor",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The weeping willow has long thins branches. These branches seem to droop in\nanguish and dismay. You hear a faint sound of crying.",
+      "description": "The weeping willow has long thins branches. These branches seem to droop in\nanguish and dismay. You hear a faint sound of crying.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "A large willow tree stands here, weeping.",
+      "long_descr": "A large willow tree stands here, weeping.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 0,
       "area": "Mahn-Tor",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It looks like a thin wisp of mist that has gained substance and size.",
+      "description": "It looks like a thin wisp of mist that has gained substance and size.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A mistling emerges from the mist surrounding you.",
+      "long_descr": "A mistling emerges from the mist surrounding you.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Mistling",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -1000,
       "area": "Mahn-Tor",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The swamp wraith is made of mist and is in the image of a great warrior. He\nappears to emerge from the mist. You feel the cold radiating from his form as\nhe nears you.",
+      "description": "The swamp wraith is made of mist and is in the image of a great warrior. He\nappears to emerge from the mist. You feel the cold radiating from his form as\nhe nears you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A swamp wraith emerges from the mist here.",
+      "long_descr": "A swamp wraith emerges from the mist here.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": -200,
       "area": "Mahn-Tor",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a pitifully overworked ogre. It is dressed in rags and shuffles along\nwith its head hung low. It sees you and cringes in mortal terror.",
+      "description": "You see a pitifully overworked ogre. It is dressed in rags and shuffles along\nwith its head hung low. It sees you and cringes in mortal terror.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "The ogre villager is here, going about its chores.",
+      "long_descr": "The ogre villager is here, going about its chores.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Ogre Villager",
       "silver": 0,
       "size": 2,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65765,
+          "bits": 229,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": -350,
       "area": "Mahn-Tor",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The ogre warrior is dressed in thick fur armor. He looks quite large and\nformidable.",
+      "description": "The ogre warrior is dressed in thick fur armor. He looks quite large and\nformidable.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "The ogre warrior stands here, growling fiercely.",
+      "long_descr": "The ogre warrior stands here, growling fiercely.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": -500,
       "area": "Mahn-Tor",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The ogre guard stands here manning his post. It appears as though he would\nfight to the death before abandoning his post.",
+      "description": "The ogre guard stands here manning his post. It appears as though he would\nfight to the death before abandoning his post.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 19,
-      "long_descr": "The ogre guard is here manning his post faithfully.",
+      "long_descr": "The ogre guard is here manning his post faithfully.\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -2670,10 +2670,10 @@
       "alignment": -750,
       "area": "Mahn-Tor",
       "armor": [
-        -4,
-        -4,
-        -4,
-        6
+        -40,
+        -40,
+        -40,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The ogre shaman is draped in thick fur cloaks and pelts. He has all types of\ncharms and holy symbols draped about him. He looks at you and snarls.",
+      "description": "The ogre shaman is draped in thick fur cloaks and pelts. He has all types of\ncharms and holy symbols draped about him. He looks at you and snarls.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "The ogre shaman is here chanting arcane words and waving his arms.",
+      "long_descr": "The ogre shaman is here chanting arcane words and waving his arms.\n",
       "mana": 100,
       "mana_dice": [
         20,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65767,
+          "bits": 231,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -1000,
       "area": "Mahn-Tor",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is the biggest ogre you have ever seen. He is heavily equipped and looks\nquite formidable. He towers high above you and growls menacingly.",
+      "description": "This is the biggest ogre you have ever seen. He is heavily equipped and looks\nquite formidable. He towers high above you and growls menacingly.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "The ogre chieftain is here, observing his subjects.",
+      "long_descr": "The ogre chieftain is here, observing his subjects.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65767,
+          "bits": 231,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": 0,
       "area": "Mahn-Tor",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The plains barbarian is clad in heavy furs. He seems used to the chilling cold\nand icy wastes.",
+      "description": "The plains barbarian is clad in heavy furs. He seems used to the chilling cold\nand icy wastes.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A plains barbarian is here, clad in heavy furs.",
+      "long_descr": "A plains barbarian is here, clad in heavy furs.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65767,
+          "bits": 231,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -350,
       "area": "Mahn-Tor",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The white yeti looks like a huge white snow ape. Its long arms end in long\ncurved talons and its mouth is full of sharp teeth.",
+      "description": "The white yeti looks like a huge white snow ape. Its long arms end in long\ncurved talons and its mouth is full of sharp teeth.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 16,
-      "long_descr": "The white yeti crouches here snarling.",
+      "long_descr": "The white yeti crouches here snarling.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the White Yeti",
       "silver": 0,
       "size": 2,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 0,
       "area": "Mahn-Tor",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The huge worm is almost 50 feet long. Its huge gaping mouth spews ice and snow\nas it charges directly at you.",
+      "description": "The huge worm is almost 50 feet long. Its huge gaping mouth spews ice and snow\nas it charges directly at you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A huge ice worm burrows through the ice and snow here. It rears up and\nattacks!",
+      "long_descr": "A huge ice worm burrows through the ice and snow here. It rears up and\nattacks!\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -3844,7 +3844,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Ice Worm",
       "silver": 0,
       "size": 2,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65735,
+          "bits": 199,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": 100,
       "area": "Mahn-Tor",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a rather ragged and cold minotaur. It appears to be looking for a warm\nplace to seek refuge from the cold.",
+      "description": "You see a rather ragged and cold minotaur. It appears to be looking for a warm\nplace to seek refuge from the cold.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A minotaur citizen is here, hurrying through the icy streets.",
+      "long_descr": "A minotaur citizen is here, hurrying through the icy streets.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -4108,7 +4108,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Minotaur Citizen",
       "silver": 0,
       "size": 2,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": -330,
       "area": "Mahn-Tor",
       "armor": [
-        -5,
-        -5,
-        -5,
-        7
+        -50,
+        -50,
+        -50,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The minotaur is clad in heavy furs. Beneath these furs, you see the gleam of\nhis armor.",
+      "description": "The minotaur is clad in heavy furs. Beneath these furs, you see the gleam of\nhis armor.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "A minotaur guard catches you trespassing and attacks!",
+      "long_descr": "A minotaur guard catches you trespassing and attacks!\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": -330,
       "area": "Mahn-Tor",
       "armor": [
-        -5,
-        -5,
-        -5,
-        7
+        -50,
+        -50,
+        -50,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see a huge minotaur that is dressed in thick furs and armor. He has black\nfur and red eyes. He looks quite capable of protecting the city.",
+      "description": "You see a huge minotaur that is dressed in thick furs and armor. He has black\nfur and red eyes. He looks quite capable of protecting the city.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 21,
-      "long_descr": "A minotaur warrior is here looking for intruders.",
+      "long_descr": "A minotaur warrior is here looking for intruders.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65607,
+          "bits": 71,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": -330,
       "area": "Mahn-Tor",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The minotaur stands rigidly before the gates of the keep. It looks quite\nmiserable standing in the driven snow and ice.",
+      "description": "The minotaur stands rigidly before the gates of the keep. It looks quite\nmiserable standing in the driven snow and ice.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "A minotaur is here guarding the Keep of Mahn-Tor.",
+      "long_descr": "A minotaur is here guarding the Keep of Mahn-Tor.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -4900,7 +4900,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Minotaur Gatekeeper",
       "silver": 0,
       "size": 2,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": -330,
       "area": "Mahn-Tor",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The high guard is dressed in blue plate armour. He looks quite dangerous and\nskilled.",
+      "description": "The high guard is dressed in blue plate armour. He looks quite dangerous and\nskilled.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "The minotaur high guard is here guarding the Keep.",
+      "long_descr": "The minotaur high guard is here guarding the Keep.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": -330,
       "area": "Mahn-Tor",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The royal guard is quite huge. He is dressed in heavy red armor and wields a\nhuge glaive. He looks quite capable of protecting the keep.",
+      "description": "The royal guard is quite huge. He is dressed in heavy red armor and wields a\nhuge glaive. He looks quite capable of protecting the keep.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "The royal minotaur guard considers you an intruder and attacks!",
+      "long_descr": "The royal minotaur guard considers you an intruder and attacks!\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,10 +5574,10 @@
       "alignment": -250,
       "area": "Mahn-Tor",
       "armor": [
-        -8,
-        -8,
-        -8,
-        6
+        -80,
+        -80,
+        -80,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This minotaur wields a huge morningstar and is clad in heavy crimson plate and\nfurs.",
+      "description": "This minotaur wields a huge morningstar and is clad in heavy crimson plate and\nfurs.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 28,
-      "long_descr": "The elite minotaur guard sees you and attacks!",
+      "long_descr": "The elite minotaur guard sees you and attacks!\n",
       "mana": 100,
       "mana_dice": [
         14,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65735,
+          "bits": 199,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,10 +5838,10 @@
       "alignment": 1000,
       "area": "Mahn-Tor",
       "armor": [
-        8,
-        8,
-        8,
-        10
+        80,
+        80,
+        80,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "She looks quite attractive. Her low cut gown reveals why she was chosen to be\nin the harem.",
+      "description": "She looks quite attractive. Her low cut gown reveals why she was chosen to be\nin the harem.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 2,
-      "long_descr": "A harem girl cowers here in fear.",
+      "long_descr": "A harem girl cowers here in fear.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65735,
+          "bits": 199,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6102,10 +6102,10 @@
       "alignment": 250,
       "area": "Mahn-Tor",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks quite regal and refined to be a minotaur.",
+      "description": "He looks quite regal and refined to be a minotaur.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A minotaur butler stands here rigidly, awaiting orders.",
+      "long_descr": "A minotaur butler stands here rigidly, awaiting orders.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -6349,7 +6349,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196679,
+          "bits": 131143,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6366,10 +6366,10 @@
       "alignment": -300,
       "area": "Mahn-Tor",
       "armor": [
-        -8,
-        -8,
-        -8,
-        1
+        -80,
+        -80,
+        -80,
+        10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6395,7 +6395,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The ring-keeper is a huge minotaur. You notice a huge ring of multicolored\nkeys hanging from his belt. He wears huge, spiked brass knuckles.",
+      "description": "The ring-keeper is a huge minotaur. You notice a huge ring of multicolored\nkeys hanging from his belt. He wears huge, spiked brass knuckles.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 29,
-      "long_descr": "The minotaur ring-keeper stands guarding his post.",
+      "long_descr": "The minotaur ring-keeper stands guarding his post.\n",
       "mana": 100,
       "mana_dice": [
         29,
@@ -6613,7 +6613,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6630,10 +6630,10 @@
       "alignment": -300,
       "area": "Mahn-Tor",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6659,7 +6659,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Gorak is HUGE. His bulging muscles are confined beneath heavy armor. He is the\nmaster of the warrior guild of Mahn-Tor.",
+      "description": "Gorak is HUGE. His bulging muscles are confined beneath heavy armor. He is the\nmaster of the warrior guild of Mahn-Tor.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Gorak, the Minotaur Master Warrior, is here practicing his skills.",
+      "long_descr": "Gorak, the Minotaur Master Warrior, is here practicing his skills.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -6877,7 +6877,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6894,10 +6894,10 @@
       "alignment": -1000,
       "area": "Mahn-Tor",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6923,7 +6923,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Darkoth is a living incarnation of evil. He radiates a dark aura, and a cold\nchill runs down your spine. He is the master of the Mahn-Tor anti-paladins.",
+      "description": "Darkoth is a living incarnation of evil. He radiates a dark aura, and a cold\nchill runs down your spine. He is the master of the Mahn-Tor anti-paladins.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6958,7 +6958,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Darkoth, the minotaur anti-paladin, stands here grinning wickedly.",
+      "long_descr": "Darkoth, the minotaur anti-paladin, stands here grinning wickedly.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -7141,7 +7141,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7158,10 +7158,10 @@
       "alignment": 1000,
       "area": "Mahn-Tor",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7187,7 +7187,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Tyrgoth is the minotaur incarnation of good. You feel safe and at ease in his\npresence. He is the leader of the Mahn-Tor paladins.",
+      "description": "Tyrgoth is the minotaur incarnation of good. You feel safe and at ease in his\npresence. He is the leader of the Mahn-Tor paladins.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7222,7 +7222,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Tyrgoth, the minotaur paladin, is here worshipping silently.",
+      "long_descr": "Tyrgoth, the minotaur paladin, is here worshipping silently.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -7405,7 +7405,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196643,
+          "bits": 131107,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7422,10 +7422,10 @@
       "alignment": 300,
       "area": "Mahn-Tor",
       "armor": [
-        -9,
-        -9,
-        -9,
-        1
+        -90,
+        -90,
+        -90,
+        10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7451,7 +7451,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Amyrok is a small minotaur. He is clad in loose robes and emits an aura of\npower. He appears quite dangerous, despite his size. He is the leader of the\nmages of Mahn-Tor.",
+      "description": "Amyrok is a small minotaur. He is clad in loose robes and emits an aura of\npower. He appears quite dangerous, despite his size. He is the leader of the\nmages of Mahn-Tor.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7486,7 +7486,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Amyrok, the minotaur archmage, is here chanting arcane spells.",
+      "long_descr": "Amyrok, the minotaur archmage, is here chanting arcane spells.\n",
       "mana": 100,
       "mana_dice": [
         30,
@@ -7686,10 +7686,10 @@
       "alignment": 1000,
       "area": "Mahn-Tor",
       "armor": [
-        -9,
-        -9,
-        -9,
-        4
+        -90,
+        -90,
+        -90,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7715,7 +7715,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Sumaron is clad in white glowing robes. He is goodness incarnate. He is the\nmaster of all the clerics of Mahn-Tor.",
+      "description": "Sumaron is clad in white glowing robes. He is goodness incarnate. He is the\nmaster of all the clerics of Mahn-Tor.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7750,7 +7750,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Sumaron, master cleric of Mahn-Tor, is here looking holy.",
+      "long_descr": "Sumaron, master cleric of Mahn-Tor, is here looking holy.\n",
       "mana": 100,
       "mana_dice": [
         30,
@@ -7950,10 +7950,10 @@
       "alignment": 500,
       "area": "Mahn-Tor",
       "armor": [
-        -9,
-        -9,
-        -9,
-        4
+        -90,
+        -90,
+        -90,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7979,7 +7979,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Nasturn is quite a natural looking minotaur. He is dressed in leather and\nwears no metal of any type. He looks at you and smiles.",
+      "description": "Nasturn is quite a natural looking minotaur. He is dressed in leather and\nwears no metal of any type. He looks at you and smiles.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8014,7 +8014,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Nasturn, the minotaur druid, is here studying the arts of nature.",
+      "long_descr": "Nasturn, the minotaur druid, is here studying the arts of nature.\n",
       "mana": 100,
       "mana_dice": [
         30,
@@ -8197,7 +8197,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8214,10 +8214,10 @@
       "alignment": 500,
       "area": "Mahn-Tor",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8243,7 +8243,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Belrak is clad in green and brown leather. He looks quite agile and thin, when\ncompared to the normal minotaur. He looks at you with a slight smirk.",
+      "description": "Belrak is clad in green and brown leather. He looks quite agile and thin, when\ncompared to the normal minotaur. He looks at you with a slight smirk.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8278,7 +8278,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Belrak, the minotaur ranger, looks unhappy about having visitors.",
+      "long_descr": "Belrak, the minotaur ranger, looks unhappy about having visitors.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -8461,7 +8461,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8478,10 +8478,10 @@
       "alignment": -500,
       "area": "Mahn-Tor",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8507,7 +8507,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Dorgar is clad all in black. He is tall and slender, unlike most minotaurs. He\nappears to be quite a skilled thief.",
+      "description": "Dorgar is clad all in black. He is tall and slender, unlike most minotaurs. He\nappears to be quite a skilled thief.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8542,7 +8542,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "Dorgar, the minotaur thief, is here hiding in the shadows.",
+      "long_descr": "Dorgar, the minotaur thief, is here hiding in the shadows.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -8725,7 +8725,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196615,
+          "bits": 131079,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8742,9 +8742,9 @@
       "alignment": -500,
       "area": "Mahn-Tor",
       "armor": [
-        -10,
-        -10,
-        -10,
+        -100,
+        -100,
+        -100,
         0
       ],
       "available_light": 0,
@@ -8771,7 +8771,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Mahn-Tor towers above you. He is simply huge. Mahn-Tor is clad in the best of\narmor and robes. He wields the largest axe you have ever seen. You can see why\nMahn-Tor is the leader of the minotaurs. He is awe-inspiring.",
+      "description": "Mahn-Tor towers above you. He is simply huge. Mahn-Tor is clad in the best of\narmor and robes. He wields the largest axe you have ever seen. You can see why\nMahn-Tor is the leader of the minotaurs. He is awe-inspiring.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8806,7 +8806,7 @@
       "killed": 0,
       "leader": null,
       "level": 33,
-      "long_descr": "Mahn-Tor, the minotaur grand master, is here looking down at you.",
+      "long_descr": "Mahn-Tor, the minotaur grand master, is here looking down at you.\n",
       "mana": 100,
       "mana_dice": [
         33,

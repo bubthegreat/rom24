@@ -11,7 +11,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 4,
             "modifier": 1,
             "type": -1,
@@ -85,7 +85,7 @@
       "value": [
         0,
         0,
-        0,
+        -1,
         0,
         0
       ],
@@ -108,7 +108,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 17,
             "location": 2,
             "modifier": 2,
             "type": -1,
@@ -216,7 +216,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Welcome to the Shire.  As you enter the Shire from Haon-Dor you come under\nthe jurisdiction of the Thain, the peacekeeper of the Shire.  Consequently,\nby entering these lands you agree to obey our laws.  If you break these laws,\nyou will be severely punished.  We do not like riff raff in our peaceful\ntown.\n\n\t\t\t\t\tThe Thain\n\t\t\t\t\tPeacekeeper of the Shire",
+            "description": "Welcome to the Shire.  As you enter the Shire from Haon-Dor you come under\nthe jurisdiction of the Thain, the peacekeeper of the Shire.  Consequently,\nby entering these lands you agree to obey our laws.  If you break these laws,\nyou will be severely punished.  We do not like riff raff in our peaceful\ntown.\n\n\t\t\t\t\tThe Thain\n\t\t\t\t\tPeacekeeper of the Shire\n\n",
             "keyword": "sign"
           }
         }
@@ -375,7 +375,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 15,
             "location": 20,
             "modifier": -1,
             "type": -1,
@@ -481,6 +481,18 @@
             "valid": true,
             "where": 1
           }
+        },
+        {
+          "__class__/rom24.handler_game.AFFECT_DATA": {
+            "bitvector": 2,
+            "duration": -1,
+            "level": 20,
+            "location": 0,
+            "modifier": 0,
+            "type": -1,
+            "valid": true,
+            "where": 0
+          }
         }
       ],
       "area": "Shire",
@@ -572,7 +584,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 16,
             "location": 18,
             "modifier": 2,
             "type": -1,
@@ -672,7 +684,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 17,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -773,7 +785,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 17,
             "location": 4,
             "modifier": 2,
             "type": -1,
@@ -1197,7 +1209,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 21,
             "location": 18,
             "modifier": 4,
             "type": -1,
@@ -1378,7 +1390,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 3,
             "location": 18,
             "modifier": 4,
             "type": -1,
@@ -1476,8 +1488,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 6,
+            "location": 18,
             "modifier": 1,
             "type": -1,
             "valid": true,
@@ -1488,8 +1500,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 6,
+            "location": 19,
             "modifier": 1,
             "type": -1,
             "valid": true,

@@ -8,14 +8,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a dimly-lit room.  The atmosphere makes you feel uncomfortable.\nIn front of you stands a mysterious gypsy.  She whispers 'Your fate and\ndestiny lie beyond this world.'  You are still wondering what she means when\nyou suddenly notice the crystal ball ... it glows fiercely and displays the\nUniverse!",
+      "description": "You are inside a dimly-lit room.  The atmosphere makes you feel uncomfortable.\nIn front of you stands a mysterious gypsy.  She whispers 'Your fate and\ndestiny lie beyond this world.'  You are still wondering what she means when\nyou suddenly notice the crystal ball ... it glows fiercely and displays the\nUniverse!\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,7 +88,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have touched the crystal ball and find that you have gone inside it:\na world of stars and wonders!  As you look back you figure out there is no\nchoice but to go forward.",
+      "description": "You have touched the crystal ball and find that you have gone inside it:\na world of stars and wonders!  As you look back you figure out there is no\nchoice but to go forward.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -151,7 +151,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are now inside the galaxy, around you you see stars and nebulae smiling\nat your presence, and comets and meteors wandering around you.  You realize\nthat this world may not be the true galaxy after all, but just another\nfantasy zone.  Exits lie virtually in all directions.",
+      "description": "You are now inside the galaxy, around you you see stars and nebulae smiling\nat your presence, and comets and meteors wandering around you.  You realize\nthat this world may not be the true galaxy after all, but just another\nfantasy zone.  Exits lie virtually in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -265,7 +265,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a well-paved path which seems that it was made deliberately for\nvisitors like you.  The walkway continues north and a small exit lies west.",
+      "description": "You are on a well-paved path which seems that it was made deliberately for\nvisitors like you.  The walkway continues north and a small exit lies west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -362,7 +362,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You notice the walkway has come to an abrupt end and you wonder why. You see\nthat there is still a small path which leads north and one to the west.\nTo the east lies a bridge.",
+      "description": "You notice the walkway has come to an abrupt end and you wonder why. You see\nthat there is still a small path which leads north and one to the west.\nTo the east lies a bridge.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -476,7 +476,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This place looks deserted, covered with space debris.  Not a sign of life\nis around.",
+      "description": "This place looks deserted, covered with space debris.  Not a sign of life\nis around.\n",
       "exit": [
         null,
         null,
@@ -556,7 +556,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This bridge has been made by the stars to honour their ancestors.  The\nbridge itself shines brightly and makes you feel that you are walking on\na path of light.  An entrance to an ancient building lies north and to\nthe east lies the Milky Way.",
+      "description": "This bridge has been made by the stars to honour their ancestors.  The\nbridge itself shines brightly and makes you feel that you are walking on\na path of light.  An entrance to an ancient building lies north and to\nthe east lies the Milky Way.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -653,7 +653,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This bridge, like the other, was made as a memorial.  The nebulae had to\nmake one just to show that they are as capable as the stars.  North lies\na throne room.",
+      "description": "This bridge, like the other, was made as a memorial.  The nebulae had to\nmake one just to show that they are as capable as the stars.  North lies\na throne room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -750,7 +750,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You can only faintly make out that it is a throne room as it is too\ndark in here.  In the middle is an empty throne.  You wonder where\nthe King has gone, maybe he is hiding from you?",
+      "description": "You can only faintly make out that it is a throne room as it is too\ndark in here.  In the middle is an empty throne.  You wonder where\nthe King has gone, maybe he is hiding from you?\n",
       "exit": [
         null,
         null,
@@ -813,7 +813,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It is here that the famous old Milky Way starts flowing.  You are surrounded\nby streams of mist the moment you tread on it.  You can't see well in\nhere ... luckily you haven't fallen yet!",
+      "description": "It is here that the famous old Milky Way starts flowing.  You are surrounded\nby streams of mist the moment you tread on it.  You can't see well in\nhere ... luckily you haven't fallen yet!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -893,7 +893,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are still travelling inside this path of mist.  You notice a small\nopening to the east.",
+      "description": "You are still travelling inside this path of mist.  You notice a small\nopening to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -990,7 +990,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Just as you started enjoying this journey inside the mist, you have come to\nthe end of it.  West leads to a bridge and east leads to somewhere else.",
+      "description": "Just as you started enjoying this journey inside the mist, you have come to\nthe end of it.  West leads to a bridge and east leads to somewhere else.\n",
       "exit": [
         null,
         {
@@ -1087,7 +1087,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside a small clearing.  You can see that there are signs of a\nliving creature nearby.",
+      "description": "You are inside a small clearing.  You can see that there are signs of a\nliving creature nearby.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1167,7 +1167,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the very edge of the galaxy.  Nothing is here except that there\nis a path which leads down.",
+      "description": "You are on the very edge of the galaxy.  Nothing is here except that there\nis a path which leads down.\n",
       "exit": [
         null,
         null,
@@ -1264,7 +1264,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are very near to a gigantic red star.  While you are still fascinated\nby its beauty, the star keeps on growing ... suddenly you realize that you'd\nbetter leave.",
+      "description": "You are very near to a gigantic red star.  While you are still fascinated\nby its beauty, the star keeps on growing ... suddenly you realize that you'd\nbetter leave.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1378,7 +1378,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Indeed it is too bright to tell.  Because what you are witnessing is the\nrare event of a Supernova, how a star explodes itself into galactic dust.\nYou may find yourself lucky to witness this rare event but even luckier,\nyou have finally got out of this galaxy as your body turns into dust.\nThat really HURTS!",
+      "description": "Indeed it is too bright to tell.  Because what you are witnessing is the\nrare event of a Supernova, how a star explodes itself into galactic dust.\nYou may find yourself lucky to witness this rare event but even luckier,\nyou have finally got out of this galaxy as your body turns into dust.\nThat really HURTS!  \n",
       "exit": [
         null,
         null,
@@ -1424,7 +1424,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the home of the stars.  All you can see around you are stars\nand nothing else.  You eyes become pretty hurt as you look at them.",
+      "description": "You are inside the home of the stars.  All you can see around you are stars\nand nothing else.  You eyes become pretty hurt as you look at them.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1504,7 +1504,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is another uninhabited place.  Exits lie north, east and south.",
+      "description": "This is another uninhabited place.  Exits lie north, east and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1601,7 +1601,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You wonder why the galaxy is limited.  All you have done in Astronomy\ncourses now prove worthless.  Well who told you to take one at the start?",
+      "description": "You wonder why the galaxy is limited.  All you have done in Astronomy\ncourses now prove worthless.  Well who told you to take one at the start?  \n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1698,7 +1698,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are now lost in space.  Compasses don't work here, sorry.  What's more\nyou can sense darkness engulfing you.  You'd better get out quick.",
+      "description": "You are now lost in space.  Compasses don't work here, sorry.  What's more\nyou can sense darkness engulfing you.  You'd better get out quick.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1795,7 +1795,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Well you have chosen the wrong path, sorry.  Nothing can escape from this\nmonster, not even light.\nPANIC!  You can't escape!",
+      "description": "Well you have chosen the wrong path, sorry.  Nothing can escape from this\nmonster, not even light.\nPANIC!  You can't escape!\n",
       "exit": [
         null,
         null,
@@ -1841,7 +1841,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is where the famous Seven Sisters live.  You'd better not disturb them.",
+      "description": "This is where the famous Seven Sisters live.  You'd better not disturb them.\n",
       "exit": [
         null,
         {
@@ -1921,7 +1921,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are still wandering around this temple.  You notice exits lie in all\ndirections except west.",
+      "description": "You are still wandering around this temple.  You notice exits lie in all\ndirections except west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2018,7 +2018,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is dedicated to the Great Hunter of all time -- Orion.\nScattered on the floor is the famous hunting equipment used by him.",
+      "description": "This is dedicated to the Great Hunter of all time -- Orion.\nScattered on the floor is the famous hunting equipment used by him.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2098,7 +2098,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are still wandering around this temple.  You notice exits lie in all\ndirections except north.",
+      "description": "You are still wandering around this temple.  You notice exits lie in all\ndirections except north.\n",
       "exit": [
         null,
         {
@@ -2195,7 +2195,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the sacred offering chamber in which sacrifices are made.  You see a\nyoung girl here, chained to the wall, as if she is waiting for execution.\nYou look up and realize the chains are sent down directly from above.\nBelow you recognize the temple of Thalos.",
+      "description": "This is the sacred offering chamber in which sacrifices are made.  You see a\nyoung girl here, chained to the wall, as if she is waiting for execution.\nYou look up and realize the chains are sent down directly from above.\nBelow you recognize the temple of Thalos.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2343,7 +2343,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered into this old temple, which was built originally for the gods\nin Mount Olympia, but it is now deserted as someone took over this part of the\nUniverse.",
+      "description": "You have entered into this old temple, which was built originally for the gods\nin Mount Olympia, but it is now deserted as someone took over this part of the\nUniverse.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2457,7 +2457,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand before the throne of a long-forgotten hero.  It is full of bounty\nthat he got from the Ten Labours.",
+      "description": "You stand before the throne of a long-forgotten hero.  It is full of bounty\nthat he got from the Ten Labours. \n",
       "exit": [
         null,
         null,
@@ -2537,7 +2537,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are still wandering around this temple.  You notice exits lie in all\ndirections except east.",
+      "description": "You are still wandering around this temple.  You notice exits lie in all\ndirections except east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2634,7 +2634,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It is the chamber of the prince, Perseus.  However, he seems not to be here.\nMaybe he has gone to get Pegasus to save Andromeda?",
+      "description": "It is the chamber of the prince, Perseus.  However, he seems not to be here.\nMaybe he has gone to get Pegasus to save Andromeda?\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2714,7 +2714,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are dangling on the chains.  You notice exits lie in all directions.\nUp above you see the chains continue upwards.  But a forcefield prevents\nyou from going further upwards.",
+      "description": "You are dangling on the chains.  You notice exits lie in all directions.\nUp above you see the chains continue upwards.  But a forcefield prevents\nyou from going further upwards.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2790,10 +2790,10 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the forcefield of Spring.",
+            "description": "You see the forcefield of Spring.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -2862,7 +2862,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Suddenly you find yourself on a hillside.  As you look around, you notice\nthat Spring has descended upon you.",
+      "description": "Suddenly you find yourself on a hillside.  As you look around, you notice\nthat Spring has descended upon you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2959,7 +2959,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside what used to be a ground for bull fighting.  But you notice\nthere are no Matadors around.  Maybe they are all dead?",
+      "description": "You are inside what used to be a ground for bull fighting.  But you notice\nthere are no Matadors around.  Maybe they are all dead?\n",
       "exit": [
         null,
         {
@@ -3039,7 +3039,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a strange study. Besides the desks and chairs you also see a large\nmirror in the middle.  So, you wonder, is this how you make a Gemini into\ntwo Gemini?",
+      "description": "This is a strange study. Besides the desks and chairs you also see a large\nmirror in the middle.  So, you wonder, is this how you make a Gemini into\ntwo Gemini?\n",
       "exit": [
         null,
         {
@@ -3102,7 +3102,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You start to feel the heat of Summer.  Amongst the rocky beach you notice\nhidden forms which could be camouflaged crabs.",
+      "description": "You start to feel the heat of Summer.  Amongst the rocky beach you notice\nhidden forms which could be camouflaged crabs. \n",
       "exit": [
         null,
         {
@@ -3182,7 +3182,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Nearby you can hear the roar of an animal.  Peering through the dense\novergrowth you think you glimpse a pair of menacing eyes.",
+      "description": "Nearby you can hear the roar of an animal.  Peering through the dense\novergrowth you think you glimpse a pair of menacing eyes.\n",
       "exit": [
         null,
         {
@@ -3245,7 +3245,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A peaceful feeling overtakes you.  You see a magnificent four-poster bed.\nIt's a double bed and there is only room for one more!  Well, what now ... ?",
+      "description": "A peaceful feeling overtakes you.  You see a magnificent four-poster bed.\nIt's a double bed and there is only room for one more!  Well, what now ... ?\n",
       "exit": [
         null,
         null,
@@ -3308,7 +3308,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing inside the dock of a court.  You feel an overwhelming\nsense of guilt and you want to protest your innocence!  You fear retribution\nand feel yourself exposed, just like the trees in Autumn.",
+      "description": "You are standing inside the dock of a court.  You feel an overwhelming\nsense of guilt and you want to protest your innocence!  You fear retribution\nand feel yourself exposed, just like the trees in Autumn.\n",
       "exit": [
         null,
         {
@@ -3405,7 +3405,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are confused by the shifting sands around you.  Through the shimmering\nheat you see the hazy outline of a giant scorpion ... is this a mirage?",
+      "description": "You are confused by the shifting sands around you.  Through the shimmering\nheat you see the hazy outline of a giant scorpion ... is this a mirage?\n",
       "exit": [
         null,
         {
@@ -3485,7 +3485,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself in the center of a Centaurion hunting party.  You'd better\nhide yourself before you become the 'center attraction'!",
+      "description": "You find yourself in the center of a Centaurion hunting party.  You'd better\nhide yourself before you become the 'center attraction'!\n",
       "exit": [
         null,
         {
@@ -3548,7 +3548,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the highest peak of the Universe.  You look around and notice\nclouds below you.  One of the clouds resembles a goat-like form.",
+      "description": "You are on the highest peak of the Universe.  You look around and notice\nclouds below you.  One of the clouds resembles a goat-like form.\n",
       "exit": [
         null,
         {
@@ -3628,7 +3628,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The noise is deafening.  You are about to take a drink when you realize\nthat the water is being poured out of a vessel of mind-boggling proportions!",
+      "description": "The noise is deafening.  You are about to take a drink when you realize\nthat the water is being poured out of a vessel of mind-boggling proportions!\n",
       "exit": [
         null,
         null,
@@ -3691,7 +3691,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You feel uneasy here as if some evil magic is being cast on you.\nYou suspect something fishy is going on in here.",
+      "description": "You feel uneasy here as if some evil magic is being cast on you.\nYou suspect something fishy is going on in here.\n",
       "exit": [
         null,
         null,
@@ -3754,7 +3754,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have reached the end of the mystic chains.  Looking up, you notice a\nsmall landing on which you can climb.  However, there seems to be another\nforcefield blocking your way.",
+      "description": "You have reached the end of the mystic chains.  Looking up, you notice a\nsmall landing on which you can climb.  However, there seems to be another\nforcefield blocking your way.  \n",
       "exit": [
         null,
         null,
@@ -3762,10 +3762,10 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the forcefield of Summer.",
+            "description": "You see the forcefield of Summer.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3780,10 +3780,10 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the forcefield of Spring.",
+            "description": "You see the forcefield of Spring.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3834,7 +3834,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You realize you are standing on scaly ground.  As you wonder what the ground\nis made of, you feel the ground move.",
+      "description": "You realize you are standing on scaly ground.  As you wonder what the ground\nis made of, you feel the ground move.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3863,7 +3863,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3914,7 +3914,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "At last you realize that you are on a giant snake-like dragon called the\nDraco, the guardian of the inner galaxy.  You realize that the Draco is\nactually flying now!",
+      "description": "At last you realize that you are on a giant snake-like dragon called the\nDraco, the guardian of the inner galaxy.  You realize that the Draco is\nactually flying now! \n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3994,7 +3994,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As you struggle along this scaly creature you realize that the only way\nyou can reach to the inner galaxy is by going all the way to the head.",
+      "description": "As you struggle along this scaly creature you realize that the only way\nyou can reach to the inner galaxy is by going all the way to the head.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4074,7 +4074,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are approaching the leg part of this creature.  You look around and see\nthat the surrounding is all dark except for some faint lights from the\ndistant stars.",
+      "description": "You are approaching the leg part of this creature.  You look around and see\nthat the surrounding is all dark except for some faint lights from the\ndistant stars.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4154,15 +4154,15 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "At last you are half way through this long, weary journey. You can see\nthe wings are to the east but it seems that another forcefield is in the way.",
+      "description": "At last you are half way through this long, weary journey. You can see\nthe wings are to the east but it seems that another forcefield is in the way.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the forcefield of Autumn.",
+            "description": "You see the forcefield of Autumn.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -4234,7 +4234,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You hear some giant flapping sounds nearby.  You desperately try to get hold\nof something as the forceful gusts sweep you away.",
+      "description": "You hear some giant flapping sounds nearby.  You desperately try to get hold\nof something as the forceful gusts sweep you away.\n",
       "exit": [
         null,
         {
@@ -4261,7 +4261,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -4314,7 +4314,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "From above you can faintly make out the gigantic arms which extend far\nbeyond into the darkness.",
+      "description": "From above you can faintly make out the gigantic arms which extend far\nbeyond into the darkness.\n",
       "exit": [
         null,
         null,
@@ -4394,7 +4394,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Your journey is now approaching the end.  However, this neck seems to be\nendless.",
+      "description": "Your journey is now approaching the end.  However, this neck seems to be\nendless.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4474,7 +4474,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have come to the end of Draco, but you can't find the head!\nYou see a forcefield to the south, some distance away, beyond reach.\nIf only the head were here ...",
+      "description": "You have come to the end of Draco, but you can't find the head!\nYou see a forcefield to the south, some distance away, beyond reach.\nIf only the head were here ...\n",
       "exit": [
         null,
         {
@@ -4500,7 +4500,7 @@
             "description": "You see the forcefield of Winter.",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -4554,14 +4554,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Now you are in the innermost part of the galaxy.  What you are walking on now\nis the path of the Great Dipper or the Plough.  You notice that there are\nseven rooms in this zone, representing the seven stars of the Dipper.",
+      "description": "Now you are in the innermost part of the galaxy.  What you are walking on now\nis the path of the Great Dipper or the Plough.  You notice that there are\nseven rooms in this zone, representing the seven stars of the Dipper.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "You see the forcefield of Winter.",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -4651,7 +4651,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the Throne room of the Queen of the Universe.  From here you can see\nevery star and constellation in the Universe.",
+      "description": "This is the Throne room of the Queen of the Universe.  From here you can see\nevery star and constellation in the Universe. \n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4731,7 +4731,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see stars around you but nothing of special interest.",
+      "description": "You see stars around you but nothing of special interest.\n",
       "exit": [
         null,
         {
@@ -4811,7 +4811,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the Throne room of the King of the Universe.  From here you can see\nevery star and constellation in the Universe.",
+      "description": "This is the Throne room of the King of the Universe.  From here you can see\nevery star and constellation in the Universe. \n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4908,7 +4908,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see stars around you but nothing of special interest.",
+      "description": "You see stars around you but nothing of special interest.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4988,7 +4988,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see stars around you but nothing of special interest.",
+      "description": "You see stars around you but nothing of special interest.\n",
       "exit": [
         null,
         {
@@ -5068,7 +5068,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have finished the path of the Dipper.  Here, the most prominent feature\nis a set of claw-marks.  You also notice a room to the south; it looks as\nif Polaris could lie here.",
+      "description": "You have finished the path of the Dipper.  Here, the most prominent feature\nis a set of claw-marks.  You also notice a room to the south; it looks as\nif Polaris could lie here. \n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5148,7 +5148,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the private chamber of Polaris.  This is a room of great\nsignificance.  You can see a powerful telescope pointing down towards the\nUniverse (SNOOPING!).  It is from here that Polaris commands the Universe.\nYou feel you have come to end of your search in this galaxy ...",
+      "description": "You have entered the private chamber of Polaris.  This is a room of great\nsignificance.  You can see a powerful telescope pointing down towards the\nUniverse (SNOOPING!).  It is from here that Polaris commands the Universe.\nYou feel you have come to end of your search in this galaxy ...\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {

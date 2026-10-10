@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589893,
+          "bits": 524357,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 500,
       "area": "Elemental Canyon",
       "armor": [
-        7,
-        7,
-        7,
-        8
+        70,
+        70,
+        70,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He wants to see what's on the other side of the mountain too.",
+      "description": "He wants to see what's on the other side of the mountain too.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A mountain climber is making the same trek that you are.",
+      "long_descr": "A mountain climber is making the same trek that you are.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -294,10 +294,10 @@
       "alignment": -700,
       "area": "Elemental Canyon",
       "armor": [
-        -7,
-        -7,
-        -7,
-        -2
+        -70,
+        -70,
+        -70,
+        -20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks like he's about to have dinner (maybe it's you?).",
+      "description": "He looks like he's about to have dinner (maybe it's you?).\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "A hungry cyclops snarls at you!",
+      "long_descr": "A hungry cyclops snarls at you!\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        9,
-        9,
-        9,
-        10
+        90,
+        90,
+        90,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Rather small for an elemental form, looks like a reject.",
+      "description": "Rather small for an elemental form, looks like a reject.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 1,
-      "long_descr": "A tiny elemental form wanders about.",
+      "long_descr": "A tiny elemental form wanders about.\n",
       "mana": 100,
       "mana_dice": [
         0,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a tiny elemental",
       "silver": 0,
       "size": 2,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You can't tell which kind of elemental it is, maybe it's a bit o' all of them?",
+      "description": "You can't tell which kind of elemental it is, maybe it's a bit o' all of them?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "The elemental guardian of the canyon.",
+      "long_descr": "The elemental guardian of the canyon.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the elemental guardian",
       "silver": 0,
       "size": 2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A small elemental, a resident of the canyon.",
+      "description": "A small elemental, a resident of the canyon.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A small, rather non-descript elemental.",
+      "long_descr": "A small, rather non-descript elemental.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a small elemental",
       "silver": 0,
       "size": 2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 10,
       "area": "Elemental Canyon",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A medium elemental, a resident of the canyon.",
+      "description": "A medium elemental, a resident of the canyon.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A medium-sized elemental.",
+      "long_descr": "A medium-sized elemental.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a medium elemental",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 20,
       "area": "Elemental Canyon",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A large elemental.",
+      "long_descr": "A large elemental.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -1732,7 +1732,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a large elemental",
       "silver": 0,
       "size": 2,
@@ -1878,10 +1878,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        -9,
-        -9,
-        -9,
-        4
+        -90,
+        -90,
+        -90,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks as old as the earth itself.  He seems to know all the\nsecrets and knowledge of the Earth.  You can't really tell where\nhe begins and the rock wall ends.",
+      "description": "He looks as old as the earth itself.  He seems to know all the \nsecrets and knowledge of the Earth.  You can't really tell where \nhe begins and the rock wall ends.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The Ruler of the earth elementals.",
+      "long_descr": "The Ruler of the earth elementals.\n",
       "mana": 100,
       "mana_dice": [
         30,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Earth Ruler",
       "silver": 0,
       "size": 2,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you look at him he seems to blend in with the fire in his throne.",
+      "description": "As you look at him he seems to blend in with the fire in his throne.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The Ruler of the fire elementals.",
+      "long_descr": "The Ruler of the fire elementals.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -2260,7 +2260,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Fire Ruler",
       "silver": 0,
       "size": 2,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you peer at him you seem to be looking at the sky itself.",
+      "description": "As you peer at him you seem to be looking at the sky itself.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The Ruler of the air elementals.",
+      "long_descr": "The Ruler of the air elementals.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -2524,7 +2524,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The Air Ruler",
       "silver": 0,
       "size": 2,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you examine him there is a blinding flash of light and a deafening boom!\nYou rub your eyes and look and the ruler is there grinning at you.",
+      "description": "As you examine him there is a blinding flash of light and a deafening boom!\nYou rub your eyes and look and the ruler is there grinning at you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The Ruler of the lightning elementals.",
+      "long_descr": "The Ruler of the lightning elementals.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -2788,7 +2788,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The Lightning Ruler",
       "silver": 0,
       "size": 2,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you look at him he changes to mist, which swirls around you.  Just\nas you get scared, it reforms in elemental form.",
+      "description": "As you look at him he changes to mist, which swirls around you.  Just\nas you get scared, it reforms in elemental form.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The Ruler of the water elementals.",
+      "long_descr": "The Ruler of the water elementals.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -3052,7 +3052,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The Water Ruler",
       "silver": 0,
       "size": 2,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It trickles along the ground and gets your feet wet.",
+      "description": "It trickles along the ground and gets your feet wet.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A small puddle of water elemental.",
+      "long_descr": "A small puddle of water elemental.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a puddle",
       "silver": 0,
       "size": 2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It smolders along the grass aimlessly.",
+      "description": "It smolders along the grass aimlessly.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A small flickering flame elemental.",
+      "long_descr": "A small flickering flame elemental.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a flame",
       "silver": 0,
       "size": 2,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 520,
       "area": "Elemental Canyon",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It looks a little blue.",
+      "description": "It looks a little blue.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A frozen snowflake water elemental.",
+      "long_descr": "A frozen snowflake water elemental.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -3844,7 +3844,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a small snowflake",
       "silver": 0,
       "size": 2,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It seems to be a small living pebble!",
+      "description": "It seems to be a small living pebble!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A small rock.",
+      "long_descr": "A small rock.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -4108,7 +4108,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a small rock",
       "silver": 0,
       "size": 2,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Zipping from place to place at the speed of light is tough work.",
+      "description": "Zipping from place to place at the speed of light is tough work.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A small spark of electricity fizzles here.",
+      "long_descr": "A small spark of electricity fizzles here.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -4372,7 +4372,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a small spark",
       "silver": 0,
       "size": 2,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The magical blob of acid is a cross between lightning and water.",
+      "description": "The magical blob of acid is a cross between lightning and water.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A small blob of acid aimlessly eats away at the stone.",
+      "long_descr": "A small blob of acid aimlessly eats away at the stone.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -4636,7 +4636,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a small blob of acid",
       "silver": 0,
       "size": 2,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,10 +4782,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The magical lava beast is a cross between fire and earth.",
+      "description": "The magical lava beast is a cross between fire and earth.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A lava beast spews from place to place.",
+      "long_descr": "A lava beast spews from place to place.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -4900,7 +4900,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a lava beast",
       "silver": 0,
       "size": 2,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The magical mud monster is a cross between water and earth.",
+      "description": "The magical mud monster is a cross between water and earth.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A mud monster slops around.",
+      "long_descr": "A mud monster slops around.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -5164,7 +5164,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a mud monster",
       "silver": 0,
       "size": 2,
@@ -5293,7 +5293,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5310,10 +5310,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The magical mist is a cross between water and air.",
+      "description": "The magical mist is a cross between water and air.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "The air is magically misty here.",
+      "long_descr": "The air is magically misty here.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -5428,7 +5428,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "an elemental mist",
       "silver": 0,
       "size": 2,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,10 +5574,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The magical manifestation of energy.",
+      "description": "The magical manifestation of energy.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A sub-atomic particle is too small for you to see.",
+      "long_descr": "A sub-atomic particle is too small for you to see.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -5692,7 +5692,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a particle",
       "silver": 0,
       "size": 2,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327745,
+          "bits": 262209,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,10 +5838,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The magical dust cloud is a cross between air and earth.",
+      "description": "The magical dust cloud is a cross between air and earth.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A dust cloud blowing by makes you sneeze.",
+      "long_descr": "A dust cloud blowing by makes you sneeze.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -5956,7 +5956,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a dust cloud",
       "silver": 0,
       "size": 2,
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327745,
+          "bits": 262209,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6102,10 +6102,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        9,
-        9,
-        9,
-        10
+        90,
+        90,
+        90,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The magical eddie current is a manifestation of an air elemental.",
+      "description": "The magical eddie current is a manifestation of an air elemental.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 2,
-      "long_descr": "A small eddie current swirls junk around here.",
+      "long_descr": "A small eddie current swirls junk around here.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -6220,7 +6220,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "an eddie",
       "silver": 0,
       "size": 2,
@@ -6349,7 +6349,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6366,10 +6366,10 @@
       "alignment": -100,
       "area": "Elemental Canyon",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6395,7 +6395,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you look you see what seems to be a face and almost a\nhumanoid figure somehow trapped in the fire.",
+      "description": "As you look you see what seems to be a face and almost a \nhumanoid figure somehow trapped in the fire.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "The Blue Flame burns mysteriously here.",
+      "long_descr": "The Blue Flame burns mysteriously here.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -6484,7 +6484,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Blue Flame",
       "silver": 0,
       "size": 2,
@@ -6613,7 +6613,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6630,10 +6630,10 @@
       "alignment": -150,
       "area": "Elemental Canyon",
       "armor": [
-        -5,
-        -5,
-        -5,
-        7
+        -50,
+        -50,
+        -50,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6659,7 +6659,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A humanoid figure seems to be trapped in the field of the Magneto.",
+      "description": "A humanoid figure seems to be trapped in the field of the Magneto.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "The Magneto considers zapping you for the heck of it.",
+      "long_descr": "The Magneto considers zapping you for the heck of it.\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -6748,7 +6748,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Magneto",
       "silver": 0,
       "size": 2,
@@ -6877,7 +6877,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65731,
+          "bits": 195,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6894,10 +6894,10 @@
       "alignment": -250,
       "area": "Elemental Canyon",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6923,7 +6923,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A humanoid figure encased in ice but still apparently alive.",
+      "description": "A humanoid figure encased in ice but still apparently alive.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6958,7 +6958,7 @@
       "killed": 0,
       "leader": null,
       "level": 24,
-      "long_descr": "The Ice Bandit strikes cold fear in your heart.",
+      "long_descr": "The Ice Bandit strikes cold fear in your heart.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -7012,7 +7012,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Ice Bandit",
       "silver": 0,
       "size": 2,
@@ -7141,7 +7141,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7158,10 +7158,10 @@
       "alignment": -310,
       "area": "Elemental Canyon",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7187,7 +7187,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A humanoid figure trapped in stone seems alive.",
+      "description": "A humanoid figure trapped in stone seems alive.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7222,7 +7222,7 @@
       "killed": 0,
       "leader": null,
       "level": 23,
-      "long_descr": "The Rock Monster considers you in stoney silence.",
+      "long_descr": "The Rock Monster considers you in stoney silence.\n",
       "mana": 100,
       "mana_dice": [
         11,
@@ -7276,7 +7276,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Rock Monster",
       "silver": 0,
       "size": 2,
@@ -7405,7 +7405,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7422,10 +7422,10 @@
       "alignment": -10,
       "area": "Elemental Canyon",
       "armor": [
-        -8,
-        -8,
-        -8,
-        6
+        -80,
+        -80,
+        -80,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7451,7 +7451,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A humanoid figure is trapped in the rushing wind.",
+      "description": "A humanoid figure is trapped in the rushing wind.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7486,7 +7486,7 @@
       "killed": 0,
       "leader": null,
       "level": 28,
-      "long_descr": "A Hurricane rages across the sky.",
+      "long_descr": "A Hurricane rages across the sky.\n",
       "mana": 100,
       "mana_dice": [
         14,
@@ -7540,7 +7540,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Hurricane",
       "silver": 0,
       "size": 2,
@@ -7669,7 +7669,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196675,
+          "bits": 131139,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -7686,10 +7686,10 @@
       "alignment": -50,
       "area": "Elemental Canyon",
       "armor": [
-        -2,
-        -2,
-        -2,
-        4
+        -20,
+        -20,
+        -20,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7715,7 +7715,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The elemental magician has come here in search of the fabled\nStone of Surrender which can be used to render opponents senseless.",
+      "description": "The elemental magician has come here in search of the fabled\nStone of Surrender which can be used to render opponents senseless.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -7750,7 +7750,7 @@
       "killed": 0,
       "leader": null,
       "level": 17,
-      "long_descr": "An elemental magician seeks magical stones for a spell.",
+      "long_descr": "An elemental magician seeks magical stones for a spell.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -7804,7 +7804,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "an elemental magician",
       "silver": 0,
       "size": 2,
@@ -7950,10 +7950,10 @@
       "alignment": 150,
       "area": "Elemental Canyon",
       "armor": [
-        -3,
-        -3,
-        -3,
-        6
+        -30,
+        -30,
+        -30,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -7979,7 +7979,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Rainbow Cult has received special powers for their service to\nthe elemental forces.",
+      "description": "The Rainbow Cult has received special powers for their service to \nthe elemental forces.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8014,7 +8014,7 @@
       "killed": 0,
       "leader": null,
       "level": 18,
-      "long_descr": "A warrior of the Rainbow Cult swears his loyalty.",
+      "long_descr": "A warrior of the Rainbow Cult swears his loyalty.\n",
       "mana": 100,
       "mana_dice": [
         18,
@@ -8068,7 +8068,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a rainbow warrior",
       "silver": 0,
       "size": 2,
@@ -8197,7 +8197,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196675,
+          "bits": 131139,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8214,10 +8214,10 @@
       "alignment": -50,
       "area": "Elemental Canyon",
       "armor": [
-        1,
-        1,
-        1,
-        6
+        10,
+        10,
+        10,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8243,7 +8243,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He seeks their aid for a powerful new spell of deception.\n\n<wielded>            The Sword of Illusions",
+      "description": "He seeks their aid for a powerful new spell of deception.\n\n<wielded>            The Sword of Illusions\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8278,7 +8278,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "The illusionist seeks the aid of the elemental forces.",
+      "long_descr": "The illusionist seeks the aid of the elemental forces.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -8332,7 +8332,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "an illusionist",
       "silver": 0,
       "size": 2,
@@ -8461,7 +8461,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327745,
+          "bits": 262209,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8481,7 +8481,7 @@
         0,
         0,
         0,
-        7
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8507,7 +8507,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Rare herbs are rumored to grow only in the canyon.",
+      "description": "Rare herbs are rumored to grow only in the canyon.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8542,7 +8542,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "An alchemist wanders by in search of magical herbs.",
+      "long_descr": "An alchemist wanders by in search of magical herbs.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -8596,7 +8596,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "an alchemist",
       "silver": 0,
       "size": 2,
@@ -8725,7 +8725,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -8742,10 +8742,10 @@
       "alignment": 0,
       "area": "Elemental Canyon",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -8771,7 +8771,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It's only a baby by dragon standards.",
+      "description": "It's only a baby by dragon standards.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -8806,7 +8806,7 @@
       "killed": 0,
       "leader": null,
       "level": 16,
-      "long_descr": "A baby rainbow dragon plays among the elements here.",
+      "long_descr": "A baby rainbow dragon plays among the elements here.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -8860,7 +8860,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a baby rainbow dragon",
       "silver": 0,
       "size": 2,
@@ -8989,7 +8989,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65733,
+          "bits": 197,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9006,10 +9006,10 @@
       "alignment": -500,
       "area": "Elemental Canyon",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9035,7 +9035,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The little bugger steals stuff and is generally obnoxious.",
+      "description": "The little bugger steals stuff and is generally obnoxious.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9070,7 +9070,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A little imp runs along being annoying.",
+      "long_descr": "A little imp runs along being annoying.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -9124,7 +9124,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a little imp",
       "silver": 0,
       "size": 2,
@@ -9253,7 +9253,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65603,
+          "bits": 67,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9270,10 +9270,10 @@
       "alignment": 30,
       "area": "Elemental Canyon",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9299,7 +9299,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "HUGE, need i say more?",
+      "description": "HUGE, need i say more?\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9334,7 +9334,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A HUGE elemental form stands here.",
+      "long_descr": "A HUGE elemental form stands here.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -9355,7 +9355,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle huge elemental",
+      "name": "oldstyle HUGE elemental",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -9388,7 +9388,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a HUGE elemental",
       "silver": 0,
       "size": 2,
@@ -9517,7 +9517,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196691,
+          "bits": 131155,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -9534,10 +9534,10 @@
       "alignment": 900,
       "area": "Elemental Canyon",
       "armor": [
-        -9,
-        -9,
-        -9,
-        1
+        -90,
+        -90,
+        -90,
+        10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -9563,7 +9563,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "I WOULD NOT suggest you attack me ...!",
+      "description": "I WOULD NOT suggest you attack me ...!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -9598,7 +9598,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "A vendor is willing to sell you elixirs.",
+      "long_descr": "A vendor is willing to sell you elixirs.\n",
       "mana": 100,
       "mana_dice": [
         30,

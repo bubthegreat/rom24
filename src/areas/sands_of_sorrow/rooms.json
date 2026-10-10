@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You encounter some rapids as you enter this tunnel cut out of\nthe mountains by the river.",
+      "description": "You encounter some rapids as you enter this tunnel cut out of\nthe mountains by the river.\n",
       "exit": [
         null,
         {
@@ -88,7 +88,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel branches off north.",
+      "description": "The tunnel branches off north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -185,7 +185,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel branches off south.",
+      "description": "The tunnel branches off south.\n",
       "exit": [
         null,
         {
@@ -282,7 +282,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel branches off to the south.",
+      "description": "The tunnel branches off to the south.\n",
       "exit": [
         null,
         {
@@ -379,7 +379,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are floating on a jet-black underground lake fed by dripping\nwater and lime from above. The tunnel continues to the east and the river\nleads back west. To the north is a roughly-hewn hallway. There is also\na tunnel south.",
+      "description": "You are floating on a jet-black underground lake fed by dripping\nwater and lime from above. The tunnel continues to the east and the river\nleads back west. To the north is a roughly-hewn hallway. There is also\na tunnel south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -493,7 +493,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel rises sharply to the east.",
+      "description": "The tunnel rises sharply to the east.\n",
       "exit": [
         null,
         {
@@ -573,7 +573,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel continues east and west. To the east the tunnel dives\ndown into a bright light.",
+      "description": "The tunnel continues east and west. To the east the tunnel dives\ndown into a bright light.\n",
       "exit": [
         null,
         {
@@ -653,7 +653,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand at the edge of a large pile of rubble created from the last\nrockslide.",
+      "description": "You stand at the edge of a large pile of rubble created from the last\nrockslide.\n",
       "exit": [
         null,
         null,
@@ -733,7 +733,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the bottom of a large pile of rubble. A tunnel branches\noff to the north and east.",
+      "description": "You are at the bottom of a large pile of rubble. A tunnel branches\noff to the north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -830,7 +830,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the middle of a large and beautiful cave. A path leads\ndeeper into the darkness.",
+      "description": "You stand in the middle of a large and beautiful cave. A path leads\ndeeper into the darkness.\n",
       "exit": [
         null,
         null,
@@ -910,7 +910,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This cavern overwhelms you. The walls and ceiling seem miles away.\nBones of previous adventurers lie strewn on the cavern floor.",
+      "description": "This cavern overwhelms you. The walls and ceiling seem miles away.\nBones of previous adventurers lie strewn on the cavern floor.\n",
       "exit": [
         null,
         null,
@@ -973,7 +973,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel turns to the south and west.",
+      "description": "The tunnel turns to the south and west.\n",
       "exit": [
         null,
         null,
@@ -1053,7 +1053,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in a large cave. Many furs are spread out on the floor.",
+      "description": "You are standing in a large cave. Many furs are spread out on the floor.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1133,7 +1133,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The walls here are extremely damp, as well as the floor.",
+      "description": "The walls here are extremely damp, as well as the floor.\n",
       "exit": [
         null,
         {
@@ -1213,7 +1213,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are wading in a knee deep pool of lime-water.",
+      "description": "You are wading in a knee deep pool of lime-water.\n",
       "exit": [
         null,
         null,
@@ -1293,7 +1293,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The walls of the tunnel are extremely damp here. You hear the faint\nsound of running water to the south.",
+      "description": "The walls of the tunnel are extremely damp here. You hear the faint\nsound of running water to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1373,7 +1373,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This crawlway is just big enough for a human to crawl through or a\nhalfling to walk through.",
+      "description": "This crawlway is just big enough for a human to crawl through or a\nhalfling to walk through.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1470,7 +1470,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered a very large cavern. The rock formations would amaze\nalmost any dwarf.",
+      "description": "You have entered a very large cavern. The rock formations would amaze\nalmost any dwarf.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1550,7 +1550,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As you walk through the fungus patch, you are shot at by many millions of\nspores. You can hardly breathe.",
+      "description": "As you walk through the fungus patch, you are shot at by many millions of\nspores. You can hardly breathe.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1630,7 +1630,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As you walk along the path, millions of spores are shot at you. You can\nhardly breathe.",
+      "description": "As you walk along the path, millions of spores are shot at you. You can\nhardly breathe.\n",
       "exit": [
         null,
         null,
@@ -1710,7 +1710,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself standing inside of a giant mushroom. The inside\nis decorated in the fashion of a temple.",
+      "description": "You find yourself standing inside of a giant mushroom. The inside\nis decorated in the fashion of a temple.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1790,7 +1790,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You follow a path sloping down from the fungus temple.",
+      "description": "You follow a path sloping down from the fungus temple.\n",
       "exit": [
         null,
         null,
@@ -1870,7 +1870,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a path that gently slopes up from the underground pool.",
+      "description": "You are on a path that gently slopes up from the underground pool.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1950,11 +1950,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1972,7 +1972,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1990,7 +1990,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2008,7 +2008,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2064,11 +2064,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a nomad camp by an oasis.",
+            "description": "You see a nomad camp by an oasis.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2086,7 +2086,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2104,7 +2104,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2122,7 +2122,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2178,11 +2178,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2200,7 +2200,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2218,7 +2218,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2236,7 +2236,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2292,11 +2292,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2314,7 +2314,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2332,7 +2332,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2350,7 +2350,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a river flowing into the mountain.",
+            "description": "You see a river flowing into the mountain.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2406,11 +2406,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2428,7 +2428,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2446,7 +2446,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2464,7 +2464,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2520,11 +2520,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2542,7 +2542,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The sand is glowing in this direction.",
+            "description": "The sand is glowing in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2560,7 +2560,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2578,7 +2578,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2634,11 +2634,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2656,7 +2656,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2674,7 +2674,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2692,7 +2692,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2748,11 +2748,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2770,7 +2770,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2788,7 +2788,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2806,7 +2806,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2862,11 +2862,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around you.\nYou feel lost.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2884,7 +2884,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2902,7 +2902,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tiny ledge.",
+            "description": "You see a tiny ledge.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2920,7 +2920,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2976,11 +2976,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This small group of desert nomads has stopped for the day to rest\nand refresh themselves beside this beautiful oasis. Three tents and some\ncamels make up the party. From within two of the tents you hear muffled\nvoices, obviously surprised at your visit.",
+      "description": "This small group of desert nomads has stopped for the day to rest\nand refresh themselves beside this beautiful oasis. Three tents and some\ncamels make up the party. From within two of the tents you hear muffled\nvoices, obviously surprised at your visit.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see ill-tempered camels.",
+            "description": "You see ill-tempered camels.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2998,7 +2998,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see inside one of the tents a huddled mass of people, probably slaves.",
+            "description": "You see inside one of the tents a huddled mass of people, probably slaves.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3016,7 +3016,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3073,12 +3073,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a small and simple tent with few possessions in sight. Lying\nhere and there are young-looking men and women, possibly slaves to the\nleader of this band.",
+      "description": "This is a small and simple tent with few possessions in sight. Lying\nhere and there are young-looking men and women, possibly slaves to the\nleader of this band.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Waving in the heat over the sand you see a HUGE pyramid.",
+            "description": "Waving in the heat over the sand you see a HUGE pyramid.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3097,7 +3097,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the center of the nomad camp.",
+            "description": "You see the center of the nomad camp.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3153,7 +3153,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Here stand about ten camels, all hitched to some stakes plugged into\nthe ground. To the east you see a small tent while to the north you see a\nlarger, fancier tent.",
+      "description": "Here stand about ten camels, all hitched to some stakes plugged into\nthe ground. To the east you see a small tent while to the north you see a\nlarger, fancier tent.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3175,7 +3175,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "In this tent there are very large men, all carrying weapons.",
+            "description": "In this tent there are very large men, all carrying weapons.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3193,7 +3193,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the center of the nomad camp.",
+            "description": "You see the center of the nomad camp.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3250,14 +3250,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This tent has a few furnishings, but mainly it holds the band's\nprotectors. They all stare at you coldly as you enter.",
+      "description": "This tent has a few furnishings, but mainly it holds the band's\nprotectors. They all stare at you coldly as you enter.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Outside you see some peaceful camels.",
+            "description": "Outside you see some peaceful camels.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3313,7 +3313,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This tent is as lavishly decorated on the inside as it is on the\noutside. A fancy carpet lies on the sand and numerous baskets line the\nwalls.",
+      "description": "This tent is as lavishly decorated on the inside as it is on the\noutside. A fancy carpet lies on the sand and numerous baskets line the\nwalls.\n",
       "exit": [
         null,
         {
@@ -3336,7 +3336,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see some peaceful camels.",
+            "description": "You see some peaceful camels.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3393,14 +3393,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is where the leader of this band of nomads resides. He is\ndefinitely rich as you inspect the tapestries, baskets, and a few\npaintings as well.",
+      "description": "This is where the leader of this band of nomads resides. He is\ndefinitely rich as you inspect the tapestries, baskets, and a few\npaintings as well.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the entrance to this tent.",
+            "description": "You see the entrance to this tent.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3456,13 +3456,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A vast desert stretches for miles, the sand constantly shifting around\nyou.  But this patch of desert looks different...the sand glows.  You see a\nfuturistic city to the south.",
+      "description": "A vast desert stretches for miles, the sand constantly shifting around\nyou.  But this patch of desert looks different...the sand glows.  You see a\nfuturistic city to the south.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a futuristic city.",
+            "description": "You see a futuristic city.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3480,7 +3480,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3536,11 +3536,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Being very careful not to lose your balance, you look around and\nfind that this canyon is about a half a kilometer deep. To the west is\na dark cave leading under the desert sands.",
+      "description": "Being very careful not to lose your balance, you look around and\nfind that this canyon is about a half a kilometer deep. To the west is\na dark cave leading under the desert sands.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Sand as far as the eye can see.",
+            "description": "Sand as far as the eye can see.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3560,7 +3560,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a dark cave.",
+            "description": "You see a dark cave.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3616,7 +3616,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The air in here is MUCH cooler than outside. From the west you hear\nstrange sounds, but can see nothing. The cave slopes down into the\ndarkness.",
+      "description": "The air in here is MUCH cooler than outside. From the west you hear\nstrange sounds, but can see nothing. The cave slopes down into the\ndarkness.\n",
       "exit": [
         null,
         {
@@ -3696,7 +3696,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have stumbled upon the home of something. From the treasure\nhaphazardly strewn about and the rotting carcasses, you would guess that\nthis is a dragon's lair. As to what type, you can't really say. The cave\nnarrows out into a tunnel to the west.",
+      "description": "You have stumbled upon the home of something. From the treasure\nhaphazardly strewn about and the rotting carcasses, you would guess that\nthis is a dragon's lair. As to what type, you can't really say. The cave\nnarrows out into a tunnel to the west.\n",
       "exit": [
         null,
         {
@@ -3723,7 +3723,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3776,7 +3776,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This tunnel seems to go on forever into the darkness. You carefully\nfeel your way along the walls.",
+      "description": "This tunnel seems to go on forever into the darkness. You carefully\nfeel your way along the walls.\n",
       "exit": [
         null,
         {
@@ -3784,7 +3784,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -3856,7 +3856,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel becomes very narrow and you fight to squeeze your way through.\nThe floor seems to level off a little.",
+      "description": "The tunnel becomes very narrow and you fight to squeeze your way through.\nThe floor seems to level off a little.\n",
       "exit": [
         null,
         {
@@ -3936,7 +3936,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This part of the tunnel is the hardest to move through as the walls\nmove in to meet you.",
+      "description": "This part of the tunnel is the hardest to move through as the walls\nmove in to meet you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4016,7 +4016,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It is dark and damp and bats hang from the ceiling. A narrow crack is\nin the east wall. The floor now slopes upwards.",
+      "description": "It is dark and damp and bats hang from the ceiling. A narrow crack is\nin the east wall. The floor now slopes upwards.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4096,7 +4096,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "From within this shaft you can see a narrow hole in the roof just\nlarge enough for one person. Back south is the cavern.",
+      "description": "From within this shaft you can see a narrow hole in the roof just\nlarge enough for one person. Back south is the cavern.\n",
       "exit": [
         null,
         null,

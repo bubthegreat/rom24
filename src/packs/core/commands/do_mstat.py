@@ -177,12 +177,9 @@ def do_mstat(ctx):
             instance.characters[victim.pet].name if victim.pet else "(none)",
         )
     )
-    # Stock act_wiz.c 1695-1697 prints the long description as it is: in a stock
-    # area it ends in a newline. The JSON areas drop it (wave-4 backlog
-    # item 8), so add it back when it is missing.
+    # Stock act_wiz.c 1695-1697 prints the long description as it is: in a
+    # stock area it ends in a newline (db.c fread_string keeps it).
     long_descr = victim.long_descr
-    if long_descr and not long_descr.endswith("\n"):
-        long_descr += "\n"
     ch.send(
         "Short description: %s\nLong  description: %s"
         % (victim.short_descr, long_descr if long_descr else "(none)\n")

@@ -88,3 +88,277 @@ def test_an_object_saved_with_the_old_shop_name_reads_as_inventory():
     flags = item_flags.ItemFlags(iaf_data={"shop_inventory", "glow"})
     assert flags.inventory
     assert flags._item_attributes == {"inventory", "glow"}
+
+
+# --- The area data: what db2.c load_mobiles / load_objects and db.c
+# load_rooms leave in memory. The JSON areas came from an old .are loader
+# that broke these rules; tools/stock_audit/fix_area_data.py rewrote the
+# fields from the stock files (tools/stock_audit/audit_areas.py lists
+# every mismatch class). Each expected value cites its stock area line.
+
+WIZARD = 3000  # midgaard.are: "ABV D 900 0", AC "-15 -15 -15 -15", level 23
+CITYGUARD = 3068
+RABBIT = 309  # plains.are: sex "none"
+THIEF = 3005  # midgaard.are: sex "either"
+DRUID = 300  # plains.are: name "oldstyle druid Aruncus~"
+RECEPTIONIST = 9504  # newthalos.are: "F par GHIJK"
+HATCHLING = 2200  # draconia.are: "F res H", "F vul I"
+DUNGEON = 919  # olympus.are: three exits with locks 2
+FOOTHILLS = 324  # plains.are: extra descriptions "pine tree..." then "mountains"
+SMURF_ENTRANCE = 104  # smurf.are
+LIGHT_BALL = 21  # limbo.are: "a bright ball of light", value[2] -1
+ICE_RING = 6601  # daycare.are: level 3, "A 13 4" then "A 1 1"
+ONE_RING = 1105  # shire.are: level 20, "F A 0 0 B" then "A 1 -1"
+SANDALS = 904  # olympus.are: "F A 0 0 T" (fly)
+LANTERN = 3031  # midgaard.are: extra descriptions "letters" then "lantern"
+
+
+def test_mob_armor_is_ten_times_the_area_number():
+    """db2.c load_mobiles 255-258: ac[i] = fread_number(fp) * 10, and
+    create_mobile (db.c 1580-1581) copies it. The old loader kept the area
+    number, so every mob's armor was a tenth of stock's."""
+    assert instance.npc_templates[WIZARD].armor == [-150, -150, -150, -150]
+    assert instance.npc_templates[CITYGUARD].armor == [0, 0, 0, 80]
+    wizard = object_creator.create_mobile(instance.npc_templates[WIZARD])
+    try:
+        assert wizard.armor == [-150, -150, -150, -150]
+    finally:
+        _gone(wizard)
+
+
+def test_only_a_cleric_mob_has_act_cleric():
+    """db2.c 225-226: act = the area flags | ACT_IS_NPC | the race's act.
+    The old loader's mobs also kept Living's default PLR_NOSUMMON, which
+    is ACT_CLERIC (Q) on a mob, so 893 mobs were clerics: create_mobile
+    (db.c 1622-1627) gave them WIS +3, DEX -1, STR +1, and one_hit used
+    the cleric thac0 (fight.c 452)."""
+    template = instance.npc_templates[WIZARD]
+    assert not template.act.is_set(merc.ACT_CLERIC)
+    assert template.act.bits == merc.ACT_IS_NPC | merc.ACT_SENTINEL | merc.ACT_NOPURGE
+    clerics = [v for v, m in instance.npc_templates.items() if m.act.is_set(merc.ACT_CLERIC)]
+    assert len(clerics) == 93
+    wizard = object_creator.create_mobile(template)
+    try:
+        # UMIN(25, 11 + 23 / 4) for every stat, medium size, no class.
+        assert wizard.perm_stat == [16, 16, 16, 16, 16]
+    finally:
+        _gone(wizard)
+
+
+def test_a_none_sex_mob_stays_neuter_and_an_either_mob_is_male_or_female(monkeypatch):
+    """db2.c 278: sex_lookup over "none", "male", "female", "either".
+    create_mobile (db.c 1588-1590) turns only "either" (3) into a random
+    1 or 2. The old loader read "none" as no sex at all and "either" as 0,
+    so a neuter mob got a random sex and an "either" mob was neuter."""
+    assert instance.npc_templates[RABBIT].sex == 0
+    assert instance.npc_templates[THIEF].sex == 3
+    rolls = []
+
+    def roll(a, b):
+        rolls.append((a, b))
+        return b
+
+    monkeypatch.setattr(game_utils, "number_range", roll)
+    rabbit = object_creator.create_mobile(instance.npc_templates[RABBIT])
+    thief = object_creator.create_mobile(instance.npc_templates[THIEF])
+    try:
+        assert rabbit.sex == 0
+        assert thief.sex == 2
+        assert rolls.count((1, 2)) == 1
+    finally:
+        _gone(rabbit, thief)
+
+
+def test_f_lines_remove_flags_from_a_mob():
+    """db2.c load_mobiles 287-316: "F <field> <flags>" removes the flags.
+    The old loader read and dropped those lines."""
+    assert instance.npc_templates[RECEPTIONIST].parts.bits == 63
+    hatchling = instance.npc_templates[HATCHLING]
+    assert hatchling.res_flags.bits == 18
+    assert hatchling.vuln_flags.bits == 32
+
+
+def test_mob_names_keep_their_case():
+    """db2.c 218: player_name = fread_string, as written."""
+    assert instance.npc_templates[DRUID].name == "oldstyle druid Aruncus"
+
+
+def test_a_locks_2_exit_is_a_pickproof_door():
+    """db.c load_rooms 950-956: locks 2 is EX_ISDOOR | EX_PICKPROOF. The
+    old loader kept the raw 2 (EX_CLOSED) for 134 exits, so each was a
+    closed wall no one could open."""
+    pexit = _room(DUNGEON).exit[0]
+    assert pexit.exit_info.bits & merc.EX_ISDOOR
+    assert pexit.exit_info.bits & merc.EX_PICKPROOF
+    assert not pexit.exit_info.bits & ~(merc.EX_ISDOOR | merc.EX_PICKPROOF | merc.EX_CLOSED | merc.EX_LOCKED)
+
+
+def test_an_endless_light_keeps_its_minus_one():
+    """db2.c 424-428: fread_flag reads "-1". The old read_flags read it as
+    0, a light that has burned out."""
+    assert instance.item_templates[LIGHT_BALL].value[2] == -1
+    ball = object_creator.create_item(instance.item_templates[LIGHT_BALL], 0)
+    try:
+        assert ball.value[2] == -1
+    finally:
+        _gone(ball)
+
+
+def _affects(template):
+    return [(a.where, a.location, a.modifier, a.bitvector, a.level, a.type, a.duration) for a in template.affected]
+
+
+def test_index_affects_have_the_object_level_in_stock_list_order():
+    """db2.c load_objects 464-478: an 'A' affect has the object's level and
+    goes at the head of pObjIndex->affected. The old loader gave every one
+    level 20 and kept file order."""
+    assert _affects(instance.item_templates[ICE_RING]) == [
+        (merc.TO_OBJECT, merc.APPLY_STR, 1, 0, 3, -1, -1),
+        (merc.TO_OBJECT, merc.APPLY_HIT, 4, 0, 3, -1, -1),
+    ]
+
+
+def test_f_affects_are_index_affects():
+    """db2.c load_objects 480-512: an 'F' line is an index affect with a
+    bitvector. The old loader dropped all three: the One Ring's
+    invisibility and the winged sandals' flight."""
+    assert _affects(instance.item_templates[ONE_RING]) == [
+        (merc.TO_OBJECT, merc.APPLY_STR, -1, 0, 20, -1, -1),
+        (merc.TO_AFFECTS, merc.APPLY_NONE, 0, merc.AFF_INVISIBLE, 20, -1, -1),
+    ]
+    assert _affects(instance.item_templates[SANDALS]) == [
+        (merc.TO_AFFECTS, merc.APPLY_NONE, 0, merc.AFF_FLYING, 25, -1, -1),
+    ]
+
+
+def test_wearing_the_one_ring_makes_its_wearer_invisible():
+    """handler.c equip_char applies each index affect (affect_modify sets
+    the bitvector), so the One Ring's 'F A 0 0 B' turns its wearer
+    invisible."""
+    pc = make_pc(name="Ringbearer", room_vnum=ROOM, level=30)
+    ring = spawn_item(ONE_RING, pc)
+    try:
+        run(pc, "wear ring")
+        assert ring.equipped_to in ("left_finger", "right_finger")
+        assert pc.is_affected(merc.AFF_INVISIBLE)
+    finally:
+        _gone(ring, pc)
+
+
+def test_extra_descriptions_are_in_stock_list_order():
+    """db.c load_rooms 983-984 and db2.c 521-522 put each extra description
+    at the head of the list (wave-4 backlog item 16)."""
+    assert [ed.keyword for ed in instance.room_templates[FOOTHILLS].extra_descr] == [
+        "mountains",
+        "pine tree trees pines",
+    ]
+    assert [ed.keyword for ed in instance.item_templates[LANTERN].extra_descr] == ["lantern", "letters"]
+
+
+SMURF_ENTRANCE_TEXT = (
+    "You stand at the entrance to a tiny village.  You can see across the whole\n"
+    "village easily.  Little blue creatures with white hats and boots and little \n"
+    "fluffy tails scamper about.  They sing continuously.  The singing is getting\n"
+    "on your nerves and you have the urge to squash them.\n"
+)
+
+
+def test_area_text_is_as_fread_string_reads_it():
+    """db.c fread_string (2293-2395) keeps each line's trailing blanks and
+    the newline before '~' (wave-4 backlog item 8). The old loader
+    stripped both."""
+    assert instance.room_templates[SMURF_ENTRANCE].description == SMURF_ENTRANCE_TEXT
+    assert instance.npc_templates[WIZARD].long_descr == (
+        "A wizard walks around behind the counter, talking to himself.\n"
+    )
+
+
+def test_look_shows_the_room_description_as_stock_does():
+    """act_info.c do_look 1036-1041: "  " and then the description, which
+    ends in its own newline. No blank line follows it."""
+    pc = make_pc(name="Smurfwatcher", room_vnum=SMURF_ENTRANCE)
+    pc.act.set_bit(merc.PLR_HOLYLIGHT)  # see in an outdoor room at night
+    try:
+        out = run(pc, "look")
+        head = "Entrance to Smurf Village\n  " + SMURF_ENTRANCE_TEXT
+        assert out.startswith(head)
+        assert not out[len(head):].startswith("\n")
+    finally:
+        _gone(pc)
+
+
+def test_helps_are_in_stock_order_and_two_may_share_a_keyword():
+    """db.c load_helps (428-458) links each help at the end of help_first's
+    list in file order; do_help walks that list. The JSON kept a dict
+    sorted by keyword, which lost the order and the second STEAL help."""
+    keywords = [h.keyword for h in merc.help_list]
+    assert keywords[:4] == ["DIKU", "GOLD SILVER MONEY", "BRIEF COMPACT", "DEAF"]
+    steals = [h for h in merc.help_list if h.keyword == "STEAL"]
+    assert [h.level for h in steals] == [0, -1]
+    at_help = [h for h in merc.help_list if h.keyword.lower() == "at"]
+    assert [(h.keyword, h.level) for h in at_help] == [("AT", 54)]
+
+
+def test_social_strings_are_as_fread_string_eol_reads_them():
+    """db2.c load_socials (50-177): a "#" line ends the social, but the
+    stroke social's last line is "# " (with a blank), so stock reads it as
+    others_auto. Trailing blanks stay."""
+    stroke = next(s for s in merc.social_list if s.name == "stroke")
+    assert stroke.others_auto == "# "
+    assert stroke.char_no_arg == "You stroke the air vaguely. "
+
+
+# --- boot_db / fix_exits (db.c 233-386, 1100-1167) ---------------------------
+
+PET_BACK_ROOM = 9706  # newthalos.are "Nabil's Back Room": no exits
+
+
+def test_fix_exits_marks_a_room_with_no_way_out_no_mob():
+    """db.c fix_exits 1106-1128: a room with no exit that leads to a real
+    room gets ROOM_NO_MOB. The port never ran fix_exits; the old converter
+    had baked the flag into every such room but this one."""
+    assert instance.room_templates[PET_BACK_ROOM].room_flags & merc.ROOM_NO_MOB
+    assert _room(PET_BACK_ROOM).room_flags & merc.ROOM_NO_MOB
+
+
+def test_fix_exits_logs_each_one_way_exit(caplog):
+    """db.c fix_exits 1130-1162: an exit whose far room does not lead back
+    is a bug() line, except from Valhalla (1200-1299). The stock areas
+    have four."""
+    from rom24 import db
+
+    with caplog.at_level("WARNING", logger="rom24.db"):
+        db.fix_exits()
+    lines = sorted(r.getMessage() for r in caplog.records if r.getMessage().startswith("Fix_exits: "))
+    assert lines == [
+        "Fix_exits: 10525:1 -> 10535:3 -> 10534.",
+        "Fix_exits: 3458:2 -> 3472:0 -> 10401.",
+        "Fix_exits: 8705:4 -> 8706:5 -> 8708.",
+        "Fix_exits: 8717:2 -> 8719:0 -> 8718.",
+    ]
+
+
+# --- The whole area data set against the stock area files --------------------
+
+
+def test_the_json_areas_hold_what_the_stock_loader_holds():
+    """tools/stock_audit/audit_areas.py reads every stock area file with
+    the db.c / db2.c loader rules and compares each field with the booted
+    world. Only the port's own helps (for its own commands) differ. The
+    stock area files are git-ignored; without them this test skips."""
+    import os
+    import sys
+
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    if not os.path.isdir(os.path.join(root, ".superpowers", "ref", "rom24b6", "area")):
+        pytest.skip("the stock area files are not here")
+    sys.path.insert(0, os.path.join(root, "tools", "stock_audit"))
+    try:
+        import audit_areas
+    finally:
+        sys.path.pop(0)
+    stock = audit_areas.StockWorld(audit_areas.Tables())
+    stock.load_all()
+    report = audit_areas.Report()
+    audit_areas.compare(stock, report)
+    assert {cls: len(rows) for cls, rows in report.classes.items()} == {"help-port-only": 4}

@@ -87,7 +87,7 @@ def convert_all(out_dir=None):
 
     gdir = os.path.join(out_dir, "_global")
     os.makedirs(gdir, exist_ok=True)
-    _write(gdir, "helps.json", _dump(instance.helps))
+    _write(gdir, "helps.json", _dump(merc.help_list))
     _write(gdir, "socials.json", _dump(merc.social_list))
     logger.info("Converted areas: %s", summary)
     return summary

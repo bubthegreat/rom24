@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entrance to a small underground city. A great adamantite\ngate lies open to the west allowing entrance into the city.",
+      "description": "You are at the entrance to a small underground city. A great adamantite\ngate lies open to the west allowing entrance into the city.\n",
       "exit": [
         null,
         null,
@@ -54,14 +54,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A small hole that looks to have been sealed at one time.",
-            "keyword": "hole"
+            "description": "A large adamantite gate with giant spider shaped emblems stands here.\n",
+            "keyword": "gate"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A large adamantite gate with giant spider shaped emblems stands here.",
-            "keyword": "gate"
+            "description": "A small hole that looks to have been sealed at one time.\n",
+            "keyword": "hole"
           }
         }
       ],
@@ -101,7 +101,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate street going north-south. A large gate\nlies to the east while a building lies to the west.",
+      "description": "You walk along a highly ornate street going north-south. A large gate\nlies to the east while a building lies to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -215,7 +215,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street going north and west.",
+      "description": "You walk along a highly ornate city street going north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -295,7 +295,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street going east-west. A large house\nstands to the south.",
+      "description": "You walk along a highly ornate city street going east-west. A large house\nstands to the south.\n",
       "exit": [
         null,
         {
@@ -392,7 +392,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside the 3rd house of the city; it is fairly well decorated\nby drow standards having a few statues, murals and such. A door leads to the\nsouth.",
+      "description": "You stand inside the 3rd house of the city; it is fairly well decorated\nby drow standards having a few statues, murals and such. A door leads to the\nsouth.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -472,7 +472,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The throne room of the 3rd house is about as decorated as the inner\ncourtyard except with a blood covered altar in the center of the room.",
+      "description": "The throne room of the 3rd house is about as decorated as the inner\ncourtyard except with a blood covered altar in the center of the room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -535,7 +535,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street going east-west. To the north\nis a large building.",
+      "description": "You walk along a highly ornate city street going east-west. To the north\nis a large building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -632,7 +632,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street leading north and east. To the\nsouth is an extremely large house.",
+      "description": "You walk along a highly ornate city street leading north and east. To the\nsouth is an extremely large house.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -729,7 +729,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside the 2nd house of the city. The room is highly decorated\nwith statues of spiders and murals everywhere.",
+      "description": "You stand inside the 2nd house of the city. The room is highly decorated\nwith statues of spiders and murals everywhere.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -809,7 +809,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The throne room of the 2nd house is just a little more decorative than\nthe inner courtyard having an altar in the center of the room.",
+      "description": "The throne room of the 2nd house is just a little more decorative than\nthe inner courtyard having an altar in the center of the room.\n",
       "exit": [
         null,
         {
@@ -872,7 +872,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entrance to the 1st house of the city. A large gate, almost\nas big and elegant as the one at the entrance to the city, stands here.",
+      "description": "You are at the entrance to the 1st house of the city. A large gate, almost\nas big and elegant as the one at the entrance to the city, stands here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -969,7 +969,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the inner courtyard of the 1st and largest house in the city.\nThe room is extremely large and decorative. Mural and paintings hang on the\nwalls depicting some battles and a spider queen.",
+      "description": "You stand in the inner courtyard of the 1st and largest house in the city.\nThe room is extremely large and decorative. Mural and paintings hang on the\nwalls depicting some battles and a spider queen.\n",
       "exit": [
         null,
         {
@@ -1049,7 +1049,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The throne room of the 1st house is in one word...awesome. It is so\nhorrifying it is almost beautiful.",
+      "description": "The throne room of the 1st house is in one word...awesome. It is so\nhorrifying it is almost beautiful.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1129,7 +1129,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the council chamber for the Matron Mother herself. A huge table\nand chairs surrounding it sits in the center of the room.",
+      "description": "This is the council chamber for the Matron Mother herself. A huge table\nand chairs surrounding it sits in the center of the room.\n",
       "exit": [
         null,
         null,
@@ -1192,7 +1192,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street leading north-south and east.",
+      "description": "You walk along a highly ornate city street leading north-south and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1289,7 +1289,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street leading south. A building is\nto the west.",
+      "description": "You walk along a highly ornate city street leading south. A building is\nto the west.\n",
       "exit": [
         null,
         null,
@@ -1369,7 +1369,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the most lavish of the academies being that it is for the clerics.",
+      "description": "This is the most lavish of the academies being that it is for the clerics.\n",
       "exit": [
         null,
         {
@@ -1432,7 +1432,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street going east-west. To the north\nis a giant temple.",
+      "description": "You walk along a highly ornate city street going east-west. To the north\nis a giant temple.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1529,7 +1529,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This looks more like a barracks than a school.",
+      "description": "This looks more like a barracks than a school.\n",
       "exit": [
         null,
         null,
@@ -1592,7 +1592,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The temple is the largest building in the city. Even it's doors are beyond\nimagination. Inside of the temple entrance, the walls are made of gold and\nadamantite.",
+      "description": "The temple is the largest building in the city. Even it's doors are beyond\nimagination. Inside of the temple entrance, the walls are made of gold and\nadamantite.\n",
       "exit": [
         null,
         null,
@@ -1672,7 +1672,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The mages academy is fairly well decorated see that the drow prefer magic\nover physical power greatly.",
+      "description": "The mages academy is fairly well decorated see that the drow prefer magic\nover physical power greatly.\n",
       "exit": [
         null,
         null,
@@ -1735,7 +1735,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street going eastward. To the north is\na building.",
+      "description": "You walk along a highly ornate city street going eastward. To the north is\na building.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1849,7 +1849,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The room is in shambles. Straw is strewn all about the room as beds for the\nunfortunate creatures who have fallen prey to drow imperialism.",
+      "description": "The room is in shambles. Straw is strewn all about the room as beds for the\nunfortunate creatures who have fallen prey to drow imperialism.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1929,7 +1929,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk along a highly ornate city street leading west and south. To the\nnorth is a relatively small house.",
+      "description": "You walk along a highly ornate city street leading west and south. To the\nnorth is a relatively small house.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2026,7 +2026,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand inside the 4th house of the city. Its inner courtyard is rather\ndull by drow standards and rather small as well.",
+      "description": "You stand inside the 4th house of the city. Its inner courtyard is rather\ndull by drow standards and rather small as well.\n",
       "exit": [
         null,
         {
@@ -2106,7 +2106,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The throne room is basically similar to the inner courtyard in regards\nto decor. there is a small throne behind the altar but that is about it.",
+      "description": "The throne room is basically similar to the inner courtyard in regards\nto decor. there is a small throne behind the altar but that is about it.\n",
       "exit": [
         null,
         null,
@@ -2169,7 +2169,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the entrance way to the temple which opens up to the north\ninto a large hallway going east and west. Small statues of spiders line the\nentrance way's walls.",
+      "description": "You stand in the entrance way to the temple which opens up to the north\ninto a large hallway going east and west. Small statues of spiders line the\nentrance way's walls.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2249,7 +2249,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the north is a obsidian stairway.",
+      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the north is a obsidian stairway.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2363,7 +2363,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.",
+      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\n",
       "exit": [
         null,
         {
@@ -2443,7 +2443,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the north is a door.",
+      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the north is a door.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2540,7 +2540,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.",
+      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\n",
       "exit": [
         null,
         {
@@ -2620,7 +2620,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.",
+      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\n",
       "exit": [
         null,
         {
@@ -2700,7 +2700,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the south is a door.",
+      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the south is a door.\n",
       "exit": [
         null,
         {
@@ -2797,7 +2797,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The room is a complete mess. None of the beds are made, clothes and other\nitems have been left all about the room. Well drow warriors never were known\nfor neatness.",
+      "description": "The room is a complete mess. None of the beds are made, clothes and other\nitems have been left all about the room. Well drow warriors never were known\nfor neatness.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2860,7 +2860,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.",
+      "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\n",
       "exit": [
         null,
         {
@@ -2940,7 +2940,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing at the bottom of a giant obsidian and adamantite\nstairway. The edges are trimmed with gold.",
+      "description": "You are standing at the bottom of a giant obsidian and adamantite\nstairway. The edges are trimmed with gold.\n",
       "exit": [
         null,
         null,
@@ -3020,7 +3020,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the middle of a grand hallway. The walls are\nof the purest adamantite with gold trim. Mosaics line the walls.",
+      "description": "You are standing in the middle of a grand hallway. The walls are\nof the purest adamantite with gold trim. Mosaics line the walls.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3117,7 +3117,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The mage's living quarters is rather clean with the exception of a few\nused component containers. It is rather well decorated as well. Cots line the\nfloor for the mages to sleep on. the only door is to the west.",
+      "description": "The mage's living quarters is rather clean with the exception of a few\nused component containers. It is rather well decorated as well. Cots line the\nfloor for the mages to sleep on. the only door is to the west.\n",
       "exit": [
         null,
         null,
@@ -3180,7 +3180,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking down a grand hallway, heavily decorated with adamantite\nand gold. To the north the hall goes down a flight of stairs while a door is\ntoo the west.",
+      "description": "You are walking down a grand hallway, heavily decorated with adamantite\nand gold. To the north the hall goes down a flight of stairs while a door is\ntoo the west.\n",
       "exit": [
         null,
         null,
@@ -3277,7 +3277,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The bed chamber is brightly decorated with spider shaped statues, murals\nand the like. Large beds line the floor making this a comfortable room to live\nin.",
+      "description": "The bed chamber is brightly decorated with spider shaped statues, murals\nand the like. Large beds line the floor making this a comfortable room to live\nin.\n",
       "exit": [
         null,
         {
@@ -3340,7 +3340,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are climbing a set of obsidian stairs surrounded by adamantite walls.\nTo the north are a set of large golden doors.",
+      "description": "You are climbing a set of obsidian stairs surrounded by adamantite walls.\nTo the north are a set of large golden doors.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3420,7 +3420,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the south side of a large auditorium used for services by the\ndrow priestesses. In the center is a large sacrificial pit and beyond that is\nan altar.",
+      "description": "This is the south side of a large auditorium used for services by the\ndrow priestesses. In the center is a large sacrificial pit and beyond that is\nan altar.\n",
       "exit": [
         null,
         {
@@ -3517,7 +3517,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the eastern side of the chamber overlooking the pit. To the east\nis a door while to the north is an altar.",
+      "description": "You are on the eastern side of the chamber overlooking the pit. To the east\nis a door while to the north is an altar.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3614,7 +3614,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A you climb down into the pit thousands of spiders cover you tearing your\nbody to shreds.\n\nLloth thanks you for your sacrifice.\n\nYou've fallen, and you can't get up!!!",
+      "description": "A you climb down into the pit thousands of spiders cover you tearing your\nbody to shreds.\n\nLloth thanks you for your sacrifice.\n\nYou've fallen, and you can't get up!!!\n",
       "exit": [
         null,
         null,
@@ -3660,7 +3660,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the western side of the main chamber overlooking a sacrificial\npit. To the north is an altar.",
+      "description": "You are on the western side of the main chamber overlooking a sacrificial\npit. To the north is an altar.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3740,7 +3740,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in front of a highly and freshly bloodstained altar.\nEngraved on the top of the altar is a giant spider with a human head. Looking\ndown from the altar you see a large sacrificial pit.",
+      "description": "You are standing in front of a highly and freshly bloodstained altar.\nEngraved on the top of the altar is a giant spider with a human head. Looking\ndown from the altar you see a large sacrificial pit.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3854,7 +3854,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the main room to the cell chambers for the slaves to be\nsacrificed. You notice there are no guards around.",
+      "description": "This is the main room to the cell chambers for the slaves to be\nsacrificed. You notice there are no guards around.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3934,7 +3934,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Rotten meat and breads lie about the floor while shackles hang from the\nwalls. The room wreaks of death. You almost become nauseous and decide to leave\nthe room since you were obviously too late to save the slave.",
+      "description": "Rotten meat and breads lie about the floor while shackles hang from the\nwalls. The room wreaks of death. You almost become nauseous and decide to leave\nthe room since you were obviously too late to save the slave.\n",
       "exit": [
         null,
         null,
@@ -3997,7 +3997,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand upon a dais behind the altar. Above you is a enormous illusion\nof a female drow turning into a giant spider and back again. There is a door\nto the west.",
+      "description": "You stand upon a dais behind the altar. Above you is a enormous illusion\nof a female drow turning into a giant spider and back again. There is a door\nto the west.\n",
       "exit": [
         null,
         null,
@@ -4077,7 +4077,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is obviously only a temporary storage place for the collected\ntreasure being rather bare.",
+      "description": "This is obviously only a temporary storage place for the collected\ntreasure being rather bare.\n",
       "exit": [
         null,
         {
@@ -4140,7 +4140,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This one person bedchamber is very elegant. The owner must be held in high\nto get this kind of treatment.",
+      "description": "This one person bedchamber is very elegant. The owner must be held in high\nto get this kind of treatment.\n",
       "exit": [
         null,
         null,

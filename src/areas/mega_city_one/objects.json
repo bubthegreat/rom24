@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A standard weapon in Mega-City One.  It uses general\npurpose ammunition.",
+            "description": "A standard weapon in Mega-City One.  It uses general\npurpose ammunition.\n",
             "keyword": "spit gun"
           }
         }
@@ -109,7 +109,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a set of Grak Brothers knee pads.  They are currently\npopular with the juve and punk gangs.",
+            "description": "It is a set of Grak Brothers knee pads.  They are currently\npopular with the juve and punk gangs.\n",
             "keyword": "knee pads"
           }
         }
@@ -199,7 +199,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Stooky glands are known for the restorative properties.",
+            "description": "Stooky glands are known for the restorative properties.\n",
             "keyword": "stooky gland"
           }
         }
@@ -287,7 +287,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The standard weapon for the city's Judges.  It uses general\nhigh explosive ammunition.",
+            "description": "The standard weapon for the city's Judges.  It uses general\nhigh explosive ammunition.\n",
             "keyword": "lawgiver gun"
           }
         }
@@ -377,7 +377,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This safe looks like not even a Sov-Cit Nuke could open it.\nYou better find the code box.",
+            "description": "This safe looks like not even a Sov-Cit Nuke could open it.\nYou better find the code box.\n",
             "keyword": "safe"
           }
         }
@@ -465,7 +465,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The box looks like some kind of access device.",
+            "description": "The box looks like some kind of access device.\n",
             "keyword": "code box"
           }
         }
@@ -548,7 +548,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 14,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -569,7 +569,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is the same type of bat used by the little spuggers\nto play bashball.",
+            "description": "This is the same type of bat used by the little spuggers\nto play bashball.\n",
             "keyword": "bashball bat"
           }
         }
@@ -653,9 +653,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 1,
+            "level": 18,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -665,19 +665,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 5,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
+            "level": 18,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -689,9 +677,21 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 18,
+            "location": 5,
+            "modifier": 1,
+            "type": -1,
+            "valid": true,
+            "where": 1
+          }
+        },
+        {
+          "__class__/rom24.handler_game.AFFECT_DATA": {
+            "bitvector": 0,
+            "duration": -1,
+            "level": 18,
+            "location": 2,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -710,7 +710,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Obviously of alien manufacture, this blade enhances fighting\nand survival skills.",
+            "description": "Obviously of alien manufacture, this blade enhances fighting\nand survival skills.\n",
             "keyword": "vibroblade"
           }
         }
@@ -803,7 +803,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This vacuum looks well built and will last you many years of\ncleaning pleasure.",
+            "description": "This vacuum looks well built and will last you many years of\ncleaning pleasure.\n",
             "keyword": "vacuum cleaner"
           }
         }
@@ -896,7 +896,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a knife. 'Nuff said. (Marvel joke).",
+            "description": "It is a knife. 'Nuff said. (Marvel joke).\n",
             "keyword": "knife"
           }
         }
@@ -978,7 +978,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 3,
             "modifier": 1,
             "type": -1,
@@ -999,7 +999,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like a noodle freshly made at the Olive Garden.",
+            "description": "It looks like a noodle freshly made at the Olive Garden.\n",
             "keyword": "noodle"
           }
         }
@@ -1081,7 +1081,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 17,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -1102,7 +1102,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a standard Justice Hall issue club.  Many a Perp's\nhead has been bashed with this baby.",
+            "description": "It is a standard Justice Hall issue club.  Many a Perp's\nhead has been bashed with this baby.\n",
             "keyword": "judge club"
           }
         }
@@ -1192,7 +1192,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The key looks like it could be useful.",
+            "description": "The key looks like it could be useful.\n",
             "keyword": "vault key"
           }
         }
@@ -1283,7 +1283,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks like it fits a slot somewhere.",
+            "description": "It looks like it fits a slot somewhere.\n",
             "keyword": "key card"
           }
         }
@@ -1365,7 +1365,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 26,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -1386,7 +1386,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a head judge Justice Hall issue club.  Many a Perp's\nhead has been bashed with this baby.",
+            "description": "It is a head judge Justice Hall issue club.  Many a Perp's\nhead has been bashed with this baby.\n",
             "keyword": "judge club"
           }
         }

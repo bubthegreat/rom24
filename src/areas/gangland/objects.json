@@ -177,9 +177,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -2,
+            "level": 12,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -189,9 +189,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 12,
+            "location": 17,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -453,9 +453,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 4,
+            "level": 9,
+            "location": 17,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -465,9 +465,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": 2,
+            "level": 9,
+            "location": 18,
+            "modifier": 4,
             "type": -1,
             "valid": true,
             "where": 1
@@ -561,9 +561,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
+            "level": 5,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -573,9 +573,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 5,
+            "location": 2,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -754,7 +754,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 7,
             "location": 1,
             "modifier": 1,
             "type": -1,
@@ -850,9 +850,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 3,
+            "level": 9,
+            "location": 14,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -862,9 +862,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 14,
-            "modifier": 5,
+            "level": 9,
+            "location": 18,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -958,9 +958,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -2,
+            "level": 10,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -970,9 +970,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 10,
+            "location": 17,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1067,7 +1067,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -1163,9 +1163,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": -1,
+            "level": 11,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1175,9 +1175,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 11,
+            "location": 18,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1529,7 +1529,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They're worn, but they look suprisingly tough.",
+            "description": "They're worn, but they look suprisingly tough.\n",
             "keyword": "pants black leather"
           }
         }
@@ -1611,7 +1611,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 9,
             "location": 18,
             "modifier": 2,
             "type": -1,
@@ -1707,7 +1707,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 11,
             "location": 18,
             "modifier": -2,
             "type": -1,
@@ -1728,7 +1728,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It appears to be a broken wine bottle, but what do you know about brewing?",
+            "description": "It appears to be a broken wine bottle, but what do you know about brewing?\n",
             "keyword": "bottle broken"
           }
         }

@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Before you, the grove of shadows lies. Giant grey trees are all that\ncan be seen through the thick shadows. A great sense of both power and\nmenace permeates the surrounding area. You have a strange urge to turn\nback and go back the way you've come.\n  A small path leads north into the shadows and back south to the road.",
+      "description": "Before you, the grove of shadows lies. Giant grey trees are all that\ncan be seen through the thick shadows. A great sense of both power and\nmenace permeates the surrounding area. You have a strange urge to turn\nback and go back the way you've come.\n  A small path leads north into the shadows and back south to the road.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -88,11 +88,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -110,7 +110,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -128,7 +128,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -146,7 +146,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -202,11 +202,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small clearing in the shadows.",
+            "description": "You see a small clearing in the shadows.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -224,7 +224,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -242,7 +242,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -260,7 +260,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -316,11 +316,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem the glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem the glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -338,7 +338,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -356,7 +356,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -374,7 +374,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -430,11 +430,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -452,7 +452,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -470,7 +470,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -488,7 +488,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Dark gates loom in the mist.",
+            "description": "Dark gates loom in the mist.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -544,11 +544,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -566,7 +566,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -584,7 +584,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -602,7 +602,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -658,11 +658,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -680,7 +680,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a shadowy tavern.",
+            "description": "You see a shadowy tavern.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -698,7 +698,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -716,7 +716,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -772,11 +772,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -794,7 +794,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -812,7 +812,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -830,7 +830,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -886,11 +886,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All exits lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -908,7 +908,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -926,7 +926,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -944,7 +944,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1000,11 +1000,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All directions lead into shadows, you are very confused.",
+      "description": "You are inside the shadow grove. Giant trees seem to glare at you\nfrom all sides. The shadowy mist obscures most of your vision. Strange\nsounds of moaning and growling come from all directions.\n  All directions lead into shadows, you are very confused.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1022,7 +1022,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1040,7 +1040,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1058,7 +1058,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1114,11 +1114,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small clearing in the shadow grove. There is charred grass\nunderfoot, and the signs of fire here and there. It is almost as if the\nplant life shuns this spot. The shadowy mist hovers all around, obscuring\nyour view into the grove.\n  A small path leads north to some shadowy structure. All other exits are\nshrouded in shadowy mist.",
+      "description": "You are in a small clearing in the shadow grove. There is charred grass\nunderfoot, and the signs of fire here and there. It is almost as if the\nplant life shuns this spot. The shadowy mist hovers all around, obscuring\nyour view into the grove.\n  A small path leads north to some shadowy structure. All other exits are\nshrouded in shadowy mist.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can barely make out some sort of building to the north.",
+            "description": "You can barely make out some sort of building to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1137,7 +1137,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The shadows cloud your vision.",
+            "description": "The shadows cloud your vision.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1194,11 +1194,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have reached the entrance to the high tower of sorcery. The\ntower looms above you at an incredible height. It seems to disappear\ninto the storm clouds above.\n  A diamond gate is to the north, guarded by a huge golem. The trail\nback south has disappeared behind you.",
+      "description": "You have reached the entrance to the high tower of sorcery. The\ntower looms above you at an incredible height. It seems to disappear\ninto the storm clouds above.\n  A diamond gate is to the north, guarded by a huge golem. The trail\nback south has disappeared behind you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The diamond gate looks incredibly strong.",
+            "description": "The diamond gate looks incredibly strong.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1257,11 +1257,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the high tower of sorcery. The sight is truly amazing.\nFrom here, it is obvious that somehow, the tower is much larger on the\ninside than it is on the outside. Young mages walk about, completely\noblivious to your presence.\n  Exits lead north to the common room, west to the dinning room, east to\na plain hallway and back south through the gate.",
+      "description": "You are inside the high tower of sorcery. The sight is truly amazing.\nFrom here, it is obvious that somehow, the tower is much larger on the\ninside than it is on the outside. Young mages walk about, completely\noblivious to your presence.\n  Exits lead north to the common room, west to the dinning room, east to\na plain hallway and back south through the gate.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The common room looks quite busy and noisy.",
+            "description": "The common room looks quite busy and noisy.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1371,7 +1371,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the common room. There are many apprentice warlocks here\ntalking and resting, playing games, comparing notes. Obviously they\nare taking a break from their rigorous studies. There are benches,\ntables and a small water fountain here, otherwise the room is quite\nunremarkable.\n  Exits lead off in all directions.",
+      "description": "You are in the common room. There are many apprentice warlocks here\ntalking and resting, playing games, comparing notes. Obviously they\nare taking a break from their rigorous studies. There are benches,\ntables and a small water fountain here, otherwise the room is quite\nunremarkable.\n  Exits lead off in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1393,7 +1393,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The mages bar can be seen to the east.",
+            "description": "The mages bar can be seen to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1485,7 +1485,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway, it seems rather unremarkable.\n  The hallway continues east and back west.",
+      "description": "You are in a long hallway, it seems rather unremarkable.\n  The hallway continues east and back west.\n",
       "exit": [
         null,
         {
@@ -1565,7 +1565,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the dining area of the student mages. From the number of\ntables and chairs here, you can see that this room could easily seat\nseveral hundred people. It is oddly deserted here, obviously not meal time.\n  Exits lead west to the kitchen, and back east.",
+      "description": "You are in the dining area of the student mages. From the number of\ntables and chairs here, you can see that this room could easily seat\nseveral hundred people. It is oddly deserted here, obviously not meal time.\n  Exits lead west to the kitchen, and back east.\n",
       "exit": [
         null,
         {
@@ -1645,7 +1645,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark hallway. It is apparent that this area is seldom\nused by the regular occupants of the tower. Dust covers the floors\nhere.\n  The faint outline of a trapdoor can be seen in the dust.",
+      "description": "You are in a dark hallway. It is apparent that this area is seldom\nused by the regular occupants of the tower. Dust covers the floors\nhere.\n  The faint outline of a trapdoor can be seen in the dust.\n",
       "exit": [
         null,
         null,
@@ -1725,7 +1725,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in mages tavern. The air is smokey and filled with the smells\nof foreign food and drink. The other patrons pay you little heed, as\nthey obviously have more interesting things to contemplate. Strick the\nbartender is here waiting to take your order.\n  The only exit leads back west.",
+      "description": "You are in mages tavern. The air is smokey and filled with the smells\nof foreign food and drink. The other patrons pay you little heed, as\nthey obviously have more interesting things to contemplate. Strick the\nbartender is here waiting to take your order.\n  The only exit leads back west.\n",
       "exit": [
         null,
         null,
@@ -1788,7 +1788,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the High Tower's store of magic. Tatorious stands behind\nthe counter, selling all sorts of herbs, parchment and other reagents\nused in magical studies.\n  The only exit leads back east to the common room.",
+      "description": "You are in the High Tower's store of magic. Tatorious stands behind\nthe counter, selling all sorts of herbs, parchment and other reagents\nused in magical studies.\n  The only exit leads back east to the common room.\n",
       "exit": [
         null,
         {
@@ -1851,7 +1851,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small kitchen. All the usual kitchen type utensils and\nequipment is here, including some not so usual ones. Among the later,\na huge black oven against one wall, it must be at least 12 feet high.\nOpposite the oven is an equally enormous meat locker, large enough to\ncomfortably store several hapless adventurers no doubt. In the middle of\nthe room, hanging in mid-air is a spice rack.",
+      "description": "You are in a small kitchen. All the usual kitchen type utensils and\nequipment is here, including some not so usual ones. Among the later,\na huge black oven against one wall, it must be at least 12 feet high.\nOpposite the oven is an equally enormous meat locker, large enough to\ncomfortably store several hapless adventurers no doubt. In the middle of\nthe room, hanging in mid-air is a spice rack.\n",
       "exit": [
         null,
         {
@@ -1914,7 +1914,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are below the trapdoor. It is very dark and dusty here, very little\nlight filters through from above. A faint sound of dripping water can be\nheard in the distance below.\n  A rope ladder leads down.",
+      "description": "You are below the trapdoor. It is very dark and dusty here, very little\nlight filters through from above. A faint sound of dripping water can be\nheard in the distance below.\n  A rope ladder leads down.\n",
       "exit": [
         null,
         null,
@@ -1994,7 +1994,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a damp intersection of what seems to be the basement of the\ntower. The sound of running water can be heard coming from the south,\nother than that, an almost tangible stillness fills the air.\n  Passages lead off in all directions, and a ladder leads up.",
+      "description": "You are in a damp intersection of what seems to be the basement of the\ntower. The sound of running water can be heard coming from the south,\nother than that, an almost tangible stillness fills the air.\n  Passages lead off in all directions, and a ladder leads up.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2016,7 +2016,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A faint light can be seen in the distance up the east passage.",
+            "description": "A faint light can be seen in the distance up the east passage.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2125,7 +2125,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a dark passage which ends in a stout wooden door.\nOther then through the door, the only apparent exit is back the way you\ncame.",
+      "description": "You are at the end of a dark passage which ends in a stout wooden door.\nOther then through the door, the only apparent exit is back the way you\ncame.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2205,7 +2205,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a dark passage. A half opened door is to the east,\nshedding soft light around the edges. Faint snoring sounds can be heard\nbehind the door.\n  Exits lead east through the door, or back west.",
+      "description": "You are at the end of a dark passage. A half opened door is to the east,\nshedding soft light around the edges. Faint snoring sounds can be heard\nbehind the door.\n  Exits lead east through the door, or back west.\n",
       "exit": [
         null,
         {
@@ -2285,7 +2285,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the edge of a stagnant pool of water. The smell here is quite\nnauseating. This is apparently where the denizens of the tower dispose of\ntheir garbage. Faint gurgling can be heard from beneath the surface of the\npool.\n  Exits lead back north, or perhaps for the very adventurous, down into the\npool.",
+      "description": "You are at the edge of a stagnant pool of water. The smell here is quite\nnauseating. This is apparently where the denizens of the tower dispose of\ntheir garbage. Faint gurgling can be heard from beneath the surface of the\npool.\n  Exits lead back north, or perhaps for the very adventurous, down into the\npool.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2311,7 +2311,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "No light penetrates the gloom of the stagnant pool.",
+            "description": "No light penetrates the gloom of the stagnant pool.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2365,7 +2365,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark passage, which comes to an abrupt stop at what appears\nto be a cave-in to the west. It is certainly unpassable, and perhaps quite\ndangerous just being this close.\n  The only exit leads back east.",
+      "description": "You are in a dark passage, which comes to an abrupt stop at what appears\nto be a cave-in to the west. It is certainly unpassable, and perhaps quite\ndangerous just being this close.\n  The only exit leads back east.\n",
       "exit": [
         null,
         {
@@ -2428,7 +2428,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark cell. Straw and dirt cover the floors here, it is\nvery dark. Someone, or something seems to be chained to the far wall.\n  The only exit is back south.",
+      "description": "You are in a dark cell. Straw and dirt cover the floors here, it is\nvery dark. Someone, or something seems to be chained to the far wall.\n  The only exit is back south.\n",
       "exit": [
         null,
         null,
@@ -2491,7 +2491,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the Jailor's office. It is rather messy here. Judging by the\nsleeping form of the Jailor on duty, you can surmise that very few, if any\nprisoners survive long enough to spend much time in these dank dungeons.\n  The only exit leads back west.",
+      "description": "You are in the Jailor's office. It is rather messy here. Judging by the\nsleeping form of the Jailor on duty, you can surmise that very few, if any\nprisoners survive long enough to spend much time in these dank dungeons.\n  The only exit leads back west.\n",
       "exit": [
         null,
         null,
@@ -2554,7 +2554,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As you dive beneath the putrid waters, you feel a strong tug and a whirlpool\ndrags you under.  You are sucked into blackness.  You feel your lungs burst\nfrom lack of oxygen.  Just as you feel your life fading, you notice a change in\ndirection ... and are sucked under by a rip tide.",
+      "description": "As you dive beneath the putrid waters, you feel a strong tug and a whirlpool\ndrags you under.  You are sucked into blackness.  You feel your lungs burst\nfrom lack of oxygen.  Just as you feel your life fading, you notice a change in\ndirection ... and are sucked under by a rip tide.\n",
       "exit": [
         null,
         null,
@@ -2600,7 +2600,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2714,7 +2714,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.",
+      "description": "You are at a bend in the hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2828,7 +2828,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small store room. Assorted junk is piled on shelves or\nleaning against walls.\n  The only apparent exit it back south.",
+      "description": "You are in a small store room. Assorted junk is piled on shelves or\nleaning against walls.\n  The only apparent exit it back south.\n",
       "exit": [
         null,
         null,
@@ -2891,7 +2891,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a dark broom closet. Many straw brooms and other cleaning\ninstruments have been left here, apparently unused (perhaps the maid quit?).\n  The only exit leads back north to the hallway.",
+      "description": "You are in a dark broom closet. Many straw brooms and other cleaning\ninstruments have been left here, apparently unused (perhaps the maid quit?).\n  The only exit leads back north to the hallway.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2954,7 +2954,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a\nfaint magical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a\nfaint magical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3017,7 +3017,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The walls shed a warm light",
+            "description": "The walls shed a warm light\n",
             "keyword": "walls wall"
           }
         }
@@ -3058,7 +3058,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the chamber of the tower guardians. It is rather sparsely\nfurnished, but then again the odd occupants don't look to need furniture.\nHere and there a disembodied pair of hands or eyes flits about.",
+      "description": "You are in the chamber of the tower guardians. It is rather sparsely\nfurnished, but then again the odd occupants don't look to need furniture.\nHere and there a disembodied pair of hands or eyes flits about.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3121,7 +3121,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small guest bedroom. A small cot is in one corner, and a\ndusty mirror on one wall, other than that the room looks quite bare, and\nunused.\n  The only apparent exit leads back west to the hallway.",
+      "description": "You are in a small guest bedroom. A small cot is in one corner, and a\ndusty mirror on one wall, other than that the room looks quite bare, and\nunused.\n  The only apparent exit leads back west to the hallway.\n",
       "exit": [
         null,
         null,
@@ -3150,7 +3150,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Why, someone seems to be looking back at you from the other side!",
+            "description": "Why, someone seems to be looking back at you from the other side!\n",
             "keyword": "mirror"
           }
         }
@@ -3191,7 +3191,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a comfortable looking bedroom. A small globe of magical energy\nfloats overhead, providing light. A small cot is in one corner looking\never so comfortable, so comfortable in fact ...someone is sleeping in it.\n  The only apparent exit leads back west to the hallway.",
+      "description": "You are in a comfortable looking bedroom. A small globe of magical energy\nfloats overhead, providing light. A small cot is in one corner looking\never so comfortable, so comfortable in fact ...someone is sleeping in it.\n  The only apparent exit leads back west to the hallway.\n",
       "exit": [
         null,
         null,
@@ -3254,7 +3254,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading from the south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  Stairs lead up to the next level and the hallway leads back south.",
+      "description": "You are in a long hallway leading from the south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  Stairs lead up to the next level and the hallway leads back south.\n",
       "exit": [
         null,
         {
@@ -3351,7 +3351,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in what looks to have once been a guest bed room. The walls are\nblackened and burnt by what you could only imagine to be magical fire.\nThere is no sign of the previous occupant, undoubtedly he left in a hurry.\n  The only exit leads back west to the hallway.",
+      "description": "You are in what looks to have once been a guest bed room. The walls are\nblackened and burnt by what you could only imagine to be magical fire.\nThere is no sign of the previous occupant, undoubtedly he left in a hurry.\n  The only exit leads back west to the hallway.\n",
       "exit": [
         null,
         null,
@@ -3414,7 +3414,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading west from here. The walls emit a faint\nmagical glow which provides enough light to see by. Some faint moonlight\ncan be seen in the culdesac to the east.\n  The hallway continues west and stairs lead down to the level below.",
+      "description": "You are in a long hallway leading west from here. The walls emit a faint\nmagical glow which provides enough light to see by. Some faint moonlight\ncan be seen in the culdesac to the east.\n  The hallway continues west and stairs lead down to the level below.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3436,7 +3436,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Faint moonlight can be seen to the east",
+            "description": "Faint moonlight can be seen to the east\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3528,7 +3528,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small culdesac. A window to the east is letting in moonlight\nand a pleasant breeze. Through it, the surrounding country side can be seen.\n  The only apparent exit leads back west to the hallway.",
+      "description": "You are in a small culdesac. A window to the east is letting in moonlight\nand a pleasant breeze. Through it, the surrounding country side can be seen.\n  The only apparent exit leads back west to the hallway.\n",
       "exit": [
         null,
         null,
@@ -3557,7 +3557,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Stretching out as far as the eye can see is a canopy of dark tree tops\nwhich can only be the Haon-Dor-Dark Forest. A faint light in the distance\nto the northeast marks what is probably the city of midgaard.",
+            "description": "Stretching out as far as the eye can see is a canopy of dark tree tops\nwhich can only be the Haon-Dor-Dark Forest. A faint light in the distance\nto the northeast marks what is probably the city of midgaard.\n",
             "keyword": "window east"
           }
         }
@@ -3598,7 +3598,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the barracks of the apprentice magic users. Here and there, a\nyoung apprentice sits engrossed in magical study, or practicing a feeble\ncantrip. Cots line the walls, and the room continues west.",
+      "description": "You are in the barracks of the apprentice magic users. Here and there, a\nyoung apprentice sits engrossed in magical study, or practicing a feeble\ncantrip. Cots line the walls, and the room continues west.\n",
       "exit": [
         null,
         null,
@@ -3678,7 +3678,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  There is a door to the north, and the hallway continues west or back east.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  There is a door to the north, and the hallway continues west or back east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3775,7 +3775,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the barracks of the apprentice magic users. Here and there, a\nyoung apprentice sits engrossed in magical study, or practicing a feeble\ncantrip. Cots line the walls, and the room continues east.",
+      "description": "You are in the barracks of the apprentice magic users. Here and there, a\nyoung apprentice sits engrossed in magical study, or practicing a feeble\ncantrip. Cots line the walls, and the room continues east.\n",
       "exit": [
         null,
         {
@@ -3855,11 +3855,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by. Flashes of light can\nbe seen under the doorway to the north.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by. Flashes of light can\nbe seen under the doorway to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A flash of blue light momentarily lights up the doors outline",
+            "description": "A flash of blue light momentarily lights up the doors outline\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -3952,7 +3952,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small workshop. Writing implements and parchment are strewn\nabout on a few worktables. In the far corner several young mages have a\nsmall kitten cornered and seem to be testing spells upon it.\n  The only apparent exit leads back south to the hallway.",
+      "description": "You are in a small workshop. Writing implements and parchment are strewn\nabout on a few worktables. In the far corner several young mages have a\nsmall kitten cornered and seem to be testing spells upon it.\n  The only apparent exit leads back south to the hallway.\n",
       "exit": [
         null,
         null,
@@ -4015,7 +4015,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues south and back east.",
+      "description": "You are at a bend in the hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues south and back east.\n",
       "exit": [
         null,
         {
@@ -4095,7 +4095,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  There is a closed metal door to the west.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  There is a closed metal door to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4192,7 +4192,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large classroom filled with bored looking students of the\nart. The instructor stops in his lecture on the fine uses of magic missile\nat your entry and lunges to attack you.\n  The only apparent exit is back east to the hallway.",
+      "description": "You are in a large classroom filled with bored looking students of the\nart. The instructor stops in his lecture on the fine uses of magic missile\nat your entry and lunges to attack you.\n  The only apparent exit is back east to the hallway.\n",
       "exit": [
         null,
         {
@@ -4255,7 +4255,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4352,7 +4352,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4449,7 +4449,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in an empty classroom. Some strange sigils are written on a\nblackboard which is floating in the air here. Other than a few desks,\nit is bare of furnishings.\n  The only apparent exit leads back east to the hallway.",
+      "description": "You are in an empty classroom. Some strange sigils are written on a\nblackboard which is floating in the air here. Other than a few desks,\nit is bare of furnishings.\n  The only apparent exit leads back east to the hallway.\n",
       "exit": [
         null,
         {
@@ -4512,7 +4512,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues east and north.",
+      "description": "You are at a bend in the hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues east and north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4592,7 +4592,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in an apparently empty classroom. A strange feeling of being\nwatched comes over you, and you hear the faint rustle of robes.\n  The only apparent exit is back east to the hallway.",
+      "description": "You are in an apparently empty classroom. A strange feeling of being\nwatched comes over you, and you hear the faint rustle of robes.\n  The only apparent exit is back east to the hallway.\n",
       "exit": [
         null,
         {
@@ -4655,7 +4655,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A sturdy iron door can be seen to the south.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A sturdy iron door can be seen to the south.\n",
       "exit": [
         null,
         {
@@ -4752,7 +4752,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  There is a large oaken door to the south.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  There is a large oaken door to the south.\n",
       "exit": [
         null,
         {
@@ -4849,7 +4849,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small amphitheater. Rows of comfortable looking chairs circle\na large podium. The echos of your footsteps seem very loud here.\n  The only apparent exit leads north to the hallway.",
+      "description": "You are in a small amphitheater. Rows of comfortable looking chairs circle\na large podium. The echos of your footsteps seem very loud here.\n  The only apparent exit leads north to the hallway.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4912,7 +4912,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow providing enough light to see by.\n  A small door can be seen to the south.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow providing enough light to see by.\n  A small door can be seen to the south.\n",
       "exit": [
         null,
         {
@@ -5009,7 +5009,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large training room. It is filled with battle scared manikins\n, and many other devices used in the practice of fighting.",
+      "description": "You are in a large training room. It is filled with battle scared manikins\n, and many other devices used in the practice of fighting.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5072,7 +5072,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues north and west.",
+      "description": "You are at a bend in the hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5152,7 +5152,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large room used for duals arcane. The walls, ceiling and\nfloor all bare the scars of many fiery spells, but still look quite strong\nand hold fast.\n  The only exit leads north to the hallway.",
+      "description": "You are in a large room used for duals arcane. The walls, ceiling and\nfloor all bare the scars of many fiery spells, but still look quite strong\nand hold fast.\n  The only exit leads north to the hallway.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5215,7 +5215,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A doorway can be seen to the east.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A doorway can be seen to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5312,7 +5312,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A wooden door can been seen to the east.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A wooden door can been seen to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5409,7 +5409,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large comfortable looking lounge. Off duty spell teachers\nare here relaxing in their idle time. A large coffee machine is against\nthe far wall.\n  The only apparent exit leads back west to the hallway.",
+      "description": "You are in a large comfortable looking lounge. Off duty spell teachers\nare here relaxing in their idle time. A large coffee machine is against\nthe far wall.\n  The only apparent exit leads back west to the hallway.\n",
       "exit": [
         null,
         null,
@@ -5472,7 +5472,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large, plush bedroom. The owner is obviously someone of high\nstanding in the magical community here. An ice mirror is on one wall, and\na scrying globe sit on a stand in the middle of the room. An enormous bed\ncan be seen floating about a meter above the floor.\n  The only exit leads back west to the hallway.",
+      "description": "You are in a large, plush bedroom. The owner is obviously someone of high\nstanding in the magical community here. An ice mirror is on one wall, and\na scrying globe sit on a stand in the middle of the room. An enormous bed\ncan be seen floating about a meter above the floor.\n  The only exit leads back west to the hallway.\n",
       "exit": [
         null,
         null,
@@ -5535,7 +5535,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow providing enough light to see by.\n  A glass door can be seen to the east.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow providing enough light to see by.\n  A glass door can be seen to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5632,7 +5632,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small, well kept study. Ancient tomes are on shelves on the\nwalls, A huge table sits in the middle of the room, with maps weighted\ndown upon it. The only light source here comes from an interestingly non-\nmagical oil lamp.\n  The only apparent exit leads back west to the hallway.",
+      "description": "You are in a small, well kept study. Ancient tomes are on shelves on the\nwalls, A huge table sits in the middle of the room, with maps weighted\ndown upon it. The only light source here comes from an interestingly non-\nmagical oil lamp.\n  The only apparent exit leads back west to the hallway.\n",
       "exit": [
         null,
         null,
@@ -5695,7 +5695,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a long hallway. The walls emit a faint magical glow\nwhich provides enough light to see by. A lesser guardian is here keeping\nsilent watch on the entrance to the levels above.\n  Stairs lead up and the hallway continues back south.",
+      "description": "You are at the end of a long hallway. The walls emit a faint magical glow\nwhich provides enough light to see by. A lesser guardian is here keeping\nsilent watch on the entrance to the levels above.\n  Stairs lead up and the hallway continues back south.\n",
       "exit": [
         null,
         null,
@@ -5775,7 +5775,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are atop a stairway. The halls here look quite a bit less used than\nthose below. Obviously access to these magic filled corridors is limited\nto those of the upper echelon of mages. The walls here emit a faint blue\nmagical aura which provides some light.\n  The hallway leads west from here and the stairs go down.",
+      "description": "You are atop a stairway. The halls here look quite a bit less used than\nthose below. Obviously access to these magic filled corridors is limited\nto those of the upper echelon of mages. The walls here emit a faint blue\nmagical aura which provides some light.\n  The hallway leads west from here and the stairs go down.\n",
       "exit": [
         null,
         null,
@@ -5855,7 +5855,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway stretching east and west. The walls here emit\na faint magical energy providing enough light to see by.\n  There is a thick looking wooden door to the north.",
+      "description": "You are in a long hallway stretching east and west. The walls here emit\na faint magical energy providing enough light to see by.\n  There is a thick looking wooden door to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -5952,7 +5952,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small office. It looks like a calligrapher's study, there\nare quills, inkpots and parchments all about on desks and worktables.\nA section to the west seems to be curtained off, but the flicker of a\ncandle can be seen through the curtain.",
+      "description": "You are in a small office. It looks like a calligrapher's study, there\nare quills, inkpots and parchments all about on desks and worktables.\nA section to the west seems to be curtained off, but the flicker of a\ncandle can be seen through the curtain.\n",
       "exit": [
         null,
         null,
@@ -6032,7 +6032,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         null,
         {
@@ -6112,7 +6112,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the workshop of the tower's master scribe. Many half finished\nscrolls lay on the writing table in the center of the room. A giant candle\nflickering with soft blue flames provides the only light here.\n  The only apparent exit is the way you came in.",
+      "description": "You are in the workshop of the tower's master scribe. Many half finished\nscrolls lay on the writing table in the center of the room. A giant candle\nflickering with soft blue flames provides the only light here.\n  The only apparent exit is the way you came in.\n",
       "exit": [
         null,
         {
@@ -6175,11 +6175,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A half closed door can be seen to the north.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A half closed door can be seen to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A dark room can be seen through the half opened door",
+            "description": "A dark room can be seen through the half opened door\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -6272,7 +6272,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small dark store room. A few common items are stacked upon\nthe shelves here, but very little looks interesting.",
+      "description": "You are in a small dark store room. A few common items are stacked upon\nthe shelves here, but very little looks interesting.\n",
       "exit": [
         null,
         null,
@@ -6335,7 +6335,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the long hallway. The walls emit a faint magical\nglow which provides enough light to see by.\n  The hallway continues south and east from here.",
+      "description": "You are at a bend in the long hallway. The walls emit a faint magical\nglow which provides enough light to see by.\n  The hallway continues south and east from here.\n",
       "exit": [
         null,
         {
@@ -6415,7 +6415,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  An iron bound door can be seen to the west.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  An iron bound door can be seen to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6512,7 +6512,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  The sharp sound of metal on metal can be heard to the west.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  The sharp sound of metal on metal can be heard to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6609,7 +6609,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large store room. Bins of ores, minerals and other rare\nmaterials are here along with many neatly stacked piles of precious metals.\nA large cabinet with sigils of warding is bolted to one wall.\n  The ring of metal on metal can be heard to the south.",
+      "description": "You are in a large store room. Bins of ores, minerals and other rare\nmaterials are here along with many neatly stacked piles of precious metals.\nA large cabinet with sigils of warding is bolted to one wall.\n  The ring of metal on metal can be heard to the south.\n",
       "exit": [
         null,
         {
@@ -6689,7 +6689,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6769,7 +6769,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a very hot room. Against one wall is a large forge, magical\nfires crackle within and heavy blue smoke pours into a vent in the ceiling.\nA rune-encrusted mithril anvil is in the center of the room, looking well\nused. Other tools of metallurgy hang on a rack which floats about three\nmeters in the air of its own force.",
+      "description": "You are in a very hot room. Against one wall is a large forge, magical\nfires crackle within and heavy blue smoke pours into a vent in the ceiling.\nA rune-encrusted mithril anvil is in the center of the room, looking well\nused. Other tools of metallurgy hang on a rack which floats about three\nmeters in the air of its own force.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6819,7 +6819,7 @@
             "is_broken": false,
             "key": -1,
             "key_vnum": null,
-            "keyword": "door",
+            "keyword": "door ",
             "name": "Exit door 1381 to 1382",
             "to_room": null,
             "to_room_vnum": 1382
@@ -6883,7 +6883,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have entered the master enchanter's chamber. Upon all the walls here\nare racks of finely crafted weapons. A huge chest with a glowing lock is\nset to one side. Several unfinished looking blades rest atop a small work\ntable.",
+      "description": "You have entered the master enchanter's chamber. Upon all the walls here\nare racks of finely crafted weapons. A huge chest with a glowing lock is\nset to one side. Several unfinished looking blades rest atop a small work\ntable.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -6946,7 +6946,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in a long hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues north and east.",
+      "description": "You are at a bend in a long hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7026,7 +7026,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A steel door can be seen to the south.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A steel door can be seen to the south.\n",
       "exit": [
         null,
         {
@@ -7123,7 +7123,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         null,
         {
@@ -7203,7 +7203,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small laboratory. Many strange instruments, vials, bottles\nand some scrawled notes are piled about a workbench. This room is very\nuntidy, looking almost abandoned, or used by a madman.\n  The only apparent exits are east and north.",
+      "description": "You are in a small laboratory. Many strange instruments, vials, bottles\nand some scrawled notes are piled about a workbench. This room is very\nuntidy, looking almost abandoned, or used by a madman.\n  The only apparent exits are east and north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7283,7 +7283,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  You can see a steel door to the south.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  You can see a steel door to the south.\n",
       "exit": [
         null,
         {
@@ -7380,7 +7380,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the workroom of The Mad Alchemist. Bubbling braziers, long\nglass tubes and scores of oddly shaped vials and bottles are everywhere.\nIt is incredibly messy here, crushed glass and other trash litter the floor.\n  The only apparent exit is the one you entered by.",
+      "description": "You are in the workroom of The Mad Alchemist. Bubbling braziers, long\nglass tubes and scores of oddly shaped vials and bottles are everywhere.\nIt is incredibly messy here, crushed glass and other trash litter the floor.\n  The only apparent exit is the one you entered by.\n",
       "exit": [
         null,
         null,
@@ -7443,7 +7443,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in a long hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues north and west.",
+      "description": "You are at a bend in a long hallway. The walls emit a faint magical glow\nwhich provides enough light to see by.\n  The hallway continues north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7523,7 +7523,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large room with a five pointed star etched into the floor.\nA crackling energy field can be seen to the south, it looks quite dangerous.",
+      "description": "You are in a large room with a five pointed star etched into the floor.\nA crackling energy field can be seen to the south, it looks quite dangerous.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7546,7 +7546,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The energy field crackles and glows, nothing seems to be beyond.",
+            "description": "The energy field crackles and glows, nothing seems to be beyond.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -7603,7 +7603,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A bronze door can be seen to the east.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A bronze door can be seen to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7700,7 +7700,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You feel a stomach twisting sensation as you enter the energy field.\nNice going!  You might as well wait here until the wizard who built this\ntrap comes back to imprison your soul as well as your body.",
+      "description": "You feel a stomach twisting sensation as you enter the energy field.\nNice going!  You might as well wait here until the wizard who built this\ntrap comes back to imprison your soul as well as your body.\n",
       "exit": [
         null,
         {
@@ -7831,7 +7831,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A bronze door can be seen to the east.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A bronze door can be seen to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -7928,7 +7928,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in an empty room. It is both quiet and comfortable here, it looks\nlike a safe place to rest.",
+      "description": "You are in an empty room. It is both quiet and comfortable here, it looks\nlike a safe place to rest.\n",
       "exit": [
         null,
         null,
@@ -7991,7 +7991,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the chambers of the tower's master of charm. Some straw and\ndirt litters the floor here, it looks to have been recently used by wild\nanimals.\n  Strange sounds can be heard through the bars to the north.",
+      "description": "You are in the chambers of the tower's master of charm. Some straw and\ndirt litters the floor here, it looks to have been recently used by wild\nanimals.\n  Strange sounds can be heard through the bars to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8071,7 +8071,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8151,7 +8151,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the animal pens. Many caged animals are here looking unhappy.\nObviously they are destined to be enslaved, or used in some cruel magical\nexperimentation.",
+      "description": "You are in the animal pens. Many caged animals are here looking unhappy.\nObviously they are destined to be enslaved, or used in some cruel magical\nexperimentation.\n",
       "exit": [
         null,
         null,
@@ -8214,7 +8214,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a long north-south hallway. The walls emit a faint\nmagical glow which provides enough light to see by.\n  Stairs here lead up to the next level, and the hallway continues south.",
+      "description": "You are at the end of a long north-south hallway. The walls emit a faint\nmagical glow which provides enough light to see by.\n  Stairs here lead up to the next level, and the hallway continues south.\n",
       "exit": [
         null,
         null,
@@ -8294,7 +8294,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are atop the stairway to the upper levels of the high tower. The walls\nemit a faint magical glow which provides enough light to see by.\n  A hallway leads west from here, and the stairs lead down.",
+      "description": "You are atop the stairway to the upper levels of the high tower. The walls\nemit a faint magical glow which provides enough light to see by.\n  A hallway leads west from here, and the stairs lead down.\n",
       "exit": [
         null,
         null,
@@ -8374,7 +8374,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A silver door can be seen to the north.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A silver door can be seen to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8471,7 +8471,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large store room. Raw materials are neatly bundled and piled\nhere and here. Many freshly cut staves rods and wands of different sizes\nare here.\n  You can see a silver door to the west.",
+      "description": "You are in a large store room. Raw materials are neatly bundled and piled\nhere and here. Many freshly cut staves rods and wands of different sizes\nare here.\n  You can see a silver door to the west.\n",
       "exit": [
         null,
         null,
@@ -8551,7 +8551,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the chambers of the master spell binder. Unlike other work\nshops of similar nature, this one is without furnishings or tools. The\nspell binder obviously needs none for the working of his art.\n  A silver door can be seen to the west.",
+      "description": "You are in the chambers of the master spell binder. Unlike other work\nshops of similar nature, this one is without furnishings or tools. The\nspell binder obviously needs none for the working of his art.\n  A silver door can be seen to the west.\n",
       "exit": [
         null,
         {
@@ -8631,7 +8631,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have discovered the cache of the master spell binder. There are two\nvery large silver chased cabinets here, other than that, the room is bare.\n  A silver door can be seen to the south.",
+      "description": "You have discovered the cache of the master spell binder. There are two\nvery large silver chased cabinets here, other than that, the room is bare.\n  A silver door can be seen to the south.\n",
       "exit": [
         null,
         {
@@ -8711,7 +8711,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         null,
         {
@@ -8791,7 +8791,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A silver door can be seen to the north.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A silver door can be seen to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -8888,7 +8888,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the long hallway. The walls emit a faint magical\nglow which provides enough light to see by.\n  The hallway continues east and south.",
+      "description": "You are at a bend in the long hallway. The walls emit a faint magical\nglow which provides enough light to see by.\n  The hallway continues east and south.\n",
       "exit": [
         null,
         {
@@ -8968,7 +8968,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -9048,7 +9048,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A rusty old door can be seen to the west.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A rusty old door can be seen to the west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -9145,7 +9145,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the golem master's workshop. A few unfinished looking humanoid\nforms of different make are here, some moving, some not. The animated forms\nlunge to attack you.",
+      "description": "You are in the golem master's workshop. A few unfinished looking humanoid\nforms of different make are here, some moving, some not. The animated forms\nlunge to attack you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -9259,7 +9259,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small store room. Large chunks of clay, stone, wood and many\nother raw materials are here.",
+      "description": "You are in a small store room. Large chunks of clay, stone, wood and many\nother raw materials are here.\n",
       "exit": [
         null,
         null,
@@ -9322,7 +9322,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the golem chamber. Golems made of every imaginable material\nare here, ranging in size from a hand-span to nearly the ceiling. They all\nseem to be sleeping.",
+      "description": "You are in the golem chamber. Golems made of every imaginable material\nare here, ranging in size from a hand-span to nearly the ceiling. They all\nseem to be sleeping.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -9385,7 +9385,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It is very dark here...",
+      "description": "It is very dark here...\n",
       "exit": [
         null,
         null,
@@ -9465,7 +9465,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -9545,7 +9545,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the long hallway. The walls emit a faint magical\nglow which provides enough light to see by.\n  The hallway continues north and east from here.",
+      "description": "You are at a bend in the long hallway. The walls emit a faint magical\nglow which provides enough light to see by.\n  The hallway continues north and east from here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -9625,7 +9625,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         null,
         {
@@ -9705,7 +9705,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  An emerald door can be seen to the south.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  An emerald door can be seen to the south.\n",
       "exit": [
         null,
         {
@@ -9802,7 +9802,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the chamber of the master of illusions. The walls here are\never-changing in color and texture, as if they were reforming before your\nvery eyes. Many splendorous treasures lie all around in heaps and piles, or\nat least they seem to be treasures...",
+      "description": "You are in the chamber of the master of illusions. The walls here are\never-changing in color and texture, as if they were reforming before your\nvery eyes. Many splendorous treasures lie all around in heaps and piles, or\nat least they seem to be treasures...\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -9882,7 +9882,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the bedroom of the master of illusions. Strange looking items\nand artifacts float here and there in the air. The ripples of strong magic\ncan be felt everywhere.\n  The room seems much larger than it looks...",
+      "description": "You are in the bedroom of the master of illusions. Strange looking items\nand artifacts float here and there in the air. The ripples of strong magic\ncan be felt everywhere.\n  The room seems much larger than it looks...\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -9996,7 +9996,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A glass door can be seen to the south.",
+      "description": "You are in a long hallway leading east and west. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A glass door can be seen to the south.\n",
       "exit": [
         null,
         {
@@ -10093,7 +10093,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a meditation chamber. It is very silent here, in fact you\ncan not even hear your own footsteps.\n  You feel very peaceful.",
+      "description": "You are in a meditation chamber. It is very silent here, in fact you\ncan not even hear your own footsteps.\n  You feel very peaceful.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -10156,7 +10156,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the long hallway. The walls emit a faint magical\nglow which provides enough light to see by.\n  The hallway continues north and west from here.",
+      "description": "You are at a bend in the long hallway. The walls emit a faint magical\nglow which provides enough light to see by.\n  The hallway continues north and west from here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -10236,7 +10236,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A blackened door can be seen to the east.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n  A blackened door can be seen to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -10333,7 +10333,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large dark room. The air here seems quite stale, and a sense\nof extreme dread comes over you. The stench of rotten flesh seems to be\nwafting in from the open doorway to the north.",
+      "description": "You are in a large dark room. The air here seems quite stale, and a sense\nof extreme dread comes over you. The stench of rotten flesh seems to be\nwafting in from the open doorway to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -10413,11 +10413,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large dark room. The stench here makes you gag and wretch.\nThere are body parts and half rotted corpses strewn about with complete\nabandon. Several operating tables with still forms that resemble nothing\nyou've ever seen alive are here.\n  Tortured screams can be heard from the north.",
+      "description": "You are in a large dark room. The stench here makes you gag and wretch.\nThere are body parts and half rotted corpses strewn about with complete\nabandon. Several operating tables with still forms that resemble nothing\nyou've ever seen alive are here.\n  Tortured screams can be heard from the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Upon gazing northwards, you are filled with deep dread",
+            "description": "Upon gazing northwards, you are filled with deep dread\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -10493,7 +10493,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the lair of the evil Necromancer. Undead minions of all types,\nhuman and otherwise stand here waiting to do their master's bidding. Some\nglowing arcane sigils have been etched into walls and floor, no doubt to\nprotect the evil master from his own ungodly creations.",
+      "description": "You are in the lair of the evil Necromancer. Undead minions of all types,\nhuman and otherwise stand here waiting to do their master's bidding. Some\nglowing arcane sigils have been etched into walls and floor, no doubt to\nprotect the evil master from his own ungodly creations.\n",
       "exit": [
         null,
         null,
@@ -10556,7 +10556,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -10636,7 +10636,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.",
+      "description": "You are in a long hallway leading north and south. The walls emit a faint\nmagical glow which provides enough light to see by.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -10716,7 +10716,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a long hallway. The walls here glow with a faint\nmagical energy which provides plenty of light.\n  Stairs lead up to the next level here and the hallway continues south.",
+      "description": "You are at the end of a long hallway. The walls here glow with a faint\nmagical energy which provides plenty of light.\n  Stairs lead up to the next level here and the hallway continues south.\n",
       "exit": [
         null,
         null,
@@ -10796,7 +10796,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the east end of a long corridor. Obsidian walls engraved with\nancient runes of power stretch out before you. Magical energies seem to\ncrackle with power all around and whisper in tongues long forgotten, almost\nas if the corridor it self were alive.",
+      "description": "You are at the east end of a long corridor. Obsidian walls engraved with\nancient runes of power stretch out before you. Magical energies seem to\ncrackle with power all around and whisper in tongues long forgotten, almost\nas if the corridor it self were alive.\n",
       "exit": [
         null,
         null,
@@ -10876,7 +10876,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long corridor. Obsidian walls engraved with ancient runes\nof power stretch out before you. Magical energies seem to crackle with\npower all around and whisper in tongues long forgotten, almost as if the\ncorridor itself were alive.",
+      "description": "You are in a long corridor. Obsidian walls engraved with ancient runes\nof power stretch out before you. Magical energies seem to crackle with\npower all around and whisper in tongues long forgotten, almost as if the\ncorridor itself were alive.\n",
       "exit": [
         null,
         {
@@ -10956,7 +10956,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at a bend in the long corridor. Obsidian walls engraved with\nancient runes of power stretch out before you. Magical energies seem to\ncrackle with power all around and whisper in tongues long forgotten, almost\nas if the corridor itself were alive.",
+      "description": "You are at a bend in the long corridor. Obsidian walls engraved with\nancient runes of power stretch out before you. Magical energies seem to\ncrackle with power all around and whisper in tongues long forgotten, almost\nas if the corridor itself were alive.\n",
       "exit": [
         null,
         {
@@ -11036,7 +11036,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long corridor leading north and south. Obsidian walls\nengraved with ancient runes of power stretch out before you. Magical\nenergies seem to crackle with power all around and whisper in tongues\nlong forgotten, almost as if the corridor itself were alive.",
+      "description": "You are in a long corridor leading north and south. Obsidian walls\nengraved with ancient runes of power stretch out before you. Magical\nenergies seem to crackle with power all around and whisper in tongues\nlong forgotten, almost as if the corridor itself were alive.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -11116,7 +11116,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at an intersection in the corridor. The obsidian walled halls\nlead off in every direction from here, pulsing with the power of their\nancient runes.",
+      "description": "You are at an intersection in the corridor. The obsidian walled halls\nlead off in every direction from here, pulsing with the power of their\nancient runes.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -11230,7 +11230,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a long corridor. Obsidian walls engraved with\nancient runes of power stretch out before you. A darkened door is to the\neast. Tendrils of mist cling to the floor here, they seem to be seeping\nfrom under the door.",
+      "description": "You are at the end of a long corridor. Obsidian walls engraved with\nancient runes of power stretch out before you. A darkened door is to the\neast. Tendrils of mist cling to the floor here, they seem to be seeping\nfrom under the door.\n",
       "exit": [
         null,
         {
@@ -11310,7 +11310,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the scrying chamber of the high tower of sorcerery. It is here\nthat arcane rituals are performed to enable those of the art to look in\nupon denizens throughout the world and spy out their darkest secrets.\n  A huge black cauldron is in the center of the room, bubbling and gurgling,\nit pours forth a constant stream of smokey fog into the air about you. Here\nand there on stands of different sizes are crystal balls and oddly shaped\nmirrors.",
+      "description": "You are in the scrying chamber of the high tower of sorcerery. It is here\nthat arcane rituals are performed to enable those of the art to look in\nupon denizens throughout the world and spy out their darkest secrets.\n  A huge black cauldron is in the center of the room, bubbling and gurgling,\nit pours forth a constant stream of smokey fog into the air about you. Here\nand there on stands of different sizes are crystal balls and oddly shaped\nmirrors.\n",
       "exit": [
         null,
         null,
@@ -11373,7 +11373,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have reached an end in the long corridor. Obsidian walls engraved\nwith ancient runes of power stretch out before you. The sound of snoring\ncan barely be heard through the door to the west.",
+      "description": "You have reached an end in the long corridor. Obsidian walls engraved\nwith ancient runes of power stretch out before you. The sound of snoring\ncan barely be heard through the door to the west.\n",
       "exit": [
         null,
         {
@@ -11453,7 +11453,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the entrance to the great library of magic. A giant desk is\nhere, covered with books parchments and scrolls. Long shelves loaded with\nrow upon row of books stretch out in every direction as far as the eye can\nsee.",
+      "description": "You are in the entrance to the great library of magic. A giant desk is\nhere, covered with books parchments and scrolls. Long shelves loaded with\nrow upon row of books stretch out in every direction as far as the eye can\nsee.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -11493,7 +11493,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "All you can see are books",
+            "description": "All you can see are books\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -11511,7 +11511,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "All you can see are books",
+            "description": "All you can see are books\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -11567,7 +11567,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.",
+      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -11681,7 +11681,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.",
+      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -11795,7 +11795,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.",
+      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -11909,7 +11909,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.",
+      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12023,7 +12023,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.",
+      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12137,7 +12137,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.",
+      "description": "You are in the great library of magic. A strong musty smell permeates the\nentire area. Upon shelves which float just out of reach are hundreds of\nbooks, tomes and scrolls of every possible shape size and color. The elusive\nbooks seem to wink in and out of existence before your untrained eyes.\n  It is very quiet here.\n",
       "exit": [
         null,
         {
@@ -12217,7 +12217,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the great library of magic. The shelves seem uncomfortably\nclose here, you can barely maneuver between them. The musty smell is still\nstrong, and the elusive books still hover just out of reach.\n  A faint flicker of light can barely be made out to the north.",
+      "description": "You are in the great library of magic. The shelves seem uncomfortably\nclose here, you can barely maneuver between them. The musty smell is still\nstrong, and the elusive books still hover just out of reach.\n  A faint flicker of light can barely be made out to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12297,7 +12297,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small room completely devoid of furnishings. The only thing\nhere is an enormous tome, lying face open on the floor. The great book looks\nboth heavy and ancient. Its jewel encrusted bindings are well worn as the\nbark of a tree. Spidery writings seem to crawls across the pages, totally\nincomprehensible to your mortal eye. Something seems to be wedged between\nthe pages.",
+      "description": "You are in a small room completely devoid of furnishings. The only thing\nhere is an enormous tome, lying face open on the floor. The great book looks\nboth heavy and ancient. Its jewel encrusted bindings are well worn as the\nbark of a tree. Spidery writings seem to crawls across the pages, totally\nincomprehensible to your mortal eye. Something seems to be wedged between\nthe pages.\n",
       "exit": [
         null,
         null,
@@ -12360,7 +12360,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long corridor leading north and south. Obsidian walls\nengraved with ancient runes of power stretch out before you. Magical\nenergies seem to crackle with power all around and whisper in tongues\nlong forgotten, almost as if the corridor itself were alive.",
+      "description": "You are in a long corridor leading north and south. Obsidian walls\nengraved with ancient runes of power stretch out before you. Magical\nenergies seem to crackle with power all around and whisper in tongues\nlong forgotten, almost as if the corridor itself were alive.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12440,7 +12440,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a long corridor. The obsidian walls come to an\nabrupt halt at the edge of a golden archway here. The hum of power is so\nstrong it nearly numbs your body.\n  The archway lies before you, glowing and pulsing with energy.",
+      "description": "You are at the end of a long corridor. The obsidian walls come to an\nabrupt halt at the edge of a golden archway here. The hum of power is so\nstrong it nearly numbs your body.\n  The archway lies before you, glowing and pulsing with energy.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12520,7 +12520,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You feel a slight tingle as you pass through the archway, as if the living\nmagical energies here had infused your body, found it wanting and left. The\nintense glow from the arch above you is almost blinding. Through the light\nyou can barely make out a stairway leading up.",
+      "description": "You feel a slight tingle as you pass through the archway, as if the living\nmagical energies here had infused your body, found it wanting and left. The\nintense glow from the arch above you is almost blinding. Through the light\nyou can barely make out a stairway leading up.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12600,7 +12600,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a small landing in the middle of a long stairway leading up.\nYour senses seem dulled here, no sound or smell can be detected at all, and\nthe only thing you can see in any direction is endless stairway.",
+      "description": "You are on a small landing in the middle of a long stairway leading up.\nYour senses seem dulled here, no sound or smell can be detected at all, and\nthe only thing you can see in any direction is endless stairway.\n",
       "exit": [
         null,
         null,
@@ -12680,7 +12680,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at an intersection of several hallways. You feel as if strange\nmystical forces are pushing and pulling at each other from all around you.\nThe sensation of being trapped, in the middle is almost tangible in the air\nhere.\n  A grey tiled hallway leads south, black tiled east, white tiled west, and\na multi-colored hallway swirling with patterns that remain just barely\nunrecognizable is to the north.",
+      "description": "You are at an intersection of several hallways. You feel as if strange\nmystical forces are pushing and pulling at each other from all around you.\nThe sensation of being trapped, in the middle is almost tangible in the air\nhere.\n  A grey tiled hallway leads south, black tiled east, white tiled west, and\na multi-colored hallway swirling with patterns that remain just barely\nunrecognizable is to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12811,7 +12811,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a grey tiled hallway leading north and south. Dim balls of\nenergy float here and there shedding a warm light, and showing the way.\nA feeling of peace and balance comes over you.",
+      "description": "You are in a grey tiled hallway leading north and south. Dim balls of\nenergy float here and there shedding a warm light, and showing the way.\nA feeling of peace and balance comes over you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12891,7 +12891,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a grey tiled hallway leading north and south. Dim balls of\nenergy float here and there shedding a warm light, and showing the way.\nA feeling of peace and balance comes over you.\n  Large grey metal double doors can be seen to the south.",
+      "description": "You are in a grey tiled hallway leading north and south. Dim balls of\nenergy float here and there shedding a warm light, and showing the way.\nA feeling of peace and balance comes over you.\n  Large grey metal double doors can be seen to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -12971,7 +12971,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the antechamber of the master magician of the grey light. A\nfeeling of strong magic floats in the air about you, almost as if you could\ntaste the power held within these walls.\n  Once your eyes adjust to the semi-light, you can make out a larger room\nto the south.",
+      "description": "You are in the antechamber of the master magician of the grey light. A\nfeeling of strong magic floats in the air about you, almost as if you could\ntaste the power held within these walls.\n  Once your eyes adjust to the semi-light, you can make out a larger room\nto the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -13051,7 +13051,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A feeling of tranquility comes over you as you enter the main chamber of\nneutrality. Some artifacts are hung on the walls here, or set on stands.\nThe room in general looks both comfortable and official. Probably where the\nmaster of neutrality holds audience.",
+      "description": "A feeling of tranquility comes over you as you enter the main chamber of\nneutrality. Some artifacts are hung on the walls here, or set on stands.\nThe room in general looks both comfortable and official. Probably where the\nmaster of neutrality holds audience.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -13165,7 +13165,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large study. Shelves filled with many books or arcane\nknowledge are on every wall. A large oaken desk is in the center, with\nmany parchments and scrolls on it. The most notable thing in the room is\na small set of scales, which floats about eye level. In perfect balance,\nthe scales are no doubt a sign of the master's neutrality.",
+      "description": "You are in a large study. Shelves filled with many books or arcane\nknowledge are on every wall. A large oaken desk is in the center, with\nmany parchments and scrolls on it. The most notable thing in the room is\na small set of scales, which floats about eye level. In perfect balance,\nthe scales are no doubt a sign of the master's neutrality.\n",
       "exit": [
         null,
         {
@@ -13228,7 +13228,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small closet. It is filled with many cloaks, and some other\napparel.",
+      "description": "You are in a small closet. It is filled with many cloaks, and some other\napparel.\n",
       "exit": [
         null,
         null,
@@ -13291,7 +13291,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the bedroom of the master magician of neutrality. Curtained\nwindows can be seen on the south wall. A large comfortable looking bed\ntakes up most of the room.",
+      "description": "You are in the bedroom of the master magician of neutrality. Curtained\nwindows can be seen on the south wall. A large comfortable looking bed\ntakes up most of the room.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -13354,7 +13354,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long dark hallway leading east and west. Not much can be\nseen in the unnatural darkness here, but you get a deep sense of dread\nthe further you go.",
+      "description": "You are in a long dark hallway leading east and west. Not much can be\nseen in the unnatural darkness here, but you get a deep sense of dread\nthe further you go.\n",
       "exit": [
         null,
         {
@@ -13434,7 +13434,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long dark hallway leading east and west. Not much can be\nseen in the unnatural darkness here, but you get a deep sense of dread\nthe further you go.",
+      "description": "You are in a long dark hallway leading east and west. Not much can be\nseen in the unnatural darkness here, but you get a deep sense of dread\nthe further you go.\n",
       "exit": [
         null,
         {
@@ -13514,7 +13514,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the end of a long dark hallway. The darkness here is almost\ntangible in its thickness. A deep sense of fear and loathing comes over\nyou.\n  A pair of obsidian doors can be seen to the east.",
+      "description": "You are at the end of a long dark hallway. The darkness here is almost\ntangible in its thickness. A deep sense of fear and loathing comes over\nyou.\n  A pair of obsidian doors can be seen to the east.\n",
       "exit": [
         null,
         {
@@ -13594,7 +13594,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a vast chamber. The walls fade into darkness, leaving you\nwith a very vague idea of the actual size of the room. Swirling here and\nthere in the dark, are patches of pure black which seem to suck in your\nlight and leave it that much darker here.",
+      "description": "You are in a vast chamber. The walls fade into darkness, leaving you\nwith a very vague idea of the actual size of the room. Swirling here and\nthere in the dark, are patches of pure black which seem to suck in your\nlight and leave it that much darker here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -13708,7 +13708,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "It is very dark here...",
+      "description": "It is very dark here...\n",
       "exit": [
         null,
         null,
@@ -13771,7 +13771,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in an ill lit chamber. Instruments of torture hang from a rack\non the wall, they seem to quiver with anticipation of a victim as if they\nhad a mind of their own. An operating table is here, though it is bare.\n  An extreme feeling of evil permeates the entire area.",
+      "description": "You are in an ill lit chamber. Instruments of torture hang from a rack\non the wall, they seem to quiver with anticipation of a victim as if they\nhad a mind of their own. An operating table is here, though it is bare.\n  An extreme feeling of evil permeates the entire area.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -13834,7 +13834,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small dark chamber. Upon the walls are glowing sigils of\ndark power, scrawled and traced in an evil language no longer known to most\nof this plane of existence. There is an obsidian altar here which seems to\nglow, but does not shed any light, in fact it seems to be taking light in.",
+      "description": "You are in a small dark chamber. Upon the walls are glowing sigils of\ndark power, scrawled and traced in an evil language no longer known to most\nof this plane of existence. There is an obsidian altar here which seems to\nglow, but does not shed any light, in fact it seems to be taking light in.\n",
       "exit": [
         null,
         null,
@@ -13897,7 +13897,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long well lit hallway leading east and west. The walls here\nare a milky white color, and glow with a warm luminescence, as does the\nfloor. A feeling of goodness permeates the area, and you feel unworthy to\ntread upon these sacred floors.",
+      "description": "You are in a long well lit hallway leading east and west. The walls here\nare a milky white color, and glow with a warm luminescence, as does the\nfloor. A feeling of goodness permeates the area, and you feel unworthy to\ntread upon these sacred floors.\n",
       "exit": [
         null,
         {
@@ -13977,7 +13977,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a long well lit hallway leading east and west. The walls here\nare a milky white color, and glow with a warm luminescence, as does the\nfloor. A feeling of goodness permeates the area, and you feel unworthy to\ntread upon these sacred floors.\n  A huge set of double doors in finely worked ivory can be seen to the west.",
+      "description": "You are in a long well lit hallway leading east and west. The walls here\nare a milky white color, and glow with a warm luminescence, as does the\nfloor. A feeling of goodness permeates the area, and you feel unworthy to\ntread upon these sacred floors.\n  A huge set of double doors in finely worked ivory can be seen to the west.\n",
       "exit": [
         null,
         {
@@ -14057,7 +14057,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small antechamber. It is well lit here, though the source\nof light cannot be seen. It is almost as if the room itself exudes a warm\nglow of goodness. A larger chamber can be seen to the west, but you do not\nfeel worthy to pass into it.",
+      "description": "You are in a small antechamber. It is well lit here, though the source\nof light cannot be seen. It is almost as if the room itself exudes a warm\nglow of goodness. A larger chamber can be seen to the west, but you do not\nfeel worthy to pass into it.\n",
       "exit": [
         null,
         {
@@ -14137,7 +14137,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a vast chamber, its walls floor and ceiling are of an unknown\nmetallic material, the brightest white, almost blindingly stark. A flickering\nflame is in the center of the room, seeming to feed off of darkness and\ncleansing the room of any evil. You feel a slight tug at your being as the\nflame flickers towards you.",
+      "description": "You are in a vast chamber, its walls floor and ceiling are of an unknown\nmetallic material, the brightest white, almost blindingly stark. A flickering\nflame is in the center of the room, seeming to feed off of darkness and\ncleansing the room of any evil. You feel a slight tug at your being as the\nflame flickers towards you.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -14251,7 +14251,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small meditation chamber. White silk cushions are everywhere,\nlooking very comfortable. You get an easy peaceful feeling of relaxation\nhere, almost making you want to lie down and fall asleep.",
+      "description": "You are in a small meditation chamber. White silk cushions are everywhere,\nlooking very comfortable. You get an easy peaceful feeling of relaxation\nhere, almost making you want to lie down and fall asleep.\n",
       "exit": [
         null,
         null,
@@ -14314,7 +14314,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a spacious study. It is extremely tidy here, to an almost\nantiseptic nature. One would wonder how anyone could study without a\nmess all around them, the master of this chamber obviously can.",
+      "description": "You are in a spacious study. It is extremely tidy here, to an almost\nantiseptic nature. One would wonder how anyone could study without a\nmess all around them, the master of this chamber obviously can.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -14377,7 +14377,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small closet. Cloaks and vests hang from hooks in the wall,\nand a few old boots are all that can be seen here. Rather featureless.",
+      "description": "You are in a small closet. Cloaks and vests hang from hooks in the wall,\nand a few old boots are all that can be seen here. Rather featureless.\n",
       "exit": [
         null,
         {
@@ -14440,14 +14440,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large hallway, wide enough to accommodate several people\nstanding abreast. The floor here is a swirl of multicolored patterns, in\nconstant motion.\n  A huge grey metal door blocks the way north, it looks quite sturdy.",
+      "description": "You are in a large hallway, wide enough to accommodate several people\nstanding abreast. The floor here is a swirl of multicolored patterns, in\nconstant motion.\n  A huge grey metal door blocks the way north, it looks quite sturdy.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -14520,14 +14520,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large hallway, wide enough to accommodate several people\nstanding abreast. The floor here is a swirl of multicolored patterns, in\nconstant motion.\n  A huge black obsidian door blocks the way north, it looks quite sturdy.",
+      "description": "You are in a large hallway, wide enough to accommodate several people\nstanding abreast. The floor here is a swirl of multicolored patterns, in\nconstant motion.\n  A huge black obsidian door blocks the way north, it looks quite sturdy.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -14546,7 +14546,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -14600,14 +14600,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large hallway, wide enough to accommodate several people\nstanding abreast. The floor here is a swirl of multicolored patterns, in\nconstant motion.\n  A huge white ivory door blocks the way north, it looks quite sturdy.",
+      "description": "You are in a large hallway, wide enough to accommodate several people\nstanding abreast. The floor here is a swirl of multicolored patterns, in\nconstant motion.\n  A huge white ivory door blocks the way north, it looks quite sturdy.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -14626,7 +14626,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -14680,7 +14680,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the entrance to the audience chamber of the grand master of\nmagic. Beautiful tapestries displaying the ancient masters of lore are on\nthe walls, and the floor is covered with a plush multicolored carpet, which\nseems to rustle and move at the touch of your boots.",
+      "description": "You are at the entrance to the audience chamber of the grand master of\nmagic. Beautiful tapestries displaying the ancient masters of lore are on\nthe walls, and the floor is covered with a plush multicolored carpet, which\nseems to rustle and move at the touch of your boots.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -14706,7 +14706,7 @@
             "description": "",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
-                "bits": 2,
+                "bits": 33,
                 "flags_ref": "exit_flags"
               }
             },
@@ -14760,7 +14760,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a large chamber. Small bolts of energy leap from wall to wall,\ncrackling with power. The floor is a swirl of indeterminable colors and\npatterns ever changing. Bright bursts of color seem to explode into the air\nand fade again at random times. All this splendor plays about and draws\nattention to a large throne in the center of the room, it seems to be cut\nfrom a single enormous emerald.",
+      "description": "You are in a large chamber. Small bolts of energy leap from wall to wall,\ncrackling with power. The floor is a swirl of indeterminable colors and\npatterns ever changing. Bright bursts of color seem to explode into the air\nand fade again at random times. All this splendor plays about and draws\nattention to a large throne in the center of the room, it seems to be cut\nfrom a single enormous emerald.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -14840,7 +14840,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The giant emerald is flawless, and must be incredibly valuable.",
+            "description": "The giant emerald is flawless, and must be incredibly valuable.\n",
             "keyword": "throne"
           }
         }
@@ -14881,7 +14881,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a plush dressing room. Fine garments of many styles and some\noutlandish colors hang from a rack suspended in mid air at eye level. The\nonly other interesting feature in the room is a large silver mirror on a\nfinely crafted gold stand.",
+      "description": "You are in a plush dressing room. Fine garments of many styles and some\noutlandish colors hang from a rack suspended in mid air at eye level. The\nonly other interesting feature in the room is a large silver mirror on a\nfinely crafted gold stand.\n",
       "exit": [
         null,
         null,
@@ -14944,7 +14944,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small cozy looking library. A few well made books sit atop\nshelves which span every wall. A large oaken writing table is in the center\nof the room with odd papers and parchments on it. The illumination here,\nto your surprise is a quite un-magical oil lamp.",
+      "description": "You are in a small cozy looking library. A few well made books sit atop\nshelves which span every wall. A large oaken writing table is in the center\nof the room with odd papers and parchments on it. The illumination here,\nto your surprise is a quite un-magical oil lamp.\n",
       "exit": [
         null,
         {
@@ -15007,7 +15007,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small chapel designed around a beautifully crafted golden\naltar. Many icons to lesser deities line the room, but it is obvious by one\nglance at the symbols on the altar, that this room was designed for the\nworship of Mystra, the goddess of magic.",
+      "description": "You are in a small chapel designed around a beautifully crafted golden\naltar. Many icons to lesser deities line the room, but it is obvious by one\nglance at the symbols on the altar, that this room was designed for the\nworship of Mystra, the goddess of magic.\n",
       "exit": [
         null,
         {
@@ -15104,7 +15104,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small chamber, the stale air here is testament to the fact\nthat it has gone undisturbed for many years.",
+      "description": "You are in a small chamber, the stale air here is testament to the fact\nthat it has gone undisturbed for many years.\n",
       "exit": [
         null,
         null,
@@ -15167,7 +15167,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small dark passage, which would be unremarkable if not for\nthe fact that it ends in a blinding blue light to the west. On hooks set\ninto the wall here there hang several travel worthy cloaks, and a small\nleather backpack.  It looks as if someone has prepared this room to be used\nin the event speedy of a evacuation.",
+      "description": "You are in a small dark passage, which would be unremarkable if not for\nthe fact that it ends in a blinding blue light to the west. On hooks set\ninto the wall here there hang several travel worthy cloaks, and a small\nleather backpack.  It looks as if someone has prepared this room to be used\nin the event speedy of a evacuation.\n",
       "exit": [
         null,
         null,
@@ -15230,7 +15230,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You seem to be floating in a magical energy field, though you cannot see\nthe source of the energy, you can feel its power pushing at you from all\nsides, completely negating the effects of gravity.\n  An imperfection in the uniform blue can be seen overhead, it might be an\nexit.",
+      "description": "You seem to be floating in a magical energy field, though you cannot see\nthe source of the energy, you can feel its power pushing at you from all\nsides, completely negating the effects of gravity.\n  An imperfection in the uniform blue can be seen overhead, it might be an\nexit.\n",
       "exit": [
         null,
         null,
@@ -15293,7 +15293,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small, very messy room. An unmade bed is against one wall, and\nbooks and papers cover every available flat surface. Empty beer cans lie here\nand there, discarded with total abandon. A few over full ashtrays can be seen\non a desk.",
+      "description": "You are in a small, very messy room. An unmade bed is against one wall, and\nbooks and papers cover every available flat surface. Empty beer cans lie here\nand there, discarded with total abandon. A few over full ashtrays can be seen\non a desk.\n",
       "exit": [
         null,
         null,
@@ -15302,7 +15302,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can see mortals pitifully begging for help below.",
+            "description": "You can see mortals pitifully begging for help below.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,

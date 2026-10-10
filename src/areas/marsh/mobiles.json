@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65639,
+          "bits": 103,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": -600,
       "area": "Marsh",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 5,
-      "description": "This huge behemoth towers to a height of 15 feet.  He sneers at you\nas he approaches and raises two black taloned claws to strike you.",
+      "description": "This huge behemoth towers to a height of 15 feet.  He sneers at you \nas he approaches and raises two black taloned claws to strike you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 16,
-      "long_descr": "A swamp troll charges towards you.",
+      "long_descr": "A swamp troll charges towards you.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": -400,
       "area": "Marsh",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This big troll towers several feet over you.  He has a large spear\nwhich he seems to ply with utmost prowess.  He jabs his spear at you\nand cackles with glee.",
+      "description": "This big troll towers several feet over you.  He has a large spear\nwhich he seems to ply with utmost prowess.  He jabs his spear at you\nand cackles with glee.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "A green troll attempts to get a hold on you.",
+      "long_descr": "A green troll attempts to get a hold on you.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": -500,
       "area": "Marsh",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This mean bastard looks like he could tear you limb from limb.",
+      "description": "This mean bastard looks like he could tear you limb from limb.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "An ogre stands here getting ready to beat in your face.",
+      "long_descr": "An ogre stands here getting ready to beat in your face.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -700,
       "area": "Marsh",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 5,
-      "description": "The Swamp Thing has huge fists, which look like they could pound you flat.",
+      "description": "The Swamp Thing has huge fists, which look like they could pound you flat.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 24,
-      "long_descr": "The Swamp Thing shambles about here.  It seems hungry.",
+      "long_descr": "The Swamp Thing shambles about here.  It seems hungry.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Swamp Thing",
       "silver": 0,
       "size": 2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": -1000,
       "area": "Marsh",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Gnoll seems annoyed at your presence.",
+      "description": "The Gnoll seems annoyed at your presence.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "There is a mean looking gnoll here.",
+      "long_descr": "There is a mean looking gnoll here.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -450,
       "area": "Marsh",
       "armor": [
-        -5,
-        -5,
-        -5,
-        7
+        -50,
+        -50,
+        -50,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This huge beast stands about 20 feet in height and has huge green clawed\nappendages.",
+      "description": "This huge beast stands about 20 feet in height and has huge green clawed\nappendages. \n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 21,
-      "long_descr": "A huge hairy beast shambles towards you with death in his eyes.",
+      "long_descr": "A huge hairy beast shambles towards you with death in his eyes.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65733,
+          "bits": 197,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 0,
       "area": "Marsh",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This rather small beast looks like you could take it out with a single\nsword blow.",
+      "description": "This rather small beast looks like you could take it out with a single\nsword blow.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A rather small beast cringes in terror as it notices you.",
+      "long_descr": "A rather small beast cringes in terror as it notices you.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65733,
+          "bits": 197,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 0,
       "area": "Marsh",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This strange little creature seems very hard to keep your eyes on.\nYou stare as hard as you can at the glowing ball of floating light and\nare just able to notice a small pair of glowing eyes.",
+      "description": "This strange little creature seems very hard to keep your eyes on.\nYou stare as hard as you can at the glowing ball of floating light and\nare just able to notice a small pair of glowing eyes.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A Will-O-Wisp darts hear and there, making fun of you.",
+      "long_descr": "A Will-O-Wisp darts hear and there, making fun of you.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1996,7 +1996,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the Will-O-Wisp",
       "silver": 0,
       "size": 2,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65765,
+          "bits": 229,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": -100,
       "area": "Marsh",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This 10 meter anaconda looks rather hungry.",
+      "description": "This 10 meter anaconda looks rather hungry.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 16,
-      "long_descr": "A monstrous snake slithers towards you, thinking 'breakfast'.",
+      "long_descr": "A monstrous snake slithers towards you, thinking 'breakfast'.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65765,
+          "bits": 229,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": -100,
       "area": "Marsh",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "It's the largest Amazon python you have ever seen.",
+      "description": "It's the largest Amazon python you have ever seen.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A rather large python rests in a coil here.",
+      "long_descr": "A rather large python rests in a coil here.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327749,
+          "bits": 262213,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -200,
       "area": "Marsh",
       "armor": [
-        3,
-        3,
-        3,
-        8
+        30,
+        30,
+        30,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Yech!  She manages to make even Smurfette look attractive.  That's ok,\nbecause she thinks you stink too, and she's about to do something about it.",
+      "description": "Yech!  She manages to make even Smurfette look attractive.  That's ok,\nbecause she thinks you stink too, and she's about to do something about it.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A Marsh Hag is here.",
+      "long_descr": "A Marsh Hag is here.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -200,
       "area": "Marsh",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This dark apparition stands a meager 13 feet in height.  Even in the dim\nswamp light, the blade of his scythe gleams.",
+      "description": "This dark apparition stands a meager 13 feet in height.  Even in the dim\nswamp light, the blade of his scythe gleams.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "A Death Slaad is standing here distraught.  He seems lost.",
+      "long_descr": "A Death Slaad is standing here distraught.  He seems lost.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65637,
+          "bits": 101,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -200,
       "area": "Marsh",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This wolf looks plump.  She probably ate a friend or two of yours who came\ninto the marsh.",
+      "description": "This wolf looks plump.  She probably ate a friend or two of yours who came\ninto the marsh.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A marsh wolf sniffs the ground has followed your scent.",
+      "long_descr": "A marsh wolf sniffs the ground has followed your scent.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65605,
+          "bits": 69,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -100,
       "area": "Marsh",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This grotesque pile of plant matter fills you with utmost horror.",
+      "description": "This grotesque pile of plant matter fills you with utmost horror.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "A heap of garbage shambles towards you.",
+      "long_descr": "A heap of garbage shambles towards you.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -3580,7 +3580,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a shambling mound",
       "silver": 0,
       "size": 2,
@@ -3729,7 +3729,7 @@
         0,
         0,
         0,
-        7
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This old orc has an array of bones stuck in his hair and strange symbols\npainted on his face and hands.",
+      "description": "This old orc has an array of bones stuck in his hair and strange symbols\npainted on his face and hands.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "An orc shaman stands before you holding a staff and wearing robes.",
+      "long_descr": "An orc shaman stands before you holding a staff and wearing robes.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65647,
+          "bits": 111,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -100,
       "area": "Marsh",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This huge monster of a man has green gnarly teeth and a BIG stick.",
+      "description": "This huge monster of a man has green gnarly teeth and a BIG stick.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A marsh giant stomps towards you.",
+      "long_descr": "A marsh giant stomps towards you.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65647,
+          "bits": 111,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4257,7 +4257,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This creepy fellow looks like he could use you as a meal.",
+      "description": "This creepy fellow looks like he could use you as a meal.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A large gargoyle lands next to you, baring his fangs at you.",
+      "long_descr": "A large gargoyle lands next to you, baring his fangs at you.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -4372,7 +4372,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a gargoyle",
       "silver": 0,
       "size": 2,

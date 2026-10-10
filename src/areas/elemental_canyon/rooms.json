@@ -8,7 +8,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a mountain path which ascends a steep mountainside.  The trail\ncurves around the mountain so that you cannot really see what lies ahead.\nYou do sense great power though coming from the area behind the mountain.",
+      "description": "You are on a mountain path which ascends a steep mountainside.  The trail\ncurves around the mountain so that you cannot really see what lies ahead.\nYou do sense great power though coming from the area behind the mountain.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -88,7 +88,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on a rocky mountain path leading up and around a steep mountainside.\nYou sense a glow from the area beyond the mountain, which you cannot see yet.",
+      "description": "You are on a rocky mountain path leading up and around a steep mountainside.\nYou sense a glow from the area beyond the mountain, which you cannot see yet.\n",
       "exit": [
         null,
         null,
@@ -168,7 +168,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There are a few stone heaps here and there, the tombs of those who did not\nlast the arduous journey up the mountain.  Curiously you notice a few\nuncovered bodies which don't seem to have died of exhaustion.  The path curves\neast around the mountain.",
+      "description": "There are a few stone heaps here and there, the tombs of those who did not\nlast the arduous journey up the mountain.  Curiously you notice a few\nuncovered bodies which don't seem to have died of exhaustion.  The path curves\neast around the mountain.\n",
       "exit": [
         null,
         null,
@@ -214,14 +214,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They look as if their necks have been broken and their flesh, chewed.",
-            "keyword": "bodies body dead"
+            "description": "You are sure glad that YOU aren't under one of those piles!\nMany of the tombstones have the same name on them, 'Raff'.  He must come\nhere a lot.\n",
+            "keyword": "heaps stones tombs"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You are sure glad that YOU aren't under one of those piles!\nMany of the tombstones have the same name on them, 'Raff'.  He must come\nhere a lot.",
-            "keyword": "heaps stones tombs"
+            "description": "They look as if their necks have been broken and their flesh, chewed.\n",
+            "keyword": "bodies body dead"
           }
         }
       ],
@@ -261,7 +261,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This looks like a normal mountain path, but it is NOT!  This section of the\npath is habitated by a huge (and of course, man-eating) Cyclops.  The path\nmakes its final ascent to an overlook.",
+      "description": "This looks like a normal mountain path, but it is NOT!  This section of the\npath is habitated by a huge (and of course, man-eating) Cyclops.  The path\nmakes its final ascent to an overlook.\n",
       "exit": [
         null,
         null,
@@ -341,7 +341,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is a stunning vista overlooking a canyon.  There is a sign here that says:\n\n\tBEHOLD -- ELEMENTAL CANYON\n\nFire leaps up from firepits in the western part of the canyon.  The sky looks\nfunny, and the air seems hazy to the northwest.  Electricity sparks\nintermittently in the northeast.  To the east you see a strong, magic-looking\nriver flowing through the canyon.  Also to the east you spy a cave entrance\nleading into the canyon wall.  The path descends to the north to another\noverlook.",
+      "description": "This is a stunning vista overlooking a canyon.  There is a sign here that says:\n\n\tBEHOLD -- ELEMENTAL CANYON\n\nFire leaps up from firepits in the western part of the canyon.  The sky looks\nfunny, and the air seems hazy to the northwest.  Electricity sparks\nintermittently in the northeast.  To the east you see a strong, magic-looking\nriver flowing through the canyon.  Also to the east you spy a cave entrance\nleading into the canyon wall.  The path descends to the north to another\noverlook.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -421,7 +421,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see various elemental servants wandering around the canyon.  The noise of\nhumming coming from the canyon gets louder.  The path makes a steep descent\ninto the canyon here.",
+      "description": "You see various elemental servants wandering around the canyon.  The noise of\nhumming coming from the canyon gets louder.  The path makes a steep descent\ninto the canyon here.\n",
       "exit": [
         null,
         null,
@@ -501,7 +501,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are awed by the sounds and sights of great powers at works here.\nElemental servants bustle back and forth doing the biddings of the elemental\nrulers.  You see a sort of cross roads to the north, and you can climb up to\nthe overlook here.",
+      "description": "You are awed by the sounds and sights of great powers at works here.\nElemental servants bustle back and forth doing the biddings of the elemental\nrulers.  You see a sort of cross roads to the north, and you can climb up to\nthe overlook here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -581,7 +581,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at all.\nIn general, it is calm, yet there is always a incessant buzz of things\ngoing on about.  The canyon continues north and east.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at all.\nIn general, it is calm, yet there is always a incessant buzz of things\ngoing on about.  The canyon continues north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -661,7 +661,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "To the west a path dips and winds among some flowing firepits.  To the\nnortheast a path goes toward the river.  Beyond toward the northeast and\nnorthwest are outcrops which rise up from the canyon floor. To the east there\nis a cave mouth which leads into the canyon wall.  And to the south the path\nleads up, away, and out of the canyon.  Various pure and cross-breeds of\nelemental forms wander the canyon floor, which extends in a wide swath\nnorthwards.",
+      "description": "To the west a path dips and winds among some flowing firepits.  To the\nnortheast a path goes toward the river.  Beyond toward the northeast and\nnorthwest are outcrops which rise up from the canyon floor. To the east there\nis a cave mouth which leads into the canyon wall.  And to the south the path\nleads up, away, and out of the canyon.  Various pure and cross-breeds of\nelemental forms wander the canyon floor, which extends in a wide swath\nnorthwards.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -775,7 +775,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always a incessant buzz of\nthings going on about.  The canyon floor extends north and west.  There is a\ncave mouth set into the canyon wall to the east.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always a incessant buzz of\nthings going on about.  The canyon floor extends north and west.  There is a\ncave mouth set into the canyon wall to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -872,7 +872,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends off to the north, east,\nand south.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends off to the north, east,\nand south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -969,7 +969,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends in all directions.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1083,7 +1083,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends north, south, and west.\nA path follows a stream to the east.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends north, south, and west.\nA path follows a stream to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1197,7 +1197,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about. The canyon floor extends north, east, and south.\nTo the west a garden is on fire.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about. The canyon floor extends north, east, and south.\nTo the west a garden is on fire.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1311,7 +1311,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends in all directions.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends in all directions.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1425,7 +1425,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The Canyon floor extends north, south and west.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The Canyon floor extends north, south and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1522,7 +1522,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about. The canyon floor extends east and south.  You can\nclimb a rise in the canyon floor to the north.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about. The canyon floor extends east and south.  You can\nclimb a rise in the canyon floor to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1619,7 +1619,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends east, south, and west.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends east, south, and west.\n",
       "exit": [
         null,
         {
@@ -1716,7 +1716,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends south and west.  You can\nclimb a rise in the canyon floor to the north.",
+      "description": "Various elemental forms wander the floor of the canyon.  Some seem to be\ngoing about their business, while others seem to have no business at\nall.  In general, it is calm, yet there is always an incessant buzz of\nthings going on about.  The canyon floor extends south and west.  You can\nclimb a rise in the canyon floor to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -1813,7 +1813,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You notice a path winding east among some huge boulders.  You feel a powerful\nsource of energy from that direction.",
+      "description": "You notice a path winding east among some huge boulders.  You feel a powerful\nsource of energy from that direction.\n",
       "exit": [
         null,
         {
@@ -1893,7 +1893,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You can barely see your way even with a light source.  The rocks of the cave\nare even darker than the darkness.  You hear a powerful humming all around\nyou.  Cave paths go south and east roughly, its hard to tell exactly when you\ncan't see where you are going.",
+      "description": "You can barely see your way even with a light source.  The rocks of the cave\nare even darker than the darkness.  You hear a powerful humming all around\nyou.  Cave paths go south and east roughly, its hard to tell exactly when you\ncan't see where you are going.\n",
       "exit": [
         null,
         {
@@ -1990,7 +1990,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You can barely see your way even with a light source.  The rocks of the cave\nare even darker than the darkness.  You hear a powerful humming all around\nyou.  Cave paths go south and west roughly; it's hard to tell exactly when you\ncan't see where you are going.",
+      "description": "You can barely see your way even with a light source.  The rocks of the cave\nare even darker than the darkness.  You hear a powerful humming all around\nyou.  Cave paths go south and west roughly; it's hard to tell exactly when you\ncan't see where you are going.\n",
       "exit": [
         null,
         null,
@@ -2070,7 +2070,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You can barely see your way even with a light source.  The rocks of the cave\nare even darker than the darkness.  You hear a powerful humming all around you.\nCave paths go north, south and east roughly; it's hard to tell exactly when\nyou can't see where you are going.",
+      "description": "You can barely see your way even with a light source.  The rocks of the cave\nare even darker than the darkness.  You hear a powerful humming all around you.\nCave paths go north, south and east roughly; it's hard to tell exactly when\nyou can't see where you are going.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2167,7 +2167,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You can barely see your way even with a light source.  The rocks of the cave\nare even darker than the darkness.  You hear a powerful humming all around you.\nCave paths go north, south and west roughly, it's hard to tell exactly when you\ncan't see where you are going.",
+      "description": "You can barely see your way even with a light source.  The rocks of the cave\nare even darker than the darkness.  You hear a powerful humming all around you.\nCave paths go north, south and west roughly, it's hard to tell exactly when you\ncan't see where you are going.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2264,7 +2264,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Your light doesn't even seem to work here.  Even magical light sources seem\nonly to illuminate about a foot ahead of you.  You suddenly realize that the\npath has descended quite a bit but you didn't notice before because of the\ndarkness.  You sense a great presence off to the east aways.",
+      "description": "Your light doesn't even seem to work here.  Even magical light sources seem\nonly to illuminate about a foot ahead of you.  You suddenly realize that the\npath has descended quite a bit but you didn't notice before because of the\ndarkness.  You sense a great presence off to the east aways.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2344,7 +2344,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Your light doesn't even seem to work here.  Even magical light sources seem\nonly to illuminate about a foot ahead of you.  You suddenly realize that the\npath has descended quite a bit but you didn't notice before because of the\ndarkness.  You sense a great presence directly to the east.",
+      "description": "Your light doesn't even seem to work here.  Even magical light sources seem\nonly to illuminate about a foot ahead of you.  You suddenly realize that the\npath has descended quite a bit but you didn't notice before because of the\ndarkness.  You sense a great presence directly to the east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2441,7 +2441,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the abode of the Earth Ruler.  He decides about earthquakes,\nlandslides, and avalanches.  The Earth Ruler sits upon a huge marble throne\ncarved into the wall.",
+      "description": "This is the abode of the Earth Ruler.  He decides about earthquakes,\nlandslides, and avalanches.  The Earth Ruler sits upon a huge marble throne\ncarved into the wall.\n",
       "exit": [
         null,
         null,
@@ -2470,7 +2470,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The ruler notices your stare, and doesn't like it one bit!  The whole\nearth seems to shake with his emotion.",
+            "description": "The ruler notices your stare, and doesn't like it one bit!  The whole\nearth seems to shake with his emotion.\n",
             "keyword": "marble throne"
           }
         }
@@ -2511,7 +2511,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The water in the river seems to bubble and froth with magic.  Though it\nsplashes playfully on you, it does not seem wet.  The path leads north closer\nto the water. To the west you see a T-intersection.",
+      "description": "The water in the river seems to bubble and froth with magic.  Though it\nsplashes playfully on you, it does not seem wet.  The path leads north closer\nto the water. To the west you see a T-intersection.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2591,7 +2591,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "To continue you had to walk right in the river.  Though you walk along in\nwater up to your knees, you do not seem to get wet.  A bay stretches out to\nthe north and the river goes south.",
+      "description": "To continue you had to walk right in the river.  Though you walk along in\nwater up to your knees, you do not seem to get wet.  A bay stretches out to\nthe north and the river goes south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2671,7 +2671,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.",
+      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2768,7 +2768,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.",
+      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2865,7 +2865,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.",
+      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -2945,7 +2945,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.",
+      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.\n",
       "exit": [
         null,
         {
@@ -3025,7 +3025,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.",
+      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.\n",
       "exit": [
         null,
         {
@@ -3122,7 +3122,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.",
+      "description": "The water is crystal clear here and you can see the bottom of the bay 30 feet\nbelow you.  Then you realize you are walking on the water itself.  Truly\nmagical water indeed.  Though you splash through the bay you do not get wet.\n",
       "exit": [
         null,
         null,
@@ -3219,7 +3219,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This chamber was magically created here on the floor of the bay.  It looks\nlike it's been here for a long, long time.  Though you are 'under water' there\nis no difficulty breathing normally, and oddly you do not feel the pressure of\nthe water above you.",
+      "description": "This chamber was magically created here on the floor of the bay.  It looks\nlike it's been here for a long, long time.  Though you are 'under water' there\nis no difficulty breathing normally, and oddly you do not feel the pressure of\nthe water above you.\n",
       "exit": [
         null,
         null,
@@ -3282,7 +3282,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You tread carefully along a path which dips and turns among geysers of fire.\nMiniature volcanoes spew lava in rivers.  The fire is hot but not altogether\ndangerous.  The path extends east and south.",
+      "description": "You tread carefully along a path which dips and turns among geysers of fire.\nMiniature volcanoes spew lava in rivers.  The fire is hot but not altogether\ndangerous.  The path extends east and south.\n",
       "exit": [
         null,
         {
@@ -3362,7 +3362,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You tread carefully along a path which dips and turns among pits of fire and\nbeds of coals.  A garden to the west glows with an everlasting fire.",
+      "description": "You tread carefully along a path which dips and turns among pits of fire and\nbeds of coals.  A garden to the west glows with an everlasting fire.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3442,7 +3442,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Everywhere around you the landscape is afire; the rocks, the shrubs and even\nthe air seems to be aflame.  Curiously, the magical fire does not seem to\nconsume its hosts.  A path leads east among some fire pits.",
+      "description": "Everywhere around you the landscape is afire; the rocks, the shrubs and even\nthe air seems to be aflame.  Curiously, the magical fire does not seem to\nconsume its hosts.  A path leads east among some fire pits.\n",
       "exit": [
         null,
         {
@@ -3522,7 +3522,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The fire ruler sits upon a throne made of blue flame.  Little flickers of\nflame dance to and fro for the entertainment of the ruler.",
+      "description": "The fire ruler sits upon a throne made of blue flame.  Little flickers of\nflame dance to and fro for the entertainment of the ruler.\n",
       "exit": [
         null,
         {
@@ -3585,7 +3585,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The pathway glows and hums because of the electricity pulsing through it.\nIt seems almost soothing to your weary feet.  To the north there is a\nsunken-in area.  A path leads east also.",
+      "description": "The pathway glows and hums because of the electricity pulsing through it.\nIt seems almost soothing to your weary feet.  To the north there is a\nsunken-in area.  A path leads east also.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3665,7 +3665,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Though there is a seemingly carefree atmosphere here, you sense that\nsomething much more important takes place near by.  The electric playground\nextends north and east.",
+      "description": "Though there is a seemingly carefree atmosphere here, you sense that\nsomething much more important takes place near by.  The electric playground\nextends north and east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3745,7 +3745,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Though there is a seemingly carefree atmosphere here, you sense that\nsomething much more important takes place near by.  There is an electric\npath heading away south.  The playground extends north and west.",
+      "description": "Though there is a seemingly carefree atmosphere here, you sense that\nsomething much more important takes place near by.  There is an electric\npath heading away south.  The playground extends north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3842,7 +3842,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Though there is a seemingly carefree atmosphere here, you sense that\nsomething much more important takes place near by.  The playground continues\nsouth and east.",
+      "description": "Though there is a seemingly carefree atmosphere here, you sense that\nsomething much more important takes place near by.  The playground continues\nsouth and east.\n",
       "exit": [
         null,
         {
@@ -3922,7 +3922,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Though there is a seemingly carefree atmosphere here, you sense that\nsomething much more important takes place near by.  The playground is\nsouth and west.  Something more important catches your eye to the east.",
+      "description": "Though there is a seemingly carefree atmosphere here, you sense that\nsomething much more important takes place near by.  The playground is\nsouth and west.  Something more important catches your eye to the east.\n",
       "exit": [
         null,
         {
@@ -4019,7 +4019,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Up a set of stairs carved into the hill you see intermittent flashes of\nlightning.  A continuous hum also comes form that direction.  To the west\nis the electric playground.",
+      "description": "Up a set of stairs carved into the hill you see intermittent flashes of\nlightning.  A continuous hum also comes form that direction.  To the west\nis the electric playground.\n",
       "exit": [
         null,
         null,
@@ -4099,7 +4099,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "There is some sort of control panel here. Apparently the Lightning Ruler\nobserves and controls electric forces from here.  A set of steps carved into\nthe hill lead down to a causeway.",
+      "description": "There is some sort of control panel here. Apparently the Lightning Ruler\nobserves and controls electric forces from here.  A set of steps carved into\nthe hill lead down to a causeway.\n",
       "exit": [
         null,
         null,
@@ -4162,7 +4162,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "An electric path starts to the west.  The mesa continues to the east.\nOr you can climb down to the canyon floor to the south.",
+      "description": "An electric path starts to the west.  The mesa continues to the east.\nOr you can climb down to the canyon floor to the south.\n",
       "exit": [
         null,
         {
@@ -4259,7 +4259,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A path starts to the north.  The mesa continues to the west.\nOr you can climb down to the canyon floor to the south.",
+      "description": "A path starts to the north.  The mesa continues to the west.\nOr you can climb down to the canyon floor to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4356,7 +4356,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Last you knew, you were walking on the mesa.  Abruptly the path dropped\nfrom beneath your feet much to quick for you to recover.  Instead of\nplunging to your death, you seemingly miss the ground and begin walking\non air.  The space to the north and east seems just thin air, but you can\nwalk there.  The pathway you came from is to the south.",
+      "description": "Last you knew, you were walking on the mesa.  Abruptly the path dropped\nfrom beneath your feet much to quick for you to recover.  Instead of\nplunging to your death, you seemingly miss the ground and begin walking\non air.  The space to the north and east seems just thin air, but you can\nwalk there.  The pathway you came from is to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4453,7 +4453,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You look down and see the ground 100 feet below you.  The wind whispering\nin your ear seems to reassure you that this is fine.  To the north aways\nyou spy a portal of sorts.  To the west is more thin air.",
+      "description": "You look down and see the ground 100 feet below you.  The wind whispering\nin your ear seems to reassure you that this is fine.  To the north aways\nyou spy a portal of sorts.  To the west is more thin air.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -4533,7 +4533,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You look down and see the ground 100 feet below you.  The wind whispering\nin your ear seems to reassure you that this is fine.  To the east aways\nyou spy a portal of sorts.  To the south is more thin air.",
+      "description": "You look down and see the ground 100 feet below you.  The wind whispering\nin your ear seems to reassure you that this is fine.  To the east aways\nyou spy a portal of sorts.  To the south is more thin air.\n",
       "exit": [
         null,
         {
@@ -4613,7 +4613,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You look down and see the ground 100 feet below you.  The wind whispering\nin your ear seems to reassure you that this is fine. There is a portal\nhanging in midair here. It is to the east.  You can float south or west\nif you'd like.",
+      "description": "You look down and see the ground 100 feet below you.  The wind whispering\nin your ear seems to reassure you that this is fine. There is a portal\nhanging in midair here. It is to the east.  You can float south or west\nif you'd like.\n",
       "exit": [
         null,
         {
@@ -4676,7 +4676,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Through the portal you see a tunnel.",
+            "description": "Through the portal you see a tunnel.\n",
             "keyword": "portal"
           }
         }
@@ -4717,7 +4717,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "A tunnel leads east.  To the west you can enter a portal. The wind in\nthis tunnel is quite fierce, it seems as if it's forced.",
+      "description": "A tunnel leads east.  To the west you can enter a portal. The wind in\nthis tunnel is quite fierce, it seems as if it's forced.  \n",
       "exit": [
         null,
         {
@@ -4763,7 +4763,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Through the portal you see nothing but sky.",
+            "description": "Through the portal you see nothing but sky.\n",
             "keyword": "portal"
           }
         }
@@ -4804,7 +4804,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Tiny tornadoes come and go and dance along the ground here.  At the back\nof the chamber you notice a huge throne made of swirling clouds.\nA tunnel leads west.",
+      "description": "Tiny tornadoes come and go and dance along the ground here.  At the back\nof the chamber you notice a huge throne made of swirling clouds.\nA tunnel leads west.\n",
       "exit": [
         null,
         null,
@@ -4833,7 +4833,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Although the cloud throne appears solid enough to sit on, I wouldn't try\nit if I were you!",
+            "description": "Although the cloud throne appears solid enough to sit on, I wouldn't try\nit if I were you!\n",
             "keyword": "throne clouds"
           }
         }

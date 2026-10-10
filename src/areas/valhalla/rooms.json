@@ -8,13 +8,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are lounging in a quiet cosy parlour, warmed by a gentle magical fire\nwhich twinkles happily in a warm fireplace.  This is one of the many rooms\nwhere the heroes and gods come to socialize.  It is by far one of the most\ncomfortable!",
+      "description": "You are lounging in a quiet cosy parlour, warmed by a gentle magical fire\nwhich twinkles happily in a warm fireplace.  This is one of the many rooms\nwhere the heroes and gods come to socialize.  It is by far one of the most\ncomfortable! \n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Asgard lies to the south.",
+            "description": "Asgard lies to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -71,11 +71,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You see here a cozy little room with a fireplace.  You can tell it is Moses'\nroom by the two stone tablets and a bible on a small ledge near the fireplace.\nThis room was designed for total relaxation.  You can watch television, listen\nto the stereo, even soak in a hot tub.\nThere is a bell here for the butler.",
+      "description": "You see here a cozy little room with a fireplace.  You can tell it is Moses'\nroom by the two stone tablets and a bible on a small ledge near the fireplace.\nThis room was designed for total relaxation.  You can watch television, listen\nto the stereo, even soak in a hot tub.\nThere is a bell here for the butler.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Asgard lies to the north.",
+            "description": "Asgard lies to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -134,12 +134,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are at the centre of the universe, everything is filled with bright\nlight in all colors. You feel time and space no longer exist here.\nExits fill the room in all 42 dimensions, leading everywhere.",
+      "description": "You are at the centre of the universe, everything is filled with bright\nlight in all colors. You feel time and space no longer exist here.\nExits fill the room in all 42 dimensions, leading everywhere.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Asgard lies to the east.",
+            "description": "Asgard lies to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -197,11 +197,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the huge Hall of Valhalla, where the Gods rule supreme.  The\ncavernous building stretches infinitely in all directions.  Valhalla\ncontinues to the east, and the gods make their homes north and south of\nthe halls.  The golden gates are to the west.  You know not what lies\nupward...",
+      "description": "This is the huge Hall of Valhalla, where the Gods rule supreme.  The\ncavernous building stretches infinitely in all directions.  Valhalla \ncontinues to the east, and the gods make their homes north and south of\nthe halls.  The golden gates are to the west.  You know not what lies \nupward...\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Alander's workroom is to the north.",
+            "description": "Alander's workroom is to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -219,7 +219,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla continues east.",
+            "description": "Valhalla continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -237,7 +237,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A sea cave is south of here.",
+            "description": "A sea cave is south of here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -255,7 +255,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The entrance to Valhalla is to the west.",
+            "description": "The entrance to Valhalla is to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -273,7 +273,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "If you want to know what is up there, you shall have to go look...",
+            "description": "If you want to know what is up there, you shall have to go look...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -328,11 +328,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "As you look around you, you see the largest collection of erotic toys\nin the world!!!  On a table in the middle of the room lies a book titled :\n\"All You Ever Wanted to Know About Sex..But Were Afraid to Ask\"\nThere are things here that you never even imagined in your wildest dreams!",
+      "description": "As you look around you, you see the largest collection of erotic toys\nin the world!!!  On a table in the middle of the room lies a book titled :\n\"All You Ever Wanted to Know About Sex..But Were Afraid to Ask\"\nThere are things here that you never even imagined in your wildest dreams!\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla is to the north.",
+            "description": "Valhalla is to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -362,7 +362,7 @@
       "is_living": false,
       "is_room": true,
       "mana_rate": 100,
-      "name": "Priscilla's Pleasure Palace",
+      "name": "Priscilla's Pleasure Palace ",
       "old_exit": [
         null,
         null,
@@ -391,7 +391,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The shrieking winds of a monstrous storm surround you, spinning you around\nin an endless web of fury. But then, in the middle of turmoil, you find a\nstrange calm. You find yourself hovering in the calm eye of a hurricane. All\naround you you can see the desruction caused by the powerful storm. White\nhot flashes of lightning flicker from the depths of the hurricane.  But\neverything is strangely peaceful in here, with the sun shining in from above\nand a flock of birds winging across the sky.  You stretch out and relax, this\nstorm is going to be here a while.",
+      "description": "The shrieking winds of a monstrous storm surround you, spinning you around\nin an endless web of fury. But then, in the middle of turmoil, you find a\nstrange calm. You find yourself hovering in the calm eye of a hurricane. All\naround you you can see the desruction caused by the powerful storm. White\nhot flashes of lightning flicker from the depths of the hurricane.  But\neverything is strangely peaceful in here, with the sun shining in from above\nand a flock of birds winging across the sky.  You stretch out and relax, this\nstorm is going to be here a while.\n",
       "exit": [
         null,
         null,
@@ -437,7 +437,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The proud and lonely silence of Mare Imbrium surrounds you, as you gaze upon\nthe sterile splendor of the moon.  All around is the velvet curtain of night,\nstudded with a thousand gleaming jewels.  Below you hangs the beautiful\nfields of Earth, looking fragile and far away, but full of hope.  A sense of\nwistful regret touches you, as you think about what might have been, and what\nwill be.",
+      "description": "The proud and lonely silence of Mare Imbrium surrounds you, as you gaze upon\nthe sterile splendor of the moon.  All around is the velvet curtain of night,\nstudded with a thousand gleaming jewels.  Below you hangs the beautiful\nfields of Earth, looking fragile and far away, but full of hope.  A sense of\nwistful regret touches you, as you think about what might have been, and what\nwill be.\n",
       "exit": [
         null,
         null,
@@ -449,7 +449,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A small shipping tag is pinned to the ground with a worn hunting knife.\nUpon it is a dedication to Robert Anson Heinlein, the father of the future.",
+            "description": "A small shipping tag is pinned to the ground with a worn hunting knife.\nUpon it is a dedication to Robert Anson Heinlein, the father of the future.\n",
             "keyword": "crater mare imbrium"
           }
         }
@@ -490,13 +490,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Half read books lie everywhere: Yeats, Tennyson, Chandler, Barrie;\na battered paperback de Laclos; a dusty leather-bound Donne.  A\ndamp novel perches precariously on the edge of a large bathtub.\nAs your eyes travel beyond the steam rising to the air toward the\nrose-brambled balcony railing, you notice a well-creased printout\nof a poem sitting on a the velvet cushions of a rosewood chair\nthat has been set so as to see the stark black mountains\nfrom one angle, or the wine-dark sea from another.",
+      "description": "Half read books lie everywhere: Yeats, Tennyson, Chandler, Barrie;\na battered paperback de Laclos; a dusty leather-bound Donne.  A\ndamp novel perches precariously on the edge of a large bathtub.\nAs your eyes travel beyond the steam rising to the air toward the\nrose-brambled balcony railing, you notice a well-creased printout\nof a poem sitting on a the velvet cushions of a rosewood chair\nthat has been set so as to see the stark black mountains\nfrom one angle, or the wine-dark sea from another.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla is to the south.",
+            "description": "Valhalla is to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -519,62 +519,62 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Climbing white roses have swarmed over the original marble to obscure\nit almost completely.  The air is sweet not with roses, though,\nbut with Satin's sandalwood perfume.",
-            "keyword": "rose rose-brambled balcony railing"
+            "description": ".       `Cruel and sudden, hast thou since\n        Purpled thy nail in blood of innocence?\n        Wherein could this flea guilty be,\n        Except in the drop it sucked from thee?\n        Yet thou trimph'st and say'st that thou\n        Find'st not thyself, nor me the weaker now;\n          'Tis true, then learn how false fears be:\n          Just so much honour when thou yield'st to me\n          Will waste as this flea's death took life from thee.'\n",
+            "keyword": "dusty leather bound leather-bound Donne"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks comfortable, and the cushions are ivory velvet.",
-            "keyword": "rosewood chair"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The ocean is constantly smashing up against the cliffs and rending\nhuge slabs from it.  The beach is scarcely a beach at all, more a\ncollection of rough flakes varying in size from a small car to a\nsmall fist.  As the water comes up over the rocks and ebbs back\ndown, it filters through the spaces and makes an unnerving rattling\nsound.",
-            "keyword": "stark black mountains wine wine-dark dark sea"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This page has been read over so many times that you can barely discern\nthe words, and in fact with much poring only the following becomes\nclear:\n        'I know that I am studly - Heck, I'm sexy, cute and cuddly\n         And I know that I'm extremely modest too.'",
-            "keyword": "print out print-out creased well poem"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The page it is flipped open to reads:\n\nA sudden blow: the great wings beating still\nAbove the staggering girl, her thighs carressed\nBy the dark webs, her nape caught in his bill,\nhe holds her helpless breast upon his breast.\nHow can those terrified vague fingers push\nThe feathered glory from her loosening thighs?\nAnd how can body, laid in that white rush,\nBut feel that strange heart beating where it lies?\nA shudder in the loins engenders there\nThe broken wall, the burning roof and tower\nAnd Agammemnon dead.  Being so caught up,\nSo mastered by this brute blood of the air,\nDid she put on his knowledge with his power\nBefore his indifferent beak could let her drop?",
-            "keyword": "yeats"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "She has just started the Lady in the Lake:\n\nGillerain Regal, the Champagne of Perfumes.  It was definitely\nthe stuff to get.  One drop of that in the hollow of your\nthroat and the matched pink pearls started falling off you like\nsummer rain.",
-            "keyword": "chandler"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A copy of Peter Pan is opened near the end:\n\nWhat sort of form was Hook showing?  Misguided man though he\nwas, we may be glad, without sympathising with him, that in\nthe end he stayed true to the traditions of his race.  The\nother boys were flying about him now, flouting, scornful; and\nas he staggered about the deck striking at them impotently, his\nmind was no longer with them; it was slouching in the playing\nfields of long ago, or being sent up for good, or watching\nthe wall-game from a famous wall.  And his shoes were right,\nand his waistcoat was right, and his tie was right, and his\nsocks were right.\n\nJames Hook, thou not wholly unheroic figure, farewell.",
-            "keyword": "barrie"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".       \"My mariners\n         Souls that have toiled, and wrought, and thought with me -\n         The ever with a frolic welcome took\n         The thunder and the sunshine, and opposed\n         Free hearts, free foreheads - you and I are old;\n         Old age hath yet his honour and the toil\n         Death closes all; but something ere the end,\n         Some work of noble note, may yet be done,\n         Not unbecoming of men that strove with the gods.\n         The lights begin to twinkle from the rocks;\n         The long day wanes; the slow moon climbs; the deep\n         Moans round with many voices.\"",
-            "keyword": "tennyson"
-          }
-        },
-        {
-          "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".       'One is very soon bored of everything, my angel; it is a law\n        of nature.  It is not my fault.\n        If, that is to say, that I am bored with an adventure that has\n        claimed my attentions for four mortal months, it is not my fault.\n        If, that is to say, my love is equal to your virtue - and that\n        is certainly saying a great deal - it is not surprising that\n        one should come to the end at the same time as the other.  It\n        is not my fault.\n        A woman that I love madly now insists that I give you up for\n        her.  It is not my fault.\n        I quite realize that this is the perfect opportunity to accuse\n        me of perjury: but if, where nature has gifted men with no\n        more than constancy, she has given women obstinacy, it is\n        not my fault.\n        Believe this, you should take another lover, even as I take\n        another mistress.  This is good, very good advice: if you\n        find it bad, it is not my fault.\n        Good-bye, my angel.  I took you with pleasure, I leave you\n        without regret.  I shall come back perhaps.  Such is life.\n        It is not my fault.",
+            "description": ".       'One is very soon bored of everything, my angel; it is a law\n        of nature.  It is not my fault.\n        If, that is to say, that I am bored with an adventure that has\n        claimed my attentions for four mortal months, it is not my fault.\n        If, that is to say, my love is equal to your virtue - and that\n        is certainly saying a great deal - it is not surprising that\n        one should come to the end at the same time as the other.  It\n        is not my fault.\n        A woman that I love madly now insists that I give you up for\n        her.  It is not my fault.\n        I quite realize that this is the perfect opportunity to accuse\n        me of perjury: but if, where nature has gifted men with no\n        more than constancy, she has given women obstinacy, it is\n        not my fault.\n        Believe this, you should take another lover, even as I take\n        another mistress.  This is good, very good advice: if you\n        find it bad, it is not my fault.\n        Good-bye, my angel.  I took you with pleasure, I leave you\n        without regret.  I shall come back perhaps.  Such is life.\n        It is not my fault.\n",
             "keyword": "battered paperback de Laclos"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": ".       `Cruel and sudden, hast thou since\n        Purpled thy nail in blood of innocence?\n        Wherein could this flea guilty be,\n        Except in the drop it sucked from thee?\n        Yet thou trimph'st and say'st that thou\n        Find'st not thyself, nor me the weaker now;\n          'Tis true, then learn how false fears be:\n          Just so much honour when thou yield'st to me\n          Will waste as this flea's death took life from thee.'",
-            "keyword": "dusty leather bound leather-bound Donne"
+            "description": ".       \"My mariners\n         Souls that have toiled, and wrought, and thought with me -\n         The ever with a frolic welcome took\n         The thunder and the sunshine, and opposed\n         Free hearts, free foreheads - you and I are old;\n         Old age hath yet his honour and the toil\n         Death closes all; but something ere the end,\n         Some work of noble note, may yet be done,\n         Not unbecoming of men that strove with the gods.\n         The lights begin to twinkle from the rocks;\n         The long day wanes; the slow moon climbs; the deep\n         Moans round with many voices.\"\n",
+            "keyword": "tennyson"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "A copy of Peter Pan is opened near the end:\n\nWhat sort of form was Hook showing?  Misguided man though he\nwas, we may be glad, without sympathising with him, that in\nthe end he stayed true to the traditions of his race.  The\nother boys were flying about him now, flouting, scornful; and\nas he staggered about the deck striking at them impotently, his\nmind was no longer with them; it was slouching in the playing\nfields of long ago, or being sent up for good, or watching\nthe wall-game from a famous wall.  And his shoes were right,\nand his waistcoat was right, and his tie was right, and his\nsocks were right.\n\nJames Hook, thou not wholly unheroic figure, farewell.\n",
+            "keyword": "barrie"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "She has just started the Lady in the Lake:\n\nGillerain Regal, the Champagne of Perfumes.  It was definitely\nthe stuff to get.  One drop of that in the hollow of your\nthroat and the matched pink pearls started falling off you like\nsummer rain.\n",
+            "keyword": "chandler"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "The page it is flipped open to reads:\n\nA sudden blow: the great wings beating still\nAbove the staggering girl, her thighs carressed\nBy the dark webs, her nape caught in his bill,\nhe holds her helpless breast upon his breast.\nHow can those terrified vague fingers push\nThe feathered glory from her loosening thighs?\nAnd how can body, laid in that white rush,\nBut feel that strange heart beating where it lies?\nA shudder in the loins engenders there\nThe broken wall, the burning roof and tower\nAnd Agammemnon dead.  Being so caught up,\nSo mastered by this brute blood of the air,\nDid she put on his knowledge with his power\nBefore his indifferent beak could let her drop?\n",
+            "keyword": "yeats"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "This page has been read over so many times that you can barely discern\nthe words, and in fact with much poring only the following becomes\nclear:\n        'I know that I am studly - Heck, I'm sexy, cute and cuddly\n         And I know that I'm extremely modest too.'\n",
+            "keyword": "print out print-out creased well poem"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "The ocean is constantly smashing up against the cliffs and rending\nhuge slabs from it.  The beach is scarcely a beach at all, more a\ncollection of rough flakes varying in size from a small car to a\nsmall fist.  As the water comes up over the rocks and ebbs back\ndown, it filters through the spaces and makes an unnerving rattling\nsound.\n",
+            "keyword": "stark black mountains wine wine-dark dark sea"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "It looks comfortable, and the cushions are ivory velvet.\n",
+            "keyword": "rosewood chair"
+          }
+        },
+        {
+          "__class__/rom24.world_classes.ExtraDescrData": {
+            "description": "Climbing white roses have swarmed over the original marble to obscure\nit almost completely.  The air is sweet not with roses, though,\nbut with Satin's sandalwood perfume.\n",
+            "keyword": "rose rose-brambled balcony railing"
           }
         }
       ],
@@ -614,11 +614,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in a small cave in a cliff next to a deep green sea.  Fine\ngold and pink sand blanket the floor.  Shells are scattered and strewn\nabout.  A blow hole in the roof of the cave allows beams of light to stream\nin and illuminate the cave.  The wind blows outside the entrance, but\nyou are protected from the weather in your cozy cave.  The foamy surf\nnever seems to quite reach your feet.  Several boulders here have been\nworn by time into a shape similar to a comfortable chair.",
+      "description": "You are in a small cave in a cliff next to a deep green sea.  Fine\ngold and pink sand blanket the floor.  Shells are scattered and strewn\nabout.  A blow hole in the roof of the cave allows beams of light to stream\nin and illuminate the cave.  The wind blows outside the entrance, but\nyou are protected from the weather in your cozy cave.  The foamy surf\nnever seems to quite reach your feet.  Several boulders here have been\nworn by time into a shape similar to a comfortable chair.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla lies to the north.",
+            "description": "Valhalla lies to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -677,13 +677,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This well-lit room is absolutely filled with clutter -- enchanting gear,\nreagents, spell components, ancient tomes, scrolls, braziers, exotic incense\nand countless other tools of the magical trade, all jumbled together with\nseemingly no attention paid to organization.  You have no doubts that Alander\ncan find whatever he needs without delay, however.  A heavy oak door stands\nbarred to the south, to discourage idle visitors, and Alander's quarters\nare east.",
+      "description": "This well-lit room is absolutely filled with clutter -- enchanting gear,\nreagents, spell components, ancient tomes, scrolls, braziers, exotic incense\nand countless other tools of the magical trade, all jumbled together with\nseemingly no attention paid to organization.  You have no doubts that Alander\ncan find whatever he needs without delay, however.  A heavy oak door stands\nbarred to the south, to discourage idle visitors, and Alander's quarters\nare east.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla is to the south.",
+            "description": "Valhalla is to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -706,14 +706,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's all worth a fortune, but you'd better not touch it.  Alander keeps\ninventory and holds grudges.",
-            "keyword": "tools scrolls braziers components"
+            "description": "You notice Jimmy Hoffa's ring.\n",
+            "keyword": "clutter mess"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You notice Jimmy Hoffa's ring.",
-            "keyword": "clutter mess"
+            "description": "It's all worth a fortune, but you'd better not touch it.  Alander keeps\ninventory and holds grudges.\n",
+            "keyword": "tools scrolls braziers components"
           }
         }
       ],
@@ -753,11 +753,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The first thing you notice about this office is the floor; it\nis a black & white checkerboard pattern, with 8 squares to a side.  The\nsouth wall is a HUGE picture window that produces a magnificent view of\nthe land.  In front of the window is a large desk.  Completely covering\nthe east wall is a bookshelf, that is crammed full.  In the northwest\ncorner, you notice a statue.",
+      "description": "The first thing you notice about this office is the floor; it\nis a black & white checkerboard pattern, with 8 squares to a side.  The\nsouth wall is a HUGE picture window that produces a magnificent view of \nthe land.  In front of the window is a large desk.  Completely covering\nthe east wall is a bookshelf, that is crammed full.  In the northwest\ncorner, you notice a statue.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla is to the north",
+            "description": "Valhalla is to the north\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -782,20 +782,20 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This desk is much larger than anyone could possibly need.  At one end you\nnotice a large, disorderly mass of papers; it must be all his immortal\npaperwork.  At the other end is a magnificent wooden inlaid board with\nhandcrafted ebony and hardwood pieces.",
-            "keyword": "desk"
+            "description": "This is the most amazing collection of chess books you have ever seen.\nEverything from Damiano's manuscripts, to a complete collection of the\nEncyclopedia of Chess Openings, to the latest Imformants are all here.\n",
+            "keyword": "bookshelf"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You recognize this as a statue of Robert James Fischer, one of the most\ncreative, if not eccentric, players of all time.  The inscription on the\nbase reads, \"I like the moment when I crush a man's ego.\"",
+            "description": "You recognize this as a statue of Robert James Fischer, one of the most \ncreative, if not eccentric, players of all time.  The inscription on the\nbase reads, \"I like the moment when I crush a man's ego.\"\n",
             "keyword": "statue"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This is the most amazing collection of chess books you have ever seen.\nEverything from Damiano's manuscripts, to a complete collection of the\nEncyclopedia of Chess Openings, to the latest Imformants are all here.",
-            "keyword": "bookshelf"
+            "description": "This desk is much larger than anyone could possibly need.  At one end you \nnotice a large, disorderly mass of papers; it must be all his immortal\npaperwork.  At the other end is a magnificent wooden inlaid board with\nhandcrafted ebony and hardwood pieces.\n",
+            "keyword": "desk"
           }
         }
       ],
@@ -835,13 +835,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The scene lain before you is one that gives you the feeling of being placed\nunder a higher authority.  The jury is out.  A statue of Pontius Pilate is\nin the aft of the Arena.  Staring balefully, the statue faces a distant\nhillside where many aged crosses still stand.  The Arena is set in a wide\npit-like field of trampled bloodstained grass, and is guarded by high walls\nof veinous marble.  A bloodstone seat awaits the true paragon of Romanity.",
+      "description": "The scene lain before you is one that gives you the feeling of being placed\nunder a higher authority.  The jury is out.  A statue of Pontius Pilate is\nin the aft of the Arena.  Staring balefully, the statue faces a distant\nhillside where many aged crosses still stand.  The Arena is set in a wide\npit-like field of trampled bloodstained grass, and is guarded by high walls\nof veinous marble.  A bloodstone seat awaits the true paragon of Romanity.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla is to the south.",
+            "description": "Valhalla is to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -864,7 +864,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "A statue of Pontius Pilate is here.  On it's face is the expression of some\nage old contemplation.  Standing at the statues bronzy feet is a Blood red\nshield that glimmers like a pool of blood.",
+            "description": "A statue of Pontius Pilate is here.  On it's face is the expression of some\nage old contemplation.  Standing at the statues bronzy feet is a Blood red\nshield that glimmers like a pool of blood.\n",
             "keyword": "statue"
           }
         }
@@ -905,11 +905,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on an immense, grey stone floor that stretches as far as you\ncan see in all directions.  Rough winds plunging from the dark, starless sky\ntear savagely at your fragile body.",
+      "description": "You are standing on an immense, grey stone floor that stretches as far as you\ncan see in all directions.  Rough winds plunging from the dark, starless sky\ntear savagely at your fragile body.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The hard floor seems to go on forever.",
+            "description": "The hard floor seems to go on forever.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -927,7 +927,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The hard floor seems to go on forever.",
+            "description": "The hard floor seems to go on forever.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -945,7 +945,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The hard floor seems to go on forever.",
+            "description": "The hard floor seems to go on forever.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -963,7 +963,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The hard floor seems to go on forever.",
+            "description": "The hard floor seems to go on forever.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -985,14 +985,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Cold winds plunge ceaselessly at you from the dark, cloudless sky.",
-            "keyword": "sky wind winds"
+            "description": "The stone floor is the same shade of grey as the sky and is completely plain\nand unscratched.  It is probably too hard for anything to leave as much as a\nscratch on it.\n",
+            "keyword": "floor"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The stone floor is the same shade of grey as the sky and is completely plain\nand unscratched.  It is probably too hard for anything to leave as much as a\nscratch on it.",
-            "keyword": "floor"
+            "description": "Cold winds plunge ceaselessly at you from the dark, cloudless sky.\n",
+            "keyword": "sky wind winds"
           }
         }
       ],
@@ -1032,11 +1032,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand on a huge expanse of glass.  Below you are clouds and the\npains of mortality.  As you stand in Asgard, home of the bravest of the\nbrave, you are frozen in awe of the power held within these walls.  A\nhuge mansion lies to the east beyond a set of magnificent golden doors.",
+      "description": "You stand on a huge expanse of glass.  Below you are clouds and the \npains of mortality.  As you stand in Asgard, home of the bravest of the\nbrave, you are frozen in awe of the power held within these walls.  A \nhuge mansion lies to the east beyond a set of magnificent golden doors. \n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The chat room is to the north.",
+            "description": "The chat room is to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1054,7 +1054,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The golden doors of Valhalla are to the east",
+            "description": "The golden doors of Valhalla are to the east\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1072,7 +1072,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Moses' hangout is to the south.",
+            "description": "Moses' hangout is to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1090,7 +1090,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The center of the universe is to the west.",
+            "description": "The center of the universe is to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1109,7 +1109,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Rainbow Bridge is below you.  You can barely see it through the clouds.",
+            "description": "The Rainbow Bridge is below you.  You can barely see it through the clouds.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1163,7 +1163,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "This is the room full of souls that never made it to Asgard.  They are\ntrapped here eternally, left to wander about in misery.  They were infidels\nand cowards.  Their cries of misery send a shiver down your spine.",
+      "description": "This is the room full of souls that never made it to Asgard.  They are \ntrapped here eternally, left to wander about in misery.  They were infidels\nand cowards.  Their cries of misery send a shiver down your spine.\n",
       "exit": [
         null,
         null,
@@ -1226,7 +1226,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "Standing on the mortal end of the Rainbow Bridge, the bridge arches up\nbefore you and seems to disappear into the clouds.  You wonder if it is\nwise to venture upward into the realm of the gods.  But it seems so calm\nand peaceful here that it would be a shame to leave...",
+      "description": "Standing on the mortal end of the Rainbow Bridge, the bridge arches up \nbefore you and seems to disappear into the clouds.  You wonder if it is \nwise to venture upward into the realm of the gods.  But it seems so calm\nand peaceful here that it would be a shame to leave...\n",
       "exit": [
         null,
         null,
@@ -1234,7 +1234,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Rainbow Bridge stretches ahead before you.",
+            "description": "The Rainbow Bridge stretches ahead before you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1252,7 +1252,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The altar of Midgaard is below you.",
+            "description": "The altar of Midgaard is below you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1306,12 +1306,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The huge ornate entrance of Valhalla is before you.  It seems as though\natleast eight-hundred soldiers could walk abreast of one another through\nthese doors. You stare in awe at the sparkling mansion before you.  You\nwonder what secrets are held behind these doors and long to hear the stories\nof bravery and glory that you know are kept within the walls of Valhalla.",
+      "description": "The huge ornate entrance of Valhalla is before you.  It seems as though\natleast eight-hundred soldiers could walk abreast of one another through\nthese doors. You stare in awe at the sparkling mansion before you.  You\nwonder what secrets are held behind these doors and long to hear the stories\nof bravery and glory that you know are kept within the walls of Valhalla.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla lies to the east.",
+            "description": "Valhalla lies to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1330,7 +1330,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Asgard lies to the west.",
+            "description": "Asgard lies to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1386,11 +1386,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the halls of Valhalla.  Pictures of Odin, Thor, Tyr,\nLoki, Freyr, Feyja, and Balder line the walls.  The cavernous hall extends\nto the east and west.  Rooms belonging to the gods lie to the north and\nsouth.  There appears to be an exit above you, but you do not know what is\nup there...",
+      "description": "You are standing in the halls of Valhalla.  Pictures of Odin, Thor, Tyr,\nLoki, Freyr, Feyja, and Balder line the walls.  The cavernous hall extends\nto the east and west.  Rooms belonging to the gods lie to the north and \nsouth.  There appears to be an exit above you, but you do not know what is\nup there...\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Satin Memorial Reading Room is north of here.",
+            "description": "The Satin Memorial Reading Room is north of here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1408,7 +1408,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla continues east.",
+            "description": "Valhalla continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1426,7 +1426,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Bigfoots' room is south of here.",
+            "description": "Bigfoots' room is south of here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1444,7 +1444,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla continues west.",
+            "description": "Valhalla continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1462,7 +1462,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "If you want to know what is up there you shall have to go and look...",
+            "description": "If you want to know what is up there you shall have to go and look...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1517,11 +1517,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the halls of Valhalla.  Tapestries of the gods line\nthe walls.  A statue of Odin is here.  The halls continue to the east and\nwest, and there are doors to the north and south of you.  There is some\nsort of exit above you, but you do not know where it leads...",
+      "description": "You are standing in the halls of Valhalla.  Tapestries of the gods line\nthe walls.  A statue of Odin is here.  The halls continue to the east and\nwest, and there are doors to the north and south of you.  There is some \nsort of exit above you, but you do not know where it leads...\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Pontius' room is north of here.",
+            "description": "Pontius' room is north of here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1539,7 +1539,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla continues east.",
+            "description": "Valhalla continues east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1557,7 +1557,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Priscilla's Pleasure Palace is south of here.",
+            "description": "Priscilla's Pleasure Palace is south of here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -1575,7 +1575,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla continues west.",
+            "description": "Valhalla continues west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1593,7 +1593,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "If you want to know what is up there you shall have to go up and see...",
+            "description": "If you want to know what is up there you shall have to go up and see...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1614,7 +1614,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The statue of Odin has been exquisitely crafted.  It is of white marble\nwith black and gold veins.  It looks to be of magical origin.",
+            "description": "The statue of Odin has been exquisitely crafted.  It is of white marble\nwith black and gold veins.  It looks to be of magical origin.\n",
             "keyword": "statue odin"
           }
         }
@@ -1655,11 +1655,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have reached the end of the halls of Valhalla.  There are heavy doors\non 3 walls.  They lead into the rooms of the gods.  The hall goes back to\nthe west, and there is some sort of an exit above you.  Torches sputter\nsoftly and the scent of incense is strong here.",
+      "description": "You have reached the end of the halls of Valhalla.  There are heavy doors\non 3 walls.  They lead into the rooms of the gods.  The hall goes back to\nthe west, and there is some sort of an exit above you.  Torches sputter\nsoftly and the scent of incense is strong here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Melancholys' room is north of here.",
+            "description": "Melancholys' room is north of here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1677,7 +1677,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Kates' room is east of here.",
+            "description": "Kates' room is east of here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1695,7 +1695,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Temple of Stupid is south of here.",
+            "description": "The Temple of Stupid is south of here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1713,7 +1713,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Valhalla goes back to the west.",
+            "description": "Valhalla goes back to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1731,7 +1731,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "If you want to know what is up from here, you shall have to go up and see...",
+            "description": "If you want to know what is up from here, you shall have to go up and see...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1786,7 +1786,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have reached the center of the Rainbow Bridge.  Clouds and mist swirl\naround your feet.  The view from here is incredible.  It is little wonder\nthat the heavens were saved for the gods personal pleasures.",
+      "description": "You have reached the center of the Rainbow Bridge.  Clouds and mist swirl\naround your feet.  The view from here is incredible.  It is little wonder \nthat the heavens were saved for the gods personal pleasures.\n",
       "exit": [
         null,
         null,
@@ -1794,7 +1794,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Rainbow Bridge continues upwards into the heavens.",
+            "description": "The Rainbow Bridge continues upwards into the heavens.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1812,7 +1812,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The Rainbow Bridge disappears down into the clouds.",
+            "description": "The Rainbow Bridge disappears down into the clouds.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1832,7 +1832,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The clouds are beautiful.  There are shades of gray, pink and purple swirled\ninto the blue sky.",
+            "description": "The clouds are beautiful.  There are shades of gray, pink and purple swirled\ninto the blue sky.\n",
             "keyword": "clouds"
           }
         }
@@ -1873,7 +1873,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have reached the end of the Rainbow Bridge.  Asgard stretches out above\nyou.  Looking around, you search for the legendary guardian of Asgard.  The\nclouds are far below you and a sense of beauty and peacefulness surrounds you.",
+      "description": "You have reached the end of the Rainbow Bridge.  Asgard stretches out above \nyou.  Looking around, you search for the legendary guardian of Asgard.  The\nclouds are far below you and a sense of beauty and peacefulness surrounds you. \n",
       "exit": [
         null,
         null,
@@ -1881,7 +1881,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Asgard is above you, spread out in all its glory.",
+            "description": "Asgard is above you, spread out in all its glory.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1899,7 +1899,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Bifrost, the Rainbow Bridge leads down to the Temple of Midgaard.",
+            "description": "Bifrost, the Rainbow Bridge leads down to the Temple of Midgaard.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,

@@ -66,7 +66,9 @@ def add_help(monkeypatch):
     def _add(keyword, text, level=-1):
         entry = handler_game.HELP_DATA()
         entry.keyword = keyword
-        entry.text = text
+        # Help text ends in its own newline, as db.c fread_string reads an
+        # area's (Task 16 put it back in the help data).
+        entry.text = text + "\n"
         entry.level = level
         merc.help_list.append(entry)
         return entry

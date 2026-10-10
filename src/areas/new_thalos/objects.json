@@ -1442,7 +1442,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 12,
             "modifier": -20,
             "type": -1,
@@ -1538,7 +1538,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 8,
             "location": 12,
             "modifier": -10,
             "type": -1,
@@ -6339,7 +6339,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a small engraved storm cloud at the base of this wand.",
+            "description": "You see a small engraved storm cloud at the base of this wand.\n",
             "keyword": "wand"
           }
         }
@@ -6431,7 +6431,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a shape slowly fading into exsistance at the base of this wand.",
+            "description": "You see a shape slowly fading into exsistance at the base of this wand.\n",
             "keyword": "wand"
           }
         }
@@ -6859,7 +6859,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "Well, then pen IS mightier than the sword...",
+            "description": "Well, then pen IS mightier than the sword...\n",
             "keyword": "fountain pen"
           }
         }
@@ -7027,7 +7027,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -7872,9 +7872,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 1,
+            "level": 7,
+            "location": 14,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -7884,9 +7884,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 14,
-            "modifier": 10,
+            "level": 7,
+            "location": 2,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -7981,7 +7981,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 14,
             "location": 18,
             "modifier": -2,
             "type": -1,
@@ -8162,8 +8162,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
+            "level": 22,
+            "location": 19,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -8174,8 +8174,8 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
+            "level": 22,
+            "location": 18,
             "modifier": 2,
             "type": -1,
             "valid": true,
@@ -8363,7 +8363,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a nicely-formed pearl, should be worth a fair amount at the jewellers.\nYou look around to see if there are any others nearby.",
+            "description": "It's a nicely-formed pearl, should be worth a fair amount at the jewellers.\nYou look around to see if there are any others nearby.\n",
             "keyword": "pearl"
           }
         }

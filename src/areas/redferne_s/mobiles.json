@@ -30,10 +30,10 @@
       "alignment": 1000,
       "area": "Redferne's",
       "armor": [
-        -9,
-        -9,
-        -9,
-        4
+        -90,
+        -90,
+        -90,
+        40
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The Knight is standing here, smiling at you. He is dressed all in\nwhite, blue and silver. He looks VERY strong, as he stands here, ready to\nhelp the innocent.",
+      "description": "The Knight is standing here, smiling at you. He is dressed all in\nwhite, blue and silver. He looks VERY strong, as he stands here, ready to\nhelp the innocent.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 29,
-      "long_descr": "The Grand Knight is standing here, waiting for someone to help.",
+      "long_descr": "The Grand Knight is standing here, waiting for someone to help.\n",
       "mana": 100,
       "mana_dice": [
         29,

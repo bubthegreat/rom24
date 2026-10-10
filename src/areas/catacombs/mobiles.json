@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 0,
       "area": "Catacombs",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Your typical smelly, blind flying mammal.",
+      "description": "Your typical smelly, blind flying mammal.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A bat flaps wildly at you!",
+      "long_descr": "A bat flaps wildly at you!\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -148,7 +148,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a bat",
       "silver": 0,
       "size": 2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65665,
+          "bits": 129,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 200,
       "area": "Catacombs",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He has lost his family and everything of his former life.",
+      "description": "He has lost his family and everything of his former life.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A templar page in training is here looking mildly confused.",
+      "long_descr": "A templar page in training is here looking mildly confused.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65669,
+          "bits": 133,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 100,
       "area": "Catacombs",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He recently discovered these catacombs and wants to see where they lead.\nHe just hopes he doesn't get killed in the process.  He carries only\nessential exploration gear; if there IS anything down here, he\nprobably won't last long.",
+      "description": "He recently discovered these catacombs and wants to see where they lead.\nHe just hopes he doesn't get killed in the process.  He carries only\nessential exploration gear; if there IS anything down here, he\nprobably won't last long.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A spelunker knows his way around these tunnels.",
+      "long_descr": "A spelunker knows his way around these tunnels.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65573,
+          "bits": 37,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -500,
       "area": "Catacombs",
       "armor": [
-        2,
-        2,
-        2,
-        8
+        20,
+        20,
+        20,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Working for an evil necromancer isn't the greatest thing in the world.\nThey seem like little more than zombie servants themselves.",
+      "description": "Working for an evil necromancer isn't the greatest thing in the world.\nThey seem like little more than zombie servants themselves.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 9,
-      "long_descr": "A graverobber uncovers dead bodies.",
+      "long_descr": "A graverobber uncovers dead bodies.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 0,
       "area": "Catacombs",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "In fact it IS alive in a magical sort of sense.",
+      "description": "In fact it IS alive in a magical sort of sense.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "Some mist swirls about you here ... it seems ALIVE!",
+      "long_descr": "Some mist swirls about you here ... it seems ALIVE!\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "some mist",
       "silver": 0,
       "size": 2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65569,
+          "bits": 33,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 0,
       "area": "Catacombs",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1435,7 +1435,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle",
+      "name": "oldstyle ",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -1468,7 +1468,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "It",
       "silver": 0,
       "size": 2,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65573,
+          "bits": 37,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": -290,
       "area": "Catacombs",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Even though he has died in the physical sense of the word, the battle\ncontinues for him in his charmed state.",
+      "description": "Even though he has died in the physical sense of the word, the battle\ncontinues for him in his charmed state.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 11,
-      "long_descr": "A skeletal soldier fights in the battle of the underworld.",
+      "long_descr": "A skeletal soldier fights in the battle of the underworld.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65573,
+          "bits": 37,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1881,7 +1881,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you peer closely he peers back at you\n\nA templar peers closely at you.\nA templar tells you, \"You are an evil force trying to spread your ways!\".\nA templar tells you, \"You must die for your sin!\".",
+      "description": "As you peer closely he peers back at you\n\nA templar peers closely at you.\nA templar tells you, \"You are an evil force trying to spread your ways!\".\nA templar tells you, \"You must die for your sin!\".\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A templar shouts \"AKK! SLAY THE INFIDEL!\"",
+      "long_descr": "A templar shouts \"AKK! SLAY THE INFIDEL!\"\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65573,
+          "bits": 37,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2145,7 +2145,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Hard to tell much about the mysterious form even upon further inspection.",
+      "description": "Hard to tell much about the mysterious form even upon further inspection.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "A mysterious ghostly wraith forms before your eyes.",
+      "long_descr": "A mysterious ghostly wraith forms before your eyes.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65569,
+          "bits": 33,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 700,
       "area": "Catacombs",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A templar officer tells you \"Better move along evil one!\"",
+      "description": "A templar officer tells you \"Better move along evil one!\"\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "A templar officer keeps an eye on things here.",
+      "long_descr": "A templar officer keeps an eye on things here.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196645,
+          "bits": 131109,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2673,7 +2673,7 @@
         0,
         0,
         0,
-        5
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He seems to lack real interest in what he is doing.",
+      "description": "He seems to lack real interest in what he is doing.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 13,
-      "long_descr": "A blank-faced zombie mage joins the battle.",
+      "long_descr": "A blank-faced zombie mage joins the battle.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 0,
       "area": "Catacombs",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Looks vaguely you-shaped.",
+      "description": "Looks vaguely you-shaped.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "Eerie shadows fill the room.",
+      "long_descr": "Eerie shadows fill the room.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -3052,7 +3052,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "the shadow",
       "silver": 0,
       "size": 2,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -100,
       "area": "Catacombs",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A rather LARGE \"bat\" ...",
+      "description": "A rather LARGE \"bat\" ...\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "A bat flaps wildly at you!",
+      "long_descr": "A bat flaps wildly at you!\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": -888,
       "area": "Catacombs",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Though he seems absorbed in his work, you'd bet he'd take the time out\nto kill you to get a fresh corpse!",
+      "description": "Though he seems absorbed in his work, you'd bet he'd take the time out\nto kill you to get a fresh corpse!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 15,
-      "long_descr": "The evil necromancer makes undead soldiers from corpses.",
+      "long_descr": "The evil necromancer makes undead soldiers from corpses.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 1000,
       "area": "Catacombs",
       "armor": [
-        -2,
-        -2,
-        -2,
-        7
+        -20,
+        -20,
+        -20,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "A slight, tolerant smile comes briefly across his face.  In the blink\nof an eye he seems stern again.",
+      "description": "A slight, tolerant smile comes briefly across his face.  In the blink\nof an eye he seems stern again.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 16,
-      "long_descr": "The grand templar stands here quietly observing your actions",
+      "long_descr": "The grand templar stands here quietly observing your actions\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -303,
       "area": "Catacombs",
       "armor": [
-        -4,
-        -4,
-        -4,
-        7
+        -40,
+        -40,
+        -40,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The spray of colored light bouncing off his scales is almost blinding.",
+      "description": "The spray of colored light bouncing off his scales is almost blinding.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 20,
-      "long_descr": "The light shines off a beautiful but dangerous dragon lurking here.",
+      "long_descr": "The light shines off a beautiful but dangerous dragon lurking here.\n",
       "mana": 100,
       "mana_dice": [
         10,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": -1000,
       "area": "Catacombs",
       "armor": [
-        -6,
-        -6,
-        -6,
-        6
+        -60,
+        -60,
+        -60,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see nothing more than the sense of darkness and evil.",
+      "description": "You see nothing more than the sense of darkness and evil.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 24,
-      "long_descr": "You hear and smell the presence of the darkenbeast.",
+      "long_descr": "You hear and smell the presence of the darkenbeast.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -4372,7 +4372,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The DarkenBeast",
       "silver": 0,
       "size": 2,

@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You see a finely made axe.  Iron, with a nice wooden shaft, this axe can\nwithstand years of use.",
+            "description": "You see a finely made axe.  Iron, with a nice wooden shaft, this axe can\nwithstand years of use.\n",
             "keyword": "handaxe hand axe"
           }
         }
@@ -101,7 +101,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 8,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -122,7 +122,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This meat cleaver is made of good steel.",
+            "description": "This meat cleaver is made of good steel.\n",
             "keyword": "meat cleaver"
           }
         }
@@ -613,7 +613,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 20,
             "modifier": -1,
             "type": -1,
@@ -709,7 +709,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 0,
             "location": 4,
             "modifier": -1,
             "type": -1,
@@ -1707,9 +1707,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -2,
+            "level": 10,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1719,7 +1719,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 10,
             "location": 13,
             "modifier": 5,
             "type": -1,
@@ -1731,9 +1731,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 10,
+            "location": 17,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1829,9 +1829,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 10,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1841,9 +1841,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 13,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1938,9 +1938,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -1950,9 +1950,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2047,9 +2047,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2059,9 +2059,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2156,9 +2156,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2168,9 +2168,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2265,9 +2265,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2277,9 +2277,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2374,9 +2374,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2386,9 +2386,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2483,9 +2483,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2495,9 +2495,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2592,9 +2592,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 16,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2604,9 +2604,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 16,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2701,9 +2701,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 5,
+            "level": 12,
+            "location": 20,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2713,9 +2713,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -1,
+            "level": 12,
+            "location": 13,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2811,9 +2811,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 5,
+            "level": 19,
+            "location": 18,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2823,9 +2823,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": -2,
+            "level": 19,
+            "location": 19,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2922,9 +2922,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 25,
+            "location": 12,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -2934,9 +2934,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 10,
+            "level": 25,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3033,9 +3033,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 1,
+            "level": 25,
+            "location": 12,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3045,9 +3045,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 5,
+            "level": 25,
+            "location": 2,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3144,9 +3144,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 3,
-            "modifier": 1,
+            "level": 25,
+            "location": 12,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3156,9 +3156,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 5,
+            "level": 25,
+            "location": 3,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3255,9 +3255,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 1,
+            "level": 25,
+            "location": 12,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3267,9 +3267,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 5,
+            "level": 25,
+            "location": 4,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3366,9 +3366,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 5,
-            "modifier": 1,
+            "level": 25,
+            "location": 12,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3378,9 +3378,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 5,
+            "level": 25,
+            "location": 5,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3477,9 +3477,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 25,
+            "location": 12,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3489,9 +3489,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 5,
+            "level": 25,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3588,9 +3588,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 25,
+            "location": 12,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3600,9 +3600,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 5,
+            "level": 25,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3699,9 +3699,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
+            "level": 25,
+            "location": 12,
+            "modifier": 5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3711,9 +3711,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 5,
+            "level": 25,
+            "location": 19,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3810,9 +3810,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 5,
-            "modifier": 2,
+            "level": 30,
+            "location": 13,
+            "modifier": 15,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3822,9 +3822,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 15,
+            "level": 30,
+            "location": 5,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3921,9 +3921,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 2,
+            "level": 30,
+            "location": 12,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -3933,9 +3933,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 10,
+            "level": 30,
+            "location": 4,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4032,9 +4032,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": 2,
+            "level": 30,
+            "location": 13,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4044,9 +4044,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 10,
+            "level": 30,
+            "location": 2,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4143,9 +4143,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 14,
-            "modifier": 25,
+            "level": 32,
+            "location": 13,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4155,9 +4155,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 10,
+            "level": 32,
+            "location": 14,
+            "modifier": 25,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4254,9 +4254,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 31,
+            "location": 13,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4266,9 +4266,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 10,
+            "level": 31,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4365,9 +4365,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 2,
+            "level": 30,
+            "location": 13,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4377,9 +4377,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 10,
+            "level": 30,
+            "location": 1,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4476,9 +4476,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 2,
+            "level": 31,
+            "location": 13,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4488,9 +4488,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 10,
+            "level": 31,
+            "location": 19,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4587,9 +4587,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -2,
+            "level": 31,
+            "location": 13,
+            "modifier": 10,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4599,9 +4599,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 10,
+            "level": 31,
+            "location": 20,
+            "modifier": -2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4698,9 +4698,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 6,
+            "level": 32,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -4710,9 +4710,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 32,
+            "location": 19,
+            "modifier": 6,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5133,9 +5133,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 2,
+            "level": 17,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5145,7 +5145,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 17,
             "location": 12,
             "modifier": 10,
             "type": -1,
@@ -5157,9 +5157,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 17,
+            "location": 4,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5259,9 +5259,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": -1,
+            "level": 24,
+            "location": 18,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5271,9 +5271,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 3,
+            "level": 24,
+            "location": 19,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5372,9 +5372,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 2,
+            "level": 24,
+            "location": 17,
+            "modifier": -5,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5384,9 +5384,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -5,
+            "level": 24,
+            "location": 18,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5483,9 +5483,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 21,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5495,9 +5495,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 21,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5594,9 +5594,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 21,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5606,9 +5606,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 21,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5705,9 +5705,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 21,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5717,9 +5717,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 21,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5816,9 +5816,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 21,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5828,9 +5828,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 21,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5927,9 +5927,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 21,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -5939,9 +5939,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 21,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6038,9 +6038,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 21,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6050,9 +6050,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 21,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6149,9 +6149,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
+            "level": 21,
+            "location": 17,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6161,9 +6161,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -3,
+            "level": 21,
+            "location": 18,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6260,7 +6260,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 21,
             "location": 19,
             "modifier": 2,
             "type": -1,
@@ -6359,9 +6359,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 2,
+            "level": 17,
+            "location": 3,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6371,9 +6371,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 3,
-            "modifier": 1,
+            "level": 17,
+            "location": 4,
+            "modifier": 2,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6471,7 +6471,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 17,
             "location": 3,
             "modifier": 2,
             "type": -1,
@@ -6651,9 +6651,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": -3,
+            "level": 1,
+            "location": 18,
+            "modifier": 3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6663,9 +6663,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 3,
+            "level": 1,
+            "location": 19,
+            "modifier": -3,
             "type": -1,
             "valid": true,
             "where": 1
@@ -6840,7 +6840,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 39,
             "location": 19,
             "modifier": 4,
             "type": -1,
@@ -6939,7 +6939,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 28,
             "location": 19,
             "modifier": 3,
             "type": -1,

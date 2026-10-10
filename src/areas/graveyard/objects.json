@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a rather old-looking three-armed candlestick made from pewter.  Its\ncandles are a yellowish white colour.",
+            "description": "It is a rather old-looking three-armed candlestick made from pewter.  Its\ncandles are a yellowish white colour.\n",
             "keyword": "candlestick"
           }
         }
@@ -110,7 +110,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The bottle is a special 'Dragon Blood' brandy bottle.  Its neck is shaped\nlike a small dragon's head.  Bottles like these are often worth a small\namount money, even when empty.",
+            "description": "The bottle is a special 'Dragon Blood' brandy bottle.  Its neck is shaped\nlike a small dragon's head.  Bottles like these are often worth a small\namount money, even when empty.\n",
             "keyword": "brandy bottle"
           }
         }
@@ -198,7 +198,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The bottle is a special 'Dragon Blood' brandy bottle.  Its neck is shaped\nlike a small dragon's head.  Bottles like these are often worth some money,\neven when empty.",
+            "description": "The bottle is a special 'Dragon Blood' brandy bottle.  Its neck is shaped\nlike a small dragon's head.  Bottles like these are often worth some money,\neven when empty.\n",
             "keyword": "brandy bottle"
           }
         }
@@ -286,7 +286,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a heavy wheelbarrow made from solid oaken planks that have been painted\na dark, green colour.",
+            "description": "It is a heavy wheelbarrow made from solid oaken planks that have been painted\na dark, green colour.\n",
             "keyword": "wheelbarrow"
           }
         }
@@ -374,7 +374,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large metal shovel with a solid wooden handle.",
+            "description": "It is a large metal shovel with a solid wooden handle.\n",
             "keyword": "shovel"
           }
         }
@@ -464,7 +464,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large metal rake with a solid wooden handle.",
+            "description": "It is a large metal rake with a solid wooden handle.\n",
             "keyword": "rake"
           }
         }
@@ -554,7 +554,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The dusty bones are almost brown.  It must have been buried for a very long\ntime.\nA dusty skeleton is in an excellent condition.",
+            "description": "The dusty bones are almost brown.  It must have been buried for a very long\ntime.\nA dusty skeleton is in an excellent condition.\n",
             "keyword": "skeleton"
           }
         }
@@ -642,7 +642,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has a very deep purple colour.",
+            "description": "It has a very deep purple colour.\n",
             "keyword": "amethyst"
           }
         }
@@ -726,9 +726,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
+            "level": 7,
+            "location": 17,
+            "modifier": -1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -738,9 +738,9 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -1,
+            "level": 7,
+            "location": 1,
+            "modifier": 1,
             "type": -1,
             "valid": true,
             "where": 1
@@ -759,7 +759,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It resembles Thor's hammer and appears to be made of solid silver.",
+            "description": "It resembles Thor's hammer and appears to be made of solid silver.\n",
             "keyword": "pendant silver"
           }
         }
@@ -842,7 +842,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 6,
             "location": 19,
             "modifier": 1,
             "type": -1,
@@ -863,7 +863,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has a long, sharp blade that is made entirely from silver.  A small rune\nhas been engraved on the blade next to the hilt.",
+            "description": "It has a long, sharp blade that is made entirely from silver.  A small rune\nhas been engraved on the blade next to the hilt.\n",
             "keyword": "dagger silver"
           }
         }

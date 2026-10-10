@@ -11,7 +11,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 18,
             "modifier": -1,
             "type": -1,
@@ -32,7 +32,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It looks heavier than your average short sword, but it could use some oiling.",
+            "description": "It looks heavier than your average short sword, but it could use some oiling.\n",
             "keyword": "sword"
           }
         }
@@ -114,7 +114,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 6,
             "location": 17,
             "modifier": 2,
             "type": -1,
@@ -135,7 +135,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This used to be a boar spear, but it has been used for more dangerous game.",
+            "description": "This used to be a boar spear, but it has been used for more dangerous game.\n",
             "keyword": "spear"
           }
         }
@@ -386,7 +386,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 7,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -407,7 +407,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This bracer is covered with runes of protection and luck in combat.",
+            "description": "This bracer is covered with runes of protection and luck in combat.\n",
             "keyword": "bracer"
           }
         }
@@ -490,7 +490,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 5,
             "location": 18,
             "modifier": 1,
             "type": -1,
@@ -511,7 +511,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's very sharp, you suspect this knife is more effective than many swords.\nIt appears to be of elvish origins, and is made of finely crafted mithril,\nwith a stylized ivory hilt.",
+            "description": "It's very sharp, you suspect this knife is more effective than many swords.\nIt appears to be of elvish origins, and is made of finely crafted mithril,\nwith a stylized ivory hilt.\n",
             "keyword": "knife dagger"
           }
         }

@@ -30,10 +30,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -30,
-        -30,
-        -30,
-        -3
+        -300,
+        -300,
+        -300,
+        -30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "You see before you the greatest of the Olympians.  It seems as if he could\ndestroy you with a thought.  Every glance penetrates deep into your soul.\nYou now know what true fear is.",
+      "description": "You see before you the greatest of the Olympians.  It seems as if he could\ndestroy you with a thought.  Every glance penetrates deep into your soul.\nYou now know what true fear is.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 60,
-      "long_descr": "Zeus sits here on a throne.",
+      "long_descr": "Zeus sits here on a throne.\n",
       "mana": 100,
       "mana_dice": [
         60,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -21,
-        -21,
-        -21,
-        3
+        -210,
+        -210,
+        -210,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This mortal risked the wrath of Zeus to give the gift of fire to humans.  He\nlooks up at you and smiles.",
+      "description": "This mortal risked the wrath of Zeus to give the gift of fire to humans.  He\nlooks up at you and smiles.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 51,
-      "long_descr": "Prometheus is here, playing with a match.",
+      "long_descr": "Prometheus is here, playing with a match.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327685,
+          "bits": 262149,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -25,
-        -25,
-        -25,
-        -1
+        -250,
+        -250,
+        -250,
+        -10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is the messenger of the Gods.  He wears a winged helm and boots, and\ndarts from place to place.  He looks very busy, and it seems as if he doesn't\neven notice your presence.",
+      "description": "This is the messenger of the Gods.  He wears a winged helm and boots, and\ndarts from place to place.  He looks very busy, and it seems as if he doesn't\neven notice your presence.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 56,
-      "long_descr": "Hermes is busy, delivering a message.",
+      "long_descr": "Hermes is busy, delivering a message.\n",
       "mana": 100,
       "mana_dice": [
         28,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196615,
+          "bits": 131079,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -28,
-        -28,
-        -28,
-        -9
+        -280,
+        -280,
+        -280,
+        -90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He is the brother of Zeus himself, chosen to rule the seas.  He must be\nvisiting Mount Olympus.  He nods at you and motions for you to enter and\nhave a seat.",
+      "description": "He is the brother of Zeus himself, chosen to rule the seas.  He must be\nvisiting Mount Olympus.  He nods at you and motions for you to enter and\nhave a seat.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 59,
-      "long_descr": "Poseidon is dining here.",
+      "long_descr": "Poseidon is dining here.\n",
       "mana": 100,
       "mana_dice": [
         59,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -28,
-        -28,
-        -28,
-        1
+        -280,
+        -280,
+        -280,
+        10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This jovial God is strumming on a lyre.  He smiles at you and asks you to\njoin him.  You notice a dangerous looking bow by his side, however, and think\nthat he knows more than music.",
+      "description": "This jovial God is strumming on a lyre.  He smiles at you and asks you to\njoin him.  You notice a dangerous looking bow by his side, however, and think\nthat he knows more than music.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 58,
-      "long_descr": "Apollo is here, playing a tune.",
+      "long_descr": "Apollo is here, playing a tune.\n",
       "mana": 100,
       "mana_dice": [
         29,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": -1000,
       "area": "Olympus",
       "armor": [
-        -29,
-        -29,
-        -29,
-        1
+        -290,
+        -290,
+        -290,
+        10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1379,7 +1379,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The God of War is here, studying some maps.  He scowls at you as you enter\nand says 'I am very busy.  What do you want?'",
+      "description": "The God of War is here, studying some maps.  He scowls at you as you enter\nand says 'I am very busy.  What do you want?'\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 59,
-      "long_descr": "Ares is here, kicking your ass.",
+      "long_descr": "Ares is here, kicking your ass.\n",
       "mana": 100,
       "mana_dice": [
         29,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -26,
-        -26,
-        -26,
-        1
+        -260,
+        -260,
+        -260,
+        10
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Zeus' favorite daughter is sitting on a couch eating grapes.  She smiles at\nyou and invites you to join her.",
+      "description": "Zeus' favorite daughter is sitting on a couch eating grapes.  She smiles at\nyou and invites you to join her.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 56,
-      "long_descr": "Athena is relaxing here.",
+      "long_descr": "Athena is relaxing here.\n",
       "mana": 100,
       "mana_dice": [
         28,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1878,10 +1878,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -25,
-        -25,
-        -25,
-        2
+        -250,
+        -250,
+        -250,
+        20
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This God is the only one who is not physically perfect.  He is lame and very\nugly.  You get the impression that he is kind, however, and would go out of his\nway to help you.  He is attended by three golden maidens.",
+      "description": "This God is the only one who is not physically perfect.  He is lame and very\nugly.  You get the impression that he is kind, however, and would go out of his\nway to help you.  He is attended by three golden maidens.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 55,
-      "long_descr": "Hephaestus the Smith is here, crafting a fine weapon.",
+      "long_descr": "Hephaestus the Smith is here, crafting a fine weapon.\n",
       "mana": 100,
       "mana_dice": [
         27,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 589831,
+          "bits": 524295,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 0,
       "area": "Olympus",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2171,7 +2171,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you gaze upon this creation, you realize that she is made from solid\ngold.  She seems to be very lifelike as she assists the smith in his work.",
+      "description": "As you gaze upon this creation, you realize that she is made from solid\ngold.  She seems to be very lifelike as she assists the smith in his work.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 26,
-      "long_descr": "A Handmaid of gold is here, assisting the smith.",
+      "long_descr": "A Handmaid of gold is here, assisting the smith.\n",
       "mana": 100,
       "mana_dice": [
         13,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 0,
       "area": "Olympus",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2435,7 +2435,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This man is waiting on Ares.  Although he does not look very strong, you\nrealize that Ares would not have any weaklings working for him.",
+      "description": "This man is waiting on Ares.  Although he does not look very strong, you\nrealize that Ares would not have any weaklings working for him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 35,
-      "long_descr": "A soldier is here, assisting Ares.",
+      "long_descr": "A soldier is here, assisting Ares.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This man has mastered his first profession, and is now studying music from the\nimmortal Apollo.",
+      "description": "This man has mastered his first profession, and is now studying music from the\nimmortal Apollo.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "A musician is here, learning from Apollo.",
+      "long_descr": "A musician is here, learning from Apollo.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This boy is truly lucky to be able to serve Athena herself.",
+      "description": "This boy is truly lucky to be able to serve Athena herself.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A servant is here, feeding Athena her grapes.",
+      "long_descr": "A servant is here, feeding Athena her grapes.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -600,
       "area": "Olympus",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This great beast can barely be called a dog.  It has been bred to cause fear\non the battle field, and you have no doubt that it does its job well.",
+      "description": "This great beast can barely be called a dog.  It has been bred to cause fear\non the battle field, and you have no doubt that it does its job well.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 35,
-      "long_descr": "A large hound snarls at you.",
+      "long_descr": "A large hound snarls at you.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -3316,7 +3316,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "A hound of war",
       "silver": 0,
       "size": 2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,9 +3462,9 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -30,
-        -30,
-        -30,
+        -300,
+        -300,
+        -300,
         0
       ],
       "available_light": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "As you gaze at Odin, you realize how insignificant you truly are.  He towers\nover you, and is so intent on his activities that he barely recognizes your\npresence.",
+      "description": "As you gaze at Odin, you realize how insignificant you truly are.  He towers\nover you, and is so intent on his activities that he barely recognizes your\npresence.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 60,
-      "long_descr": "Odin is resting here.",
+      "long_descr": "Odin is resting here.\n",
       "mana": 100,
       "mana_dice": [
         30,
@@ -3547,7 +3547,7 @@
         0
       ],
       "move": 100,
-      "name": "oldstyle odin",
+      "name": "oldstyle Odin",
       "new_format": true,
       "off_flags": {
         "__class__/rom24.bit.Bit": {
@@ -3709,7 +3709,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3726,10 +3726,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -20,
-        -20,
-        -20,
-        3
+        -200,
+        -200,
+        -200,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This jovial man has devoted his life to selling fruit and other foods to the\ninhabitants of this city.  Although he may seem like a wimp, it would be wise\nnot to underestimate him.  He smiles warmly at you and shows you his selection\nof delicious looking foods.",
+      "description": "This jovial man has devoted his life to selling fruit and other foods to the\ninhabitants of this city.  Although he may seem like a wimp, it would be wise\nnot to underestimate him.  He smiles warmly at you and shows you his selection\nof delicious looking foods.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 50,
-      "long_descr": "Julius the Green Grocer stands here.",
+      "long_descr": "Julius the Green Grocer stands here.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -20,
-        -20,
-        -20,
-        3
+        -200,
+        -200,
+        -200,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4019,7 +4019,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Skilled in all manner of magic, as well as the ancient art of alchemy, he\nstands ready to supply the citizens here (but not you) with all manner of\narcane supplies.",
+      "description": "Skilled in all manner of magic, as well as the ancient art of alchemy, he\nstands ready to supply the citizens here (but not you) with all manner of\narcane supplies.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 50,
-      "long_descr": "The ancient, wizened Alchemist stands here.",
+      "long_descr": "The ancient, wizened Alchemist stands here.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -20,
-        -20,
-        -20,
-        3
+        -200,
+        -200,
+        -200,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Clive looks VERY big and VERY tough.  All those years in the army must have\npaid off.",
+      "description": "Clive looks VERY big and VERY tough.  All those years in the army must have\npaid off.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 50,
-      "long_descr": "Clive the Weapons Master is practicing with his bow and axe.",
+      "long_descr": "Clive the Weapons Master is practicing with his bow and axe.\n",
       "mana": 100,
       "mana_dice": [
         25,
@@ -4501,7 +4501,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4518,10 +4518,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4547,7 +4547,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Samuel looks just like Clive the Weapons Master: VERY big and VERY tough.\nHe doesn't like what you've been doing in his city.",
+      "description": "Samuel looks just like Clive the Weapons Master: VERY big and VERY tough.\nHe doesn't like what you've been doing in his city.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4582,7 +4582,7 @@
       "killed": 0,
       "leader": null,
       "level": 34,
-      "long_descr": "Samuel the Armourer glares at you.",
+      "long_descr": "Samuel the Armourer glares at you.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -4765,7 +4765,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4782,9 +4782,9 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -30,
-        -30,
-        -30,
+        -300,
+        -300,
+        -300,
         0
       ],
       "available_light": 0,
@@ -4811,7 +4811,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Ra is very bright!  It hurts your eyes to look at him, so you can tell little\nabout his appearance.  What you can tell, however, suggests that he is no one\nto be trifled with.",
+      "description": "Ra is very bright!  It hurts your eyes to look at him, so you can tell little\nabout his appearance.  What you can tell, however, suggests that he is no one\nto be trifled with.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4846,7 +4846,7 @@
       "killed": 0,
       "leader": null,
       "level": 60,
-      "long_descr": "Ra the Egyptian Sun God is resting here.",
+      "long_descr": "Ra the Egyptian Sun God is resting here.\n",
       "mana": 100,
       "mana_dice": [
         30,
@@ -5029,7 +5029,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5046,10 +5046,10 @@
       "alignment": -1000,
       "area": "Olympus",
       "armor": [
-        -11,
-        -11,
-        -11,
-        5
+        -110,
+        -110,
+        -110,
+        50
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5075,7 +5075,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This bizarre creature has three heads - one of a goat, one of a lion, and one\nof a dragon.  It growls at you as you enter the cell, then suddenly attacks!",
+      "description": "This bizarre creature has three heads - one of a goat, one of a lion, and one\nof a dragon.  It growls at you as you enter the cell, then suddenly attacks!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5110,7 +5110,7 @@
       "killed": 0,
       "leader": null,
       "level": 34,
-      "long_descr": "A chimera prowls the cell.",
+      "long_descr": "A chimera prowls the cell.\n",
       "mana": 100,
       "mana_dice": [
         17,
@@ -5310,10 +5310,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        -29,
-        -29,
-        -29,
-        -3
+        -290,
+        -290,
+        -290,
+        -30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5339,7 +5339,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Hera, the wife of Zeus is here.  She smiles at you as you enter and invites you\nto rest and sit for a while.",
+      "description": "Hera, the wife of Zeus is here.  She smiles at you as you enter and invites you\nto rest and sit for a while.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5374,7 +5374,7 @@
       "killed": 0,
       "leader": null,
       "level": 59,
-      "long_descr": "Hera is here.",
+      "long_descr": "Hera is here.\n",
       "mana": 100,
       "mana_dice": [
         59,
@@ -5557,7 +5557,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5574,10 +5574,10 @@
       "alignment": 0,
       "area": "Olympus",
       "armor": [
-        -7,
-        -7,
-        -7,
-        6
+        -70,
+        -70,
+        -70,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5603,7 +5603,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is a giant bird.  It looks at you quizzically, then makes a noise and\nlooks away.",
+      "description": "This is a giant bird.  It looks at you quizzically, then makes a noise and\nlooks away.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5638,7 +5638,7 @@
       "killed": 0,
       "leader": null,
       "level": 25,
-      "long_descr": "A roc is here.",
+      "long_descr": "A roc is here.\n",
       "mana": 100,
       "mana_dice": [
         12,
@@ -5692,7 +5692,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a roc",
       "silver": 0,
       "size": 2,
@@ -5821,7 +5821,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 327685,
+          "bits": 262149,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -5838,10 +5838,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -5867,7 +5867,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks happy and carefree.  He smiles and tips his hat to you.",
+      "description": "He looks happy and carefree.  He smiles and tips his hat to you.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -5902,7 +5902,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A citizen of this town is strolling down the street here.",
+      "long_descr": "A citizen of this town is strolling down the street here.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -6085,7 +6085,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65541,
+          "bits": 5,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6102,10 +6102,10 @@
       "alignment": 0,
       "area": "Olympus",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6131,7 +6131,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This horse is snow white with large wings.  Although it doesn't look very\nthreatening, it seems as though it would be dangerous if provoked.",
+      "description": "This horse is snow white with large wings.  Although it doesn't look very\nthreatening, it seems as though it would be dangerous if provoked.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6166,7 +6166,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "A large horse with wings is here.",
+      "long_descr": "A large horse with wings is here.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -6220,7 +6220,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "a pegasus",
       "silver": 0,
       "size": 2,
@@ -6349,7 +6349,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65543,
+          "bits": 7,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6366,10 +6366,10 @@
       "alignment": 1000,
       "area": "Olympus",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6395,7 +6395,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This man looks as is he has been spending WAY too much time in the kitchen.",
+      "description": "This man looks as is he has been spending WAY too much time in the kitchen.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6430,7 +6430,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A cook is here, hard at work.",
+      "long_descr": "A cook is here, hard at work.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -6613,7 +6613,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 196615,
+          "bits": 131079,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -6630,10 +6630,10 @@
       "alignment": 0,
       "area": "Olympus",
       "armor": [
-        -5,
-        -5,
-        -5,
-        3
+        -50,
+        -50,
+        -50,
+        30
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -6659,7 +6659,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He looks as though he has spent a lot of time underground, guarding the\nprisoners.",
+      "description": "He looks as though he has spent a lot of time underground, guarding the\nprisoners.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -6694,7 +6694,7 @@
       "killed": 0,
       "leader": null,
       "level": 22,
-      "long_descr": "The jailer is here, watching for intruders.",
+      "long_descr": "The jailer is here, watching for intruders.\n",
       "mana": 100,
       "mana_dice": [
         22,

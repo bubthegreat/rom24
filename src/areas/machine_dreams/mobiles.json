@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65537,
+          "bits": 1,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 1000,
       "area": "Machine Dreams",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Her job is to set the level for this equipment.",
+      "description": "Her job is to set the level for this equipment.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "The keeper of the Morris equipment is here.",
+      "long_descr": "The keeper of the Morris equipment is here.\n",
       "mana": 100,
       "mana_dice": [
         4,

@@ -13,7 +13,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65733,
+          "bits": 197,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -30,10 +30,10 @@
       "alignment": 900,
       "area": "Sands of Sorrow",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -59,7 +59,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Dressed in loose fitting rags, this man looks like he could use\nsome rest.",
+      "description": "Dressed in loose fitting rags, this man looks like he could use\nsome rest.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -94,7 +94,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "The raggity dervish walks on aimlessly.",
+      "long_descr": "The raggity dervish walks on aimlessly.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -277,7 +277,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -294,10 +294,10 @@
       "alignment": 650,
       "area": "Sands of Sorrow",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -323,7 +323,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Dressed in loose fitting rags, this man looks like he could use\nLOTS of rest.",
+      "description": "Dressed in loose fitting rags, this man looks like he could use\nLOTS of rest.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -358,7 +358,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "The large dervish watches for signs of trouble.",
+      "long_descr": "The large dervish watches for signs of trouble.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -541,7 +541,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -558,10 +558,10 @@
       "alignment": -10,
       "area": "Sands of Sorrow",
       "armor": [
-        6,
-        6,
-        6,
-        9
+        60,
+        60,
+        60,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -587,7 +587,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This relatively harmless snake has bright alternating bands of red, yellow\nand black.",
+      "description": "This relatively harmless snake has bright alternating bands of red, yellow\nand black.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -622,7 +622,7 @@
       "killed": 0,
       "leader": null,
       "level": 4,
-      "long_descr": "A brightly colored snake slithers along the sands.",
+      "long_descr": "A brightly colored snake slithers along the sands.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -676,7 +676,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The coral snake",
       "silver": 0,
       "size": 2,
@@ -805,7 +805,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65601,
+          "bits": 65,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -822,10 +822,10 @@
       "alignment": -50,
       "area": "Sands of Sorrow",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -851,7 +851,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The little tail is mighty dangerous for such a small creature.",
+      "description": "The little tail is mighty dangerous for such a small creature.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -886,7 +886,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A small, red scorpion scuttles away at your approach.",
+      "long_descr": "A small, red scorpion scuttles away at your approach.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -940,7 +940,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The small scorpion",
       "silver": 0,
       "size": 2,
@@ -1069,7 +1069,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1086,10 +1086,10 @@
       "alignment": -100,
       "area": "Sands of Sorrow",
       "armor": [
-        -3,
-        -3,
-        -3,
-        7
+        -30,
+        -30,
+        -30,
+        70
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1115,7 +1115,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "He's big, mean, and purple. Watch out!",
+      "description": "He's big, mean, and purple. Watch out!\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1150,7 +1150,7 @@
       "killed": 0,
       "leader": null,
       "level": 18,
-      "long_descr": "A giant, purple sand worm thrusts up out of the sand and attacks!",
+      "long_descr": "A giant, purple sand worm thrusts up out of the sand and attacks!\n",
       "mana": 100,
       "mana_dice": [
         9,
@@ -1204,7 +1204,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The giant, purple sand worm",
       "silver": 0,
       "size": 2,
@@ -1333,7 +1333,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1350,10 +1350,10 @@
       "alignment": 450,
       "area": "Sands of Sorrow",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1414,7 +1414,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "The brass dragon steps out of the darkness and says 'Hello'.\nThen adds to it, 'Prepare to die, have a nice day!'",
+      "long_descr": "The brass dragon steps out of the darkness and says 'Hello'.\nThen adds to it, 'Prepare to die, have a nice day!'\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -1597,7 +1597,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 67777,
+          "bits": 2241,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1614,10 +1614,10 @@
       "alignment": 950,
       "area": "Sands of Sorrow",
       "armor": [
-        -1,
-        -1,
-        -1,
-        8
+        -10,
+        -10,
+        -10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1643,7 +1643,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 6,
-      "description": "He is clad in silk robes lined with gold thread. At his side\nis a large, engraved cutlass. He has an especially haughty air\nabout him.",
+      "description": "He is clad in silk robes lined with gold thread. At his side\nis a large, engraved cutlass. He has an especially haughty air\nabout him.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1678,7 +1678,7 @@
       "killed": 0,
       "leader": null,
       "level": 14,
-      "long_descr": "The nomad leader sits silently in prayer.",
+      "long_descr": "The nomad leader sits silently in prayer.\n",
       "mana": 100,
       "mana_dice": [
         7,
@@ -1861,7 +1861,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 67587,
+          "bits": 2051,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -1881,7 +1881,7 @@
         0,
         0,
         0,
-        8
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -1907,7 +1907,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This is the nomad leader's second in command. His clothes are richly\nwoven of silk and gold thread. A nasty cutlass hangs at his side.",
+      "description": "This is the nomad leader's second in command. His clothes are richly\nwoven of silk and gold thread. A nasty cutlass hangs at his side.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -1942,7 +1942,7 @@
       "killed": 0,
       "leader": null,
       "level": 12,
-      "long_descr": "The nomad commander stands here staring suspiciously at you.",
+      "long_descr": "The nomad commander stands here staring suspiciously at you.\n",
       "mana": 100,
       "mana_dice": [
         6,
@@ -2125,7 +2125,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65539,
+          "bits": 3,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2142,10 +2142,10 @@
       "alignment": 700,
       "area": "Sands of Sorrow",
       "armor": [
-        1,
-        1,
-        1,
-        8
+        10,
+        10,
+        10,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2206,7 +2206,7 @@
       "killed": 0,
       "leader": null,
       "level": 10,
-      "long_descr": "A proud nomad warrior stands here.",
+      "long_descr": "A proud nomad warrior stands here.\n",
       "mana": 100,
       "mana_dice": [
         5,
@@ -2389,7 +2389,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65667,
+          "bits": 131,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2406,10 +2406,10 @@
       "alignment": 1000,
       "area": "Sands of Sorrow",
       "armor": [
-        7,
-        7,
-        7,
-        10
+        70,
+        70,
+        70,
+        100
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2470,7 +2470,7 @@
       "killed": 0,
       "leader": null,
       "level": 3,
-      "long_descr": "A young slave sits here staring at you with pleading eyes.",
+      "long_descr": "A young slave sits here staring at you with pleading eyes.\n",
       "mana": 100,
       "mana_dice": [
         1,
@@ -2653,7 +2653,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 67619,
+          "bits": 2083,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2670,10 +2670,10 @@
       "alignment": -1000,
       "area": "Sands of Sorrow",
       "armor": [
-        -9,
-        -9,
-        -9,
-        6
+        -90,
+        -90,
+        -90,
+        60
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2699,7 +2699,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The dracolich is now only bone with pieces of flesh hanging from it.\nObviously it no longer fears death.",
+      "description": "The dracolich is now only bone with pieces of flesh hanging from it.\nObviously it no longer fears death.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2734,7 +2734,7 @@
       "killed": 0,
       "leader": null,
       "level": 30,
-      "long_descr": "A pile of bones rises up to form a skeletal dracolich.",
+      "long_descr": "A pile of bones rises up to form a skeletal dracolich.\n",
       "mana": 100,
       "mana_dice": [
         15,
@@ -2788,7 +2788,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The dracolich",
       "silver": 0,
       "size": 2,
@@ -2917,7 +2917,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -2934,10 +2934,10 @@
       "alignment": -1000,
       "area": "Sands of Sorrow",
       "armor": [
-        3,
-        3,
-        3,
-        9
+        30,
+        30,
+        30,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -2963,7 +2963,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "This half-spider, half-drow creature is a formidable opponent.",
+      "description": "This half-spider, half-drow creature is a formidable opponent.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -2998,7 +2998,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "The drider looks at you viciously while it draws its sword.",
+      "long_descr": "The drider looks at you viciously while it draws its sword.\n",
       "mana": 100,
       "mana_dice": [
         4,
@@ -3181,7 +3181,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65633,
+          "bits": 97,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3198,10 +3198,10 @@
       "alignment": -850,
       "area": "Sands of Sorrow",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3227,7 +3227,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The duergar could crush your head as easily as it does those rocks.",
+      "description": "The duergar could crush your head as easily as it does those rocks.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3262,7 +3262,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A duergar is here mining precious stones with his pick.",
+      "long_descr": "A duergar is here mining precious stones with his pick.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -3445,7 +3445,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65729,
+          "bits": 193,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3462,10 +3462,10 @@
       "alignment": 850,
       "area": "Sands of Sorrow",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3491,7 +3491,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The myconoid looks something like a giant mushroom (and probably\nhas the same effect).",
+      "description": "The myconoid looks something like a giant mushroom (and probably\nhas the same effect).\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3526,7 +3526,7 @@
       "killed": 0,
       "leader": null,
       "level": 6,
-      "long_descr": "A myconoid lumbers along peacefully.",
+      "long_descr": "A myconoid lumbers along peacefully.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -3726,10 +3726,10 @@
       "alignment": 850,
       "area": "Sands of Sorrow",
       "armor": [
-        3,
-        3,
-        3,
-        8
+        30,
+        30,
+        30,
+        80
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -3755,7 +3755,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "The shaman shoots spores into the air.",
+      "description": "The shaman shoots spores into the air.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -3790,7 +3790,7 @@
       "killed": 0,
       "leader": null,
       "level": 8,
-      "long_descr": "A rather large myconoid stands here chanting in a strange tongue.",
+      "long_descr": "A rather large myconoid stands here chanting in a strange tongue.\n",
       "mana": 100,
       "mana_dice": [
         8,
@@ -3973,7 +3973,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65575,
+          "bits": 39,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -3990,10 +3990,10 @@
       "alignment": -200,
       "area": "Sands of Sorrow",
       "armor": [
-        4,
-        4,
-        4,
-        9
+        40,
+        40,
+        40,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4054,7 +4054,7 @@
       "killed": 0,
       "leader": null,
       "level": 7,
-      "long_descr": "A small oasis invites you to dive in.",
+      "long_descr": "A small oasis invites you to dive in.\n",
       "mana": 100,
       "mana_dice": [
         3,
@@ -4108,7 +4108,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The dustdigger",
       "silver": 0,
       "size": 2,
@@ -4237,7 +4237,7 @@
       "_trust": 0,
       "act": {
         "__class__/rom24.bit.Bit": {
-          "bits": 65571,
+          "bits": 35,
           "flags_refs": [
             "act_flags",
             "plr_flags"
@@ -4254,10 +4254,10 @@
       "alignment": -351,
       "area": "Sands of Sorrow",
       "armor": [
-        5,
-        5,
-        5,
-        9
+        50,
+        50,
+        50,
+        90
       ],
       "available_light": 0,
       "carry_number": 0,
@@ -4283,7 +4283,7 @@
       "damroll": 0,
       "daze": 0,
       "default_pos": 8,
-      "description": "Don't mess with this animal.",
+      "description": "Don't mess with this animal.\n",
       "exp": 0,
       "form": {
         "__class__/rom24.bit.Bit": {
@@ -4318,7 +4318,7 @@
       "killed": 0,
       "leader": null,
       "level": 5,
-      "long_descr": "A very dangerous rabid camel snorts at you.",
+      "long_descr": "A very dangerous rabid camel snorts at you.\n",
       "mana": 100,
       "mana_dice": [
         2,
@@ -4372,7 +4372,7 @@
         }
       },
       "saving_throw": 0,
-      "sex": null,
+      "sex": 0,
       "short_descr": "The rabid camel",
       "silver": 0,
       "size": 2,

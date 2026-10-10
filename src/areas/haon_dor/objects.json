@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a heavy axe of the kind lumberjacks use to chop down trees.",
+            "description": "It is a heavy axe of the kind lumberjacks use to chop down trees.\n",
             "keyword": "axe lumber"
           }
         }
@@ -111,7 +111,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is an extra large, chequered shirt made from heavy cloth.",
+            "description": "It is an extra large, chequered shirt made from heavy cloth.\n",
             "keyword": "shirt"
           }
         }
@@ -201,7 +201,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They are fashioned from rough leather that has been oiled frequently to make\nit stay waterproof.  They look worn but quite functional.",
+            "description": "They are fashioned from rough leather that has been oiled frequently to make\nit stay waterproof.  They look worn but quite functional.\n",
             "keyword": "boots"
           }
         }
@@ -291,7 +291,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is fashioned from stones of various sizes that have been stacked on top of\neach other and fastened with mortar.  Its chimney is constructed likewise and\nleads the smoke out through the low cabin ceiling.",
+            "description": "It is fashioned from stones of various sizes that have been stacked on top of\neach other and fastened with mortar.  Its chimney is constructed likewise and\nleads the smoke out through the low cabin ceiling.\n",
             "keyword": "fireplace"
           }
         }
@@ -377,7 +377,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a robust chest made from short, heavy planks that have been fastened\ntogether with tenons.  It is equipped with a simple brass lock.",
+            "description": "It is a robust chest made from short, heavy planks that have been fastened\ntogether with tenons.  It is equipped with a simple brass lock.\n",
             "keyword": "chest"
           }
         }
@@ -465,7 +465,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a small, simple brass key with no inscriptions or marks of any kind.",
+            "description": "It is a small, simple brass key with no inscriptions or marks of any kind.\n",
             "keyword": "key"
           }
         }
@@ -553,7 +553,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The coins seem to be gold.  They are obviously valuable.",
+            "description": "The coins seem to be gold.  They are obviously valuable.\n",
             "keyword": "coins"
           }
         }
@@ -641,7 +641,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "They look very tasty indeed.",
+            "description": "They look very tasty indeed.\n",
             "keyword": "blackberries"
           }
         }
@@ -729,7 +729,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a tasty little thing.",
+            "description": "It is a tasty little thing.\n",
             "keyword": "mushroom"
           }
         }
@@ -898,14 +898,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The opening is far too narrow for you to squeeze through but it looks as if the\ntree is hollow.",
-            "keyword": "opening"
+            "description": "This enormous tree must be a thousand years old.  Its rough bark looks grey\nand pale and is decorated with scratches and claw marks.  On its west side is a\nsmall opening just above ground level.\n",
+            "keyword": "tree"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "This enormous tree must be a thousand years old.  Its rough bark looks grey\nand pale and is decorated with scratches and claw marks.  On its west side is a\nsmall opening just above ground level.",
-            "keyword": "tree"
+            "description": "The opening is far too narrow for you to squeeze through but it looks as if the\ntree is hollow.\n",
+            "keyword": "opening"
           }
         }
       ],
@@ -1066,7 +1066,7 @@
           "__class__/rom24.handler_game.AFFECT_DATA": {
             "bitvector": 0,
             "duration": -1,
-            "level": 20,
+            "level": 6,
             "location": 18,
             "modifier": -2,
             "type": -1,
@@ -1251,7 +1251,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large, brown boletus that must weigh nearly five pounds.  The top\nsurface is covered in a thin layer of transparent slime that emits a weak,\nmusty smell.  Not the most delicious thing you have seen.",
+            "description": "It is a large, brown boletus that must weigh nearly five pounds.  The top\nsurface is covered in a thin layer of transparent slime that emits a weak,\nmusty smell.  Not the most delicious thing you have seen.\n",
             "keyword": "toadstool"
           }
         }
@@ -1339,7 +1339,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a large, brown boletus that must weigh nearly five pounds.  It has small\nwhite spots and the top surface is covered in a thin layer of transparent slime\nthat emits a weak, musty smell.  Not the most delicious thing you have seen.",
+            "description": "It is a large, brown boletus that must weigh nearly five pounds.  It has small\nwhite spots and the top surface is covered in a thin layer of transparent slime\nthat emits a weak, musty smell.  Not the most delicious thing you have seen.\n",
             "keyword": "toadstool"
           }
         }
@@ -1427,7 +1427,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It has a deep yellow colour and and a strong spicy smell.",
+            "description": "It has a deep yellow colour and and a strong spicy smell.\n",
             "keyword": "potion yellow"
           }
         }
@@ -1516,7 +1516,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is made from hard wood that has been reinforced with heavy iron bands.",
+            "description": "It is made from hard wood that has been reinforced with heavy iron bands.\n",
             "keyword": "shield large"
           }
         }
@@ -1606,7 +1606,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a heavy human-sized crown made from solid iron.",
+            "description": "It is a heavy human-sized crown made from solid iron.\n",
             "keyword": "crown iron"
           }
         }
@@ -1697,7 +1697,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It is a quite heavy human-sized ring made from solid iron.  It lacks\ndecorations of any kind.",
+            "description": "It is a quite heavy human-sized ring made from solid iron.  It lacks\ndecorations of any kind.\n",
             "keyword": "ring iron"
           }
         }

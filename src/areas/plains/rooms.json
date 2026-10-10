@@ -8,11 +8,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path continues east, north\nand west leads to plains and you see the path towards the north\ngate of midgaard to the south.",
+      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path continues east, north\nand west leads to plains and you see the path towards the north\ngate of midgaard to the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the grassy plains.",
+            "description": "You see the grassy plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -30,7 +30,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice nothing special, except that the path in the plains continues.",
+            "description": "You notice nothing special, except that the path in the plains continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -48,7 +48,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Towards the south you notice the north gate of Midgaard.",
+            "description": "Towards the south you notice the north gate of Midgaard.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -66,7 +66,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the grassy plains.",
+            "description": "You see the grassy plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -122,12 +122,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path continues east and west.",
+      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path continues east and west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice nothing special, except that the path in the plains continues.",
+            "description": "You notice nothing special, except that the path in the plains continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -146,7 +146,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice nothing special, except that the path in the plains continues.",
+            "description": "You notice nothing special, except that the path in the plains continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -202,11 +202,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path continues north and west.",
+      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path continues north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice nothing special, except that the path in the plains continues.",
+            "description": "You notice nothing special, except that the path in the plains continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -226,7 +226,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice nothing special, except that the path in the plains continues.",
+            "description": "You notice nothing special, except that the path in the plains continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -282,11 +282,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path leads north and south.\nTo the east and the west you have the grassy plains.",
+      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path leads north and south.\nTo the east and the west you have the grassy plains.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice nothing special, except that the path in the plains continues.",
+            "description": "You notice nothing special, except that the path in the plains continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -304,7 +304,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east you notice the grassy plains.",
+            "description": "To the east you notice the grassy plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -322,7 +322,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice nothing special, except that the path in the plains continues.",
+            "description": "You notice nothing special, except that the path in the plains continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -340,7 +340,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west you can see more of the beautiful grassy plains.",
+            "description": "To the west you can see more of the beautiful grassy plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -396,11 +396,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The Path leads north and south.",
+      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The Path leads north and south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues north as small foothills begins to appear.",
+            "description": "The path continues north as small foothills begins to appear.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -419,7 +419,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path leads south towards the town.",
+            "description": "The path leads south towards the town.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -476,11 +476,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you watch the\nbeautiful landscaping here. To the east and west you see the grassy plains.\nThe path extends into small foothills to the north and also continues south.",
+      "description": "You are walking on a path situated in the rough plains.\nYou feel the strong winds blow through your hair as you watch the\nbeautiful landscaping here. To the east and west you see the grassy plains.\nThe path extends into small foothills to the north and also continues south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues into the small foothills.",
+            "description": "The path continues into the small foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -498,7 +498,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the grassy plains here.",
+            "description": "You see the grassy plains here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -516,7 +516,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues towards Midgaard.",
+            "description": "The path continues towards Midgaard.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -534,7 +534,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the grassy plains here.",
+            "description": "You see the grassy plains here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -590,11 +590,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are on the path leading through the small foothills.\nThe wind blow through your hair as you study the beautiful\nlandscaping here. From the north you sense a certain freshness.\nThe path continues east and south. You smell freshness from north.",
+      "description": "You are on the path leading through the small foothills.\nThe wind blow through your hair as you study the beautiful\nlandscaping here. From the north you sense a certain freshness.\nThe path continues east and south. You smell freshness from north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see grassy plains and perhaps some crystal clear water.",
+            "description": "You see grassy plains and perhaps some crystal clear water.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -612,7 +612,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues towards east here.",
+            "description": "The path continues towards east here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -630,7 +630,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path in the plains wind through the small foothills.",
+            "description": "The path in the plains wind through the small foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -687,12 +687,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a path situated in the small foothills.\nThe winds are more than average here but it feels nice. You can follow\nthe path east or west.",
+      "description": "You are walking on a path situated in the small foothills.\nThe winds are more than average here but it feels nice. You can follow\nthe path east or west.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues in the foothills",
+            "description": "The path continues in the foothills\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -711,7 +711,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west the path takes a bend southwards.",
+            "description": "To the west the path takes a bend southwards.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -767,11 +767,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a narrow path in the foothills.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path goes north and west.",
+      "description": "You are walking on a narrow path in the foothills.\nYou feel the strong winds blow through your hair as you study\nthe beautiful landscaping here. The path goes north and west.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The narrow path through the foothills turns left here.",
+            "description": "The narrow path through the foothills turns left here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -791,7 +791,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west you can see the path continues.",
+            "description": "To the west you can see the path continues.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -847,12 +847,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a path situated in foothills.\nTo the west you sense a certain freshness and the path continues\nsouth and east.",
+      "description": "You are walking on a path situated in foothills.\nTo the west you sense a certain freshness and the path continues\nsouth and east.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the path continues in the foothills.",
+            "description": "You see the path continues in the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -870,7 +870,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the path continues in the foothills.",
+            "description": "You see the path continues in the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -888,7 +888,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see grassy plains and perhaps some crystal clear water.",
+            "description": "You see grassy plains and perhaps some crystal clear water.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -944,11 +944,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a long path in the east-west direction.\nThe surroundings are green, vegetated foothills.\nYou are able to force your way through some dense plants to the north.",
+      "description": "You are walking on a long path in the east-west direction.\nThe surroundings are green, vegetated foothills.\nYou are able to force your way through some dense plants to the north.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can't really see much through the vegetation on the foothills.",
+            "description": "You can't really see much through the vegetation on the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -966,7 +966,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east you notice that the path continues towards a T-intersection.",
+            "description": "To the east you notice that the path continues towards a T-intersection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -985,7 +985,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You just see the path through the foothills.",
+            "description": "You just see the path through the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1041,12 +1041,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on the long, narrow path through the foothills.\nTo your east you see a T-intersection and to the west the path\ncontinues far.",
+      "description": "You are walking on the long, narrow path through the foothills.\nTo your east you see a T-intersection and to the west the path\ncontinues far.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can go to the T-intersection this way.",
+            "description": "You can go to the T-intersection this way.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1065,7 +1065,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can see the long path through the plains.",
+            "description": "You can see the long path through the plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1121,11 +1121,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on an intersection between 3 paths.\nTo the west you can follow a long, narrow path through the foothills.\nTo the north a wide path leads to the Village of Ofcol and an\nancient path leads towards the south.",
+      "description": "You are standing on an intersection between 3 paths.\nTo the west you can follow a long, narrow path through the foothills.\nTo the north a wide path leads to the Village of Ofcol and an\nancient path leads towards the south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The wide road to Ofcol runs here.",
+            "description": "The wide road to Ofcol runs here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1144,7 +1144,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Here is a partially hidden, ancient looking path.",
+            "description": "Here is a partially hidden, ancient looking path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1162,7 +1162,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can see the long narrow path running through the foothills.",
+            "description": "You can see the long narrow path running through the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1218,11 +1218,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking on a wide road with trail marks on it.  To the north\nyou see the village of Ofcol and to the south there is the T intersection.\nYou can enter the foothills west.  The foothills to your east are too\nsteep to climb.",
+      "description": "You are walking on a wide road with trail marks on it.  To the north\nyou see the village of Ofcol and to the south there is the T intersection.\nYou can enter the foothills west.  The foothills to your east are too\nsteep to climb.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The road continues towards Ofcol.",
+            "description": "The road continues towards Ofcol.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1241,7 +1241,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You can see the T-intersection in the souther direction.",
+            "description": "You can see the T-intersection in the souther direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1259,7 +1259,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You think you can climb these foothills.",
+            "description": "You think you can climb these foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1315,11 +1315,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing outside the village of Ofcol.\nThe village looks very small, but still a nice and safe place to stay.\nYou may enter the city to the north or journey towards the\nT-intersection in the southern direction.",
+      "description": "You are standing outside the village of Ofcol.\nThe village looks very small, but still a nice and safe place to stay.\nYou may enter the city to the north or journey towards the\nT-intersection in the southern direction.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You notice a sign saying : Stranger we welcome you to the\n                           peaceful city of Ofcol.",
+            "description": "You notice a sign saying : Stranger we welcome you to the\n                           peaceful city of Ofcol.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1338,7 +1338,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Here you see the road go towards the intersection.",
+            "description": "Here you see the road go towards the intersection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1395,11 +1395,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the grassy plains. On this little hill you can see\ntwo gallows, with rotting human tissue hanging from the ropes.\nThere is a sign here.",
+      "description": "You walk in the grassy plains. On this little hill you can see\ntwo gallows, with rotting human tissue hanging from the ropes.\nThere is a sign here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the north.",
+            "description": "The plains extend far to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1417,7 +1417,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east you can see a small path in the plains.",
+            "description": "To the east you can see a small path in the plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1435,7 +1435,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south you can see a small path in the plains.",
+            "description": "To the south you can see a small path in the plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1453,7 +1453,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the west.",
+            "description": "The plains extend far to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1475,7 +1475,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The sign says:\n\n  Loyal citizens of Midgaard.  These are the earthly remains of the\n  two heretics 'Dim' and 'Gamma' of this world. Having forged them-\n  selves to immortality, they called upon themselves the anger of the\n  implementators.  Let this be a lesson too all .....\n\n                                    -- the Powers that Be.",
+            "description": "The sign says:\n\n  Loyal citizens of Midgaard.  These are the earthly remains of the\n  two heretics 'Dim' and 'Gamma' of this world. Having forged them-\n  selves to immortality, they called upon themselves the anger of the\n  implementators.  Let this be a lesson too all .....\n\n                                    -- the Powers that Be.\n",
             "keyword": "sign"
           }
         }
@@ -1516,11 +1516,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the grassy plains among the herbs which grow here. The wind is\nstrong and rough. Far to the north you can see the foothills and further on\nmountain peaks are visible.",
+      "description": "You walk in the grassy plains among the herbs which grow here. The wind is\nstrong and rough. Far to the north you can see the foothills and further on\nmountain peaks are visible.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the north.",
+            "description": "The plains extend far to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1538,7 +1538,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "When you look to the east you notice at small path.",
+            "description": "When you look to the east you notice at small path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1596,12 +1596,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the grassy plains among the herbs which grow here. The wind is\nstrong and rough. Far to the north you can see the foothills and further on\nmountain peaks are visible. City of Midgaard is to the south but so are some\nVERY steep slopes.",
+      "description": "You walk in the grassy plains among the herbs which grow here. The wind is\nstrong and rough. Far to the north you can see the foothills and further on\nmountain peaks are visible. City of Midgaard is to the south but so are some\nVERY steep slopes.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the east.",
+            "description": "The plains extend far to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1619,7 +1619,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Some VERY steep slopes prevent you from going this way, it might kill you.",
+            "description": "Some VERY steep slopes prevent you from going this way, it might kill you.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1637,7 +1637,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small path is running through the plains.",
+            "description": "A small path is running through the plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1693,11 +1693,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the beautiful grassy plains. The wind is strong and rough.\nFar to the north you can see the foothills and further on mountain peaks\nare visible.",
+      "description": "You walk in the beautiful grassy plains. The wind is strong and rough.\nFar to the north you can see the foothills and further on mountain peaks\nare visible.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the north.",
+            "description": "The plains extend far to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1715,7 +1715,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the east.",
+            "description": "The plains extend far to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1733,7 +1733,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the south.",
+            "description": "The plains extend far to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1790,11 +1790,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the grassy plains among the herbs which grow here. The wind is\nstrong and rough. To the north you can see the foothills and just behind\nmountain peaks are visible.",
+      "description": "You walk in the grassy plains among the herbs which grow here. The wind is\nstrong and rough. To the north you can see the foothills and just behind\nmountain peaks are visible.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the north, the plains extend into small foothills, behind a small hill\nyou notice something ...",
+            "description": "To the north, the plains extend into small foothills, behind a small hill\nyou notice something ...\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1812,7 +1812,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the east.",
+            "description": "The plains extend far to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1830,7 +1830,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the south.",
+            "description": "The plains extend far to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1887,11 +1887,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in some grassy plains. The wind is strong and rough. To the\nnorth you can see the foothills and further on mountain peaks are visible.",
+      "description": "You walk in some grassy plains. The wind is strong and rough. To the\nnorth you can see the foothills and further on mountain peaks are visible.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend into small foothills to the north.",
+            "description": "The plains extend into small foothills to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1909,7 +1909,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "East of here you see a winding path in the plains.",
+            "description": "East of here you see a winding path in the plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1927,7 +1927,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the south.",
+            "description": "The plains extend far to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -1945,7 +1945,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the west.",
+            "description": "The plains extend far to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2001,13 +2001,13 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the grassy plains. The wind is fairly strong.",
+      "description": "You walk in the grassy plains. The wind is fairly strong.\n",
       "exit": [
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the south.",
+            "description": "The plains extend far to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2025,7 +2025,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "A small path is running through the plains.",
+            "description": "A small path is running through the plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2081,11 +2081,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the grassy foothills north of the plains. The wind is rough.\nTo the north you can see foothills and just behind them mountain peaks\nare visible.",
+      "description": "You walk in the grassy foothills north of the plains. The wind is rough.\nTo the north you can see foothills and just behind them mountain peaks\nare visible.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The small foothills extend into foothills far to the north.",
+            "description": "The small foothills extend into foothills far to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2104,7 +2104,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The small foothills extend into plains far to the south.",
+            "description": "The small foothills extend into plains far to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2122,7 +2122,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The small foothills extend far to the west.",
+            "description": "The small foothills extend far to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2178,11 +2178,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the steep foothills. It is rather hard to move here.\nTo the north you can see a grassy valley with wildflowers.",
+      "description": "You walk in the steep foothills. It is rather hard to move here.\nTo the north you can see a grassy valley with wildflowers.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a path toward the valley.",
+            "description": "You see a path toward the valley.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2200,7 +2200,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The foothills extend far to the east.",
+            "description": "The foothills extend far to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2218,7 +2218,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "On the horizon you can see the City of Midgaard.",
+            "description": "On the horizon you can see the City of Midgaard.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2275,11 +2275,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking in the steep foothills. It is rather hard to move here.\nTo the north you can see the mountains towering over you.  Pine trees\ngrow here.",
+      "description": "You are walking in the steep foothills. It is rather hard to move here.\nTo the north you can see the mountains towering over you.  Pine trees\ngrow here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues up the mountain.",
+            "description": "The path continues up the mountain.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2297,7 +2297,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The foothills extend far to the east.",
+            "description": "The foothills extend far to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2315,7 +2315,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The foothills extend downwards to the south. In the horizon you can\nsee the City Of Midgaard.",
+            "description": "The foothills extend downwards to the south. In the horizon you can\nsee the City Of Midgaard.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2333,7 +2333,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The foothills extend far to the west.",
+            "description": "The foothills extend far to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2355,14 +2355,14 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The all too quiet trees suggest that something roams these woods.",
-            "keyword": "pine tree trees pines"
+            "description": "The mountains seems dark and all most alive, as they contrast against\nthe sky.\n",
+            "keyword": "mountains"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The mountains seems dark and all most alive, as they contrast against\nthe sky.",
-            "keyword": "mountains"
+            "description": "The all too quiet trees suggest that something roams these woods.\n",
+            "keyword": "pine tree trees pines"
           }
         }
       ],
@@ -2402,12 +2402,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking in the steep foothills. It is rather hard to move here.\nFurther to the north you can see the mountains towering over you.\nSeveral pinetrees grow here.",
+      "description": "You are walking in the steep foothills. It is rather hard to move here.\nFurther to the north you can see the mountains towering over you.\nSeveral pinetrees grow here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The foothills extend into smaller hills far to the east.",
+            "description": "The foothills extend into smaller hills far to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2426,7 +2426,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The foothills extend far to the west.",
+            "description": "The foothills extend far to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2482,12 +2482,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing by a pool in the small foothills. It is clear and cold.\nA steep slope rises up into the foothills to the north. Behind them ...\nthe mountains.",
+      "description": "You are standing by a pool in the small foothills. It is clear and cold.\nA steep slope rises up into the foothills to the north. Behind them ...\nthe mountains.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east you notice a small path in the foothills.",
+            "description": "To the east you notice a small path in the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2505,7 +2505,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south a path winds its way south into the plains.",
+            "description": "To the south a path winds its way south into the plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2523,7 +2523,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The foothills extend far to the west.",
+            "description": "The foothills extend far to the west.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2545,7 +2545,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The pool is crystal clear, but as you look into it you notice that\nyou can't see the bottom of it ... it must be pretty deep.",
+            "description": "The pool is crystal clear, but as you look into it you notice that\nyou can't see the bottom of it ... it must be pretty deep.\n",
             "keyword": "pool"
           }
         }
@@ -2586,12 +2586,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are walking in some foothills. It is rather hard to move here.\nFurther to the north you can see the mountains towering over you.\nSeveral pinetrees grow here.",
+      "description": "You are walking in some foothills. It is rather hard to move here.\nFurther to the north you can see the mountains towering over you.\nSeveral pinetrees grow here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east you notice a small path in the foothills.",
+            "description": "To the east you notice a small path in the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2609,7 +2609,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south a steep slope runs down to a small path in the foothills.",
+            "description": "To the south a steep slope runs down to a small path in the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2666,11 +2666,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in the foothills. To the west, well hidden among the small\nfoothills and pines, you see a small hut. To the north you can see\nthe foothills, and some pineforrest. Further on mountain peaks are visible.",
+      "description": "You are standing in the foothills. To the west, well hidden among the small\nfoothills and pines, you see a small hut. To the north you can see\nthe foothills, and some pineforrest. Further on mountain peaks are visible.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The steep foothills seems hard to climb",
+            "description": "The steep foothills seems hard to climb\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2688,7 +2688,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The foothills extend far to the east.",
+            "description": "The foothills extend far to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2706,7 +2706,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the south the foothills extend into plains far to the south.",
+            "description": "To the south the foothills extend into plains far to the south.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2724,7 +2724,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a small crumbled hut here, must be a hermit living here.",
+            "description": "You see a small crumbled hut here, must be a hermit living here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2780,12 +2780,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are inside the hermit's hut. It is rather old, but serves it purpose.\nIt keeps its habitant from the rough winds and dangerous beasts of the\nplains and foothills. There is a small fireplace here.",
+      "description": "You are inside the hermit's hut. It is rather old, but serves it purpose.\nIt keeps its habitant from the rough winds and dangerous beasts of the\nplains and foothills. There is a small fireplace here.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Through the door you can see the foothills.",
+            "description": "Through the door you can see the foothills.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 1,
@@ -2809,7 +2809,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The hermit cooks here.",
+            "description": "The hermit cooks here.\n",
             "keyword": "fireplace"
           }
         }
@@ -2850,11 +2850,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are moving on an ancient path. The path is slightly covered with\nleaves and twitches.\nTo the north you can see the T-crossing and the path continues south.",
+      "description": "You are moving on an ancient path. The path is slightly covered with\nleaves and twitches.\nTo the north you can see the T-crossing and the path continues south.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "As you look to the north you see a T-intersection.",
+            "description": "As you look to the north you see a T-intersection.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2873,7 +2873,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The ancient path continues through the plains.",
+            "description": "The ancient path continues through the plains.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2930,11 +2930,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the ancient path which runs north and south.\nThe path is hardly visible here.",
+      "description": "You are standing on the ancient path which runs north and south.\nThe path is hardly visible here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the ancient path.",
+            "description": "You see the ancient path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -2953,7 +2953,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You trace the path carefully and see no immediate dangers.",
+            "description": "You trace the path carefully and see no immediate dangers.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3010,11 +3010,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing on the ancient path which runs north and south.\nThe path is hardly visible here.",
+      "description": "You are standing on the ancient path which runs north and south.\nThe path is hardly visible here.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the ancient path.",
+            "description": "You see the ancient path.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3033,7 +3033,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You trace the path carefully and see no immediate dangers.",
+            "description": "You trace the path carefully and see no immediate dangers.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3090,11 +3090,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The path runs north and east from here.  You notice some markers placed\nalong the side of the path.",
+      "description": "The path runs north and east from here.  You notice some markers placed\nalong the side of the path.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the ancient path winding its way north from here. Looks safe.",
+            "description": "You see the ancient path winding its way north from here. Looks safe.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3112,7 +3112,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "Further ahead you see a bridge over a small creak.",
+            "description": "Further ahead you see a bridge over a small creak.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3136,7 +3136,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The markers seems like normal stones, but the way they are\narranged makes you think there is something special about them.",
+            "description": "The markers seems like normal stones, but the way they are\narranged makes you think there is something special about them.\n",
             "keyword": "markers"
           }
         }
@@ -3177,12 +3177,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You have stepped upon a wooden bridge. It looks old but safe to cross.\nIt is made of a wood you haven't seen before.",
+      "description": "You have stepped upon a wooden bridge. It looks old but safe to cross.\nIt is made of a wood you haven't seen before.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The path continues, further ahead you notice some rock formations.",
+            "description": "The path continues, further ahead you notice some rock formations.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3201,7 +3201,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The ancient path leads west and turns north further ahead.",
+            "description": "The ancient path leads west and turns north further ahead.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3223,7 +3223,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The rock formations are made of 7 huge, monolith like stones, placed\nin a symbolic circle.\nYou notice it's possible to enter the ring.",
+            "description": "The rock formations are made of 7 huge, monolith like stones, placed\nin a symbolic circle.\nYou notice it's possible to enter the ring.\n",
             "keyword": "rock formation formations"
           }
         }
@@ -3264,12 +3264,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You find yourself located between the bridge and the rock formations.\nAs you approach the formations you begin to realize the true size of\nthem, about 15 feet tall and almost perfect rectangular shape.\nYou feel impressed with the awesome sight.",
+      "description": "You find yourself located between the bridge and the rock formations.\nAs you approach the formations you begin to realize the true size of\nthem, about 15 feet tall and almost perfect rectangular shape.\nYou feel impressed with the awesome sight.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the east you enter the ring of stones. You wonder if it's safe.",
+            "description": "To the east you enter the ring of stones. You wonder if it's safe.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3288,7 +3288,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "To the west the ancient path leads across the wooden bridge.",
+            "description": "To the west the ancient path leads across the wooden bridge.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3310,7 +3310,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The rock formations are made of seven huge monolith placed in a circle.\nYou notice it's possible to enter the ring.",
+            "description": "The rock formations are made of seven huge monolith placed in a circle.\nYou notice it's possible to enter the ring.\n",
             "keyword": "rock formation formations"
           }
         }
@@ -3351,11 +3351,11 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You walk in the grassy plains among the herbs which grow here. The wind is\nstrong and rough. Far to the north you can see the foothills and further on\nmountain peaks are visible.",
+      "description": "You walk in the grassy plains among the herbs which grow here. The wind is\nstrong and rough. Far to the north you can see the foothills and further on\nmountain peaks are visible.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the north.",
+            "description": "The plains extend far to the north.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3375,7 +3375,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The plains extend far to the east.",
+            "description": "The plains extend far to the east.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3431,14 +3431,14 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are in the center of 7, 15 ft tall monolith like black stones.\nIn the center of the ring formed by the monolith you can't help\nnoticing a big sacrifice altar. The ground is covered with dirt, but the\naltar shows no sign of such. West of here is the ancient path.",
+      "description": "You are in the center of 7, 15 ft tall monolith like black stones.\nIn the center of the ring formed by the monolith you can't help\nnoticing a big sacrifice altar. The ground is covered with dirt, but the\naltar shows no sign of such. West of here is the ancient path.\n",
       "exit": [
         null,
         null,
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see the ancient path and the wooden bridge here.",
+            "description": "You see the ancient path and the wooden bridge here.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3457,7 +3457,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You see a tunnel down there.",
+            "description": "You see a tunnel down there.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3477,20 +3477,20 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The pictures are depicting evil rituals.\nYou see druids pouring blood over herbs on an altar like this one.\nThere are people calling giant worms into existence with dark spells.",
-            "keyword": "death rituals worms engraving picture"
+            "description": "The stones of G'harne tower fifteen feet over you.\nThe giant stones are made of a material you haven't seen before.\nIt resembles black marble, but somehow feels different.\n",
+            "keyword": "stones g'harne monolith"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You move closer to examine the sacrifice altar of G'harne.\nThe altar is about 3 feet high, 10 feet long and 4 feet wide.\nIt has engraved pictures of death rituals and horrifying worms.",
+            "description": "You move closer to examine the sacrifice altar of G'harne.\nThe altar is about 3 feet high, 10 feet long and 4 feet wide.\nIt has engraved pictures of death rituals and horrifying worms.\n",
             "keyword": "altar sacrifice"
           }
         },
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "The stones of G'harne tower fifteen feet over you.\nThe giant stones are made of a material you haven't seen before.\nIt resembles black marble, but somehow feels different.",
-            "keyword": "stones g'harne monolith"
+            "description": "The pictures are depicting evil rituals.\nYou see druids pouring blood over herbs on an altar like this one.\nThere are people calling giant worms into existence with dark spells.\n",
+            "keyword": "death rituals worms engraving picture"
           }
         }
       ],
@@ -3530,7 +3530,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in a gloomy tunnel leading south and west, right under\nthe altar of G'harne.  The walls are covered with a smelly slime and small\nrotting pieces of a meat like substance, fills the air with an unbearable\nstench.  You might be able to force your way up into fresh air from here.",
+      "description": "You are standing in a gloomy tunnel leading south and west, right under\nthe altar of G'harne.  The walls are covered with a smelly slime and small\nrotting pieces of a meat like substance, fills the air with an unbearable\nstench.  You might be able to force your way up into fresh air from here.\n",
       "exit": [
         null,
         null,
@@ -3572,7 +3572,7 @@
         },
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "You welcome the sight of fresh air.",
+            "description": "You welcome the sight of fresh air.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3593,7 +3593,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You try to examine the substance closer, but must refrain from this\nas all you really want to do is puke.\nYou puke.",
+            "description": "You try to examine the substance closer, but must refrain from this\nas all you really want to do is puke.\nYou puke.\n",
             "keyword": "meat rotting slime substance"
           }
         }
@@ -3634,7 +3634,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "The tunnel comes to an abrupt end here. It simply looks like it\nhasn't been excavated further.  North of here the tunnel makes a turn east.",
+      "description": "The tunnel comes to an abrupt end here. It simply looks like it\nhasn't been excavated further.  North of here the tunnel makes a turn east.\n",
       "exit": [
         {
           "__class__/rom24.world_classes.Exit": {
@@ -3697,12 +3697,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in a gloomy tunnel leading east and west.\nThe walls are covered with a smelly slime and small rotting pieces of a\nmeat like substance, fills the air with an unbearable stench.",
+      "description": "You are standing in a gloomy tunnel leading east and west.\nThe walls are covered with a smelly slime and small rotting pieces of a\nmeat like substance, fills the air with an unbearable stench.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The tunnel continues in this direction.",
+            "description": "The tunnel continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3721,7 +3721,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The tunnel continues in this direction.",
+            "description": "The tunnel continues in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3743,7 +3743,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You try to examine the substance closer, but must refrain from this\nas all you really want to do is puke.\nYou puke.",
+            "description": "You try to examine the substance closer, but must refrain from this\nas all you really want to do is puke.\nYou puke.\n",
             "keyword": "meat rotting slime substance"
           }
         }
@@ -3784,12 +3784,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You are standing in a small smelly tunnel under the plains.\nThe smell is growing stronger to the west, so is the density of the\nslime and other undeterminable substances ...",
+      "description": "You are standing in a small smelly tunnel under the plains.\nThe smell is growing stronger to the west, so is the density of the\nslime and other undeterminable substances ...\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The unbearable stench is less intensive in this direction.",
+            "description": "The unbearable stench is less intensive in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3808,7 +3808,7 @@
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "The tunnel seems to extend into some kind of cave.",
+            "description": "The tunnel seems to extend into some kind of cave.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3830,7 +3830,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "BWADR! ...",
+            "description": "BWADR! ...\n",
             "keyword": "slime substance"
           }
         }
@@ -3871,12 +3871,12 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You stand in the hall of G'harne. The walls are dressed with strange\ncarving, symbolizing human sacrifice and people worshipping giant worms.\nDisgusting slime and gore are also very dominant in your view of this room.",
+      "description": "You stand in the hall of G'harne. The walls are dressed with strange\ncarving, symbolizing human sacrifice and people worshipping giant worms.\nDisgusting slime and gore are also very dominant in your view of this room.\n",
       "exit": [
         null,
         {
           "__class__/rom24.world_classes.Exit": {
-            "description": "It looks like a good idea just to run in this direction.",
+            "description": "It looks like a good idea just to run in this direction.\n",
             "exit_info": {
               "__class__/rom24.bit.Bit": {
                 "bits": 0,
@@ -3900,7 +3900,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "You puke.",
+            "description": "You puke.\n",
             "keyword": "slime gore"
           }
         }
@@ -3941,7 +3941,7 @@
       "carry_number": 0,
       "carry_weight": 0,
       "clan": null,
-      "description": "You try to climb down the slope.\n>\nYou slip!\nYou fall and tumble.\nYou hit your head HARD.\nYou die.\n\nYou've fallen, and you can't get up!",
+      "description": "You try to climb down the slope.\n>\nYou slip!\nYou fall and tumble.\nYou hit your head HARD.\nYou die.\n\nYou've fallen, and you can't get up!\n",
       "exit": [
         null,
         null,

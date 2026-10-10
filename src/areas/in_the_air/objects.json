@@ -19,7 +19,7 @@
       "extra_descr": [
         {
           "__class__/rom24.world_classes.ExtraDescrData": {
-            "description": "It's a beautiful red rose, with a soft and romantic fragrance.",
+            "description": "It's a beautiful red rose, with a soft and romantic fragrance.\n",
             "keyword": "rose"
           }
         }
