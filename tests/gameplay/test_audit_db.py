@@ -718,3 +718,31 @@ def test_a_saved_rooms_contents_reload_in_their_saved_order():
         assert room.special_inventory == []
     finally:
         room.inventory = []
+
+
+# --- clear_char (db.c 2018-2049) ----------------------------------------------
+
+
+def test_clear_char_sets_stock_defaults(monkeypatch):
+    """db.c clear_char 2018-2049 (stock calls it nowhere either). The port's
+    copy looped `for i in merc.MAX_STATS` (an int: TypeError) and set
+    fields stock has not (on_instance, in_room_instance) instead of on."""
+    from rom24 import db
+
+    monkeypatch.setattr(merc, "current_time", 123456)
+    pc = make_pc(name="Clearme", room_vnum=ROOM)
+    try:
+        pc.on = 4242
+        db.clear_char(pc)
+        assert (pc.name, pc.short_descr, pc.long_descr, pc.description, pc.prompt) == ("", "", "", "", "")
+        assert pc.logon == 123456
+        assert pc.lines == merc.PAGELEN
+        assert pc.armor == [100, 100, 100, 100]
+        assert pc.position == merc.POS_STANDING
+        assert (pc.hit, pc.max_hit, pc.mana, pc.max_mana, pc.move, pc.max_move) == (20, 20, 100, 100, 100, 100)
+        assert pc.on is None
+        assert pc.perm_stat == [13] * merc.MAX_STATS
+        assert pc.mod_stat == [0] * merc.MAX_STATS
+    finally:
+        pc.name = "Clearme"
+        _gone(pc)

@@ -453,13 +453,15 @@ def reset_area(pArea):
 # * Clear a new character.
 # */
 def clear_char(ch):
+    """Stock db.c clear_char (2018-2049). Stock calls it nowhere (new_char
+    in recycle.c sets up a character); kept as stock has it."""
     ch.name = ""
     ch.short_descr = ""
     ch.long_descr = ""
     ch.description = ""
     ch.prompt = ""
-    ch.logon = time.time()
-    ch.lines = 22
+    ch.logon = merc.current_time
+    ch.lines = merc.PAGELEN
     for i in range(4):
         ch.armor[i] = 100
     ch.position = merc.POS_STANDING
@@ -469,9 +471,8 @@ def clear_char(ch):
     ch.max_mana = 100
     ch.move = 100
     ch.max_move = 100
-    ch.on_instance = 0
-    ch.in_room_instance = 0
-    for i in merc.MAX_STATS:
+    ch.on = None
+    for i in range(merc.MAX_STATS):
         ch.perm_stat[i] = 13
         ch.mod_stat[i] = 0
     return
