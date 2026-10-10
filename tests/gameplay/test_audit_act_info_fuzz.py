@@ -86,6 +86,40 @@ def _stock(pc):
     juke.item_type = merc.ITEM_JUKEBOX
     juke.name = "fuzzjuke"
     juke.value = [-1, -1, -1, -1, -1]
+    return juke
+
+
+def _playing(monkeypatch, *descs):
+    """A descriptor list of these descriptors, each in CON_PLAYING, so the
+    descriptor loops of who, whois, where and count run."""
+    from rom24 import nanny
+
+    for d in descs:
+        monkeypatch.setattr(d, "is_connected", lambda state: state is nanny.con_playing, raising=False)
+    monkeypatch.setattr(merc, "descriptor_list", list(descs))
+
+
+def _onlookers(room, tag):
+    """Another player, and an immortal switched into a mob, both playing.
+    Returns (player, immortal, mob)."""
+    other = make_pc(name="Fuzzother" + tag, room_vnum=ROOM, level=10)
+    watcher = make_pc(name="Fuzzwatch" + tag, room_vnum=ROOM, level=60)
+    puppet = spawn_mob(CITYGUARD, room)
+    puppet.name = "zzpuppet" + tag
+    assert run(watcher, "switch zzpuppet" + tag) == "Ok.\n"
+    return other, watcher, puppet
+
+
+def _gone_all(room, chars, items):
+    for ch in chars:
+        if ch.desc is not None and getattr(ch.desc, "original", None) is not None:
+            ch.interpret("return")
+    for item in items:
+        if item.instance_id in instance.items:
+            item.extract()
+    for ch in chars:
+        if ch.instance_id in instance.characters:
+            ch.extract(True)
 
 
 def _reset(pc):
@@ -96,12 +130,15 @@ def _reset(pc):
 
 
 @pytest.mark.parametrize("level", [1, 60])
-def test_act_info_commands_survive_odd_input(discord, booted_world, level):
+def test_act_info_commands_survive_odd_input(discord, booted_world, monkeypatch, level):
     room = _room(ROOM)
     pc = make_pc(name="Fuzzinfo%d" % level, room_vnum=ROOM, level=level)
     mob = spawn_mob(CITYGUARD, room)
-    _stock(pc)
+    juke = _stock(pc)
+    other, watcher, puppet = _onlookers(room, str(level))
+    _playing(monkeypatch, pc.desc, other.desc, puppet.desc)
     try:
+        assert "Fuzzother%d" % level in run(pc, "who")
         for line in _lines():
             _reset(pc)
             _guarded(pc, line)
@@ -116,32 +153,31 @@ def test_act_info_commands_survive_odd_input(discord, booted_world, level):
         if pc.in_room is not None:
             pc.in_room.get(pc)
         room.put(pc)
-        for ch in (mob, pc):
-            if ch.instance_id in instance.characters:
-                ch.extract(True)
+        _gone_all(room, (puppet, watcher, other, mob, pc), (juke,))
 
 
-def test_act_info_commands_survive_as_a_switched_mob(discord, booted_world):
+def test_act_info_commands_survive_as_a_switched_mob(discord, booted_world, monkeypatch):
     """Stock runs these commands for an NPC with a descriptor (a switched
-    immortal); several port commands assumed a Pc."""
+    immortal); several port commands assumed a Pc. The description lines
+    run too: do_description edits a switched mob's own text."""
     room = _room(ROOM)
     imm = make_pc(name="Fuzzinfosw", room_vnum=ROOM, level=60)
     mob = spawn_mob(CITYGUARD, room)
     mob.name = "zzfuzzmob"
-    _stock(imm)
-    _stock(mob)
+    jukes = (_stock(imm), _stock(mob))
+    other, watcher, puppet = _onlookers(room, "sw")
     try:
         assert run(imm, "switch zzfuzzmob") == "Ok.\n"
+        _playing(monkeypatch, mob.desc, other.desc, puppet.desc)
+        start = len(imm.captured)
+        mob.interpret("who")
+        assert "Fuzzothersw" in "".join(imm.captured[start:])
         for line in _lines():
-            if line.startswith(("password", "description")):
+            if line.startswith("password"):
                 continue
             mob.position = merc.POS_STANDING
             mob.wait = 0
             _guarded(mob, line)
         assert discord.drain() == []
     finally:
-        if mob.desc is not None:
-            mob.interpret("return")
-        for ch in (mob, imm):
-            if ch.instance_id in instance.characters:
-                ch.extract(True)
+        _gone_all(room, (mob, puppet, watcher, other, imm), jukes)
