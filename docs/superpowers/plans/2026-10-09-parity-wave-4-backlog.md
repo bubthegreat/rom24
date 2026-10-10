@@ -107,6 +107,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port's `Npc` has neither field, and `do_score` crashed on it. Task 9 made `do_score` read them with defaults (played 0, logon now), so a switched mob shows 17 years and 0 hours.
    - Fix: set `logon` (and `played = 0`) on a mob when it is created, without saving them with a pet.
    - Size: about 5 lines plus a test.
+   - **Fixed by Task 17** (commit 7f94b34): `Npc.__init__` stamps `logon` with current_time and sets `played` 0 when a mob is made from its index (recycle.c new_char 321). pet_persist saves neither. Test `test_a_new_mob_has_new_chars_logon_and_played`.
 
 ## Found by the act_wiz.c Part 2 audit (Task 13)
 
@@ -139,3 +140,30 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The old converter stripped the blank, so the port read "#" and left others_auto empty. Task 16 wrote the stock strings back (commit 73d9397), so the port now shows "# " as stock does. Test `test_social_strings_are_as_fread_string_eol_reads_them`.
    - Decide: keep stock's "# ", or blank others_auto for stroke (and list it in the Global Constraints).
    - Size: one field in src/areas/_global/socials.json, plus that test.
+
+## Found by the save.c and recycle.c audit (Task 17)
+
+20. **The god file an immortal's save writes** (Task 17, save.c `save_char_obj` 117-134).
+   - Stock writes `GOD_DIR/<Name>` on each save of an immortal: one line, `Lev %2d Trust %2d  %s%s` (level, trust, name, title). Nothing in stock reads it; it is for tools outside the game.
+   - The port has no GOD_DIR and writes no such file.
+   - Decide: add it (a new data folder on the live server, and a test redirect like PLAYER_DIR's), or leave it out and list it in the Global Constraints.
+   - Size: about 10 lines in handler_pc.py, a settings entry, a conftest redirect and a test.
+
+21. **An object's field that matches its index is not saved** (Task 17, save.c `fwrite_obj` 433-467 and `fread_obj` 1375).
+   - Stock writes Name, ShD, Desc, ExtF, WeaF, Ityp, Wt, Lev and Val only when they differ from the object's index. fread_obj starts from create_object, so every field that was not written comes from the index as it is at load time. A fix to an area's object (like Task 16's data fixes) reaches every carried copy whose field still matched the old index.
+   - The port writes every field and reads it back, so a carried object keeps the values it was made with. Task 17 matched the fields stock never writes (owner, material) and Cond (a condition equal to the index's reads back as 0).
+   - The same holds for the copy of the index's extra descriptions that the port keeps at the tail of each object's list (Task 13): a pfile keeps the copy it saved.
+   - Fix: in a pfile, write those fields only when they differ from the index, and fill the missing ones from the index at load (create_object's values: a LIGHT's 999 is -1). An object saved before the change holds every field, so it keeps its values.
+   - Size: about 80 lines in handler_item.py (`save` and `_read_from_pfile`), plus tests.
+
+22. **The 16 KB cap on built-up output** (Task 17, recycle.c `add_buf` 589-627 and `get_size` 509-520).
+   - Stock builds long output in a BUFFER that grows through 16, 32, ... 16384 bytes. Past 16384, add_buf logs "buffer overflow past size %d", keeps what it has, and refuses every later add. The callers include the note list, owhere and mwhere, the skill and spell lists, the ban list, the play list, and the replay buffer of tells received while away.
+   - The port builds the same output in Python strings and lists with no cap. A very long list prints whole, and the replay buffer keeps every tell.
+   - Decide: copy the cap (a small Buffer helper, used at each add_buf site in 8 modules), or keep the port's whole output and list it in the Global Constraints.
+   - Size: about 40 lines for the helper, about 20 call sites, plus tests.
+
+23. **Pfiles saved before Task 17 hold trust 1** (Task 17, recycle.c `new_char`; an owner decision about saved data).
+   - The port's Pc constructor set trust 1 (stock new_char leaves 0, so get_trust is the level). Every character made through the nanny before commit a50a337 saved trust 1, and get_trust returns it at every level. `score` shows "You are trusted at level 1.", and an immortal's wizinvis or incog level of 2 or more hides the immortal from these characters even when they are above that level.
+   - New characters now start at 0. A saved trust is kept as it is (stock reads Tru back as written).
+   - Decide: repair them once (on load, a saved trust of 1 on a character above level 1 becomes 0), or leave them.
+   - Size: 3 lines in `Pc.__init__`'s load path plus a test, or a one-off script over the pfiles.
