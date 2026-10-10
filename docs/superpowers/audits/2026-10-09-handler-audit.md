@@ -154,7 +154,7 @@ handler.c is shared, so these fixes change callers in other modules:
 - **Affect order:** `affects`, mstat, ostat, identify output order; which affect affect_join and check_dispel find first; the enchant spells and acid etching.
 - **Carry totals:** do_put, do_get from a container, do_drop/do_give/do_sell of a container, reset 'P' into a carried container, and every capacity test that reads carry_number or carry_weight (get, give, buy, steal, score).
 - **count_obj_list:** db.c resets 'O' and 'P'.
-- **create_money:** corpse coins, drop/give coins, steal, and every pile of mixed coins.
+- **create_money:** corpse coins (fight.make_corpse) and dropped coins (do_drop).
 - **The floor light:** room darkness wherever a lit light lies on the floor (look, can_see, can_see_obj).
 - **World order:** every get_char_world caller (tell, transfer, force, switch, snoop, summon, gate, portal, nexus, stat, mstat, mset, restore, the punishment commands, among others) and get_obj_world caller (stat, ostat, oset, string).
 - **can_see_room:** move_char, the prompt's exits (comm.py), exits, gate, portal, nexus, enter, mwhere, owhere, get_random_room.
