@@ -72,7 +72,10 @@ class Pc(living.Living):
         self.buffer = []
         self.valid = False
         self.pwd = ""
-        self.trust = 1
+        # Stock recycle.c new_char (313-337): ch_zero leaves trust 0 (so
+        # get_trust gives the level) and the position is POS_STANDING.
+        self.trust = 0
+        self.position = merc.POS_STANDING
         self.auth = None
         self.failed_attempts = 0
         self.bamfin = ""
@@ -280,12 +283,14 @@ class Pc(living.Living):
                 self._init_race()
                 self._upgrade_version()
             # Stock load_char_obj: ch->id = get_pc_id() for every character
-            # it makes, new or returning, and fread_char's "Id" key then
-            # overwrites it, so a saved character keeps its id. Pfiles saved
-            # before the port gave ids hold 0 (or no id): they keep the fresh
-            # one, and the next save writes it out.
+            # it makes, new or returning (save.c 554), and fread_char's "Id"
+            # key then overwrites it, so a saved character keeps its id but
+            # still uses one up. Pfiles saved before the port gave ids hold
+            # 0 (or no id): they keep the fresh one, and the next save
+            # writes it out.
+            fresh_id = game_utils.get_pc_id()
             if not self.id:
-                self.id = game_utils.get_pc_id()
+                self.id = fresh_id
             # This also puts the Pc on the char list. A Pc made for a login
             # (nanny) is not playing yet: the nanny must take it off with
             # remove_from_char_list() until CON_READ_MOTD puts it back.

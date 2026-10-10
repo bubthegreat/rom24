@@ -736,3 +736,33 @@ def test_saving_a_pet_stands_it_up(booted_world):
 # --- recycle.c new_char / new_pcdata / get_pc_id ------------------------------
 
 
+def test_a_new_character_has_stock_defaults(booted_world):
+    """recycle.c new_char 313-337: trust 0 (get_trust then gives the level)
+    and POS_STANDING. The port gave trust 1, so a mortal past level 1 was
+    trusted at level 1, and position 0 (POS_DEAD)."""
+    ch = handler_pc.Pc("Aunewchar")
+    try:
+        assert ch._trust == 0
+        ch.level = 20
+        assert ch.trust == 20
+        assert ch.position == merc.POS_STANDING
+    finally:
+        ch.instance_destructor()
+
+
+def test_every_load_takes_a_fresh_pc_id(booted_world, monkeypatch):
+    """save.c load_char_obj 554: ch->id = get_pc_id() before the pfile is
+    read, so a returning character uses up an id too (its saved Id then
+    overwrites it)."""
+    pc = make_pc(name="Aupcid", level=10)
+    pc.id = 12345
+    pc.save()
+    pc.extract(True)
+    monkeypatch.setattr(merc, "current_time", 10)
+    monkeypatch.setattr(game_utils, "last_pc_id", 500)
+    loaded = _load("Aupcid")
+    try:
+        assert loaded.id == 12345
+        assert game_utils.last_pc_id == 501
+    finally:
+        _gone(loaded)
