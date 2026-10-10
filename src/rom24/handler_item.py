@@ -803,7 +803,14 @@ class Items(
         if self.condition == template.condition:
             self.condition = 0
         self.affected.reverse()
-        self.extra_descr.reverse()
+        # The port keeps a copy of the index's extra descriptions as the
+        # tail of the object's list (stock reads pIndexData's live, and
+        # writes only the object's own): only the own head is reversed.
+        index_keys = [ed.keyword for ed in template.extra_descr]
+        own, tail = list(self.extra_descr), []
+        if index_keys and [ed.keyword for ed in own[-len(index_keys):]] == index_keys:
+            own, tail = own[: -len(index_keys)], own[-len(index_keys):]
+        self.extra_descr = own[::-1] + tail
 
     def load_inventory(self, player_name: str = None, oldest_first: bool = False):
         for number in self.inventory[:]:

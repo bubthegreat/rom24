@@ -612,6 +612,26 @@ def test_an_objects_affects_and_extra_descriptions_come_back_reversed(booted_wor
         _gone(loaded)
 
 
+def test_an_objects_own_extra_descriptions_reverse_and_the_index_copies_stay(booted_world):
+    """fwrite_obj writes only obj->extra_descr; the index's are read live.
+    The port keeps a copy of the index's list as the tail of the object's
+    own (Task 13), so a reload reverses only the head before it."""
+    pc = make_pc(name="Auobjeds", level=10)
+    lamp = spawn_item(3031, pc)  # its index has extra descriptions
+    index_keys = [ed.keyword for ed in instance.item_templates[3031].extra_descr]
+    assert len(index_keys) > 1
+    for keyword in ("own1", "own2"):
+        lamp.extra_descr.insert(
+            0, world_classes.ExtraDescrData(keyword=keyword, description=keyword + "\n")
+        )
+    loaded = _reload(pc)
+    try:
+        keys = [ed.keyword for ed in instance.items[lamp.instance_id].extra_descr]
+        assert keys == ["own1", "own2"] + index_keys
+    finally:
+        _gone(loaded)
+
+
 def test_a_condition_equal_to_the_index_reads_back_as_create_objects(booted_world):
     """save.c fwrite_obj 449-450 writes Cond only when it differs from the
     index; otherwise fread_obj keeps create_object's value, 0 (db.c

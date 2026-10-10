@@ -188,6 +188,17 @@ def _meaning(value):
     return value
 
 
+def _own_reversed(vnum, encoded_eds):
+    """An object's extra descriptions after a reload: its own (the head)
+    reversed, the copy of its index's (the tail) as it was."""
+    index_keys = [ed.keyword for ed in instance.item_templates[vnum].extra_descr]
+    keys = [next(iter(ed.values()))["keyword"] for ed in encoded_eds]
+    count = len(index_keys)
+    if count and keys[-count:] == index_keys:
+        return encoded_eds[:-count][::-1] + encoded_eds[-count:]
+    return encoded_eds[::-1]
+
+
 def _affect_types(encoded):
     return [a[AFFECT_KEY]["type"] if AFFECT_KEY in a else a for a in encoded]
 
@@ -236,7 +247,7 @@ def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
                 if key == "affected":
                     assert _affect_types(fields2[key]) == _affect_types(fields1[key])[::-1]
                 elif key == "extra_descr":
-                    assert fields2[key] == fields1[key][::-1]
+                    assert fields2[key] == _own_reversed(fields1["vnum"], fields1[key])
                 elif key == "inventory":
                     assert fields2[key] == [i for i in fields1[key] if i in kept]
                 else:
