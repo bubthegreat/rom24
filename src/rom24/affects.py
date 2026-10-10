@@ -63,7 +63,9 @@ class Affects:
     def affect_add(self, paf):
         paf_new = handler_game.AFFECT_DATA()
         paf_new.__dict__ = paf.__dict__.copy()
-        self.affected.append(paf_new)
+        # Stock handler.c affect_to_char 1109-1110: the new affect goes at
+        # the head of ch->affected (newest first). The port appended.
+        self.affected.insert(0, paf_new)
         self.affect_modify(paf_new, True)
         return
 

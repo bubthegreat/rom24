@@ -110,7 +110,8 @@ def spell_enchant_armor(ctx):
             af_new.location = paf.location
             af_new.modifier = paf.modifier
             af_new.bitvector = paf.bitvector
-            obj.affected.append(af_new)
+            # magic.c: `af_new->next = obj->affected; obj->affected = af_new;`
+            obj.affected.insert(0, af_new)
 
     if result <= (90 - game_utils.c_div(level, 5)):  # success!  */
         handler_game.act("$p shimmers with a gold aura.", ch, obj, None, merc.TO_CHAR)
@@ -144,4 +145,5 @@ def spell_enchant_armor(ctx):
         paf.location = merc.APPLY_AC
         paf.modifier = added
         paf.bitvector = 0
-        obj.affected.append(paf)
+        # magic.c: `paf->next = obj->affected; obj->affected = paf;`
+        obj.affected.insert(0, paf)

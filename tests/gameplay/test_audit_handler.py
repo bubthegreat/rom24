@@ -838,3 +838,120 @@ def test_affect_loc_name_unknown_location(caplog, discord, booted_world):
     assert "unknown location 9999" in caplog.text
     assert merc.affect_loc_name(merc.APPLY_SPELL_AFFECT) == "none"
 
+# --- affect lists are newest first (affect_to_char, affect_to_obj, -------------
+# --- affect_enchant; wave-4 backlog item 2) ------------------------------------
+
+
+def test_affect_to_char_puts_the_newest_first(discord, booted_world):
+    """handler.c affect_to_char 1100-1113: `paf_new->next = ch->affected;
+    ch->affected = paf_new;`. The port appended."""
+    pc = make_pc(name="Affectorder", room_vnum=ROOM, level=10)
+    try:
+        pc.affect_add(_af(type="bless", location=merc.APPLY_HITROLL, modifier=1))
+        pc.affect_add(_af(type="armor", location=merc.APPLY_AC, modifier=-20))
+        assert [paf.type for paf in pc.affected] == ["armor", "bless"]
+        # affect_join finds the first (newest) match and re-adds at the head.
+        pc.affect_join(_af(type="bless", location=merc.APPLY_HITROLL, modifier=1))
+        assert [paf.type for paf in pc.affected] == ["bless", "armor"]
+        assert pc.hitroll == 2
+    finally:
+        _gone(pc)
+
+
+def test_affect_to_obj_puts_the_newest_first(discord, booted_world):
+    """handler.c affect_to_obj 1117-1145 prepends too."""
+    room = _room(ROOM)
+    sword = spawn_item(SWORD, room)
+    try:
+        sword.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
+        sword.affect_add(_af(type="poison", where=merc.TO_WEAPON, location=merc.APPLY_NONE,
+                             modifier=0, bitvector=merc.WEAPON_POISON))
+        assert [paf.type for paf in sword.affected] == ["poison", "bless"]
+        assert sword.flags.poison
+    finally:
+        _gone(sword)
+
+
+def test_affect_enchant_copies_the_index_affects_ahead_of_the_objects_own(discord, booted_world):
+    """handler.c affect_enchant 864-890: each index affect is prepended in
+    index order (so they end up reversed, ahead of the object's own), with
+    type UMAX(0, type)."""
+    room = _room(ROOM)
+    ring = spawn_item(ICE_RING, room)
+    try:
+        ring.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
+        index = instance.item_templates[ICE_RING].affected
+        ring.affect_enchant()
+        assert ring.enchanted is True
+        assert [(paf.type, paf.location) for paf in ring.affected] == (
+            [(0, paf.location) for paf in reversed(index)] + [("bless", merc.APPLY_SAVES)]
+        )
+        ring.affect_enchant()  # once only
+        assert len(ring.affected) == len(index) + 1
+    finally:
+        _gone(ring)
+
+
+def test_enchant_weapon_prepends_its_new_affect(monkeypatch, discord, booted_world):
+    """magic.c spell_enchant_weapon 2513-2530 (affect_enchant's copy) and
+    2561-2562 (the new damage-roll affect: `paf->next = obj->affected;
+    obj->affected = paf;`). The school sword's index has hit roll +1 and no
+    damage roll, so the list is [damroll (new), hitroll (raised)]."""
+    pc = make_pc(name="Enchantorder", guild="mage", room_vnum=ROOM, level=30)
+    sword = spawn_item(SWORD, pc)
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: 90)
+    try:
+        assert [paf.location for paf in instance.item_templates[SWORD].affected] == [merc.APPLY_HITROLL]
+        _cast("enchant weapon", 30, pc, sword, merc.TARGET_ITEM)
+        assert [paf.location for paf in sword.affected] == [merc.APPLY_DAMROLL, merc.APPLY_HITROLL]
+        assert [paf.modifier for paf in sword.affected] == [1, 2]
+    finally:
+        _gone(sword, pc)
+
+
+def test_acid_etch_prepends_its_new_armor_affect(monkeypatch, discord, booted_world):
+    """effects.c acid_effect 128-163: the etched armor's new AC affect goes
+    at the head (`paf->next = obj->affected; obj->affected = paf;`)."""
+    from rom24 import effects
+
+    room = _room(ROOM)
+    vest = spawn_item(merc.OBJ_VNUM_SCHOOL_VEST, room)
+    monkeypatch.setattr(instance.item_templates[merc.OBJ_VNUM_SCHOOL_VEST], "affected", [])
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: 4 if (low, high) == (0, 4) else low)
+    try:
+        vest.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
+        effects.acid_effect(vest, 30, 50, merc.TARGET_ITEM)
+        assert [(paf.type, paf.location) for paf in vest.affected] == [
+            (-1, merc.APPLY_AC), ("bless", merc.APPLY_SAVES)
+        ]
+    finally:
+        _gone(vest)
+
+
+def test_a_pfile_keeps_newest_first_affect_lists(monkeypatch, tmp_path, discord, booted_world):
+    """The pfile keeps both lists in their saved order, and a carried
+    object comes back with only its own affects (no index copies). (Stock
+    save.c fread_char/fread_obj prepend each Affc as they read it, so a
+    stock reload reverses the list; that is the save.c audit's question.)"""
+    from rom24 import handler_pc, settings
+
+    monkeypatch.setattr(settings, "PLAYER_DIR", str(tmp_path))
+    pc = make_pc(name="Orderkeeper", room_vnum=ROOM, level=10)
+    ring = spawn_item(ICE_RING, pc)
+    loaded = None
+    try:
+        pc.affect_add(_af(type="armor", location=merc.APPLY_AC, modifier=-20))
+        pc.affect_add(_af(type="sneak", location=merc.APPLY_NONE, modifier=0, bitvector=merc.AFF_SNEAK))
+        ring.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
+        ring.affect_add(_af(type="curse", location=merc.APPLY_HITROLL, modifier=-1))
+        pc.save(force=True)
+        ring_id = ring.instance_id
+        _gone(pc)  # extract_char extracts the ring too
+        assert ring_id not in instance.items
+        loaded = handler_pc.Pc.load("Orderkeeper")
+        assert [paf.type for paf in loaded.affected] == ["sneak", "armor"]
+        assert loaded.inventory == [ring_id]
+        assert [paf.type for paf in instance.items[ring_id].affected] == ["curse", "bless"]
+        assert discord.drain() == []
+    finally:
+        _gone(ring, pc, loaded)

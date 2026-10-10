@@ -33,11 +33,13 @@ def test_affects_lists_spells_with_details_at_level_20(booted_world, discord):
 
     out = run(pc, "affects")
 
+    # Stock handler.c affect_to_char 1109-1110 puts the newest affect at
+    # the head of ch->affected, so sneak (added last) is listed first.
     assert out == (
         "You are affected by the following spells:\n"
-        "Spell: %-15s: modifies armor class by -20 for 24 hours\n"
         "Spell: %-15s: modifies none by 0 for 30 hours\n"
-    ) % ("armor", "sneak")
+        "Spell: %-15s: modifies armor class by -20 for 24 hours\n"
+    ) % ("sneak", "armor")
     assert discord.drain() == []
 
 
@@ -63,10 +65,12 @@ def test_affects_same_type_pair_at_level_20_shows_22_spaces(booted_world, discor
 
     out = run(pc, "affects")
 
+    # Newest first (handler.c affect_to_char 1109-1110): the -5 affect
+    # was added last.
     assert out == (
         "You are affected by the following spells:\n"
-        "Spell: %-15s: modifies armor class by -20 for 24 hours\n"
-        "%s: modifies armor class by -5 for 12 hours\n"
+        "Spell: %-15s: modifies armor class by -5 for 12 hours\n"
+        "%s: modifies armor class by -20 for 24 hours\n"
     ) % ("armor", " " * 22)
     assert discord.drain() == []
 

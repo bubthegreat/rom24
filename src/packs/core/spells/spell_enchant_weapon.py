@@ -115,7 +115,8 @@ def spell_enchant_weapon(ctx):
             af_new.location = paf.location
             af_new.modifier = paf.modifier
             af_new.bitvector = paf.bitvector
-            obj.affected.append(af_new)
+            # magic.c: `af_new->next = obj->affected; obj->affected = af_new;`
+            obj.affected.insert(0, af_new)
     if result <= (100 - game_utils.c_div(level, 5)):  # success!  */
         handler_game.act("$p glows blue.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows blue.", ch, obj, None, merc.TO_ROOM)
@@ -150,7 +151,8 @@ def spell_enchant_weapon(ctx):
         paf.location = merc.APPLY_DAMROLL
         paf.modifier = added
         paf.bitvector = 0
-        obj.affected.append(paf)
+        # magic.c: `paf->next = obj->affected; obj->affected = paf;`
+        obj.affected.insert(0, paf)
 
     if hit_found:
         for paf in obj.affected:
@@ -169,4 +171,5 @@ def spell_enchant_weapon(ctx):
         paf.location = merc.APPLY_HITROLL
         paf.modifier = added
         paf.bitvector = 0
-        obj.affected.append(paf)
+        # magic.c: `paf->next = obj->affected; obj->affected = paf;`
+        obj.affected.insert(0, paf)

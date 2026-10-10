@@ -126,7 +126,8 @@ def acid_effect(vo, level, dam, target):
                 paf.location = merc.APPLY_AC
                 paf.modifier = 1
                 paf.bitvector = 0
-                item.affected.append(paf)
+                # effects.c acid_effect 160-161 prepends the new affect.
+                item.affected.insert(0, paf)
 
             if item.in_living and item.equipped_to:
                 item.in_living.armor = [a + 1 for a in item.in_living.armor]

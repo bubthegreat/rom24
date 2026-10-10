@@ -435,7 +435,8 @@ class Items(
             self.enchanted = True
             for paf in instance.item_templates[self.vnum].affected:
                 af_new = handler_game.AFFECT_DATA()
-                self.affected.append(af_new)
+                # Stock handler.c affect_enchant 875-876 prepends each copy.
+                self.affected.insert(0, af_new)
 
                 af_new.where = paf.where
                 af_new.type = max(0, paf.type)
@@ -467,7 +468,9 @@ class Items(
         paf_new.location = paf.location
         paf_new.modifier = paf.modifier
         paf_new.bitvector = paf.bitvector
-        self.affected.append(paf_new)
+        # Stock handler.c affect_to_obj 1126-1127: the new affect goes at
+        # the head of obj->affected (newest first). The port appended.
+        self.affected.insert(0, paf_new)
         # apply any affect vectors to the object's extra_flags
         if paf.bitvector:
             if paf.where == merc.TO_OBJECT:
