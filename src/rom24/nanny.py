@@ -677,6 +677,10 @@ def con_read_motd(self):
 
 def con_playing(self):
     command = self.get_command()
+    # Stock comm.c read_from_buffer (1137-1139) turns a blank line into " ",
+    # and game_loop hands every line to substitute_alias: with a prefix set,
+    # a blank line runs the prefix ("say" -> "say  "). Without one,
+    # interpret drops it.
     if not command.strip():
-        return
+        command = " "
     handler_game.substitute_alias(self, command)

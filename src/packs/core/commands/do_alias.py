@@ -10,8 +10,15 @@ from rom24 import game_utils
 
 def do_alias(ctx):
     ch = ctx.ch
-    argument = ctx.arg
-    if ch.is_npc():
+    # Stock alias.c 111: smash_tilde(argument), arg and substitution alike.
+    argument = game_utils.smash_tilde(ctx.arg)
+    # Stock 113-116: the aliases are rch's, the original while switched;
+    # the messages go to ch.
+    if not ch.desc:
+        rch = ch
+    else:
+        rch = ch.desc.original if ch.desc.original else ch
+    if rch.is_npc():
         return
 
     # Stock only pulls the first word with one_argument(); everything left
@@ -19,12 +26,12 @@ def do_alias(ctx):
     argument, arg = game_utils.read_word(argument)
 
     if not arg:
-        if not ch.alias:
+        if not rch.alias:
             ch.send("You have no aliases defined.\n")
             return
         ch.send("Your current aliases are:\n")
 
-        for alias, sub in ch.alias.items():
+        for alias, sub in rch.alias.items():
             ch.send("    %s:  %s\n" % (alias, sub))
         return
 
@@ -34,10 +41,10 @@ def do_alias(ctx):
         return
 
     if not argument:
-        if arg not in ch.alias:
+        if arg not in rch.alias:
             ch.send("That alias is not defined.\n")
             return
-        ch.send("%s aliases to '%s'.\n" % (arg, ch.alias[arg]))
+        ch.send("%s aliases to '%s'.\n" % (arg, rch.alias[arg]))
         return
 
     # Stock: !str_prefix(argument,"delete") || !str_prefix(argument,"prefix")
@@ -47,14 +54,14 @@ def do_alias(ctx):
         ch.send("That shall not be done!\n")
         return
 
-    if arg in ch.alias:
-        ch.alias[arg] = argument
+    if arg in rch.alias:
+        rch.alias[arg] = argument
         ch.send("%s is now realiased to '%s'.\n" % (arg, argument))
         return
-    if len(ch.alias) >= merc.MAX_ALIAS:
+    if len(rch.alias) >= merc.MAX_ALIAS:
         ch.send("Sorry, you have reached the alias limit.\n")
         return
-    ch.alias[arg] = argument
+    rch.alias[arg] = argument
     ch.send("%s is now aliased to '%s'.\n" % (arg, argument))
     return
 

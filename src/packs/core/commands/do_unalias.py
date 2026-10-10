@@ -25,10 +25,11 @@ def do_unalias(ctx):
         ch.send("Unalias what?\n\r")
         return
 
-    if arg not in ch.alias:
+    # Stock alias.c 229-251: rch's aliases (the original while switched).
+    if arg not in rch.alias:
         ch.send("No alias of that name to remove.\n\r")
         return
-    del ch.alias[arg]
+    del rch.alias[arg]
     ch.send("Alias removed.\n")
     return
 

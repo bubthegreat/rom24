@@ -298,8 +298,11 @@ def substitute_alias(d, argument):
         # only for alias lookup/ownership and the messages above.
         d.character.interpret(argument)
         return
+    # Stock alias.c 72-75: str_prefix(alias, argument) on the line as typed,
+    # then one_argument's first word must equal the alias. So a line that
+    # starts with a quote or a space ("'x' there") is no alias.
     remains, sub = game_utils.read_word(argument)
-    if sub not in ch.alias:
+    if sub not in ch.alias or not low.startswith(sub):
         d.character.interpret(argument)
         return
     buf = "%s %s" % (ch.alias[sub], remains)

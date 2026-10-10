@@ -551,3 +551,117 @@ def test_flag_operator_takes_its_whole_word(booted_world, discord):
         assert discord.drain() == []
     finally:
         _gone(vict, imm)
+
+
+# --- alias.c do_alias (104-205), do_unalias (208-271), substitute_alias -----
+
+
+def test_alias_limit_is_five(booted_world, discord):
+    """merc.h MAX_ALIAS is 5; the port allowed 10."""
+    pc = make_pc(name="Aliasfive", room_vnum=ROOM)
+    try:
+        for i in range(5):
+            assert run(pc, "alias a%d say %d" % (i, i)) == "a%d is now aliased to 'say %d'.\n" % (i, i)
+        assert run(pc, "alias a5 say 5") == "Sorry, you have reached the alias limit.\n"
+        assert list(pc.alias) == ["a0", "a1", "a2", "a3", "a4"]
+        # A redefinition still works at the limit.
+        assert run(pc, "alias a4 say four") == "a4 is now realiased to 'say four'.\n"
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_pfile_keeps_at_most_five_aliases(booted_world):
+    """save.c fread_char 776-781 skips an Alias line past MAX_ALIAS."""
+    from rom24 import handler_pc
+
+    saved = [["a%d" % i, "say %d" % i] for i in range(7)]
+    assert list(handler_pc.Pc._read_aliases(saved)) == ["a0", "a1", "a2", "a3", "a4"]
+
+
+def test_alias_smashes_tildes(booted_world, discord):
+    """alias.c 111: smash_tilde(argument) before anything else."""
+    pc = make_pc(name="Aliastilde", room_vnum=ROOM)
+    try:
+        assert run(pc, "alias x~y say a~b") == "x-y is now aliased to 'say a-b'.\n"
+        assert pc.alias == {"x-y": "say a-b"}
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_alias_and_unalias_work_on_the_switched_immortals_list(booted_world, discord):
+    """alias.c 113-116 and 216-219: rch is desc->original while switched,
+    so a switched immortal reads and changes its own aliases. The port's
+    do_alias returned for the mob, and do_unalias read the mob's list."""
+    room = _room(ROOM)
+    imm = make_pc(name="Aliasimm", room_vnum=ROOM, level=60)
+    mob = spawn_mob(CITYGUARD, room)
+    mob.name = "zzaliasmob"
+    try:
+        assert run(imm, "switch zzaliasmob") == "Ok.\n"
+        start = len(imm.captured)
+        mob.interpret("alias zz say hi")
+        assert imm.alias == {"zz": "say hi"}
+        mob.interpret("alias")
+        mob.interpret("unalias zz")
+        out = "".join(imm.captured[start:])
+        assert out == (
+            "zz is now aliased to 'say hi'.\n"
+            "Your current aliases are:\n"
+            "    zz:  say hi\n"
+            "Alias removed.\n"
+        )
+        assert imm.alias == {}
+        assert discord.drain() == []
+    finally:
+        if mob.desc is not None:
+            mob.interpret("return")
+        _gone(mob, imm)
+
+
+def test_substitute_alias_needs_the_alias_at_the_start_of_the_line(booted_world, discord):
+    """alias.c 72-74: str_prefix(alias, argument) on the raw line first, so
+    a quoted first word ("'x' there") is no alias. The port matched the
+    first word as one_argument reads it, quotes stripped."""
+    from rom24 import handler_game
+
+    pc = make_pc(name="Aliasquote", room_vnum=ROOM)
+    pc.desc.character = pc
+    pc.alias = {"x": "say hi"}
+    try:
+        start = len(pc.captured)
+        handler_game.substitute_alias(pc.desc, "'x' there")
+        out = "".join(pc.captured[start:])
+        assert out == "You say 'x' there'\n"
+        start = len(pc.captured)
+        handler_game.substitute_alias(pc.desc, "X there")
+        assert "".join(pc.captured[start:]) == "You say 'hi there'\n"
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_blank_line_runs_the_prefix(booted_world, discord):
+    """comm.c read_from_buffer makes a blank line " " (1137-1139), and
+    game_loop hands it to substitute_alias, which puts the prefix in
+    front: with prefix "say", a blank line is "say  " ("Say what?"). The
+    port's con_playing dropped a blank line."""
+    from types import SimpleNamespace
+
+    from rom24 import nanny
+
+    pc = make_pc(name="Prefixblank", room_vnum=ROOM)
+    pc.prefix = "say"
+    d = SimpleNamespace(original=None, character=pc, get_command=lambda: "")
+    try:
+        start = len(pc.captured)
+        nanny.con_playing(d)
+        assert "".join(pc.captured[start:]) == "Say what?\n"
+        pc.prefix = ""
+        start = len(pc.captured)
+        nanny.con_playing(d)
+        assert "".join(pc.captured[start:]) == ""
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
