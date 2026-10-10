@@ -417,3 +417,78 @@ def test_the_sex_table_has_stock_names():
     from rom24 import tables
 
     assert dict(tables.sex_table) == {0: "none", 1: "male", 2: "female", 3: "either"}
+
+
+# --- create_object, clone_object, clone_mobile (db.c 1744-2011) --------------
+
+SCHOOL_SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
+
+
+def test_create_object_at_level_minus_one_keeps_the_index_cost(monkeypatch):
+    """db.c create_object 1862-1866: the index's cost when level is -1 or
+    the index is new format; a fuzzed cost only for an old-format index.
+    The port had the test the other way round for -1: it fuzzed the cost
+    of every object made at level -1."""
+    draws = []
+    monkeypatch.setattr(game_utils, "number_fuzzy", lambda n: draws.append(n) or n)
+    template = instance.item_templates[LANTERN]
+    lantern = object_creator.create_item(template, -1)
+    try:
+        assert lantern.cost == template.cost
+        assert draws == []
+    finally:
+        _gone(lantern)
+
+
+def test_create_object_leaves_the_condition_at_zero():
+    """db.c create_object never sets obj->condition, and new_obj (recycle.c
+    *obj = obj_zero) leaves it 0, so ostat shows "Condition: 0" for a new
+    object. The port copied the index's condition (100)."""
+    imm = make_pc(name="Condwatcher", level=merc.MAX_LEVEL, room_vnum=ROOM)
+    sword = spawn_item(SCHOOL_SWORD, imm)
+    sword.name = "condwatchsword"
+    try:
+        assert sword.condition == 0
+        assert "Condition: 0  " in run(imm, "ostat condwatchsword")
+    finally:
+        _gone(sword, imm)
+
+
+def test_clone_object_reverses_the_parents_own_extra_descriptions():
+    """db.c clone_object 2002-2009 walks the parent's own extra
+    descriptions and puts each at the head of the clone's list, so the
+    clone holds them in reverse. The index's own list (the port's copied
+    tail) stays as it is."""
+    parent = object_creator.create_item(instance.item_templates[LANTERN], 0)
+    clone = object_creator.create_item(instance.item_templates[LANTERN], 0)
+    try:
+        from rom24 import world_classes
+
+        parent.extra_descr.insert(0, world_classes.ExtraDescrData(keyword="first", description="1\n"))
+        parent.extra_descr.insert(0, world_classes.ExtraDescrData(keyword="second", description="2\n"))
+        assert [ed.keyword for ed in parent.extra_descr] == ["second", "first", "lantern", "letters"]
+        object_creator.clone_item(parent, clone)
+        assert [ed.keyword for ed in clone.extra_descr] == ["first", "second", "lantern", "letters"]
+        assert clone.extra_descr[0] is not parent.extra_descr[1]
+    finally:
+        _gone(parent, clone)
+
+
+def test_a_cloned_mobs_flags_are_its_own():
+    """db.c clone_mobile 1784-1814 copies each flag word by value. The port
+    assigned the parent's Bit objects, so the clone and the parent shared
+    them: charming the clone charmed the parent too."""
+    room = _room(ROOM)
+    parent = spawn_mob(CITYGUARD, room)
+    clone = object_creator.create_mobile(instance.npc_templates[CITYGUARD])
+    room.put(clone)
+    try:
+        object_creator.clone_mobile(parent, clone)
+        for field in ("act", "comm", "imm_flags", "res_flags", "vuln_flags",
+                      "affected_by", "form", "parts", "off_flags"):
+            assert getattr(clone, field) is not getattr(parent, field), field
+            assert getattr(clone, field).bits == getattr(parent, field).bits, field
+        clone.affected_by.set_bit(merc.AFF_CHARM)
+        assert not parent.is_affected(merc.AFF_CHARM)
+    finally:
+        _gone(parent, clone)

@@ -298,13 +298,15 @@ def clone_mobile(parent, clone):
     clone.gold = parent.gold
     clone.silver = parent.silver
     clone.exp = parent.exp
-    clone.act = parent.act
-    clone.comm = parent.comm
-    clone.imm_flags = parent.imm_flags
-    clone.res_flags = parent.res_flags
-    clone.vuln_flags = parent.vuln_flags
+    # Stock copies each flag word by value; a Bit is an object, so copy it
+    # (an assignment made the clone share the parent's flags).
+    clone.act = copy.copy(parent.act)
+    clone.comm = copy.copy(parent.comm)
+    clone.imm_flags = copy.copy(parent.imm_flags)
+    clone.res_flags = copy.copy(parent.res_flags)
+    clone.vuln_flags = copy.copy(parent.vuln_flags)
     clone.invis_level = parent.invis_level
-    clone.affected_by = parent.affected_by
+    clone.affected_by = copy.copy(parent.affected_by)
     clone.position = parent.position
     clone.practice = getattr(parent, "practice", 0)  # PC-only fields
     clone.train = getattr(parent, "train", 0)
@@ -313,11 +315,11 @@ def clone_mobile(parent, clone):
     clone.hitroll = parent.hitroll
     clone.damroll = parent.damroll
     clone.wimpy = parent.wimpy
-    clone.form = parent.form
-    clone.parts = parent.parts
+    clone.form = copy.copy(parent.form)
+    clone.parts = copy.copy(parent.parts)
     clone.size = parent.size
     clone.material = parent.material
-    clone.off_flags = parent.off_flags
+    clone.off_flags = copy.copy(parent.off_flags)
     clone.dam_type = parent.dam_type
     clone.start_pos = parent.start_pos
     clone.default_pos = parent.default_pos
@@ -360,8 +362,12 @@ def create_item(item_template, level, prev_instance_id: int = None):
 
     if item_template.new_format is False:
         item.level = max(0, level)
+    # Stock create_object never sets obj->condition (new_obj zeroes it).
+    item.condition = 0
 
-    if level == -1 or not item_template.new_format:
+    # Stock db.c 1862-1866: the index's cost (already copied) when level is
+    # -1 or the index is new format; a fuzzed one only for an old index.
+    if level != -1 and not item_template.new_format:
         item.cost = (
             game_utils.number_fuzzy(10)
             * game_utils.number_fuzzy(level)
@@ -484,9 +490,19 @@ def clone_item(parent, clone):
         clone.affect_add(paf)
 
     # extended desc */
+    # Stock db.c 2002-2009 puts a copy of each of the parent's own extra
+    # descriptions at the head of the clone's list (so they end up
+    # reversed); both read the index's list live. The port keeps a copy of
+    # the index's list as the tail of each object's own.
+    template = instance.item_templates.get(parent.vnum)
+    index_eds = template.extra_descr if template is not None else []
+    count = len(index_eds)
+    own, tail = list(parent.extra_descr), []
+    if count and [ed.keyword for ed in own[-count:]] == [ed.keyword for ed in index_eds]:
+        own, tail = own[:-count], own[-count:]
     clone.extra_descr = [
         world_classes.ExtraDescrData(keyword=ed.keyword, description=ed.description)
-        for ed in parent.extra_descr
+        for ed in list(reversed(own)) + tail
     ]
 
 
