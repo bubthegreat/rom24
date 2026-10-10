@@ -14,11 +14,6 @@ from rom24 import state_checks
 from rom24 import instance
 
 
-# Stock tables.c 64-71 sex_table names. The port's sex table names sex 0
-# "either" (its area loader's mapping), so mstat keeps stock's own list.
-STOCK_SEX_NAMES = ("none", "male", "female", "either")
-
-
 def do_mstat(ctx):
     ch = ctx.ch
     argument = ctx.arg
@@ -43,7 +38,7 @@ def do_mstat(ctx):
             "pc" if not victim.is_npc() else ("new" if new_format else "old"),
             victim.race.name,
             0 if not victim.is_npc() else victim.group,
-            STOCK_SEX_NAMES[victim.sex],
+            tables.sex_table[victim.sex],
             0 if not victim.in_room else victim.in_room.vnum,
         )
     )

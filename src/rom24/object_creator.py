@@ -94,12 +94,15 @@ def create_mobile(npc_template):
         # read from prototype */
         # npc.group = npc_template.group
         # npc.act.bits = npc_template.act.bits
-        npc.comm.set_bit(merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL)
+        # Stock db.c 1555 assigns comm. The template's comm is Living's
+        # default (COMM_PROMPT | COMM_COMBINE), which a stock index has not.
+        npc.comm.bits = merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL
         # npc.affected_by.bits = npc_template.affected_by.bits
         # npc.alignment = npc_template.alignment
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
-        # npc.damroll = npc_template.dam_dice[merc.DICE_BONUS]
+        # Stock db.c 1559: the damage dice's bonus is the mob's damroll.
+        npc.damroll = npc_template.dam_dice[merc.DICE_BONUS]
         npc.max_hit = (
             game_utils.dice(
                 npc_template.hit_dice[merc.DICE_NUMBER],
@@ -136,7 +139,8 @@ def create_mobile(npc_template):
         # npc.start_pos = npc_template.start_pos
         # npc.default_pos = npc_template.default_pos
         # npc.sex = npc_template.sex
-        if type(npc_template.sex) != int or npc.sex == 3:  # random sex */
+        # Stock db.c 1588-1590: "either" (3) becomes male or female.
+        if npc.sex == 3:  # random sex */
             npc.sex = game_utils.number_range(1, 2)
         # npc.race = npc_template.race
         # npc.form.bits = npc_template.form.bits

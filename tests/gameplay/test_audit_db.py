@@ -362,3 +362,58 @@ def test_the_json_areas_hold_what_the_stock_loader_holds():
     report = audit_areas.Report()
     audit_areas.compare(stock, report)
     assert {cls: len(rows) for cls, rows in report.classes.items()} == {"help-port-only": 4}
+
+
+# --- create_mobile (db.c 1516-1741) -------------------------------------------
+
+
+def test_a_new_mob_has_its_damage_bonus_as_damroll():
+    """db.c create_mobile 1559: damroll = pMobIndex->damage[DICE_BONUS].
+    The port left every mob's damroll at 0, so no mob added its bonus
+    (the wizard's "1d8+32") to a hit (fight.c one_hit adds GET_DAMROLL)."""
+    wizard = object_creator.create_mobile(instance.npc_templates[WIZARD])
+    guard = object_creator.create_mobile(instance.npc_templates[CITYGUARD])
+    try:
+        assert wizard.damroll == 32
+        assert guard.damroll == 4  # midgaard.are #3068 "2d4+4"
+        assert wizard.damage == [1, 8, 0]
+    finally:
+        _gone(wizard, guard)
+
+
+def test_a_new_mobs_comm_is_exactly_no_channels_no_shout_no_tell():
+    """db.c create_mobile 1555: comm = COMM_NOCHANNELS|COMM_NOSHOUT|
+    COMM_NOTELL, an assignment. The port added them to the template's
+    comm, which held Living's default COMM_PROMPT and COMM_COMBINE."""
+    wizard = object_creator.create_mobile(instance.npc_templates[WIZARD])
+    try:
+        assert wizard.comm.bits == merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL
+    finally:
+        _gone(wizard)
+
+
+def test_a_saved_pet_keeps_damroll_only_when_it_changed():
+    """save.c fwrite_pet 374-375 writes "Dam" only when the pet's damroll
+    is not pIndexData->damage[DICE_BONUS], the value create_mobile gave
+    it."""
+    from rom24 import pet_persist
+
+    owner = make_pc(name="Petdamowner", room_vnum=ROOM)
+    pet = spawn_mob(CITYGUARD, owner.in_room)
+    owner.pet = pet.instance_id
+    try:
+        assert "damroll" not in pet_persist.pet_block(owner)
+        pet.damroll += 1
+        assert pet_persist.pet_block(owner)["damroll"] == 5
+    finally:
+        owner.pet = None
+        _gone(pet, owner)
+
+
+def test_the_sex_table_has_stock_names():
+    """tables.c 64-71: 0 "none", 1 "male", 2 "female", 3 "either"
+    (lookup.c sex_lookup reads a mob's sex word through it). The port's
+    table named 0 "either" and had no "none" or 3."""
+    from rom24 import tables
+
+    assert dict(tables.sex_table) == {0: "none", 1: "male", 2: "female", 3: "either"}

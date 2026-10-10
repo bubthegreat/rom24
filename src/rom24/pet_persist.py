@@ -90,10 +90,9 @@ def pet_block(ch):
     for field in ("alignment", "hitroll"):
         if getattr(pet, field) != getattr(template, field):
             block[field] = getattr(pet, field)
-    # Stock compares damroll to pIndexData->damage[DICE_BONUS], the value its
-    # create_mobile gives a new mob. This port's create_mobile copies the
-    # template's damroll instead, so that is the "unchanged" value here.
-    if pet.damroll != template.damroll:
+    # Stock save.c 374-375 compares damroll to pIndexData->damage[DICE_BONUS],
+    # the value create_mobile (db.c 1559) gives a new mob.
+    if pet.damroll != template.dam_dice[merc.DICE_BONUS]:
         block["damroll"] = pet.damroll
     block["armor"] = list(pet.armor)
     block["perm_stat"] = list(pet.perm_stat)
