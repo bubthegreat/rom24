@@ -150,29 +150,21 @@ def test_pfile_with_stale_ids_at_every_level_of_nesting_drops_only_them(
     # A stale (deleted-file) id inside the bag, alongside the real pouch.
     stale_in_bag = spawn_item(DAGGER, bag)
     stale_in_bag_id = stale_in_bag.instance_id
-    # A missing (never-existed) id inside the pouch, alongside the real sword.
     missing_in_pouch = _stale_id()
-    pouch.inventory.append(missing_in_pouch)
-    # A missing (never-existed) id at the top level, alongside the real bag.
     missing_at_top = _stale_id() + 1
-    pc.inventory.append(missing_at_top)
 
     pc.save(force=True)
-    # The fake ids are only meant to corrupt the SAVED file; the save
-    # already captured them. Take them back out of the live, in-memory
-    # objects before extracting pc, so the extract's own recursive
-    # get_weight()/get_number() (which indexes instance.items directly,
-    # with no stale-id guard -- that is only safe because a *loaded*
-    # container never keeps a stale id past load_inventory) does not
-    # itself KeyError on an id nothing ever registered.
-    pouch.inventory.remove(missing_in_pouch)
-    pc.inventory.remove(missing_at_top)
     _gone(pc)
 
-    stale_in_bag_file = os.path.join(
-        settings.PLAYER_DIR, "s", "Stalenest", "inventory",
-        "%d-item.json" % stale_in_bag_id,
-    )
+    # A save writes only live objects (Task 17: stock fwrite_obj writes
+    # the objects themselves), so corrupt the SAVED files by hand.
+    pfile = os.path.join(settings.PLAYER_DIR, "s", "Stalenest")
+    # A missing (never-existed) id inside the pouch, alongside the real sword.
+    _append_saved_id(os.path.join(pfile, "inventory", "%d-item.json" % pouch_id), missing_in_pouch)
+    # A missing (never-existed) id at the top level, alongside the real bag.
+    _append_saved_id(os.path.join(pfile, "player.json"), missing_at_top)
+
+    stale_in_bag_file = os.path.join(pfile, "inventory", "%d-item.json" % stale_in_bag_id)
     assert os.path.isfile(stale_in_bag_file)
     os.remove(stale_in_bag_file)
 
@@ -192,6 +184,17 @@ def test_pfile_with_stale_ids_at_every_level_of_nesting_drops_only_them(
         assert discord.drain() == []
     finally:
         _gone(loaded)
+
+
+def _append_saved_id(path, missing_id):
+    """Add an id to the end of a saved object's or player's inventory list
+    (stock prepends, so the end of the list is the oldest)."""
+    with open(path) as fp:
+        data = json.load(fp)
+    fields = next(iter(data.values()))
+    fields["inventory"].append(missing_id)
+    with open(path, "w") as fp:
+        json.dump(data, fp)
 
 
 def test_pfile_with_a_deleted_equipped_item_loads_with_carry_totals_at_zero(
