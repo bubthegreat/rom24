@@ -669,3 +669,20 @@ def test_dump_writes_the_mob_and_object_analyses(tmp_path, monkeypatch):
         assert mem[4] == "ObjProt\t%4d" % len(instance.item_templates)
     finally:
         _gone(imm)
+
+
+# --- append_file (db.c 3257-3283) ---------------------------------------------
+
+
+def test_append_file_says_so_when_the_file_will_not_open(tmp_path, monkeypatch):
+    """db.c append_file 3266-3270: when fopen fails, perror and "Could not
+    open the file!" to the character; the command goes on. The port raised
+    the OSError out of the command."""
+    from rom24 import settings
+
+    monkeypatch.setattr(settings, "BUG_FILE", str(tmp_path))  # a directory
+    pc = make_pc(name="Bugreporter", room_vnum=ROOM)
+    try:
+        assert run(pc, "bug the sky is green") == "Could not open the file!\nBug logged.\n"
+    finally:
+        _gone(pc)

@@ -471,7 +471,14 @@ def append_file(ch, fp, pstr):
         return
     vnum = ch.in_room.vnum if ch.in_room else 0
     pstr = "[%5d] %s: %s" % (vnum, ch.name, pstr)
-    with open(fp, "a") as f:
+    try:
+        f = open(fp, "a")
+    except OSError as exc:
+        # Stock 3266-3270: perror(file) and tell the character.
+        logger.error("%s: %s", fp, exc.strerror)
+        ch.send("Could not open the file!\n")
+        return
+    with f:
         f.write(pstr + "\n")
 
 
