@@ -78,6 +78,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Stock load_objects (db2.c 474-475 and 509-510; the old format in db.c 672-673) puts each `A` and `F` affect at the head of `pObjIndex->affected`, so an index's affects run in reverse file order. identify (magic.c 3359) and enchant (2244, 2423) walk that list.
    - The port's item templates keep file order, so identify prints an item's index affects in the opposite order from stock.
    - Size: one line in the JSON area loader (reverse the list), plus a test; owner: the db.c audit (Task 16).
+   - **Fixed by Task 16** (commit 73d9397): the area data now holds each index's affects in stock list order (newest first), with the object's level (the old converter gave every one level 20) and the three 'F' affects it had dropped (1105, 904, 9101). tools/stock_audit/fix_area_data.py wrote them from the stock files; test `test_index_affects_have_the_object_level_in_stock_list_order`.
 
 ## Found by the magic.c Part 2 audit (Task 8)
 
@@ -100,6 +101,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Task 13 (act_wiz.c `do_rstat`) adds it back the same way for the room description and each exit description, so "Extra description keywords" and the next "Door:" line start on their own lines.
    - Fix: keep the newline in the area JSON (or add it in the loader), keep `string` as stock does, and drop the display add-backs. Check every reader of these fields.
    - Size: medium. A loader change plus about 10 display sites, and tests.
+   - **Fixed by Task 16** (commit 73d9397): the area JSON holds each text as fread_string reads it, the final newline and each line's trailing blanks included (help text too). The add-backs are gone from do_look (room, extra and exit descriptions), do_rstat, do_mstat, show_char_to_char_0/1, do_description and do_help, so `string ... desc` text runs on as in stock. do_description's "-" now finds the last line end as stock does when the text has no final one. Test `test_area_text_is_as_fread_string_reads_it`, `test_look_shows_the_room_description_as_stock_does`.
 9. **An Npc keeps no `logon` or `played`** (Task 9, act_info.c `do_score`; the mob code is db.c / recycle.c).
    - Stock `new_char` (recycle.c) sets `logon = current_time` for every character, so `score` in a switched mob shows the hours since the mob was made, and `get_age` grows past 17 after 20 hours.
    - The port's `Npc` has neither field, and `do_score` crashed on it. Task 9 made `do_score` read them with defaults (played 0, logon now), so a switched mob shows 17 years and 0 hours.
@@ -113,6 +115,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port's JSON areas keep file order. So `rstat` and `ostat` list the keywords in the opposite order from stock, and when two descriptions share a keyword, `look` finds the other one first.
    - `string obj <x> ed` now puts the new description at the head, as stock does (Task 13), so the order matters only for the area's own descriptions.
    - Size: reverse the lists in the JSON area loader (rooms and objects), plus a test; check every get_extra_descr caller. Do it with item 3.
+   - **Fixed by Task 16** (commit 73d9397): the area data holds each room's and object index's extra descriptions in stock list order (156 rooms, 10 objects). clone_object now puts the parent's own descriptions at the head of the clone's list one by one, as stock does (commit 25afda3). Test `test_extra_descriptions_are_in_stock_list_order`.
 
 ## Found by the handler.c audit (Task 14)
 
@@ -128,3 +131,11 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Why it was not fixed: the raise is how a broken invariant reaches `boundary.guard` and Discord. Turning it into a quiet log line could hide a real bug in live play. Matching stock is the owner's call.
    - Decide: keep the raises (and list them in the Global Constraints), or log stock's bug line and do what stock does next.
    - Size: about 25 lines in handler_room.py, handler_item.py and living.py, plus 4 tests.
+
+## Found by the db.c audit (Task 16)
+
+19. **The "stroke" social's last line is "# "** (Task 16, db2.c `load_socials`; an owner decision about stock data).
+   - In stock social.are, the stroke social's eighth line is "# " (with a trailing blank). load_socials ends a social on a line that is exactly "#", so stock reads "# " as others_auto: when a character strokes itself, the others in the room see "# ".
+   - The old converter stripped the blank, so the port read "#" and left others_auto empty. Task 16 wrote the stock strings back (commit 73d9397), so the port now shows "# " as stock does. Test `test_social_strings_are_as_fread_string_eol_reads_them`.
+   - Decide: keep stock's "# ", or blank others_auto for stroke (and list it in the Global Constraints).
+   - Size: one field in src/areas/_global/socials.json, plus that test.
