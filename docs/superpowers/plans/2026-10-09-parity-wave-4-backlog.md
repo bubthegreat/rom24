@@ -242,7 +242,8 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port counts wait down in update_handler (update.py:965-972), but `comm.process_input` never checks it. A lagged player's next line runs at once, so skill and spell lag does nothing. Probe: with `ch.wait = 12`, "say lagged" ran at once and wait stayed 12.
    - Fix: in `process_input`, leave the line queued while `d.character.wait > 0`.
    - Size: about 3 lines in comm.py, plus a test through process_input.
-   - **Fixed in the final fix wave** (commit 62a2c06): process_input leaves the line queued while `d.character.wait > 0` (the pager's input too, as in stock), and runs it on the first pass after wait reaches 0. Test `test_a_lagged_players_next_line_waits_for_the_lag` (bash, then kick, through a real TelnetClient).
+   - **Partly fixed in the final fix wave** (commit 62a2c06): process_input leaves the line queued while `d.character.wait > 0` (the pager's input too, as in stock), and runs it once wait reaches 0. Test `test_a_lagged_players_next_line_waits_for_the_lag` (bash, then kick, through a real TelnetClient).
+   - The held line still runs 1 to 2 pulses early. See item 37.
 
 ## From the wave 3 final fix wave
 
@@ -257,3 +258,30 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - New characters now start right, but a pfile saved before 57f8219 still holds the old order, and the load reads it as written (as stock reads "Cnd"). Such a character logs in drunk and starving; both wear off with play. The local pfiles Bub, Smoke165 and Ztestchar are such; the live server's pfiles were not checked.
    - Decide: leave them (it wears off), or repair them once (a pfile whose condition is exactly [48, 48, 48, 0] becomes [0, 48, 48, 48], on load or by a one-off script).
    - Size: 3 lines in the Pc load path plus a test, or a one-off script; or nothing.
+
+## From the wave 3 final re-review (PRIORITY: do these first)
+
+The final re-review found these after the one allowed fix wave. They are small. None of them blocks the local merge.
+
+37. **A lagged command runs 1 to 2 pulses early** (comm.py `process_input`, update.py 965-972; stock comm.c `game_loop_unix` 735-770). PRIORITY.
+   - Stock runs one input pass per pulse. In that pass it counts wait down and then skips the line. So WAIT_STATE(n) holds the next line for n pulses, and the line runs in pulse n+1.
+   - The port counts wait down in `update_handler`, after `process_input` in the same pass. The port also runs `process_input` on every loop pass, about 5 times per pulse (the poll timeout is 0.05 s). So a held line runs at the first pass after the pulse that took wait to 0.
+   - Probe in real loop order: bash in pass 0, kick in pass 24 (stock: 25), say in pass 36 (stock: 38). Each lagged command comes 0.25 to 0.5 s early. A 12-beat skill runs about 8 to 15% faster than in stock.
+   - The same loop shape lets an unlagged player run about 20 lines a second. Stock runs at most 4 (one line per descriptor per pulse). Speedwalking and command spam are 5 times faster than stock.
+   - Fix: run the descriptor input pass once per pulse, and move the descriptor wait and daze countdown from `update_handler` into it, before the hold check, as stock does. Keep `server.poll()` on every pass so sockets stay responsive.
+   - Test: alternate `process_input` and one pulse, as the real loop does. Expect the kick in pass 25. Also test that two queued lines from one player run in two different pulses.
+38. **The lag test passes only by luck** (tests/gameplay/test_audit_interp.py 1327-1330).
+   - Its comment says the bash chance is above 100. It is not: over 300 seeds, bash landed only 79% of the time. It passes because of the per-test nodeid seed.
+   - Under 2 of 4 salted seeds it failed with "You fall flat on your face!".
+   - Fix: force the roll (monkeypatch `number_percent`), or make the chance really go above 100.
+39. **Parallel test runs (`pytest -n`) crash** (conftest.py 256).
+   - `BootWorldChangedWarning` lives in the root conftest. The xdist controller rebuilds the warning with `import conftest`, finds tests/conftest.py instead, and raises AttributeError (INTERNALERROR).
+   - The smoke test raises this warning on every run, so every full `-n` run crashes. CI does not use `-n`.
+   - Reproduce: `uv run pytest --no-cov -n 2 tests/gameplay/test_smoke_all_commands.py tests/gameplay/test_shop.py`.
+   - Fix (checked by the reviewer): define the class in tests/gameplay/helpers.py and import it into the root conftest.
+40. **Three PLR_OMNI checks have no test** (do_list.py 84, handler_ch.py 370, do_exits.py 31).
+   - The code is correct at all three sites. Reverting any of them leaves the suite green.
+   - Fix: a switched mob runs `list` at a shopkeeper, `look` with a resting mob in the room, and `exits` with an exit that leads nowhere.
+41. **The per-test seed hides lucky tests** (conftest.py `_seed_rng`; a note).
+   - `test_audit_update_fuzz.py::test_update_handler_survives_200_pulses_in_a_busy_room` failed under 1 of 4 salts, because `fire_effect` never fired.
+   - Fix: add an environment variable that adds a salt to the seed, and run the suite with a few salts now and then.
