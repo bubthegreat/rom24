@@ -156,10 +156,162 @@ def _hash(text):
     return hashlib.sha512(text.encode()).hexdigest()
 
 
+def test_keys_maps_and_items_too_high_are_not_saved(booted_world):
+    """save.c fwrite_obj 420-423 ("Castrate storage characters"): a key, a
+    map whose value[0] is 0, and any object other than a container more
+    than two levels above the character are not written, nor what they
+    hold. A container is kept whatever its level."""
+    pc = make_pc(name="Aucastrate", level=10)
+    key = spawn_item(3120, pc)
+    blank_map = spawn_item(3162, pc)
+    blank_map.value[0] = 0
+    real_map = spawn_item(3163, pc)
+    too_high = spawn_item(3005, pc)  # level 42 scimitar
+    just_ok = spawn_item(3005, pc)
+    just_ok.level = 12  # ch->level < obj->level - 2 is false at 12
+    high_bag = spawn_item(1396, pc)  # level 50 container: kept
+    bag = spawn_item(3032, pc)
+    key_in_bag = spawn_item(3121, bag)
+    sword_in_bag = spawn_item(3022, bag)
+    held = spawn_item(3005, pc)  # level 42, worn: the slot is not kept
+    pc.slots._equipped["held"] = held.instance_id
+
+    kept = {real_map.instance_id, just_ok.instance_id, high_bag.instance_id, bag.instance_id}
+    lost = {key.instance_id, blank_map.instance_id, too_high.instance_id, held.instance_id}
+    loaded = _reload(pc)
+    try:
+        assert set(loaded.inventory) == kept
+        assert not lost & set(instance.items)
+        assert loaded.slots._equipped["held"] is None
+        new_bag = instance.items[bag.instance_id]
+        assert new_bag.inventory == [sword_in_bag.instance_id]
+        assert key_in_bag.instance_id not in instance.items
+    finally:
+        _gone(loaded)
+
+
+def test_a_save_leaves_no_file_for_an_object_no_longer_carried(booted_world):
+    """save.c 136-155: each save rewrites the one pfile, so an object the
+    character no longer carries is not in it. The port left the old item
+    files in inventory/ for ever (430 of them in one test pfile)."""
+    pc = make_pc(name="Austale", level=10)
+    sword = spawn_item(3022, pc)
+    pc.save()
+    assert os.path.isfile(_item_path("Austale", sword.instance_id))
+    pc.get(sword)
+    _room(3001).put(sword)
+    pc.save()
+    assert not os.path.isfile(_item_path("Austale", sword.instance_id))
+    # Picked up again, unchanged: it must be written again.
+    sword.in_room.get(sword)
+    pc.put(sword)
+    pc.save()
+    assert os.path.isfile(_item_path("Austale", sword.instance_id))
+    _gone(pc)
+
+
 # --- fwrite_char (save.c 164-327) -------------------------------------------
 
 
+def test_negative_coins_are_saved_as_zero(booted_world):
+    """save.c 205-212: Gold and Silv are written as 0 unless positive."""
+    pc = make_pc(name="Aucoins", level=10)
+    pc.gold = -5
+    pc.silver = -7
+    pc.save()
+    data = _read_pfile("Aucoins")
+    assert (data["gold"], data["silver"]) == (0, 0)
+    _gone(pc)
+
+
+def test_a_fighting_position_is_saved_as_standing(booted_world):
+    """save.c 225-226: Pos is POS_STANDING when the character is fighting,
+    whether or not it still has a fighting target."""
+    pc = make_pc(name="Aufightpos", level=10)
+    pc.position = merc.POS_FIGHTING
+    pc.save()
+    assert _read_pfile("Aufightpos")["position"] == merc.POS_STANDING
+    assert pc.position == merc.POS_FIGHTING  # the live character is untouched
+    _gone(pc)
+
+
+def test_the_version_written_is_always_five(booted_world):
+    """save.c 174: `Vers 5`, whatever ch->version was read as."""
+    pc = make_pc(name="Auversion", level=10)
+    pc.version = 3
+    pc.save()
+    assert _read_pfile("Auversion")["version"] == 5
+    assert pc.version == 3
+    _gone(pc)
+
+
+def test_a_character_in_no_room_is_saved_in_the_temple(booted_world):
+    """save.c 197-201: Room is 3001 when ch->in_room is NULL."""
+    pc = make_pc(name="Aunoroom", level=10)
+    pc.in_room.get(pc)
+    pc.save()
+    data = _read_pfile("Aunoroom")
+    assert data["_room_vnum"] == merc.ROOM_VNUM_TEMPLE
+    _gone(pc)
+
+
+def test_an_affect_of_no_skill_is_not_saved(booted_world):
+    """save.c 309-312: an affect whose type is not a skill is skipped."""
+    pc = make_pc(name="Aubadaff", level=10)
+    pc.affected.insert(0, _aff("no such skill"))
+    pc.affected.insert(0, _aff("bless"))
+    pc.save()
+    types = [a["__class__/rom24.handler_game.AFFECT_DATA"]["type"] for a in _read_pfile("Aubadaff")["affected"]]
+    assert types == ["bless"]
+    _gone(pc)
+
+
 # --- fread_char and load_char_obj (save.c 539-693, 727-1126) ----------------
+
+
+def test_aliases_keep_their_order(booted_world):
+    """save.c 281-289 writes the aliases in array order and fread_char
+    774-788 reads them back in that order, at most MAX_ALIAS of them."""
+    pc = make_pc(name="Aualias", level=10)
+    pc.alias = {"zz": "say last", "aa": "say first", "mm": "say middle"}
+    loaded = _reload(pc)
+    try:
+        assert list(loaded.alias.items()) == [
+            ("zz", "say last"),
+            ("aa", "say first"),
+            ("mm", "say middle"),
+        ]
+    finally:
+        _gone(loaded)
+
+
+def test_too_many_aliases_are_cut_at_max_alias(booted_world):
+    """save.c fread_char 776-781: past MAX_ALIAS the line is skipped."""
+    pc = make_pc(name="Aualiasmax", level=10)
+    pc.save()
+    _edit_pfile(
+        "Aualiasmax",
+        alias=[["a%d" % i, "say %d" % i] for i in range(merc.MAX_ALIAS + 2)],
+    )
+    pc.extract(True)
+    loaded = _load("Aualiasmax")
+    try:
+        assert list(loaded.alias) == ["a%d" % i for i in range(merc.MAX_ALIAS)]
+    finally:
+        _gone(loaded)
+
+
+def test_old_dict_aliases_still_load(booted_world):
+    """A pfile written before the alias order was kept holds a dict."""
+    pc = make_pc(name="Aualiasold", level=10)
+    pc.save()
+    _edit_pfile("Aualiasold", alias={"bb": "say b", "aa": "say a"})
+    pc.extract(True)
+    loaded = _load("Aualiasold")
+    try:
+        assert loaded.alias == {"bb": "say b", "aa": "say a"}
+    finally:
+        _gone(loaded)
 
 
 # --- the room (fread_char 1036-1043, nanny CON_READ_MOTD) --------------------

@@ -10,6 +10,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import atomic_file
+from rom24 import equipment
 from rom24 import game_utils
 from rom24 import instance
 from rom24 import handler_game
@@ -145,7 +146,12 @@ class Pc(living.Living):
                 kwargs.pop("was_in_room", None)
                 # A pfile with no marker was written oldest-first.
                 oldest_first = kwargs.pop("list_order", None) != LIST_ORDER
+                # Stock fread_char "LogO" (save.c 997): when the pfile was
+                # saved. It starts at current_time (733) for a pfile with none.
+                lastlogoff = kwargs.pop("logoff", merc.current_time)
+                saved_alias = kwargs.pop("alias", {})
                 [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
+                self.alias = self._read_aliases(saved_alias)
                 if self._fighting:
                     self._fighting = None
                     self.position = merc.POS_STANDING
@@ -290,6 +296,19 @@ class Pc(living.Living):
             Pc.template_count += 1
         self._last_saved = None
         self._md5 = None
+
+    @staticmethod
+    def _read_aliases(saved):
+        """Stock fread_char "Alias" (save.c 774-788): the aliases in the
+        order they were written, at most MAX_ALIAS (a line past that is
+        skipped). A pfile saved before the order was kept holds a dict."""
+        pairs = saved.items() if isinstance(saved, dict) else saved
+        aliases = {}
+        for name, sub in pairs:
+            if len(aliases) >= merc.MAX_ALIAS:
+                break
+            aliases[name] = sub
+        return aliases
 
     def _carry_worn_item(self, item):
         holder = item.environment  # eg. the room it was dropped in
@@ -868,6 +887,34 @@ class Pc(living.Living):
         cmd.do_fun(self, argument.lstrip())
 
     # Serialization
+    def _pfile_objects(self):
+        """The objects at the top of this character's pfile: each carried
+        object stock fwrite_obj writes (save.c 145-147, 420-423), and a worn
+        one a pre-Task-20 pfile left out of the inventory."""
+        top = []
+        worn_only = [i for i in self.equipped.values() if i and i not in self.inventory]
+        for item_id in list(self.inventory) + worn_only:
+            item = instance.items.get(item_id)
+            if item is not None and item not in top and handler_item.pfile_keeps(self, item):
+                top.append(item)
+        return top
+
+    def _pfile_object_ids(self):
+        """The id of every object this character's pfile holds, nested
+        ones too."""
+        ids = set()
+        stack = self._pfile_objects()
+        while stack:
+            item = stack.pop()
+            if item.instance_id in ids:
+                continue
+            ids.add(item.instance_id)
+            for child_id in item.inventory:
+                child = instance.items.get(child_id)
+                if child is not None and handler_item.pfile_keeps(self, child):
+                    stack.append(child)
+        return ids
+
     def to_json(self, outer_encoder=None):
         if outer_encoder is None:
             outer_encoder = json.JSONEncoder.default
@@ -906,6 +953,42 @@ class Pc(living.Living):
         ):
             tmp_dict["_environment"] = self.was_in_room.instance_id
             tmp_dict["_room_vnum"] = self.was_in_room.vnum
+        elif self.in_room is None:
+            # In no room at all, stock writes Room 3001 (save.c 201).
+            tmp_dict["_environment"] = None
+            tmp_dict["_room_vnum"] = merc.ROOM_VNUM_TEMPLE
+
+        # The rest of stock fwrite_char's rules (save.c 164-327):
+        # LogO is the time of this save (173); fread_char's End reads it
+        # back to give back hit, mana and move for the time away.
+        tmp_dict["logoff"] = merc.current_time
+        # Vers is always 5 (174); ch->version itself is not changed.
+        tmp_dict["version"] = 5
+        # Gold and Silv are 0 unless positive (205-212).
+        tmp_dict["gold"] = self.gold if self.gold > 0 else 0
+        tmp_dict["silver"] = self.silver if self.silver > 0 else 0
+        # A fighting character is saved standing (225-226).
+        if self.position == merc.POS_FIGHTING:
+            tmp_dict["position"] = merc.POS_STANDING
+        # The aliases, in order (281-289). A JSON object would come back
+        # sorted (sort_keys), so they are saved as [name, substitution].
+        tmp_dict["alias"] = [[name, sub] for name, sub in self.alias.items()]
+        # A skill only when it is learned (291-298).
+        tmp_dict["learned"] = {sn: v for sn, v in self.learned.items() if v > 0}
+        # An affect only when its type is a skill (309-312).
+        tmp_dict["affected"] = [
+            paf for paf in self.affected if handler_item.saved_affect(paf)
+        ]
+        # The objects fwrite_obj writes (420-423); a worn object that is
+        # not written leaves its slot empty.
+        kept = self._pfile_object_ids()
+        tmp_dict["inventory"] = [item_id for item_id in self.inventory if item_id in kept]
+        tmp_dict["slots"] = equipment.Equipped(
+            {
+                slot: (item_id if item_id in kept else None)
+                for slot, item_id in self.equipped.items()
+            }
+        )
 
         # Stock writes Plyd as ch->played + (current_time - ch->logon) on
         # every save (save.c fwrite_char), without ever mutating ch->played
@@ -1002,21 +1085,27 @@ class Pc(living.Living):
         atomic_file.write_text(filename, js)
         self._md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
 
-        if self.inventory:
-            for item_id in self.inventory[:]:
-                if item_id not in instance.items:
-                    # logger.error('Item %d is in Player %s\'s inventory, but does not exist?', item_id, self.name)
-                    continue
-                item = instance.items[item_id]
-                item.save(in_inventory=True, player_name=self.name, force=True)
-        for item_id in self.equipped.values():
-            # A worn item is carried too, and was saved above.
-            if item_id and item_id not in self.inventory:
-                if item_id not in instance.items:
-                    # logger.error('Item %d is in Player %s\'s inventory, but does not exist?', item_id, self.name)
-                    continue
-                item = instance.items[item_id]
-                item.save(in_inventory=True, player_name=self.name, force=True)
+        # Stock fwrite_obj for each object it writes (save.c 145-147).
+        for item in self._pfile_objects():
+            item.save(
+                in_inventory=True,
+                player_name=self.name,
+                force=True,
+                keep=lambda obj: handler_item.pfile_keeps(self, obj),
+            )
+        # Stock rewrites the one pfile, so it holds only what this save
+        # wrote. Remove the file of every object it did not write (one the
+        # character dropped, sold or gave away since the last save).
+        kept = self._pfile_object_ids()
+        inventory_dir = os.path.join(pathname, "inventory")
+        if os.path.isdir(inventory_dir):
+            for fname in os.listdir(inventory_dir):
+                stem = fname[: -len("-item.json")]
+                if fname.endswith("-item.json") and stem.isdigit() and int(stem) not in kept:
+                    try:
+                        os.remove(os.path.join(inventory_dir, fname))
+                    except FileNotFoundError:
+                        pass
         # Every carried item now lives in inventory/. An equipment/ folder
         # only holds stale copies from the old drop/put/sell of a worn item
         # (it lay in a room); left in place, a copy could load the item into

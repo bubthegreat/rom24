@@ -95,6 +95,32 @@ weapon_attribute_strings = {
 }
 
 
+def saved_affect(paf):
+    """Stock save.c writes an affect only when `0 <= paf->type < MAX_SKILL`
+    (fwrite_char 311, fwrite_pet 389, fwrite_obj 507). The port's affect
+    type is a skill name; an int type is 0 (sn 0, "reserved", which stock
+    writes) or -1 (an index affect, which it skips)."""
+    from rom24 import const
+
+    if isinstance(paf.type, int):
+        return paf.type >= 0
+    return paf.type in const.skill_table
+
+
+def pfile_keeps(ch, item):
+    """Stock save.c fwrite_obj 420-423, "Castrate storage characters": a
+    pfile holds no key, no map whose value[0] is 0, and nothing but a
+    container more than two levels above the character. What such an
+    object holds is not written either."""
+    if ch.level < item.level - 2 and item.item_type != merc.ITEM_CONTAINER:
+        return False
+    if item.item_type == merc.ITEM_KEY:
+        return False
+    if item.item_type == merc.ITEM_MAP and not item.value[0]:
+        return False
+    return True
+
+
 class Items(
     instance.Instancer,
     environment.Environment,
@@ -586,7 +612,12 @@ class Items(
         in_inventory: bool = False,
         player_name: str = None,
         force: bool = False,
+        keep=None,
     ):
+        """Write this object and its contents. With a player_name it is part
+        of a pfile (stock save.c fwrite_obj): it is always written, and
+        `keep` (handler_item.pfile_keeps for the saving character) picks
+        the contents to write."""
         if self._last_saved is None:
             self._last_saved = time.time() - settings.SAVE_LIMITER - 2
         if not force and time.time() < self._last_saved + settings.SAVE_LIMITER:
@@ -632,9 +663,30 @@ class Items(
         os.makedirs(pathname, 0o755, True)
         filename = os.path.join(pathname, "%d-item.json" % number)
         # logger.info('Saving %s', filename)
-        js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
+        if player_name is None:
+            contents = list(self.inventory)
+            js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
+        else:
+            # Stock fwrite_obj: what it holds is written only when
+            # fwrite_obj would write it (420-423), and so is an affect
+            # (505-508). A stale id is not written.
+            contents = [
+                item_id
+                for item_id in self.inventory
+                if item_id in instance.items
+                and (keep is None or keep(instance.items[item_id]))
+            ]
+            data = instance.to_json(self)
+            fields = next(iter(data.values()))
+            fields["inventory"] = list(contents)
+            fields["affected"] = instance.to_json(
+                [paf for paf in self.affected if saved_affect(paf)]
+            )
+            js = json.dumps(data, indent=4, sort_keys=True)
         md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
-        if self._md5 != md5:
+        # A pfile's objects are written on every save, as stock does: a
+        # file pruned while the object was elsewhere must come back.
+        if player_name is not None or self._md5 != md5:
             self._md5 = md5
             # Stock save.c fwrite_obj truncated the file in place; a crash
             # or a full disk mid-write lost the old item. Write through a
@@ -642,18 +694,18 @@ class Items(
             # same way handler_pc's pfile save does.
             atomic_file.write_text(filename, js)
 
-        if self.inventory:
-            for item_id in self.inventory[:]:
-                if item_id not in instance.global_instances:
-                    # logger.error('Item %d is in Item %d\'s inventory, but does not exist?', item_id, self.instance_id)
-                    continue
-                item = instance.global_instances[item_id]
-                item.save(
-                    is_equipped=is_equipped,
-                    in_inventory=in_inventory,
-                    player_name=player_name,
-                    force=force,
-                )
+        for item_id in contents:
+            if item_id not in instance.global_instances:
+                # logger.error('Item %d is in Item %d\'s inventory, but does not exist?', item_id, self.instance_id)
+                continue
+            item = instance.global_instances[item_id]
+            item.save(
+                is_equipped=is_equipped,
+                in_inventory=in_inventory,
+                player_name=player_name,
+                force=force,
+                keep=keep,
+            )
 
     @classmethod
     def load(
