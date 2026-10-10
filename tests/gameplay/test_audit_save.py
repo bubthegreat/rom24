@@ -283,6 +283,18 @@ def test_affects_come_back_in_reverse_order(booted_world):
         _gone(loaded)
 
 
+def test_an_act_of_zero_reads_back_as_nosummon(booted_world):
+    """save.c fwrite_char 214-215 writes Act only when it is not 0, so a
+    load keeps load_char_obj's PLR_NOSUMMON (556)."""
+    pc = make_pc(name="Auactzero", level=10)
+    pc.act.bits = 0
+    loaded = _reload(pc)
+    try:
+        assert loaded.act.bits == merc.PLR_NOSUMMON
+    finally:
+        _gone(loaded)
+
+
 def test_delete_confirmation_does_not_survive_a_quit(booted_world):
     """save.c 560: load_char_obj sets confirm_delete FALSE and fwrite_char
     never writes it. The port saved it, so after `delete` and a quit, the
@@ -737,15 +749,18 @@ def test_saving_a_pet_stands_it_up(booted_world):
 
 
 def test_a_new_character_has_stock_defaults(booted_world):
-    """recycle.c new_char 313-337: trust 0 (get_trust then gives the level)
-    and POS_STANDING. The port gave trust 1, so a mortal past level 1 was
-    trusted at level 1, and position 0 (POS_DEAD)."""
+    """recycle.c new_char 313-337: trust 0 (get_trust then gives the level),
+    dam_type 0 and POS_STANDING. The port gave trust 1, so a mortal past
+    level 1 was trusted at level 1, dam_type 17 and position 0 (POS_DEAD).
+    Only a pfile load sets dam_type 17 (save.c 639)."""
     ch = handler_pc.Pc("Aunewchar")
     try:
         assert ch._trust == 0
         ch.level = 20
         assert ch.trust == 20
         assert ch.position == merc.POS_STANDING
+        assert ch.dam_type == 0
+        assert const.attack_table[ch.dam_type].noun == "hit"
     finally:
         ch.instance_destructor()
 

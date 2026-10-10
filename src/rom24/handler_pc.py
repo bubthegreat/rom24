@@ -73,8 +73,11 @@ class Pc(living.Living):
         self.valid = False
         self.pwd = ""
         # Stock recycle.c new_char (313-337): ch_zero leaves trust 0 (so
-        # get_trust gives the level) and the position is POS_STANDING.
+        # get_trust gives the level) and dam_type 0 (attack_table's "hit",
+        # until a pfile load sets 17, save.c 639), and the position is
+        # POS_STANDING.
         self.trust = 0
+        self.dam_type = 0
         self.position = merc.POS_STANDING
         self.auth = None
         self.failed_attempts = 0
@@ -172,6 +175,10 @@ class Pc(living.Living):
                     self.act = bit.Bit(
                         merc.PLR_NOSUMMON, [tables.act_flags, tables.plr_flags]
                     )
+                # Stock writes Act only when it is not 0 (save.c 214-215), so
+                # an act of 0 reads back as load_char_obj's PLR_NOSUMMON (556).
+                if not self.act.bits:
+                    self.act.set_bit(merc.PLR_NOSUMMON)
                 if self.comm is None:
                     self.comm = bit.Bit(
                         merc.COMM_COMBINE | merc.COMM_PROMPT, tables.comm_flags
