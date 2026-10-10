@@ -503,7 +503,7 @@ def create_money(gold, silver):
         item.weight = game_utils.c_div(silver, 20)
     else:
         item = create_item(instance.item_templates[merc.OBJ_VNUM_COINS], 0)
-        # Stock handler.c create_money 2292: sprintf(buf, short_descr,
+        # Stock handler.c create_money 2290: sprintf(buf, short_descr,
         # silver, gold) on "%d silver coins and %d gold coins".
         item.short_descr = item.short_descr % (silver, gold)
         item.value[0] = silver

@@ -344,7 +344,7 @@ class Items(
     def get(self, instance_object):
         if instance_object.is_item and instance_object.instance_id in self.inventory:
             self.inventory.remove(instance_object.instance_id)
-            # Stock handler.c obj_from_obj 1855-1863: the carrier of the
+            # Stock handler.c obj_from_obj 1853-1861: the carrier of the
             # outermost container loses get_obj_number(obj) and
             # get_obj_weight(obj) * WEIGHT_MULT(that container) / 100.
             carrier, container = self._carrier_and_container()
@@ -435,7 +435,7 @@ class Items(
             self.enchanted = True
             for paf in instance.item_templates[self.vnum].affected:
                 af_new = handler_game.AFFECT_DATA()
-                # Stock handler.c affect_enchant 875-876 prepends each copy.
+                # Stock handler.c affect_enchant 877-878 prepends each copy.
                 self.affected.insert(0, af_new)
 
                 af_new.where = paf.where

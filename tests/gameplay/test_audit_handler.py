@@ -69,13 +69,13 @@ def _af(**fields):
         ({"imm_flags": merc.IMM_SLASH}, merc.IS_IMMUNE),
         ({"imm_flags": merc.IMM_WEAPON}, merc.IS_IMMUNE),
         ({"vuln_flags": merc.VULN_WEAPON}, merc.IS_VULNERABLE),
-        # The weapon default is overridden by the specific bit (316-324).
+        # The weapon default is overridden by the specific bit (308-325).
         ({"imm_flags": merc.IMM_WEAPON, "vuln_flags": merc.VULN_SLASH}, merc.IS_VULNERABLE),
         ({"res_flags": merc.RES_SLASH, "vuln_flags": merc.VULN_SLASH}, merc.IS_RESISTANT),
     ],
 )
 def test_check_immune_follows_stock_chain(discord, booted_world, flags, expected):
-    """handler.c check_immune 314-324: imm, else res, else vuln (and the
+    """handler.c check_immune 308-325: imm, else res, else vuln (and the
     vuln branch alone turns -1 into IS_VULNERABLE); with no bit for the
     damage type, the weapon/magic default. The port's last `else` belonged
     to the outer chain, so a character with no flag at all was
@@ -101,7 +101,7 @@ def test_check_immune_dam_none_is_minus_one(discord, booted_world):
 
 def test_damage_is_not_raised_for_a_victim_with_no_flags(monkeypatch, discord, booted_world):
     """fight.c damage reads check_immune; with no imm/res/vuln flag the
-    damage is not changed (handler.c 321-324 returns the default,
+    damage is not changed (handler.c 322-325 returns the default,
     IS_NORMAL). The port's check_immune said IS_VULNERABLE, so every hit on
     every character did half again as much (dam += dam/2)."""
     pc = make_pc(name="Immdamage", room_vnum=ROOM, level=30)
@@ -128,7 +128,7 @@ def test_damage_is_not_raised_for_a_victim_with_no_flags(monkeypatch, discord, b
     ],
 )
 def test_get_weapon_sn_follows_stock_switch(discord, booted_world, vnum, expected):
-    """handler.c get_weapon_sn 458-478: no wield (or not a weapon) is
+    """handler.c get_weapon_sn 458-479: no wield (or not a weapon) is
     gsn_hand_to_hand; the eight weapon classes give their skill; anything
     else, exotic included, is -1. The port returned value[0] itself, so an
     exotic weapon gave "exotic" and a spear gave "staff", neither a skill."""
@@ -148,7 +148,7 @@ def test_one_hit_with_an_exotic_or_spear_class_weapon(monkeypatch, discord, boot
     """fight.c one_hit 438-445: `if (sn != -1) check_improve(...)`. With the
     port's get_weapon_sn, a PC wielding an exotic weapon called
     check_improve("exotic") and a spear-class one check_improve("staff"):
-    a KeyError on every hit (handler.c 458-478 returns -1 and gsn_spear)."""
+    a KeyError on every hit (handler.c 458-479 returns -1 and gsn_spear)."""
     pc = make_pc(name="Exoticfoe", room_vnum=ROOM, level=20)
     mob = spawn_mob(CITYGUARD, _room(ROOM), level=5)
     weapon = spawn_item(vnum, pc)
@@ -212,7 +212,7 @@ def test_wielding_an_exotic_weapon_reports_three_per_level(discord, booted_world
 
 
 def test_get_skill_dazed_level_shorthand_does_not_crash(discord, booted_world):
-    """handler.c get_skill 355-358 and 438-444: sn -1 is level * 5 / 2, and
+    """handler.c get_skill 356-359 and 443-449: sn -1 is level * 5 / 2, and
     a dazed character's skill is cut by the daze rule. Stock indexes
     skill_table[-1] there (out of bounds); the port raised KeyError. The
     port now treats -1 (and a bad sn) as a skill, not a spell: 2/3."""
@@ -340,13 +340,13 @@ def test_wearing_applies_index_affects_once_and_removing_takes_them_off(discord,
 
 
 def test_reset_char_counts_index_affects_once(discord, booted_world):
-    """handler.c reset_char 509-702: a full reset takes the worn items'
+    """handler.c reset_char 509-699: a full reset takes the worn items'
     index affects off max_hit before saving perm_hit, then puts them back,
     so a worn ring's hp +4 is counted once."""
     pc = make_pc(name="Resetring", room_vnum=ROOM, level=10)
     ring = spawn_item(ICE_RING, pc)
     try:
-        pc.perm_hit = 0  # force the FULL reset branch (515-519)
+        pc.perm_hit = 0  # force the FULL reset branch (519-522)
         base = pc.max_hit
         run(pc, "wear ring")
         pc.reset()
@@ -503,7 +503,7 @@ def test_equip_char_refuses_a_full_slot(discord, booted_world):
 
 
 def test_unequip_char_refuses_an_object_not_worn(discord, booted_world):
-    """handler.c unequip_char 1636-1640: `if (obj->wear_loc == WEAR_NONE)
+    """handler.c unequip_char 1634-1638: `if (obj->wear_loc == WEAR_NONE)
     { bug(...); return; }`. The port took the object's affects off anyway
     and set a None slot in ch.equipped."""
     pc = make_pc(name="Notworn", room_vnum=ROOM, level=10)
@@ -532,7 +532,7 @@ def _word(item):
 
 
 def test_putting_into_a_carried_container_keeps_the_carriers_totals(discord, booted_world):
-    """handler.c obj_to_obj 1788-1812 and obj_from_obj 1816-1866: the
+    """handler.c obj_to_obj 1788-1809 and obj_from_obj 1816-1864: the
     carrier of the container gains get_obj_number(obj) and
     get_obj_weight(obj) * WEIGHT_MULT(container) / 100, and loses them when
     it comes out. The port changed only the container's own counters, so
@@ -557,7 +557,7 @@ def test_putting_into_a_carried_container_keeps_the_carriers_totals(discord, boo
 
 
 def test_a_nested_put_charges_the_outer_containers_multiplier(discord, booted_world):
-    """handler.c obj_to_obj 1802-1810: the walk goes up in_obj and charges
+    """handler.c obj_to_obj 1798-1806: the walk goes up in_obj and charges
     the carrier with the multiplier of the container it carries (the
     backpack, 50), not the inner one (the pouch, 20)."""
     pc = make_pc(name="Nestcarrier", room_vnum=ROOM, level=10)
@@ -593,7 +593,7 @@ def test_putting_into_the_pit_zeroes_the_cost(discord, booted_world):
 
 
 def test_get_obj_number_counts_containers_and_gems_as_none(discord, booted_world):
-    """handler.c get_obj_number 2308-2323: a container, money, a gem or
+    """handler.c get_obj_number 2308-2322: a container, money, a gem or
     jewelry counts 0, anything else 1, plus each content's own
     get_obj_number. The port counted every content as 1."""
     room = _room(ROOM)
@@ -666,7 +666,7 @@ def test_count_obj_list_matches_the_index_not_the_name(discord, booted_world):
     ],
 )
 def test_create_money(discord, booted_world, gold, silver, vnum, short, values, weight):
-    """handler.c create_money 2246-2303. The coins line is
+    """handler.c create_money 2246-2300. The coins line is
     sprintf(short_descr, silver, gold) on "%d silver coins and %d gold
     coins"; the port passed (gold, silver). Zero or negative money is a bug
     and becomes at least 1 of each (2251-2256)."""
@@ -686,7 +686,7 @@ def test_create_money(discord, booted_world, gold, silver, vnum, short, values, 
 
 
 def test_a_light_on_the_floor_does_not_light_the_room(discord, booted_world):
-    """handler.c obj_to_room 1773-1781 and obj_from_room 1724-1765 never
+    """handler.c obj_to_room 1773-1781 and obj_from_room 1724-1766 never
     touch room->light; only a worn light does (equip_char, unequip_char,
     char_to_room, char_from_room). The port lit the room for a lit light
     lying on the floor."""
@@ -714,7 +714,7 @@ def test_a_light_on_the_floor_does_not_light_the_room(discord, booted_world):
 
 
 def test_get_char_world_walks_char_list_newest_first(discord, booted_world):
-    """handler.c get_char_world 2054-2062 walks char_list, which is newest
+    """handler.c get_char_world 2052-2059 walks char_list, which is newest
     first (create_mobile and the nanny prepend). The port walked sorted
     ids, oldest first, so "x" found the oldest match and "2.x" the next."""
     pc = make_pc(name="Worldseeker", room_vnum=ROOM, level=10)
@@ -747,7 +747,7 @@ def test_get_obj_world_walks_object_list_newest_first(discord, booted_world):
 
 
 def test_extract_char_clears_every_characters_reply(discord, booted_world):
-    """handler.c extract_char 1975-1979 clears `reply` on every character
+    """handler.c extract_char 1971-1975 clears `reply` on every character
     in char_list. The port cleared it only on players, so a mob kept a
     stale reply to an extracted player."""
     pc = make_pc(name="Replygone", room_vnum=ROOM, level=10)
@@ -831,7 +831,7 @@ def test_mstat_act_line_has_one_space(discord, booted_world):
 
 
 def test_affect_loc_name_unknown_location(caplog, discord, booted_world):
-    """handler.c affect_loc_name 2576-2577: an unknown location is a bug
+    """handler.c affect_loc_name 2572-2573: an unknown location is a bug
     naming the location, and "(unknown)". The port logged None."""
     with caplog.at_level("ERROR"):
         assert merc.affect_loc_name(9999) == "(unknown)"
@@ -843,7 +843,7 @@ def test_affect_loc_name_unknown_location(caplog, discord, booted_world):
 
 
 def test_affect_to_char_puts_the_newest_first(discord, booted_world):
-    """handler.c affect_to_char 1100-1113: `paf_new->next = ch->affected;
+    """handler.c affect_to_char 1100-1114: `paf_new->next = ch->affected;
     ch->affected = paf_new;`. The port appended."""
     pc = make_pc(name="Affectorder", room_vnum=ROOM, level=10)
     try:
@@ -859,7 +859,7 @@ def test_affect_to_char_puts_the_newest_first(discord, booted_world):
 
 
 def test_affect_to_obj_puts_the_newest_first(discord, booted_world):
-    """handler.c affect_to_obj 1117-1145 prepends too."""
+    """handler.c affect_to_obj 1117-1144 prepends too."""
     room = _room(ROOM)
     sword = spawn_item(SWORD, room)
     try:
@@ -873,7 +873,7 @@ def test_affect_to_obj_puts_the_newest_first(discord, booted_world):
 
 
 def test_affect_enchant_copies_the_index_affects_ahead_of_the_objects_own(discord, booted_world):
-    """handler.c affect_enchant 864-890: each index affect is prepended in
+    """handler.c affect_enchant 864-889: each index affect is prepended in
     index order (so they end up reversed, ahead of the object's own), with
     type UMAX(0, type)."""
     room = _room(ROOM)
@@ -1049,7 +1049,7 @@ def test_is_old_mob(monkeypatch, discord, booted_world):
 
 
 def test_material_lookup_is_zero(discord, booted_world):
-    """handler.c material_lookup 109-113 returns 0 for any name."""
+    """handler.c material_lookup 110-113 returns 0 for any name."""
     from rom24 import state_checks
 
     assert state_checks.material_lookup("iron") == 0
@@ -1062,7 +1062,7 @@ def test_material_lookup_is_zero(discord, booted_world):
 
 
 def test_count_users_counts_people_on_the_object(discord, booted_world):
-    """handler.c count_users 94-106: 0 outside a room; else the people in
+    """handler.c count_users 94-107: 0 outside a room; else the people in
     the room whose `on` is the object."""
     room = _room(ROOM)
     a = make_pc(name="Sittera", room_vnum=ROOM)
@@ -1117,7 +1117,7 @@ def test_get_curr_stat_bounds(discord, booted_world):
 
 
 def test_can_carry_limits(discord, booted_world):
-    """handler.c can_carry_n 774-784 and can_carry_w 790-800: an immortal
+    """handler.c can_carry_n 774-783 and can_carry_w 790-799: an immortal
     PC carries 1000 objects and 10000000 weight, a pet nothing, anyone else
     MAX_WEAR + 2 * dex + level and str_app carry * 10 + level * 25."""
     pc = make_pc(name="Carrier", room_vnum=ROOM, level=10)
@@ -1148,7 +1148,7 @@ def test_can_carry_limits(discord, booted_world):
     ],
 )
 def test_is_name_edges(discord, booted_world, string, namelist, expected):
-    """handler.c is_name 807-843."""
+    """handler.c is_name 807-844."""
     assert game_utils.is_name(string, namelist) is expected
 
 
@@ -1162,10 +1162,10 @@ def test_is_exact_name_edges(discord, booted_world, string, namelist, expected):
 
 
 def test_affect_join_strip_find_and_check(discord, booted_world):
-    """handler.c affect_join 1298-1320 (level averaged, duration and
-    modifier summed, the old one removed), affect_strip 1260-1274,
-    affect_find 1002-1012, is_affected 1280-1291, and affect_check
-    1016-1094 (removing one source of a bit keeps it while another
+    """handler.c affect_join 1298-1318 (level averaged, duration and
+    modifier summed, the old one removed), affect_strip 1260-1273,
+    affect_find 1002-1013, is_affected 1280-1291, and affect_check
+    1016-1095 (removing one source of a bit keeps it while another
     source remains)."""
     from rom24 import state_checks
 
@@ -1193,7 +1193,7 @@ def test_affect_join_strip_find_and_check(discord, booted_world):
 
 
 def test_affect_remove_obj_on_a_worn_object(discord, booted_world):
-    """handler.c affect_remove_obj 1196-1256: a worn object's affect comes
+    """handler.c affect_remove_obj 1196-1253: a worn object's affect comes
     off the wearer too, and its object flag is cleared."""
     pc = make_pc(name="Objaffect", room_vnum=ROOM, level=10)
     ring = spawn_item(ICE_RING, pc)
@@ -1218,7 +1218,7 @@ def test_affect_remove_obj_on_a_worn_object(discord, booted_world):
      ("held", 1), ("light", 0), ("left_finger", 0), ("main_hand", 0), ("float", 0)],
 )
 def test_apply_ac_per_wear_location(discord, booted_world, slot, factor):
-    """handler.c apply_ac 1523-1549: body 3x; head, legs, about 2x; the
+    """handler.c apply_ac 1523-1547: body 3x; head, legs, about 2x; the
     other armor slots 1x; anything else 0; and 0 for a non-armor object."""
     pc = make_pc(name="Acapplier", room_vnum=ROOM, level=10)
     vest = spawn_item(merc.OBJ_VNUM_SCHOOL_VEST, pc)
@@ -1235,7 +1235,7 @@ def test_apply_ac_per_wear_location(discord, booted_world, slot, factor):
 
 
 def test_extract_obj_takes_the_contents_too(discord, booted_world):
-    """handler.c extract_obj 1871-1919: out of its holder, then every
+    """handler.c extract_obj 1871-1916: out of its holder, then every
     content extracted, then gone."""
     pc = make_pc(name="Extractor", room_vnum=ROOM, level=10)
     bag = spawn_item(BACKPACK, pc)
@@ -1253,7 +1253,7 @@ def test_extract_obj_takes_the_contents_too(discord, booted_world):
 
 
 def test_get_char_room_self_number_and_visibility(discord, booted_world):
-    """handler.c get_char_room 2012-2034: "self" is ch; only visible name
+    """handler.c get_char_room 2012-2032: "self" is ch; only visible name
     matches are counted; "0.x" finds nothing."""
     pc = make_pc(name="Roomlooker", room_vnum=ROOM, level=10)
     seen = spawn_mob(CITYGUARD, _room(ROOM))
@@ -1270,8 +1270,8 @@ def test_get_char_room_self_number_and_visibility(discord, booted_world):
 
 
 def test_get_obj_carry_wear_and_here(discord, booted_world):
-    """handler.c get_obj_carry 2113-2137 (not worn), get_obj_wear
-    2141-2165 (worn), get_obj_here 2169-2187 (room, then carried, then
+    """handler.c get_obj_carry 2113-2134 (not worn), get_obj_wear
+    2141-2162 (worn), get_obj_here 2169-2184 (room, then carried, then
     worn)."""
     pc = make_pc(name="Objfinder", room_vnum=ROOM, level=10)
     worn = spawn_item(ICE_RING, pc)
@@ -1289,7 +1289,7 @@ def test_get_obj_carry_wear_and_here(discord, booted_world):
 
 
 def test_deduct_cost(discord, booted_world):
-    """handler.c deduct_cost 2219-2243: silver first; the rest in gold,
+    """handler.c deduct_cost 2217-2242: silver first; the rest in gold,
     rounded up, with change in silver."""
     pc = make_pc(name="Payer", room_vnum=ROOM, level=10)
     try:
@@ -1314,7 +1314,7 @@ def test_deduct_cost(discord, booted_world):
     ],
 )
 def test_room_is_dark(monkeypatch, discord, booted_world, light, flags, sector, sun, dark):
-    """handler.c room_is_dark 2354-2370."""
+    """handler.c room_is_dark 2354-2371."""
     room = _room(FAR_ROOM)
     monkeypatch.setattr(room, "available_light", light)
     monkeypatch.setattr(room, "room_flags", flags)
@@ -1324,7 +1324,7 @@ def test_room_is_dark(monkeypatch, discord, booted_world, light, flags, sector, 
 
 
 def test_room_is_private_and_owner(monkeypatch, discord, booted_world):
-    """handler.c is_room_owner 2374-2380 and room_is_private 2385-2407."""
+    """handler.c is_room_owner 2374-2380 and room_is_private 2385-2408."""
     room = _room(FAR_ROOM)
     pc = make_pc(name="Privateer", room_vnum=FAR_ROOM)
     try:
@@ -1347,7 +1347,7 @@ def test_room_is_private_and_owner(monkeypatch, discord, booted_world):
 
 
 def test_can_see_rules(monkeypatch, discord, booted_world):
-    """handler.c can_see 2440-2491: self; invis_level and incog_level
+    """handler.c can_see 2440-2488: self; invis_level and incog_level
     against trust; holylight; blind; a dark room without infrared;
     invisible without detect; hidden without detect_hidden."""
     pc = make_pc(name="Seer", room_vnum=ROOM, level=10)
@@ -1383,7 +1383,7 @@ def test_can_see_rules(monkeypatch, discord, booted_world):
 
 
 def test_can_see_obj_rules(monkeypatch, discord, booted_world):
-    """handler.c can_see_obj 2495-2522: holylight sees all; vis_death never;
+    """handler.c can_see_obj 2495-2520: holylight sees all; vis_death never;
     blind sees only a potion; a lit light is seen; invis needs
     detect_invis; glow is seen in the dark; a dark room needs
     dark_vision."""
@@ -1424,7 +1424,7 @@ def test_can_see_obj_rules(monkeypatch, discord, booted_world):
 
 
 def test_can_drop_obj(discord, booted_world):
-    """handler.c can_drop_obj 2527-2537: no NODROP, or an immortal PC."""
+    """handler.c can_drop_obj 2527-2536: no NODROP, or an immortal PC."""
     pc = make_pc(name="Dropper", room_vnum=ROOM, level=10)
     sword = spawn_item(SWORD, pc)
     try:
@@ -1438,7 +1438,7 @@ def test_can_drop_obj(discord, booted_world):
 
 
 def test_char_to_room_spreads_plague_only_above_level_one(monkeypatch, discord, booted_world):
-    """handler.c char_to_room 1408-1448: a plague carrier with no plague
+    """handler.c char_to_room 1411-1451: a plague carrier with no plague
     affect loses AFF_PLAGUE; level 1 spreads nothing; otherwise each
     bystander may catch it at level - 1 (saves_spell, not immortal, not
     already plagued, number_bits(6) == 0)."""

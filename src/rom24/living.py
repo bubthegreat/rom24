@@ -217,7 +217,7 @@ class Fight:
             return defence
         bit = bit[dam_type]
 
-        # Stock handler.c check_immune 314-324: the IS_VULNERABLE `else`
+        # Stock handler.c check_immune 308-325: the IS_VULNERABLE `else`
         # belongs to the vuln branch. It sat on the outer chain, so a
         # character with no flag for the type was IS_VULNERABLE to it.
         if self.imm_flags.is_set(bit):
@@ -754,7 +754,7 @@ class Living(
             self.do_return("")
             self.desc = None
 
-        # Stock handler.c extract_char 1975-1979: every character in
+        # Stock handler.c extract_char 1971-1975: every character in
         # char_list, mobs too (the port cleared players only).
         for wch in list(instance.characters.values()):
             if wch.reply == self:
@@ -986,7 +986,7 @@ class Living(
             else:
                 skill = 0
         if self.daze > 0:
-            # Stock handler.c get_skill 438-444 reads skill_table[sn] here
+            # Stock handler.c get_skill 443-449 reads skill_table[sn] here
             # even for sn -1 or a bad sn (out of bounds). The port treats
             # those as a skill, not a spell, instead of raising KeyError.
             entry = const.skill_table.get(sn) if isinstance(sn, str) else None
@@ -1001,7 +1001,7 @@ class Living(
 
     # for returning weapon information */
     def get_weapon_sn(self):
-        """Stock handler.c get_weapon_sn 458-478: no wield (or not a
+        """Stock handler.c get_weapon_sn 458-479: no wield (or not a
         weapon) is gsn_hand_to_hand; one of the eight weapon classes gives
         its gsn; anything else, exotic included, is -1. The port keeps
         value[0] as the weapon_table name ("staff" is WEAPON_SPEAR), and
@@ -1390,7 +1390,7 @@ class Living(
     def raw_unequip(self, item):
         if not item or not item.is_item:
             return None
-        # Stock handler.c unequip_char 1636-1640: an object not worn is a
+        # Stock handler.c unequip_char 1634-1638: an object not worn is a
         # bug, and nothing changes.
         if not item.equipped_to:
             logger.error("BUG: Unequip_char: already unequipped.")
