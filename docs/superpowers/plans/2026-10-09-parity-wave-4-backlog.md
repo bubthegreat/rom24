@@ -30,6 +30,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - It is opt-in and immortal-only, so with it off every output is stock. Task 9 kept it, and moved the holylight room tag back to stock's " [Room %d]" (the omni tag is printed after it).
    - Decide: keep it as a port tool (and list it in the Global Constraints), or remove it.
    - Size: a few lines in each of 6 files, plus do_omni.py.
+   - Task 14 (handler.c `act_bit_name`) found one more reader: `merc.act_bit_name` adds " omni" for `PLR_OMNI`, so `mstat` on an immortal with omni on shows it in the "Act:" line. Stock has no such flag. Decide it with the rest of omni.
 10. **"remove all" takes off everything** (Task 10, act_obj.c `do_remove`; numbered by arrival).
    - Stock `do_remove` (act_obj.c 1713-1734) has no all form. "remove all" looks for a worn object named "all" (`get_obj_wear`), and without one it prints "You do not have that item.".
    - The port's do_remove.py removes every worn object for "remove all" (each through `unequip`, so a NOREMOVE object still says "You can't remove $p."). It came from the original 2014 port (commit 5e08e84, "Added do_remove all"). It is not one of the Global Constraints, so it is a divergence, but it was a deliberate addition.
@@ -71,6 +72,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Where it shows: the order of "Affects ..." lines in identify (and `affects`, `ostat`, `mstat`), and the order check_dispel meets two affects of one spell.
    - Why not fixed in Task 7: changing only the spells would leave each list in mixed order. The fix belongs in handler.c affect_to_char / affect_to_obj (Task 14), and it must keep saved pfile affect order loading the same way.
    - Size: about 20 lines in handler code, plus tests; check the pfile round trip.
+   - **Fixed by Task 14** (commit f69d033): `Affects.affect_add`, `Items.affect_add`, `Items.affect_enchant`, the two enchant spells and acid etching (effects.c 160-161) now prepend. A pfile keeps its saved order (test `test_a_pfile_keeps_newest_first_affect_lists`). Still open for the save.c audit (Task 17): stock `fread_char` (save.c 825-826, 850-851) and `fread_obj` (1427-1428, 1451-1452) prepend each `AffD` and `Affc` as they read it, so a stock reload reverses each list. A pfile written before f69d033 holds its lists oldest first, which is the order stock has after a reload.
 3. **Index affects load in file order; stock loads them in reverse** (Task 7, seen in identify; the loader is db2.c / db.c).
    - Stock load_objects (db2.c 474-475 and 509-510; the old format in db.c 672-673) puts each `A` and `F` affect at the head of `pObjIndex->affected`, so an index's affects run in reverse file order. identify (magic.c 3359) and enchant (2244, 2423) walk that list.
    - The port's item templates keep file order, so identify prints an item's index affects in the opposite order from stock.
@@ -85,6 +87,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Fix: make `IS_WEAPON_STAT` read `item.flags` (map the bit to its flag name), or keep `value[4]` in step inside `Items.affect_add` / `affect_remove`. Check that pfile save and load keep one answer.
    - Size: about 15 lines plus a test (envenom twice; a flaming affect blocks envenom).
    - Task 10 moved do_envenom to `item.flags.poison` (commit 53b55f6; test `test_envenom_refuses_a_weapon_poisoned_by_an_affect`). No caller of `state_checks.IS_WEAPON_STAT` is left, so nothing reads the stale bits today. Keeping one copy of the flags is still open.
+   - Task 14 (commit 6bc985e): `Items.affect_add` and `affect_remove` now also set and clear the bits in `value[4]` (handler.c 1137-1140, 1218-1221), so the two copies agree after any affect (test `test_a_weapon_affect_sets_and_clears_value_4`). What is left: code that writes `item.flags.<weapon flag>` directly (not through an affect) still skips `value[4]`. Every reader uses `item.flags` (fight.py, `handler_item.stock_value`, ostat, identify), so nothing shows it. Size to finish: make `value[4]` a property computed from `item.flags`, about 20 lines plus a pfile check.
 
 ## Found by the act_info.c audit (Task 9)
 
@@ -109,3 +112,11 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port's JSON areas keep file order. So `rstat` and `ostat` list the keywords in the opposite order from stock, and when two descriptions share a keyword, `look` finds the other one first.
    - `string obj <x> ed` now puts the new description at the head, as stock does (Task 13), so the order matters only for the area's own descriptions.
    - Size: reverse the lists in the JSON area loader (rooms and objects), plus a test; check every get_extra_descr caller. Do it with item 3.
+
+## Found by the handler.c audit (Task 14)
+
+17. **Old enchanted objects can keep doubled index bonuses** (Task 14, handler.c `affect_enchant` and the enchant spells; an owner decision about saved data).
+   - Before Task 14, every new object held a copy of its index's affects (type -1), and spell_enchant_armor / spell_enchant_weapon then copied the index's affects into the object again (type 0) before raising one of them. An object enchanted that way kept two copies of each index bonus, and wearing it gave both.
+   - Task 14 (commit fc22ccf) stopped the copy at creation (stock db.c create_object) and drops the type -1 copies from an unenchanted saved object when it loads. It cannot tell which copies of an ENCHANTED saved object are doubles, because stock's own acid etching also leaves a type -1 affect on an enchanted object. So an object enchanted before fc22ccf keeps what it had (no worse than before).
+   - Decide: leave those objects, or repair them once (for each saved enchanted object, drop the type -1 entries that equal an index affect when a type 0 or enchant-typed entry for the same location is also present), or ask players to replace them.
+   - Size: a one-off script over the pfiles and world saves, about 40 lines, plus a test; or nothing.
