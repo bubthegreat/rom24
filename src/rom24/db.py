@@ -124,7 +124,7 @@ def fix_exits():
             pexit_rev = instance.room_templates[to_vnum].exit[merc.rev_dir[door]]
             if pexit_rev is None or leads_to(pexit_rev) == vnum:
                 continue
-            if 1200 <= vnum <= 1299:
+            if 1200 <= int(vnum) <= 1299:
                 continue
             logger.warning(
                 "Fix_exits: %d:%d -> %d:%d -> %d.",
