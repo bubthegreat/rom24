@@ -1285,3 +1285,71 @@ def test_a_name_the_old_rules_also_refused_is_still_refused(logins, discord):
     assert _type_line(d, "Smoke9") == "Illegal name, try another.\nName: "
     assert d.is_connected(nanny.con_get_name)
     assert discord.drain() == []
+
+
+# --- comm.c game_loop_unix 750-754: a lagged character's input waits -------
+
+
+def _one_pulse(monkeypatch):
+    """Run update_handler for exactly one pulse that fires nothing but the
+    descriptor countdown (comm.c game_loop's --wait and --daze). Same
+    pattern as test_wave3_small.py's one-pulse test."""
+    from rom24 import hotfix, update
+
+    monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)
+    monkeypatch.setattr(update, "previous_pulse", 10_000 - merc.MILLISECONDS_PER_PULSE)
+    for counter in ("pulse_area", "pulse_npc", "pulse_violence", "pulse_point", "pulse_music"):
+        monkeypatch.setattr(update, counter, 999)
+    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
+    monkeypatch.setattr(update, "aggr_update", lambda: None)
+    update.update_handler()
+
+
+def test_a_lagged_players_next_line_waits_for_the_lag(
+    booted_world, discord, descriptors, monkeypatch
+):
+    """comm.c game_loop_unix 750-754: `if (d->character != NULL &&
+    d->character->wait > 0) { --d->character->wait; continue; }` comes
+    before read_from_buffer. So while a character is lagged, the line it
+    typed stays in the input buffer, unread. It runs on the first pass
+    after wait reaches 0. The port ran the line at once, so a skill's or
+    a spell's lag did nothing (wave-4 backlog item 32)."""
+    room = _room(ROOM)
+    pc = make_pc(name="Lagger", room_vnum=ROOM, level=10)
+    pc.learned["bash"] = 100
+    pc.learned["kick"] = 100
+    mob = spawn_mob(CITYGUARD, room, level=1)
+    mob.hit = mob.max_hit = 10_000
+    d = descriptors(pc, 1)
+    _plain_prompt(pc)
+    try:
+        _pass({d: "bash guard"})
+        out = _wire(d)
+        assert "You slam into" in out  # level 10 vs level 1: chance > 100
+        lag = pc.wait
+        assert lag == 24  # skill_table bash beats
+        assert pc.fighting is mob
+
+        _pass({d: "kick"})
+        assert d.command_list == ["kick"]  # held, not dropped
+        assert _wire(d) == ""
+        assert pc.wait == lag
+
+        for left in range(lag - 1, 0, -1):
+            _one_pulse(monkeypatch)
+            _pass()
+            assert pc.wait == left
+            assert d.command_list == ["kick"]
+            assert _wire(d) == ""
+
+        _one_pulse(monkeypatch)
+        assert pc.wait == 0
+        _pass()
+        assert d.command_list == []
+        out = _wire(d)
+        assert "kick" in out.lower()
+        assert pc.wait == 12  # the kick's own lag: it ran on this pass
+        assert discord.drain() == []
+    finally:
+        pc.fighting = None
+        _gone(mob, pc)

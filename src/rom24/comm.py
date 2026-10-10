@@ -48,6 +48,15 @@ def process_input():
             # prompt) has no timer field to reset.
             if d.character is not None and hasattr(d.character, "timer"):
                 d.character.timer = 0
+            # Stock comm.c game_loop_unix 750-754: `if (d->character !=
+            # NULL && d->character->wait > 0) { --d->character->wait;
+            # continue; }`, before read_from_buffer. A lagged character's
+            # line stays queued, unread, and runs on the first pass after
+            # wait reaches 0. That holds the pager's input too. The port
+            # counts wait down in update_handler (one per pulse), so only
+            # the skip is here. A nanny.CharDummy has no wait.
+            if getattr(d.character, "wait", 0) > 0:
+                continue
             _process_descriptor(d)
 
 
