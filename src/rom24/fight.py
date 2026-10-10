@@ -741,7 +741,11 @@ def damage(ch, victim, dam, dt, dam_type, show):
             else:
                 victim.act.rem_bit(PLR_THIEF)
                 # RT new auto commands */
-        corpse = ch.get_item_list("corpse", ch.in_room.items)
+        # Stock fight.c 908-909: `!IS_NPC(ch) && (corpse = get_obj_list(ch,
+        # "corpse", ch->in_room->contents))`, the NPC test first. A mob that
+        # killed itself (char_update's poison, plague or bleeding: ch ==
+        # victim) has left the world, so it has no room to look in.
+        corpse = None if ch.is_npc() else ch.get_item_list("corpse", ch.in_room.items)
 
         if (
             not ch.is_npc()
