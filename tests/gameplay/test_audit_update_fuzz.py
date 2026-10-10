@@ -7,7 +7,15 @@ fights already going, wounds, poison, plague, a light burning down, an
 idler about to drop into the void, a link-dead idler about to be quit, and
 objects that decay, spill and wear off. Every subsystem runs inside its
 boundary.guard, so a crash anywhere reaches discord. The test asserts
-discord stays empty, and that every spec_fun ran.
+discord stays empty, and that each of these ran at least once: every
+spec_fun, aggr_update's attack (its multi_hit, update.c 1067), and every
+effects.c function (acid, cold, fire, poison and shock, from the breaths).
+
+Every mob is a cityguard body with no spec_fun of its own, no assist
+flags and no mob group (`_plain`), so it joins a fight only through its
+own code: the aggressive mobs only through aggr_update, the spec mobs only
+through their spec_fun. Each breather starts in a fight with its own
+sparring partner, who carries one object of each kind effects.c handles.
 
 The pulse counters are pinned so mobile_update, violence_update and the
 music fire on the first pulse, the area update once (pulse 50), and the
@@ -30,7 +38,7 @@ import random
 import pytest
 
 from helpers import _room, make_pc, spawn_item, spawn_mob, tick_only
-from rom24 import fight, handler_game, hotfix, instance, merc, nanny, special, update
+from rom24 import effects, fight, handler_game, hotfix, instance, merc, nanny, special, update
 
 ROOM = 1  # The Void (Limbo area): no exits, city sector, not safe
 BASE_MOB = 3068  # the cityguard, used as a plain body for each spec_fun
@@ -46,6 +54,12 @@ FOUNTAIN = 3135
 TRASH = 614
 WHISTLE = merc.OBJ_VNUM_WHISTLE
 PULSES = 200
+# What a sparring partner carries for the breaths to burn, freeze, etch,
+# shock and poison (effects.c's item cases): pill, clothing, armor,
+# jewelry, potion, wand, scroll, staff, food, a drink and a chest.
+GEAR = (100, 101, 102, 104, 105, 106, 312, 1372, BREAD, 3138, 667)
+EFFECTS = ("acid_effect", "cold_effect", "fire_effect", "poison_effect", "shock_effect")
+AGGR_ATTACK = "aggr_update multi_hit"
 
 # Levels keep each caster's list away from teleport (spec_cast_mage needs
 # 8, spec_cast_undead 21), so no one leaves the room for a random one.
@@ -58,13 +72,15 @@ SPEC_LEVELS = {
     "spec_poison": 20,
 }
 # Fights that are already going when the tick starts: (spec, opponent).
+# Each breather gets its own sparring partner, since dragon() (special.c
+# 389) only picks someone whose fighting is the breather.
 FIGHTS = {
-    "spec_breath_any": "pc",
-    "spec_breath_acid": "pc",
-    "spec_breath_fire": "mage",
-    "spec_breath_frost": "mage",
-    "spec_breath_gas": "pc",
-    "spec_breath_lightning": "mage",
+    "spec_breath_any": "partner",
+    "spec_breath_acid": "partner",
+    "spec_breath_fire": "partner",
+    "spec_breath_frost": "partner",
+    "spec_breath_gas": "partner",
+    "spec_breath_lightning": "partner",
     "spec_cast_cleric": "spec_cast_judge",
     "spec_cast_mage": "spec_cast_undead",
     "spec_poison": "pc",
@@ -73,11 +89,37 @@ FIGHTS = {
 
 def _counted(fn, ran):
     @functools.wraps(fn)
-    def spec(ch):
+    def counted(*args):
         ran.add(fn.__name__)
-        return fn(ch)
+        return fn(*args)
 
-    return spec
+    return counted
+
+
+class _AggrCountingFight:
+    """update.py's view of fight.py. update.py calls fight.multi_hit only in
+    aggr_update (update.c 1067), so counting it here counts the aggressive
+    attacks and nothing else. Every other name is fight.py's own."""
+
+    def __init__(self, ran):
+        self._ran = ran
+
+    def __getattr__(self, name):
+        return getattr(fight, name)
+
+    def multi_hit(self, ch, victim, dt):
+        self._ran.add(AGGR_ATTACK)
+        return fight.multi_hit(ch, victim, dt)
+
+
+def _plain(room, level):
+    """A cityguard body with no spec_fun, no assist flags and no mob group,
+    so it joins a fight only when its own code (or a blow) starts one."""
+    mob = spawn_mob(BASE_MOB, room, level=level)
+    mob.spec_fun = None
+    mob.off_flags.rem_bit(merc.ASSIST_VNUM | merc.ASSIST_GUARD)
+    mob.group = 0
+    return mob
 
 
 def _playing(pc):
@@ -125,6 +167,12 @@ def _populate(room, ran):
     mage.condition[merc.COND_THIRST] = 1
     mage.condition[merc.COND_DRUNK] = 1
     idler.timer = 11
+    idler.affect_add(_af(type="giant strength", duration=-1, location=merc.APPLY_STR, modifier=1))
+    trusted = make_pc(name="Fuzzticktrust", level=10, room_vnum=ROOM)
+    trusted.trust = 60  # mortal level, immortal trust: IS_IMMORTAL clears the timer
+    trusted.timer = 20
+    pcs.append(trusted)
+    chars.append(trusted)
     quitter.timer = 31
     quitter.desc = None  # link-dead: do_quit closes no socket
     dying.position, dying.hit = merc.POS_MORTAL, -7
@@ -138,25 +186,38 @@ def _populate(room, ran):
     torch = spawn_item(TORCH, mage)
     torch.value[2] = 3
     mage.equip(torch, to_loc="light")
-    float_bag = spawn_item(BAG, pc)
+    # The immortal is never attacked, so what it holds is still held when it
+    # decays: a floating bag spills to the room, a carried PC corpse to the
+    # immortal, and a carried sword's last bless affect tells only it.
+    float_bag = spawn_item(BAG, imm)
     float_bag.flags.float = True
-    pc.equip(float_bag, to_loc="float")
+    imm.equip(float_bag, to_loc="float")
     float_bag.timer = 2
-    items += [torch, float_bag, spawn_item(SWORD, float_bag)]
+    carried_corpse = spawn_item(merc.OBJ_VNUM_CORPSE_PC, imm)
+    carried_corpse.short_descr = "the corpse of Somebody"
+    carried_corpse.timer = 3
+    carried_sword = spawn_item(SWORD, imm)
+    carried_sword.affected.insert(0, _af(where=merc.TO_OBJECT, type="bless", duration=1))
+    items += [torch, float_bag, spawn_item(SWORD, float_bag), carried_corpse]
+    items += [spawn_item(SWORD, carried_corpse), carried_sword]
     loaf = spawn_item(BREAD, pc)
     loaf.timer = 2
     items.append(loaf)
 
     mobs = {}
+    # No spec_fun (the cityguard's spec_guard starts fights on its own) and
+    # no assist flags (check_assist in violence_update would pull them into
+    # a fight before aggr_update's turn): these attack only through
+    # aggr_update (update.c 1033-1068).
     for _ in range(2):
-        guard = spawn_mob(BASE_MOB, room, level=12)
+        guard = _plain(room, 12)
         guard.act.set_bit(merc.ACT_AGGRESSIVE)
         chars.append(guard)
-    wimp = spawn_mob(BASE_MOB, room, level=12)
+    wimp = _plain(room, 12)
     wimp.act.set_bit(merc.ACT_AGGRESSIVE | merc.ACT_WIMPY)
     chars.append(wimp)
     for name, fn in special.spec_table.items():
-        mob = spawn_mob(BASE_MOB, room, level=SPEC_LEVELS.get(name, 15))
+        mob = _plain(room, SPEC_LEVELS.get(name, 15))
         mob.name = "fuzz" + name
         mob.spec_fun = _counted(fn, ran)
         mobs[name] = mob
@@ -188,17 +249,40 @@ def _populate(room, ran):
     incap = spawn_mob(BASE_MOB, room, level=10)
     incap.spec_fun = None
     incap.position, incap.hit = merc.POS_INCAP, -4
+    for _ in range(4):
+        homesick = _plain(room, 10)
+        homesick.zone = _room(3001).area  # out of its zone: it may wander home
+        chars.append(homesick)
     chars += [stunned, incap]
     for mob in chars:
         if mob.is_npc():
             mob.act.set_bit(merc.ACT_SENTINEL)
+    wanderer = spawn_mob(BASE_MOB, room, level=10)
+    wanderer.spec_fun = None  # not SENTINEL: rolls to wander (the Void has no exits)
+    wanderer.act.rem_bit(merc.ACT_SENTINEL)
+    chars.append(wanderer)
 
     whistle = spawn_item(WHISTLE, mobs["spec_patrolman"])
     mobs["spec_patrolman"].equip(whistle, to_loc="neck")
     items.append(whistle)
     by_name = {"pc": pc, "mage": mage, **mobs}
+    idle_foe = _plain(room, 10)
+    idle_foe.act.set_bit(merc.ACT_SENTINEL)
+    chars.append(idle_foe)
+    _fight(idler, idle_foe)  # the void stops the idler's fight
     for name, other in FIGHTS.items():
-        _fight(mobs[name], by_name[other])
+        if other == "partner":
+            partner = _plain(room, 10)
+            partner.max_hit = partner.hit = 30000  # outlasts the 200 pulses
+            partner.act.set_bit(merc.ACT_SENTINEL)
+            for vnum in GEAR:
+                item = spawn_item(vnum, partner)
+                if vnum == 667:  # the chest holds a scroll: dumped when it burns
+                    spawn_item(312, item)
+            chars.append(partner)
+            _fight(mobs[name], partner)
+        else:
+            _fight(mobs[name], by_name[other])
     _fight(mobs["spec_ogre_member"], killer)  # a fight for the patrolman
 
     corpse = spawn_item(merc.OBJ_VNUM_CORPSE_NPC, room)
@@ -211,10 +295,32 @@ def _populate(room, ran):
         item = spawn_item(vnum, room)
         item.timer = timer
         items.append(item)
+    for vnum in (BAG, SWORD):  # an empty container and a weapon crumble into dust
+        item = spawn_item(vnum, room)
+        item.timer = 2
+        items.append(item)
+    empty_float = spawn_item(BAG, idler)
+    empty_float.flags.float = True
+    idler.equip(empty_float, to_loc="float")
+    empty_float.timer = 4  # "$p flickers and vanishes." (the idler is in limbo by then)
+    loaf_in_bag = spawn_item(BREAD, room)
+    decaying_bag = spawn_item(BAG, room)
+    room.get(loaf_in_bag)
+    decaying_bag.put(loaf_in_bag)  # an older loaf in a newer bag: gone with it
+    decaying_bag.timer = loaf_in_bag.timer = 3
+    items += [empty_float, loaf_in_bag, decaying_bag]
+    sack = spawn_item(BAG, room)
+    bagged_corpse = spawn_item(merc.OBJ_VNUM_CORPSE_PC, sack)
+    bagged_corpse.short_descr = "the corpse of Anybody"
+    bagged_corpse.timer = 2  # spills into the sack
+    items += [sack, bagged_corpse, spawn_item(SWORD, bagged_corpse)]
     blessed = spawn_item(SWORD, room)
     blessed.cost = 500  # worth scavenging
+    # Newest first: a permanent bless, then two that end together (only the
+    # second tells the room).
     blessed.affected.insert(0, _af(where=merc.TO_OBJECT, type="bless", duration=1))
     blessed.affected.insert(0, _af(where=merc.TO_OBJECT, type="bless", duration=1))
+    blessed.affected.insert(0, _af(where=merc.TO_OBJECT, type="bless", duration=-1))
     items.append(blessed)
     return chars, items
 
@@ -303,7 +409,10 @@ def test_update_handler_survives_200_pulses_in_a_busy_room(
     world_before = _world()
     objects_before = _objects()
     ran = set()
-    chars, items = _populate(room, ran)
+    chars, _items = _populate(room, ran)
+    for name in EFFECTS:
+        monkeypatch.setattr(effects, name, _counted(getattr(effects, name), ran))
+    monkeypatch.setattr(update, "fight", _AggrCountingFight(ran))
     monkeypatch.setattr(merc, "descriptor_list", [_playing(c) for c in chars if not c.is_npc() and c.desc])
     real_characters = instance.characters
     tick_only(monkeypatch, *chars)
@@ -311,18 +420,21 @@ def test_update_handler_survives_200_pulses_in_a_busy_room(
         update.update_handler()
 
         assert discord.drain() == []
-        assert ran == set(special.spec_table)
+        assert ran == set(special.spec_table) | set(EFFECTS) | {AGGR_ATTACK}
         assert handler_game.time_info.hour == 5 + 8  # eight ticks
         monkeypatch.setattr(instance, "characters", real_characters)
         assert _world_changes(world_before) == []
         assert _object_changes(objects_before) == []
     finally:
-        monkeypatch.undo()
+        # Put the boot world back, then take out everything this test made
+        # (corpses and spilled objects included), before the fixture
+        # teardown undoes the patches.
         _restore_world(world_before)
-        for ch in chars:
-            if ch.instance_id in instance.characters:
+        for cid in [c for c in real_characters if c not in world_before]:
+            ch = real_characters.get(cid)
+            if ch is not None:
                 ch.fighting = None
                 ch.extract(True)
-        for item in items:
-            if item.instance_id in instance.items:
-                item.extract()
+        for iid in [i for i in instance.items if i not in objects_before]:
+            if iid in instance.items:
+                instance.items[iid].extract()
