@@ -190,17 +190,28 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Decide: keep it (and list it in the Global Constraints, perhaps after the default and AFK prompts too), or send it only for COMM_TELNET_GA, from process_output, as stock does.
    - Size: about 5 lines in comm.py, plus a test.
 
-27. **Every second page of paged text is one line short** (Task 18, comm.c `show_string`; an owner decision about a stock quirk).
+27. **Every second page of paged text is one line short in stock** (Task 18, comm.c `show_string`; a port difference, ruled in Task 18 fix round 1).
    - Stock show_string counts "\n\r" pairs with a toggle. A page that ends on its line limit stops between the "\n" and the "\r", and the next page starts with that "\r", which counts as a line. So stock pages are N, N-1, N, N-1, ... lines (with `scroll 10`: 8, 7, 8, 7).
-   - Task 18 copied it (commit 972b72c), as Task 13 copied smote's quirk (item 15). Before, every port page was N lines. Tests `test_pages_after_the_first_alternate_one_line_short` and test_help_paging.py.
-   - Decide: keep stock's pages, or N lines every page (and list that in the Global Constraints).
-   - Size: about 20 lines in comm.py (`show_string`), plus those tests.
+   - The quirk comes from "\n\r", and wave 2 made even pages a deliberate port difference. Task 18 first copied the quirk (972b72c); fix round 1 put even pages back. Every port page is ch.lines lines. Tests `test_every_page_has_the_same_number_of_lines` and test_help_paging.py.
+   - Nothing to decide unless the owner wants stock's pages; then about 20 lines in comm.py (`show_string`). List it in the Global Constraints with the other paging rules.
 
-28. **A character whose name stock refuses** (Task 18, comm.c `check_parse_name`; an owner decision about saved characters).
-   - Task 18 ported stock check_parse_name (commit 972b72c). It refuses a name any mob answers to (is_name on every mob's keywords, so "Guard", and short names like "Al" that start a mob keyword), "Rom" (a clan), any name that starts "Alan" or ends "alander" (but not "Alander" itself), letters outside ASCII, and two capitals in a row. The port refused none of these.
-   - Stock checks the name at every login, before it reads the pfile. So a character made before this change with such a name now gets "Illegal name, try another." and cannot log in. Nothing in the local pfiles is affected (Bub, Ztestchar; Smoke164 and Smoke165 hold digits, which both the old and the new check refuse), but the live server's pfiles were not checked.
-   - Decide: keep stock (and rename any such character by hand), or let a name through when its pfile exists (a port rule).
-   - Size: about 5 lines in nanny.py `con_get_name`, plus a test.
+28. **Should an old character whose name stock refuses still log in?** (Task 18, comm.c `check_parse_name`; an owner decision about saved characters.)
+   - Task 18 ported stock check_parse_name (972b72c). It refuses a name any mob answers to (is_name on every mob's keywords, so "Guard", and short names like "Al" that start a mob keyword), "Rom" (a clan), any name that starts "Alan" or ends "alander" (but not "Alander" itself), letters outside ASCII, and two capitals in a row. The port refused none of these.
+   - Stock checks the name at every login, before it reads the pfile. Fix round 1 applies it to NEW names only: a name whose pfile exists still logs in when it passes the rules the port used before Task 18 (2-12 letters, str.isalpha, not only i and l, not one of ten reserved names), so no player is locked out. The local pfiles are not affected (Bub, Ztestchar; Smoke164 and Smoke165 hold digits, which both rule sets refuse); the live server's pfiles were not checked. Tests `test_a_new_name_stock_refuses_is_refused`, `test_an_existing_pfile_with_a_name_stock_refuses_still_logs_in`.
+   - Decide: keep it for new names only (and list that in the Global Constraints), or enforce stock at every login (after renaming any such character by hand).
+   - Size: about 5 lines in nanny.py `con_get_name`, plus those tests.
+
+33. **Login input is not filtered** (Task 18 fix round 1, comm.c `read_from_buffer`; an owner decision, a stopgap now; numbered by arrival).
+   - Stock read_from_buffer runs the same way in every connection state: it drops letters outside ASCII and control characters, and a line that starts with "!" becomes the last line typed. At the password prompt that last line is the name.
+   - Before Task 18 the port did none of this. So a password made before then that starts with "!" or holds a letter outside ASCII ("pässword") could not be typed after 972b72c, and neither could an old name outside ASCII (item 28 lets such a name log in).
+   - The stopgap: at the name prompt and the three password prompts (old, new, confirm), read_from_buffer passes the line untouched, and the line does not become the last line (so a later "!" never replays a password). Tests `test_a_password_with_a_bang_or_a_letter_outside_ascii_still_logs_in`.
+   - Decide: keep the stopgap (and list it in the Global Constraints), or run stock's filter there too once no pfile holds such a password or name. A password cannot be read back from its hash, so finding those players needs a forced password change or a login-time notice.
+   - Size: remove about 3 lines in comm.py (`_at_login_prompt`'s use), plus those tests.
+
+34. **Aliases past the fifth are dropped for good** (Task 18 fix round 1, merc.h MAX_ALIAS; an owner decision about saved data; numbered by arrival).
+   - Stock MAX_ALIAS is 5; the port's was 10. Task 18 set 5 (c237b62). The pfile reader keeps the first five, as stock fread_char does, and the next save writes only those, so a live player's sixth to tenth aliases are gone after one login and save.
+   - Decide: keep 5 (and tell the players), keep 10 for every player (and list it in the Global Constraints), or keep a pfile's extra aliases unused until the player removes some.
+   - Size: one line in merc.py, or about 10 lines in handler_pc.py and do_alias.py, plus tests.
 
 29. **Line endings and spaces in player input** (Task 18, comm.c `read_from_buffer`; an owner decision about the network layer).
    - miniboa (telnet.py `socket_recv`) ends a line only at "\n", and strips spaces from both ends of every line.
