@@ -42,6 +42,8 @@ The port's `Items(template)` copied the index's affects into every new object. S
 
 The fix follows stock: `create_item` copies only the APPLY_SPELL_AFFECT index affects (fix round 1; the first fix copied none), and equip_char, unequip_char and reset_char read the index while the object is not enchanted (`living.index_affects`). ostat reads the index directly; identify, the enchant spells and affect_check already did.
 
+ostat prints an APPLY_SPELL_AFFECT index affect twice on an object that is not enchanted: once from the object's own list (create_object's copy) and once from the index list. That is stock's own behavior (act_wiz.c 1433 and 1481-1513), not a regression.
+
 A saved object (pfile or world save) written before the fix holds the copies, each with the index's type -1. Stock's affect_enchant uses type 0, and spells use their names. So when an unenchanted saved object loads, `Items.__init__` drops its type -1 entries, except an APPLY_SPELL_AFFECT one, which stock's create_object also makes (`test_a_legacy_saved_object_drops_its_copied_index_affects`, `test_a_legacy_saved_object_keeps_its_spell_affect_copy`). An enchanted saved object keeps its list, because acid etching (effects.c 128-163) also leaves a type -1 affect on an enchanted object. An object enchanted before the fix may still hold doubled copies: wave-4 backlog item 17.
 
 **(b) get_weapon_sn.** The port returned `value[0]`, the weapon_table name. An exotic weapon gave "exotic" and a spear-class one gave "staff" (weapon_table's name for WEAPON_SPEAR). Neither is a skill, so `check_improve` raised KeyError on every hit by a PC wielding one (54 area weapons: 29 exotic, 25 "staff"). Stock returns -1 for exotic and the class's gsn otherwise; weapon_table holds that gsn.
@@ -166,7 +168,7 @@ handler.c is shared, so these fixes change callers in other modules:
 
 ## Notes
 
-- **Legacy enchanted objects.** An object enchanted before fc22ccf may hold doubled copies of its index's affects. The load fix leaves enchanted objects alone (see priority item (a)). Wave-4 backlog item 17.
+- **Legacy enchanted objects.** An object enchanted before fc22ccf may hold doubled copies of its index's affects. The load fix leaves enchanted objects alone (see priority item (a)), but the object's first save drops the type -1 copies (save.c fwrite_obj 505-508). Wave-4 backlog item 17.
 - **Affect order after a reload.** Stock fread_char and fread_obj prepend each saved affect, so a stock reload reverses the list. The port keeps the saved order. That is the save.c audit's (Task 17); noted on backlog item 2.
 - **can_loot** (act_obj.c 58-86): the act_obj.c audit (Task 10, row 1) left its char_list order to this task. It now walks newest first and keeps the last match, as stock (fd9ddeb, `test_can_loot_owner_search_walks_char_list_newest_first`).
 - **clone_object** (db.c 1969-2011, the db.c audit's function). Fix round 1 changed `object_creator.clone_item` because of row 47's create_object copy: it no longer clears the new object's list, and adds the parent's affects to it, as stock does (1998-1999). So a clone of an object whose index has an APPLY_SPELL_AFFECT affect holds two copies, as in stock. No area index has one today (`test_clone_object_adds_the_parents_affects_to_the_new_objects`).

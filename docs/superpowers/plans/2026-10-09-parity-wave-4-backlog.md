@@ -122,11 +122,13 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
 
 ## Found by the handler.c audit (Task 14)
 
-17. **Old enchanted objects can keep doubled index bonuses** (Task 14, handler.c `affect_enchant` and the enchant spells; an owner decision about saved data).
+17. **Old enchanted objects had doubled index bonuses until their first save** (Task 14, handler.c `affect_enchant` and the enchant spells; an owner decision about saved data).
    - Before Task 14, every new object held a copy of its index's affects (type -1), and spell_enchant_armor / spell_enchant_weapon then copied the index's affects into the object again (type 0) before raising one of them. An object enchanted that way kept two copies of each index bonus, and wearing it gave both.
-   - Task 14 (commit fc22ccf) stopped the copy at creation (stock db.c create_object) and drops the type -1 copies from an unenchanted saved object when it loads. It cannot tell which copies of an ENCHANTED saved object are doubles, because stock's own acid etching also leaves a type -1 affect on an enchanted object. So an object enchanted before fc22ccf keeps what it had (no worse than before).
-   - Decide: leave those objects, or repair them once (for each saved enchanted object, drop the type -1 entries that equal an index affect when a type 0 or enchant-typed entry for the same location is also present), or ask players to replace them.
-   - Size: a one-off script over the pfiles and world saves, about 40 lines, plus a test; or nothing.
+   - Task 14 (commit fc22ccf) stopped the copy at creation (stock db.c create_object) and drops the type -1 copies from an unenchanted saved object when it loads. The load cannot tell which copies of an ENCHANTED saved object are doubles, because stock's own acid etching also leaves a type -1 affect on an enchanted object, so the load keeps that object's list.
+   - Corrected in the final fix wave: the first save after Task 17 drops the doubled copies anyway. `handler_item.saved_affect` skips an affect whose type is not a skill, so a type -1 copy is never written, as stock fwrite_obj (save.c 505-508) does. After one save and load, such an object gives each index bonus once.
+   - The one side effect: a character with under an hour played (so `last_level` is 0, and reset_char does its full reset at each load) who wore such an object when it was saved gets a one-time, permanent max-hit gain. The saved max hit holds both copies of the bonus, the full reset takes off only the copy left, and the difference stays in the permanent max hit (+5 in the review's probe).
+   - Decide: accept that one-time gain, or lower those few characters' max hit by hand.
+   - Size: nothing, or a hand fix per character.
 
 18. **Taking a character or object out of a holder that does not list it** (Task 14 fix round 1, handler.c `char_from_room`, `obj_from_char`, `obj_from_room`, `obj_from_obj`).
    - Stock logs a bug when the thing is not where it should be. `char_from_room` (1331, 1362) and `obj_from_char` (1483, 1508) then carry on: the pointers are cleared, and obj_from_char still takes the object's number and weight off the carrier. `obj_from_room` (1731, 1758) and `obj_from_obj` (1822, 1845) return at once.
@@ -137,11 +139,13 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
 
 ## Found by the db.c audit (Task 16)
 
-19. **The "stroke" social's last line is "# "** (Task 16, db2.c `load_socials`; an owner decision about stock data).
+19. **The "stroke" and "conspire" socials read "# " as a line** (Task 16, db2.c `load_socials`; an owner decision about stock data).
    - In stock social.are, the stroke social's eighth line is "# " (with a trailing blank). load_socials ends a social on a line that is exactly "#", so stock reads "# " as others_auto: when a character strokes itself, the others in the room see "# ".
-   - The old converter stripped the blank, so the port read "#" and left others_auto empty. Task 16 wrote the stock strings back (commit 73d9397), so the port now shows "# " as stock does. Test `test_social_strings_are_as_fread_string_eol_reads_them`.
-   - Decide: keep stock's "# ", or blank others_auto for stroke (and list it in the Global Constraints).
-   - Size: one field in src/areas/_global/socials.json, plus that test.
+   - The conspire social (social.are 2067-2075, found in the final fix wave) has the same "# " at 2075, and it also has no "char not found" line, so its lines are shifted by one. Stock reads "Even you conspire against yourself." as char_not_found (so "conspire nobody" shows it), "$n is paranoid enough to distrust even $mself." as char_auto (so the actor sees that line about itself), and "# " as others_auto.
+   - So there are 2 classes of glitch: "# " read as others_auto (stroke and conspire), and lines shifted by one (conspire).
+   - The old converter stripped the blank, so the port read "#" and left others_auto empty. Task 16 wrote the stock strings back (commit 73d9397), so the port now reads both socials as stock does. Test `test_social_strings_are_as_fread_string_eol_reads_them`.
+   - Decide: keep stock's data, or blank others_auto for both and move conspire's two self lines to char_auto and others_auto (and list it in the Global Constraints).
+   - Size: four fields in src/areas/_global/socials.json, plus that test.
 
 ## Found by the save.c and recycle.c audit (Task 17)
 
@@ -238,3 +242,18 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port counts wait down in update_handler (update.py:965-972), but `comm.process_input` never checks it. A lagged player's next line runs at once, so skill and spell lag does nothing. Probe: with `ch.wait = 12`, "say lagged" ran at once and wait stayed 12.
    - Fix: in `process_input`, leave the line queued while `d.character.wait > 0`.
    - Size: about 3 lines in comm.py, plus a test through process_input.
+   - **Fixed in the final fix wave** (commit 62a2c06): process_input leaves the line queued while `d.character.wait > 0` (the pager's input too, as in stock), and runs it on the first pass after wait reaches 0. Test `test_a_lagged_players_next_line_waits_for_the_lag` (bash, then kick, through a real TelnetClient).
+
+## From the wave 3 final fix wave
+
+35. **Pets saved before Task 16 keep their old, weak stats** (Task 16 data fixes, save.c `fwrite_pet` / `fread_pet`; an owner decision about saved data).
+   - Task 16 fixed two old-loader data bugs in every mob index: armor was a tenth of stock (db2.c 263-266 multiply by 10), and 893 mobs carried ACT_CLERIC (bit Q, left over from the Pc default PLR_NOSUMMON).
+   - A pet saved in a pfile before that keeps both. pet_persist saves the pet's armor every time, and its act whenever it differs from the index (as stock fwrite_pet does), so restore_pet puts the old armor (1/10 of stock) and the leaked ACT_CLERIC back on the rebuilt pet.
+   - Decide: accept it (the pet keeps those stats until it dies or is replaced), or run an optional one-time pfile pass that, for each saved pet, multiplies a pre-Task-16 armor by 10 and clears ACT_CLERIC when the index does not have it.
+   - Size: nothing, or a one-off script over the pfiles, about 30 lines, plus a test.
+
+36. **Pfiles saved before 57f8219 keep the [48, 48, 48, 0] condition order** (Task 17, save.c `fread_char` "Cnd"; an owner decision about saved data).
+   - Stock's condition indexes are DRUNK 0, FULL 1, THIRST 2, HUNGER 3, and a new character starts with [0, 48, 48, 48]. The port once made new characters with [48, 48, 48, 0]: drunk 48 and hunger 0.
+   - New characters now start right, but a pfile saved before 57f8219 still holds the old order, and the load reads it as written (as stock reads "Cnd"). Such a character logs in drunk and starving; both wear off with play. The local pfiles Bub, Smoke165 and Ztestchar are such; the live server's pfiles were not checked.
+   - Decide: leave them (it wears off), or repair them once (a pfile whose condition is exactly [48, 48, 48, 0] becomes [0, 48, 48, 48], on load or by a one-off script).
+   - Size: 3 lines in the Pc load path plus a test, or a one-off script; or nothing.
