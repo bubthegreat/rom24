@@ -49,6 +49,11 @@ class Npc(living.Living):
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
+            # Stock recycle.c new_char (321) stamps every new character's
+            # logon, mobs too (create_mobile calls new_char), and leaves
+            # played 0: `score` in a switched mob counts from its creation.
+            self.logon = merc.current_time
+            self.played = 0
             self.instancer()
         if self.environment:
             if self._environment not in instance.global_instances.keys():

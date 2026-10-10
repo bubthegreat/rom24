@@ -765,6 +765,28 @@ def test_a_new_character_has_stock_defaults(booted_world):
         ch.instance_destructor()
 
 
+def test_a_new_mob_has_new_chars_logon_and_played(booted_world, monkeypatch):
+    """recycle.c new_char 321: create_mobile's new_char stamps logon with
+    current_time, and played is 0, so `score` in a switched mob counts the
+    hours from the mob's creation (wave-4 backlog item 9)."""
+    monkeypatch.setattr(merc, "current_time", 5_000_000)
+    mob = object_creator.create_mobile(instance.npc_templates[3000])
+    imm = make_pc(name="Aumobage", level=60, room_vnum=3001)
+    _room(3001).put(mob)
+    try:
+        assert (mob.logon, mob.played) == (5_000_000, 0)
+        mob.name = "zzaumobage"
+        assert run(imm, "switch zzaumobage") == "Ok.\n"
+        monkeypatch.setattr(merc, "current_time", 5_000_000 + 2 * 72000)
+        start = len(imm.captured)
+        mob.interpret("score")
+        assert "19 years old (40 hours)" in "".join(imm.captured[start:])
+        mob.interpret("return")
+    finally:
+        _gone(mob)
+        _gone(imm)
+
+
 def test_every_load_takes_a_fresh_pc_id(booted_world, monkeypatch):
     """save.c load_char_obj 554: ch->id = get_pc_id() before the pfile is
     read, so a returning character uses up an id too (its saved Id then
