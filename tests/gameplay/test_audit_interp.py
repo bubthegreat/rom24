@@ -1220,3 +1220,51 @@ def test_a_password_with_a_bang_or_a_letter_outside_ascii_still_logs_in(
     assert d.character.name == name
     _type_line(d, "quit")
     assert discord.drain() == []
+
+
+def test_a_new_name_stock_refuses_is_refused(logins, discord):
+    """check_parse_name applies to a new name: "Guard" (a mob keyword) is
+    "Illegal name, try another."."""
+    from rom24 import nanny
+
+    d = logins()
+    assert _type_line(d, "Guard") == "Illegal name, try another.\nName: "
+    assert d.is_connected(nanny.con_get_name)
+    assert discord.drain() == []
+
+
+@pytest.mark.parametrize("name", ["Guard", "Rom", "Alana", "Bób"])
+def test_an_existing_pfile_with_a_name_stock_refuses_still_logs_in(
+    logins, discord, monkeypatch, name
+):
+    """Ruling (Task 18 fix round 1; wave-4 backlog item 28): a character
+    made under the port's older name rules still logs in, though stock
+    refuses its name at every login. The character is made with
+    check_parse_name let through, as before Task 18."""
+    from rom24 import nanny
+
+    with monkeypatch.context() as m:
+        m.setattr(nanny, "check_parse_name", lambda n: True)
+        _create_and_quit(logins, name, "secret1")
+    assert not nanny.check_parse_name(name)
+    d = _log_in(logins, name, "secret1")
+    assert d.character.name == name
+    _type_line(d, "quit")
+    assert discord.drain() == []
+
+
+def test_a_name_the_old_rules_also_refused_is_still_refused(logins, discord):
+    """A name that fails both stock's rules and the port's older ones
+    (digits) is refused even with a pfile."""
+    import os
+
+    from rom24 import nanny, settings
+
+    path = os.path.join(settings.PLAYER_DIR, "s", "Smoke9")
+    os.makedirs(path)
+    with open(os.path.join(path, "login.json"), "w") as fp:
+        fp.write('{"pwd": "x", "auth": null, "is_banned": false}')
+    d = logins()
+    assert _type_line(d, "Smoke9") == "Illegal name, try another.\nName: "
+    assert d.is_connected(nanny.con_get_name)
+    assert discord.drain() == []

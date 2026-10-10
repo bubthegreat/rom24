@@ -93,6 +93,18 @@ def check_parse_name(name):
     return True
 
 
+def _old_port_name_ok(name):
+    """The name rules the port used before Task 18: not one of ten reserved
+    names, 2 to 12 letters (str.isalpha), and not only i and l. A character
+    made under them keeps logging in (con_get_name)."""
+    if name in ("All", "Auto", "Immortal", "Self", "Someone", "Something",
+                "The", "You", "Loner", "Alander"):
+        return False
+    if len(name) < 2 or len(name) > 12 or not name.isalpha():
+        return False
+    return any(c.lower() not in ("i", "l") for c in name)
+
+
 def con_get_name(self):
     argument = (self.get_command() or "").strip()
     # Stock: an empty line ends the connection.
@@ -101,11 +113,20 @@ def con_get_name(self):
         return
     name = argument.title()
 
-    if not check_parse_name(name):
+    # Stock checks the name at every login (comm.c 1573-1577). The port
+    # checks a NEW name only: a character whose pfile exists still logs in
+    # when its name passes the rules the port used before Task 18, though
+    # stock would refuse it (a mob's keyword, "Rom", "Alan...", a letter
+    # outside ASCII). An owner decision: wave-4 backlog item 28.
+    legal = check_parse_name(name)
+    if not legal and not _old_port_name_ok(name):
         self.send("Illegal name, try another.\nName: ")
         return
 
     stub = handler_pc.Pc.load_stub(name)
+    if not legal and not stub:
+        self.send("Illegal name, try another.\nName: ")
+        return
     if stub:
         # Stock load_char_obj reads the whole pfile here; the port reads the
         # login stub and loads the pfile after the password.
