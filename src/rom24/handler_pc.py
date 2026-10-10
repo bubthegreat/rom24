@@ -220,19 +220,18 @@ class Pc(living.Living):
                                 player_name=self.name,
                                 oldest_first=oldest_first,
                             )
-                        except ValueError:
-                            # The item's save file is gone (hand-deleted, a
-                            # pruned area, or a save cut short). Stock has no
-                            # equivalent: a pfile load either builds the real
-                            # OBJ_DATA or, on a bad vnum, bugs a warning and
-                            # substitutes a blank one (save.c fread_obj) -
-                            # never crashing the whole load. Drop the stale
-                            # id instead, so the rest of the pfile still
-                            # loads and the player can still log in.
+                        except ValueError as exc:
+                            # The item's save file is gone (hand-deleted, or
+                            # a save cut short), or its vnum has no index
+                            # (stock save.c fread_obj bugs it and frees the
+                            # incomplete object). Drop the id, so the rest
+                            # of the pfile still loads and the player can
+                            # still log in.
                             logger.warning(
-                                "Pc.__init__: %s's item %d has no save file; dropping it.",
+                                "Pc.__init__: %s's item %d did not load (%s); dropping it.",
                                 self.name,
                                 instance_id,
+                                exc,
                             )
                             self.inventory.remove(instance_id)
                             for slot, slot_item_id in list(self.equipped.items()):
@@ -250,11 +249,12 @@ class Pc(living.Living):
                                 player_name=self.name,
                                 oldest_first=oldest_first,
                             )
-                        except ValueError:
+                        except ValueError as exc:
                             logger.warning(
-                                "Pc.__init__: %s's equipped item %d has no save file; clearing the slot.",
+                                "Pc.__init__: %s's equipped item %d did not load (%s); clearing the slot.",
                                 self.name,
                                 item_id,
+                                exc,
                             )
                             for slot, slot_item_id in list(self.equipped.items()):
                                 if slot_item_id == item_id:

@@ -766,6 +766,8 @@ class Items(
             obj = json.load(fp, object_hook=instance.from_json)
         if not isinstance(obj, Items):
             raise TypeError("Could not load instance %r!" % number)
+        if player_name:
+            obj._read_from_pfile()
         if obj.inventory:
             if oldest_first:
                 obj.inventory.reverse()
@@ -777,6 +779,31 @@ class Items(
             ):
                 obj.environment.put(obj)
         return obj
+
+    def _read_from_pfile(self):
+        """Stock save.c fread_obj (1344-1664) for an object in a pfile.
+
+        A vnum with no index is bugged and the object freed (1369-1372,
+        1495-1500): raise ValueError, which drops its id. Otherwise the
+        object starts as create_object(index) and the saved keys overlay
+        it: owner and material are never written (create_object leaves no
+        owner and copies the index material), and Cond is written only
+        when it differs from the index (449-450), so a condition equal to
+        the index's reads back as create_object's 0. Affc and ExDe put
+        each one at the head of the list (1432-1455, 1480-1491), so both
+        lists come back reversed."""
+        template = instance.item_templates.get(self.vnum)
+        if template is None:
+            logger.error("BUG: Fread_obj: bad vnum %d.", self.vnum)
+            logger.error("BUG: Fread_obj: incomplete object.")
+            self.instance_destructor()
+            raise ValueError("Fread_obj: bad vnum %d." % self.vnum)
+        self.owner = ""
+        self.material = template.material
+        if self.condition == template.condition:
+            self.condition = 0
+        self.affected.reverse()
+        self.extra_descr.reverse()
 
     def load_inventory(self, player_name: str = None, oldest_first: bool = False):
         for number in self.inventory[:]:
@@ -791,17 +818,19 @@ class Items(
                     obj = Items.load(
                         vnum=number, player_name=player_name, oldest_first=oldest_first
                     )
-            except ValueError:
-                # A nested item's save file is gone. Letting this raise
+            except ValueError as exc:
+                # A nested item's save file is gone, or its vnum has no
+                # index (stock fread_obj frees it). Letting this raise
                 # (Task 7's original fix) propagated out of Items.load and
                 # made the caller drop the whole container, blaming the
                 # container's id instead of the real stale one. Drop just
                 # this id from the container so it - and the rest of its
                 # contents - still loads.
                 logger.warning(
-                    "Items.load_inventory: item %d in container %d has no save file; dropping it.",
+                    "Items.load_inventory: item %d in container %d did not load (%s); dropping it.",
                     number,
                     self.instance_id,
+                    exc,
                 )
                 self.inventory.remove(number)
                 continue

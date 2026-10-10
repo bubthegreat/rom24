@@ -580,6 +580,80 @@ def test_a_stale_room_id_that_is_now_a_mob_is_not_used(booted_world):
 # --- fwrite_obj / fread_obj (save.c 405-532, 1344-1664) ----------------------
 
 
+def test_an_objects_affects_and_extra_descriptions_come_back_reversed(booted_world):
+    """save.c fwrite_obj 505-524 writes obj->affected and obj->extra_descr
+    head first; fread_obj 1432-1455 and 1480-1491 put each at the head."""
+    pc = make_pc(name="Auobjrev", level=10)
+    sword = spawn_item(3022, pc)
+    sword.affected = [_aff("bless", location=merc.APPLY_HITROLL, modifier=1),
+                      _aff("curse", location=merc.APPLY_SAVES, modifier=1)]
+    sword.extra_descr = [
+        world_classes.ExtraDescrData(keyword="one", description="first\n"),
+        world_classes.ExtraDescrData(keyword="two", description="second\n"),
+    ]
+    loaded = _reload(pc)
+    try:
+        new_sword = instance.items[sword.instance_id]
+        assert [a.type for a in new_sword.affected] == ["curse", "bless"]
+        assert [e.keyword for e in new_sword.extra_descr] == ["two", "one"]
+    finally:
+        _gone(loaded)
+
+
+def test_a_condition_equal_to_the_index_reads_back_as_create_objects(booted_world):
+    """save.c fwrite_obj 449-450 writes Cond only when it differs from the
+    index; otherwise fread_obj keeps create_object's value, 0 (db.c
+    create_object never sets it)."""
+    pc = make_pc(name="Aucond", level=10)
+    sword = spawn_item(3022, pc)
+    other = spawn_item(3022, pc)
+    template = instance.item_templates[3022]
+    sword.condition = template.condition
+    other.condition = 37
+    loaded = _reload(pc)
+    try:
+        assert instance.items[sword.instance_id].condition == 0
+        assert instance.items[other.instance_id].condition == 37
+    finally:
+        _gone(loaded)
+
+
+def test_an_objects_owner_is_not_saved(booted_world):
+    """fwrite_obj never writes obj->owner; fread_obj's create_object leaves
+    it NULL."""
+    pc = make_pc(name="Auowner", level=10)
+    sword = spawn_item(3022, pc)
+    sword.owner = "Somebody"
+    loaded = _reload(pc)
+    try:
+        assert instance.items[sword.instance_id].owner == ""
+    finally:
+        _gone(loaded)
+
+
+def test_an_object_whose_vnum_is_gone_is_dropped(booted_world, caplog):
+    """save.c fread_obj 1369-1372 and 1495-1500: a bad vnum is bugged and
+    the incomplete object is freed, not given to the character."""
+    pc = make_pc(name="Aubadvnum", level=10)
+    sword = spawn_item(3022, pc)
+    bag = spawn_item(3032, pc)
+    inner = spawn_item(3022, bag)
+    pc.save()
+    _edit_item_file("Aubadvnum", sword.instance_id, vnum=99999)
+    _edit_item_file("Aubadvnum", inner.instance_id, vnum=99998)
+    pc.extract(True)
+    loaded = _load("Aubadvnum")
+    try:
+        assert sword.instance_id not in loaded.inventory
+        assert sword.instance_id not in instance.items
+        assert bag.instance_id in loaded.inventory
+        assert instance.items[bag.instance_id].inventory == []
+        assert inner.instance_id not in instance.items
+        assert "Fread_obj: bad vnum 99999." in caplog.text
+    finally:
+        _gone(loaded)
+
+
 # --- fwrite_pet / fread_pet (save.c 330-400, 1129-1340) ----------------------
 
 PET_SHOP_ROOM = 3031

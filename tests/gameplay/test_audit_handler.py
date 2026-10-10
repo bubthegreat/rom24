@@ -931,8 +931,8 @@ def test_acid_etch_prepends_its_new_armor_affect(monkeypatch, discord, booted_wo
 def test_a_pfile_keeps_newest_first_affect_lists(monkeypatch, tmp_path, discord, booted_world):
     """A carried object comes back with only its own affects (no index
     copies). Stock save.c fread_char (831-853) prepends each Affc as it
-    reads it, so a reload reverses the character's list (the Task 17
-    save.c audit)."""
+    reads it, and fread_obj (1432-1455) does the same, so a reload
+    reverses both lists (the Task 17 save.c audit)."""
     from rom24 import handler_pc, settings
 
     monkeypatch.setattr(settings, "PLAYER_DIR", str(tmp_path))
@@ -951,7 +951,7 @@ def test_a_pfile_keeps_newest_first_affect_lists(monkeypatch, tmp_path, discord,
         loaded = handler_pc.Pc.load("Orderkeeper")
         assert [paf.type for paf in loaded.affected] == ["armor", "sneak"]
         assert loaded.inventory == [ring_id]
-        assert [paf.type for paf in instance.items[ring_id].affected] == ["curse", "bless"]
+        assert [paf.type for paf in instance.items[ring_id].affected] == ["bless", "curse"]
         assert discord.drain() == []
     finally:
         _gone(ring, pc, loaded)
