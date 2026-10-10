@@ -10,9 +10,9 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import bit
-from rom24 import const
 from rom24 import game_utils
 from rom24 import handler_game
+from rom24 import handler_item
 from rom24 import instance
 from rom24 import merc
 from rom24 import object_creator
@@ -83,7 +83,9 @@ def pet_block(ch):
     if pet.comm.bits:
         block["comm"] = bit.Bit(pet.comm.bits, tables.comm_flags)
     # Stock writes "Pos" as `pet->position = POS_FIGHTING ? POS_STANDING :
-    # pet->position` (an = for ==), so the saved position is always standing.
+    # pet->position` (save.c 367, an = for ==): the saved position is always
+    # standing, and every save stands the live pet up as well.
+    pet.position = merc.POS_STANDING
     block["position"] = merc.POS_STANDING
     if pet.saving_throw != 0:
         block["saving_throw"] = pet.saving_throw
@@ -109,7 +111,7 @@ def pet_block(ch):
             bitvector=paf.bitvector,
         )
         for paf in pet.affected
-        if paf.type in const.skill_table
+        if handler_item.saved_affect(paf)
     ]
     return block
 
@@ -146,7 +148,10 @@ def restore_pet(ch):
     for field in ("armor", "perm_stat", "mod_stat"):
         if field in block:
             setattr(pet, field, list(block[field]))
-    pet.affected.extend(block.get("affected", []))
+    # Stock fread_pet "Affc" (1209-1231) puts each saved affect at the head
+    # of the list create_mobile made, so they come back reversed, ahead of
+    # the new mob's own.
+    pet.affected[:0] = reversed(block.get("affected", []))
 
     pet.master = ch.instance_id
     pet.leader = ch.instance_id

@@ -674,6 +674,65 @@ def _player_with_pet(d, name):
     return ch, instance.characters[ch.pet]
 
 
+def test_a_restored_pet_is_older_than_its_owner(new_login, discord):
+    """save.c load_char_obj -> fread_pet 1150 runs create_mobile, which puts
+    the pet at the head of char_list; CON_READ_MOTD then puts the owner in
+    front of it. The pet is older than its owner in char_list."""
+    d = new_login
+    try:
+        _player_with_pet(d, "Aupetorder")
+        _play(d, "quit")
+        d = _log_back_in("Aupetorder")
+        ch = d.character
+        order = list(instance.characters)
+        assert ch.pet is not None
+        assert order.index(ch.pet) < order.index(ch.instance_id)
+        assert discord.drain() == []
+    finally:
+        if d.character is not None and d.is_connected(nanny.con_playing):
+            d.character.extract(True)
+        comm.close_socket(d)
+
+
+def test_a_pets_affects_come_back_reversed(booted_world):
+    """save.c fwrite_pet 387-396 and fread_pet 1209-1231: as for the
+    character, the reload reverses the list."""
+    pc = make_pc(name="Aupetaff", level=10, room_vnum=PET_SHOP_ROOM)
+    pc.gold = 50
+    run(pc, "buy kitten")
+    pet = instance.characters[pc.pet]
+    pet.affected.insert(0, _aff("bless"))
+    pet.affected.insert(0, _aff("armor"))
+    block = pet_persist.pet_block(pc)
+    pet.extract(True)
+    pc.pet = None
+    pc._pet_save = block
+    pet_persist.restore_pet(pc)
+    try:
+        new_pet = instance.characters[pc.pet]
+        saved = [a.type for a in block["affected"]]
+        assert saved[:2] == ["armor", "bless"]
+        assert [a.type for a in new_pet.affected][: len(saved)] == saved[::-1]
+    finally:
+        _gone(pc)
+
+
+def test_saving_a_pet_stands_it_up(booted_world):
+    """save.c fwrite_pet 367: `pet->position = POS_FIGHTING ? POS_STANDING :
+    pet->position` assigns POS_STANDING to the live pet on every save."""
+    pc = make_pc(name="Aupetstand", level=10, room_vnum=PET_SHOP_ROOM)
+    pc.gold = 50
+    run(pc, "buy kitten")
+    pet = instance.characters[pc.pet]
+    pet.position = merc.POS_SLEEPING
+    pc.save()
+    try:
+        assert pet.position == merc.POS_STANDING
+        assert _read_pfile("Aupetstand")["pet_save"]["position"] == merc.POS_STANDING
+    finally:
+        _gone(pc)
+
+
 # --- recycle.c new_char / new_pcdata / get_pc_id ------------------------------
 
 

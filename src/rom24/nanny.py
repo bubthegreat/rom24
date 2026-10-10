@@ -580,6 +580,10 @@ def con_read_motd(self):
         ch.send("Type 'password null <new password>' to fix.\n")
 
     ch.send("\nWelcome to ROM 2.4.  Please do not feed the mobiles.\n")
+    # Stock builds the pet in load_char_obj (save.c fread_pet 1150:
+    # create_mobile puts it on char_list), before the owner joins char_list
+    # here: the pet is older than its owner.
+    pet_persist.restore_pet(ch)
     # Stock: ch->next = char_list; char_list = ch. The world's loops see the
     # character from here on, not while it was still in the nanny.
     ch.add_to_char_list()
@@ -663,7 +667,6 @@ def con_read_motd(self):
         merc.WIZ_SITES,
         ch.trust,
     )
-    pet_persist.restore_pet(ch)
     if ch.pet:
         pet = instance.characters[ch.pet]
         ch.in_room.put(pet)
