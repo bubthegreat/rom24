@@ -241,6 +241,9 @@ def test_wearing_the_one_ring_makes_its_wearer_invisible():
         run(pc, "wear ring")
         assert ring.equipped_to in ("left_finger", "right_finger")
         assert pc.is_affected(merc.AFF_INVISIBLE)
+        run(pc, "remove ring")
+        assert not ring.equipped_to
+        assert not pc.is_affected(merc.AFF_INVISIBLE)
     finally:
         _gone(ring, pc)
 
