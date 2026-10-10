@@ -65,8 +65,7 @@ def do_advance(ctx):
     victim.send("You are now level %d.\n" % victim.level)
     victim.exp = victim.exp_per_level(victim.points) * max(1, victim.level)
     victim.trust = 0
-    # Stock save_char_obj(victim) (2708) always writes; Pc.save skips a
-    # save within SAVE_LIMITER unless forced.
+    # Stock save_char_obj(victim) (2708) always writes, as Pc.save does.
     victim.save(force=True)
     return
 

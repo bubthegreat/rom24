@@ -97,8 +97,7 @@ def gain_exp(ch, gain):
             "$N has attained level %d!" % ch.level, ch, None, merc.WIZ_LEVELS, 0, 0
         )
         advance_level(ch, False)
-        # Stock update.c 136: save_char_obj never skips a save. Pc.save
-        # skips one within SAVE_LIMITER of the last unless forced.
+        # Stock update.c 136: save_char_obj never skips a save.
         ch.save(force=True)
 
 

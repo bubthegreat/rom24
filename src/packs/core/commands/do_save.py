@@ -13,8 +13,7 @@ def do_save(ctx):
     argument = ctx.arg
     if ch.is_npc():
         return
-    # Stock act_comm.c do_save: save_char_obj every time. Pc.save skips a
-    # save within SAVE_LIMITER of the last one unless forced.
+    # Stock act_comm.c do_save: save_char_obj every time.
     ch.save(force=True)
     ch.send("Saving. Remember that ROM has automatic saving now.\n")
     state_checks.WAIT_STATE(ch, 4 * merc.PULSE_VIOLENCE)

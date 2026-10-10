@@ -986,11 +986,12 @@ class Pc(living.Living):
             return None
 
     def save(self, logout: bool = False, force: bool = False):
-        if self._last_saved is None:
-            self._last_saved = time.time() - settings.SAVE_LIMITER - 2
-        if not force and time.time() < self._last_saved + settings.SAVE_LIMITER:
-            return
-
+        """Stock save.c save_char_obj (106-157) writes the whole character
+        on every call. The port skipped a save within SAVE_LIMITER (300 s)
+        of the last one unless it was forced, so a caller that did not
+        force it (do_password, do_steal, the authenticator, the first
+        player's promotion) could lose its change. `force` no longer
+        matters here; it stays for the callers."""
         self._last_saved = time.time()
         self.save_stub(logout)
         pathname = pfile_dir(self.name)
@@ -998,10 +999,8 @@ class Pc(living.Living):
         filename = os.path.join(pathname, "player.json")
         # logger.info('Saving %s', filename)
         js = json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
-        md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
-        if self._md5 != md5:
-            atomic_file.write_text(filename, js)
-            self._md5 = md5
+        atomic_file.write_text(filename, js)
+        self._md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
 
         if self.inventory:
             for item_id in self.inventory[:]:
@@ -1009,7 +1008,7 @@ class Pc(living.Living):
                     # logger.error('Item %d is in Player %s\'s inventory, but does not exist?', item_id, self.name)
                     continue
                 item = instance.items[item_id]
-                item.save(in_inventory=True, player_name=self.name, force=force)
+                item.save(in_inventory=True, player_name=self.name, force=True)
         for item_id in self.equipped.values():
             # A worn item is carried too, and was saved above.
             if item_id and item_id not in self.inventory:
@@ -1017,7 +1016,7 @@ class Pc(living.Living):
                     # logger.error('Item %d is in Player %s\'s inventory, but does not exist?', item_id, self.name)
                     continue
                 item = instance.items[item_id]
-                item.save(in_inventory=True, player_name=self.name, force=force)
+                item.save(in_inventory=True, player_name=self.name, force=True)
         # Every carried item now lives in inventory/. An equipment/ folder
         # only holds stale copies from the old drop/put/sell of a worn item
         # (it lay in a room); left in place, a copy could load the item into
