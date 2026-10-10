@@ -913,13 +913,13 @@ def test_prompt_codes_are_read_in_one_pass(booted_world, discord, prompt, shown)
         _gone(pc)
 
 
-def test_prompt_exits_with_no_exit_show_nothing(booted_world, discord):
+def test_prompt_exits_with_no_exit_show_none(booted_world, discord):
     """comm.c 1372-1373 writes "none" with strcat(buf, ...) past the end of
-    what is printed, so in stock "%e" with no exit shows nothing (wave-4
-    backlog: an owner decision). The port showed "none"."""
+    what is printed, so stock "%e" with no exit shows nothing. The port
+    keeps "none" (wave-4 backlog: an owner decision); this pins it."""
     pc = make_pc(name="Promptvoid", room_vnum=1)  # The Void: no exits
     try:
-        assert _prompt(pc, "<%e>") == "<>"
+        assert _prompt(pc, "<%e>") == "<none>"
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -940,7 +940,7 @@ def test_prompt_exits_need_a_room_behind_them_even_with_infravision(
     nowhere = SimpleNamespace(to_room=None, exit_info=bit.Bit(flags=0))
     monkeypatch.setattr(pc.in_room, "exit", [nowhere, None, None, None, None, None])
     try:
-        assert _prompt(pc, "<%e>") == "<>"
+        assert _prompt(pc, "<%e>") == "<none>"
         assert discord.drain() == []
     finally:
         _gone(pc)

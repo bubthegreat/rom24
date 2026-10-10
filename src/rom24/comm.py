@@ -673,12 +673,13 @@ _PROMPT_DOORS = ("N", "E", "S", "W", "U", "D")
 
 
 def _prompt_exits(ch):
-    """Stock "%e" (1359-1376): the open exits ch can see, as N E S W U D.
-    With none, stock strcat()s "none" onto the end of buf, past what it
-    prints, so nothing shows (wave-4 backlog: an owner decision)."""
+    """Stock "%e" (1359-1376): the open exits ch can see, as N E S W U D,
+    or "none". (Stock strcat()s "none" onto buf, past what it prints, so
+    stock shows nothing; the port keeps "none" -- wave-4 backlog, an owner
+    decision.)"""
     room = ch.in_room
     if room is None:
-        return ""
+        return "none"
     doors = ""
     for door, pexit in enumerate(room.exit[:6]):
         if pexit is None:
@@ -699,7 +700,7 @@ def _prompt_exits(ch):
             and not pexit.exit_info.is_set(merc.EX_CLOSED)
         ):
             doors += _PROMPT_DOORS[door]
-    return doors
+    return doors or "none"
 
 
 def _prompt_code(ch, code):
