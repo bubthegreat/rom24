@@ -289,7 +289,8 @@ def show_char_to_char_0(victim, ch):
         # ends in a newline (db.c fread_string keeps it), and stock adds
         # none.
         buf += victim.long_descr
-        if ch.act.is_set(merc.PLR_OMNI) and buf.endswith("\n"):
+        # PLR_OMNI is ACT_GAIN's bit: a player's only.
+        if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI) and buf.endswith("\n"):
             buf = buf[:-1] + "(%d)\n" % victim.vnum
         ch.send(buf)
         return
@@ -366,7 +367,7 @@ def show_char_to_char_0(victim, ch):
     # Stock 399-401: add the line end, then raise only the first letter
     # (buf[0] = UPPER(buf[0])). str.capitalize() lower-cased the rest.
     buf = buf[:1].upper() + buf[1:]
-    if victim.is_npc() and ch.act.is_set(merc.PLR_OMNI):
+    if victim.is_npc() and not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
         buf += "(%s)" % victim.vnum
     ch.send(buf + "\n")
     return

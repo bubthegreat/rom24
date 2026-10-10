@@ -25,9 +25,10 @@ def do_exits(ctx):
     found = False
     for door, pexit in enumerate(ch.in_room.exit):
         # Stock act_info.c 1341-1344 skips an exit that leads nowhere
-        # (to_room NULL). Port-only omni mode shows every exit.
+        # (to_room NULL). Port-only omni mode shows every exit (a player
+        # only: PLR_OMNI is ACT_GAIN's bit).
         if pexit and (
-            ch.act.is_set(merc.PLR_OMNI)
+            (not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI))
             or (
                 pexit.to_room
                 and ch.can_see_room(pexit.to_room)
@@ -44,7 +45,7 @@ def do_exits(ctx):
                     buf += " [[%s]]" % (merc.dir_name[door])
                 else:
                     buf += " %s" % merc.dir_name[door]
-                if ch.act.is_set(merc.PLR_OMNI):
+                if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
                     buf += "(%d)" % pto_room.vnum
             elif pto_room:
                 buf += "%-5s - %s" % (

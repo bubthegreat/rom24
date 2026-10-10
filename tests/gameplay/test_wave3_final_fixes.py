@@ -4,14 +4,25 @@ Each test pins one item of
 .superpowers/sdd/2026-10-09-parity-wave-3/final-fix-wave.md.
 """
 import os
+import re
 
-from helpers import make_pc, run
-from rom24 import instance, settings
+import pytest
+
+from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from rom24 import instance, merc, settings
+
+ROOM = 3008  # The Defunct Reception: empty, lit, not safe
+CITYGUARD = 3068
 
 
 def _gone(*things):
     for thing in things:
-        if thing is not None and thing.instance_id in instance.characters:
+        if thing is None:
+            continue
+        if getattr(thing, "is_item", False):
+            if thing.instance_id in instance.items:
+                thing.extract()
+        elif thing.instance_id in instance.characters:
             thing.extract(True)
 
 
@@ -35,3 +46,70 @@ def test_apickle_does_not_raise_and_writes_nothing(booted_world, discord, monkey
         assert discord.drain() == []
     finally:
         _gone(imm)
+
+
+# --- PLR_OMNI is ACT_GAIN's bit (port-only omni mode) -----------------------
+
+
+def _as_mob(imm, mob, line):
+    """Run `line` as the mob imm is switched into; return its output."""
+    start = len(imm.captured)
+    mob.interpret(line)
+    return "".join(imm.captured[start:])
+
+
+@pytest.fixture
+def omni_room(booted_world):
+    room = _room(ROOM)
+    imm = make_pc(name="Omniimm", room_vnum=ROOM, level=60)
+    gainer = spawn_mob(CITYGUARD, room)
+    gainer.name = "zzgainer"
+    gainer.act.set_bit(merc.ACT_GAIN)  # a gain guildmaster
+    guard = spawn_mob(CITYGUARD, room)
+    sword = spawn_item(3022, room)
+    yield room, imm, gainer, guard, sword
+    _gone(sword, guard, gainer, imm)
+
+
+def test_a_switched_gain_mob_does_not_see_omni_ids(omni_room, discord):
+    """PLR_OMNI and ACT_GAIN are the same bit (bb), so an immortal switched
+    into a gain guildmaster saw omni's room, object, mob and exit ids.
+    Stock reads a PLR_ bit only on a player: `!IS_NPC(ch) &&
+    IS_SET(ch->act, PLR_HOLYLIGHT)` (act_info.c 525, handler.c 2497)."""
+    room, imm, gainer, guard, sword = omni_room
+    assert run(imm, "switch zzgainer") == "Ok.\n"
+    try:
+        out = _as_mob(imm, gainer, "look")
+        assert " Room[" not in out
+        assert "(%d)" % sword.instance_id not in out
+        assert "(%d)" % CITYGUARD not in out
+        out = _as_mob(imm, gainer, "exits auto")
+        assert "(" not in out
+        assert discord.drain() == []
+    finally:
+        _as_mob(imm, gainer, "return")
+
+
+def test_omni_in_a_switched_mob_leaves_its_act_bits_alone(omni_room, discord):
+    """Like stock do_holylight (act_wiz.c: `if (IS_NPC(ch)) return;`), the
+    port-only omni does nothing for an NPC. It flipped the mob's ACT_GAIN."""
+    room, imm, gainer, guard, sword = omni_room
+    assert run(imm, "switch zzgainer") == "Ok.\n"
+    try:
+        assert _as_mob(imm, gainer, "omni") == ""
+        assert gainer.act.is_set(merc.ACT_GAIN)
+        assert discord.drain() == []
+    finally:
+        _as_mob(imm, gainer, "return")
+
+
+def test_omni_still_shows_ids_to_the_immortal(omni_room, discord):
+    room, imm, gainer, guard, sword = omni_room
+    assert run(imm, "omni") == "Omnimode enabled.\n"
+    out = run(imm, "look")
+    assert " Room[[%d]]" % room.instance_id in out
+    assert "(%d)" % sword.instance_id in out
+    assert "(%d)" % CITYGUARD in out
+    out = run(imm, "exits auto")
+    assert re.search(r" [a-z]+\(\d+\)", out)
+    assert discord.drain() == []

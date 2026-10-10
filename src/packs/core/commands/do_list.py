@@ -81,7 +81,7 @@ def do_list(ctx):
                     index += 1
                     count += 1
             ch.send("[[%2d %5d %2s ]] %s" % (item.level, cost, count, item.short_descr))
-            if ch.act.is_set(merc.PLR_OMNI):
+            if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):  # ACT_GAIN on a mob
                 ch.send("(%d)" % item.vnum)
             ch.send("\n")
         if not found:

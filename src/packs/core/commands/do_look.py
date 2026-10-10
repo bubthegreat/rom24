@@ -91,8 +91,10 @@ def do_look(ctx):
         # Stock 1030-1034: " [Room %d]" for an immortal NPC or holylight.
         if ch.is_immortal() and (ch.is_npc() or ch.act.is_set(merc.PLR_HOLYLIGHT)):
             ch.send(" [[Room %d]]" % room.vnum)
-        # Port-only immortal omni mode: the room's instance id.
-        if ch.act.is_set(merc.PLR_OMNI):
+        # Port-only immortal omni mode: the room's instance id. PLR_OMNI
+        # is ACT_GAIN's bit, so read it only on a player, as stock reads
+        # every PLR_ bit (`!IS_NPC(ch) && IS_SET(ch->act, ...)`).
+        if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
             ch.send(" Room[[{room.instance_id}]]".format(room=room))
         ch.send("\n")
         # Stock 1038-1043: "  " and the description, which ends in its own

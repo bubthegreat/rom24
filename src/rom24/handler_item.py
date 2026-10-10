@@ -1222,7 +1222,8 @@ def format_item_to_char(item, ch, fShort):
     else:
         if item.description:
             buf += item.description
-    if ch.act.is_set(merc.PLR_OMNI):
+    # PLR_OMNI is ACT_GAIN's bit: a player's only.
+    if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
         buf += "(%d)" % item.instance_id
     return buf
 

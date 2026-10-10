@@ -10,6 +10,10 @@ from rom24 import interp
 def do_omni(ctx):
     ch = ctx.ch
     argument = ctx.arg
+    # PLR_OMNI is ACT_GAIN's bit. Like stock do_holylight (act_wiz.c:
+    # `if (IS_NPC(ch)) return;`), a mob (a switched immortal) does nothing.
+    if ch.is_npc():
+        return
     if ch.act.is_set(merc.PLR_OMNI):
         ch.send("Omnimode removed\n")
         ch.act.rem_bit(merc.PLR_OMNI)
