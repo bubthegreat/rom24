@@ -671,7 +671,7 @@ class Living(
         return True
 
     def can_see_room(self, room_id):
-        """Stock handler.c can_see_room 2411-2434. IMP_ONLY is tested
+        """Stock handler.c can_see_room 2411-2433. IMP_ONLY is tested
         first and needs get_trust == MAX_LEVEL even for an immortal; the
         port returned True for any immortal before testing it."""
         if not room_id:
@@ -795,7 +795,7 @@ class Living(
 
     # * Find a char in the world.
     def get_char_world(ch, argument):
-        # Stock handler.c get_char_world 2040-2066: same count-only-visible-
+        # Stock handler.c get_char_world 2040-2062: same count-only-visible-
         # matches rule as get_char_room, over char_list, which is newest
         # first: create_mobile and the nanny prepend, and
         # instance.characters keeps insertion order, so walk it reversed.

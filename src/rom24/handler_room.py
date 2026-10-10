@@ -149,7 +149,7 @@ class Room(
             ):
                 self.available_light -= 1
         elif instance_object.is_item:
-            # Stock handler.c obj_from_room 1724-1765 never changes
+            # Stock handler.c obj_from_room 1724-1766 never changes
             # room->light.
             # obj_from_room (handler.c): clear ch->on for every bystander
             # sitting on the object being removed from the room, not just

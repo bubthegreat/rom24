@@ -710,7 +710,7 @@ def test_a_light_on_the_floor_does_not_light_the_room(discord, booted_world):
         _gone(lantern, pc)
 
 
-# --- get_char_world / get_obj_world (handler.c 2040-2066, 2191-2213) ----------
+# --- get_char_world / get_obj_world (handler.c 2040-2062, 2191-2213) ----------
 
 
 def test_get_char_world_walks_char_list_newest_first(discord, booted_world):
@@ -763,7 +763,7 @@ def test_extract_char_clears_every_characters_reply(discord, booted_world):
         _gone(mob, other, pc)
 
 
-# --- can_see_room (handler.c 2411-2434) ----------------------------------------
+# --- can_see_room (handler.c 2411-2433) ----------------------------------------
 
 
 @pytest.mark.parametrize(
