@@ -426,7 +426,13 @@ def test_a_mob_killed_by_its_own_poison_tick_leaves_cleanly(booted_world, monkey
         update.char_update()
 
         assert mob.instance_id not in instance.characters
-        corpses = [instance.items[i] for i in set(room.items) - items_before]
+        # death_cry may also drop a body part (fight.c death_cry's
+        # number_bits(4) roll), so look at the corpses only.
+        corpses = [
+            instance.items[i]
+            for i in set(room.items) - items_before
+            if instance.items[i].item_type in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC)
+        ]
         assert [c.item_type for c in corpses] == [merc.ITEM_CORPSE_NPC]
         assert discord.drain() == []
     finally:
