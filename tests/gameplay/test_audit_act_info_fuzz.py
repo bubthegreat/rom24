@@ -91,12 +91,17 @@ def _stock(pc):
 
 def _playing(monkeypatch, *descs):
     """A descriptor list of these descriptors, each in CON_PLAYING, so the
-    descriptor loops of who, whois, where and count run."""
-    from rom24 import nanny
+    descriptor loops of who, whois, where and count run. count keeps the
+    most players seen in a module global (stock's static max_on); put it
+    back afterwards, or a later count test sees this test's players."""
+    from rom24 import interp, nanny
 
     for d in descs:
         monkeypatch.setattr(d, "is_connected", lambda state: state is nanny.con_playing, raising=False)
     monkeypatch.setattr(merc, "descriptor_list", list(descs))
+    shim = interp.cmd_table["count"].do_fun
+    count = shim.__closure__[shim.__code__.co_freevars.index("func")].cell_contents
+    monkeypatch.setitem(count.__globals__, "max_on", count.__globals__["max_on"])
 
 
 def _onlookers(room, tag):
