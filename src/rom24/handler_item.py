@@ -260,18 +260,6 @@ class Items(
 
     # Item Attributes
     @property
-    def item_attribute_names(self):
-        """
-        return item_attributes flags as string
-
-        :return: :rtype: str
-        """
-        attributes = set({})
-        for astring in self.item_attributes:
-            attributes.add(item_attribute_strings[astring])
-        return ", ".join(name for name in attributes)
-
-    @property
     def item_attributes(self):
         # Item Attribute getter
         """

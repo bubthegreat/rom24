@@ -51,15 +51,6 @@ def _split_index_tail(entries, index_entries, key):
     return list(entries), []
 
 
-def _split_index_head(entries, index_entries, key):
-    """(index, own): the index's copies are the first len(index) entries
-    when their keys match the index's, in order."""
-    count = len(index_entries)
-    if count and [key(e) for e in entries[:count]] == [key(e) for e in index_entries]:
-        return list(entries[:count]), list(entries[count:])
-    return [], list(entries)
-
-
 def _bit_line(paf, weapon_case=True):
     if paf.where == merc.TO_AFFECTS:
         return "Adds %s affect.\n" % merc.affect_bit_name(paf.bitvector)
