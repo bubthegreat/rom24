@@ -17,10 +17,13 @@ reaches discord. The test asserts discord stays empty.
 The destructive commands only ever touch what the test made:
 - The actor stands in a scratch room the test builds, so "purge", "peace"
   and "restore room" only reach test-made characters and objects.
+- Two decoy mobs stand in the scratch room, named so that the protocol's
+  "x", "all", "all.x", "2.x" and "'a b'" find them before any boot mob.
 - Before a line that names a character (purge, transfer, restore, trust,
   switch, the channel penalties, ...), the test looks the name up the way
   the command will. A line whose name would reach a character the test did
-  not make is skipped.
+  not make is skipped. With the decoys, no player line is skipped, and the
+  mob actor skips only "purge self" (it would remove the actor).
 - "reboot" and "shutdown" run with comm.done, comm.close_socket and the
   descriptor list patched, so they cannot end the process; the descriptor
   list holds only the test's players.
@@ -70,6 +73,9 @@ ARGS = [
     "'a b'", "a" * 300,
 ]
 TARGETS = ["fuzztarget", "fuzzmob", "fuzzsword", "fuzzcarried", "self"]
+# Two test mobs whose names catch the protocol's "x", "all", "all.x", "2.x"
+# and "'a b'", so no line names a boot character.
+DECOY_NAMES = ["fuzzdecoy x all a b", "fuzzdecoytwo x"]
 EXTRA = {
     "nochannels": ["fuzztarget", "fuzzmob", "fuzztarget"],
     "noemote": ["fuzztarget", "fuzzmob", "fuzztarget"],
@@ -316,6 +322,7 @@ class _Targets:
     def __init__(self, room):
         self.room = room
         self.pc = self.mob = None
+        self.decoys = [None, None]
         self.sword = self.bag = self.inner = self.carried = None
         self.potion = self.drink = None
 
@@ -325,7 +332,23 @@ class _Targets:
         item.name = name
         return item
 
+    def _decoy(self, mob, name):
+        if mob is None or mob.instance_id not in instance.characters:
+            mob = spawn_mob(CITYGUARD, self.room, level=5)
+        _move(mob, self.room)
+        mob.name = name
+        fight.stop_fighting(mob, True)
+        mob.position = merc.POS_STANDING
+        return mob
+
     def ensure(self):
+        # The decoys stand in the actor's room, so get_char_world (which
+        # looks in the room first) finds them for "x", "all", "all.x",
+        # "2.x" and "'a b'" before any boot mob.
+        self.decoys = [
+            self._decoy(self.decoys[0], DECOY_NAMES[0]),
+            self._decoy(self.decoys[1], DECOY_NAMES[1]),
+        ]
         if self.pc is None or self.pc.instance_id not in instance.characters:
             self.pc = make_pc(name="Fuzztarget", level=5, room_vnum=ROOM)
         _move(self.pc, self.room)
@@ -351,13 +374,15 @@ class _Targets:
     def ids(self):
         return {
             thing.instance_id
-            for thing in (self.pc, self.mob)
+            for thing in [self.pc, self.mob] + self.decoys
             if thing is not None
         }
 
     def remove(self):
         _gone(self.pc)
         _gone(self.mob)
+        for decoy in self.decoys:
+            _gone(decoy)
         for item in (
             self.sword, self.inner, self.bag, self.carried, self.potion, self.drink
         ):
@@ -471,7 +496,8 @@ def test_act_wiz_part2_commands_survive_odd_input(
     pc = make_pc(name="Fuzzwiz%d" % level, level=level, room_vnum=ROOM)
     targets = _Targets(scratch)
     try:
-        _run_all(pc, targets, scratch)
+        # The decoys catch every protocol argument: nothing is skipped.
+        assert _run_all(pc, targets, scratch) == []
         if level == 1:
             # Every command here but "outfit" (level 0) is beyond a level 1
             # player: stock "Huh?". The port's DETAILED_INVALID_COMMANDS
@@ -503,6 +529,7 @@ def test_act_wiz_part2_commands_survive_an_npc_actor(
     actor.send = lambda text: actor.captured.append(text)
     targets = _Targets(scratch)
     try:
-        _run_all(actor, targets, scratch)
+        # Only "purge self", which would remove the actor itself.
+        assert _run_all(actor, targets, scratch) == ["purge self"]
     finally:
         _check_and_clean(discord, before, objects_before, rooms_before, scratch, targets, actor)
