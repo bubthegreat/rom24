@@ -1,0 +1,107 @@
+diff -ruN a/src/Makefile b/src/Makefile
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -1,8 +1,8 @@
+ CC      = gcc
+ PROF    = -O -g
+ NOCRYPT =
+-C_FLAGS =  -Wall $(PROF) $(NOCRYPT)
+-L_FLAGS =  $(PROF)
++C_FLAGS = -fcommon -w $(PROF) $(NOCRYPT)
++L_FLAGS = $(PROF) -fcommon
+ 
+ O_FILES = act_comm.o act_enter.o act_info.o act_move.o act_obj.o act_wiz.o \
+           alias.o ban.o comm.o const.o db.o db2.o effects.o fight.o flags.o \
+@@ -12,7 +12,7 @@
+ 
+ rom: $(O_FILES)
+ 	rm -f rom
+-	$(CC) $(L_FLAGS) -o rom $(O_FILES)
++	$(CC) $(L_FLAGS) -o rom $(O_FILES) -lcrypt
+ 
+ .c.o: merc.h
+ 	$(CC) -c $(C_FLAGS) $<
+diff -ruN a/src/comm.c b/src/comm.c
+--- a/src/comm.c
++++ b/src/comm.c
+@@ -171,13 +171,13 @@
+ int	listen		args( ( int s, int backlog ) );
+ */
+ 
+-int	close		args( ( int fd ) );
+-int	gettimeofday	args( ( struct timeval *tp, struct timezone *tzp ) );
+-int	read		args( ( int fd, char *buf, int nbyte ) );
+-int	select		args( ( int width, fd_set *readfds, fd_set *writefds,
+-			    fd_set *exceptfds, struct timeval *timeout ) );
+-int	socket		args( ( int domain, int type, int protocol ) );
+-int	write		args( ( int fd, char *buf, int nbyte ) );
++// int	close		args( ( int fd ) );
++// int	gettimeofday	args( ( struct timeval *tp, struct timezone *tzp ) );
++// int	read		args( ( int fd, char *buf, int nbyte ) );
++// int	select		args( ( int width, fd_set *readfds, fd_set *writefds,
++// 			    fd_set *exceptfds, struct timeval *timeout ) );
++// int	socket		args( ( int domain, int type, int protocol ) );
++// int	write		args( ( int fd, char *buf, int nbyte ) );
+ #endif
+ 
+ #if	defined(macintosh)
+diff -ruN a/src/tables.h b/src/tables.h
+--- a/src/tables.h
++++ b/src/tables.h
+@@ -25,29 +25,6 @@
+ *	ROM license, in the file Rom24/doc/rom.license			   *
+ ***************************************************************************/
+ 
+-/* game tables */
+-extern	const	struct	clan_type	clan_table[MAX_CLAN];
+-extern	const	struct	position_type	position_table[];
+-extern	const	struct	sex_type	sex_table[];
+-extern	const	struct	size_type	size_table[];
+-
+-/* flag tables */
+-extern	const	struct	flag_type	act_flags[];
+-extern	const	struct	flag_type	plr_flags[];
+-extern	const	struct	flag_type	affect_flags[];
+-extern	const	struct	flag_type	off_flags[];
+-extern	const	struct	flag_type	imm_flags[];
+-extern	const	struct	flag_type	form_flags[];
+-extern	const	struct	flag_type	part_flags[];
+-extern	const	struct	flag_type	comm_flags[];
+-extern	const	struct	flag_type	extra_flags[];
+-extern	const	struct	flag_type	wear_flags[];
+-extern	const	struct	flag_type	weapon_flags[];
+-extern	const	struct	flag_type	container_flags[];
+-extern	const	struct	flag_type	portal_flags[];
+-extern	const	struct	flag_type	room_flags[];
+-extern	const	struct	flag_type	exit_flags[];
+-
+ struct flag_type
+ {
+     char *name;
+@@ -79,3 +56,26 @@
+     char *name;
+ };
+ 
++/* game tables */
++extern	const	struct	clan_type	clan_table[MAX_CLAN];
++extern	const	struct	position_type	position_table[];
++extern	const	struct	sex_type	sex_table[];
++extern	const	struct	size_type	size_table[];
++
++/* flag tables */
++extern	const	struct	flag_type	act_flags[];
++extern	const	struct	flag_type	plr_flags[];
++extern	const	struct	flag_type	affect_flags[];
++extern	const	struct	flag_type	off_flags[];
++extern	const	struct	flag_type	imm_flags[];
++extern	const	struct	flag_type	form_flags[];
++extern	const	struct	flag_type	part_flags[];
++extern	const	struct	flag_type	comm_flags[];
++extern	const	struct	flag_type	extra_flags[];
++extern	const	struct	flag_type	wear_flags[];
++extern	const	struct	flag_type	weapon_flags[];
++extern	const	struct	flag_type	container_flags[];
++extern	const	struct	flag_type	portal_flags[];
++extern	const	struct	flag_type	room_flags[];
++extern	const	struct	flag_type	exit_flags[];
++

@@ -1,0 +1,420 @@
+diff -ruN a/src/comm.c b/src/comm.c
+--- a/src/comm.c
++++ b/src/comm.c
+@@ -110,6 +110,7 @@
+ #include <netdb.h>
+ #include <netinet/in.h>
+ #include <sys/socket.h>
++#include <netinet/tcp.h>	/* harness: TCP_NODELAY */
+ #include "telnet.h"
+ const	char	echo_off_str	[] = { IAC, WILL, TELOPT_ECHO, '\0' };
+ const	char	echo_on_str	[] = { IAC, WONT, TELOPT_ECHO, '\0' };
+@@ -306,6 +307,19 @@
+ char		    str_boot_time[MAX_INPUT_LENGTH];
+ time_t		    current_time;	/* time of this pulse */	
+ 
++/*
++ * Differential-harness state (0002-harness.patch).  Only harness_init()
++ * and the ROM_LOCKSTEP_PORT setup in main() change these, and both run
++ * only when ROM_HARNESS is set.  With it unset, harness_clock stays FALSE
++ * and both lockstep fds stay -1, so every hook below is skipped.
++ */
++bool		    harness_clock	= FALSE; /* ROM_EPOCH clock is on	*/
++time_t		    harness_epoch;	/* ROM_EPOCH			*/
++long		    harness_passes;	/* game-loop passes completed	*/
++int		    lockstep_listen	= -1;	/* lockstep listener	*/
++int		    lockstep_fd		= -1;	/* lockstep controller	*/
++unsigned char	    lockstep_byte;	/* last control byte (the ack)	*/
++
+ 
+ 
+ /*
+@@ -323,6 +337,10 @@
+ void	init_descriptor		args( ( int control ) );
+ bool	read_from_descriptor	args( ( DESCRIPTOR_DATA *d ) );
+ bool	write_to_descriptor	args( ( int desc, char *txt, int length ) );
++int	init_lockstep_socket	args( ( int port ) );
++void	lockstep_accept		args( ( void ) );
++bool	lockstep_wait		args( ( void ) );
++void	lockstep_ack		args( ( void ) );
+ #endif
+ 
+ 
+@@ -341,6 +359,7 @@
+ void	read_from_buffer	args( ( DESCRIPTOR_DATA *d ) );
+ void	stop_idling		args( ( CHAR_DATA *ch ) );
+ void    bust_a_prompt           args( ( CHAR_DATA *ch ) );
++void	harness_init		args( ( void ) );
+ 
+ 
+ int main( int argc, char **argv )
+@@ -364,6 +383,8 @@
+      */
+     gettimeofday( &now_time, NULL );
+     current_time 	= (time_t) now_time.tv_sec;
++    if ( getenv( "ROM_HARNESS" ) != NULL )
++	harness_init( );
+     strcpy( str_boot_time, ctime( &current_time ) );
+ 
+     /*
+@@ -414,6 +435,10 @@
+ 
+ #if defined(unix)
+     control = init_socket( port );
++    if ( getenv( "ROM_HARNESS" ) != NULL
++    &&   getenv( "ROM_LOCKSTEP_PORT" ) != NULL )
++	lockstep_listen = init_lockstep_socket(
++	    atoi( getenv( "ROM_LOCKSTEP_PORT" ) ) );
+     boot_db( );
+     sprintf( log_buf, "ROM is ready to rock on port %d.", port );
+     log_string( log_buf );
+@@ -491,10 +516,145 @@
+ 
+     return fd;
+ }
++
++
++
++/*
++ * Differential-harness lockstep (0002-harness.patch).
++ * The server listens on 127.0.0.1:ROM_LOCKSTEP_PORT and accepts one
++ * controller before its first pass.  Each byte the controller sends runs
++ * exactly one game-loop pass; after the output pass the server writes the
++ * same byte back.  When the controller closes, the game shuts down.
++ */
++int init_lockstep_socket( int port )
++{
++    static struct sockaddr_in sa_zero;
++    struct sockaddr_in sa;
++    int x = 1;
++    int fd;
++
++    if ( ( fd = socket( AF_INET, SOCK_STREAM, 0 ) ) < 0 )
++    {
++	perror( "Init_lockstep_socket: socket" );
++	exit( 1 );
++    }
++
++    if ( setsockopt( fd, SOL_SOCKET, SO_REUSEADDR,
++    (char *) &x, sizeof(x) ) < 0 )
++    {
++	perror( "Init_lockstep_socket: SO_REUSEADDR" );
++	close( fd );
++	exit( 1 );
++    }
++
++    sa		    = sa_zero;
++    sa.sin_family   = AF_INET;
++    sa.sin_port	    = htons( port );
++    sa.sin_addr.s_addr = htonl( INADDR_LOOPBACK );
++
++    if ( bind( fd, (struct sockaddr *) &sa, sizeof(sa) ) < 0
++    ||   listen( fd, 1 ) < 0 )
++    {
++	perror( "Init_lockstep_socket: bind/listen" );
++	close( fd );
++	exit( 1 );
++    }
++
++    return fd;
++}
++
++
++
++void lockstep_accept( void )
++{
++    int x = 1;
++
++    log_string( "Lockstep: waiting for the controller." );
++    do
++	lockstep_fd = accept( lockstep_listen, NULL, NULL );
++    while ( lockstep_fd < 0 && errno == EINTR );
++
++    if ( lockstep_fd < 0 )
++    {
++	perror( "Lockstep_accept: accept" );
++	exit( 1 );
++    }
++
++    close( lockstep_listen );
++    lockstep_listen = -1;
++    setsockopt( lockstep_fd, IPPROTO_TCP, TCP_NODELAY,
++	(char *) &x, sizeof(x) );
++    log_string( "Lockstep: controller connected." );
++    return;
++}
++
++
++
++/*
++ * Block until the next control byte.  FALSE when the controller is gone.
++ */
++bool lockstep_wait( void )
++{
++    int nRead;
++
++    for ( ; ; )
++    {
++	nRead = read( lockstep_fd, &lockstep_byte, 1 );
++	if ( nRead == 1 )
++	    return TRUE;
++	if ( nRead < 0 && errno == EINTR )
++	    continue;
++	log_string( "Lockstep: controller closed; shutting down." );
++	close( lockstep_fd );
++	lockstep_fd = -1;
++	return FALSE;
++    }
++}
++
++
++
++void lockstep_ack( void )
++{
++    int nWrite;
++
++    do
++	nWrite = write( lockstep_fd, &lockstep_byte, 1 );
++    while ( nWrite < 0 && errno == EINTR );
++    return;
++}
+ #endif
+ 
+ 
+ 
++/*
++ * Differential-harness setup (0002-harness.patch).  main() calls this
++ * only when ROM_HARNESS is set.  It turns on the harness commands and
++ * the ROM_EPOCH virtual clock:
++ *   current_time = ROM_EPOCH + passes / PULSE_PER_SECOND
++ * where passes counts completed game-loop passes.  It runs before
++ * boot_db, so time_info and the weather start from ROM_EPOCH too.
++ */
++void harness_init( void )
++{
++    char *epoch;
++
++    strcpy( harness_cmd_rngseed, "rngseed" );
++    strcpy( harness_cmd_rngstat, "rngstat" );
++
++    epoch = getenv( "ROM_EPOCH" );
++    if ( epoch != NULL && epoch[0] != '\0' )
++    {
++	harness_clock	= TRUE;
++	harness_epoch	= (time_t) atol( epoch );
++	harness_passes	= 0;
++	current_time	= harness_epoch;
++    }
++    log_string( "Harness: ROM_HARNESS is set." );
++    return;
++}
++
++
++
+ #if defined(macintosh) || defined(MSDOS)
+ void game_loop_mac_msdos( void )
+ {
+@@ -664,6 +824,10 @@
+     signal( SIGPIPE, SIG_IGN );
+     gettimeofday( &last_time, NULL );
+     current_time = (time_t) last_time.tv_sec;
++    if ( harness_clock )
++	current_time = harness_epoch + harness_passes / PULSE_PER_SECOND;
++    if ( lockstep_listen >= 0 )
++	lockstep_accept( );
+ 
+     /* Main loop */
+     while ( !merc_down )
+@@ -680,6 +844,12 @@
+ #endif
+ 
+ 	/*
++	 * Harness lockstep: each control byte runs exactly one pass.
++	 */
++	if ( lockstep_fd >= 0 && !lockstep_wait( ) )
++	    break;
++
++	/*
+ 	 * Poll all active descriptors.
+ 	 */
+ 	FD_ZERO( &in_set  );
+@@ -805,10 +975,18 @@
+ 
+ 
+ 	/*
++	 * Harness lockstep: the ack follows the output pass.
++	 */
++	if ( lockstep_fd >= 0 )
++	    lockstep_ack( );
++
++	/*
+ 	 * Synchronize to a clock.
+ 	 * Sleep( last_time + 1/PULSE_PER_SECOND - now ).
+ 	 * Careful here of signed versus unsigned arithmetic.
++	 * (Harness lockstep replaces the sleep with the wait above.)
+ 	 */
++	if ( lockstep_fd < 0 )
+ 	{
+ 	    struct timeval now_time;
+ 	    long secDelta;
+@@ -846,6 +1024,11 @@
+ 
+ 	gettimeofday( &last_time, NULL );
+ 	current_time = (time_t) last_time.tv_sec;
++	if ( harness_clock )
++	{
++	    harness_passes++;
++	    current_time = harness_epoch + harness_passes / PULSE_PER_SECOND;
++	}
+     }
+ 
+     return;
+@@ -882,6 +1065,14 @@
+ 	return;
+     }
+ 
++    if ( lockstep_fd >= 0 )
++    {
++	int nodelay = 1;
++
++	setsockopt( desc, IPPROTO_TCP, TCP_NODELAY,
++	    (char *) &nodelay, sizeof(nodelay) );
++    }
++
+     /*
+      * Cons a new descriptor.
+      */
+diff -ruN a/src/db.c b/src/db.c
+--- a/src/db.c
++++ b/src/db.c
+@@ -3023,6 +3023,12 @@
+ #if defined (OLD_RAND)
+ static  int     rgiState[2+55];
+ #endif
++
++/*
++ * Differential harness (0002-harness.patch): number_mm() calls since the
++ * last seed.  Only the harness rngstat command reads it.
++ */
++static	long	rng_calls;
+  
+ void init_mm( )
+ {
+@@ -3043,7 +3049,13 @@
+                         & ((1 << 30) - 1);
+     }
+ #else
+-    srandom(time(NULL)^getpid());
++    if ( getenv( "ROM_HARNESS" ) != NULL && getenv( "ROM_SEED" ) != NULL )
++    {
++	srandom( atoi( getenv( "ROM_SEED" ) ) );
++	rng_calls = 0;
++    }
++    else
++	srandom(time(NULL)^getpid());
+ #endif
+     return;
+ }
+@@ -3052,6 +3064,7 @@
+  
+ long number_mm( void )
+ {
++    rng_calls++;
+ #if defined (OLD_RAND)
+     int *piState;
+     int iState1;
+@@ -3370,3 +3383,35 @@
+ {
+     return;
+ }
++
++
++
++/*
++ * Differential-harness commands (0002-harness.patch).  They exist in
++ * cmd_table only when ROM_HARNESS is set (see interp.c).
++ *
++ * rngseed <n>: srandom(n), and the call counter starts again at 0.
++ */
++void do_rngseed( CHAR_DATA *ch, char *argument )
++{
++    char arg[MAX_INPUT_LENGTH];
++
++    one_argument( argument, arg );
++    srandom( atoi( arg ) );
++    rng_calls = 0;
++    return;
++}
++
++
++
++/*
++ * rngstat: the number of number_mm() calls since the last seed.
++ */
++void do_rngstat( CHAR_DATA *ch, char *argument )
++{
++    char buf[MAX_STRING_LENGTH];
++
++    sprintf( buf, "RNG calls: %ld\n\r", rng_calls );
++    send_to_char( buf, ch );
++    return;
++}
+diff -ruN a/src/interp.c b/src/interp.c
+--- a/src/interp.c
++++ b/src/interp.c
+@@ -59,6 +59,13 @@
+ 
+ 
+ /*
++ * Differential-harness command names (0002-harness.patch): empty unless
++ * ROM_HARNESS is set (see harness_init in comm.c).
++ */
++char	harness_cmd_rngseed	[8];
++char	harness_cmd_rngstat	[8];
++
++/*
+  * Command table.
+  */
+ const	struct	cmd_type	cmd_table	[] =
+@@ -352,6 +359,14 @@
+     { "prefix",		do_prefix,	POS_DEAD,	IM,  LOG_NORMAL, 1 },
+ 
+     /*
++     * Differential-harness commands (0002-harness.patch).  Keep them
++     * last, so no stock abbreviation changes.  With ROM_HARNESS unset
++     * their names are empty and the first one ends the table.
++     */
++    { harness_cmd_rngseed, do_rngseed, POS_DEAD, ML, LOG_NEVER, 1 },
++    { harness_cmd_rngstat, do_rngstat, POS_DEAD, ML, LOG_NEVER, 1 },
++
++    /*
+      * End of list.
+      */
+     { "",		0,		POS_DEAD,	 0,  LOG_NORMAL, 0 }
+diff -ruN a/src/interp.h b/src/interp.h
+--- a/src/interp.h
++++ b/src/interp.h
+@@ -63,6 +63,14 @@
+ extern	const	struct	cmd_type	cmd_table	[];
+ 
+ /*
++ * Differential-harness command names (0002-harness.patch).  They stay
++ * empty, so their cmd_table entries read as the end of the table, until
++ * harness_init() fills them in under ROM_HARNESS.
++ */
++extern	char	harness_cmd_rngseed	[];
++extern	char	harness_cmd_rngstat	[];
++
++/*
+  * Command functions.
+  * Defined in act_*.c (mostly).
+  */
+@@ -226,6 +234,8 @@
+ DECLARE_DO_FUN(	do_report	);
+ DECLARE_DO_FUN(	do_rescue	);
+ DECLARE_DO_FUN(	do_rest		);
++DECLARE_DO_FUN(	do_rngseed	);
++DECLARE_DO_FUN(	do_rngstat	);
+ DECLARE_DO_FUN(	do_restore	);
+ DECLARE_DO_FUN(	do_return	);
+ DECLARE_DO_FUN(	do_rset		);

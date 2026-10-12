@@ -1,0 +1,228 @@
+# Stock ROM 2.4b6 C build kit
+
+This kit builds the stock ROM 2.4b6 C server, adds the differential-harness
+hooks, and boots it locally. It is the C half of the differential harness:
+stock C and the Python port run side by side, one game-loop pass at a time,
+with the same random numbers.
+
+Only the patches and the scripts live in git. The build, the stock sources
+and the stock area files never get committed. The build lives in
+`.superpowers/stock_c/`, which git ignores.
+
+## Build
+
+```sh
+uv run python tools/stock_c/build.py            # prints .superpowers/stock_c/src/rom
+uv run python tools/stock_c/build.py --out DIR  # build somewhere else
+```
+
+`build.py` does four things:
+
+1. It deletes the output dir. It refuses when the dir is not empty and has
+   no `.stock_c_build` marker, so it never deletes a dir it did not make.
+2. It copies `.superpowers/ref/rom24b6/{src,area,player,gods,log,doc}` into
+   the output dir. The reference tree is only read.
+3. It applies `patches/*.patch` in name order with `patch -p1`.
+4. It runs `make -j<cpus>` in `src/`.
+
+The binary path is the only line on stdout. Patch and make output go to
+stderr. Each run starts from a fresh copy, so running it twice is safe.
+
+Needs: gcc 13, make, patch, and libcrypt (`-lcrypt`).
+
+The patches keep stock's trailing whitespace in their context lines.
+`build.py` applies them with `--ignore-whitespace`, so an editor or a hook
+that strips trailing whitespace does not break them.
+
+## Patches
+
+### 0001-modern-gcc.patch
+
+This is the smallest change that lets gcc 13 build stock. It changes no
+game behavior.
+
+- `tables.h`: the `/* game tables */` and `/* flag tables */` extern blocks
+  move below the struct definitions. gcc 13 rejects an array of an
+  incomplete struct type.
+- `comm.c` 174-180, in `#if defined(linux)`: the `close`, `gettimeofday`,
+  `read`, `select`, `socket` and `write` prototypes are commented out. They
+  clash with the system headers.
+- `Makefile`: `C_FLAGS = -fcommon -w $(PROF) $(NOCRYPT)`,
+  `L_FLAGS = $(PROF) -fcommon`, and the link adds `-lcrypt`.
+
+### 0002-harness.patch
+
+This adds only the harness hooks below. Each one runs only when
+`ROM_HARNESS` is set, or only when the lockstep socket is open (which needs
+`ROM_HARNESS`). With `ROM_HARNESS` unset, the command table and the game
+loop are exactly stock. The only line that runs either way is the counter
+`rng_calls++` in `number_mm()`. Nothing reads it unless the harness is on.
+
+Files: `comm.c` (main, game_loop_unix, init_descriptor, the lockstep
+socket), `db.c` (init_mm, number_mm, the two commands), `interp.c` and
+`interp.h` (the two command entries).
+
+### No 0003-64bit.patch
+
+The 64-bit sanity session (`test_a_64bit_sanity_session`) found no crash.
+A level-5 mortal can `look`, `kill` a Midgaard mob through 20 lockstep
+passes, `flee`, `recall`, `save` and `quit`, and the server stays up. So
+there is no third patch. If a later session finds a real 64-bit crash in
+normal play, fix only that crash in `0003-64bit.patch`, cite the stock
+line, and list it here as a stock-build fix, not a behavior change.
+
+## Run
+
+```python
+run.start(port, workdir, seed, epoch, lockstep_port) -> subprocess.Popen
+```
+
+`start()` lays out `workdir` and starts the server. The caller owns the
+process: kill it and wait for it when done.
+
+```
+workdir/area/      a copy of the build's area/ (the server's cwd)
+workdir/player/    pfiles (stock PLAYER_DIR "../player/")
+workdir/gods/      immortal logs (stock GOD_DIR "../gods/")
+workdir/log/
+workdir/src/rom    a copy of the binary, run as ../src/rom <port>
+workdir/rom.log    the server's stdout and stderr
+```
+
+`workdir/gods/` must exist. Stock `save_char_obj` (save.c 119-133) writes
+`../gods/<Name>` for an immortal and calls `fprintf` on the result without
+a NULL check, so an imp's `save` crashes without that dir.
+
+The environment is:
+
+```
+ROM_HARNESS=1 ROM_SEED=<seed> ROM_EPOCH=<epoch> ROM_LOCKSTEP_PORT=<lockstep_port> TZ=UTC
+```
+
+- A `None` argument leaves that one variable out. With no
+  `lockstep_port`, the server runs in real time (four passes a second).
+- `TZ=UTC` fixes what `ctime()` prints (the boot time and the log lines).
+- `start(..., harness=False)` sets none of the `ROM_*` variables. That is
+  plain stock.
+- Inherited `ROM_*` variables are always dropped first.
+
+As a script:
+
+```sh
+uv run python tools/stock_c/run.py --port 4100 --workdir /tmp/stock \
+    [--seed 7] [--epoch 1700000000] [--lockstep-port 4101] [--no-harness]
+```
+
+## Harness switches
+
+| Variable | Effect when `ROM_HARNESS` is set |
+|---|---|
+| `ROM_HARNESS` | Any value turns the harness on. Unset means stock. |
+| `ROM_SEED` | `init_mm` (start of `boot_db`) calls `srandom(atoi(ROM_SEED))` in place of `srandom(time(NULL)^getpid())`, and sets the RNG call counter to 0. |
+| `ROM_EPOCH` | Turns on the virtual clock (below). |
+| `ROM_LOCKSTEP_PORT` | Turns on lockstep mode (below). |
+
+Without `ROM_HARNESS`, the other three variables do nothing.
+
+## Lockstep protocol
+
+The Python port (`PYROM_HARNESS=1`) must speak this same protocol.
+
+1. **Listen.** The server listens on `127.0.0.1:<ROM_LOCKSTEP_PORT>`. C opens
+   this socket right after the game port, before `boot_db`. A controller
+   can connect as soon as it gets in, and the game port is open by then.
+2. **Accept.** After boot, before its first pass, the server accepts
+   exactly one controller connection. It blocks until the controller
+   connects. It accepts no second controller.
+3. **One byte, one pass.** Each byte the controller sends runs exactly one
+   game-loop pass. The server reads one byte, then runs the pass:
+   - poll every socket (`select` with a zero timeout);
+   - accept one new connection, if one is waiting;
+   - drop sockets with an error;
+   - input: each descriptor runs at most one line (stock `wait` and
+     `daze` rules apply);
+   - `update_handler()`;
+   - output: each descriptor with output gets it, then its prompt.
+4. **Ack.** After the output pass, the server writes back the same byte it
+   read. There is no sleep in lockstep mode.
+5. **Pipelining.** The controller may send N bytes at once. The server runs
+   N passes and writes N acks, in order, one per pass.
+6. **Shutdown.** When the controller closes its socket, the server stops at
+   the top of the next pass and exits with status 0. In C, `rom.log` then
+   says `Lockstep: controller closed; shutting down.`
+7. **Output before the ack.** In lockstep mode each player socket gets
+   `TCP_NODELAY`, so all output from a pass is sent before that pass's ack.
+   A controller should still read player output with a short timeout.
+
+### Virtual clock
+
+```
+current_time = ROM_EPOCH + passes / PULSE_PER_SECOND
+```
+
+- `passes` counts completed passes. `PULSE_PER_SECOND` is 4. The division
+  is integer division.
+- At boot (`boot_db`, which sets `time_info` and the weather),
+  `current_time = ROM_EPOCH`.
+- During the pass that the k-th control byte runs (k = 1, 2, 3, ...),
+  `current_time = ROM_EPOCH + (k - 1) / 4`.
+- C sets it in `main()` before `boot_db`, at the start of `game_loop_unix`,
+  and at the end of each pass, where stock calls `gettimeofday`.
+- The clock works without lockstep too. Then the passes come in real time.
+
+### Stock timing to expect
+
+These are stock behaviors. The port must match them, and a controller
+must allow for them.
+
+- **A new connection takes two passes to greet.** The pass that accepts a
+  socket polls before the accept, so the socket is not yet in `out_set`.
+  The greeting goes out in the next pass (comm.c `game_loop_unix`
+  659-850).
+- **A line runs in the first pass after it arrives**, unless the character
+  is in a wait state.
+- **`save` sets a wait state of 12 passes** (`4 * PULSE_VIOLENCE`), so the
+  next command waits.
+- **A combat round is 12 passes** (`PULSE_VIOLENCE`).
+- **Blank lines that arrive together count as one.** `read_from_buffer`
+  (comm.c 1203-1206) skips every newline after a line. Send the second
+  empty line only after the reply to the first one.
+
+## Harness commands
+
+Both commands are level 60 (`ML`), `POS_DEAD` and `LOG_NEVER`, with
+`show = 1`, so `wizhelp` lists them. They sit at the end of `cmd_table`,
+just before the terminating empty entry, so no stock abbreviation changes.
+With `ROM_HARNESS` unset, their names are empty strings. The first one
+then reads as the end of the table, and the commands do not exist.
+
+| Command | Effect | Output |
+|---|---|---|
+| `rngseed <n>` | `srandom(n)`, with `n` parsed by C `atoi`. The call counter is set to 0. | None. Only the prompt follows. |
+| `rngstat` | Reports the counter. | `RNG calls: <count>\n\r` |
+
+`<count>` is a decimal number. It is the number of `number_mm()` calls
+since the last seed: `ROM_SEED` at boot, or the last `rngseed`. Every stock
+RNG helper draws through `number_mm()`: `number_fuzzy`, `number_range`,
+`number_percent`, `number_door`, `number_bits` and `dice` (db.c 2938-3098).
+The harness always sends a plain non-negative decimal `n` below 2^31.
+
+## Making an imp
+
+Stock pfiles are text. To make an immortal implementor:
+
+1. Create a character through the nanny, then `quit`. That saves
+   `workdir/player/<Name>`.
+2. Change its `Levl <n>` line to `Levl 60`.
+3. Log back in. An immortal reads the `imotd`, then the `motd`.
+
+ROM 2.4b6 has no security field. `fread_char` (save.c 727) reads no `Sec`
+key. Trust (`Tru`) is optional: with no `Tru` line, trust is 0 and
+`get_trust` uses the level. So `Levl 60` alone is enough.
+
+## Tests
+
+`tests/tools/test_stock_c.py` boots the real server. Each test carries
+`@pytest.mark.stock_c` and skips when the build is missing, so the normal
+suite and CI stay green with no C build. Each server runs in a pytest tmp
+dir and is killed at teardown.
