@@ -17,6 +17,7 @@ What must hold:
 - No error reaches Discord.
 """
 import json
+import logging
 import pathlib
 
 import pytest
@@ -209,8 +210,9 @@ def _affect_types(encoded):
 
 
 @pytest.mark.parametrize("name", _player_names())
-def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
+def test_every_pfile_round_trips(booted_world, discord, monkeypatch, caplog, name):
     monkeypatch.setattr(merc, "current_time", 1_800_000_000)
+    caplog.set_level(logging.WARNING, logger="rom24.handler_item")
     original, files = copy_pfile_with_fresh_ids(REPO_PLAYERS / name[0].lower() / name, name)
 
     first = second = None
@@ -285,6 +287,11 @@ def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
                     assert _meaning(fields2[key]) == _meaning(fields1[key]), (
                         "%s: object %d's %s did not survive" % (name, item_id, key)
                     )
+        # Every real pfile's extra descriptions end in a copy that matches
+        # its index's today (wave 4 Task 5). _own_reversed uses the same
+        # split_index_tail as the load, so check the load's own verdict
+        # too: a split that never found the copy would warn here.
+        assert "adding no index copy" not in caplog.text
         assert discord.drain() == []
     finally:
         _gone(first)
