@@ -7,6 +7,7 @@ assert on captured output + world state.
 import hashlib
 import logging
 import os
+import random
 
 from rom24 import handler_pc, const, merc, instance, object_creator
 from rom24 import handler_item, living
@@ -177,6 +178,13 @@ def seed_digest(nodeid):
     that passes only by luck (wave-4 backlog item 41)."""
     salt = os.environ.get(SEED_SALT_ENV, "")
     return hashlib.sha256((salt + nodeid).encode("utf-8")).digest()
+
+
+def seed_rng(nodeid):
+    """Seed the game's RNG (the module-level random) for the test
+    `nodeid`, from the first 8 bytes of seed_digest(nodeid). The root
+    conftest's autouse _seed_rng calls this before every test."""
+    random.seed(int.from_bytes(seed_digest(nodeid)[:8], "big"))
 
 
 class BootWorldChangedWarning(UserWarning):

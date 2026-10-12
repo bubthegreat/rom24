@@ -1,7 +1,9 @@
-"""Wave 3, Task 15: a 200-pulse update_handler tick in a busy room.
+"""Wave 3, Task 15: 200 game-loop pulses in a busy room.
 
 update.c, effects.c and special.c own no commands, so this is the audit's
-fuzz step: update_handler runs 200 pulses over a room full of players,
+fuzz step: 200 comm.game_pulse() passes (wave 4 Task 1: the input pass
+with its wait and daze countdown, update_handler, then the output pass,
+as the live loop runs them) over a room full of players,
 aggressive mobs and a mob for every spec_fun in special.spec_table, with
 fights already going, wounds, poison, plague, a light burning down, an
 idler about to drop into the void, a link-dead idler about to be quit, and
@@ -39,7 +41,8 @@ import random
 import pytest
 
 from helpers import _room, make_pc, spawn_item, spawn_mob, tick_only
-from rom24 import effects, fight, handler_game, hotfix, instance, merc, nanny, special, update
+from rom24 import comm, effects, fight, handler_game, hotfix, instance, merc, nanny, special, update
+from rom24.miniboa.telnet import TelnetClient
 
 ROOM = 1  # The Void (Limbo area): no exits, city sector, not safe
 BASE_MOB = 3068  # the cityguard, used as a plain body for each spec_fun
@@ -123,9 +126,36 @@ def _plain(room, level):
     return mob
 
 
+class _TakesAll:
+    """A socket stand-in that takes every byte the output pass writes."""
+
+    def __init__(self, fileno):
+        self._fileno = fileno
+
+    def fileno(self):
+        return self._fileno
+
+    def send(self, data):
+        return len(data)
+
+    def close(self):
+        pass
+
+
 def _playing(pc):
-    pc.desc.is_connected = lambda state: state is nanny.con_playing
-    return pc.desc
+    """Put pc on a real TelnetClient in CON_PLAYING, wired the way login
+    wires it, so the input and output passes run for it: its output goes
+    through write_to_buffer, and process_output sends it with the prompt
+    (and the battle prompt in a fight). The socket number stays the
+    stand-in's (0), so the autosave turn is the same."""
+    d = TelnetClient(_TakesAll(pc.desc.fileno), ("127.0.0.1", 4000))
+    comm.init_descriptor(d)
+    d.send_buffer = ""  # drop the greeting
+    d.character = pc
+    pc.desc = d
+    pc.send = d.send
+    d.set_connected(nanny.con_playing)
+    return d
 
 
 def _fight(a, b):
@@ -406,9 +436,6 @@ def pinned_tick(monkeypatch):
     """200 pulses, seeded RNG, and every global the tick moves put back."""
     state = random.getstate()
     random.seed(20261009)
-    now = 1_000_000
-    monkeypatch.setattr(update, "get_precise_time", lambda: now)
-    monkeypatch.setattr(update, "previous_pulse", now - PULSES * merc.MILLISECONDS_PER_PULSE)
     monkeypatch.setattr(update, "pulse_area", 50)
     monkeypatch.setattr(update, "pulse_music", 1)
     monkeypatch.setattr(update, "pulse_npc", 1)
@@ -445,11 +472,18 @@ def test_update_handler_survives_200_pulses_in_a_busy_room(
     for name in EFFECTS:
         monkeypatch.setattr(effects, name, _counted(getattr(effects, name), ran))
     monkeypatch.setattr(update, "fight", _AggrCountingFight(ran))
-    monkeypatch.setattr(merc, "descriptor_list", [_playing(c) for c in chars if not c.is_npc() and c.desc])
+    # init_descriptor puts each new descriptor at the head of the list
+    # (stock new_descriptor), so empty it first: this test's descriptors
+    # must never reach the real one.
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    for c in chars:
+        if not c.is_npc() and c.desc:
+            _playing(c)
     real_characters = instance.characters
     tick_only(monkeypatch, *chars)
     try:
-        update.update_handler()
+        for _ in range(PULSES):
+            comm.game_pulse()
 
         assert discord.drain() == []
         assert ran == set(special.spec_table) | set(EFFECTS) | {AGGR_ATTACK}

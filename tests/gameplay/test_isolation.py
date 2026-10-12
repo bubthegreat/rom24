@@ -206,6 +206,25 @@ def test_the_seed_is_the_salted_node_id(monkeypatch):
     assert seed_digest("a/b.py::t") == hashlib.sha256(b"xa/b.py::t").digest()
 
 
+def test_seed_rng_uses_the_salt(monkeypatch):
+    """helpers.seed_rng is the body of the root conftest's _seed_rng. With
+    a salt set, the game's RNG draws what the salted digest gives, which
+    is not what the bare node id gives."""
+    import hashlib
+    import random
+
+    from helpers import seed_rng
+
+    def first_draw(text):
+        seed = int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "big")
+        return random.Random(seed).random()
+
+    monkeypatch.setenv("PYROM_TEST_SEED_SALT", "x")
+    seed_rng("a/b.py::t")
+    assert random.random() == first_draw("xa/b.py::t")
+    assert first_draw("xa/b.py::t") != first_draw("a/b.py::t")
+
+
 def test_the_rng_is_seeded_from_the_seed_digest(request):
     """The autouse _seed_rng fixture seeds the game's RNG (the module-level
     random) from seed_digest, with whatever salt this run has."""

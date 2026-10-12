@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "tests", "gameplay"))
 # rebuilds a worker's warning on the controller by importing the class's
 # module by name: "conftest" there is tests/conftest.py, not this file, so
 # a class defined here could not be found (wave-4 backlog item 39).
-from helpers import BootWorldChangedWarning, seed_digest  # noqa: E402
+from helpers import BootWorldChangedWarning, seed_rng  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -77,13 +77,12 @@ def _seed_rng(request):
     Without a seed per test, a test's rolls depend on how many draws the
     tests before it made, so a roll could pass in one file order and fail
     in another (Task 8: test_recited_scroll_stores_spell_name failed in
-    reverse order on a shared roll of 100). helpers.seed_digest makes the
-    seed: a stable hash of PYROM_TEST_SEED_SALT and the node id, so each
-    test's seed is the same in every order and every run, and a run with
-    another salt gives every test other rolls.
+    reverse order on a shared roll of 100). helpers.seed_rng does it, from
+    helpers.seed_digest: a stable hash of PYROM_TEST_SEED_SALT and the node
+    id, so each test's seed is the same in every order and every run, and
+    a run with another salt gives every test other rolls.
     """
-    digest = seed_digest(request.node.nodeid)
-    random.seed(int.from_bytes(digest[:8], "big"))
+    seed_rng(request.node.nodeid)
 
 
 @pytest.fixture(autouse=True)
