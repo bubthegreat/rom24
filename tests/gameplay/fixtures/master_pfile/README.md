@@ -2,9 +2,9 @@
 
 A real pfile tree, written by master's own save code (commit `6df7696`), not
 hand-built. Task 3 uses it for the Review Focus 1 round-trip test
-(`test_master_pfile_round_trips_twice_stably` in
-`tests/gameplay/test_wave4_pfile_repairs.py`). Task 5 reuses it; keep this
-name stable for that.
+(`test_fixture_pfile_round_trips_twice_stably` in
+`tests/gameplay/test_wave4_pfile_repairs.py`, parametrized over this fixture
+and `wave2_pfile`). Task 5 reuses it; keep this name stable for that.
 
 ## What the character has
 
@@ -36,3 +36,11 @@ ids) are from that one boot and are not meaningful on their own; a load
 re-resolves the room by `_room_vnum` and never trusts a saved pet/master/
 leader id (see `handler_pc.Pc.__init__`). A test that loads this fixture
 should work from a *copy* in `tmp_path`, never this file in place.
+
+Round 1 review (finding I5): this fixture's own saved ids (7546-7551) can
+collide with ids the booted test world has already handed out by the time
+a test runs -- a plain copy once crashed `extract` on a collision. Copy it
+in with `helpers.copy_pfile_with_fresh_ids(FIXTURE_DIR, "Wave4Fixture")`,
+not a plain `shutil.copytree`: it remaps every instance id in `player.json`
+and every `inventory/*.json` file to a fresh one above anything already
+live, the same way a real reboot's instance tracker would.

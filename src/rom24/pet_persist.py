@@ -118,7 +118,7 @@ def pet_block(ch):
 
 def repair_old_pet(block):
     """Wave 4 Task 3 one-time repair (backlog item 35; save.c fwrite_pet
-    367-396 / fread_pet 1150-1231).
+    330-400, its Act write at 361-362 / fread_pet 1150-1231).
 
     Task 16 fixed two bugs in the mob index loader: a mob's armor was a
     tenth of the stock value (db2.c 263-266 never multiplied by 10), and

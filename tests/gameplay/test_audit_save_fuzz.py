@@ -17,11 +17,11 @@ What must hold:
 - No error reaches Discord.
 """
 import json
-import os
 import pathlib
-import shutil
 
 import pytest
+
+from helpers import copy_pfile_with_fresh_ids
 
 from rom24 import handler_pc, instance, merc, settings
 
@@ -29,7 +29,6 @@ REPO_PLAYERS = pathlib.Path(__file__).resolve().parents[2] / "src" / "data" / "p
 PC_KEY = "__class__/rom24.handler_pc.Pc"
 ITEM_KEY = "__class__/rom24.handler_item.Items"
 AFFECT_KEY = "__class__/rom24.handler_game.AFFECT_DATA"
-EQUIPPED_KEY = "__class__/rom24.equipment.Equipped"
 BIT_KEY = "__class__/rom24.bit.Bit"
 
 # Fields a load sets whatever the pfile holds (stock load_char_obj and
@@ -92,70 +91,40 @@ LOAD_SETS = {
     "pet_save",
     "alias",
     "id",
-    # Parity wave 4 Task 3: the one-time repairs in Pc._repair_wave4 (items
-    # 23 and 36) can change a saved trust of 1 or an old [48, 48, 48, 0]
-    # condition order on the very first load of a pfile with no "wave4" in
-    # its "repairs" list. Bub, Smoke165 and Ztestchar (wave-4 backlog item
-    # 36) are exactly such pfiles.
-    "_trust",
-    "condition",
 }
+
+# Parity wave 4 Task 3: the one-time repairs in Pc._repair_wave4 (items 23
+# and 36) can change _trust or condition on the very first load of a pfile
+# with no "wave4" in its "repairs" list -- but only for the exact saved
+# value each repair targets, never any other. Rather than exempting both
+# fields outright (which would hide an over-broad repair touching a value
+# it should leave alone), the first-load check below computes the one
+# value each repair is allowed to produce and requires every other value
+# to survive unchanged. Ztestchar (wave-4 backlog item 36) is a real pfile
+# whose condition changes this way; no local pfile has a saved trust of 1.
+_WAVE4_FIELDS = {"_trust", "condition"}
+
+
+def _wave4_expected(key, value, original):
+    """What `key` must read after a first load, given its saved `value` in
+    `original` (the full saved Pc fields) -- the repair's own narrow
+    condition from Pc._repair_wave4, or `value` unchanged if it does not
+    apply. Mirrors the repair exactly, so a mutant that is broader (or
+    narrower) than the real one shows up as a mismatch here."""
+    if "wave4" in (original.get("repairs") or []):
+        return value
+    level = original.get("level", 0)
+    if key == "_trust":
+        return 0 if (value == 1 and level > 1) else value
+    if key == "condition":
+        return [0, 48, 48, 48] if value == [48, 48, 48, 0] else value
+    return value
 
 
 def _player_names():
     if not REPO_PLAYERS.is_dir():
         return []
     return sorted(p.parent.name for p in REPO_PLAYERS.glob("*/*/player.json"))
-
-
-def _fresh_id():
-    instance.max_instance_id += 1
-    return instance.max_instance_id
-
-
-def _copy_with_fresh_ids(name):
-    """Copy one pfile into the scratch PLAYER_DIR, every instance id moved
-    to a fresh one, and return the copied player.json's fields and
-    {new id: the copied object file's fields}."""
-    src = REPO_PLAYERS / name[0].lower() / name
-    dst = pathlib.Path(handler_pc.pfile_dir(name))
-    shutil.copytree(src, dst)
-    with open(dst / "player.json") as fp:
-        player = json.load(fp)
-    fields = player[PC_KEY]
-    item_files = {}
-    for folder in ("inventory", "equipment"):
-        for path in (dst / folder).glob("*-item.json") if (dst / folder).is_dir() else ():
-            item_files[int(path.name.split("-")[0])] = path
-    files = {}
-    old_ids = {fields["instance_id"], *item_files}
-    new_id = {old: _fresh_id() for old in sorted(old_ids)}
-
-    def moved(value):
-        return new_id.get(value, value) if isinstance(value, int) else value
-
-    fields["instance_id"] = moved(fields["instance_id"])
-    fields["inventory"] = [moved(i) for i in fields.get("inventory", [])]
-    slots = fields.get("slots")
-    if isinstance(slots, dict) and EQUIPPED_KEY in slots:
-        pairs = slots[EQUIPPED_KEY]["equipped"]["__type__/OrderedDict"]
-        slots[EQUIPPED_KEY]["equipped"]["__type__/OrderedDict"] = [
-            [slot, moved(item_id)] for slot, item_id in pairs
-        ]
-    with open(dst / "player.json", "w") as fp:
-        json.dump(player, fp)
-    for old, path in item_files.items():
-        with open(path) as fp:
-            data = json.load(fp)
-        item = data[ITEM_KEY]
-        item["instance_id"] = moved(item["instance_id"])
-        item["inventory"] = [moved(i) for i in item.get("inventory", [])]
-        item["_environment"] = moved(item.get("_environment"))
-        os.remove(path)
-        with open(path.parent / ("%d-item.json" % new_id[old]), "w") as fp:
-            json.dump(data, fp)
-        files[new_id[old]] = item
-    return fields, files
 
 
 def _encode(obj):
@@ -234,7 +203,7 @@ def _affect_types(encoded):
 @pytest.mark.parametrize("name", _player_names())
 def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
     monkeypatch.setattr(merc, "current_time", 1_800_000_000)
-    original, files = _copy_with_fresh_ids(name)
+    original, files = copy_pfile_with_fresh_ids(REPO_PLAYERS / name[0].lower() / name, name)
 
     first = second = None
     try:
@@ -267,11 +236,15 @@ def test_every_pfile_round_trips(booted_world, discord, monkeypatch, name):
             ]
             assert _affect_types(fields1["affected"])[: len(kept_affects)] == _affect_types(kept_affects)[::-1]
 
-        # The first load keeps every field it does not set itself.
+        # The first load keeps every field it does not set itself. _trust
+        # and condition are not in LOAD_SETS: they may change, but only to
+        # the one value Pc._repair_wave4 would produce (_wave4_expected);
+        # any other saved value must survive untouched.
         for key, value in original.items():
             if key in LOAD_SETS or key not in snap1:
                 continue
-            assert _meaning(snap1[key]) == _meaning(value), "%s: %s changed at load" % (name, key)
+            want = _wave4_expected(key, value, original) if key in _WAVE4_FIELDS else value
+            assert _meaning(snap1[key]) == _meaning(want), "%s: %s changed at load" % (name, key)
 
         first.save()
         _gone(first)

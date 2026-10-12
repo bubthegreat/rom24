@@ -5,14 +5,21 @@ Tests build a real playable Pc + mobs/items in a room, run command STRINGS via
 assert on captured output + world state.
 """
 import hashlib
+import json
 import logging
 import os
+import pathlib
 import random
+import shutil
 
 from rom24 import handler_pc, const, merc, instance, object_creator
 from rom24 import handler_item, living
 
 logger = logging.getLogger(__name__)
+
+_PC_KEY = "__class__/rom24.handler_pc.Pc"
+_ITEM_KEY = "__class__/rom24.handler_item.Items"
+_EQUIPPED_KEY = "__class__/rom24.equipment.Equipped"
 
 
 class _Desc:
@@ -121,6 +128,72 @@ def corpse_in_room(room):
         if it in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC) or "corpse" in (item.name or "").lower():
             return item
     return None
+
+
+def _fresh_instance_id():
+    instance.max_instance_id += 1
+    return instance.max_instance_id
+
+
+def copy_pfile_with_fresh_ids(src_dir, name):
+    """Copy a pfile tree (player.json, login.json, inventory/*.json, and
+    the legacy equipment/ folder if present) from `src_dir` into this
+    test's PLAYER_DIR under `name` (handler_pc.pfile_dir), with every
+    instance id moved to a fresh one above any id the booted test world
+    has already handed out this run -- the same remap a live reboot's
+    instance tracker applies. Returns (the copied player.json's Pc
+    fields, {new id: the copied object file's fields}).
+
+    A pfile or fixture with its own saved ids can collide with ids the
+    booted world mints during the test (parity wave 4 Task 3 round 1,
+    finding I5): copying it in under its original ids risks reusing one
+    that is already live. Shared by test_audit_save_fuzz.py (every real
+    pfile under src/data/players) and test_wave4_pfile_repairs.py (the
+    wave4 fixtures); Task 5 can reuse it too.
+    """
+    src_dir = pathlib.Path(src_dir)
+    dst = pathlib.Path(handler_pc.pfile_dir(name))
+    # A fixture folder's own README.md (how it was made) is not part of
+    # the pfile format; never copy it in alongside player.json.
+    shutil.copytree(src_dir, dst, ignore=shutil.ignore_patterns("README.md"))
+    with open(dst / "player.json") as fp:
+        player = json.load(fp)
+    fields = player[_PC_KEY]
+    item_files = {}
+    for folder in ("inventory", "equipment"):
+        folder_path = dst / folder
+        if folder_path.is_dir():
+            for path in folder_path.glob("*-item.json"):
+                item_files[int(path.name.split("-")[0])] = path
+    files = {}
+    old_ids = {fields["instance_id"], *item_files}
+    new_id = {old: _fresh_instance_id() for old in sorted(old_ids)}
+
+    def moved(value):
+        return new_id.get(value, value) if isinstance(value, int) else value
+
+    fields["instance_id"] = moved(fields["instance_id"])
+    fields["inventory"] = [moved(i) for i in fields.get("inventory", [])]
+    slots = fields.get("slots")
+    if isinstance(slots, dict) and _EQUIPPED_KEY in slots:
+        pairs = slots[_EQUIPPED_KEY]["equipped"]["__type__/OrderedDict"]
+        slots[_EQUIPPED_KEY]["equipped"]["__type__/OrderedDict"] = [
+            [slot, moved(item_id)] for slot, item_id in pairs
+        ]
+    with open(dst / "player.json", "w") as fp:
+        json.dump(player, fp)
+    for old, path in item_files.items():
+        with open(path) as fp:
+            data = json.load(fp)
+        item = data[_ITEM_KEY]
+        item["instance_id"] = moved(item["instance_id"])
+        item["inventory"] = [moved(i) for i in item.get("inventory", [])]
+        item["_environment"] = moved(item.get("_environment"))
+        os.remove(path)
+        with open(path.parent / ("%d-item.json" % new_id[old]), "w") as fp:
+            json.dump(data, fp)
+        files[new_id[old]] = item
+    return fields, files
 
 
 class TickCharList(dict):

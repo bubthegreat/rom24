@@ -6,17 +6,28 @@ Each repair runs once, the first time an older pfile loads, keyed by a new
 "repairs": ["wave4"] marker (the same pattern as "list_order", Task 2). A
 pfile already carrying "wave4" in that list is left alone. See
 Pc.__init__ (_repair_wave4) and pet_persist.repair_old_pet.
+
+Round 1 review findings (I1-I5, M1-M4) folded in: the marker now keeps any
+entry it does not recognize (I1); every repair has a negative case pinning
+its exact, narrow condition, not just its positive one (I3); the fixture
+round-trip checks what the FIRST load keeps, not only that two later saves
+agree (I4); and the fixtures load with fresh instance ids, so their own
+saved ids cannot collide with the booted test world's (I5).
 """
 import json
 import os
-import shutil
 
-from helpers import _room, make_pc
+import pytest
 
-from rom24 import bit, game_utils, handler_pc, instance, merc, object_creator, settings, tables
+from helpers import copy_pfile_with_fresh_ids, make_pc
+
+from rom24 import bit, game_utils, handler_pc, instance, merc, settings, tables
 
 PC_KEY = "__class__/rom24.handler_pc.Pc"
-FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "fixtures", "master_pfile")
+FIXTURES = {
+    "master": os.path.join(os.path.dirname(__file__), "fixtures", "master_pfile"),
+    "wave2": os.path.join(os.path.dirname(__file__), "fixtures", "wave2_pfile"),
+}
 
 
 def _player_path(name):
@@ -109,6 +120,27 @@ def test_trust_1_above_level_1_becomes_0(booted_world, discord):
     assert discord.drain() == []
 
 
+def test_trust_other_than_1_is_untouched(booted_world, discord):
+    """Finding I3: the repair's condition is narrow -- exactly trust 1, not
+    "any nonzero trust". An over-broad repair that wiped any trust above
+    level 1 would erase a live immortal's trust grant (2, or a demigod's
+    60) on their very next login."""
+    for trust in (2, 60):
+        name = "Reptrust%d" % trust
+        pc = make_pc(name, level=10)
+        pc.save(force=True)
+        pc.extract(True)
+        _edit_pfile(name, **{"_trust": trust, "repairs": []})
+
+        loaded = _load(name)
+        try:
+            assert loaded._trust == trust
+        finally:
+            _gone(loaded)
+
+    assert discord.drain() == []
+
+
 # --- item 36: the old [48, 48, 48, 0] condition order ------------------------
 
 
@@ -194,6 +226,83 @@ def test_played_zero_gets_three_hours_per_level(booted_world, discord):
     assert discord.drain() == []
 
 
+def test_played_above_zero_is_untouched(booted_world, discord):
+    """Finding I3: the repair's condition is narrow -- exactly played 0,
+    not "any played time below 3 hours per level". An over-broad repair
+    that raised any low played time would overwrite real session time."""
+    pc = make_pc("Repplayedsome", level=25)
+    pc.save(force=True)
+    pc.extract(True)
+    _edit_pfile("Repplayedsome", played=100, repairs=[])
+
+    loaded = _load("Repplayedsome")
+    try:
+        assert loaded.played == 100
+    finally:
+        _gone(loaded)
+
+    assert discord.drain() == []
+
+
+# --- items 23 and 36: the repair never runs twice ----------------------------
+
+
+def test_pfile_with_wave4_marker_is_left_alone(booted_world, discord):
+    """Finding I3: the gate itself is pinned, separately from each
+    repair's own condition. A pfile that already carries "wave4" keeps
+    trust 1, the old condition order and played 0 exactly, even though
+    each value alone would otherwise trigger its repair."""
+    pc = make_pc("Repmarked", level=10)
+    pc.save(force=True)
+    pc.extract(True)
+    _edit_pfile(
+        "Repmarked",
+        **{
+            "_trust": 1,
+            "condition": [48, 48, 48, 0],
+            "played": 0,
+            "repairs": ["wave4"],
+        },
+    )
+
+    loaded = _load("Repmarked")
+    try:
+        assert loaded._trust == 1
+        assert loaded.condition == [48, 48, 48, 0]
+        assert loaded.played == 0
+    finally:
+        _gone(loaded)
+
+    assert discord.drain() == []
+
+
+# --- finding I1: an unrecognized "repairs" entry is kept, not dropped -------
+
+
+def test_unknown_repair_marker_survives_a_load_and_save(booted_world, discord):
+    """Finding I1: a pfile saved with ["wave4", "wave5"] must come back
+    with both, not just ["wave4"]. Dropping an entry this code does not
+    know about would make a rollback and redeploy re-run a later wave's
+    one-time repairs on every player who logged in during the gap --
+    Task 5 is about to reuse this exact marker list."""
+    pc = make_pc("Repfuture", level=10)
+    pc.save(force=True)
+    pc.extract(True)
+    _edit_pfile("Repfuture", repairs=["wave4", "wave5"])
+
+    loaded = _load("Repfuture")
+    try:
+        # Already marked "wave4": no repair runs, even though nothing
+        # here would trigger one anyway.
+        loaded.save(force=True)
+        saved = _read_pfile("Repfuture")
+        assert saved["repairs"] == ["wave4", "wave5"]
+    finally:
+        _gone(loaded)
+
+    assert discord.drain() == []
+
+
 # --- item 35: an old pet's leaked armor and ACT_CLERIC -----------------------
 
 
@@ -217,6 +326,16 @@ def _old_pet_block(vnum, armor, act_bits):
         "mod_stat": [0, 0, 0, 0, 0],
         "affected": [],
     }
+
+
+def _template_with_act_cleric():
+    """A real mob index whose own act already has ACT_CLERIC, so a pet
+    from it must keep the bit (the leak the repair clears is the exact
+    opposite case: a saved act with it that the index lacks)."""
+    for template in instance.npc_templates.values():
+        if template.act.is_set(merc.ACT_CLERIC):
+            return template
+    return None
 
 
 def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, discord):
@@ -249,9 +368,13 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
     finally:
         _gone(loaded)
 
-    # A pet whose AC differs for a real reason (an armor spell, here) keeps
-    # its own AC; only the stale-index-bug value is replaced.
-    spelled_armor = [a - 20 for a in template.armor]
+    # A pet whose AC differs for a real reason (an armor spell on top of
+    # the old bug, here) keeps its own AC; only the exact stale-index-bug
+    # value is replaced. c_div(a, 10) - 20 is a realistic near miss: it is
+    # NOT the bugged value, so the repair must leave it alone (finding
+    # I3 / minor M2 -- a plain "a - 20" was too far from the bugged value
+    # to catch a repair that checks "roughly a tenth" instead of exactly).
+    spelled_armor = [game_utils.c_div(a, 10) - 20 for a in template.armor]
     pc2 = make_pc("Reppetspell", level=10)
     pc2._pet_save = _old_pet_block(vnum, list(spelled_armor), template.act.bits)
     pc2.save(force=True)
@@ -267,38 +390,125 @@ def test_old_pet_gets_stock_armor_and_loses_leaked_act_cleric(booted_world, disc
     assert discord.drain() == []
 
 
-# --- Review Focus 1: a master-format pfile round-trips stably ---------------
+def test_old_pet_act_cleric_from_the_index_itself_is_kept(booted_world, discord):
+    """Finding I3: the repair's act condition is narrow -- it clears
+    ACT_CLERIC only when the INDEX lacks it. An over-broad repair that
+    stripped the bit unconditionally would also strip it from a mob whose
+    index genuinely has it."""
+    template = _template_with_act_cleric()
+    assert template is not None, "no mob index carries ACT_CLERIC; pick another fixture mob"
+
+    pc = make_pc("Reppetcleric", level=10)
+    pc._pet_save = _old_pet_block(template.vnum, list(template.armor), template.act.bits)
+    pc.save(force=True)
+    pc.extract(True)
+    _edit_pfile("Reppetcleric", repairs=[])
+
+    loaded = _load("Reppetcleric")
+    try:
+        assert loaded._pet_save["act"].is_set(merc.ACT_CLERIC)
+    finally:
+        _gone(loaded)
+
+    assert discord.drain() == []
 
 
-def test_master_pfile_round_trips_twice_stably(booted_world, discord):
-    """The fixture at tests/gameplay/fixtures/master_pfile/ is a real pfile
-    tree, written by master's own save code (see its README.md), copied
-    fresh into this test's redirected PLAYER_DIR (the root conftest's
-    `_no_repo_writes` points settings.PLAYER_DIR at a tmp_path for every
-    test). It has never had the wave4 repairs, so the first load runs
-    them; the second load must find nothing left to do, and both saves
-    must agree field for field, apart from timestamps."""
+# --- Review Focus 1: a fixture pfile round-trips stably ----------------------
+
+BAG_VNUM = 3032
+DAGGER_VNUM = 3020
+SMALL_SWORD_VNUM = 3021
+SCHOOL_SWORD_VNUM = merc.OBJ_VNUM_SCHOOL_SWORD
+SCHOOL_VEST_VNUM = merc.OBJ_VNUM_SCHOOL_VEST
+PET_VNUM = merc.MOB_VNUM_FIDO
+
+
+def _find_by_vnum(item_ids, vnum):
+    for item_id in item_ids:
+        item = instance.items.get(item_id)
+        if item is not None and item.vnum == vnum:
+            return item
+    return None
+
+
+def _assert_fixture_data_survived(loaded):
+    """Finding I4: what the FIRST load must keep -- the pet, the bag and
+    its two items, both worn slots, the affect, both aliases and the
+    title -- checked directly, not only inferred from two later saves
+    agreeing with each other."""
+    assert loaded._pet_save is not None
+    assert loaded._pet_save["vnum"] == PET_VNUM
+
+    bag = _find_by_vnum(loaded.inventory, BAG_VNUM)
+    assert bag is not None, "the fixture's bag did not survive the load"
+    assert {instance.items[i].vnum for i in bag.inventory} == {
+        DAGGER_VNUM,
+        SMALL_SWORD_VNUM,
+    }
+
+    worn = {slot: item_id for slot, item_id in loaded.equipped.items() if item_id}
+    assert instance.items[worn["main_hand"]].vnum == SCHOOL_SWORD_VNUM
+    assert instance.items[worn["body"]].vnum == SCHOOL_VEST_VNUM
+
+    armor_affects = [a for a in loaded.affected if a.type == "armor"]
+    assert len(armor_affects) == 1
+    assert armor_affects[0].modifier == -20
+    assert armor_affects[0].location == merc.APPLY_AC
+
+    assert loaded.alias == {"k": "kill", "l": "look"}
+    assert loaded._title == " the Fixture Maker"
+
+
+def _snapshot_tree(name):
+    """{relative path: decoded JSON} for player.json and every
+    inventory/*.json file this pfile currently has on disk (finding I4:
+    compare the item files too, not only player.json)."""
+    base = handler_pc.pfile_dir(name)
+    snap = {}
+    with open(os.path.join(base, "player.json")) as fp:
+        snap["player.json"] = json.load(fp)
+    inv_dir = os.path.join(base, "inventory")
+    if os.path.isdir(inv_dir):
+        for fname in sorted(os.listdir(inv_dir)):
+            with open(os.path.join(inv_dir, fname)) as fp:
+                snap[os.path.join("inventory", fname)] = json.load(fp)
+    return snap
+
+
+@pytest.mark.parametrize("fixture", sorted(FIXTURES))
+def test_fixture_pfile_round_trips_twice_stably(booted_world, discord, fixture):
+    """The fixture at tests/gameplay/fixtures/<fixture>_pfile/ is a real
+    pfile tree, written by that era's own save code (see its README.md).
+    Finding I5: it loads with fresh instance ids (copy_pfile_with_fresh_
+    ids), since its own saved ids can collide with ones the booted test
+    world has already handed out. Neither fixture has ever had the wave4
+    repairs, so the first load runs them; that load must lose none of
+    the pet, the container, the worn gear, the affect, the aliases or the
+    title; the second load must find nothing left to do; and both saves
+    must agree field for field, file for file, apart from timestamps."""
     name = "Wave4Fixture"
-    dest = handler_pc.pfile_dir(name)
-    shutil.copytree(FIXTURE_DIR, dest, ignore=shutil.ignore_patterns("README.md"))
+    copy_pfile_with_fresh_ids(FIXTURES[fixture], name)
 
     loaded = _load(name)
     try:
+        _assert_fixture_data_survived(loaded)
+
         loaded.save(force=True)
-        first = _read_pfile(name)
+        first = _snapshot_tree(name)
         _gone(loaded)
 
         reloaded = _load(name)
         try:
+            _assert_fixture_data_survived(reloaded)
             reloaded.save(force=True)
-            second = _read_pfile(name)
+            second = _snapshot_tree(name)
         finally:
             _gone(reloaded)
 
         _scrub_timestamps(first)
         _scrub_timestamps(second)
         assert first == second
-        assert first["repairs"] == ["wave4"]
+        assert first["player.json"][PC_KEY]["repairs"] == ["wave4"]
     finally:
         _gone(loaded)
 

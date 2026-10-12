@@ -147,6 +147,12 @@ class Pc(living.Living):
         # The pfile's saved pet block (stock #PET), held until
         # nanny.con_read_motd rebuilds the pet (pet_persist.restore_pet).
         self._pet_save = None
+        # The pfile's saved "repairs" marker list (parity wave 4 Task 3),
+        # kept as loaded so a save can add this wave's entry without
+        # dropping one a later wave already wrote (see the save-time use
+        # below and REPAIRS above). to_json skips this; "repairs" is what
+        # it writes instead.
+        self._repairs = []
         # The note/idea/penalty/news/changes post currently being composed
         # (stock ch->pnote). Never persisted -- stock never saves it either,
         # so it is lost at quit, same as stock.
@@ -177,7 +183,12 @@ class Pc(living.Living):
                 oldest_first = kwargs.pop("list_order", None) != LIST_ORDER
                 # A pfile without "wave4" in its saved repairs has never
                 # had the Task 3 one-time fixes (see _repair_wave4 below).
-                needs_wave4_repairs = "wave4" not in (kwargs.pop("repairs", None) or [])
+                # The whole list is kept, not just whether "wave4" is in
+                # it: a later wave's own marker must survive this load and
+                # this save too, even if that wave's code is not running
+                # (a rollback, or this one just not having run yet).
+                self._repairs = list(kwargs.pop("repairs", None) or [])
+                needs_wave4_repairs = "wave4" not in self._repairs
                 # Stock fread_char "LogO" (save.c 997): when the pfile was
                 # saved. It starts at current_time (733) for a pfile with none.
                 lastlogoff = kwargs.pop("logoff", merc.current_time)
@@ -486,7 +497,7 @@ class Pc(living.Living):
         """Parity wave 4 Task 3, owner ruling 2026-10-12 ("Saved data,
         repaired once on load"): one-time fixes for data a pfile saved
         before a bug fix still carries. Each runs at most once per
-        character (see `needs_wave4_repairs` above and REPAIRS below), and
+        character (see `needs_wave4_repairs` and REPAIRS, both above), and
         each logs once, by name, only when it actually changes something.
 
         - item 23 (recycle.c new_char): the port's Pc constructor used to
@@ -1163,6 +1174,7 @@ class Pc(living.Living):
                 "_last_saved",
                 "_md5",
                 "_pet_save",
+                "_repairs",
                 "pnote",
                 "_char_list_name",
                 # Stock save.c fwrite_char never writes ch->reply: it is a
@@ -1245,7 +1257,14 @@ class Pc(living.Living):
         tmp_dict["list_order"] = LIST_ORDER
         # Every wave4 one-time repair has already run (see REPAIRS,
         # _repair_wave4): a pfile this save writes never needs them again.
-        tmp_dict["repairs"] = REPAIRS
+        # Keep whatever marker this pfile already had (self._repairs, as
+        # loaded) and add only the entries it is missing from REPAIRS, so
+        # an unknown or future marker this code does not know about is
+        # never dropped. Never write the shared REPAIRS list itself: two
+        # characters saving in the same process must not share one list.
+        tmp_dict["repairs"] = self._repairs + [
+            entry for entry in REPAIRS if entry not in self._repairs
+        ]
 
         cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
         return {cls_name: outer_encoder(tmp_dict)}
