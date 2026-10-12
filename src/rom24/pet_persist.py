@@ -116,6 +116,46 @@ def pet_block(ch):
     return block
 
 
+def repair_old_pet(block):
+    """Wave 4 Task 3 one-time repair (backlog item 35; save.c fwrite_pet
+    367-396 / fread_pet 1150-1231).
+
+    Task 16 fixed two bugs in the mob index loader: a mob's armor was a
+    tenth of the stock value (db2.c 263-266 never multiplied by 10), and
+    893 mobs carried a leaked ACT_CLERIC (bit Q, left over from the Pc
+    default PLR_NOSUMMON). fwrite_pet always saves armor, and saves act
+    whenever it differs from the index, so a pet saved before that fix
+    still carries both bugs forever: every later restore_pet puts the old,
+    weak armor and the leaked flag right back on the rebuilt pet.
+
+    Mutates `block` (the raw "#PET" dict held in Pc._pet_save) in place,
+    to match the now-correct index exactly. Returns True if anything in it
+    changed.
+    """
+    vnum = block.get("vnum")
+    template = instance.npc_templates.get(vnum) if vnum is not None else None
+    if template is None:
+        return False
+    changed = False
+    armor = block.get("armor")
+    if (
+        isinstance(armor, list)
+        and len(armor) == len(template.armor)
+        and all(a == game_utils.c_div(i, 10) for a, i in zip(armor, template.armor))
+    ):
+        block["armor"] = list(template.armor)
+        changed = True
+    act = block.get("act")
+    if (
+        act is not None
+        and act.is_set(merc.ACT_CLERIC)
+        and not template.act.is_set(merc.ACT_CLERIC)
+    ):
+        act.rem_bit(merc.ACT_CLERIC)
+        changed = True
+    return changed
+
+
 def restore_pet(ch):
     """Stock fread_pet: rebuild ch's saved pet as a live mob.
 

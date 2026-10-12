@@ -188,6 +188,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - New characters now start at 0. A saved trust is kept as it is (stock reads Tru back as written).
    - Decide: repair them once (on load, a saved trust of 1 on a character above level 1 becomes 0), or leave them.
    - Size: 3 lines in `Pc.__init__`'s load path plus a test, or a one-off script over the pfiles.
+   - **Ruled 2026-10-12: repaired once on load** (Task 3, `Pc._repair_wave4`, keyed by the new `"repairs": ["wave4"]` pfile marker).
 
 ## Found by the skills.c, healer.c, scan.c, flags.c, interp.c, lookup.c, tables.c, alias.c and comm.c audit (Task 18)
 
@@ -275,12 +276,14 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - A pet saved in a pfile before that keeps both. pet_persist saves the pet's armor every time, and its act whenever it differs from the index (as stock fwrite_pet does), so restore_pet puts the old armor (1/10 of stock) and the leaked ACT_CLERIC back on the rebuilt pet.
    - Decide: accept it (the pet keeps those stats until it dies or is replaced), or run an optional one-time pfile pass that, for each saved pet, multiplies a pre-Task-16 armor by 10 and clears ACT_CLERIC when the index does not have it.
    - Size: nothing, or a one-off script over the pfiles, about 30 lines, plus a test.
+   - **Ruled 2026-10-12: repaired once on load** (Task 3, `pet_persist.repair_old_pet`, called from `Pc._repair_wave4`).
 
 36. **Pfiles saved before 57f8219 keep the [48, 48, 48, 0] condition order** (Task 17, save.c `fread_char` "Cnd"; an owner decision about saved data).
    - Stock's condition indexes are DRUNK 0, FULL 1, THIRST 2, HUNGER 3, and a new character starts with [0, 48, 48, 48]. The port once made new characters with [48, 48, 48, 0]: drunk 48 and hunger 0.
    - New characters now start right, but a pfile saved before 57f8219 still holds the old order, and the load reads it as written (as stock reads "Cnd"). Such a character logs in drunk and starving; both wear off with play. The local pfiles Bub, Smoke165 and Ztestchar are such; the live server's pfiles were not checked.
    - Decide: leave them (it wears off), or repair them once (a pfile whose condition is exactly [48, 48, 48, 0] becomes [0, 48, 48, 48], on load or by a one-off script).
    - Size: 3 lines in the Pc load path plus a test, or a one-off script; or nothing.
+   - **Ruled 2026-10-12: repaired once on load** (Task 3, `Pc._repair_wave4`). The real pfiles Bub, Smoke165 and Ztestchar get the fix the next time they load.
 
 ## From the wave 3 final re-review (PRIORITY: do these first)
 

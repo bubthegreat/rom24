@@ -62,5 +62,6 @@ Task 19 compared every stock table entry with the port by a machine diff: `const
 ### Owner decisions carried from wave 1
 
 20. **Migrating played time.** Every existing pfile has `played: 0`, so stock's `time_per_level` sharply cuts XP for existing players. Choose a one-time load migration or an announcement before deploy.
+    - **Ruled 2026-10-12: one-time load migration** (parity wave 4 Task 3, `Pc._repair_wave4`): a character above level 1 with `played` 0 gets `level * 3 * 3600` the next time it loads, keyed by the new `"repairs": ["wave4"]` pfile marker.
 21. **The k8s PYROM_ENV lines.** Add `PYROM_ENV: "staging"` and `"local"` under `data:` in `k8s/overlays/{staging,local}/pyrom-configmap.yaml`. That edit was blocked for agents.
     - **Ruled 2026-10-12: owner applies by hand; k8s edits are blocked for agents.**

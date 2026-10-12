@@ -35,6 +35,12 @@ from rom24 import pet_persist
 # them once (see Pc.__init__). Every save writes the marker.
 LIST_ORDER = "newest_first"
 
+# Parity wave 4 Task 3: the one-time pfile repairs applied below in
+# Pc.__init__ (_repair_wave4). A pfile without "wave4" in its saved
+# "repairs" list has never had them and gets them once, the next time it
+# loads; every save writes the marker, same as LIST_ORDER.
+REPAIRS = ["wave4"]
+
 
 def pfile_dir(player_name):
     """The folder that holds one character's pfile: login.json (the login
@@ -169,6 +175,9 @@ class Pc(living.Living):
                 kwargs.pop("was_in_room", None)
                 # A pfile with no marker was written oldest-first.
                 oldest_first = kwargs.pop("list_order", None) != LIST_ORDER
+                # A pfile without "wave4" in its saved repairs has never
+                # had the Task 3 one-time fixes (see _repair_wave4 below).
+                needs_wave4_repairs = "wave4" not in (kwargs.pop("repairs", None) or [])
                 # Stock fread_char "LogO" (save.c 997): when the pfile was
                 # saved. It starts at current_time (733) for a pfile with none.
                 lastlogoff = kwargs.pop("logoff", merc.current_time)
@@ -320,6 +329,8 @@ class Pc(living.Living):
                         self.carry_weight += item.get_weight()
                 self._init_race()
                 self._upgrade_version()
+                if needs_wave4_repairs:
+                    self._repair_wave4()
             # Stock load_char_obj: ch->id = get_pc_id() for every character
             # it makes, new or returning (save.c 554), and fread_char's "Id"
             # key then overwrites it, so a saved character keeps its id but
@@ -470,6 +481,54 @@ class Pc(living.Living):
             )
         if self.version < 4:
             self.gold = game_utils.c_div(self.gold, 100)
+
+    def _repair_wave4(self):
+        """Parity wave 4 Task 3, owner ruling 2026-10-12 ("Saved data,
+        repaired once on load"): one-time fixes for data a pfile saved
+        before a bug fix still carries. Each runs at most once per
+        character (see `needs_wave4_repairs` above and REPAIRS below), and
+        each logs once, by name, only when it actually changes something.
+
+        - item 23 (recycle.c new_char): the port's Pc constructor used to
+          start every new character at trust 1; stock's new_char leaves 0
+          (so get_trust falls through to the level). A saved trust of 1 on
+          a character above level 1 is that old bug, not a deliberate
+          grant; put it back to 0. A level-1 character keeps its 1 (it may
+          be the level the grant was meant for).
+        - item 36 (save.c fread_char "Cnd"): the port once built a new
+          character's condition as [48, 48, 48, 0] (drunk and hunger
+          swapped) instead of stock's [0, 48, 48, 48]. A pfile saved with
+          exactly the old order is corrected; any other value loads as
+          written, drunk or starving though it may be.
+        - wave-3 item 20 (fight.c xp_compute): every pfile saved before
+          Task 20 has played 0. Stock's xp_compute cuts xp hard for a low
+          played/level ratio (time_per_level maxes out at 12 only once
+          played covers 3 hours per level); give such a character credit
+          for that much played time, instead of taxing it as brand new.
+        - item 35 (save.c fwrite_pet / fread_pet): see
+          pet_persist.repair_old_pet.
+        """
+        if self._trust == 1 and self.level > 1:
+            logger.info("Pc.__init__: %s's wave4 repair: trust 1 -> 0.", self.name)
+            self._trust = 0
+        if self.condition == [48, 48, 48, 0]:
+            logger.info(
+                "Pc.__init__: %s's wave4 repair: condition order repaired.",
+                self.name,
+            )
+            self.condition = [0, 48, 48, 48]
+        if self.played == 0 and self.level > 1:
+            self.played = self.level * 3 * 3600
+            logger.info(
+                "Pc.__init__: %s's wave4 repair: played 0 -> %d.",
+                self.name,
+                self.played,
+            )
+        if self._pet_save is not None and pet_persist.repair_old_pet(self._pet_save):
+            logger.info(
+                "Pc.__init__: %s's wave4 repair: pet armor/act repaired.",
+                self.name,
+            )
 
     def _carry_worn_item(self, item):
         holder = item.environment  # eg. the room it was dropped in
@@ -1184,6 +1243,9 @@ class Pc(living.Living):
             tmp_dict["pet_save"] = pet_save
         # Every list this save writes is newest-first (see LIST_ORDER).
         tmp_dict["list_order"] = LIST_ORDER
+        # Every wave4 one-time repair has already run (see REPAIRS,
+        # _repair_wave4): a pfile this save writes never needs them again.
+        tmp_dict["repairs"] = REPAIRS
 
         cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
         return {cls_name: outer_encoder(tmp_dict)}

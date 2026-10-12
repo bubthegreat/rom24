@@ -92,6 +92,13 @@ LOAD_SETS = {
     "pet_save",
     "alias",
     "id",
+    # Parity wave 4 Task 3: the one-time repairs in Pc._repair_wave4 (items
+    # 23 and 36) can change a saved trust of 1 or an old [48, 48, 48, 0]
+    # condition order on the very first load of a pfile with no "wave4" in
+    # its "repairs" list. Bub, Smoke165 and Ztestchar (wave-4 backlog item
+    # 36) are exactly such pfiles.
+    "_trust",
+    "condition",
 }
 
 
