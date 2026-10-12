@@ -574,16 +574,16 @@ def test_a_connection_that_sends_no_proxy_header_is_closed_in_time(net, monkeypa
     proxy) is closed once PROXY_HEADER_TIMEOUT passes."""
     monkeypatch.setattr(settings, "PROXY_PROTOCOL", True, raising=False)
     monkeypatch.setattr(miniboa_asyncio, "PROXY_HEADER_TIMEOUT", 0.2, raising=False)
+    started = time.monotonic()
     peer = net.dial()
     net.poll(lambda: _pending(net))
-    started = time.monotonic()
 
     def closed():
         net.read(peer, wait=0)
         return peer in net.closed
 
     net.poll(closed)
-    assert time.monotonic() - started >= 0.15
+    assert time.monotonic() - started >= 0.2
     assert net.server.clients == {} and _pending(net) == {}
     assert discord.drain() == []
 
