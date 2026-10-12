@@ -37,7 +37,12 @@ def do_exits(ctx):
         ):
             found = True
             if pexit.is_broken:
+                # Port-only omni: an exit to nowhere. In the list it ends
+                # its line, as stock ends every exit line (act_info.c
+                # 1360-1364); in "exits auto" the exits share one line.
                 buf += " #%s#" % (merc.dir_name[door])
+                if not fAuto:
+                    buf += "\n"
                 continue
             pto_room = instance.rooms[pexit.to_room]
             if fAuto:

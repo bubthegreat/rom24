@@ -199,6 +199,34 @@ def test_exits_shows_an_exit_to_nowhere_to_an_omni_player_only(omni_room, discor
         room.exit[door] = None
 
 
+def test_exits_puts_an_exit_to_nowhere_on_its_own_line(omni_room, discord):
+    """Stock act_info.c do_exits 1352-1364 ends every exit line of the
+    list ("\n\r"). Omni's " #dir#" for an exit to nowhere (a port extra)
+    had no line end, so the next exit's line ran into it. In "exits auto"
+    the exits share one line, so it stays inline there."""
+    from rom24 import world_classes
+
+    room, imm, gainer, guard, sword = omni_room
+    door = room.exit.index(None)
+    later = next(n for n in range(door + 1, len(room.exit)) if room.exit[n] is not None)
+    nowhere = world_classes.Exit()
+    nowhere.to_room_vnum = -1
+    nowhere.is_broken = True
+    mark = " #%s#" % merc.dir_name[door]
+    room.exit[door] = nowhere
+    try:
+        assert run(imm, "omni") == "Omnimode enabled.\n"
+        lines = run(imm, "exits").split("\n")
+        assert mark in lines
+        assert lines[lines.index(mark) + 1].startswith(merc.dir_name[later].capitalize() + " ")
+        auto = run(imm, "exits auto")
+        assert mark in auto
+        assert auto.count("\n") == 1 and auto.endswith("]\n")
+        assert discord.drain() == []
+    finally:
+        room.exit[door] = None
+
+
 # --- mstat's played hours and ostat's resets (act_wiz.c) --------------------
 
 
