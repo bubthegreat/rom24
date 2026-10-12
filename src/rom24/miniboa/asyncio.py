@@ -60,6 +60,9 @@ PROXY_V1_MAX = 107  # the longest v1 header, its "\r\n" included
 PROXY_V2_SIG = b"\r\n\r\n\x00\r\nQUIT\n"
 # Seconds a connection may take to send its whole header before it is closed.
 PROXY_HEADER_TIMEOUT = 5.0
+# Seconds the listener sits out the selects after a failed accept: one
+# pulse (merc.h PULSE_PER_SECOND 4).
+ACCEPT_RETRY = 0.25
 
 
 def parse_proxy_header(data):
@@ -280,7 +283,13 @@ class TelnetServer(object):
         be partial.
         """
         ## Build a list of connections to test for receive data pending
-        recv_list = [self.server_fileno]  # always add the server
+        recv_list = []
+        # After a failed accept (EMFILE), the waiting connection keeps the
+        # listener readable, so select would return at once, pass after
+        # pass. Stock polls its sockets once a pulse (comm.c 698-708), so
+        # the listener sits out the selects until a pulse has gone by.
+        if time.monotonic() >= getattr(self, "accept_retry_at", 0.0):
+            recv_list.append(self.server_fileno)
         pending = self._pending()
         for fileno, waiting in list(pending.items()):
             if time.monotonic() - waiting.started > PROXY_HEADER_TIMEOUT:
@@ -347,6 +356,7 @@ class TelnetServer(object):
                     # EMFILE, which leaves the listener readable, made
                     # every poll raise.)
                     logger.error("ACCEPT socket error: %s", err)
+                    self.accept_retry_at = time.monotonic() + ACCEPT_RETRY
                     continue
 
                 # Check for maximum connections

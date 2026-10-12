@@ -89,6 +89,11 @@ INPUT_CAP = 1014
 LID_TEXT = "\n\r*** PUT A LID ON IT!!! ***\n\r"
 # The most bytes one subnegotiation (IAC SB ... IAC SE) keeps.
 SB_MAX = 64
+# While more output than this waits for a client, the server does not read
+# it. Telnet requests get replies and do not count toward INPUT_CAP, so a
+# client that never reads could otherwise grow its output without end. This
+# only slows its input; nothing is closed (backlog item 31).
+OUTPUT_HOLD = 64 * 1024
 
 # --[ Telnet Commands ]---------------------------------------------------------
 SE = chr(240)  # End of subnegotiation parameters
@@ -171,6 +176,7 @@ class TelnetClient(object):
         # checks a full inbuf at the next pass's read (comm.c 1040-1049).
         self.full_at_pass = False
         self.telnet_warned = set()  # the telnet warnings logged for this client
+        self.telnet_replies = None  # replies gathered while a read is taken in
         self.connect_time = time.time()
         self.last_input_time = time.time()
 
@@ -344,7 +350,10 @@ class TelnetClient(object):
         1073-1074), so the rest of a long paste waits in the socket while
         the game runs one line a pulse (backpressure). A cap still full
         when the last input pass ended is read again: more input there
-        gets the stock kick (socket_recv)."""
+        gets the stock kick (socket_recv). Nothing is read while more than
+        OUTPUT_HOLD of output waits for the client."""
+        if len(self.send_buffer) > OUTPUT_HOLD:
+            return False
         return self.unread() < INPUT_CAP or self.full_at_pass
 
     def socket_recv(self):
@@ -363,8 +372,8 @@ class TelnetClient(object):
 
         Stock bug the port does not copy: once the inbuf is full, stock's
         read loop asks read() for 0 bytes, gets 0, and closes the socket
-        as end of file with no message (1073-1083). So stock drops a fast
-        paste whenever byte 1014 is not a line end.
+        as end of file, with no PUT A LID text (1073-1084). So stock drops
+        a fast paste whenever byte 1014 is not a line end.
         """
         if self.full_at_pass and self.unread() >= INPUT_CAP:
             self._put_a_lid_on_it()
@@ -394,7 +403,12 @@ class TelnetClient(object):
 
     def receive(self, raw):
         """Take bytes the client sent: the telnet commands come out, and
-        the rest makes lines (_recv_byte)."""
+        the rest makes lines (_recv_byte).
+
+        The replies to the telnet requests in one read are queued
+        together, at the end (_reply). Queued one at a time, each 3-byte
+        reply copied all the output already waiting, so a flood of
+        requests cost time that grew with its square."""
         data = str(raw, "cp1252", "replace")
 
         ## Update some trackers
@@ -402,8 +416,22 @@ class TelnetClient(object):
         self.bytes_received += len(data)
 
         ## Test for telnet commands
-        for byte in data:
-            self._iac_sniffer(byte)
+        self.telnet_replies = []
+        try:
+            for byte in data:
+                self._iac_sniffer(byte)
+        finally:
+            replies, self.telnet_replies = self.telnet_replies, None
+            if replies:
+                self.send("".join(replies))
+
+    def _reply(self, text):
+        """Queue a telnet command for the client: with the others from
+        the same read (receive), or at once."""
+        if self.telnet_replies is None:
+            self.send(text)
+        else:
+            self.telnet_replies.append(text)
 
     def _put_a_lid_on_it(self):
         """Stock read_from_descriptor 1040-1049 (input overflow)."""
@@ -669,7 +697,7 @@ class TelnetClient(object):
                     self._note_reply_pending(TTYPE, False)
                     self._note_remote_option(TTYPE, True)
                     ## Tell them to send their terminal type
-                    self.send("{}{}{}{}{}{}".format(IAC, SB, TTYPE, SEND, IAC, SE))
+                    self._reply("{}{}{}{}{}{}".format(IAC, SB, TTYPE, SEND, IAC, SE))
 
                 elif (
                     self._check_remote_option(TTYPE) is False
@@ -778,19 +806,19 @@ class TelnetClient(object):
 
     def _iac_do(self, option):
         """Send a Telnet IAC "DO" sequence."""
-        self.send("{}{}{}".format(IAC, DO, option))
+        self._reply("{}{}{}".format(IAC, DO, option))
 
     def _iac_dont(self, option):
         """Send a Telnet IAC "DONT" sequence."""
-        self.send("{}{}{}".format(IAC, DONT, option))
+        self._reply("{}{}{}".format(IAC, DONT, option))
 
     def _iac_will(self, option):
         """Send a Telnet IAC "WILL" sequence."""
-        self.send("{}{}{}".format(IAC, WILL, option))
+        self._reply("{}{}{}".format(IAC, WILL, option))
 
     def _iac_wont(self, option):
         """Send a Telnet IAC "WONT" sequence."""
-        self.send("{}{}{}".format(IAC, WONT, option))
+        self._reply("{}{}{}".format(IAC, WONT, option))
 
     def send_ga(self):
         self.send("{}{}".format(IAC, GA))

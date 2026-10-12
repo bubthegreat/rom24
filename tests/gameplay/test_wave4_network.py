@@ -30,6 +30,7 @@ import logging
 import os
 import select
 import socket
+import threading
 import time
 
 import pytest
@@ -37,7 +38,9 @@ import pytest
 from helpers import make_pc
 from rom24 import comm, handler_pc, hotfix, instance, merc, nanny, pyom, settings, update
 from rom24.miniboa import asyncio as miniboa_asyncio
+from rom24.miniboa import telnet
 from rom24.miniboa.asyncio import TelnetServer
+from test_game_pulse import _deadline, _fill
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 GA = "\xff\xf9"  # IAC GA
@@ -64,8 +67,13 @@ class _Net:
         self.peers = []
         self.closed = set()
 
-    def dial(self):
-        peer = socket.create_connection(("127.0.0.1", self.port), timeout=2)
+    def dial(self, rcvbuf=None):
+        peer = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        if rcvbuf is not None:
+            # Before connect, so the small window is what the server sees.
+            peer.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, rcvbuf)
+        peer.settimeout(2)
+        peer.connect(("127.0.0.1", self.port))
         self.peers.append(peer)
         return peer
 
@@ -78,10 +86,10 @@ class _Net:
             self.server.timeout = 0.01
             self.server.poll()
 
-    def accept(self):
+    def accept(self, rcvbuf=None):
         """Dial, and poll until the server has made the new descriptor."""
         before = set(self.server.clients.values())
-        peer = self.dial()
+        peer = self.dial(rcvbuf)
         self.poll(lambda: set(self.server.clients.values()) - before)
         [d] = set(self.server.clients.values()) - before
         return peer, d
@@ -148,9 +156,10 @@ def _line(net, peer, d, text):
 
 
 def _loop(net, d, pulses, polls=3, heard=None, peer=None, until=None):
-    """The game loop's shape: a few polls (accept, read, send) between
-    pulses, as game_loop polls about five times a pulse. Stops early once
-    d is closed, or until(heard) is true."""
+    """The game loop's shape: polls (accept, read, send) between pulses.
+    game_loop polls once a pulse when no input comes, and more often when
+    input wakes its select. Stops early once d is closed, or once
+    until(heard) is true."""
     text = ""
     for _ in range(pulses):
         for _ in range(polls):
@@ -515,25 +524,30 @@ def test_a_full_inbuf_with_no_more_input_waits_out_the_lag(net, quiet_pulses, di
 # --- telnet subnegotiation, echo and warnings --------------------------------
 
 
-def test_an_endless_subnegotiation_is_cut_at_64_bytes(net, quiet_pulses, discord):
+def test_an_endless_subnegotiation_is_cut_at_64_bytes(
+    net, quiet_pulses, discord, monkeypatch
+):
     """A subnegotiation (IAC SB ... IAC SE) keeps at most 64 bytes. The
     limit held only for plain bytes, so endless "IAC IAC" pairs (an
     escaped 255) inside one were all kept. unread() stayed 0, so the input
     cap never slowed the reads, and the quadratic append of 3 MB from one
-    socket took about a minute of game-loop time."""
+    socket took about a minute of game-loop time. The buffer is checked
+    after every byte."""
     pc = make_pc(name="Netsubneg", room_vnum=ROOM)
     peer, d = net.accept()
     _play(d, pc)
+    most = 0
+    sniff = telnet.TelnetClient._iac_sniffer
+
+    def sniff_and_measure(self, byte):
+        nonlocal most
+        sniff(self, byte)
+        most = max(most, len(self.telnet_sb_buffer))
+
+    monkeypatch.setattr(telnet.TelnetClient, "_iac_sniffer", sniff_and_measure)
     try:
         peer.sendall(b"\xff\xfa\x1f" + b"\xff\xff" * 5000)
-        most = 0
-
-        def all_read():
-            nonlocal most
-            most = max(most, len(d.telnet_sb_buffer))
-            return d.bytes_received >= 3 + 2 * 5000
-
-        net.poll(all_read)
+        net.poll(lambda: d.bytes_received >= 3 + 2 * 5000)
         assert most <= 64
         peer.sendall(b"\xff\xf0say hi\r\n")
         net.poll(lambda: d.cmd_ready)
@@ -584,6 +598,81 @@ def test_invalid_telnet_commands_log_one_warning(net, quiet_pulses, discord, cap
         assert discord.drain() == []
     finally:
         _gone(pc)
+
+
+
+TOGGLE = b"\xff\xfd\x03\xff\xfe\x03"  # IAC DO SGA, IAC DONT SGA: each gets a reply
+
+
+def _send_in_background(peer, data):
+    """peer sends data from another thread (sendall blocks while the
+    server is not reading)."""
+
+    def send():
+        try:
+            peer.sendall(data)
+        except OSError:
+            pass  # the test closed the peer
+
+    sender = threading.Thread(target=send, daemon=True)
+    sender.start()
+    return sender
+
+
+def _output_hold():
+    return getattr(telnet, "OUTPUT_HOLD", 64 * 1024)
+
+
+def _flood_a_full_socket(net):
+    """A connection at the name prompt (not logged in) whose peer never
+    reads, with the server's socket already full: select never calls it
+    writable, so nothing is ever sent and every reply stays queued."""
+    peer, d = net.accept(rcvbuf=4096)
+    d.sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 4096)
+    _fill(d.sock)
+    data = TOGGLE * (1024 * 1024 // len(TOGGLE))
+    _send_in_background(peer, data)
+    return d, data
+
+
+def test_a_reply_flood_to_a_client_that_never_reads_stops_at_the_output_hold(net, discord):
+    """Each telnet request (IAC DO SGA, IAC DONT SGA, ...) gets a reply in
+    send_buffer, and telnet bytes do not count toward the input cap. A
+    client that never reads grew send_buffer without end (2 MB of
+    requests: 66 s of CPU). The server now stops reading a client while
+    its waiting output is over OUTPUT_HOLD (64 KB). That only slows its
+    input: nothing is closed (backlog item 31 keeps the port's unlimited
+    output)."""
+    d, data = _flood_a_full_socket(net)
+    most, idle, last = 0, 0, -1
+    with _deadline(2.0):
+        while idle < 30 and d.bytes_received < len(data):
+            net.server.timeout = 0.01
+            net.server.poll()
+            most = max(most, len(d.send_buffer))
+            idle = idle + 1 if d.bytes_received == last else 0
+            last = d.bytes_received
+    assert most <= _output_hold() + 2048  # the hold, plus one read's replies
+    assert d.bytes_received < len(data)  # the rest waits in the socket
+    assert d.active and d in merc.descriptor_list
+    assert discord.drain() == []
+
+
+def test_a_reply_flood_costs_time_in_line_with_its_size(net, discord, monkeypatch):
+    """With the hold raised out of the way, 1 MB of requests to a client
+    that never reads is read, and its 1 MB of replies queued, within 2 s.
+    Each reply used to be added to send_buffer on its own, copying the
+    whole buffer each time, so the cost grew with the square of the flood
+    (1 MB: 22 s). Replies are now added once per read."""
+    monkeypatch.setattr(telnet, "OUTPUT_HOLD", 8 * 1024 * 1024, raising=False)
+    d, data = _flood_a_full_socket(net)
+    with _deadline(2.0):
+        while d.bytes_received < len(data):
+            net.server.timeout = 0.01
+            net.server.poll()
+    assert len(d.send_buffer) >= len(data) - 4096  # every reply is kept
+    assert d.active and d in merc.descriptor_list
+    assert discord.drain() == []
 
 
 # --- comm.c process_output 1277-1278: IAC GA --------------------------------
@@ -797,6 +886,33 @@ def test_an_accept_error_does_not_stop_the_poll(
         assert "ACCEPT socket error" in caplog.text
         assert "Too many open files" in caplog.text
         assert d.command_list == ["say hi"]
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_failing_accept_does_not_spin_the_loop(net, quiet_pulses, discord, caplog, monkeypatch):
+    """With EMFILE the connection waits in the listen queue, so the
+    listener stays readable, and each poll's select returned at once: the
+    loop spun, about 12,000 polls and ERROR lines a second. Stock polls
+    its sockets once a pulse (comm.c 698-708), so it logs about once a
+    pulse. The listener now sits out the selects for a pulse after a
+    failed accept."""
+    pc = make_pc(name="Netspin", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    try:
+        monkeypatch.setattr(net.server, "server_socket", _AcceptFails(net.server.server_socket))
+        net.dial()  # the listener is readable now
+        with caplog.at_level(logging.ERROR):
+            for _ in range(100):
+                net.server.timeout = 0
+                net.server.poll()
+        errors = [r for r in caplog.records if "ACCEPT socket error" in r.getMessage()]
+        assert 1 <= len(errors) <= 3
+        peer.sendall(b"say hi\r\n")
+        net.poll(lambda: d.cmd_ready)
+        assert d.command_list == ["say hi"]  # the other sockets are still read
         assert discord.drain() == []
     finally:
         _gone(pc)
