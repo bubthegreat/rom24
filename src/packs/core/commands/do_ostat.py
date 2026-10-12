@@ -42,15 +42,6 @@ def _template(obj):
     return instance.item_templates.get(obj.vnum)
 
 
-def _split_index_tail(entries, index_entries, key):
-    """(own, index): the index's copies are the last len(index) entries
-    when their keys match the index's, in order."""
-    count = len(index_entries)
-    if count and [key(e) for e in entries[-count:]] == [key(e) for e in index_entries]:
-        return list(entries[:-count]), list(entries[-count:])
-    return list(entries), []
-
-
 def _bit_line(paf, weapon_case=True):
     if paf.where == merc.TO_AFFECTS:
         return "Adds %s affect.\n" % merc.affect_bit_name(paf.bitvector)
@@ -206,9 +197,8 @@ def do_ostat(ctx):
     # a space between keywords, and none between the two lists. The port
     # copies the index's list into the object's own when it is made, and
     # string ed puts new ones in front, so the index's copies are the tail.
-    own_eds, index_eds = _split_index_tail(
-        obj.extra_descr, getattr(_template(obj), "extra_descr", []),
-        lambda ed: ed.keyword,
+    own_eds, index_eds = handler_item.split_index_tail(
+        obj.extra_descr, getattr(_template(obj), "extra_descr", [])
     )
     if own_eds or index_eds:
         ch.send(

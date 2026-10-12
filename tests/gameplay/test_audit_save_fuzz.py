@@ -23,7 +23,7 @@ import pytest
 
 from helpers import copy_pfile_with_fresh_ids
 
-from rom24 import handler_pc, instance, merc, settings
+from rom24 import handler_item, handler_pc, instance, merc, settings
 
 REPO_PLAYERS = pathlib.Path(__file__).resolve().parents[2] / "src" / "data" / "players"
 PC_KEY = "__class__/rom24.handler_pc.Pc"
@@ -175,15 +175,21 @@ def _meaning(value):
     return value
 
 
+def _keyword(ed):
+    return ed.keyword if hasattr(ed, "keyword") else next(iter(ed.values()))["keyword"]
+
+
 def _own_reversed(vnum, encoded_eds):
     """An object's extra descriptions after a reload: its own (the head)
-    reversed, the copy of its index's (the tail) as it was."""
-    index_keys = [ed.keyword for ed in instance.item_templates[vnum].extra_descr]
-    keys = [next(iter(ed.values()))["keyword"] for ed in encoded_eds]
-    count = len(index_keys)
-    if count and keys[-count:] == index_keys:
-        return encoded_eds[:-count][::-1] + encoded_eds[-count:]
-    return encoded_eds[::-1]
+    reversed, then a fresh copy of its index's list as it is now (wave 4
+    Task 5, item 21: the saved copy is never kept). When the saved tail's
+    keywords do not match the index's and there are entries that could be
+    a stale copy, the load keeps them all, reversed, and adds no copy."""
+    index_eds = instance.item_templates[vnum].extra_descr
+    own, tail = handler_item.split_index_tail(encoded_eds, index_eds, key=_keyword)
+    if index_eds and not tail and own:
+        return own[::-1]
+    return own[::-1] + json.loads(json.dumps(list(index_eds), default=instance.to_json))
 
 
 # Object fields a pfile load sets (fread_obj): checked one by one above.

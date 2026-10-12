@@ -184,6 +184,26 @@ class ItemValue(collections.abc.Sequence):
         return [outer_encoder(v) for v in self]
 
 
+def split_index_tail(entries, index_entries, key=lambda ed: ed.keyword):
+    """(own, tail) of an object's extra descriptions. Stock keeps an
+    object's own list (obj->extra_descr) and reads the index's
+    (pIndexData->extra_descr) live. The port copies the index's list into
+    each new object, and "string obj ... ed" puts own ones at the head, so
+    the copy is the tail: the last len(index_entries) entries, when their
+    keys match the index's in order. Otherwise every entry is own."""
+    count = len(index_entries)
+    if count and [key(e) for e in entries[-count:]] == [key(e) for e in index_entries]:
+        return list(entries[:-count]), list(entries[-count:])
+    return list(entries), []
+
+
+def _copy_unknown(own, tail, index_entries):
+    """True when an object's extra descriptions may hold a stale copy of
+    its index's that split_index_tail cannot find: the index has some,
+    no tail matches them, and there are entries that could be one."""
+    return bool(index_entries) and not tail and bool(own)
+
+
 _ITEM_KEY = "__class__/" + __name__ + ".Items"
 # Stock save.c fwrite_obj 433-467 writes Name, ShD, Desc, Ityp, Wt, Lev and
 # Val only when they differ from the index. (ExtF and WeaF, the other two,
@@ -260,6 +280,17 @@ def _drop_index_fields(item, fields):
             fields["extra_flags"] = extra_bits
         if wear_bits is not None:
             fields["wear_flags"] = wear_bits
+    # fwrite_obj writes only obj->extra_descr (520-524); look reads the
+    # index's live (act_info.c 1121 and 1130, 1153 and 1161). Write the own
+    # head only, and mark it, so the load adds the index's list as it is
+    # then. A tail that no longer matches the index (an area renamed a
+    # keyword since the copy was made) cannot be told from own entries:
+    # write the whole list unmarked, so each load decides afresh, as for a
+    # file written before this change.
+    own, tail = split_index_tail(item.extra_descr, template.extra_descr)
+    if not _copy_unknown(own, tail, template.extra_descr):
+        fields["extra_descr"] = instance.to_json(own)
+        fields["ed_own_only"] = True
 
 
 def pfile_keeps(ch, item):
@@ -977,6 +1008,7 @@ class Items(
             logger.error("BUG: Fread_obj: incomplete object.")
             self.instance_destructor()
             raise ValueError("Fread_obj: bad vnum %d." % self.vnum)
+        ed_own_only = self.__dict__.pop("ed_own_only", False)
         extra_bits = self.__dict__.pop("extra_flags", None)
         wear_bits = self.__dict__.pop("wear_flags", None)
         if saved_keys is not None:
@@ -1017,12 +1049,32 @@ class Items(
         self.affected = own[::-1] + copies
         # The port keeps a copy of the index's extra descriptions as the
         # tail of the object's list (stock reads pIndexData's live, and
-        # writes only the object's own): only the own head is reversed.
-        index_keys = [ed.keyword for ed in template.extra_descr]
-        own, tail = list(self.extra_descr), []
-        if index_keys and [ed.keyword for ed in own[-len(index_keys):]] == index_keys:
-            own, tail = own[: -len(index_keys)], own[-len(index_keys):]
-        self.extra_descr = own[::-1] + tail
+        # writes only the object's own): the own head comes back reversed,
+        # and the tail is a fresh copy of the index's list as it is now.
+        # A file marked "ed_own_only" holds just the own head
+        # (_drop_index_fields). An older file holds the copy it was made
+        # with too; it is replaced when its keywords still match the
+        # index's, or when there is nothing it could be. When they do not,
+        # the copy cannot be told from own entries: keep them all and add
+        # no copy, which could double one (_copy_unknown).
+        fresh = copy.deepcopy(template.extra_descr)
+        if ed_own_only:
+            self.extra_descr = list(self.extra_descr)[::-1] + fresh
+        else:
+            own, tail = split_index_tail(self.extra_descr, template.extra_descr)
+            if not _copy_unknown(own, tail, template.extra_descr):
+                self.extra_descr = own[::-1] + fresh
+            else:
+                logger.warning(
+                    "Fread_obj: object %d (vnum %d) has extra descriptions %s, whose "
+                    "tail does not match its index's %s; keeping them and adding no "
+                    "index copy.",
+                    self.instance_id,
+                    self.vnum,
+                    [ed.keyword for ed in own],
+                    [ed.keyword for ed in template.extra_descr],
+                )
+                self.extra_descr = own[::-1]
 
     def load_inventory(self, player_name: str = None, oldest_first: bool = False):
         for number in self.inventory[:]:

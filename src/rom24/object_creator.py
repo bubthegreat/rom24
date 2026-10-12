@@ -526,10 +526,7 @@ def clone_item(parent, clone):
     # the index's list as the tail of each object's own.
     template = instance.item_templates.get(parent.vnum)
     index_eds = template.extra_descr if template is not None else []
-    count = len(index_eds)
-    own, tail = list(parent.extra_descr), []
-    if count and [ed.keyword for ed in own[-count:]] == [ed.keyword for ed in index_eds]:
-        own, tail = own[:-count], own[-count:]
+    own, tail = handler_item.split_index_tail(parent.extra_descr, index_eds)
     clone.extra_descr = [
         world_classes.ExtraDescrData(keyword=ed.keyword, description=ed.description)
         for ed in list(reversed(own)) + tail
