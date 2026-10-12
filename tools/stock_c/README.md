@@ -211,11 +211,24 @@ The log level is part of the contract. The brief said `LOG_NEVER`; the
 controller ruled `LOG_NORMAL` (fix round 1), because with the harness off
 the empty `rngseed` entry is where `interpret` stops for an unmatched
 word, and stock reads `LOG_NORMAL` there. So with the harness on,
-`rngseed` and `rngstat` are logged and snooped like any normal command:
-under `log all` or `PLR_LOG`, the log gets `Log <name>: rngstat`, and a
-snooper sees `% rngstat`. The port's harness commands must log the same
-way. The port's `interpret` must also log an unmatched word under
-`log all`, as stock's terminator does.
+`rngseed` and `rngstat` are logged and snooped like any normal command.
+The port's harness commands must log the same way. The port's
+`interpret` must also log an unmatched word under `log all`, as stock's
+terminator does.
+
+The exact bytes, from stock `interpret`:
+
+- `logline` is the whole line `interpret` gets (after alias expansion),
+  with its leading spaces cut (interp.c 378-402), for example
+  `rngseed 5`. A `LOG_NEVER` command
+  empties it (interp.c 435-436). A frozen character's line returns
+  before this point, so it is neither logged nor snooped.
+- Under `log all`, `PLR_LOG` or a `LOG_ALWAYS` command, the server logs
+  `Log <name>: <logline>` (interp.c 442). In C, rom.log gets
+  `<ctime> :: Log Harnessimp: rngstat`.
+- A snooper receives exactly `"% "` + logline + `"\n\r"`
+  (interp.c 447-452), for example `% rngstat\n\r`. This happens for every
+  line, matched or not, before the command or social runs.
 
 | Command | Effect | Output |
 |---|---|---|

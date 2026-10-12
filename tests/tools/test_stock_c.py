@@ -522,11 +522,12 @@ def test_virtual_clock_counts_lockstep_passes(tmp_path, servers):
     sets TZ=UTC, so ctime prints UTC."""
     server = servers(tmp_path / "w")
     player = _create(server, "Clockwatch")
-    server.step(23)
+    server.step(26)  # `time` then runs in pass k = 40: (k-1)//4 = 9 but k//4 = 10
     player.send("time")
     server.step()
     reply = player.expect(PROMPT)
     k = server.passes
+    assert k % 4 == 0, "k must sit on a second boundary to catch an off-by-one"
     assert (k - 1) // 4 > 0, "the clock must have moved since boot"
     assert "ROM started up at %s\n" % time.asctime(time.gmtime(EPOCH)) in reply
     assert "The system time is %s\n." % time.asctime(time.gmtime(EPOCH + (k - 1) // 4)) in reply
@@ -564,6 +565,20 @@ def test_same_seed_same_rng_count_after_boot(tmp_path, servers):
     assert counts[0] > 0
 
 
+def test_harness_commands_log_like_normal_commands(tmp_path, servers):
+    """Both harness entries are LOG_NORMAL (fix round 1 ruling), so under
+    `log all` stock interpret (interp.c 435-445) logs the whole line."""
+    server = servers(tmp_path / "w")
+    _make_pfile(server, "Harnessimp", Levl=60)
+    imp = _login(server, "Harnessimp", immortal=True)
+    imp.do("log all", "Log ALL on.")
+    imp.do("rngseed 5", PROMPT)
+    imp.do("rngstat", "RNG calls: ")
+    log = _log_text(server.workdir)
+    assert "Log Harnessimp: rngseed 5\n" in log
+    assert "Log Harnessimp: rngstat\n" in log
+
+
 def test_imp_can_be_made_from_a_new_character(tmp_path, servers):
     server = servers(tmp_path / "w")
     player = _create(server, "Harnessimp")
@@ -595,7 +610,11 @@ def test_a_64bit_sanity_session(tmp_path, servers):
         pass
     rounds = mortal.out[mortal.mark :]
     mortal.mark = len(mortal.out)
-    assert "The beggar" in rounds, "no combat round ran:\n" + rounds
+    # Only the beggar's own attack, in a violence_update round, names
+    # "the beggar's" ("The beggar's beating misses you.", "You parry the
+    # beggar's attack."). The rest of the kill pass shows only the
+    # mortal's attack and "The beggar is in excellent condition.".
+    assert "the beggar's" in rounds.lower(), "no combat round ran:\n" + rounds
     assert "is DEAD!!" not in rounds, "the fight must still be on for flee"
 
     for _ in range(10):
