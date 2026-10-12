@@ -3,8 +3,13 @@
 Self-contained area folders can add real Python progs (mob speech, greet, give,
 death, random handlers) and, later, area commands. Those are game logic. This
 test enforces that such an area also carries its own tests under
-``src/areas/<name>/tests/`` so the behavior is proven, not just present — the
-same way Midgaard's wizard progs are covered by test_wizard_progs.py.
+``src/areas/<name>/tests/`` so the behavior is proven, not just present.
+
+Wave-4 Task 2 (owner ruling 2026-10-12, backlog item 4) removed Midgaard's
+demo progs, the port's only shipped example. The prog trigger mechanism
+itself (not any one area's content) is covered by tests/test_progs.py,
+which registers its own throwaway handlers rather than relying on a
+shipped area.
 
 An area with no progs is exempt (nothing to prove yet).
 """
