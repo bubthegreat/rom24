@@ -513,3 +513,34 @@ def test_fixture_pfile_round_trips_twice_stably(booted_world, discord, fixture):
         _gone(loaded)
 
     assert discord.drain() == []
+
+
+ITEM_KEY = "__class__/rom24.handler_item.Items"
+
+
+@pytest.mark.parametrize("fixture", sorted(FIXTURES))
+def test_fresh_ids_never_overwrite_a_fixture_object(booted_world, monkeypatch, fixture):
+    """copy_pfile_with_fresh_ids gives each object file a fresh id. A fresh
+    id can equal an old id whose file has not been renamed yet; that file
+    must not be overwritten. Start the id counter just below the fixture's
+    own ids, at several offsets, and every object must survive."""
+    src = FIXTURES[fixture]
+    inv = os.path.join(src, "inventory")
+    want = []
+    for fname in sorted(os.listdir(inv)):
+        with open(os.path.join(inv, fname)) as fp:
+            want.append(json.load(fp)[ITEM_KEY]["vnum"])
+    with open(os.path.join(src, "player.json")) as fp:
+        pc_id = json.load(fp)[PC_KEY]["instance_id"]
+    lowest = min([pc_id] + [int(fname.split("-")[0]) for fname in os.listdir(inv)])
+    for offset in range(1, 8):
+        monkeypatch.setattr(instance, "max_instance_id", lowest - offset)
+        name = "Idclash" + "abcdefg"[offset - 1]
+        _, files = copy_pfile_with_fresh_ids(src, name)
+        assert sorted(f["vnum"] for f in files.values()) == sorted(want), offset
+        on_disk = []
+        copied = os.path.join(handler_pc.pfile_dir(name), "inventory")
+        for fname in os.listdir(copied):
+            with open(os.path.join(copied, fname)) as fp:
+                on_disk.append(json.load(fp)[ITEM_KEY]["vnum"])
+        assert sorted(on_disk) == sorted(want), offset

@@ -184,14 +184,20 @@ def copy_pfile_with_fresh_ids(src_dir, name):
         ]
     with open(dst / "player.json", "w") as fp:
         json.dump(player, fp)
+    # Read and remove every object file before writing any: a fresh id can
+    # equal an old id whose file is not renamed yet, and writing in place
+    # would overwrite it.
+    datas = {}
     for old, path in item_files.items():
         with open(path) as fp:
-            data = json.load(fp)
+            datas[old] = json.load(fp)
+        os.remove(path)
+    for old, path in item_files.items():
+        data = datas[old]
         item = data[_ITEM_KEY]
         item["instance_id"] = moved(item["instance_id"])
         item["inventory"] = [moved(i) for i in item.get("inventory", [])]
         item["_environment"] = moved(item.get("_environment"))
-        os.remove(path)
         with open(path.parent / ("%d-item.json" % new_id[old]), "w") as fp:
             json.dump(data, fp)
         files[new_id[old]] = item
