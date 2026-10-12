@@ -652,6 +652,7 @@ def test_a_reply_flood_to_a_client_that_never_reads_stops_at_the_output_hold(net
             most = max(most, len(d.send_buffer))
             idle = idle + 1 if d.bytes_received == last else 0
             last = d.bytes_received
+    assert most > _output_hold()  # the hold was reached
     assert most <= _output_hold() + 2048  # the hold, plus one read's replies
     assert d.bytes_received < len(data)  # the rest waits in the socket
     assert d.active and d in merc.descriptor_list
@@ -673,6 +674,49 @@ def test_a_reply_flood_costs_time_in_line_with_its_size(net, discord, monkeypatc
     assert len(d.send_buffer) >= len(data) - 4096  # every reply is kept
     assert d.active and d in merc.descriptor_list
     assert discord.drain() == []
+
+
+def _read_fast(peer, stop):
+    """A reader that takes everything as fast as it comes."""
+    peer.settimeout(0.05)
+    while not stop.is_set():
+        try:
+            if not peer.recv(65536):
+                return
+        except socket.timeout:
+            continue
+        except OSError:
+            return
+
+
+def test_a_big_queue_to_a_fast_reader_does_not_freeze_the_loop(net, quiet_pulses, discord):
+    """Output piles up for a client that is not reading (channels, other
+    players), then the client reads fast. _flush sends while each send
+    makes progress, and each send encoded the whole queue again: 16 MB
+    took 170-450 encodes, 11-24 s with the loop frozen. A send now encodes
+    only SEND_SLICE characters (cp1252 is one byte each, so the count sent
+    still indexes the queue). The queue goes out, or the client is dropped
+    once a send finds its socket full (EAGAIN), as stock's
+    write_to_descriptor closes it (comm.c 1528-1533); either way, fast."""
+    pc = make_pc(name="Netburst", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    d.sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 16384)
+    line = "x" * 78 + "\n"
+    d.send(line * (16 * 1024 * 1024 // len(line)))
+    stop = threading.Event()
+    reader = threading.Thread(target=_read_fast, args=(peer, stop), daemon=True)
+    reader.start()
+    try:
+        with _deadline(1.5):
+            while d.send_buffer and d.active:
+                net.server.timeout = 0.01
+                net.server.poll()
+        assert discord.drain() == []
+    finally:
+        stop.set()
+        reader.join(1)
+        _gone(pc)
 
 
 # --- comm.c process_output 1277-1278: IAC GA --------------------------------
@@ -913,6 +957,13 @@ def test_a_failing_accept_does_not_spin_the_loop(net, quiet_pulses, discord, cap
         peer.sendall(b"say hi\r\n")
         net.poll(lambda: d.cmd_ready)
         assert d.command_list == ["say hi"]  # the other sockets are still read
+
+        # Descriptors free again: once the pulse has gone by, the listener
+        # is back in the selects, and the connection that waited is let in.
+        monkeypatch.setattr(net.server, "server_socket", net.server.server_socket._sock)
+        net.poll(lambda: len(net.server.clients) == 2)
+        [waited] = [c for c in net.server.clients.values() if c is not d]
+        assert waited.active and waited in merc.descriptor_list
         assert discord.drain() == []
     finally:
         _gone(pc)

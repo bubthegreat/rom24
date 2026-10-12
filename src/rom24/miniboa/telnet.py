@@ -94,6 +94,12 @@ SB_MAX = 64
 # client that never reads could otherwise grow its output without end. This
 # only slows its input; nothing is closed (backlog item 31).
 OUTPUT_HOLD = 64 * 1024
+# The most characters one send encodes. Stock writes 4096-byte blocks
+# (comm.c write_to_descriptor 1530). The port's send also copies the rest
+# of the queue each time, so a bigger slice means fewer copies; 64 KB still
+# keeps each encode small. Encoding the whole queue on every send went
+# quadratic: 16 MB to a fast reader froze the loop for 11-24 s.
+SEND_SLICE = 64 * 1024
 
 # --[ Telnet Commands ]---------------------------------------------------------
 SE = chr(240)  # End of subnegotiation parameters
@@ -325,8 +331,11 @@ class TelnetClient(object):
         """
         if len(self.send_buffer):
             try:
-                # convert to ansi before sending; "?" for characters cp1252 lacks
-                sent = self.sock.send(bytes(self.send_buffer, "cp1252", "replace"))
+                # convert to ansi before sending; "?" for characters cp1252
+                # lacks. cp1252 is one byte a character, so `sent` counts
+                # characters of send_buffer too.
+                chunk = bytes(self.send_buffer[:SEND_SLICE], "cp1252", "replace")
+                sent = self.sock.send(chunk)
             except socket.error as err:
                 logger.error("SEND error '{}' from {}".format(err, self.addrport()))
                 self.active = False
