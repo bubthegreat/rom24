@@ -115,6 +115,90 @@ def test_omni_still_shows_ids_to_the_immortal(omni_room, discord):
     assert discord.drain() == []
 
 
+# Wave-4 backlog item 40: the three PLR_OMNI sites below had no test. Each
+# test shows the id to the omni immortal and hides it from an immortal
+# switched into a gain guildmaster (ACT_GAIN is PLR_OMNI's bit), so
+# dropping the site's `not ch.is_npc()` gate, or the site itself, fails.
+
+
+def test_list_shows_the_omni_vnum_to_a_player_only(booted_world, discord):
+    """do_list.py 84: omni adds each item's vnum to its `list` line. Stock
+    act_obj.c do_list 2808-2829 has no such id; a switched gain mob (bit
+    bb set, but an NPC) must not get it."""
+    from rom24 import shop_utils
+
+    room = _room(3010)  # the grocer
+    imm = make_pc(name="Omnilister", room_vnum=3010, level=60)
+    keeper = shop_utils.find_keeper(imm)
+    torch = spawn_item(3030, keeper)
+    gainer = spawn_mob(CITYGUARD, room)
+    gainer.name = "zzgainer"
+    gainer.act.set_bit(merc.ACT_GAIN)  # a gain guildmaster
+
+    def torch_line(out):
+        return [line for line in out.splitlines() if "torch" in line.lower()][0]
+
+    try:
+        assert run(imm, "switch zzgainer") == "Ok.\n"
+        try:
+            assert "(%d)" % torch.vnum not in torch_line(_as_mob(imm, gainer, "list"))
+        finally:
+            _as_mob(imm, gainer, "return")
+        assert run(imm, "omni") == "Omnimode enabled.\n"
+        assert torch_line(run(imm, "list")).endswith("(%d)" % torch.vnum)
+        assert discord.drain() == []
+    finally:
+        _gone(torch, gainer, imm)
+
+
+def test_look_shows_a_resting_mobs_omni_vnum_to_a_player_only(omni_room, discord):
+    """handler_ch.py 370 (show_char_to_char_0, a mob away from its start
+    position): omni adds the mob's vnum to its line. A switched gain mob
+    must not get it."""
+    room, imm, gainer, guard, sword = omni_room
+    guard.position = merc.POS_RESTING
+
+    def resting_line(out):
+        [line] = [line for line in out.splitlines() if "is resting here" in line]
+        return line
+
+    assert run(imm, "switch zzgainer") == "Ok.\n"
+    try:
+        assert resting_line(_as_mob(imm, gainer, "look")).endswith("is resting here.")
+    finally:
+        _as_mob(imm, gainer, "return")
+    assert run(imm, "omni") == "Omnimode enabled.\n"
+    assert resting_line(run(imm, "look")).endswith("is resting here.(%d)" % CITYGUARD)
+    assert discord.drain() == []
+
+
+def test_exits_shows_an_exit_to_nowhere_to_an_omni_player_only(omni_room, discord):
+    """do_exits.py 31: omni lists every exit, and one that leads nowhere
+    shows as " #dir#". Stock act_info.c do_exits 1341-1344 skips an exit
+    with no room behind it, and so must a switched gain mob."""
+    from rom24 import world_classes
+
+    room, imm, gainer, guard, sword = omni_room
+    door = room.exit.index(None)
+    nowhere = world_classes.Exit()
+    nowhere.to_room_vnum = -1
+    nowhere.is_broken = True  # what the loader makes of a vnum of 0 or less
+    mark = " #%s#" % merc.dir_name[door]
+    room.exit[door] = nowhere
+    try:
+        assert run(imm, "switch zzgainer") == "Ok.\n"
+        try:
+            assert mark not in _as_mob(imm, gainer, "exits")
+        finally:
+            _as_mob(imm, gainer, "return")
+        assert mark not in run(imm, "exits")
+        assert run(imm, "omni") == "Omnimode enabled.\n"
+        assert mark in run(imm, "exits")
+        assert discord.drain() == []
+    finally:
+        room.exit[door] = None
+
+
 # --- mstat's played hours and ostat's resets (act_wiz.c) --------------------
 
 
