@@ -212,6 +212,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port sends IAC GA after every custom prompt (bust_a_prompt), for every player, and never after the default prompt or the AFK prompt. It comes from the original port. MUD clients use GA to find the prompt, so turning it off may change what players' clients show.
    - Decide: keep it (and list it in the Global Constraints, perhaps after the default and AFK prompts too), or send it only for COMM_TELNET_GA, from process_output, as stock does.
    - Size: about 5 lines in comm.py, plus a test.
+   - **Ruled 2026-10-12, done in wave 4 Task 4 (commit 3f0c72b):** process_output sends IAC GA after the prompt (or the blank line where it would be) only for COMM_TELNET_GA, as stock does; bust_a_prompt sends none. Test `test_ga_only_with_comm_telnet_ga` (tests/gameplay/test_wave4_network.py).
 
 27. **Every second page of paged text is one line short in stock** (Task 18, comm.c `show_string`; a port difference, ruled in Task 18 fix round 1).
    - Stock show_string counts "\n\r" pairs with a toggle. A page that ends on its line limit stops between the "\n" and the "\r", and the next page starts with that "\r", which counts as a line. So stock pages are N, N-1, N, N-1, ... lines (with `scroll 10`: 8, 7, 8, 7).
@@ -246,12 +247,14 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Task 18 ported the rest of read_from_buffer (commit 972b72c): printable ASCII only, backspace, "Line too long.", the spam count and "!".
    - Decide: copy stock's line ends and spaces, or keep miniboa's. Stripping changes what a password must be typed as, so a change could lock out a player whose password ends in a space.
    - Size: about 15 lines in telnet.py, plus tests.
+   - **Ruled 2026-10-12, done in wave 4 Task 4 (commit 3f0c72b):** telnet.py ends a line at CR or LF, skips the line ends right after it while the line waits to run (a NUL after a line end too: telnet's CR NUL), and keeps the spaces. Nanny skips leading spaces (comm.c 1554-1555). The old-password check tries the typed line, then the line stripped, so a password made while miniboa stripped every line still works. Tests in tests/gameplay/test_wave4_network.py.
 
 30. **No "PUT A LID ON IT" for a flood of input** (Task 18, comm.c `read_from_descriptor` 1038-1047).
    - Stock reads input into a 1024-byte buffer. When it is full (1014 bytes not yet run) and more input arrives, stock logs "<host> input overflow!", writes "\n\r*** PUT A LID ON IT!!! ***\n\r" and closes the connection. Stock reads only as much as fits, so a long paste waits in the socket and is safe; a single line over 1014 bytes, or a flood while lagged, is not.
    - miniboa reads 2048 bytes at a time and queues every line with no limit.
    - Fix: cap the bytes miniboa holds (the partial line plus the queued lines) and copy stock's kick. Copy stock's backpressure too (stop reading while the queue is full), or a long paste is kicked where stock would not kick it.
    - Size: about 30 lines in telnet.py and comm.py, plus tests.
+   - **Ruled 2026-10-12, done in wave 4 Task 4 (commit 3f0c72b):** a client holds at most 1014 unread bytes and reads only what fits. While the cap holds whole lines, the server stops reading it (backpressure), also while the player is lagged, where stock would kick. A partial line that fills the cap gets the stock kick: "<host> input overflow!", "*** PUT A LID ON IT!!! ***", then the close, which saves a playing character first (comm.c 741-742). Tests `test_a_5kb_paste_runs_every_line_without_a_kick`, `test_a_single_2kb_line_kicks_with_put_a_lid_on_it`.
 
 31. **No 32000-byte limit on one pass's output** (Task 18, comm.c `write_to_buffer` 1483-1495).
    - Stock doubles a descriptor's output buffer as needed, up to 32000 bytes. Past that it logs "Buffer overflow. Closing." and closes the connection.

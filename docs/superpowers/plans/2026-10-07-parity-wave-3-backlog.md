@@ -28,6 +28,7 @@ Task 19 compared every stock table entry with the port by a machine diff: `const
    - Effect: `ban <ip>` and `permban` match on that address. One ban of the proxy address could refuse every connection, and a `permban` keeps doing it after a reboot.
    - What the code does now (final fix wave): `ban_site` refuses a ban that matches the banning immortal's own connection ("That would ban your own connection."). A ban that matches an address two or more live connections share still goes through, with "Warning: N connections share that address (proxy?).".
    - What is still needed: turn on the PROXY protocol at the load balancer / route, and teach the miniboa accept path to read the header, so `d.host` is the real client address. This is infra the owner controls, so the owner decides it.
+   - **Done in wave 4 Task 4 (commit 3f0c72b), owner ruling 2026-10-12:** the miniboa accept path reads a PROXY v1 or v2 header before the greeting when `PYROM_PROXY_PROTOCOL` is on (default off), so `d.host` is the real client. A bad header, or none within 5 seconds, closes the connection. DEPLOYMENT.md says how to turn it on: PROXY at the route first, then the setting. The route itself (k8s) is still the owner's step.
 
 ### Parity items deferred by wave 2 rulings
 

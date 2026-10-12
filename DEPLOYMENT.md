@@ -153,6 +153,10 @@ Environment-specific settings are managed via ConfigMaps:
   - Production: WARNING (minimal logging)
   - Staging: INFO (standard logging)
   - Development: DEBUG (verbose logging)
+- **PYROM_PROXY_PROTOCOL**: Read a PROXY protocol header (v1 or v2) at the start of each new connection, so the game sees each player's real address. Bans, the logs and `sockets` use that address. Default: off. Accepted values: `1`, `true`, `yes`.
+  - Turn it on in this order. First, turn on the PROXY protocol at the TCP route (the proxy in front of the game). Then set `PYROM_PROXY_PROTOCOL=1` and restart the game.
+  - Why this order: while the setting is on, the game closes any connection that sends no well-formed header within 5 seconds. If the game is switched first, every player is locked out until the route sends headers. If the route is switched first, the header only reaches the name prompt as a bad name ("Illegal name, try another."), and the player types the name again.
+  - To turn it off, reverse the order: unset the variable and restart, then turn PROXY off at the route.
 
 ## Accessing the MUD
 
