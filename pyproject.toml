@@ -85,6 +85,9 @@ invalid-method-override = "ignore"
 testpaths = ["tests", "src/areas"]
 python_files = ["test_*.py", "*_test.py"]
 addopts = "-v --cov=rom24 --cov-report=term-missing"
+markers = [
+    "stock_c: needs the stock ROM 2.4b6 C build in .superpowers/stock_c (tools/stock_c/build.py); skips when it is missing",
+]
 
 [dependency-groups]
 dev = [
