@@ -32,7 +32,9 @@ Needs: gcc 13, make, patch, and libcrypt (`-lcrypt`).
 
 The patches keep stock's trailing whitespace in their context lines.
 `build.py` applies them with `--ignore-whitespace`, so an editor or a hook
-that strips trailing whitespace does not break them.
+that strips trailing whitespace does not break them. It also passes
+`--fuzz=0`: every context line must match, so a drifted reference tree
+fails loudly. It never puts a hunk in the wrong place.
 
 ## Patches
 
@@ -54,9 +56,18 @@ game behavior.
 
 This adds only the harness hooks below. Each one runs only when
 `ROM_HARNESS` is set, or only when the lockstep socket is open (which needs
-`ROM_HARNESS`). With `ROM_HARNESS` unset, the command table and the game
-loop are exactly stock. The only line that runs either way is the counter
+`ROM_HARNESS`). The only line that runs either way is the counter
 `rng_calls++` in `number_mm()`. Nothing reads it unless the harness is on.
+
+With `ROM_HARNESS` unset, the command table and the game loop act exactly
+as stock. The two harness entries stay in `cmd_table` with empty names, so
+the first one ends every table loop. One stock path reads that entry:
+when no command matches a word (a social or a typo), `interpret`
+(interp.c 421-441) still reads the log level of the entry where its search
+stopped. In stock that entry is the terminator, which is `LOG_NORMAL`. The
+harness entries are `LOG_NORMAL` too, so `log all`, `PLR_LOG` and snoop
+still show the word. `test_without_rom_harness_unmatched_words_still_log`
+pins this.
 
 Files: `comm.c` (main, game_loop_unix, init_descriptor, the lockstep
 socket), `db.c` (init_mm, number_mm, the two commands), `interp.c` and
@@ -181,8 +192,8 @@ must allow for them.
   659-850).
 - **A line runs in the first pass after it arrives**, unless the character
   is in a wait state.
-- **`save` sets a wait state of 12 passes** (`4 * PULSE_VIOLENCE`), so the
-  next command waits.
+- **`save` sets a wait state of 48 passes** (`4 * PULSE_VIOLENCE`,
+  act_comm.c 1456), so the next command waits that long.
 - **A combat round is 12 passes** (`PULSE_VIOLENCE`).
 - **Blank lines that arrive together count as one.** `read_from_buffer`
   (comm.c 1203-1206) skips every newline after a line. Send the second
@@ -190,11 +201,21 @@ must allow for them.
 
 ## Harness commands
 
-Both commands are level 60 (`ML`), `POS_DEAD` and `LOG_NEVER`, with
+Both commands are level 60 (`ML`), `POS_DEAD` and `LOG_NORMAL`, with
 `show = 1`, so `wizhelp` lists them. They sit at the end of `cmd_table`,
 just before the terminating empty entry, so no stock abbreviation changes.
 With `ROM_HARNESS` unset, their names are empty strings. The first one
 then reads as the end of the table, and the commands do not exist.
+
+The log level is part of the contract. The brief said `LOG_NEVER`; the
+controller ruled `LOG_NORMAL` (fix round 1), because with the harness off
+the empty `rngseed` entry is where `interpret` stops for an unmatched
+word, and stock reads `LOG_NORMAL` there. So with the harness on,
+`rngseed` and `rngstat` are logged and snooped like any normal command:
+under `log all` or `PLR_LOG`, the log gets `Log <name>: rngstat`, and a
+snooper sees `% rngstat`. The port's harness commands must log the same
+way. The port's `interpret` must also log an unmatched word under
+`log all`, as stock's terminator does.
 
 | Command | Effect | Output |
 |---|---|---|

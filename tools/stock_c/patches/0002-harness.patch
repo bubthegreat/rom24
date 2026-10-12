@@ -376,16 +376,19 @@ diff -ruN a/src/interp.c b/src/interp.c
   * Command table.
   */
  const	struct	cmd_type	cmd_table	[] =
-@@ -352,6 +359,14 @@
+@@ -352,6 +359,17 @@
      { "prefix",		do_prefix,	POS_DEAD,	IM,  LOG_NORMAL, 1 },
  
      /*
 +     * Differential-harness commands (0002-harness.patch).  Keep them
 +     * last, so no stock abbreviation changes.  With ROM_HARNESS unset
-+     * their names are empty and the first one ends the table.
++     * their names are empty and the first one ends the table.  They are
++     * LOG_NORMAL like the terminator: interpret() reads the log level of
++     * the entry where its search stops, so an unmatched word (a social
++     * or a typo) must still find LOG_NORMAL there.
 +     */
-+    { harness_cmd_rngseed, do_rngseed, POS_DEAD, ML, LOG_NEVER, 1 },
-+    { harness_cmd_rngstat, do_rngstat, POS_DEAD, ML, LOG_NEVER, 1 },
++    { harness_cmd_rngseed, do_rngseed, POS_DEAD, ML, LOG_NORMAL, 1 },
++    { harness_cmd_rngstat, do_rngstat, POS_DEAD, ML, LOG_NORMAL, 1 },
 +
 +    /*
       * End of list.

@@ -72,13 +72,16 @@ def build(out=OUT, ref=REF):
     for patch in patches:
         # --ignore-whitespace: the patches keep stock's trailing whitespace
         # in their context lines; a whitespace-stripping editor or hook
-        # must not break them.
+        # must not break them. --fuzz=0: every context line must match, so
+        # a drifted reference tree fails here instead of taking a hunk at
+        # the wrong place.
         _run(
             [
                 "patch",
                 "-p1",
                 "--batch",
                 "--forward",
+                "--fuzz=0",
                 "--ignore-whitespace",
                 "--no-backup-if-mismatch",
                 "-d",

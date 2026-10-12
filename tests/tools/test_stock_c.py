@@ -16,6 +16,7 @@ Nothing here touches the repo's players dir.
 import importlib.util
 import pathlib
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -54,6 +55,12 @@ QUIT = "Alas, all good things must come to an end."
 PROMPT = "mv> "  # the end of stock's default prompt "<%hhp %mm %vmv> "
 BOOT_TIMEOUT = 60.0  # the first ack waits for boot_db
 READ_TIMEOUT = 10.0
+PORT_TRIES = 5
+# rom.log lines that show the server bound its ports: the lockstep wait
+# comes after boot_db, the game port line in real-time mode.
+LOCKSTEP_READY = "Lockstep: waiting for the controller."
+REALTIME_READY = "ROM is ready to rock on port %d."
+PORT_TAKEN = "Address already in use"
 
 
 def _free_port():
@@ -62,24 +69,65 @@ def _free_port():
         return s.getsockname()[1]
 
 
-def _log_tail(workdir):
+_real_free_port = _free_port
+
+
+def _log_text(workdir):
     path = pathlib.Path(workdir) / "rom.log"
-    if not path.is_file():
-        return "(no rom.log)"
-    return path.read_text(errors="replace")[-3000:]
+    return path.read_text(errors="replace") if path.is_file() else ""
+
+
+def _log_tail(workdir):
+    return _log_text(workdir)[-3000:] or "(no rom.log)"
 
 
 class StockServer:
-    """One stock C server, driven one lockstep pass at a time."""
+    """One stock C server, driven one lockstep pass at a time.
+
+    A free port can be taken by another process before the server binds
+    it (pytest -n runs servers side by side). The server then exits with
+    "Address already in use", and this starts it again on new ports.
+    The constructor never leaves a process behind when it fails.
+    """
 
     def __init__(self, workdir, seed=SEED, epoch=EPOCH, lockstep=True, harness=True):
         self.workdir = pathlib.Path(workdir)
-        self.port = _free_port()
-        self.lock_port = _free_port() if lockstep else None
-        self.proc = run.start(self.port, self.workdir, seed, epoch, self.lock_port, harness=harness)
-        self.ctl = self._connect(self.lock_port) if lockstep else None
         self.passes = 0
         self.players = []
+        self.ctl = None
+        self.proc = None
+        try:
+            for _ in range(PORT_TRIES):
+                self.port = _free_port()
+                self.lock_port = _free_port() if lockstep else None
+                log_start = len(_log_text(self.workdir))
+                self.proc = run.start(self.port, self.workdir, seed, epoch, self.lock_port, harness=harness)
+                ready = LOCKSTEP_READY if lockstep else REALTIME_READY % self.port
+                if self._wait_ready(log_start, ready):
+                    break
+                self.proc.wait(timeout=READ_TIMEOUT)
+            else:
+                pytest.fail("no free ports after %d tries" % PORT_TRIES)
+            if lockstep:
+                self.ctl = self._connect(self.lock_port)
+        except BaseException:
+            self.stop()
+            raise
+
+    def _wait_ready(self, log_start, marker):
+        """True once rom.log shows ``marker``; False when a port was taken."""
+        deadline = time.monotonic() + BOOT_TIMEOUT
+        while True:
+            new = _log_text(self.workdir)[log_start:]
+            if marker in new:
+                return True
+            if self.proc.poll() is not None:
+                if PORT_TAKEN in new:
+                    return False
+                self.check_alive()
+            if time.monotonic() > deadline:
+                pytest.fail("stock C server never logged %r\n%s" % (marker, _log_tail(self.workdir)))
+            time.sleep(0.02)
 
     def _connect(self, port):
         deadline = time.monotonic() + BOOT_TIMEOUT
@@ -126,6 +174,8 @@ class StockServer:
             player.close()
         if self.ctl is not None:
             self.ctl.close()
+        if self.proc is None:
+            return
         if self.proc.poll() is None:
             self.proc.kill()
         self.proc.wait(timeout=READ_TIMEOUT)
@@ -241,7 +291,7 @@ def _create(server, name):
 
 def _quit(player):
     player.send("quit")
-    player.step_until(QUIT)
+    player.step_until(QUIT, max_passes=80)  # after `save`, quit waits 48 passes
 
 
 def _make_pfile(server, name, **fields):
@@ -277,6 +327,31 @@ def _login(server, name, immortal=False):
     return player
 
 
+def _realtime_login(server, name, immortal=False):
+    """Log an existing character in on a real-time (no lockstep) server.
+
+    Read each reply to its end before the next line: stock's
+    read_from_buffer skips every newline after a line, so two empty
+    lines that arrive together count as one.
+    """
+    player = server.player()
+    player.expect(GREETING, timeout=BOOT_TIMEOUT)
+    if immortal:
+        steps = [
+            (name, "Password:"),
+            (PASSWORD, "[Hit Return to continue]"),  # the imotd
+            ("", "[Hit Return to continue]"),  # the motd
+        ]
+    else:
+        steps = [(name, "Password:"), (PASSWORD, "[Hit Return to continue]")]
+    steps.append(("", WELCOME))
+    for line, text in steps:
+        player.send(line)
+        player.expect(text)
+    player.expect(PROMPT)
+    return player
+
+
 def _install_pfile(pfile, workdir):
     target = pathlib.Path(workdir) / "player"
     target.mkdir(parents=True, exist_ok=True)
@@ -304,18 +379,73 @@ def test_build_produces_a_binary(tmp_path):
         assert (out / sub).is_dir()
 
 
+def test_build_refuses_a_drifted_reference(tmp_path):
+    """A patch hunk must match every context line (patch --fuzz=0). With
+    patch's default fuzz, a changed outer context line still applies "with
+    fuzz 1" and the build goes on, possibly with a hunk in the wrong place."""
+    ref = tmp_path / "ref"
+    for sub in build.SUBDIRS:
+        shutil.copytree(build.REF / sub, ref / sub)
+    interp = ref / "src" / "interp.c"
+    text = interp.read_text(encoding="latin-1")
+    terminator = '{ "",\t\t0,\t\tPOS_DEAD,\t 0,  LOG_NORMAL, 0 }'
+    assert text.count(terminator) == 1
+    interp.write_text(text.replace(terminator, terminator + " /* drifted */"), encoding="latin-1")
+
+    done = subprocess.run(
+        [sys.executable, str(KIT / "build.py"), "--ref", str(ref), "--out", str(tmp_path / "out")],
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+    assert done.returncode == 1, done.stderr[-3000:]
+    assert "build.py: patch" in done.stderr
+    assert done.stdout == ""
+
+
+def test_a_taken_port_is_retried(tmp_path, servers, monkeypatch):
+    """Under pytest -n another server can take a "free" port first. The
+    C server then exits with "Address already in use"; StockServer must
+    start it again on new ports."""
+    with socket.socket() as holder:
+        holder.bind(("", 0))
+        holder.listen(1)
+        taken = holder.getsockname()[1]
+        handed = []
+
+        def free_port():
+            handed.append(taken if not handed else _real_free_port())
+            return handed[-1]
+
+        monkeypatch.setitem(globals(), "_free_port", free_port)
+        server = servers(tmp_path / "w")
+        assert server.port != taken
+        assert PORT_TAKEN in _log_text(server.workdir)
+        _greet(server)
+
+
+def test_a_failed_start_leaves_no_process(tmp_path, monkeypatch):
+    started = []
+    real_start = run.start
+
+    def start(*args, **kwargs):
+        started.append(real_start(*args, **kwargs))
+        return started[-1]
+
+    def refuse(self, port):
+        raise OSError("controller connect refused (test)")
+
+    monkeypatch.setattr(run, "start", start)
+    monkeypatch.setattr(StockServer, "_connect", refuse)
+    with pytest.raises(OSError):
+        StockServer(tmp_path / "w")
+    assert started
+    assert started[0].poll() is not None, "the server process was left running"
+
+
 def test_boots_and_greets(tmp_path, servers):
     server = servers(tmp_path / "w", lockstep=False)
-    deadline = time.monotonic() + BOOT_TIMEOUT
-    while True:
-        server.check_alive()
-        try:
-            player = server.player()
-            break
-        except OSError:
-            assert time.monotonic() < deadline, "game port never opened"
-            time.sleep(0.05)
-    player.expect(GREETING, timeout=BOOT_TIMEOUT)
+    server.player().expect(GREETING, timeout=BOOT_TIMEOUT)
 
 
 def test_lockstep_runs_one_pass_per_byte(tmp_path, servers):
@@ -343,35 +473,19 @@ def test_server_exits_when_the_controller_closes(tmp_path, servers):
     assert "Lockstep: controller closed" in _log_tail(server.workdir)
 
 
-def test_without_rom_harness_there_are_no_harness_commands(tmp_path, servers):
+def _plain_stock(tmp_path, servers, **levels):
+    """Make the named characters on a harness server (name=level), then
+    boot plain stock with their pfiles: no ROM_* variable, real time."""
     maker = servers(tmp_path / "maker")
-    pfile = _make_pfile(maker, "Harnessimp", Levl=60)
-    _install_pfile(pfile, tmp_path / "plain")
+    for name, level in levels.items():
+        _install_pfile(_make_pfile(maker, name, Levl=level), tmp_path / "plain")
+    maker.stop()
+    return servers(tmp_path / "plain", lockstep=False, harness=False)
 
-    # Plain stock: no ROM_* variable, real-time passes, no stepping.
-    server = servers(tmp_path / "plain", lockstep=False, harness=False)
-    deadline = time.monotonic() + BOOT_TIMEOUT
-    while True:
-        server.check_alive()
-        try:
-            imp = server.player()
-            break
-        except OSError:
-            assert time.monotonic() < deadline, "game port never opened"
-            time.sleep(0.05)
-    imp.expect(GREETING, timeout=BOOT_TIMEOUT)
-    # Read each reply to its end before the next line: stock's
-    # read_from_buffer skips every newline after a line, so two empty
-    # lines that arrive together count as one.
-    for line, text in (
-        ("Harnessimp", "Password:"),
-        (PASSWORD, "[Hit Return to continue]"),  # the imotd
-        ("", "[Hit Return to continue]"),  # the motd
-        ("", WELCOME),
-    ):
-        imp.send(line)
-        imp.expect(text)
-    imp.expect(PROMPT)
+
+def test_without_rom_harness_there_are_no_harness_commands(tmp_path, servers):
+    server = _plain_stock(tmp_path, servers, Harnessimp=60)
+    imp = _realtime_login(server, "Harnessimp", immortal=True)
 
     imp.send("rngstat")
     assert "Huh?" in imp.expect(PROMPT)
@@ -379,6 +493,56 @@ def test_without_rom_harness_there_are_no_harness_commands(tmp_path, servers):
     listing = imp.expect(PROMPT)
     assert "prefix" in listing
     assert "rngseed" not in listing and "rngstat" not in listing
+
+
+def test_without_rom_harness_unmatched_words_still_log(tmp_path, servers):
+    """Stock interpret (interp.c 421-441) reads the log level of the
+    cmd_table entry where its search stopped. For a social or a typo that
+    is the terminator, LOG_NORMAL, so `log all` and snoop keep the line.
+    The harness entries at the end of the table must not change that."""
+    server = _plain_stock(tmp_path, servers, Harnessimp=60, Harnessmort=5)
+    imp = _realtime_login(server, "Harnessimp", immortal=True)
+    mortal = _realtime_login(server, "Harnessmort")
+    imp.send("snoop harnessmort")
+    imp.expect("Ok.")
+    imp.send("log all")
+    imp.expect("Log ALL on.")
+
+    for word, reply in (("smile", "You smile happily."), ("xyzzy", "Huh?")):
+        mortal.send(word)
+        mortal.expect(reply)
+        assert "Log Harnessmort: %s\n" % word in _log_text(server.workdir)
+        imp.expect("% " + word + "\n\r")
+
+
+def test_virtual_clock_counts_lockstep_passes(tmp_path, servers):
+    """0002: current_time = ROM_EPOCH + passes / PULSE_PER_SECOND. Boot
+    (str_boot_time, then boot_db's time_info) sees ROM_EPOCH; the pass
+    that the k-th byte runs sees ROM_EPOCH + (k - 1) // 4. run.start
+    sets TZ=UTC, so ctime prints UTC."""
+    server = servers(tmp_path / "w")
+    player = _create(server, "Clockwatch")
+    server.step(23)
+    player.send("time")
+    server.step()
+    reply = player.expect(PROMPT)
+    k = server.passes
+    assert (k - 1) // 4 > 0, "the clock must have moved since boot"
+    assert "ROM started up at %s\n" % time.asctime(time.gmtime(EPOCH)) in reply
+    assert "The system time is %s\n." % time.asctime(time.gmtime(EPOCH + (k - 1) // 4)) in reply
+
+    # boot_db (db.c) sets the game clock from current_time; the first
+    # pass's weather_update (update.c) adds one hour. No other tick runs
+    # in fewer than PULSE_TICK (240) passes.
+    lhour = (EPOCH - 650336715) // 60
+    hour, day = lhour % 24 + 1, (lhour // 24) % 35
+    if hour == 24:
+        hour, day = 0, day + 1
+    found = re.search(r"It is (\d+) o'clock (am|pm), Day of [^,]+, (\d+)", reply)
+    assert found, reply
+    assert int(found.group(1)) == (hour % 12 or 12)
+    assert found.group(2) == ("pm" if hour >= 12 else "am")
+    assert int(found.group(3)) == day % 35 + 1
 
 
 def test_same_seed_same_rng_count_after_boot(tmp_path, servers):
@@ -425,8 +589,14 @@ def test_a_64bit_sanity_session(tmp_path, servers):
     mortal.do("look", "Poor Alley")
     mortal.send("kill beggar")
     mortal.step_until("the beggar")
-    server.step(20)
+    server.step(20)  # covers a full combat round (PULSE_VIOLENCE, 12 passes)
     server.check_alive()
+    while mortal._read(0.05):
+        pass
+    rounds = mortal.out[mortal.mark :]
+    mortal.mark = len(mortal.out)
+    assert "The beggar" in rounds, "no combat round ran:\n" + rounds
+    assert "is DEAD!!" not in rounds, "the fight must still be on for flee"
 
     for _ in range(10):
         mortal.send("flee")
@@ -435,6 +605,7 @@ def test_a_64bit_sanity_session(tmp_path, servers):
         )
         if found != "PANIC! You couldn't escape!":
             break
+    assert found == "You flee from combat!"
     mortal.send("recall")
     mortal.step_until("Temple")
     mortal.send("save")
