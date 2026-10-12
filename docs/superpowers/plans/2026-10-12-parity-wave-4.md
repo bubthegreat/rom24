@@ -343,7 +343,7 @@ Stock reference:
     - Each byte the controller sends runs exactly one game-loop pass (poll, input, update_handler, output).
     - After the output pass, the server writes one byte back.
     - Virtual clock: `current_time = ROM_EPOCH + passes / PULSE_PER_SECOND`.
-  - Harness commands (level 60, LOG_NEVER, at the END of cmd_table so no abbreviation changes):
+  - Harness commands (level 60, LOG_NORMAL — ruled in Task 6 fix round 1 so the unmatched-word path still logs as stock does; see tools/stock_c/README.md — at the END of cmd_table so no abbreviation changes):
     - `rngseed <n>`: `srandom(n)`, and sets the call counter to 0.
     - `rngstat`: prints `RNG calls: <count>\n\r`, where count is the number of `number_mm()` calls since the last seed.
   - `ROM_SEED`, when set, replaces `init_mm`'s `srandom(time(NULL)^getpid())` with `srandom(atoi(ROM_SEED))`.
