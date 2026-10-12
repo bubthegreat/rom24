@@ -1,5 +1,6 @@
 """All item handlers we could ever need."""
 
+import collections.abc
 import json
 import os
 import copy
@@ -107,6 +108,160 @@ def saved_affect(paf):
     return paf.type in const.skill_table
 
 
+class ItemValue(collections.abc.Sequence):
+    """An object's value[0..4] (stock obj->value), a view of its own list.
+
+    Stock keeps a weapon's flags in value[4] (merc.h IS_WEAPON_STAT reads
+    them there; handler.c affect_to_obj 1137-1140 and affect_remove_obj
+    1218-1221 set and clear them there). The port keeps them as names in
+    item.flags, which fight.py and every other reader use. So for a
+    weapon, value[4] reads those names as stock's bits, and a write to it
+    sets the names (wave-4 backlog item 5): the two can never disagree.
+    Every other index, and every index of another item type, is a plain
+    list entry."""
+
+    __slots__ = ("_item",)
+
+    def __init__(self, item):
+        self._item = item
+
+    def _weapon_flags_at(self, index):
+        if self._item.item_type != merc.ITEM_WEAPON:
+            return False
+        raw = self._item._value
+        return (index + len(raw) if index < 0 else index) == 4 and len(raw) == 5
+
+    def __len__(self):
+        return len(self._item._value)
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            return [self[i] for i in range(*index.indices(len(self)))]
+        if self._weapon_flags_at(index):
+            return stock_weapon_flags(self._item)
+        return self._item._value[index]
+
+    def __setitem__(self, index, value):
+        if isinstance(index, slice):
+            positions = range(*index.indices(len(self)))
+            values = list(value)
+            if len(values) != len(positions):
+                raise ValueError("an object's value list keeps its length")
+            for i, item_value in zip(positions, values):
+                self[i] = item_value
+            return
+        if self._weapon_flags_at(index):
+            _apply_weapon_flags(self._item.flags, value)
+        self._item._value[index] = value
+
+    def __iter__(self):
+        return (self[i] for i in range(len(self)))
+
+    def __eq__(self, other):
+        if isinstance(other, ItemValue):
+            other = list(other)
+        if isinstance(other, list):
+            return list(self) == other
+        return NotImplemented
+
+    __hash__ = None
+
+    def __repr__(self):
+        return repr(list(self))
+
+    def copy(self):
+        return list(self)
+
+    def __copy__(self):
+        return list(self)
+
+    def __deepcopy__(self, memo):
+        return copy.deepcopy(list(self), memo)
+
+    def to_json(self, outer_encoder=None):
+        if outer_encoder is None:
+            return list(self)
+        return [outer_encoder(v) for v in self]
+
+
+_ITEM_KEY = "__class__/" + __name__ + ".Items"
+# Stock save.c fwrite_obj 433-467 writes Name, ShD, Desc, Ityp, Wt, Lev and
+# Val only when they differ from the index. (ExtF and WeaF, the other two,
+# are in the port's "flags": see _drop_index_fields.)
+_INDEX_FIELDS = ("name", "short_descr", "description", "item_type", "weight", "level", "value")
+
+
+def _same_flags(one, other):
+    return (
+        one._equips_to == other._equips_to
+        and one._item_attributes == other._item_attributes
+        and one._item_restrictions == other._item_restrictions
+        and one._weapon_attributes == other._weapon_attributes
+    )
+
+
+def _index_flags(template, item_type, extra_bits, wear_bits, value):
+    """The flags stock fread_obj ends with: create_object's copy of the
+    index's extra_flags, wear_flags and (a weapon's) value[4] (db.c
+    1853-1859), then ExtF, WeaF and Val when the pfile wrote them (save.c
+    1478, 1649, 1622-1630). None is a field not written."""
+    flags = copy.deepcopy(template.flags)
+    holder = types.SimpleNamespace(flags=flags)
+    if extra_bits is not None:
+        set_stock_extra_flags(holder, extra_bits)
+    if wear_bits is not None:
+        set_stock_wear_flags(holder, wear_bits)
+    if value is not None and item_type == merc.ITEM_WEAPON and len(value) == 5:
+        _apply_weapon_flags(flags, value[4])
+    return flags
+
+
+def _drop_index_fields(item, fields):
+    """Stock save.c fwrite_obj 433-467: in a pfile, Name, ShD, Desc, ExtF,
+    WeaF, Ityp, Wt, Lev and Val are written only when they differ from the
+    index, and fread_obj (1375) reads each one left out from the index as
+    it is at load (wave-4 backlog item 21). `fields` is the object's
+    to_json dict; take out each field equal to what create_object(index,
+    -1) gives it (object_creator.index_fields). Stock compares with the
+    raw index. That differs from create_object's values only for a
+    LIGHT's 999, a JUKEBOX and an old-format index (the port's areas have
+    none): there stock always writes the field, and reads back the same.
+
+    The port keeps extra_flags, wear_flags and a weapon's value[4] as
+    names, in one "flags" key. Each of ExtF and WeaF that differs is
+    written as stock's bits ("extra_flags", "wear_flags"), and a weapon's
+    flags go with "value" (its value[4]). "flags" is kept only when those
+    cannot rebuild the object's own names from the index, so no name is
+    ever lost."""
+    template = instance.item_templates.get(item.vnum)
+    if template is None:
+        return
+    fresh = object_creator.index_fields(template)
+    for key in _INDEX_FIELDS:
+        mine = list(item.value) if key == "value" else getattr(item, key)
+        if key in fields and mine == fresh[key]:
+            del fields[key]
+    extra_bits = stock_extra_flags(item)
+    if extra_bits == stock_extra_flags(template):
+        extra_bits = None
+    wear_bits = stock_wear_flags(item)
+    if wear_bits == stock_wear_flags(template):
+        wear_bits = None
+    rebuilt = _index_flags(
+        template,
+        item.item_type,
+        extra_bits,
+        wear_bits,
+        list(item.value) if "value" in fields else None,
+    )
+    if "flags" in fields and _same_flags(rebuilt, item.flags):
+        del fields["flags"]
+        if extra_bits is not None:
+            fields["extra_flags"] = extra_bits
+        if wear_bits is not None:
+            fields["wear_flags"] = wear_bits
+
+
 def pfile_keeps(ch, item):
     """Stock save.c fwrite_obj 420-423, "Castrate storage characters": a
     pfile holds no key, no map whose value[0] is 0, and nothing but a
@@ -150,9 +305,13 @@ class Items(
         self.level = 0
         self.condition = 0
         self.timer = 0
-        self.value = [0] * 5
+        self._value = [0] * 5
         self.flags = item_flags.ItemFlags()
         if kwargs:
+            # A saved "value" is the list as it was; it never rewrites the
+            # flags it was saved with (see the value setter below).
+            if "value" in kwargs:
+                kwargs["_value"] = list(kwargs.pop("value"))
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
@@ -199,6 +358,19 @@ class Items(
                 self.instance_id,
                 self.vnum,
             )
+
+    @property
+    def value(self):
+        """Stock obj->value[0..4]: a list-like view (ItemValue) in which a
+        weapon's value[4] is its flags (wave-4 backlog item 5)."""
+        return ItemValue(self)
+
+    @value.setter
+    def value(self, values):
+        """`obj->value[0..4] = ...`: a weapon's value[4] sets its flags."""
+        self._value = list(values)
+        if self.item_type == merc.ITEM_WEAPON and len(self._value) == 5:
+            _apply_weapon_flags(self.flags, self._value[4])
 
     # Equipped/Equips To
     @property
@@ -497,10 +669,10 @@ class Items(
                 self._set_bitvector_flags(paf.bitvector, "extra flags", True)
             elif paf.where == merc.TO_WEAPON:
                 if self.item_type == merc.ITEM_WEAPON:
-                    self._set_bitvector_flags(paf.bitvector, "weapon flags", True)
                     # Stock handler.c affect_to_obj 1137-1140:
-                    # SET_BIT(obj->value[4], paf->bitvector).
-                    self.value[4] = int(self.value[4]) | paf.bitvector
+                    # SET_BIT(obj->value[4], paf->bitvector). A weapon's
+                    # value[4] is a view of these flags (ItemValue).
+                    self._set_bitvector_flags(paf.bitvector, "weapon flags", True)
 
     def affect_remove(self, paf):
         if not self.affected:
@@ -522,10 +694,10 @@ class Items(
                 self._set_bitvector_flags(paf.bitvector, "extra flags", False)
             elif paf.where == merc.TO_WEAPON:
                 if self.item_type == merc.ITEM_WEAPON:
-                    self._set_bitvector_flags(paf.bitvector, "weapon flags", False)
                     # Stock handler.c affect_remove_obj 1218-1221:
-                    # REMOVE_BIT(obj->value[4], paf->bitvector).
-                    self.value[4] = int(self.value[4]) & ~paf.bitvector
+                    # REMOVE_BIT(obj->value[4], paf->bitvector). A weapon's
+                    # value[4] is a view of these flags (ItemValue).
+                    self._set_bitvector_flags(paf.bitvector, "weapon flags", False)
 
         if paf not in self.affected:
             print("BUG: Affect_remove_object: cannot find paf.")
@@ -577,6 +749,10 @@ class Items(
                 continue
             elif str(k) in ("_last_saved", "_md5"):
                 continue
+            elif k == "_value":
+                # Saved as "value", with a weapon's value[4] read from its
+                # flags (ItemValue).
+                tmp_dict["value"] = list(self.value)
             else:
                 tmp_dict[k] = v
 
@@ -670,6 +846,7 @@ class Items(
             fields["affected"] = instance.to_json(
                 [paf for paf in self.affected if saved_affect(paf)]
             )
+            _drop_index_fields(self, fields)
             js = json.dumps(data, indent=4, sort_keys=True)
         md5 = hashlib.md5(js.encode("utf-8")).hexdigest()
         # A pfile's objects are written on every save, as stock does: a
@@ -750,12 +927,21 @@ class Items(
         if not filename:
             raise ValueError("Cannot find %s" % target_file)
 
+        saved = []
+
+        def object_hook(data):
+            # The keys the object's own file holds (an Items dict is
+            # decoded last, after the values inside it).
+            if _ITEM_KEY in data:
+                saved.append(set(data[_ITEM_KEY]))
+            return instance.from_json(data)
+
         with open(filename) as fp:
-            obj = json.load(fp, object_hook=instance.from_json)
+            obj = json.load(fp, object_hook=object_hook)
         if not isinstance(obj, Items):
             raise TypeError("Could not load instance %r!" % number)
         if player_name:
-            obj._read_from_pfile()
+            obj._read_from_pfile(saved[-1])
         if obj.inventory:
             if oldest_first:
                 obj.inventory.reverse()
@@ -768,24 +954,47 @@ class Items(
                 obj.environment.put(obj)
         return obj
 
-    def _read_from_pfile(self):
+    def _read_from_pfile(self, saved_keys=None):
         """Stock save.c fread_obj (1344-1664) for an object in a pfile.
 
         A vnum with no index is bugged and the object freed (1369-1372,
         1495-1500): raise ValueError, which drops its id. Otherwise the
-        object starts as create_object(index) and the saved keys overlay
-        it: owner and material are never written (create_object leaves no
-        owner and copies the index material), and Cond is written only
-        when it differs from the index (449-450), so a condition equal to
-        the index's reads back as create_object's 0. Affc and ExDe put
-        each one at the head of the list (1432-1455, 1480-1491), so both
-        lists come back reversed."""
+        object starts as create_object(index, -1) (1375) and the saved
+        keys (`saved_keys`, the keys of the object's file) overlay it.
+        fwrite_obj writes Name, ShD, Desc, ExtF, WeaF, Ityp, Wt, Lev and
+        Val only when they differ from the index (433-467; see
+        _drop_index_fields), so each one the file lacks comes from the
+        index as it is now. A file written before that holds every field,
+        and keeps them all. Owner and material are never written
+        (create_object leaves no owner and copies the index material), and
+        Cond is written only when it differs from the index (449-450), so
+        a condition equal to the index's reads back as create_object's 0.
+        Affc and ExDe put each one at the head of the list (1432-1455,
+        1480-1491), so both lists come back reversed."""
         template = instance.item_templates.get(self.vnum)
         if template is None:
             logger.error("BUG: Fread_obj: bad vnum %d.", self.vnum)
             logger.error("BUG: Fread_obj: incomplete object.")
             self.instance_destructor()
             raise ValueError("Fread_obj: bad vnum %d." % self.vnum)
+        extra_bits = self.__dict__.pop("extra_flags", None)
+        wear_bits = self.__dict__.pop("wear_flags", None)
+        if saved_keys is not None:
+            fresh = object_creator.index_fields(template)
+            for key in _INDEX_FIELDS:
+                if key not in saved_keys:
+                    if key == "value":
+                        self._value = list(fresh["value"])
+                    else:
+                        setattr(self, key, fresh[key])
+            if "flags" not in saved_keys:
+                self.flags = _index_flags(
+                    template,
+                    self.item_type,
+                    extra_bits,
+                    wear_bits,
+                    self._value if "value" in saved_keys else None,
+                )
         self.owner = ""
         self.material = template.material
         if self.condition == template.condition:
@@ -1130,13 +1339,20 @@ def set_stock_wear_flags(item, bits):
     item.flags._equips_to |= out.slots
 
 
+def _apply_weapon_flags(flags, bits):
+    """The weapon flag names of an ItemFlags become exactly those of stock's
+    weapon bits (value[4]). Anything but a number names no flag."""
+    flags._weapon_attributes.clear()
+    if isinstance(bits, int):
+        out = _flag_sets()
+        game_utils.item_flags_from_bits(bits, out, "weapon flags")
+        flags._weapon_attributes |= out.weapon
+
+
 def set_stock_weapon_flags(item, bits):
     """Stock `obj->value[4] = bits` on a weapon. The port reads a weapon's
-    flags from item.flags, so set those; value[4] is kept in step."""
-    item.flags._weapon_attributes.clear()
-    out = _flag_sets()
-    game_utils.item_flags_from_bits(bits, out, "weapon flags")
-    item.flags._weapon_attributes |= out.weapon
+    flags from item.flags, and a weapon's value[4] is a view of them
+    (ItemValue), so this sets both."""
     item.value[4] = bits
 
 

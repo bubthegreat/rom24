@@ -341,6 +341,36 @@ def clone_mobile(parent, clone):
 
 
 # * Create an instance of an object.
+def index_fields(item_template):
+    """What stock db.c create_object(pObjIndex, -1) (1824-1966) gives the
+    fields save.c fwrite_obj writes only when they differ (433-467: Name,
+    ShD, Desc, Ityp, Wt, Lev and Val; ExtF and WeaF are the index's flags).
+    fread_obj starts from create_object(index, -1) (save.c 1375), so these
+    are what a field the pfile did not write reads as. Level -1 draws no
+    random number: no fuzzed level, cost or value."""
+    value = list(item_template.value)
+    if item_template.item_type == merc.ITEM_LIGHT:
+        # db.c 1877-1880.
+        if value[2] == 999:
+            value[2] = -1
+    elif item_template.item_type == merc.ITEM_JUKEBOX:
+        # db.c 1906-1909.
+        value = [-1] * 5
+    elif item_template.item_type == merc.ITEM_MONEY and not item_template.new_format:
+        # db.c 1951-1954: the cost, which is the index's at level -1.
+        value[0] = item_template.cost
+    return {
+        "name": item_template.name,
+        "short_descr": item_template.short_descr,
+        "description": item_template.description,
+        "item_type": item_template.item_type,
+        "weight": item_template.weight,
+        # db.c 1842-1845: an old-format index gives UMAX(0, level).
+        "level": item_template.level if item_template.new_format else 0,
+        "value": value,
+    }
+
+
 def create_item(item_template, level, prev_instance_id: int = None):
     if not item_template:
         logger.critical("Create_object: No objTemplate.")
