@@ -158,7 +158,7 @@ Environment-specific settings are managed via ConfigMaps:
   - Turn it on with PROXY v1 (the text header) at the route. First turn on v1 at the TCP route (the proxy in front of the game). Then set `PYROM_PROXY_PROTOCOL=1` and restart the game. Until the restart, the header reaches the name prompt as a bad name ("Illegal name, try another."), and the player types the name again. Once the setting is on, the route may move to v2.
   - Do not start with v2 at the route while the setting is off. A v2 header begins with an empty line, and an empty first line ends the connection at the name prompt (stock does the same), so every player is locked out. If the route can only send v2, switch the route and the setting together, in one short window.
   - While the setting is on, only the proxy may reach the game port. Any client that connects to the game directly can send its own header and claim any address, so block direct access (for example, with a network policy).
-  - To turn it off, use the same rules in reverse: with v1 at the route, unset the variable and restart, then turn PROXY off at the route; with v2, change both in one short window.
+  - To turn it off with v1 at the route: unset the variable and restart, then turn PROXY off at the route. With v2 at the route, first move the route to v1 (the setting accepts v1 too), then follow the v1 steps. That path has no lockout window.
 
 ## Accessing the MUD
 
