@@ -184,20 +184,44 @@ class ItemValue(collections.abc.Sequence):
         return [outer_encoder(v) for v in self]
 
 
-def split_index_tail(entries, index_entries, key=lambda ed: ed.keyword):
+def _ed_keyword(ed):
+    return ed.keyword
+
+
+def _ed_text(ed):
+    return ed.description
+
+
+def split_index_tail(entries, index_entries, key=_ed_keyword, text=_ed_text):
     """(own, tail) of an object's extra descriptions. Stock keeps an
     object's own list (obj->extra_descr) and reads the index's
     (pIndexData->extra_descr) live. The port copies the index's list into
     each new object, and "string obj ... ed" puts own ones at the head, so
     the copy is the tail: the last len(index_entries) entries, when their
-    keys match the index's in order. Otherwise every entry is own."""
+    keys match the index's in order. Otherwise every entry is own.
+
+    When entries come before that tail, each tail entry must also match
+    the index entry's current text, compared after rstrip (fix round 3,
+    controller ruling). An own entry can carry the index's keyword, and an
+    old loader could leave it last; its text tells it apart. The rstrip
+    lets the old converter's copies, which lack only the final newline,
+    still count. A list that is only the tail is the copy by its keys
+    alone: every port version saved the copy with each object, and an
+    area's text fix must still reach it."""
     count = len(index_entries)
-    if count and [key(e) for e in entries[-count:]] == [key(e) for e in index_entries]:
-        return list(entries[:-count]), list(entries[-count:])
-    return list(entries), []
+    if not count or len(entries) < count:
+        return list(entries), []
+    head, tail = list(entries[:-count]), list(entries[-count:])
+    if [key(e) for e in tail] != [key(e) for e in index_entries]:
+        return list(entries), []
+    if head and any(
+        text(e).rstrip() != text(i).rstrip() for e, i in zip(tail, index_entries)
+    ):
+        return list(entries), []
+    return head, tail
 
 
-def _copy_unknown(own, tail, index_entries):
+def index_copy_unknown(own, tail, index_entries):
     """True when an object's extra descriptions may hold a stale copy of
     its index's that split_index_tail cannot find: the index has some,
     no tail matches them, and there are entries that could be one."""
@@ -290,7 +314,7 @@ def _drop_index_fields(item, fields):
     # this save sees the list the load saw, and each load decides the same
     # way.
     own, tail = split_index_tail(item.extra_descr, template.extra_descr)
-    if not _copy_unknown(own, tail, template.extra_descr):
+    if not index_copy_unknown(own, tail, template.extra_descr):
         fields["extra_descr"] = instance.to_json(own)
         fields["ed_own_only"] = True
 
@@ -1055,11 +1079,12 @@ class Items(
         # and the tail is a fresh copy of the index's list as it is now.
         # A file marked "ed_own_only" holds just the own head
         # (_drop_index_fields). An older file holds the copy it was made
-        # with too; it is replaced when its keywords still match the
-        # index's, or when there is nothing it could be. When they do not,
+        # with too; it is replaced when split_index_tail finds it (the
+        # keywords match the index's, and, when own entries come first,
+        # the text too), or when there is nothing it could be. Otherwise
         # the copy cannot be told from own entries: keep them all, in the
         # file's order, and add no copy, which could double one
-        # (_copy_unknown). Reversing them, as fread_obj does own entries,
+        # (index_copy_unknown). Reversing them, as fread_obj does own entries,
         # could move an own entry whose keyword is the index's to the end,
         # where the next save would take it for the copy and drop its text.
         # Kept in order, the save sees this same list, writes it whole and
@@ -1069,13 +1094,14 @@ class Items(
             self.extra_descr = list(self.extra_descr)[::-1] + fresh
         else:
             own, tail = split_index_tail(self.extra_descr, template.extra_descr)
-            if not _copy_unknown(own, tail, template.extra_descr):
+            if not index_copy_unknown(own, tail, template.extra_descr):
                 self.extra_descr = own[::-1] + fresh
             else:
                 logger.warning(
-                    "Fread_obj: object %d (vnum %d) has extra descriptions %s, whose "
-                    "tail does not match its index's %s; keeping them and adding no "
-                    "index copy.",
+                    "Fread_obj: object %d (vnum %d) has extra descriptions %s that do "
+                    "not end in a copy of its index's %s (the keywords differ, or own "
+                    "entries come first and the copy's text differs); keeping them and "
+                    "adding no index copy.",
                     self.instance_id,
                     self.vnum,
                     [ed.keyword for ed in own],

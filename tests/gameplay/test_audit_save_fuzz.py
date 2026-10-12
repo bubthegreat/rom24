@@ -180,16 +180,21 @@ def _keyword(ed):
     return ed.keyword if hasattr(ed, "keyword") else next(iter(ed.values()))["keyword"]
 
 
+def _text(ed):
+    return ed.description if hasattr(ed, "description") else next(iter(ed.values()))["description"]
+
+
 def _own_reversed(vnum, encoded_eds):
     """An object's extra descriptions after a reload: its own (the head)
     reversed, then a fresh copy of its index's list as it is now (wave 4
-    Task 5, item 21: the saved copy is never kept). When the saved tail's
-    keywords do not match the index's and there are entries that could be
-    a stale copy, the load keeps them all, reversed, and adds no copy."""
+    Task 5, item 21: the saved copy is never kept). When no tail can be
+    split off as the index's copy and there are entries that could be a
+    stale one, the load keeps them all in the file's order and adds no
+    copy (fix rounds 2 and 3)."""
     index_eds = instance.item_templates[vnum].extra_descr
-    own, tail = handler_item.split_index_tail(encoded_eds, index_eds, key=_keyword)
+    own, tail = handler_item.split_index_tail(encoded_eds, index_eds, key=_keyword, text=_text)
     if index_eds and not tail and own:
-        return own[::-1]
+        return own
     return own[::-1] + json.loads(json.dumps(list(index_eds), default=instance.to_json))
 
 

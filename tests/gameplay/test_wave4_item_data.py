@@ -26,6 +26,7 @@ fresh copies of the index's list.
 import json
 import logging
 import os
+import pathlib
 
 import pytest
 
@@ -498,34 +499,108 @@ def test_an_old_pfile_extra_descriptions_are_not_doubled(booted_world, discord, 
     assert discord.drain() == []
 
 
-def test_an_old_file_keeps_its_own_extra_descriptions_and_refreshes_the_copy(
-    booted_world, discord
-):
-    """An old file holds the object's own extra descriptions (head) and
-    the index's copy (tail). The own ones load once, reversed as fread_obj
-    does (save.c 1480-1491); the stale copy is replaced once by the
-    index's current text."""
-    imm = make_pc(name="Wfiveedold", level=merc.MAX_LEVEL)
-    sword = spawn_item(SUB_SWORD, imm)
+WARNED = "keeping them and adding no index copy"
+POTION = 311  # its index has two: "potion clear", then "leather"
+REPO_PLAYERS = pathlib.Path(__file__).resolve().parents[2] / "src" / "data" / "players"
+
+
+def _ed_json(keyword, description):
+    return instance.to_json(world_classes.ExtraDescrData(keyword=keyword, description=description))
+
+
+def _saved_eds(fields):
+    return [(e[ED_KEY]["keyword"], e[ED_KEY]["description"]) for e in fields["extra_descr"]]
+
+
+def _cycle_old_file(name, vnum, entries, caplog, cycles=3):
+    """Write an old (unmarked) file whose object holds `entries`, then run
+    `cycles` load/save cycles. Returns (each load's extra descriptions,
+    each saved file's (extra descriptions, marker), each load's warning)."""
+    caplog.set_level(logging.WARNING, logger="rom24.handler_item")
+    imm = make_pc(name=name, level=merc.MAX_LEVEL)
+    obj = spawn_item(vnum, imm)
+    loads, files, warned = [], [], []
     loaded = None
     try:
-        assert run(imm, "string obj sub ed rune A carved rune.") == ""
-        assert run(imm, "string obj sub ed glyph A faint glyph.") == ""
-        sword.extra_descr[-1] = world_classes.ExtraDescrData(
-            keyword="sword", description="Old text."
-        )
-        old = _old_file_fields(sword)
-        assert [ed[ED_KEY]["keyword"] for ed in old["extra_descr"]] == ["glyph", "rune", "sword"]
+        old = _old_file_fields(obj, extra_descr=[_ed_json(k, d) for k, d in entries])
         _quit_to_disk(imm)
-        _write_item_file("Wfiveedold", sword.instance_id, old)
-        loaded = _load("Wfiveedold")
-        index = instance.item_templates[SUB_SWORD]
-        assert _eds(instance.items[sword.instance_id]) == [
-            ("rune", "A carved rune.\n"),
-            ("glyph", "A faint glyph.\n"),
-        ] + _eds(index)
+        _write_item_file(name, obj.instance_id, old)
+        for _ in range(cycles):
+            caplog.clear()
+            loaded = _load(name)
+            loads.append(_eds(instance.items[obj.instance_id]))
+            warned.append(WARNED in caplog.text)
+            loaded.save(force=True)
+            saved = _item_fields(name, obj.instance_id)
+            files.append((_saved_eds(saved), saved.get("ed_own_only")))
+            _gone(loaded)
+            loaded = None
     finally:
         _gone(loaded if loaded is not None else imm)
+    return loads, files, warned
+
+
+def test_an_old_file_with_own_entries_and_an_outdated_copy_keeps_everything(
+    booted_world, discord, caplog
+):
+    """Controller ruling (fix round 3): when own entries come before the
+    tail, the tail is the index's copy only if its text matches the
+    index's too (ignoring trailing whitespace). Here the copy's text is
+    out of date, so it cannot be told from an own entry: the load keeps
+    every entry in the file's order, adds no copy, and warns, each time."""
+    entries = [
+        ("glyph", "A faint glyph.\n"),
+        ("rune", "A carved rune.\n"),
+        ("sword", "Old text."),
+    ]
+    loads, files, warned = _cycle_old_file("Wfiveedold", SUB_SWORD, entries, caplog)
+    assert loads == [entries] * 3
+    assert files == [(entries, None)] * 3
+    assert warned == [True] * 3
+    assert discord.drain() == []
+
+
+def test_an_old_file_with_own_entries_and_a_copy_off_by_trailing_space_is_refreshed(
+    booted_world, discord, caplog
+):
+    """The old area converter's copies differ from today's index text only
+    by the final newline. Compared after rstrip, such a copy is still the
+    index's: the own entries load once, reversed as fread_obj does
+    (save.c 1480-1491), the copy is replaced by the index's current text,
+    and the file is saved marked with the own entries only."""
+    index = instance.item_templates[SUB_SWORD]
+    own = [("glyph", "A faint glyph.\n"), ("rune", "A carved rune.\n")]
+    entries = own + [("sword", index.extra_descr[0].description.rstrip())]
+    loads, files, warned = _cycle_old_file(
+        "Wfiveedspace", SUB_SWORD, entries, caplog, cycles=1
+    )
+    assert loads == [own[::-1] + _eds(index)]
+    assert files == [(own[::-1], True)]
+    assert warned == [False]
+    assert discord.drain() == []
+
+
+@pytest.mark.parametrize(
+    "description",
+    ["Old index text.\n", None],
+    ids=["text_an_area_fixed", "missing_final_newline"],
+)
+def test_an_old_file_that_is_only_the_copy_is_refreshed(
+    booted_world, discord, caplog, description
+):
+    """Every port version saved the index's copy with each object. A list
+    that is only that copy (no entry before it) is the copy by its
+    keywords alone, whatever its text: it is replaced by the index's
+    current text, with no warning."""
+    index = instance.item_templates[SUB_SWORD]
+    if description is None:
+        description = index.extra_descr[0].description.rstrip("\n")
+    loads, files, warned = _cycle_old_file(
+        "Wfiveedtail", SUB_SWORD, [("sword", description)], caplog, cycles=2
+    )
+    assert loads == [_eds(index)] * 2
+    assert files == [([], True)] * 2
+    assert warned == [False] * 2
     assert discord.drain() == []
 
 
@@ -539,44 +614,141 @@ def test_an_old_file_whose_copy_no_longer_matches_keeps_every_entry_in_order(
     Here the own entry's keyword is the index's own ("sword"): a load
     that reversed the list would put it last, and the next save would
     take it for the index's copy and drop its text."""
-    caplog.set_level(logging.WARNING, logger="rom24.handler_item")
-    imm = make_pc(name="Wfiveedgone", level=merc.MAX_LEVEL)
-    sword = spawn_item(SUB_SWORD, imm)
     entries = [("sword", "My own sword text.\n"), ("blade", "The old index text.\n")]
+    loads, files, warned = _cycle_old_file("Wfiveedgone", SUB_SWORD, entries, caplog)
+    # The own text is never lost, in memory or on disk.
+    assert all(("sword", "My own sword text.\n") in eds for eds in loads), loads
+    assert all(("sword", "My own sword text.\n") in eds for eds, _ in files), files
+    # Every load gives the file's list, in order, with no index copy.
+    assert loads == [entries] * 3
+    assert files == [(entries, None)] * 3
+    assert warned == [True] * 3
+    assert discord.drain() == []
+
+
+@pytest.mark.parametrize(
+    "vnum, entries, own",
+    [
+        (
+            SUB_SWORD,
+            [("blade", "The old index text.\n"), ("sword", "My own sword text.\n")],
+            [("sword", "My own sword text.\n")],
+        ),
+        (
+            POTION,
+            [
+                ("hide", "A stale hide text.\n"),
+                ("potion vial", "A stale vial text.\n"),
+                ("potion clear", "My own potion text.\n"),
+                ("leather", "My own leather text.\n"),
+            ],
+            [("potion clear", "My own potion text.\n"), ("leather", "My own leather text.\n")],
+        ),
+    ],
+    ids=["sword", "potion"],
+)
+def test_an_own_entry_after_a_stale_copy_keeps_its_text(
+    booted_world, discord, caplog, vnum, entries, own
+):
+    """Master's loader (6df7696) reversed a list whose tail did not match,
+    and saved it, so its files can hold a stale copy FIRST and own entries
+    with the index's keywords LAST. The keywords alone would take those
+    own entries for the index's copy and replace their text. Their text
+    differs from the index's, so they are own (fix round 3): every entry
+    is kept, in order, with a warning, over three cycles."""
+    loads, files, warned = _cycle_old_file(
+        "Wfiveedfirst" + "ab"[vnum == POTION], vnum, entries, caplog
+    )
+    for eds in loads + [eds for eds, _ in files]:
+        for entry in own:
+            assert eds.count(entry) == 1, (entry, loads, files)
+    assert loads == [entries] * 3
+    assert files == [(entries, None)] * 3
+    assert warned == [True] * 3
+    assert discord.drain() == []
+
+
+SOURCES = {
+    "master": (FIXTURES["master"], "Wave4Fixture"),
+    "wave2": (FIXTURES["wave2"], "Wave4Fixture"),
+    "Bub": (REPO_PLAYERS / "b" / "Bub", "Bub"),
+    "Ztestchar": (REPO_PLAYERS / "z" / "Ztestchar", "Ztestchar"),
+}
+
+
+@pytest.mark.parametrize("source", sorted(SOURCES))
+def test_own_entries_after_a_stale_copy_survive_in_real_pfiles(
+    booted_world, discord, caplog, source
+):
+    """The stale-first shape on a copy of each fixture and real pfile
+    (read only; copied with fresh ids): every object whose index has extra
+    descriptions gets stale entries first, then own entries with the
+    index's keywords. No own text is lost or doubled over three cycles."""
+    caplog.set_level(logging.WARNING, logger="rom24.handler_item")
+    src, name = SOURCES[source]
+    _, files = copy_pfile_with_fresh_ids(src, name)
+    own_of = {}
+    for item_id, fields in files.items():
+        index = instance.item_templates.get(fields["vnum"])
+        if index is None or not index.extra_descr:
+            continue
+        own = [(ed.keyword, "Own %d %s.\n" % (item_id, ed.keyword)) for ed in index.extra_descr]
+        stale = [("wfivestale%d" % j, "A stale text.\n") for j in range(len(own))]
+        old = dict(fields, extra_descr=[_ed_json(k, d) for k, d in stale + own])
+        old.pop("ed_own_only", None)
+        _write_item_file(name, item_id, old)
+        own_of[item_id] = own
+    assert own_of, "no object with index extra descriptions in %s" % source
     loaded = None
     try:
-        old = _old_file_fields(
-            sword,
-            extra_descr=[
-                instance.to_json(world_classes.ExtraDescrData(keyword=k, description=d))
-                for k, d in entries
-            ],
-        )
-        _quit_to_disk(imm)
-        _write_item_file("Wfiveedgone", sword.instance_id, old)
-        loads, files, warned = [], [], []
         for _ in range(3):
-            caplog.clear()
-            loaded = _load("Wfiveedgone")
-            loads.append(_eds(instance.items[sword.instance_id]))
-            warned.append("keeping them and adding no index copy" in caplog.text)
+            loaded = _load(name)
+            for item_id, own in own_of.items():
+                if item_id in instance.items:
+                    eds = _eds(instance.items[item_id])
+                    for entry in own:
+                        assert eds.count(entry) == 1, (item_id, entry, eds)
             loaded.save(force=True)
-            saved = _item_fields("Wfiveedgone", sword.instance_id)
-            files.append(
-                (
-                    [(e[ED_KEY]["keyword"], e[ED_KEY]["description"]) for e in saved["extra_descr"]],
-                    saved.get("ed_own_only"),
-                )
-            )
             _gone(loaded)
             loaded = None
-        # The own text is never lost, in memory or on disk.
-        assert all(("sword", "My own sword text.\n") in eds for eds in loads), loads
-        assert all(("sword", "My own sword text.\n") in eds for eds, _ in files), files
-        # Every load gives the file's list, in order, with no index copy.
-        assert loads == [entries] * 3
-        assert files == [(entries, None)] * 3
-        assert warned == [True] * 3
+    finally:
+        _gone(loaded)
+    assert discord.drain() == []
+
+
+@pytest.mark.parametrize(
+    "entries",
+    [
+        [("sword", "My own sword text.\n"), ("blade", "The old index text.\n")],
+        [("blade", "The old index text.\n"), ("sword", "My own sword text.\n")],
+    ],
+    ids=["own_first", "stale_first"],
+)
+def test_a_clone_of_an_unmatched_object_keeps_its_own_text(booted_world, discord, caplog, entries):
+    """Stock clone_object (db.c 2003-2010) puts each of the parent's own
+    extra descriptions at the head of the clone's list, so they end up
+    reversed. A parent whose list cannot be split from its index's copy
+    is copied in its own order instead (fix round 3), and the clone keeps
+    the own text through a save and a reload."""
+    caplog.set_level(logging.WARNING, logger="rom24.handler_item")
+    name = "Wfiveedclone" + "ab"[entries[0][0] == "blade"]
+    imm = make_pc(name=name, level=merc.MAX_LEVEL)
+    sword = spawn_item(SUB_SWORD, imm)
+    loaded = None
+    try:
+        old = _old_file_fields(sword, extra_descr=[_ed_json(k, d) for k, d in entries])
+        _quit_to_disk(imm)
+        _write_item_file(name, sword.instance_id, old)
+        loaded = _load(name)
+        parent = instance.items[sword.instance_id]
+        clone = object_creator.create_item(instance.item_templates[SUB_SWORD], 0)
+        object_creator.clone_item(parent, clone)
+        loaded.put(clone)
+        assert _eds(clone) == entries
+        loaded.save(force=True)
+        _gone(loaded)
+        loaded = _load(name)
+        assert _eds(instance.items[clone.instance_id]) == entries
     finally:
         _gone(loaded if loaded is not None else imm)
     assert discord.drain() == []
