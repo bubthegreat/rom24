@@ -244,6 +244,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Size: about 3 lines in comm.py, plus a test through process_input.
    - **Partly fixed in the final fix wave** (commit 62a2c06): process_input leaves the line queued while `d.character.wait > 0` (the pager's input too, as in stock), and runs it once wait reaches 0. Test `test_a_lagged_players_next_line_waits_for_the_lag` (bash, then kick, through a real TelnetClient).
    - The held line still runs 1 to 2 pulses early. See item 37.
+   - **Fixed in wave 4 Task 1 (commit e13eafa).** The input pass runs once per pulse and counts wait down before the hold check, as stock does. See item 37.
 
 ## From the wave 3 final fix wave
 
@@ -270,18 +271,23 @@ The final re-review found these after the one allowed fix wave. They are small. 
    - The same loop shape lets an unlagged player run about 20 lines a second. Stock runs at most 4 (one line per descriptor per pulse). Speedwalking and command spam are 5 times faster than stock.
    - Fix: run the descriptor input pass once per pulse, and move the descriptor wait and daze countdown from `update_handler` into it, before the hold check, as stock does. Keep `server.poll()` on every pass so sockets stay responsive.
    - Test: alternate `process_input` and one pulse, as the real loop does. Expect the kick in pass 25. Also test that two queued lines from one player run in two different pulses.
+   - **Fixed in wave 4 Task 1 (commit e13eafa).** `comm.game_pulse()` is one stock pass: the input pass (with the daze and wait countdown), `update.pulse_once()`, then the output pass. `game_loop` polls on every pass and runs one `game_pulse()` per due pulse. Tests in `tests/gameplay/test_game_pulse.py`: bash in pass 0, kick in pass 25, say in pass 38; one line per player per pulse; 30 players with 5 lines each finish in 5 pulses.
 38. **The lag test passes only by luck** (tests/gameplay/test_audit_interp.py 1327-1330).
    - Its comment says the bash chance is above 100. It is not: over 300 seeds, bash landed only 79% of the time. It passes because of the per-test nodeid seed.
    - Under 2 of 4 salted seeds it failed with "You fall flat on your face!".
    - Fix: force the roll (monkeypatch `number_percent`), or make the chance really go above 100.
+   - **Fixed in wave 4 Task 1 (commit e13eafa).** The test forces the bash roll (`game_utils.number_range(1, 100)`, which do_bash reads) and runs `comm.game_pulse()`.
 39. **Parallel test runs (`pytest -n`) crash** (conftest.py 256).
    - `BootWorldChangedWarning` lives in the root conftest. The xdist controller rebuilds the warning with `import conftest`, finds tests/conftest.py instead, and raises AttributeError (INTERNALERROR).
    - The smoke test raises this warning on every run, so every full `-n` run crashes. CI does not use `-n`.
    - Reproduce: `uv run pytest --no-cov -n 2 tests/gameplay/test_smoke_all_commands.py tests/gameplay/test_shop.py`.
    - Fix (checked by the reviewer): define the class in tests/gameplay/helpers.py and import it into the root conftest.
+   - **Fixed in wave 4 Task 1 (commit 01db0a1).** The reproduce command exits 0 and still shows the warning.
 40. **Three PLR_OMNI checks have no test** (do_list.py 84, handler_ch.py 370, do_exits.py 31).
    - The code is correct at all three sites. Reverting any of them leaves the suite green.
    - Fix: a switched mob runs `list` at a shopkeeper, `look` with a resting mob in the room, and `exits` with an exit that leads nowhere.
+   - **Fixed in wave 4 Task 1 (commit 913c35a).** Three tests in `tests/gameplay/test_wave3_final_fixes.py`. Each fails when its site's `not ch.is_npc()` gate, or the site, is reverted in memory.
 41. **The per-test seed hides lucky tests** (conftest.py `_seed_rng`; a note).
    - `test_audit_update_fuzz.py::test_update_handler_survives_200_pulses_in_a_busy_room` failed under 1 of 4 salts, because `fire_effect` never fired.
    - Fix: add an environment variable that adds a salt to the seed, and run the suite with a few salts now and then.
+   - **Fixed in wave 4 Task 1 (commit 01db0a1).** `PYROM_TEST_SEED_SALT` salts the seed (`helpers.seed_digest`). The suite passes under salts a, b, c and d. The fuzz test now pins dragon()'s breath roll; unpinned, 4 of 16 other seeds left an effect unrun.
