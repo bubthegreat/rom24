@@ -29,6 +29,9 @@ ARGS_REDACTED = "<args redacted>"
 
 
 def process_input():
+    """Stock comm.c game_loop_unix's input pass (727-774), once per pulse:
+    for each descriptor, the timer reset, the daze and wait countdown,
+    and at most one line read and run."""
     # Stock's game_loop walks descriptor_list with an explicit d_next
     # pointer so close_socket (which removes its descriptor from the list)
     # mid-pass can't skip the next one. We iterate a snapshot instead, and
@@ -40,24 +43,62 @@ def process_input():
         # Stock clears fcommand for every descriptor at the start of each
         # input pass; _process_descriptor sets it again for a line read now.
         d.fcommand = False
-        if d.cmd_ready and d.connected:
-            # Stock comm.c:737-738: `if (d->character != NULL)
-            # d->character->timer = 0;` -- reset as soon as input arrives,
-            # at ANY connection state, not only CON_PLAYING. A
-            # nanny.CharDummy (password/authenticator/break-connect
-            # prompt) has no timer field to reset.
-            if d.character is not None and hasattr(d.character, "timer"):
-                d.character.timer = 0
-            # Stock comm.c game_loop_unix 750-754: `if (d->character !=
-            # NULL && d->character->wait > 0) { --d->character->wait;
-            # continue; }`, before read_from_buffer. A lagged character's
-            # line stays queued, unread, and runs on the first pass after
-            # wait reaches 0. That holds the pager's input too. The port
-            # counts wait down in update_handler (one per pulse), so only
-            # the skip is here. A nanny.CharDummy has no wait.
-            if getattr(d.character, "wait", 0) > 0:
+        ready = d.cmd_ready and d.connected
+        # Stock comm.c:737-738: `if (d->character != NULL)
+        # d->character->timer = 0;` -- reset as soon as input arrives, at
+        # ANY connection state, not only CON_PLAYING. A nanny.CharDummy
+        # (password/authenticator/break-connect prompt) has no timer field
+        # to reset.
+        if ready and d.character is not None and hasattr(d.character, "timer"):
+            d.character.timer = 0
+        # Stock comm.c game_loop_unix 750-757, for every descriptor with a
+        # character (one still in the nanny too), input or not:
+        # `if (d->character != NULL && d->character->daze > 0)
+        # --d->character->daze;` then `if (d->character != NULL &&
+        # d->character->wait > 0) { --d->character->wait; continue; }`,
+        # before read_from_buffer. So WAIT_STATE(n) holds the next line,
+        # unread, for n pulses, and it runs in pulse n + 1. That holds the
+        # pager's input too. A nanny.CharDummy has no daze or wait.
+        if d.character is not None and hasattr(d.character, "daze"):
+            if d.character.daze > 0:
+                d.character.daze -= 1
+            if d.character.wait > 0:
+                d.character.wait -= 1
                 continue
+        if ready:
             _process_descriptor(d)
+
+
+def process_output_pass():
+    """Stock comm.c game_loop_unix's output pass (785-803): process_output
+    for each descriptor that read a line this pass or has output waiting.
+    process_output writes it all to the socket before it returns."""
+    for d in list(merc.descriptor_list):
+        # A descriptor closed this pass (close_socket) is off the list and
+        # already flushed. A deactivated one is flushed by close_socket
+        # when miniboa's next poll hands it to on_disconnect.
+        if not d.active or d not in merc.descriptor_list:
+            continue
+        if getattr(d, "fcommand", False) or getattr(d, "send_buffer", ""):
+            d.socket_send()  # process_output (init_descriptor installs it)
+
+
+def game_pulse():
+    """One stock game-loop pass (comm.c game_loop_unix 727-803): the input
+    pass, update_handler (update.pulse_once), then the output pass.
+
+    It reads no clock, so a caller may run it once per pulse by the wall
+    clock (game_loop) or on demand. Every phase runs under its own
+    boundary guard, so a failure in one still lets the pass's output go
+    out. update.pulse_once guards each subsystem too."""
+    from rom24 import update
+
+    with boundary.guard("input_pass"):
+        process_input()
+    with boundary.guard("update_pass"):
+        update.pulse_once()
+    with boundary.guard("output_pass"):
+        process_output_pass()
 
 
 def read_from_buffer(d, line):
@@ -209,10 +250,10 @@ def _process_descriptor(d):
             cmd = _redacted(head)  # no character, so no alias: cannot rule out a secret
     else:
         cmd = LOGIN_REDACTED  # never post login input (passwords)
-    # Stock sets d->fcommand for every line read, so the next output pass
-    # runs process_output (and the prompt) even when the line printed
-    # nothing (a blank line, or `q` at the pager). miniboa's poll only
-    # writes to a client with send_pending set.
+    # Stock sets d->fcommand for every line read, so this pass's output
+    # pass runs process_output (and the prompt) even when the line printed
+    # nothing (a blank line, or `q` at the pager). send_pending does the
+    # same for a caller that flushes the way miniboa's poll does.
     d.fcommand = True
     d.send_pending = True
     paging = _paging(d)
@@ -383,7 +424,23 @@ def process_output(self):
                 self.snoop_by.send(self.character.name)
             self.snoop_by.send("> ")
             self.snoop_by.send(snooped)
-    self.miniboa_send()
+    _flush(self)
+
+
+def _flush(d):
+    """Stock write_to_descriptor (comm.c 1514-1536): write until every
+    byte is out. miniboa's socket_send makes one send() call, so repeat it
+    while it makes progress. With nothing left, clear send_pending:
+    miniboa clears it only when it is called with an empty buffer, and
+    its next poll would then run process_output again, with fcommand
+    still set from this pass, and send a second prompt."""
+    while getattr(d, "send_buffer", ""):
+        left = len(d.send_buffer)
+        d.miniboa_send()
+        if len(getattr(d, "send_buffer", "")) >= left:
+            break
+    if not getattr(d, "send_buffer", ""):
+        d.send_pending = False
 
 
 def init_descriptor(d):
@@ -827,7 +884,7 @@ def tick_clock():
 
 
 def game_loop(server):
-    from rom24.update import update_handler
+    from rom24 import update
     from rom24.pyom import startup_time
 
     # import sysutils
@@ -859,9 +916,18 @@ def game_loop(server):
     while not done:
         with boundary.guard("game_loop"):
             tick_clock()
+            # miniboa's poll on every pass keeps the sockets responsive: it
+            # accepts connections and queues input lines. The game itself
+            # moves one stock pass (game_pulse) per due pulse, so each
+            # player runs at most one line per pulse (stock comm.c
+            # game_loop_unix 659-850 sleeps to the next quarter second).
             server.poll()
-            process_input()
-            update_handler()
+            now = update.get_precise_time()
+            if update.previous_pulse == -1:
+                update.previous_pulse = now - 1
+            if now >= update.previous_pulse + merc.MILLISECONDS_PER_PULSE:
+                update.previous_pulse += merc.MILLISECONDS_PER_PULSE
+                game_pulse()
         check_breaker()
 
     lifecycle.on_shutdown(lifecycle.marker_path(), shutdown_reason or "game loop exited")

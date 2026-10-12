@@ -1287,33 +1287,44 @@ def test_a_name_the_old_rules_also_refused_is_still_refused(logins, discord):
     assert discord.drain() == []
 
 
-# --- comm.c game_loop_unix 750-754: a lagged character's input waits -------
+# --- comm.c game_loop_unix 750-757: a lagged character's input waits -------
 
 
-def _one_pulse(monkeypatch):
-    """Run update_handler for exactly one pulse that fires nothing but the
-    descriptor countdown (comm.c game_loop's --wait and --daze). Same
-    pattern as test_wave3_small.py's one-pulse test."""
+def _quiet_pulses(monkeypatch):
+    """Pin every pulse counter, so comm.game_pulse() runs only the input
+    pass (with comm.c game_loop's --daze and --wait) and the output pass:
+    update.pulse_once fires no area, mob, violence or tick update."""
     from rom24 import hotfix, update
 
-    monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)
-    monkeypatch.setattr(update, "previous_pulse", 10_000 - merc.MILLISECONDS_PER_PULSE)
     for counter in ("pulse_area", "pulse_npc", "pulse_violence", "pulse_point", "pulse_music"):
-        monkeypatch.setattr(update, counter, 999)
+        monkeypatch.setattr(update, counter, 10**6)
     monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     monkeypatch.setattr(update, "aggr_update", lambda: None)
-    update.update_handler()
 
 
 def test_a_lagged_players_next_line_waits_for_the_lag(
     booted_world, discord, descriptors, monkeypatch
 ):
-    """comm.c game_loop_unix 750-754: `if (d->character != NULL &&
+    """comm.c game_loop_unix 753-757: `if (d->character != NULL &&
     d->character->wait > 0) { --d->character->wait; continue; }` comes
     before read_from_buffer. So while a character is lagged, the line it
-    typed stays in the input buffer, unread. It runs on the first pass
-    after wait reaches 0. The port ran the line at once, so a skill's or
-    a spell's lag did nothing (wave-4 backlog item 32)."""
+    typed stays in the input buffer, unread. Each pass counts the wait
+    down, and the line runs on the pass after the one that took wait to 0
+    (wave-4 backlog items 32 and 37). Each pass is one comm.game_pulse(),
+    as the game loop runs it.
+
+    The bash roll is forced: do_bash reads game_utils.number_range(1, 100)
+    (stock: number_percent()). Unforced, bash landed only 79% of the time
+    here (wave-4 backlog item 38)."""
+    from rom24 import comm
+
+    _quiet_pulses(monkeypatch)
+    real_range = game_utils.number_range
+    monkeypatch.setattr(
+        game_utils,
+        "number_range",
+        lambda a, b: 1 if (a, b) == (1, 100) else real_range(a, b),
+    )
     room = _room(ROOM)
     pc = make_pc(name="Lagger", room_vnum=ROOM, level=10)
     pc.learned["bash"] = 100
@@ -1323,28 +1334,24 @@ def test_a_lagged_players_next_line_waits_for_the_lag(
     d = descriptors(pc, 1)
     _plain_prompt(pc)
     try:
-        _pass({d: "bash guard"})
+        d.command_list.append("bash guard")
+        d.cmd_ready = True
+        comm.game_pulse()
         out = _wire(d)
-        assert "You slam into" in out  # level 10 vs level 1: chance > 100
+        assert "You slam into" in out
         lag = pc.wait
         assert lag == 24  # skill_table bash beats
         assert pc.fighting is mob
 
-        _pass({d: "kick"})
-        assert d.command_list == ["kick"]  # held, not dropped
-        assert _wire(d) == ""
-        assert pc.wait == lag
-
-        for left in range(lag - 1, 0, -1):
-            _one_pulse(monkeypatch)
-            _pass()
+        d.command_list.append("kick")
+        d.cmd_ready = True
+        for left in range(lag - 1, -1, -1):
+            comm.game_pulse()
             assert pc.wait == left
-            assert d.command_list == ["kick"]
+            assert d.command_list == ["kick"]  # held, not dropped
             assert _wire(d) == ""
 
-        _one_pulse(monkeypatch)
-        assert pc.wait == 0
-        _pass()
+        comm.game_pulse()  # the pass after the one that took wait to 0
         assert d.command_list == []
         out = _wire(d)
         assert "kick" in out.lower()

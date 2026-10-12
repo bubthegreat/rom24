@@ -118,7 +118,10 @@ def test_wait_decrements_for_a_character_still_in_the_nanny(
     nanny (CON_READ_MOTD here hasn't run yet, so it isn't on char_list /
     instance.characters). The port's countdown walked instance.characters
     only, so a character waiting at the MOTD never had wait or daze
-    decremented until after it logged all the way in."""
+    decremented until after it logged all the way in.
+
+    Wave 4 Task 1: the countdown now runs in the input pass (comm.c
+    game_loop_unix 750-757), so the pulse here is one comm.game_pulse()."""
     d = new_login
     try:
         name = "Nlwaiter"
@@ -131,18 +134,15 @@ def test_wait_decrements_for_a_character_still_in_the_nanny(
         assert ch.instance_id not in instance.characters
 
         ch.wait = 5
+        ch.daze = 3
         # Pin every pulse counter so this single pass fires nothing but
-        # the descriptor countdown itself: update_handler decrements the
+        # the descriptor countdown itself: update.pulse_once decrements the
         # REAL module-level pulse_area/npc/violence/point/music counters,
         # and at <= 0 each one runs a real subsystem update (area_update,
         # npc_update, violence_update, char_update/weather_update/
         # item_update, song_update) against the live world. aggr_update
         # runs every pass unconditionally. Same pattern as
         # test_error_boundaries.py's one_pulse fixture.
-        monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)
-        monkeypatch.setattr(
-            update, "previous_pulse", 10_000 - merc.MILLISECONDS_PER_PULSE
-        )
         monkeypatch.setattr(update, "pulse_area", 999)
         monkeypatch.setattr(update, "pulse_npc", 999)
         monkeypatch.setattr(update, "pulse_violence", 999)
@@ -151,9 +151,9 @@ def test_wait_decrements_for_a_character_still_in_the_nanny(
         monkeypatch.setattr(hotfix, "poll_files", lambda: None)
         monkeypatch.setattr(update, "aggr_update", lambda: None)
 
-        update.update_handler()
+        comm.game_pulse()
 
-        assert ch.wait == 4
+        assert (ch.wait, ch.daze) == (4, 2)
         assert discord.drain() == []
     finally:
         _type(d2, "")  # finish login so teardown can find/extract ch normally
@@ -1003,7 +1003,11 @@ def test_multi_hit_gate_matters_over_a_real_violence_round(discord, booted_world
     desc==None decrement (1 x PULSE_VIOLENCE, once per violence round).
     Removing the `ch.desc is None` gate makes multi_hit ALSO decrement
     the PC (it attacks the NPC too, inside the same violence_update
-    call), dropping the PC's wait from 28 to 16 instead of 28."""
+    call), dropping the PC's wait from 28 to 16 instead of 28.
+
+    Wave 4 Task 1: the descriptor walk is in the input pass now (comm.c
+    game_loop_unix 750-757), so the round is twelve comm.game_pulse()
+    passes."""
     monkeypatch.setattr(merc, "descriptor_list", [])
     room = _room(merc.ROOM_VNUM_SCHOOL)
     mob = spawn_mob(3068, room)
@@ -1021,13 +1025,9 @@ def test_multi_hit_gate_matters_over_a_real_violence_round(discord, booted_world
 
     monkeypatch.setattr(fight, "one_hit", lambda ch, v, dt: None)
     monkeypatch.setattr(fight, "check_assist", lambda ch, v: None)
-    # Pin every pulse counter so this single pass fires nothing but the
+    # Pin every pulse counter so these twelve passes fire nothing but the
     # descriptor countdown and one violence_update call (same pattern
     # as the item 4 / item 3-fix-round-1 tests).
-    monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)
-    monkeypatch.setattr(
-        update, "previous_pulse", 10_000 - 12 * merc.MILLISECONDS_PER_PULSE
-    )
     monkeypatch.setattr(update, "pulse_area", 999)
     monkeypatch.setattr(update, "pulse_npc", 999)
     monkeypatch.setattr(update, "pulse_violence", 12)
@@ -1036,7 +1036,8 @@ def test_multi_hit_gate_matters_over_a_real_violence_round(discord, booted_world
     monkeypatch.setattr(hotfix, "poll_files", lambda: None)
     monkeypatch.setattr(update, "aggr_update", lambda: None)
 
-    update.update_handler()
+    for _ in range(12):
+        comm.game_pulse()
 
     assert (pc.wait, pc.daze) == (28, 28), "descriptor walk only: 12 pulses x 1"
     assert (mob.wait, mob.daze) == (28, 28), "multi_hit only: one violence round x PULSE_VIOLENCE"

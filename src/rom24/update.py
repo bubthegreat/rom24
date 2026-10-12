@@ -933,12 +933,12 @@ pulse_music = 0
 
 
 def update_handler():
+    """Run pulse_once() once for each pulse due by the wall clock.
+
+    The live loop no longer calls this: comm.game_loop runs one
+    comm.game_pulse() per due pulse, and game_pulse calls pulse_once()
+    itself. Tests that drive the update loop by the clock still use it."""
     global previous_pulse
-    global pulse_area
-    global pulse_npc
-    global pulse_violence
-    global pulse_point
-    global pulse_music
 
     current_time = get_precise_time()
     if previous_pulse == -1:
@@ -946,65 +946,62 @@ def update_handler():
 
     while current_time >= previous_pulse + merc.MILLISECONDS_PER_PULSE:
         previous_pulse += merc.MILLISECONDS_PER_PULSE
+        pulse_once()
 
-        pulse_area -= 1
-        pulse_npc -= 1
-        pulse_violence -= 1
-        pulse_point -= 1
-        pulse_music -= 1
 
-        # Stock comm.c game_loop: `if (d->character != NULL && d->character
-        # ->daze > 0) --d->character->daze;` (same for wait), walked over
-        # descriptor_list. That includes a character still in the nanny
-        # (eg. waiting at CON_READ_MOTD): a Pc there is not yet on
-        # instance.characters (add_to_char_list runs only once CON_READ_MOTD
-        # processes its input), so it must be reached through the
-        # descriptor instead. A nanny.CharDummy at the password prompt has
-        # no daze/wait fields and is skipped, same as stock's d->character
-        # == NULL case never applies to it in the first place.
-        for d in merc.descriptor_list:
-            ch = d.character
-            if ch is None or not hasattr(ch, "daze"):
-                continue
-            if ch.daze > 0:
-                ch.daze -= 1
-            if ch.wait > 0:
-                ch.wait -= 1
+def pulse_once():
+    """Stock update.c update_handler (1081-1127): one pulse of the
+    autonomous updates, each subsystem behind its own boundary guard.
 
-        if pulse_area <= 0:
-            pulse_area = merc.PULSE_AREA
-            with boundary.guard("area_update"):
-                db.area_update()
-            with boundary.guard("instance_number_save"):
-                instance_number_save()  # Piggyback on area updates to save the instance number.
+    The descriptor wait and daze countdown is not here. Stock does it in
+    game_loop_unix's input pass (comm.c 750-757), before the hold check,
+    so it lives in comm.process_input."""
+    global pulse_area
+    global pulse_npc
+    global pulse_violence
+    global pulse_point
+    global pulse_music
 
-        if pulse_music <= 0:
-            pulse_music = merc.PULSE_MUSIC
-            with boundary.guard("song_update"):
-                music.song_update()
+    pulse_area -= 1
+    pulse_npc -= 1
+    pulse_violence -= 1
+    pulse_point -= 1
+    pulse_music -= 1
 
-        if pulse_npc <= 0:
-            pulse_npc = merc.PULSE_MOBILE
-            with boundary.guard("npc_update"):
-                npc_update()
-        if pulse_violence <= 0:
-            with boundary.guard("poll_files"):
-                hotfix.poll_files()
-            pulse_violence = merc.PULSE_VIOLENCE
-            with boundary.guard("violence_update"):
-                fight.violence_update()
-        if pulse_point <= 0:
-            pulse_point = merc.PULSE_TICK
-            with boundary.guard("wiznet_tick"):
-                handler_game.wiznet("TICK!", None, None, merc.WIZ_TICKS, 0, 0)
-            with boundary.guard("weather_update"):
-                weather_update()
-            with boundary.guard("char_update"):
-                char_update()
-            with boundary.guard("item_update"):
-                item_update()
-        with boundary.guard("aggr_update"):
-            aggr_update()
+    if pulse_area <= 0:
+        pulse_area = merc.PULSE_AREA
+        with boundary.guard("area_update"):
+            db.area_update()
+        with boundary.guard("instance_number_save"):
+            instance_number_save()  # Piggyback on area updates to save the instance number.
+
+    if pulse_music <= 0:
+        pulse_music = merc.PULSE_MUSIC
+        with boundary.guard("song_update"):
+            music.song_update()
+
+    if pulse_npc <= 0:
+        pulse_npc = merc.PULSE_MOBILE
+        with boundary.guard("npc_update"):
+            npc_update()
+    if pulse_violence <= 0:
+        with boundary.guard("poll_files"):
+            hotfix.poll_files()
+        pulse_violence = merc.PULSE_VIOLENCE
+        with boundary.guard("violence_update"):
+            fight.violence_update()
+    if pulse_point <= 0:
+        pulse_point = merc.PULSE_TICK
+        with boundary.guard("wiznet_tick"):
+            handler_game.wiznet("TICK!", None, None, merc.WIZ_TICKS, 0, 0)
+        with boundary.guard("weather_update"):
+            weather_update()
+        with boundary.guard("char_update"):
+            char_update()
+        with boundary.guard("item_update"):
+            item_update()
+    with boundary.guard("aggr_update"):
+        aggr_update()
 
 
 def get_precise_time():
