@@ -25,6 +25,9 @@ from rom24.miniboa.telnet import GA, IAC
 done = False
 shutdown_reason = None
 
+# The characters C's isspace() is true for (the "C" locale).
+_C_SPACE = " \t\n\v\f\r"
+
 APOLOGY = "Oops — something broke. It's been reported.\n"
 LOGIN_REDACTED = "<login input redacted>"
 ARGS_REDACTED = "<args redacted>"
@@ -76,22 +79,32 @@ def process_output_pass():
     for each descriptor that read a line this pass or has output waiting,
     if select() says its socket can take output now (792-793). Each one
     runs under its own guard, so one broken descriptor costs no one else
-    their output."""
-    due = [
-        d
-        for d in list(merc.descriptor_list)
-        # A descriptor closed this pass (close_socket) is off the list and
-        # already flushed. A deactivated one is flushed by close_socket
-        # when miniboa's next poll hands it to on_disconnect.
-        if d.active
-        and d in merc.descriptor_list
-        and (getattr(d, "fcommand", False) or getattr(d, "send_buffer", ""))
-    ]
-    for d in _writable(due):
+    their output.
+
+    One select covers every descriptor, as stock's out_set does. The due
+    test (fcommand or output waiting) is made for each descriptor as the
+    walk reaches it (789-791): an earlier descriptor's process_output may
+    have just given it output (the snoop text).
+
+    A failed write saves a playing character and closes the connection
+    (795-800, close_lost_socket)."""
+    # A descriptor deactivated but still listed lost its socket in
+    # miniboa's poll; the poll's next on_disconnect closes it
+    # (close_lost_socket).
+    walk = [d for d in list(merc.descriptor_list) if d.active]
+    writable = {id(d) for d in _writable(walk)}
+    for d in walk:
         if not d.active or d not in merc.descriptor_list:
             continue  # an earlier descriptor's output closed this one
+        if not (getattr(d, "fcommand", False) or getattr(d, "send_buffer", "")):
+            continue
+        if id(d) not in writable:
+            continue
         with boundary.guard("output", ch=getattr(d, "character", None), trips=False):
             d.socket_send()  # process_output (init_descriptor installs it)
+        if not d.active:
+            with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
+                close_lost_socket(d)
 
 
 def _writable(ds):
@@ -140,7 +153,8 @@ def game_pulse():
 
 def read_from_buffer(d, line):
     """Stock comm.c read_from_buffer (1105-1213) for one line miniboa has
-    already split off (and stripped). Returns the line to run.
+    already split off at stock's line ends, with its spaces kept
+    (telnet.py _recv_byte). Returns the line to run.
 
     - A backspace takes back the last character; only printable ASCII is
       kept (isascii && isprint).
@@ -151,9 +165,10 @@ def read_from_buffer(d, line):
     - "!" (or any line starting with it) is the last line again; any other
       line becomes the last line.
 
-    Stock makes a blank line " "; the port keeps "" (miniboa strips the
-    line, and nanny strips it again as stock nanny does), so " " stands in
-    for it only in the repeat test and as the last line.
+    Stock makes an empty line " ". The port returns "" for a line of
+    nothing but spaces (con_playing turns it back into " ", and nanny
+    skips leading spaces as stock nanny does), so the line as typed (or
+    " ") stands in for it only in the repeat test and as the last line.
 
     Port stopgap (Task 18 fix round 1; wave-4 backlog item 33): at the
     name prompt and the three password prompts the line is only cut at
@@ -307,6 +322,11 @@ def _process_descriptor(d):
         if paging:
             show_string(d, d.get_command())
         else:
+            if not playing and d.command_list:
+                # Stock nanny (comm.c 1554-1555) skips leading spaces:
+                # `while (isspace(*argument)) argument++;`. (interpret
+                # skips them for a playing character.)
+                d.command_list[0] = d.command_list[0].lstrip(_C_SPACE)
             d.connected()
         if d.is_connected(nanny.con_playing):
             # Stock comm.c game_loop: d->character->timer = 0, not CH(d).
@@ -387,11 +407,9 @@ def is_connected(self, state):
 def process_output(self):
     # Stock uses TWO different characters here: ch = d->character for the
     # battle prompt and bust_a_prompt (the body actually fighting, with the
-    # live desc bust_a_prompt needs for send_ga()); ch = d->original ?
-    # d->original : d->character only for the surrounding comm settings
-    # (COMPACT/PROMPT). The port used CH(self) (the original, while
-    # switched) everywhere, so bust_a_prompt(ch) crashed on
-    # ch.desc.send_ga() -- the original has no desc while switched.
+    # live desc); ch = d->original ? d->original : d->character only for
+    # the surrounding comm settings (COMPACT, PROMPT, TELNET_GA). The
+    # original has no desc while switched.
     body = self.character
     ch = handler_ch.CH(self)
     # Stock runs this for a descriptor with output waiting or a line read
@@ -452,6 +470,13 @@ def process_output(self):
                 self.send("\n")
             if ch.comm.is_set(merc.COMM_PROMPT):
                 bust_a_prompt(body)
+            # Stock comm.c 1277-1278: `if (IS_SET(ch->comm, COMM_TELNET_GA))
+            # write_to_buffer(d, go_ahead_str, 0);` -- IAC GA after the
+            # prompt, only for that flag (wave-4 backlog item 26, ruled
+            # 2026-10-12). As a telnet command it goes out raw
+            # (write_to_buffer), past the snoop.
+            if ch.comm.is_set(merc.COMM_TELNET_GA):
+                self.send(IAC + GA)
         # Stock comm.c 1290-1296: "Snoop-o-rama". The snooper gets the
         # character's name, "> ", and all the output about to go out.
         snooped = "".join(getattr(self, "snoop_text", []))
@@ -639,6 +664,30 @@ def _free_unplaced_character(ch):
         room.get(ch)
 
     ch.instance_destructor()
+
+
+def close_lost_socket(d):
+    """Stock game_loop_unix's close for a connection whose socket failed:
+    a read (comm.c 739-745: end of file, a read error, or the input
+    overflow kick) or a write (795-800). A playing character is saved
+    first (save_char_obj), and output still waiting is dropped
+    (outtop = 0). Then close_socket.
+
+    miniboa's poll hands every inactive client to on_disconnect (pyom),
+    also one that game code already closed. close_socket takes a
+    descriptor off descriptor_list, so such a one gets only close_socket
+    again, which is safe."""
+    try:
+        if d in merc.descriptor_list:
+            ch = d.character
+            # Stock save_char_obj returns at once for an NPC (save.c
+            # 111-112), so a switched immortal's drop saves nothing.
+            if ch is not None and not ch.is_npc() and d.is_connected(nanny.con_playing):
+                ch.save(force=True)
+            if hasattr(d, "send_buffer"):
+                d.send_buffer = ""
+    finally:
+        close_socket(d)
 
 
 def close_socket(d):
@@ -901,16 +950,6 @@ def bust_a_prompt(ch):
     ch.send("".join(out))
     if prefix:
         ch.send(prefix)
-
-    # The port's IAC GA after a custom prompt (stock writes go_ahead_str
-    # only for COMM_TELNET_GA; wave-4 backlog, an owner decision). It is a
-    # telnet command, so it goes out raw, past write_to_buffer's snoop.
-    raw = getattr(ch.desc, "raw_send", None)
-    if raw is not None:
-        raw(IAC + GA)
-    else:
-        ch.desc.send_ga()
-    return
 
 
 def tick_clock():

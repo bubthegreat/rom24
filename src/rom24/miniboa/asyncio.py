@@ -27,13 +27,16 @@
 Handle Asynchronous Telnet Connections.
 """
 
+import ipaddress
 import socket
 import select
 import sys
+import time
 import logging
 
 logger = logging.getLogger(__name__)
 
+from rom24 import settings
 from rom24.miniboa.telnet import TelnetClient
 from rom24.miniboa.telnet import ConnectionLost
 
@@ -44,6 +47,113 @@ if sys.platform == "win32":
 ## Cap sockets to 1000 on Linux because you can only have 1024 file descriptors
 else:
     MAX_CONNECTIONS = 1000
+
+# --[ PROXY protocol ]----------------------------------------------------------
+#
+# Behind a TCP proxy, every connection comes from the proxy's address. With
+# settings.PROXY_PROTOCOL on, the proxy first sends a PROXY protocol header
+# (haproxy.org/download/2.0/doc/proxy-protocol.txt) that names the real
+# client. The accept path reads it before the greeting, so d.host (what ban
+# and the logs read) is the client's address (wave-3 backlog item 2).
+
+PROXY_V1_MAX = 107  # the longest v1 header, its "\r\n" included
+PROXY_V2_SIG = b"\r\n\r\n\x00\r\nQUIT\n"
+# Seconds a connection may take to send its whole header before it is closed.
+PROXY_HEADER_TIMEOUT = 5.0
+
+
+def parse_proxy_header(data):
+    """The PROXY protocol header (v1 or v2) at the start of data.
+
+    Returns None while more bytes are needed. Once the header is whole,
+    returns (length, address): its size in bytes, and the client's
+    (host, port), or None for a header that names no client (v1 UNKNOWN,
+    v2 LOCAL, a v2 family without addresses); then the socket's own
+    address stands. Raises ValueError for anything else."""
+    if not data:
+        return None
+    if PROXY_V2_SIG.startswith(data[:12]):
+        return _parse_proxy_v2(data)
+    if b"PROXY ".startswith(data[:6]):
+        return _parse_proxy_v1(data)
+    raise ValueError("no PROXY header")
+
+
+def _parse_proxy_v1(data):
+    """The text header: "PROXY TCP4 <src> <dst> <sport> <dport>", then
+    CRLF (or TCP6 for IPv6, or UNKNOWN)."""
+    end = data.find(b"\r\n", 0, PROXY_V1_MAX)
+    if end < 0:
+        if len(data) >= PROXY_V1_MAX:
+            raise ValueError("no line end within %d bytes" % PROXY_V1_MAX)
+        return None
+    try:
+        line = data[:end].decode("ascii")
+    except UnicodeDecodeError:
+        raise ValueError("a v1 header outside ASCII") from None
+    fields = line.split(" ")
+    if fields[1:2] == ["UNKNOWN"]:
+        return end + 2, None
+    if len(fields) != 6 or fields[1] not in ("TCP4", "TCP6"):
+        raise ValueError("a bad v1 header %r" % line)
+    _, proto, src, dst, sport, dport = fields
+    version = 4 if proto == "TCP4" else 6
+    if any(ipaddress.ip_address(addr).version != version for addr in (src, dst)):
+        raise ValueError("a %s header with another address family" % proto)
+    if not all(port.isdigit() and int(port) <= 65535 for port in (sport, dport)):
+        raise ValueError("a bad port in %r" % line)
+    return end + 2, (str(ipaddress.ip_address(src)), int(sport))
+
+
+def _parse_proxy_v2(data):
+    """The signature, version and command (one byte), family and protocol
+    (one byte), the length of what follows (two bytes), then the
+    addresses and any TLVs."""
+    if len(data) < 16:
+        return None
+    version, command = data[12] >> 4, data[12] & 0x0F
+    if version != 2 or command > 1:
+        raise ValueError("a bad v2 version and command 0x%02x" % data[12])
+    end = 16 + int.from_bytes(data[14:16], "big")
+    if len(data) < end:
+        return None
+    if command == 0:
+        return end, None  # LOCAL: the proxy's own connection (a health check)
+    family, block = data[13] >> 4, data[16:end]
+    if family == 1:  # AF_INET: source, destination, source port, destination port
+        if len(block) < 12:
+            raise ValueError("a v2 IPv4 block of %d bytes" % len(block))
+        return end, (socket.inet_ntop(socket.AF_INET, block[:4]), int.from_bytes(block[8:10], "big"))
+    if family == 2:  # AF_INET6
+        if len(block) < 36:
+            raise ValueError("a v2 IPv6 block of %d bytes" % len(block))
+        return end, (socket.inet_ntop(socket.AF_INET6, block[:16]), int.from_bytes(block[32:34], "big"))
+    return end, None  # AF_UNSPEC or AF_UNIX: no client address
+
+
+def _proxy_wanted(data):
+    """How many more bytes the header in data may still need. A v1 header
+    ends at its line end, so the read may take some input behind it."""
+    if len(data) >= 16 and data[:12] == PROXY_V2_SIG:
+        return max(1, 16 + int.from_bytes(data[14:16], "big") - len(data))
+    return max(1, PROXY_V1_MAX - len(data))
+
+
+class _ProxyWaiting(object):
+    """An accepted connection whose PROXY header has not all come yet."""
+
+    def __init__(self, sock, addr_tup):
+        self.sock = sock
+        self.addr_tup = addr_tup
+        self.data = b""
+        self.started = time.monotonic()
+
+
+def _wants_input(client):
+    """Whether poll should read client now (TelnetClient.wants_input)."""
+    wants = getattr(client, "wants_input", None)
+    return True if wants is None else wants()
+
 
 # --[ Telnet Server ]-----------------------------------------------------------
 
@@ -127,6 +237,8 @@ class TelnetServer(object):
         ## Dictionary of active clients,
         ## key = file descriptor, value = TelnetClient instance
         self.clients = {}
+        ## Connections waiting for their PROXY header, by file descriptor
+        self.proxy_pending = {}
 
     def stop(self):
         """
@@ -134,6 +246,8 @@ class TelnetServer(object):
         """
         for clients in self.client_list():
             clients.sock.close()
+        for waiting in self._pending().values():
+            waiting.sock.close()
         self.server_socket.close()
         ## TODO: Anything else need doing?
 
@@ -158,12 +272,21 @@ class TelnetServer(object):
         """
         ## Build a list of connections to test for receive data pending
         recv_list = [self.server_fileno]  # always add the server
+        pending = self._pending()
+        for fileno, waiting in list(pending.items()):
+            if time.monotonic() - waiting.started > PROXY_HEADER_TIMEOUT:
+                self._drop_pending(fileno, "no whole PROXY header in time")
+            else:
+                recv_list.append(fileno)
 
         del_list = []  # list of clients to delete after polling
 
         for client in self.clients.values():
             if client.active:
-                recv_list.append(client.fileno)
+                # A client whose input cap holds whole lines is not read
+                # until the game runs one (stock reads only what fits).
+                if _wants_input(client):
+                    recv_list.append(client.fileno)
             else:
                 # Defense in depth: on_disconnect (comm.close_socket) runs
                 # game logic we don't control from here. If it raises, the
@@ -214,17 +337,21 @@ class TelnetServer(object):
                     continue
 
                 # Check for maximum connections
-                if self.client_count() >= self.max_connections:
+                if self.client_count() + len(pending) >= self.max_connections:
                     logger.warning("Refusing new connection, maximum already in use.")
                     sock.close()
                     continue
 
-                ## Create the client instance
-                new_client = TelnetClient(sock, addr_tup)
+                if settings.PROXY_PROTOCOL:
+                    # The client is made, and greeted, once the header is in.
+                    sock.setblocking(False)
+                    pending[sock.fileno()] = _ProxyWaiting(sock, addr_tup)
+                    continue
 
-                ## Add the connection to our dictionary and call handler
-                self.clients[new_client.fileno] = new_client
-                self.on_connect(new_client)
+                self._add_client(sock, addr_tup)
+
+            elif sock_fileno in pending:
+                self._read_proxy_header(sock_fileno)
 
             else:
                 ## Call the connection's recieve method
@@ -237,3 +364,58 @@ class TelnetServer(object):
         for sock_fileno in slist:
             ## Call the connection's send method
             self.clients[sock_fileno].socket_send()
+
+    def _add_client(self, sock, addr_tup):
+        """Make the client, add it to our dictionary, and call the handler
+        (which greets it)."""
+        new_client = TelnetClient(sock, addr_tup)
+        self.clients[new_client.fileno] = new_client
+        self.on_connect(new_client)
+        return new_client
+
+    def _pending(self):
+        """The connections waiting for their PROXY header. A server built
+        without __init__ (a test double) has none yet."""
+        if getattr(self, "proxy_pending", None) is None:
+            self.proxy_pending = {}
+        return self.proxy_pending
+
+    def _drop_pending(self, fileno, why):
+        waiting = self._pending().pop(fileno)
+        logger.warning(
+            "Closing %s:%s: %s.", waiting.addr_tup[0], waiting.addr_tup[1], why
+        )
+        waiting.sock.close()
+
+    def _read_proxy_header(self, fileno):
+        """Read more of a waiting connection's PROXY header. Once it is
+        whole, make the client with the address it names (d.sock stays the
+        real socket), greet it, and hand it the input that came behind the
+        header. A connection that closes first, or sends anything but a
+        well-formed header, is closed."""
+        waiting = self._pending()[fileno]
+        try:
+            data = waiting.sock.recv(_proxy_wanted(waiting.data))
+        except (BlockingIOError, InterruptedError):
+            return
+        except socket.error as err:
+            self._drop_pending(fileno, "PROXY header read failed (%s)" % err)
+            return
+        if not data:
+            # Health check probes connect and close; no warning for those.
+            self._pending().pop(fileno).sock.close()
+            return
+        waiting.data += data
+        try:
+            header = parse_proxy_header(waiting.data)
+        except ValueError as err:
+            self._drop_pending(fileno, "bad PROXY header (%s)" % err)
+            return
+        if header is None:
+            return
+        length, client_addr = header
+        del self._pending()[fileno]
+        new_client = self._add_client(waiting.sock, client_addr or waiting.addr_tup)
+        rest = waiting.data[length:]
+        if rest and new_client.active:
+            new_client.receive(rest)

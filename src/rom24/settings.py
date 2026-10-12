@@ -89,4 +89,9 @@ LOOK_CONTAINER_SHOWS_CONTENTS = False
 # Backlog item 10: "remove all" takes off every worn item in one command
 # (act_obj.c do_remove, 1713-1734, has no "all" keyword).
 REMOVE_ALL = False
+# Wave-3 backlog item 2: read a PROXY protocol header (v1 or v2) at accept,
+# before the greeting, so d.host is the real client behind a TCP proxy.
+# Off by default. Turn PROXY on at the route first: with this on, a
+# connection that sends no header is closed (DEPLOYMENT.md).
+PROXY_PROTOCOL = os.environ.get("PYROM_PROXY_PROTOCOL", "") in ("1", "true", "yes")
 SAVE_LIMITER = 300  # Only save files every N seconds, unless forced.

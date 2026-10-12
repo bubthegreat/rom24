@@ -39,7 +39,6 @@ from test_new_character_login import _FakeSock
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
 CITYGUARD = 3068
-GA = "\xff\xf9"  # the IAC GA the port sends after a prompt (owner decision)
 
 
 @pytest.fixture
@@ -213,7 +212,7 @@ def test_output_reaches_the_socket_in_the_same_pass(
         _queue(d, "say hi")
         comm.game_pulse()
         assert d.send_buffer == ""
-        assert _wire(d) == "You say 'hi'\n\n<P> " + GA
+        assert _wire(d) == "You say 'hi'\n\n<P> "
 
         # What TelnetServer.poll() does for each client between pulses.
         if d.send_pending:

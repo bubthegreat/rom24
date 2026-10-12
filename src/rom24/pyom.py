@@ -26,11 +26,13 @@ def on_signal(signum, frame):
 
 
 def on_disconnect(d):
-    """miniboa's disconnect callback: close the descriptor. A failure is
+    """miniboa's disconnect callback: close the descriptor. One whose
+    socket failed (still listed) saves a playing character first, as
+    stock game_loop_unix does (comm.close_lost_socket). A failure is
     reported (Discord) and contained to this one connection; miniboa's own
     try/except in poll() stays as the last resort."""
     with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
-        comm.close_socket(d)
+        comm.close_lost_socket(d)
 
 
 def pyom():

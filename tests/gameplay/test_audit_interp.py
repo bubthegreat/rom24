@@ -738,9 +738,6 @@ def _plain_prompt(*pcs):
         pc.comm.rem_bit(merc.COMM_COMPACT)
 
 
-GA = "\xff\xf9"  # the IAC GA the port sends after a prompt (owner decision)
-
-
 def test_output_to_an_idle_player_starts_on_a_new_line(booted_world, discord, descriptors):
     """comm.c write_to_buffer 1471-1476: the first text into an empty
     buffer of a descriptor that read no line this pass gets "\\n\\r" first,
@@ -751,8 +748,8 @@ def test_output_to_an_idle_player_starts_on_a_new_line(booted_world, discord, de
     _plain_prompt(alpha, bravo)
     try:
         _pass({da: "say hello"})
-        assert _wire(da) == "You say 'hello'\n\n<P> " + GA
-        assert _wire(db_) == "\nIdlea says 'hello'\n\n<P> " + GA
+        assert _wire(da) == "You say 'hello'\n\n<P> "
+        assert _wire(db_) == "\nIdlea says 'hello'\n\n<P> "
         assert discord.drain() == []
     finally:
         _gone(alpha, bravo)
@@ -771,7 +768,7 @@ def test_a_snooper_sees_the_victims_output(booted_world, discord, descriptors):
     try:
         _pass({da: "say hello"})
         _pass()
-        assert _wire(di) == "\nSnoopb> \nSnoopa says 'hello'\n\n<P> \n<P> " + GA
+        assert _wire(di) == "\nSnoopb> \nSnoopa says 'hello'\n\n<P> \n<P> "
         assert discord.drain() == []
     finally:
         db_.snoop_by = None
@@ -788,9 +785,9 @@ def test_bang_repeats_the_last_line(booted_world, discord, descriptors):
         _pass({d: "say hello"})
         _wire(d)
         _pass({d: "!"})
-        assert _wire(d) == "You say 'hello'\n\n<P> " + GA
+        assert _wire(d) == "You say 'hello'\n\n<P> "
         _pass({d: "!look"})
-        assert _wire(d) == "You say 'hello'\n\n<P> " + GA
+        assert _wire(d) == "You say 'hello'\n\n<P> "
         assert discord.drain() == []
     finally:
         _gone(pc)

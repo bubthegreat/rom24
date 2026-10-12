@@ -473,18 +473,24 @@ def con_gen_groups(self):
     ch.do_help("menu choice")
 
 
+def _password_hash(text):
+    """What a pfile keeps for the password text."""
+    if settings.ENCRYPT_PASSWORD:
+        return hashlib.sha512(text.encode("utf8")).hexdigest()
+    return text
+
+
 def con_get_old_password(self):
     argument = self.get_command() or ""
     ch_dummy = self.character
     ch_dummy.desc.password_mode_off()
-    if settings.ENCRYPT_PASSWORD:
-        argument = argument.encode("utf8")
-        pwdcmp = hashlib.sha512(argument).hexdigest()
-    else:
-        pwdcmp = argument
     # ch_dummy.pwd is the pfile's password, or the one check_reconnect
-    # handed over from the character already in the game.
-    if pwdcmp != ch_dummy.pwd:
+    # handed over from the character already in the game. The line as
+    # typed is tried first, as stock checks it (spaces kept). Then the
+    # line with its spaces stripped: before wave 4, miniboa stripped every
+    # line, so a password made then was hashed without the spaces at its
+    # ends (wave-4 backlog item 29, ruled 2026-10-12).
+    if not any(_password_hash(typed) == ch_dummy.pwd for typed in (argument, argument.strip())):
         # Stock closes the connection on the first wrong password.
         ch_dummy.send("\nWrong password.\n")
         comm.close_socket(self)

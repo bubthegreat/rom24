@@ -81,6 +81,13 @@ UNKNOWN = -1
 ## Cap sockets to 1000 on Linux because you can only have 1024 file descriptors
 MAX_CONNECTIONS = 500 if sys.platform == "win32" else 1000
 
+# Stock comm.c read_from_descriptor (1031-1098): input waits in a 1024-byte
+# inbuf (4 * MAX_INPUT_LENGTH), and a read takes at most sizeof(inbuf) - 10
+# bytes in all. So a client holds at most 1014 bytes of input not yet run.
+INPUT_CAP = 1014
+# What stock writes (write_to_descriptor) when a full inbuf gets more input.
+LID_TEXT = "\n\r*** PUT A LID ON IT!!! ***\n\r"
+
 # --[ Telnet Commands ]---------------------------------------------------------
 SE = chr(240)  # End of subnegotiation parameters
 NOP = chr(241)  # No operation
@@ -157,6 +164,7 @@ class TelnetClient(object):
         self.bytes_received = 0
         self.cmd_ready = False
         self.command_list = []
+        self.line_ended = False  # was the last input character a line end?
         self.connect_time = time.time()
         self.last_input_time = time.time()
 
@@ -316,13 +324,45 @@ class TelnetClient(object):
         else:
             self.send_pending = False
 
+    def unread(self):
+        """The input held but not yet run: the partial line, and each
+        queued line with one byte for its line end. Stock counts the bytes
+        in its inbuf the same way (strlen(d->inbuf))."""
+        return len(self.recv_buffer) + sum(len(line) + 1 for line in self.command_list)
+
+    def wants_input(self):
+        """Whether the server should read this client's socket now.
+
+        Stock reads only what fits in the inbuf (read_from_descriptor
+        1073-1074), so the rest of a long paste waits in the socket. While
+        the cap holds whole lines, the game runs one a pulse and room
+        opens again (backpressure). A partial line alone at the cap can
+        never end, so the socket is read again, and more input gets the
+        stock kick (socket_recv)."""
+        return self.unread() < INPUT_CAP or not self.command_list
+
     def socket_recv(self):
         """
         Called by TelnetServer when recv data is ready.
+
+        Stock read_from_descriptor (comm.c 1031-1098): when the inbuf is
+        full and more input comes, stock logs "<host> input overflow!",
+        writes "*** PUT A LID ON IT!!! ***" straight to the socket and
+        closes the connection (1041-1049). The port does that only for a
+        partial line that fills the cap: the server stops reading a client
+        whose cap holds whole lines (wants_input), as stock meant a long
+        paste to wait. Otherwise it reads only what fits (1073-1074).
         """
+        if not self.command_list and len(self.recv_buffer) >= INPUT_CAP:
+            self._put_a_lid_on_it()
+        room = INPUT_CAP - self.unread()
+        if room <= 0:
+            return  # the input waits in the socket
         try:
             # Encode recieved bytes in ansi; U+FFFD for bytes cp1252 lacks (e.g. 0x81)
-            data = str(self.sock.recv(2048), "cp1252", "replace")
+            raw = self.sock.recv(room)
+        except (BlockingIOError, InterruptedError):
+            return  # stock 1086-1087: EWOULDBLOCK is no error; nothing yet
         except socket.error as err:
             logger.error(
                 "RECIEVE socket error '{}' from {}".format(err, self.addrport())
@@ -330,42 +370,65 @@ class TelnetClient(object):
             raise ConnectionLost()
 
         ## Did they close the connection?
-        size = len(data)
-        if size == 0:
+        if len(raw) == 0:
             # Suppress logging for health check probes (connections that close within 1 second)
             connection_duration = time.time() - self.connect_time
             if connection_duration > 1.0:
                 logger.debug("No data recieved, client closed connection")
             raise ConnectionLost()
 
+        self.receive(raw)
+
+    def receive(self, raw):
+        """Take bytes the client sent: the telnet commands come out, and
+        the rest makes lines (_recv_byte)."""
+        data = str(raw, "cp1252", "replace")
+
         ## Update some trackers
         self.last_input_time = time.time()
-        self.bytes_received += size
+        self.bytes_received += len(data)
 
         ## Test for telnet commands
         for byte in data:
             self._iac_sniffer(byte)
 
-        ## Look for newline characters to get whole lines from the buffer
-        while True:
-            mark = self.recv_buffer.find("\n")
-            if mark == -1:
-                break
-            cmd = self.recv_buffer[:mark].strip()
-            self.command_list.append(cmd)
-            self.cmd_ready = True
-            self.recv_buffer = self.recv_buffer[mark + 1 :]
+    def _put_a_lid_on_it(self):
+        """Stock read_from_descriptor 1041-1049 (input overflow)."""
+        logger.info("%s input overflow!", getattr(self, "host", self.address))
+        try:
+            # Stock write_to_descriptor: straight to the socket, past the
+            # output buffer, which the close drops (outtop = 0).
+            self.sock.send(LID_TEXT.replace("\n\r", "\r\n").encode("cp1252"))
+        except socket.error:
+            pass
+        raise ConnectionLost()
 
     def _recv_byte(self, byte):
+        """One character of input, past the telnet commands.
+
+        Stock read_from_buffer (comm.c 1105-1213): a line ends at "\\n"
+        or "\\r", and every "\\n" and "\\r" right after it is skipped
+        while the line still waits to run (1205-1206). So CR, LF, CRLF and
+        LFCR each end one line, and "\\r\\n\\r\\n" sent together is one
+        line end. A line end that comes after the line ran is a new, blank
+        line (Return at a prompt). Telnet sends a bare CR as CR NUL (RFC
+        854), so a NUL right after a line end is skipped too. Spaces are
+        kept. comm.read_from_buffer keeps only printable ASCII.
         """
-        Non-printable filtering currently disabled because it did not play
-        well with extended character sets.
-        """
-        ## Filter out non-printing characters
-        # if (byte >= ' ' and byte <= '~') or byte == '\n':
         if self.telnet_echo:
             self._echo_byte(byte)
-        self.recv_buffer += byte
+        if byte == "\r" or byte == "\n":
+            if self.line_ended and self.command_list:
+                return
+            self.command_list.append(self.recv_buffer)
+            self.recv_buffer = ""
+            self.cmd_ready = True
+            self.line_ended = True
+        elif byte == "\0" and self.line_ended:
+            return
+        else:
+            self.line_ended = False
+            self.recv_buffer += byte
 
     def _echo_byte(self, byte):
         """
