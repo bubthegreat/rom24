@@ -1,6 +1,8 @@
 from collections import OrderedDict
 from types import MethodType
 import random
+import select
+import socket
 import time
 import logging
 
@@ -71,16 +73,51 @@ def process_input():
 
 def process_output_pass():
     """Stock comm.c game_loop_unix's output pass (785-803): process_output
-    for each descriptor that read a line this pass or has output waiting.
-    process_output writes it all to the socket before it returns."""
-    for d in list(merc.descriptor_list):
+    for each descriptor that read a line this pass or has output waiting,
+    if select() says its socket can take output now (792-793). Each one
+    runs under its own guard, so one broken descriptor costs no one else
+    their output."""
+    due = [
+        d
+        for d in list(merc.descriptor_list)
         # A descriptor closed this pass (close_socket) is off the list and
         # already flushed. A deactivated one is flushed by close_socket
         # when miniboa's next poll hands it to on_disconnect.
+        if d.active
+        and d in merc.descriptor_list
+        and (getattr(d, "fcommand", False) or getattr(d, "send_buffer", ""))
+    ]
+    for d in _writable(due):
         if not d.active or d not in merc.descriptor_list:
-            continue
-        if getattr(d, "fcommand", False) or getattr(d, "send_buffer", ""):
+            continue  # an earlier descriptor's output closed this one
+        with boundary.guard("output", ch=getattr(d, "character", None), trips=False):
             d.socket_send()  # process_output (init_descriptor installs it)
+
+
+def _writable(ds):
+    """The descriptors in ds whose socket can take output now, in order.
+
+    Stock selects every descriptor into out_set at the top of the pass
+    and writes only to those still set (comm.c 792-793). One select with
+    a zero timeout over the real sockets does the same. A full socket
+    keeps its output for a later pass. A descriptor with no OS socket
+    (a test double) cannot block, so it counts as writable. A closed
+    socket takes nothing."""
+    socks = []
+    for d in ds:
+        sock = getattr(d, "sock", None)
+        if isinstance(sock, socket.socket) and sock.fileno() >= 0:
+            socks.append(sock)
+    ready = set()
+    if socks:
+        _, out, _ = select.select([], socks, [], 0)
+        ready = set(out)
+    writable = []
+    for d in ds:
+        sock = getattr(d, "sock", None)
+        if not isinstance(sock, socket.socket) or sock in ready:
+            writable.append(d)
+    return writable
 
 
 def game_pulse():
@@ -444,6 +481,13 @@ def _flush(d):
 
 
 def init_descriptor(d):
+    # Stock comm.c init_descriptor 879: fcntl(desc, F_SETFL, FNDELAY).
+    # A write to a client that stopped reading fails at once (miniboa's
+    # socket_send then deactivates the client, as stock closes it)
+    # instead of blocking the whole game.
+    setblocking = getattr(getattr(d, "sock", None), "setblocking", None)
+    if setblocking is not None:
+        setblocking(False)
     d.set_connected = MethodType(set_connected, d)
     d.is_connected = MethodType(is_connected, d)
     d.set_connected(nanny.con_get_name)
@@ -916,17 +960,23 @@ def game_loop(server):
     while not done:
         with boundary.guard("game_loop"):
             tick_clock()
-            # miniboa's poll on every pass keeps the sockets responsive: it
-            # accepts connections and queues input lines. The game itself
-            # moves one stock pass (game_pulse) per due pulse, so each
-            # player runs at most one line per pulse (stock comm.c
-            # game_loop_unix 659-850 sleeps to the next quarter second).
-            server.poll()
             now = update.get_precise_time()
             if update.previous_pulse == -1:
                 update.previous_pulse = now - 1
-            if now >= update.previous_pulse + merc.MILLISECONDS_PER_PULSE:
-                update.previous_pulse += merc.MILLISECONDS_PER_PULSE
+            due = update.previous_pulse + merc.MILLISECONDS_PER_PULSE
+            # Stock comm.c 807-845: sleep until last_time + 1/PULSE_PER_SECOND.
+            # The port sleeps in miniboa's select (poll reads server.timeout),
+            # so the sockets stay responsive: poll accepts connections, queues
+            # input lines and sends output a pass left waiting. Input
+            # arriving wakes it early; the loop then sleeps again.
+            server.timeout = max(0, due - now) / 1000.0
+            server.poll()
+            now = update.get_precise_time()
+            if now >= due:
+                # Stock comm.c 847: gettimeofday(&last_time) after the sleep.
+                # The next pass is due one pulse after this one starts; a
+                # late pass is not made up (missed pulses are dropped).
+                update.previous_pulse = now
                 game_pulse()
         check_breaker()
 

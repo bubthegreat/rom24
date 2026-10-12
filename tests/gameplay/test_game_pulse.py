@@ -24,6 +24,10 @@ Each pass here is `comm.game_pulse()`, as the real loop runs it. The
 pulse counters are pinned so no area, mob, violence or tick update runs:
 only the input pass, the descriptor countdown and the output pass.
 """
+import contextlib
+import signal
+import socket
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -54,8 +58,8 @@ def connect(monkeypatch):
     a real TelnetClient in CON_PLAYING, wired the way login wires it."""
     monkeypatch.setattr(merc, "descriptor_list", [])
 
-    def _connect(pc):
-        d = TelnetClient(_FakeSock(), ("127.0.0.1", 4000))
+    def _connect(pc, sock=None, addr=("127.0.0.1", 4000)):
+        d = TelnetClient(sock if sock is not None else _FakeSock(), addr)
         comm.init_descriptor(d)
         d.send_buffer = ""  # drop the greeting
         d.character = pc
@@ -255,33 +259,238 @@ def test_daze_counts_down_in_the_input_pass(booted_world, discord, connect, quie
         _gone(pc)
 
 
-def test_game_loop_runs_one_pass_per_due_pulse(booted_world, monkeypatch):
-    """The live loop polls the sockets on every pass, but runs the input
-    pass, update_handler and the output pass (game_pulse) only when a
-    pulse is due, one pulse at a time. The first pulse is due one pulse
-    after the loop starts."""
-    clock = iter([10_000, 10_100, 10_249, 10_300, 10_499, 10_500])
-    polls = []
-    pulses = []
+# --- comm.c game_loop_unix 807-847: sync to the clock ------------------------
+#
+# Stock sleeps until last_time + 1/PULSE_PER_SECOND (807-845), then sets
+# last_time to the time it woke (847), right before the next pass. So
+# pass starts are never less than a pulse apart, and a late pass is not
+# made up: missed pulses are dropped. The port's loop sleeps in miniboa's
+# select (server.timeout) and starts a pass when one is due.
+
+
+def _run_loop(monkeypatch, passes, pass_ms):
+    """Run comm.game_loop on a fake millisecond clock until `passes`
+    passes have run. The fake poll sleeps out server.timeout; pass n
+    takes pass_ms(n) of clock time. Returns the pass start times and,
+    for each poll, (clock, server.timeout, due)."""
+    clock = {"now": 10_000}
+    starts, polls = [], []
 
     def poll():
-        polls.append(True)
-        if len(polls) == 6:
+        now = clock["now"]
+        polls.append((now, server.timeout, update.previous_pulse + merc.MILLISECONDS_PER_PULSE))
+        clock["now"] += round(server.timeout * 1000)  # select sleeps out its timeout
+        if len(polls) > 10 * passes:
+            monkeypatch.setattr(comm, "done", True)  # a runaway loop ends the test
+
+    def pulse():
+        starts.append(clock["now"])
+        clock["now"] += pass_ms(len(starts) - 1)
+        if len(starts) == passes:
             monkeypatch.setattr(comm, "done", True)
 
+    server = SimpleNamespace(port=4000, poll=poll, timeout=0.05)
     monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(merc, "current_time", merc.current_time)  # tick_clock moves it
     monkeypatch.setattr(comm.db, "boot_db", lambda: None)
     monkeypatch.setattr(comm.instance, "save", lambda: None)
     monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: None)
     monkeypatch.setattr(comm.lifecycle, "on_shutdown", lambda *a, **k: None)
     monkeypatch.setattr(update, "previous_pulse", -1)
-    monkeypatch.setattr(update, "get_precise_time", lambda: next(clock))
-    monkeypatch.setattr(comm, "game_pulse", lambda: pulses.append(len(polls)))
+    monkeypatch.setattr(update, "get_precise_time", lambda: clock["now"])
+    monkeypatch.setattr(comm, "game_pulse", pulse)
     monkeypatch.setattr(comm, "process_input", lambda: pytest.fail("input outside a pulse"))
     monkeypatch.setattr(update, "update_handler", lambda: pytest.fail("update outside a pulse"))
 
-    comm.game_loop(SimpleNamespace(port=4000, poll=poll))
+    comm.game_loop(server)
+    return starts, polls
 
-    assert len(polls) == 6
-    assert pulses == [3, 5]  # 9_999 + 250 = 10_249, then 10_499
-    assert update.previous_pulse == 10_499
+
+def _assert_stock_sync(starts, polls):
+    """Every poll sleeps no further than the next due pass, and pass
+    starts are never less than a pulse apart."""
+    for now, timeout, due in polls:
+        assert 0 <= timeout <= max(0, due - now) / 1000, (now, timeout, due)
+    gaps = [b - a for a, b in zip(starts, starts[1:])]
+    assert min(gaps) >= merc.MILLISECONDS_PER_PULSE, gaps
+
+
+def test_game_loop_runs_one_pass_per_pulse(booted_world, monkeypatch):
+    """Polls between passes sleep until the next pass is due, then one
+    pass runs. The first pass is due one pulse after the loop starts.
+    Input and the update loop run only inside a pass."""
+    starts, polls = _run_loop(monkeypatch, 8, lambda n: 10)
+
+    assert starts == [10_249 + 250 * n for n in range(8)]
+    assert len(polls) == 8  # one sleep per pass: no busy polling
+    _assert_stock_sync(starts, polls)
+
+
+def test_game_loop_drops_the_pulses_a_stall_missed(booted_world, monkeypatch):
+    """After a 5 s stall, one pass runs at once, and the next runs a full
+    pulse later. The port used to run every missed pulse back to back."""
+    stall = 2
+    starts, polls = _run_loop(monkeypatch, 6, lambda n: 5_000 if n == stall else 10)
+
+    assert starts[stall + 1] == starts[stall] + 5_000
+    assert starts[stall + 2] == starts[stall + 1] + 250
+    assert starts[stall + 3] == starts[stall + 2] + 250
+    assert [timeout for _, timeout, _ in polls].count(0) == 1  # one poll without a sleep
+    _assert_stock_sync(starts, polls)
+
+
+def test_game_loop_after_a_slow_pass_waits_a_pulse_from_the_next_start(
+    booted_world, monkeypatch
+):
+    """A 300 ms pass: the next pass starts as soon as it ends, and the one
+    after that a full pulse later (stock sets last_time when it wakes,
+    comm.c 847)."""
+    starts, polls = _run_loop(monkeypatch, 4, lambda n: 300 if n == 1 else 10)
+
+    assert starts == [10_249, 10_499, 10_799, 11_049]
+    _assert_stock_sync(starts, polls)
+
+
+# --- comm.c 792-793 and 879: no client can freeze the output pass -----------
+
+
+class _Hung(BaseException):
+    """The deadline's alarm. Not an OSError (miniboa catches socket.error)
+    and not an Exception (boundary.guard swallows those)."""
+
+
+@contextlib.contextmanager
+def _deadline(seconds):
+    def ring(signum, frame):
+        raise _Hung("blocked for %s s" % seconds)
+
+    old = signal.signal(signal.SIGALRM, ring)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+
+
+@pytest.fixture
+def stuck_peer():
+    """A real localhost TCP connection: the accepted socket (what miniboa
+    hands init_descriptor) and a peer that never reads. Small buffers
+    make it fill fast."""
+    listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    listener.bind(("127.0.0.1", 0))
+    listener.listen(1)
+    peer = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    peer.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4096)
+    peer.connect(listener.getsockname())
+    accepted, addr = listener.accept()
+    listener.close()
+    accepted.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 4096)
+    yield accepted, addr
+    accepted.close()
+    peer.close()
+
+
+def _fill(sock):
+    """Send until the socket can take no more."""
+    sock.setblocking(False)
+    try:
+        while True:
+            sock.send(b"x" * 65536)
+    except BlockingIOError:
+        pass
+
+
+def test_a_client_that_never_reads_cannot_freeze_the_game(
+    booted_world, discord, connect, quiet_pulses, stuck_peer
+):
+    """Stock comm.c 879 makes every client socket non-blocking (FNDELAY).
+    A write to a client that stopped reading then fails at once, and
+    stock closes that client (process_output fails, 795-800). The port's
+    client sockets were blocking, so 8 MB of output to such a client
+    blocked the output pass, and the whole game, for good."""
+    sock, addr = stuck_peer
+    pc = make_pc(name="Pulsestuck", room_vnum=ROOM)
+    d = connect(pc, sock, addr)
+    try:
+        d.send_buffer = "x" * 8_000_000
+        d.send_pending = True
+        started = time.monotonic()
+        with _deadline(2.0):
+            comm.game_pulse()
+        assert time.monotonic() - started < 2.0
+        assert not d.active  # the failed write drops the client, as stock does
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_closing_a_client_that_never_reads_cannot_freeze_the_game(
+    booted_world, discord, connect, stuck_peer
+):
+    """close_socket flushes what is waiting (stock write_to_descriptor).
+    On a blocking socket to a client that stopped reading, that blocked."""
+    sock, addr = stuck_peer
+    pc = make_pc(name="Pulseclose", room_vnum=ROOM)
+    d = connect(pc, sock, addr)
+    try:
+        d.send_buffer = "x" * 8_000_000
+        with _deadline(2.0):
+            comm.close_socket(d)
+        assert d not in merc.descriptor_list
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_socket_that_cannot_take_output_keeps_it_for_a_later_pass(
+    booted_world, discord, connect, quiet_pulses, stuck_peer
+):
+    """Stock's output pass writes only to a socket select() put in
+    out_set (comm.c 792-793). A full socket keeps its output, and its
+    client, until it can take more. Without the check, the write failed
+    and the client was dropped."""
+    sock, addr = stuck_peer
+    pc = make_pc(name="Pulsefull", room_vnum=ROOM)
+    d = connect(pc, sock, addr)
+    try:
+        _fill(sock)
+        _queue(d, "say waiting")
+        comm.game_pulse()
+        assert d.active
+        assert "You say 'waiting'" in d.send_buffer
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_one_broken_descriptor_does_not_cost_the_others_their_output(
+    booted_world, discord, connect, quiet_pulses
+):
+    """Each descriptor's output runs under its own guard, as each
+    command does. A failure is reported, reaches only that player, and
+    does not count toward the halt breaker."""
+    from rom24 import boundary
+
+    alpha = make_pc(name="Pulsebroke", room_vnum=ROOM)
+    bravo = make_pc(name="Pulsefine", room_vnum=ROOM)
+    da, db_ = connect(alpha), connect(bravo)
+    try:
+        def broken():
+            raise RuntimeError("output broke")
+
+        # Newest first: da is walked after db_, so break db_ (walked first).
+        assert merc.descriptor_list == [db_, da]
+        db_.socket_send = broken
+        _queue(da, "say still here")
+        _queue(db_, "say lost")
+        comm.game_pulse()
+
+        assert "You say 'still here'" in _wire(da)
+        [post] = discord.drain()
+        assert "RuntimeError: output broke" in post
+        assert "subsystem=output" in post
+        assert boundary.breaker.tripped is False and len(boundary.breaker._times) == 0
+    finally:
+        _gone(alpha, bravo)

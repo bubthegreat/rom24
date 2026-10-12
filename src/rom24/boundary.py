@@ -13,11 +13,13 @@ inside HALT_WINDOW seconds, which means a hot loop.
 
 Which guards trip the breaker:
 
-- ``trips=True`` (the default): the subsystem guards in
-  ``update.update_handler`` and the ``game_loop`` guard. A failure there skips
-  work for every player, so a burst of them means a hot loop.
+- ``trips=True`` (the default): the subsystem guards in ``update.pulse_once``,
+  the ``input_pass``, ``update_pass`` and ``output_pass`` guards around the
+  three phases of ``comm.game_pulse``, and the ``game_loop`` guard. A failure
+  there skips work for every player, so a burst of them means a hot loop.
 - ``trips=False``: guards that contain a failure to one player or one entity -
-  the per-player command and output (prompt) guards in ``comm``, and the
+  the per-player command and output (prompt, and each descriptor's turn in
+  the output pass) guards in ``comm``, and the
   per-entity guards (npc_update, char_update, autosave, autoquit, aggr_update,
   violence_update). These must not count, or one player spamming a broken
   command, or one broken spec_fun shared by many mobs, would halt the live
