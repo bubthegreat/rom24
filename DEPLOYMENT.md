@@ -154,9 +154,11 @@ Environment-specific settings are managed via ConfigMaps:
   - Staging: INFO (standard logging)
   - Development: DEBUG (verbose logging)
 - **PYROM_PROXY_PROTOCOL**: Read a PROXY protocol header (v1 or v2) at the start of each new connection, so the game sees each player's real address. Bans, the logs and `sockets` use that address. Default: off. Accepted values: `1`, `true`, `yes`.
-  - Turn it on in this order. First, turn on the PROXY protocol at the TCP route (the proxy in front of the game). Then set `PYROM_PROXY_PROTOCOL=1` and restart the game.
-  - Why this order: while the setting is on, the game closes any connection that sends no well-formed header within 5 seconds. If the game is switched first, every player is locked out until the route sends headers. If the route is switched first, the header only reaches the name prompt as a bad name ("Illegal name, try another."), and the player types the name again.
-  - To turn it off, reverse the order: unset the variable and restart, then turn PROXY off at the route.
+  - Never set the variable before the route sends headers. While it is on, the game closes any connection that sends no well-formed header within 5 seconds, so every player would be locked out.
+  - Turn it on with PROXY v1 (the text header) at the route. First turn on v1 at the TCP route (the proxy in front of the game). Then set `PYROM_PROXY_PROTOCOL=1` and restart the game. Until the restart, the header reaches the name prompt as a bad name ("Illegal name, try another."), and the player types the name again. Once the setting is on, the route may move to v2.
+  - Do not start with v2 at the route while the setting is off. A v2 header begins with an empty line, and an empty first line ends the connection at the name prompt (stock does the same), so every player is locked out. If the route can only send v2, switch the route and the setting together, in one short window.
+  - While the setting is on, only the proxy may reach the game port. Any client that connects to the game directly can send its own header and claim any address, so block direct access (for example, with a network policy).
+  - To turn it off, use the same rules in reverse: with v1 at the route, unset the variable and restart, then turn PROXY off at the route; with v2, change both in one short window.
 
 ## Accessing the MUD
 

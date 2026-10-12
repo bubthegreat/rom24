@@ -91,7 +91,8 @@ LOOK_CONTAINER_SHOWS_CONTENTS = False
 REMOVE_ALL = False
 # Wave-3 backlog item 2: read a PROXY protocol header (v1 or v2) at accept,
 # before the greeting, so d.host is the real client behind a TCP proxy.
-# Off by default. Turn PROXY on at the route first: with this on, a
-# connection that sends no header is closed (DEPLOYMENT.md).
+# Off by default. With this on, a connection that sends no header is
+# closed, and only the proxy may reach the game port. DEPLOYMENT.md has the
+# safe order for turning it on (PROXY v1 at the route first).
 PROXY_PROTOCOL = os.environ.get("PYROM_PROXY_PROTOCOL", "") in ("1", "true", "yes")
 SAVE_LIMITER = 300  # Only save files every N seconds, unless forced.
