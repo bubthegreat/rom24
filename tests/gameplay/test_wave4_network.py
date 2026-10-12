@@ -9,20 +9,22 @@ the server's poll (miniboa's accept and read) and comm.game_pulse (the
 input pass, the update pass and the output pass), as on the live server.
 
 Stock comm.c:
-- read_from_descriptor (1010-1060): input goes into a 1024-byte inbuf,
-  and a read takes only what fits (1014 bytes). When the inbuf is full
-  and more input comes, stock logs "<host> input overflow!", writes
-  "\\n\\r*** PUT A LID ON IT!!! ***\\n\\r" and closes the connection.
+- read_from_descriptor (1031-1098): input goes into a 1024-byte inbuf,
+  and a read takes only what fits (1014 bytes). When the last pass left
+  the inbuf full and more input comes, stock logs "<host> input
+  overflow!", writes "\\n\\r*** PUT A LID ON IT!!! ***\\n\\r" and
+  closes the connection (1040-1049), lagged or not.
 - read_from_buffer (1105-1213): a line ends at "\\n" or "\\r", and every
   "\\n" and "\\r" right after it is skipped. Spaces are kept. Only
   printable ASCII is kept.
 - nanny (1554-1555) skips leading spaces.
 - process_output (1229-1290): IAC GA after the prompt, only for
   COMM_TELNET_GA.
-- game_loop_unix (739-745, 785-803): the output pass checks each
+- game_loop_unix (739-746, 788-801): the output pass checks each
   descriptor as it walks. A failed read or write saves a playing
   character, then closes the connection.
 """
+import errno
 import hashlib
 import logging
 import os
@@ -145,6 +147,25 @@ def _line(net, peer, d, text):
     return net.read(peer)
 
 
+def _loop(net, d, pulses, polls=3, heard=None, peer=None, until=None):
+    """The game loop's shape: a few polls (accept, read, send) between
+    pulses, as game_loop polls about five times a pulse. Stops early once
+    d is closed, or until(heard) is true."""
+    text = ""
+    for _ in range(pulses):
+        for _ in range(polls):
+            net.server.timeout = 0.01
+            net.server.poll()
+        if d not in merc.descriptor_list:
+            break
+        comm.game_pulse()
+        if peer is not None:
+            text += net.read(peer, wait=0)
+            if until is not None and until(text):
+                break
+    return text
+
+
 def _unread(d):
     """What the client holds unread: the partial line, and each queued
     line with its line end."""
@@ -211,7 +232,7 @@ def test_lf_cr_and_crlf_each_end_one_line(net, quiet_pulses, discord):
 
 def test_two_line_ends_in_a_row_are_one_line_end(net, quiet_pulses, discord):
     """Stock skips every "\\n" and "\\r" after a line end while the line
-    waits in the inbuf (read_from_buffer 1201-1203). So "\\r\\n\\r\\n" sent
+    waits in the inbuf (read_from_buffer 1205-1206). So "\\r\\n\\r\\n" sent
     together is one line end. Return typed after the line ran is a new,
     blank line: it gets a fresh prompt."""
     pc = make_pc(name="Netdouble", room_vnum=ROOM)
@@ -300,6 +321,30 @@ def test_password_with_trailing_space_typed_still_logs_in(
             _gone(d.character)
 
 
+def test_a_password_made_with_a_trailing_space_needs_it(net, quiet_pulses, discord):
+    """A password made now keeps its trailing space, as in stock (nanny
+    skips only leading spaces). The stripped fallback does not let the
+    password in without it."""
+    _create_and_quit(net, "Netpwkept", "secret1 ")
+    peer, d = net.accept()
+    _line(net, peer, d, "Netpwkept")
+    assert d.is_connected(nanny.con_get_old_password)
+    assert "Wrong password." in _line(net, peer, d, "secret1")
+    assert d not in merc.descriptor_list
+    assert discord.drain() == []
+
+
+def test_a_wrong_password_with_a_trailing_space_fails(net, quiet_pulses, discord):
+    """The fallback strips spaces only. Another password, with or without
+    a trailing space, is still wrong."""
+    _create_and_quit(net, "Netpwwrong", "secret1")
+    peer, d = net.accept()
+    _line(net, peer, d, "Netpwwrong")
+    assert "Wrong password." in _line(net, peer, d, "secret2 ")
+    assert d not in merc.descriptor_list
+    assert discord.drain() == []
+
+
 # --- telnet commands and bytes outside ASCII --------------------------------
 
 
@@ -337,7 +382,7 @@ def test_bytes_outside_ascii_are_dropped(net, quiet_pulses, discord):
         _gone(pc)
 
 
-# --- comm.c read_from_descriptor 1010-1060: the input cap -------------------
+# --- comm.c read_from_descriptor 1031-1098: the input cap -------------------
 
 
 def test_a_5kb_paste_runs_every_line_without_a_kick(net, quiet_pulses, discord):
@@ -354,11 +399,14 @@ def test_a_5kb_paste_runs_every_line_without_a_kick(net, quiet_pulses, discord):
         peer.sendall(paste)
         heard, most, first_queue = "", 0, None
         for _ in range(len(lines) + 20):
-            net.server.timeout = 0.01
-            net.server.poll()
-            most = max(most, _unread(d))
-            if first_queue is None and d.command_list:
-                first_queue = len(d.command_list)
+            for _ in range(3):  # game_loop polls several times a pulse
+                net.server.timeout = 0.01
+                net.server.poll()
+                most = max(most, _unread(d))
+                if first_queue is None and d.command_list:
+                    first_queue = len(d.command_list)
+            if d not in merc.descriptor_list:
+                break
             comm.game_pulse()
             heard += net.read(peer, wait=0)
             if lines[-1][4:] in heard:
@@ -377,10 +425,11 @@ def test_a_5kb_paste_runs_every_line_without_a_kick(net, quiet_pulses, discord):
 
 
 def test_a_single_2kb_line_kicks_with_put_a_lid_on_it(net, quiet_pulses, discord, caplog):
-    """A line that does not end within 1014 bytes fills the inbuf. When
-    more input comes, stock logs "<host> input overflow!", writes "*** PUT
-    A LID ON IT!!! ***" and closes the connection. A playing character is
-    saved first (comm.c 741-742)."""
+    """A line that does not end within 1014 bytes fills the inbuf. At the
+    next pass's read, more input waits, so stock logs "<host> input
+    overflow!", writes "*** PUT A LID ON IT!!! ***" and closes the
+    connection (comm.c 1040-1049). A playing character is saved first
+    (comm.c 742-743)."""
     pc = make_pc(name="Netflood", room_vnum=ROOM)
     peer, d = net.accept()
     _play(d, pc)
@@ -388,7 +437,9 @@ def test_a_single_2kb_line_kicks_with_put_a_lid_on_it(net, quiet_pulses, discord
     try:
         with caplog.at_level(logging.INFO):
             peer.sendall(b"say " + b"x" * 2044 + b"\r\n")
-            net.poll(lambda: d not in merc.descriptor_list)
+            net.poll(lambda: _unread(d) >= 1014)
+            _loop(net, d, 5)
+        assert d not in merc.descriptor_list
         heard = net.read(peer)
         assert "\n*** PUT A LID ON IT!!! ***\n" in heard
         assert "You say" not in heard
@@ -396,6 +447,140 @@ def test_a_single_2kb_line_kicks_with_put_a_lid_on_it(net, quiet_pulses, discord
         assert "127.0.0.1 input overflow!" in caplog.text
         assert os.path.exists(_pfile("Netflood"))
         assert pc.desc is None  # link-dead, as close_socket leaves a player
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_lagged_player_with_a_full_inbuf_is_kicked_when_more_comes(
+    net, quiet_pulses, discord, caplog
+):
+    """Stock checks a full inbuf at each pass's read, in any lag state: a
+    lagged player who pastes more than fits is kicked once more input
+    waits (comm.c 1040-1049). The check uses what the last pass left, so
+    the polls between pulses never kick on their own."""
+    pc = make_pc(name="Netlagged", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    pc.wait = 40
+    lines = ["say %02d %s" % (n, "y" * 50) for n in range(30)]
+    paste = "".join(line + "\r\n" for line in lines).encode()
+    assert 1700 < len(paste) < 1900
+    try:
+        with caplog.at_level(logging.INFO):
+            peer.sendall(paste)
+            net.poll(lambda: _unread(d) >= 1014)
+            for _ in range(3):
+                net.server.timeout = 0.01
+                net.server.poll()
+            assert d.active and d in merc.descriptor_list  # no pass yet
+            _loop(net, d, 5)
+        heard = net.read(peer)
+        assert d not in merc.descriptor_list
+        assert "\n*** PUT A LID ON IT!!! ***\n" in heard
+        assert "You say" not in heard
+        assert "127.0.0.1 input overflow!" in caplog.text
+        assert os.path.exists(_pfile("Netlagged"))
+        assert pc.desc is None
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_full_inbuf_with_no_more_input_waits_out_the_lag(net, quiet_pulses, discord):
+    """Stock kicks a full inbuf only when more input comes. Lines that
+    fill it exactly, with nothing more behind them, wait out the lag and
+    then run, one a pulse."""
+    pc = make_pc(name="Netwaits", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    pc.wait = 4
+    lines = ["say %02d %s" % (n, "w" * 70) for n in range(13)]
+    paste = "".join(line + "\n" for line in lines).encode()
+    assert len(paste) == 1014
+    try:
+        peer.sendall(paste)
+        net.poll(lambda: _unread(d) >= 1014)
+        heard = _loop(net, d, 4 + 13 + 3, peer=peer, until=lambda t: lines[-1][4:] in t)
+        heard += net.read(peer)
+        spots = [heard.find("You say '%s'" % line[4:]) for line in lines]
+        assert -1 not in spots and spots == sorted(spots)
+        assert "PUT A LID" not in heard
+        assert d.active and d in merc.descriptor_list
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+# --- telnet subnegotiation, echo and warnings --------------------------------
+
+
+def test_an_endless_subnegotiation_is_cut_at_64_bytes(net, quiet_pulses, discord):
+    """A subnegotiation (IAC SB ... IAC SE) keeps at most 64 bytes. The
+    limit held only for plain bytes, so endless "IAC IAC" pairs (an
+    escaped 255) inside one were all kept. unread() stayed 0, so the input
+    cap never slowed the reads, and the quadratic append of 3 MB from one
+    socket took about a minute of game-loop time."""
+    pc = make_pc(name="Netsubneg", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    try:
+        peer.sendall(b"\xff\xfa\x1f" + b"\xff\xff" * 5000)
+        most = 0
+
+        def all_read():
+            nonlocal most
+            most = max(most, len(d.telnet_sb_buffer))
+            return d.bytes_received >= 3 + 2 * 5000
+
+        net.poll(all_read)
+        assert most <= 64
+        peer.sendall(b"\xff\xf0say hi\r\n")
+        net.poll(lambda: d.cmd_ready)
+        comm.game_pulse()
+        assert "You say 'hi'" in net.read(peer)
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_client_cannot_turn_on_the_echo(net, quiet_pulses, discord):
+    """An unasked IAC DO ECHO turned the server's echo on, and every byte
+    read was then echoed into the output. The port echoes only when it
+    asks to (the password prompt's IAC WILL ECHO echoes nothing), and stock
+    never echoes on a client's request. The request is refused (IAC WONT
+    ECHO)."""
+    pc = make_pc(name="Netecho", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    try:
+        peer.sendall(b"\xff\xfd\x01say hi\r\n")
+        net.poll(lambda: d.cmd_ready)
+        assert d.telnet_echo is False
+        comm.game_pulse()
+        heard = net.read(peer)
+        assert "\xff\xfc\x01" in heard  # IAC WONT ECHO
+        assert "You say 'hi'" in heard
+        assert "say hi" not in heard  # no echo of the typed line
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_invalid_telnet_commands_log_one_warning(net, quiet_pulses, discord, caplog):
+    """Each "IAC <not a command>" pair logged a WARNING, so 1 MB of them
+    wrote about 500,000 log lines. One per connection is enough."""
+    pc = make_pc(name="Netwarn", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    try:
+        with caplog.at_level(logging.WARNING):
+            peer.sendall(b"\xff\x01" * 1000 + b"say hi\r\n")
+            net.poll(lambda: d.cmd_ready)
+        warned = [r for r in caplog.records if "invalid 2 byte command" in r.getMessage()]
+        assert len(warned) == 1
+        comm.game_pulse()
+        assert "You say 'hi'" in net.read(peer)
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -517,6 +702,106 @@ def test_proxy_v2_header_sets_the_client_address(net, monkeypatch, discord, head
     assert discord.drain() == []
 
 
+def _byte_by_byte(net, peer, data):
+    for i in range(len(data)):
+        peer.sendall(data[i:i + 1])
+        time.sleep(0.002)
+        for _ in range(2):
+            net.server.timeout = 0.005
+            net.server.poll()
+
+
+def test_a_v1_header_one_byte_at_a_time(net, monkeypatch, discord):
+    """A header split over many reads is put together before the
+    client is made; one byte short, there is no client yet."""
+    monkeypatch.setattr(settings, "PROXY_PROTOCOL", True, raising=False)
+    peer = net.dial()
+    net.poll(lambda: _pending(net))
+    header = b"PROXY TCP4 203.0.113.7 10.0.0.1 51234 4000\r\n"
+    _byte_by_byte(net, peer, header[:-1])
+    assert net.server.clients == {}
+    _byte_by_byte(net, peer, header[-1:] + b"Xyzzy\r\n")
+    net.poll(lambda: net.server.clients)
+    [d] = net.server.clients.values()
+    assert (d.address, d.host) == ("203.0.113.7", "203.0.113.7")
+    net.poll(lambda: d.command_list)
+    assert d.command_list == ["Xyzzy"]
+    assert type(d.sock) is socket.socket
+    assert discord.drain() == []
+
+
+def test_a_v2_header_one_byte_at_a_time(net, monkeypatch, discord):
+    monkeypatch.setattr(settings, "PROXY_PROTOCOL", True, raising=False)
+    peer = net.dial()
+    net.poll(lambda: _pending(net))
+    header = _v2(1, 0x11, _inet(socket.AF_INET, "198.51.100.9", "10.0.0.1", 40000, 4000))
+    _byte_by_byte(net, peer, header[:-1])
+    assert net.server.clients == {}
+    _byte_by_byte(net, peer, header[-1:] + b"Xyzzy\r\n")
+    net.poll(lambda: net.server.clients)
+    [d] = net.server.clients.values()
+    assert d.host == "198.51.100.9"
+    net.poll(lambda: d.command_list)
+    assert d.command_list == ["Xyzzy"]
+    assert discord.drain() == []
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        b"PROXY TCP6 ::ffff:203.0.113.7 ::ffff:10.0.0.1 51234 4000\r\n",
+        _v2(1, 0x21, _inet(socket.AF_INET6, "::ffff:203.0.113.7", "::ffff:10.0.0.1", 51234, 4000)),
+    ],
+    ids=["v1", "v2"],
+)
+def test_an_ipv4_mapped_proxy_address_is_the_ipv4_address(net, monkeypatch, discord, header):
+    """A proxy on an IPv6 socket names an IPv4 client as ::ffff:a.b.c.d.
+    d.host is a.b.c.d, so a ban of the IPv4 address matches it."""
+    monkeypatch.setattr(settings, "PROXY_PROTOCOL", True, raising=False)
+    peer, d = _accept_behind_proxy(net, header)
+    assert (d.address, d.port, d.host) == ("203.0.113.7", 51234, "203.0.113.7")
+    assert discord.drain() == []
+
+
+class _AcceptFails:
+    """The listening socket, but accept() fails as it does when the
+    process is out of file descriptors."""
+
+    def __init__(self, sock):
+        self._sock = sock
+
+    def accept(self):
+        raise OSError(errno.EMFILE, "Too many open files")
+
+    def __getattr__(self, name):
+        return getattr(self._sock, name)
+
+
+def test_an_accept_error_does_not_stop_the_poll(
+    net, quiet_pulses, discord, caplog, monkeypatch
+):
+    """Stock new_descriptor logs a failed accept (perror) and returns
+    (comm.c 869-873). The port's handler read err[0] on an OSError, which
+    raised TypeError. With EMFILE the listener stays readable, so every
+    poll raised, and the breaker would halt the server."""
+    pc = make_pc(name="Netaccept", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    try:
+        monkeypatch.setattr(net.server, "server_socket", _AcceptFails(net.server.server_socket))
+        net.dial()  # the listener is readable now
+        peer.sendall(b"say hi\r\n")
+        with caplog.at_level(logging.ERROR):
+            net.server.timeout = 0.2
+            net.server.poll()
+        assert "ACCEPT socket error" in caplog.text
+        assert "Too many open files" in caplog.text
+        assert d.command_list == ["say hi"]
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
 def test_proxy_header_with_the_setting_off_is_a_normal_line(net, quiet_pulses, discord):
     """With the setting off (the default), the accept path is as before:
     the greeting goes out at once, and a PROXY header is only a line typed
@@ -622,6 +907,24 @@ def test_a_snooper_walked_after_the_victim_gets_the_snoop_text_in_the_same_pass(
     finally:
         dv.snoop_by = None
         _gone(imm, victim, talker)
+
+
+def test_a_playing_client_that_hangs_up_is_saved_first(net, quiet_pulses, discord):
+    """Stock comm.c 739-746: when a read fails (here, end of file), a
+    playing character is saved, then the connection closes. The port's
+    poll drops the client, and on_disconnect saves it (close_lost_socket)."""
+    pc = make_pc(name="Nethangup", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    assert not os.path.exists(_pfile("Nethangup"))
+    try:
+        peer.close()
+        net.poll(lambda: d not in merc.descriptor_list)
+        assert os.path.exists(_pfile("Nethangup"))
+        assert pc.desc is None  # link-dead
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
 
 
 def test_a_playing_client_dropped_by_a_failed_write_is_saved_first(

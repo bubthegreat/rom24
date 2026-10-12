@@ -102,7 +102,15 @@ def _parse_proxy_v1(data):
         raise ValueError("a %s header with another address family" % proto)
     if not all(port.isdigit() and int(port) <= 65535 for port in (sport, dport)):
         raise ValueError("a bad port in %r" % line)
-    return end + 2, (str(ipaddress.ip_address(src)), int(sport))
+    return end + 2, (_client_host(ipaddress.ip_address(src)), int(sport))
+
+
+def _client_host(ip):
+    """The client address as d.host keeps it. An IPv4 client that an IPv6
+    proxy names as ::ffff:a.b.c.d is a.b.c.d, so an IPv4 ban matches."""
+    if ip.version == 6 and ip.ipv4_mapped is not None:
+        return str(ip.ipv4_mapped)
+    return str(ip)
 
 
 def _parse_proxy_v2(data):
@@ -127,7 +135,8 @@ def _parse_proxy_v2(data):
     if family == 2:  # AF_INET6
         if len(block) < 36:
             raise ValueError("a v2 IPv6 block of %d bytes" % len(block))
-        return end, (socket.inet_ntop(socket.AF_INET6, block[:16]), int.from_bytes(block[32:34], "big"))
+        host = _client_host(ipaddress.IPv6Address(block[:16]))
+        return end, (host, int.from_bytes(block[32:34], "big"))
     return end, None  # AF_UNSPEC or AF_UNIX: no client address
 
 
@@ -332,8 +341,12 @@ class TelnetServer(object):
 
                 try:
                     sock, addr_tup = self.server_socket.accept()
-                except socket.error as err:
-                    logger.error("ACCEPT socket error '{}:{}'.".format(err[0], err[1]))
+                except OSError as err:
+                    # Stock new_descriptor (comm.c 869-873): perror, then
+                    # return. (err[0] raised TypeError on an OSError, so
+                    # EMFILE, which leaves the listener readable, made
+                    # every poll raise.)
+                    logger.error("ACCEPT socket error: %s", err)
                     continue
 
                 # Check for maximum connections

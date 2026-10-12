@@ -87,6 +87,8 @@ MAX_CONNECTIONS = 500 if sys.platform == "win32" else 1000
 INPUT_CAP = 1014
 # What stock writes (write_to_descriptor) when a full inbuf gets more input.
 LID_TEXT = "\n\r*** PUT A LID ON IT!!! ***\n\r"
+# The most bytes one subnegotiation (IAC SB ... IAC SE) keeps.
+SB_MAX = 64
 
 # --[ Telnet Commands ]---------------------------------------------------------
 SE = chr(240)  # End of subnegotiation parameters
@@ -165,6 +167,10 @@ class TelnetClient(object):
         self.cmd_ready = False
         self.command_list = []
         self.line_ended = False  # was the last input character a line end?
+        # Was the input cap full when the last input pass ended? Stock
+        # checks a full inbuf at the next pass's read (comm.c 1040-1049).
+        self.full_at_pass = False
+        self.telnet_warned = set()  # the telnet warnings logged for this client
         self.connect_time = time.time()
         self.last_input_time = time.time()
 
@@ -326,34 +332,41 @@ class TelnetClient(object):
 
     def unread(self):
         """The input held but not yet run: the partial line, and each
-        queued line with one byte for its line end. Stock counts the bytes
-        in its inbuf the same way (strlen(d->inbuf))."""
+        queued line with one byte for its line end. Stock counts the raw
+        bytes in its inbuf (strlen(d->inbuf)), so a CRLF counts 2 there and
+        1 here, and telnet commands count there and not here."""
         return len(self.recv_buffer) + sum(len(line) + 1 for line in self.command_list)
 
     def wants_input(self):
         """Whether the server should read this client's socket now.
 
         Stock reads only what fits in the inbuf (read_from_descriptor
-        1073-1074), so the rest of a long paste waits in the socket. While
-        the cap holds whole lines, the game runs one a pulse and room
-        opens again (backpressure). A partial line alone at the cap can
-        never end, so the socket is read again, and more input gets the
-        stock kick (socket_recv)."""
-        return self.unread() < INPUT_CAP or not self.command_list
+        1073-1074), so the rest of a long paste waits in the socket while
+        the game runs one line a pulse (backpressure). A cap still full
+        when the last input pass ended is read again: more input there
+        gets the stock kick (socket_recv)."""
+        return self.unread() < INPUT_CAP or self.full_at_pass
 
     def socket_recv(self):
         """
         Called by TelnetServer when recv data is ready.
 
-        Stock read_from_descriptor (comm.c 1031-1098): when the inbuf is
+        Stock read_from_descriptor (comm.c 1031-1098) checks the inbuf at
+        each pass's read, after the last pass ran a line. If it is still
         full and more input comes, stock logs "<host> input overflow!",
         writes "*** PUT A LID ON IT!!! ***" straight to the socket and
-        closes the connection (1041-1049). The port does that only for a
-        partial line that fills the cap: the server stops reading a client
-        whose cap holds whole lines (wants_input), as stock meant a long
-        paste to wait. Otherwise it reads only what fits (1073-1074).
+        closes the connection (1040-1049), lagged or not. The port reads in
+        miniboa's poll, several times a pulse, so it tests the cap as the
+        last input pass left it (full_at_pass, set by comm.process_input):
+        a paste that only refills the cap between pulses is never kicked.
+        Otherwise it reads only what fits (1073-1074).
+
+        Stock bug the port does not copy: once the inbuf is full, stock's
+        read loop asks read() for 0 bytes, gets 0, and closes the socket
+        as end of file with no message (1073-1083). So stock drops a fast
+        paste whenever byte 1014 is not a line end.
         """
-        if not self.command_list and len(self.recv_buffer) >= INPUT_CAP:
+        if self.full_at_pass and self.unread() >= INPUT_CAP:
             self._put_a_lid_on_it()
         room = INPUT_CAP - self.unread()
         if room <= 0:
@@ -393,7 +406,7 @@ class TelnetClient(object):
             self._iac_sniffer(byte)
 
     def _put_a_lid_on_it(self):
-        """Stock read_from_descriptor 1041-1049 (input overflow)."""
+        """Stock read_from_descriptor 1040-1049 (input overflow)."""
         logger.info("%s input overflow!", getattr(self, "host", self.address))
         try:
             # Stock write_to_descriptor: straight to the socket, past the
@@ -457,12 +470,7 @@ class TelnetClient(object):
 
             ## Are we currenty in a sub-negotion?
             elif self.telnet_got_sb is True:
-                ## Sanity check on length
-                if len(self.telnet_sb_buffer) < 64:
-                    self.telnet_sb_buffer += byte
-                else:
-                    self.telnet_got_sb = False
-                    self.telnet_sb_buffer = ""
+                self._sb_byte(byte)
                 return
 
             else:
@@ -476,7 +484,7 @@ class TelnetClient(object):
             ## Did we get sent a second IAC?
             if byte == IAC and self.telnet_got_sb is True:
                 ## Must be an escaped 255 (IAC + IAC)
-                self.telnet_sb_buffer += byte
+                self._sb_byte(byte)
                 self.telnet_got_iac = False
                 return
 
@@ -509,6 +517,26 @@ class TelnetClient(object):
                 else:
                     ## Nope, must be a two-byte command
                     self._two_byte_cmd(byte)
+
+    def _sb_byte(self, byte):
+        """One byte of a subnegotiation, an escaped 255 (IAC IAC) too. It
+        keeps at most SB_MAX bytes. Past that the subnegotiation is
+        dropped, so no client can grow it without end: the input cap does
+        not count it."""
+        if len(self.telnet_sb_buffer) < SB_MAX:
+            self.telnet_sb_buffer += byte
+        else:
+            self.telnet_got_sb = False
+            self.telnet_sb_buffer = ""
+
+    def _warn_once(self, key, message):
+        """Log a warning about this client's telnet input once per
+        connection. Otherwise a client could make a log line for every two
+        bytes it sends."""
+        if key in self.telnet_warned:
+            return
+        self.telnet_warned.add(key)
+        logger.warning("%s from %s (logged once per connection)", message, self.addrport())
 
     def _two_byte_cmd(self, cmd):
         """
@@ -551,7 +579,7 @@ class TelnetClient(object):
             pass
 
         else:
-            logger.warning("Send an invalid 2 byte command")
+            self._warn_once("2 byte", "Send an invalid 2 byte command")
 
         self.telnet_got_iac = False
         self.telnet_got_cmd = None
@@ -571,15 +599,21 @@ class TelnetClient(object):
                     self._note_reply_pending(option, False)
                     self._note_local_option(option, True)
 
+                elif option == ECHO:
+                    ## The server echoes only when it asks to (the password
+                    ## prompt's WILL ECHO echoes nothing); stock never echoes
+                    ## on a client's request. Refuse it once, like any other
+                    ## option, or each byte read is echoed back.
+                    if self._check_local_option(ECHO) is UNKNOWN:
+                        self._note_local_option(ECHO, False)
+                        self._iac_wont(ECHO)
+
                 elif (
                     self._check_local_option(option) is False
                     or self._check_local_option(option) is UNKNOWN
                 ):
                     self._note_local_option(option, True)
                     self._iac_will(option)
-                    ## Just nod unless setting echo
-                    if option == ECHO:
-                        self.telnet_echo = True
 
             else:
                 ## All other options = Default to refusing once
@@ -672,7 +706,7 @@ class TelnetClient(object):
                 ## All other options = Default to ignoring
                 pass
         else:
-            logger.warning("Send an invalid 3 byte command")
+            self._warn_once("3 byte", "Send an invalid 3 byte command")
 
         self.telnet_got_iac = False
         self.telnet_got_cmd = None
@@ -690,7 +724,7 @@ class TelnetClient(object):
 
             if bloc[0] == NAWS:
                 if len(bloc) != 5:
-                    logger.warning("Bad length on NAWS SB: " + str(len(bloc)))
+                    self._warn_once("naws", "Bad length on NAWS SB: " + str(len(bloc)))
                 else:
                     self.columns = (256 * ord(bloc[1])) + ord(bloc[2])
                     self.rows = (256 * ord(bloc[3])) + ord(bloc[4])

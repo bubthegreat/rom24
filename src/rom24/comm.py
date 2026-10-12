@@ -19,7 +19,7 @@ from rom24 import interp
 from rom24 import instance
 from rom24 import boundary
 from rom24 import lifecycle
-from rom24.miniboa.telnet import GA, IAC
+from rom24.miniboa.telnet import GA, IAC, INPUT_CAP
 
 
 done = False
@@ -72,6 +72,15 @@ def process_input():
                 continue
         if ready:
             _process_descriptor(d)
+    # Stock checks a full inbuf at the next pass's read (comm.c 1040-1049),
+    # after this pass ran a line or skipped it for lag. miniboa reads in
+    # its poll, several times a pulse, so note here, once a pass, which
+    # clients this pass left full: only those get the kick when more input
+    # comes (TelnetClient.socket_recv).
+    for d in merc.descriptor_list:
+        unread = getattr(d, "unread", None)
+        if unread is not None:
+            d.full_at_pass = unread() >= INPUT_CAP
 
 
 def process_output_pass():
