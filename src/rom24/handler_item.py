@@ -285,8 +285,10 @@ def _drop_index_fields(item, fields):
     # head only, and mark it, so the load adds the index's list as it is
     # then. A tail that no longer matches the index (an area renamed a
     # keyword since the copy was made) cannot be told from own entries:
-    # write the whole list unmarked, so each load decides afresh, as for a
-    # file written before this change.
+    # write the whole list unmarked, as a file written before this change.
+    # The load keeps such a list in the file's order (_read_from_pfile), so
+    # this save sees the list the load saw, and each load decides the same
+    # way.
     own, tail = split_index_tail(item.extra_descr, template.extra_descr)
     if not _copy_unknown(own, tail, template.extra_descr):
         fields["extra_descr"] = instance.to_json(own)
@@ -1055,8 +1057,13 @@ class Items(
         # (_drop_index_fields). An older file holds the copy it was made
         # with too; it is replaced when its keywords still match the
         # index's, or when there is nothing it could be. When they do not,
-        # the copy cannot be told from own entries: keep them all and add
-        # no copy, which could double one (_copy_unknown).
+        # the copy cannot be told from own entries: keep them all, in the
+        # file's order, and add no copy, which could double one
+        # (_copy_unknown). Reversing them, as fread_obj does own entries,
+        # could move an own entry whose keyword is the index's to the end,
+        # where the next save would take it for the copy and drop its text.
+        # Kept in order, the save sees this same list, writes it whole and
+        # unmarked, and the next load decides the same way.
         fresh = copy.deepcopy(template.extra_descr)
         if ed_own_only:
             self.extra_descr = list(self.extra_descr)[::-1] + fresh
@@ -1074,7 +1081,7 @@ class Items(
                     [ed.keyword for ed in own],
                     [ed.keyword for ed in template.extra_descr],
                 )
-                self.extra_descr = own[::-1]
+                self.extra_descr = own
 
     def load_inventory(self, player_name: str = None, oldest_first: bool = False):
         for number in self.inventory[:]:

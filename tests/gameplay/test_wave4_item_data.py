@@ -24,6 +24,7 @@ fresh copies of the index's list.
 """
 
 import json
+import logging
 import os
 
 import pytest
@@ -528,33 +529,54 @@ def test_an_old_file_keeps_its_own_extra_descriptions_and_refreshes_the_copy(
     assert discord.drain() == []
 
 
-def test_an_old_file_whose_copy_no_longer_matches_gets_no_second_copy(
+def test_an_old_file_whose_copy_no_longer_matches_keeps_every_entry_in_order(
     booted_world, discord, caplog
 ):
     """An old file whose tail keywords no longer match the index's (an
     area renamed the keyword) cannot tell its own extra descriptions from
-    a stale copy. It keeps them all, adds no index copy (which could
-    double one), and says so in the log, at every load."""
+    a stale copy. It keeps them all, in the file's order, adds no index
+    copy (which could double one), and says so in the log, at every load.
+    Here the own entry's keyword is the index's own ("sword"): a load
+    that reversed the list would put it last, and the next save would
+    take it for the index's copy and drop its text."""
+    caplog.set_level(logging.WARNING, logger="rom24.handler_item")
     imm = make_pc(name="Wfiveedgone", level=merc.MAX_LEVEL)
     sword = spawn_item(SUB_SWORD, imm)
+    entries = [("sword", "My own sword text.\n"), ("blade", "The old index text.\n")]
     loaded = None
     try:
-        assert run(imm, "string obj sub ed rune A carved rune.") == ""
-        sword.extra_descr[-1] = world_classes.ExtraDescrData(
-            keyword="blade", description="The old index text.\n"
+        old = _old_file_fields(
+            sword,
+            extra_descr=[
+                instance.to_json(world_classes.ExtraDescrData(keyword=k, description=d))
+                for k, d in entries
+            ],
         )
-        old = _old_file_fields(sword)
         _quit_to_disk(imm)
         _write_item_file("Wfiveedgone", sword.instance_id, old)
-        for _ in range(2):
+        loads, files, warned = [], [], []
+        for _ in range(3):
             caplog.clear()
             loaded = _load("Wfiveedgone")
-            keywords = sorted(ed.keyword for ed in instance.items[sword.instance_id].extra_descr)
-            assert keywords == ["blade", "rune"]
-            assert "keeping them and adding no index copy" in caplog.text
+            loads.append(_eds(instance.items[sword.instance_id]))
+            warned.append("keeping them and adding no index copy" in caplog.text)
             loaded.save(force=True)
+            saved = _item_fields("Wfiveedgone", sword.instance_id)
+            files.append(
+                (
+                    [(e[ED_KEY]["keyword"], e[ED_KEY]["description"]) for e in saved["extra_descr"]],
+                    saved.get("ed_own_only"),
+                )
+            )
             _gone(loaded)
             loaded = None
+        # The own text is never lost, in memory or on disk.
+        assert all(("sword", "My own sword text.\n") in eds for eds in loads), loads
+        assert all(("sword", "My own sword text.\n") in eds for eds, _ in files), files
+        # Every load gives the file's list, in order, with no index copy.
+        assert loads == [entries] * 3
+        assert files == [(entries, None)] * 3
+        assert warned == [True] * 3
     finally:
         _gone(loaded if loaded is not None else imm)
     assert discord.drain() == []
