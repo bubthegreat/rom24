@@ -10,6 +10,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The toggle came from the original 2014 port (commit 0f6b0e2, "Added a toggle-feature to show damage numbers"). It is not one of the Global Constraints, so it is a divergence, but turning it off changes what every player sees.
    - Decide: keep the numbers, or set the default to False for stock text.
    - Size: one line in settings.py, plus any test that matches a damage line with its number.
+   - **Ruled 2026-10-12, done in wave 4 Task 2 (commit f8b1cdd):** `SHOW_DAMAGE_NUMBERS` defaults False. Stock text is the default; the owner can turn it back on.
 
 4. **The Midgaard wizard's death prog** (Task 6 fix round 1, fight.c `damage`; numbered by arrival, so it sits after Task 7's items 2-3 in number only).
    - Stock `damage` (fight.c:675-988) has no hook between the death wiznet and raw_kill. The port fires the victim's area death prog there (`prog_triggers.fire_death`, fight.py:728-732), the owner's area-prog feature (commit 2bb49fe).
@@ -19,6 +20,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Task 10 (act_obj.c `do_give`) found the same feature's give hook: after an object is given to a mob, do_give.py calls `prog_triggers.fire_give`. Stock `do_give` (act_obj.c 653-820) has no hook. The only give prog is the wizard's (`progs.py:21-24`, "Ah, a gift! You have my thanks."), and the wizard is a shopkeeper, so do_give refuses him first ("Sorry, you'll have to sell that."). Today it never fires. Decide it with the death prog.
    - Task 11 (act_comm.c `do_say`, act_move.c `move_char`) found the same feature's speech, entry and greet hooks. do_say.py calls `prog_triggers.fire_speech` for each mob that heard the line, and handler_ch.move_char calls `fire_entry` and `fire_greet` after "$n has arrived." and before do_look. Stock `do_say` (act_comm.c 746-757) and `move_char` (act_move.c 65-235) have no hooks. These two do fire today: "say hello" beside the Midgaard wizard (3000) makes him answer "Greetings, traveller. ...", and walking into his room shows "The wizard eyes you with arcane curiosity." before the room description. Decide them with the death prog.
    - Task 15 (update.c `mobile_update`) found the same feature's random hook. `update.npc_update` calls `prog_triggers.fire_random` for every mob that is not charmed, before the empty-area check and before the spec_fun (update.py:296). Stock `mobile_update` (update.c 374-460) has no hook. It fires today: every mobile pulse (4 seconds), the Midgaard wizard (3000) rolls `ctx.rand(1, 100) <= 5` and says "Mumble mumble... where did I put that spellbook..." (progs.py:33-37), even when no player is in Midgaard. Each roll also draws from the shared RNG, which stock does not. Decide it with the death prog.
+   - **Ruled 2026-10-12, done in wave 4 Task 2 (commit 8c9532b):** all five demo progs (death, give, speech, greet, random) removed from `src/areas/midgaard/progs.py`. The prog hooks stay as extension points; `fire_random` returns before any draw for a vnum with no registered handler.
 
 6. **A bare "look <container>" shows what is inside** (Task 9, act_info.c `do_look`; numbered by arrival).
    - Stock `do_look` (act_info.c 1111-1198) checks for a character, then walks the carried and room objects for an extra description or a name match, and prints that text or the object's long description. Only "look in <x>" (1056-1109) lists contents.
@@ -26,44 +28,52 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - It came from an owner bug report (a player looked at Hassan's corpse and thought nothing dropped). It is not one of the Global Constraints, so it is a divergence, but it was a deliberate change.
    - Decide: keep it, or remove the block and its test for stock text.
    - Size: delete about 10 lines in do_look.py and the two look tests in test_corpse_and_look.py.
+   - **Ruled 2026-10-12, done in wave 4 Task 2 (commit f8b1cdd):** new `LOOK_CONTAINER_SHOWS_CONTENTS` defaults False, so a bare "look <container>" shows the item's own description, like stock. `test_corpse_and_look.py`'s two tests now monkeypatch the toggle on to keep pinning the port behavior.
 7. **The port-only `omni` immortal mode** (Task 9, act_info.c display code; `omni` itself has no stock counterpart).
    - `do_omni.py` (level IM) toggles `PLR_OMNI` (merc.py `bb`, not a stock flag). While it is on: `look` adds the room's instance id, `exits` lists closed exits and exits that lead nowhere (" #dir#") and adds each target vnum, every object line adds its instance id (`format_item_to_char`), and every mob line adds its vnum (`show_char_to_char_0`). `do_list` also reads it.
    - It is opt-in and immortal-only, so with it off every output is stock. Task 9 kept it, and moved the holylight room tag back to stock's " [Room %d]" (the omni tag is printed after it).
    - Decide: keep it as a port tool (and list it in the Global Constraints), or remove it.
    - Size: a few lines in each of 6 files, plus do_omni.py.
    - Task 14 (handler.c `act_bit_name`) found one more reader: `merc.act_bit_name` adds " omni" for `PLR_OMNI`, so `mstat` on an immortal with omni on shows it in the "Act:" line. Stock has no such flag. Decide it with the rest of omni.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Port extras kept").
 10. **"remove all" takes off everything** (Task 10, act_obj.c `do_remove`; numbered by arrival).
    - Stock `do_remove` (act_obj.c 1713-1734) has no all form. "remove all" looks for a worn object named "all" (`get_obj_wear`), and without one it prints "You do not have that item.".
    - The port's do_remove.py removes every worn object for "remove all" (each through `unequip`, so a NOREMOVE object still says "You can't remove $p."). It came from the original 2014 port (commit 5e08e84, "Added do_remove all"). It is not one of the Global Constraints, so it is a divergence, but it was a deliberate addition.
    - Decide: keep it, or delete the branch for stock behavior.
    - Size: delete 5 lines in do_remove.py, plus a test.
+   - **Ruled 2026-10-12, done in wave 4 Task 2 (commit f8b1cdd):** new `REMOVE_ALL` defaults False, so "remove all" has no special case, same as stock.
 11. **"wake <victim>" stands the victim up** (Task 11, act_move.c `do_wake`; numbered by arrival).
    - Stock `do_wake` (act_move.c 1307-1331) sends "$n wakes you." to the victim and then runs `do_function(ch, &do_stand, "")`: the waker stands, not the victim. So in stock the victim sees "X wakes you." and stays asleep, and the waker (already awake) gets "You are already standing." or stands up from a rest. It is a stock bug.
    - The port's do_wake.py calls `victim.do_stand("")`, so the victim really wakes. It has done so since the original port. It is not one of the Global Constraints, so it is a divergence, but copying stock would make "wake <name>" useless in live play.
    - Decide: keep the port's fix (and list it in the Global Constraints), or call `ch.do_stand("")` for stock behavior.
    - Size: one line in do_wake.py, plus a test.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Stock bugs the port fixes").
 12. **"auction" with no argument broadcasts an empty auction** (Task 11, act_comm.c `do_auction`; numbered by arrival).
    - Stock `do_auction` (act_comm.c 269-321) toggles COMM_NOAUCTION when the argument is empty, and then has no return: it falls through to "You auction ''" and sends "$n auctions ''" to every player with the channel on. Every other channel returns after the toggle. It is a stock bug.
    - The port's do_auction.py stops after the toggle message, as the other channels do.
    - Decide: keep the port's behavior (and list it in the Global Constraints), or fall through for stock behavior.
    - Size: dedent about 15 lines in do_auction.py, plus a test.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Stock bugs the port fixes").
 
 13. **"guild <char> <clan>" tells the victim about a clan that is not independent** (Task 12, act_wiz.c `do_guild`; numbered by arrival).
    - Stock `do_guild` (act_wiz.c 177-229) builds "You are now a member of clan %s." for a clan that is not independent (224-225) and never sends it. Only the independent branch tells the victim. It is a stock bug.
    - The port's do_guild.py sends the line to the victim. It is not one of the Global Constraints, so it is a divergence, but copying stock would leave the new member untold.
    - Decide: keep the port's line (and list it in the Global Constraints), or drop it for stock behavior.
    - Size: one line in do_guild.py, plus a test.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Stock bugs the port fixes").
 
 14. **"prefix <text>" says "Prefix set to ..."** (Task 13, act_wiz.c `do_prefix`; numbered by arrival).
    - Stock `do_prefix` (act_wiz.c 4349-4378) builds "Prefix changed to %s." or "Prefix set to %s." into `buf` (4369, 4374) and never sends it. Only clearing the prefix gives a message. It is a stock bug.
    - The port's do_prefix.py sends the line. It is not one of the Global Constraints, so it is a divergence, but copying stock would leave the immortal untold.
    - Decide: keep the port's line (and list it in the Global Constraints), or drop both sends for stock behavior.
    - Size: two lines in do_prefix.py, plus a test.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Stock bugs the port fixes").
 15. **"smote" keeps its match count from one listener to the next** (Task 13, act_wiz.c `do_smote`; numbered by arrival).
    - Stock `do_smote` (act_wiz.c 343-434) sets `matches = 0` once, before the listener loop (348), and only the letter loop resets it. When the text ends with one listener's name, the next listener's pass starts with that count. If the next name has another length, it is never turned into "you". Example: "smote Amy hugs Cy and Bob" with Bob before Cy in the room: Bob sees "... and you", and Cy sees the text as typed. It is a stock bug.
    - Task 13 ported the function letter for letter, this quirk included (the port's old version crashed on any listener named in the text). Test: `test_smote_keeps_the_match_count_from_one_listener_to_the_next`.
    - Decide: keep stock's behavior, or reset `matches` for each listener (and list that in the Global Constraints).
    - Size: one line in do_smote.py, plus that test.
+   - **Ruled 2026-10-12, done in wave 4 Task 2 (commit f8b1cdd):** stock plainly meant each listener's pass to start fresh, so `matches` resets at the top of the per-listener loop. `test_smote_keeps_the_match_count_from_one_listener_to_the_next` is inverted (renamed `test_smote_resets_the_match_count_for_each_listener`) to pin the fix.
 
 ## Found by the magic.c Part 1 audit (Task 7)
 
@@ -129,6 +139,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The one side effect: a character with under an hour played (so `last_level` is 0, and reset_char does its full reset at each load) who wore such an object when it was saved gets a one-time, permanent max-hit gain. The saved max hit holds both copies of the bonus, the full reset takes off only the copy left, and the difference stays in the permanent max hit (+5 in the review's probe).
    - Decide: accept that one-time gain, or lower those few characters' max hit by hand.
    - Size: nothing, or a hand fix per character.
+   - **Ruled 2026-10-12:** accepted as is (Global Constraints, "Accepted as they are").
 
 18. **Taking a character or object out of a holder that does not list it** (Task 14 fix round 1, handler.c `char_from_room`, `obj_from_char`, `obj_from_room`, `obj_from_obj`).
    - Stock logs a bug when the thing is not where it should be. `char_from_room` (1331, 1362) and `obj_from_char` (1483, 1508) then carry on: the pointers are cleared, and obj_from_char still takes the object's number and weight off the carrier. `obj_from_room` (1731, 1758) and `obj_from_obj` (1822, 1845) return at once.
@@ -136,6 +147,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Why it was not fixed: the raise is how a broken invariant reaches `boundary.guard` and Discord. Turning it into a quiet log line could hide a real bug in live play. Matching stock is the owner's call.
    - Decide: keep the raises (and list them in the Global Constraints), or log stock's bug line and do what stock does next.
    - Size: about 25 lines in handler_room.py, handler_item.py and living.py, plus 4 tests.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Kept as port design": a broken holder invariant raises, so it reaches Discord).
 
 ## Found by the db.c audit (Task 16)
 
@@ -146,6 +158,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The old converter stripped the blank, so the port read "#" and left others_auto empty. Task 16 wrote the stock strings back (commit 73d9397), so the port now reads both socials as stock does. Test `test_social_strings_are_as_fread_string_eol_reads_them`.
    - Decide: keep stock's data, or blank others_auto for both and move conspire's two self lines to char_auto and others_auto (and list it in the Global Constraints).
    - Size: four fields in src/areas/_global/socials.json, plus that test.
+   - **Ruled 2026-10-12, done in wave 4 Task 2 (commit f8b1cdd):** others_auto blanked for both; conspire's two self-target lines moved to char_auto and others_auto, the fields `check_social` (interp.c 595-596) actually reads, leaving char_not_found (a dead field) blank. Inverts Task 16's pin; the test is renamed `test_social_strings_are_as_the_owner_ruled`.
 
 ## Found by the save.c and recycle.c audit (Task 17)
 
@@ -154,6 +167,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port has no GOD_DIR and writes no such file.
    - Decide: add it (a new data folder on the live server, and a test redirect like PLAYER_DIR's), or leave it out and list it in the Global Constraints.
    - Size: about 10 lines in handler_pc.py, a settings entry, a conftest redirect and a test.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Kept as port design": no GOD_DIR file).
 
 21. **An object's field that matches its index is not saved** (Task 17, save.c `fwrite_obj` 433-467 and `fread_obj` 1375).
    - Stock writes Name, ShD, Desc, ExtF, WeaF, Ityp, Wt, Lev and Val only when they differ from the object's index. fread_obj starts from create_object, so every field that was not written comes from the index as it is at load time. A fix to an area's object (like Task 16's data fixes) reaches every carried copy whose field still matched the old index.
@@ -167,6 +181,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port builds the same output in Python strings and lists with no cap. A very long list prints whole, and the replay buffer keeps every tell.
    - Decide: copy the cap (a small Buffer helper, used at each add_buf site in 8 modules), or keep the port's whole output and list it in the Global Constraints.
    - Size: about 40 lines for the helper, about 20 call sites, plus tests.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Kept as port design": no 16 KB add_buf cap).
 
 23. **Pfiles saved before Task 17 hold trust 1** (Task 17, recycle.c `new_char`; an owner decision about saved data).
    - The port's Pc constructor set trust 1 (stock new_char leaves 0, so get_trust is the level). Every character made through the nanny before commit a50a337 saved trust 1, and get_trust returns it at every level. `score` shows "You are trusted at level 1.", and an immortal's wizinvis or incog level of 2 or more hides the immortal from these characters even when they are above that level.
@@ -182,12 +197,14 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Task 18 kept the toggle. It applies to players only; a mob always gets "Huh?". With the toggle off, a player gets stock's "Huh?" (test `test_an_unknown_command_says_huh_with_detailed_invalid_commands_off`).
    - Decide: keep the detailed text (and add the missing newline), or set the default to False for stock text.
    - Size: one line in settings.py (or one "\n" in handler_pc.py), plus any test that matches the detailed text.
+   - **Ruled 2026-10-12, done in wave 4 Task 2 (commit f8b1cdd):** `DETAILED_INVALID_COMMANDS` defaults False. Stock's "Huh?" is the default; the owner can turn the detailed text back on.
 
 25. **A prompt's "%e" in a room with no exit shows "none"** (Task 18, comm.c `bust_a_prompt`; an owner decision).
    - Stock (comm.c 1372-1373) does `strcat(buf, "none")`. buf is the prompt being built, and its end is past `point`, the end of what is printed. So stock shows nothing for "%e" when no exit is open. It is a stock bug: the intent was `strcat(doors, "none")`.
    - The port shows "none", as it always has. Task 18 kept it, as items 11-14 kept the port's fix of a stock bug. Test `test_prompt_exits_with_no_exit_show_none`.
    - Decide: keep "none" (and list it in the Global Constraints), or show nothing for stock behavior.
    - Size: one line in comm.py (`_prompt_exits`), plus that test.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Stock bugs the port fixes").
 
 26. **An IAC GA after every custom prompt** (Task 18, comm.c `process_output`; an owner decision).
    - Stock writes go_ahead_str (IAC GA) after the prompt only when the player has COMM_TELNET_GA (comm.c 1277-1278). No stock command sets that flag; only `flag char <name> comm telnet_ga` does. So stock sends no GA.
@@ -199,12 +216,14 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - Stock show_string counts "\n\r" pairs with a toggle. A page that ends on its line limit stops between the "\n" and the "\r", and the next page starts with that "\r", which counts as a line. So stock pages are N, N-1, N, N-1, ... lines (with `scroll 10`: 8, 7, 8, 7).
    - The quirk comes from "\n\r", and wave 2 made even pages a deliberate port difference. Task 18 first copied the quirk (972b72c); fix round 1 put even pages back. Every port page is ch.lines lines. Tests `test_every_page_has_the_same_number_of_lines` and test_help_paging.py.
    - Nothing to decide unless the owner wants stock's pages; then about 20 lines in comm.py (`show_string`). List it in the Global Constraints with the other paging rules.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Owner-approved deliberate differences, kept from earlier waves": paged text keeps even pages).
 
 28. **Should an old character whose name stock refuses still log in?** (Task 18, comm.c `check_parse_name`; an owner decision about saved characters.)
    - Task 18 ported stock check_parse_name (972b72c). It refuses a name any mob answers to (is_name on every mob's keywords, so "Guard", and short names like "Al" that start a mob keyword), "Rom" (a clan), any name that starts "Alan" or ends "alander" (but not "Alander" itself), letters outside ASCII, and two capitals in a row. The port refused none of these.
    - Stock checks the name at every login, before it reads the pfile. Fix round 1 applies it to NEW names only: a name whose pfile exists still logs in when it passes the rules the port used before Task 18 (2-12 letters, str.isalpha, not only i and l, not one of ten reserved names), so no player is locked out. The local pfiles are not affected (Bub, Ztestchar; Smoke164 and Smoke165 hold digits, which both rule sets refuse); the live server's pfiles were not checked. Tests `test_a_new_name_stock_refuses_is_refused`, `test_an_existing_pfile_with_a_name_stock_refuses_still_logs_in`.
    - Decide: keep it for new names only (and list that in the Global Constraints), or enforce stock at every login (after renaming any such character by hand).
    - Size: about 5 lines in nanny.py `con_get_name`, plus those tests.
+   - **Ruled 2026-10-12:** accepted as is (Global Constraints, "Accepted as they are": check_parse_name applies to new names only).
 
 33. **Login input is not filtered** (Task 18 fix round 1, comm.c `read_from_buffer`; an owner decision, a stopgap now; numbered by arrival).
    - Stock read_from_buffer runs the same way in every connection state: it drops letters outside ASCII and control characters, and a line that starts with "!" becomes the last line typed. At the password prompt that last line is the name.
@@ -212,11 +231,13 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The stopgap: at the name prompt and the three password prompts (old, new, confirm), read_from_buffer skips the ASCII filter, backspace and "!", and the line does not become the last line (so a later "!" never replays a password). It still cuts a line past 254 characters (MAX_INPUT_LENGTH - 2) and writes "Line too long.", as stock does in every state (final fix wave). Tests `test_a_password_with_a_bang_or_a_letter_outside_ascii_still_logs_in`, `test_a_line_too_long_is_cut_at_the_name_prompt`, `test_a_line_too_long_is_cut_at_the_password_prompts`.
    - Decide: keep the stopgap (and list it in the Global Constraints), or run stock's filter there too once no pfile holds such a password or name. A password cannot be read back from its hash, so finding those players needs a forced password change or a login-time notice.
    - Size: remove about 3 lines in comm.py (`_at_login_prompt`'s use), plus those tests.
+   - **Ruled 2026-10-12:** accepted as is (Global Constraints, "Accepted as they are": the password-prompt input stopgap).
 
 34. **Aliases past the fifth are dropped for good** (Task 18 fix round 1, merc.h MAX_ALIAS; an owner decision about saved data; numbered by arrival).
    - Stock MAX_ALIAS is 5; the port's was 10. Task 18 set 5 (c237b62). The pfile reader keeps the first five, as stock fread_char does, and the next save writes only those, so a live player's sixth to tenth aliases are gone after one login and save.
    - Decide: keep 5 (and tell the players), keep 10 for every player (and list it in the Global Constraints), or keep a pfile's extra aliases unused until the player removes some.
    - Size: one line in merc.py, or about 10 lines in handler_pc.py and do_alias.py, plus tests.
+   - **Ruled 2026-10-12:** accepted as is (Global Constraints, "Accepted as they are": aliases past the fifth are dropped).
 
 29. **Line endings and spaces in player input** (Task 18, comm.c `read_from_buffer`; an owner decision about the network layer).
    - miniboa (telnet.py `socket_recv`) ends a line only at "\n", and strips spaces from both ends of every line.
@@ -236,6 +257,7 @@ Items found during the wave 3 audits (Tasks 6-18) and left for wave 4. The behav
    - The port's send buffer has no limit.
    - Decide it with item 22 (the 16 KB add_buf cap): copy the limit, or keep the port's unlimited output (and list it in the Global Constraints).
    - Size: about 10 lines in comm.py `write_to_buffer`, plus a test.
+   - **Ruled 2026-10-12:** kept as port design (Global Constraints, "Kept as port design": no 32000-byte output close).
 
 32. **A lagged player's next command is not held back** (Task 18, found in comm.c `game_loop_unix` 750-754; outside Task 18's rows, so not fixed). PRIORITY.
    - Stock skips a descriptor's input while `d->character->wait > 0` (and counts the wait down). So after bash, kick, a spell or any WAIT_STATE, the next command waits for the lag.

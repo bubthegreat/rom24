@@ -18,6 +18,7 @@ Task 19 compared every stock table entry with the port by a machine diff: `const
    - The other 18 are immortal tools: `apickle`, `debug`, `freset`, `mfind`, `mload`, `mset`, `mstat`, `ofind`, `oload`, `omni`, `oset`, `ostat`, `reload`, `rstat`, `slookup`, `sset`, `tabledump`, `tableload`.
    - None of them changes how a stock abbreviation resolves, because `interp.find_command` ranks them after every stock command.
    - Decide whether each one stays.
+   - **Ruled 2026-10-12: kept.**
 
 ## From the wave 2 whole-branch review
 
@@ -62,3 +63,4 @@ Task 19 compared every stock table entry with the port by a machine diff: `const
 
 20. **Migrating played time.** Every existing pfile has `played: 0`, so stock's `time_per_level` sharply cuts XP for existing players. Choose a one-time load migration or an announcement before deploy.
 21. **The k8s PYROM_ENV lines.** Add `PYROM_ENV: "staging"` and `"local"` under `data:` in `k8s/overlays/{staging,local}/pyrom-configmap.yaml`. That edit was blocked for agents.
+    - **Ruled 2026-10-12: owner applies by hand; k8s edits are blocked for agents.**
