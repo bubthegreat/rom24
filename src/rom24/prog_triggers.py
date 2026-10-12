@@ -129,6 +129,11 @@ def fire_death(mob, killer, room):
 
 
 def fire_random(mob):
+    # Owner ruling 2026-10-12 (wave-4 backlog item 4): a mob with no
+    # registered @on_random handler draws no random number at all. This
+    # must return before any draw, not just before running a handler, so a
+    # future RNG backend (Task 7) cannot see an extra call for mobs no prog
+    # ever reacts to.
     handlers = _random.get(mob.vnum)
     if not handlers:
         return
