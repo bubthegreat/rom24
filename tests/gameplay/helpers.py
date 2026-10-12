@@ -142,7 +142,9 @@ def copy_pfile_with_fresh_ids(src_dir, name):
     instance id moved to a fresh one above any id the booted test world
     has already handed out this run -- the same remap a live reboot's
     instance tracker applies. Returns (the copied player.json's Pc
-    fields, {new id: the copied object file's fields}).
+    fields, {new id: the copied object file's fields}). Two ids are not
+    moved: the Pc's `pet` id and its room `_environment`. That is
+    harmless, because the load clears pet and finds the room by its vnum.
 
     A pfile or fixture with its own saved ids can collide with ids the
     booted world mints during the test (parity wave 4 Task 3 round 1,

@@ -100,8 +100,10 @@ LOAD_SETS = {
 # fields outright (which would hide an over-broad repair touching a value
 # it should leave alone), the first-load check below computes the one
 # value each repair is allowed to produce and requires every other value
-# to survive unchanged. Ztestchar (wave-4 backlog item 36) is a real pfile
-# whose condition changes this way; no local pfile has a saved trust of 1.
+# to survive unchanged. Of the local pfiles, Ztestchar's saved trust is 1,
+# but at level 1, so the trust repair (item 23) leaves it alone; Bub's
+# trust is 0. Bub, Smoke165 and Ztestchar all hold condition
+# [48, 48, 48, 0], so all three change on load (item 36).
 _WAVE4_FIELDS = {"_trust", "condition"}
 
 
