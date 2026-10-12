@@ -11,6 +11,7 @@ from rom24 import interp
 from rom24 import api
 from rom24 import const
 from rom24 import instance
+from rom24 import settings
 
 
 def _show_container(ch, item):
@@ -123,19 +124,21 @@ def do_look(ctx):
     if victim:
         handler_ch.show_char_to_char_1(victim, ch)
         return
-    # A bare 'look <container/corpse>' defaults to look-in: show its contents.
-    # This takes precedence over the extra-description match below, so a pit
-    # or a corpse (which often carries a same-named extra_descr) shows what is
-    # inside rather than only its flavor text.
-    citem = ch.get_item_here(arg1)
-    if citem and citem.item_type in (
-        merc.ITEM_CONTAINER,
-        merc.ITEM_CORPSE_NPC,
-        merc.ITEM_CORPSE_PC,
-        merc.ITEM_DRINK_CON,
-    ):
-        _show_container(ch, citem)
-        return
+    # Port extra, off by default (wave-4 backlog item 6): a bare
+    # 'look <container/corpse>' defaults to look-in and shows its contents.
+    # Stock act_info.c 1111-1198 has no such default; a bare look falls
+    # through to the extra-description/name match below, which shows the
+    # item's own long description instead.
+    if settings.LOOK_CONTAINER_SHOWS_CONTENTS:
+        citem = ch.get_item_here(arg1)
+        if citem and citem.item_type in (
+            merc.ITEM_CONTAINER,
+            merc.ITEM_CORPSE_NPC,
+            merc.ITEM_CORPSE_PC,
+            merc.ITEM_DRINK_CON,
+        ):
+            _show_container(ch, citem)
+            return
     # Stock 1117-1177. An item's extra_descr is a copy of its index's (stock
     # obj->pIndexData->extra_descr; stock obj->extra_descr is empty for an
     # area object). The carried loop moves on after an extra description

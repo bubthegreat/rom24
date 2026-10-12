@@ -1163,7 +1163,7 @@
       "char_no_arg": "You stroke the air vaguely. ",
       "char_not_found": "Maybe you should practice on yourself first. ",
       "name": "stroke",
-      "others_auto": "# ",
+      "others_auto": "",
       "others_found": "$N exhales sharply and suddenly. ",
       "others_no_arg": "$n makes vague stroking motions. ",
       "vict_found": "$n gently strokes your inner thigh.  You inhale sharply. "
@@ -2939,12 +2939,12 @@
   },
   {
     "__class__/rom24.handler_game.SOCIAL_DATA": {
-      "char_auto": "$n is paranoid enough to distrust even $mself. ",
+      "char_auto": "Even you conspire against yourself.",
       "char_found": "You induct $S into your private conspiracy with a wink. ",
       "char_no_arg": "You wink conspiratorily, waiting for the countersign. ",
-      "char_not_found": "Even you conspire against yourself. ",
+      "char_not_found": "",
       "name": "conspire",
-      "others_auto": "# ",
+      "others_auto": "$n is paranoid enough to distrust even $mself.",
       "others_found": "$n winks conspiratorily at $N.  You wonder what this can mean. ",
       "others_no_arg": "$n winks conspiratorily, waiting for the countersign. ",
       "vict_found": "$n inducts you into $m private conspiracy with a wink. "

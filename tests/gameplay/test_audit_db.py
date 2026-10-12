@@ -302,12 +302,16 @@ def test_helps_are_in_stock_order_and_two_may_share_a_keyword():
     assert [(h.keyword, h.level) for h in at_help] == [("AT", 54)]
 
 
-def test_social_strings_are_as_fread_string_eol_reads_them():
+def test_social_strings_are_as_the_owner_ruled():
     """db2.c load_socials (50-177): a "#" line ends the social, but the
     stroke social's last line is "# " (with a blank), so stock reads it as
-    others_auto. Trailing blanks stay."""
+    others_auto. Owner ruling 2026-10-12 (wave-4 backlog item 19)
+    overrides that stock data: stroke's others_auto is blank (no message),
+    and conspire's self-target lines move to the fields check_social
+    (interp.c 595-596) actually reads. This inverts Task 16's pin of the
+    literal stock strings (commit 73d9397)."""
     stroke = next(s for s in merc.social_list if s.name == "stroke")
-    assert stroke.others_auto == "# "
+    assert stroke.others_auto == ""
     assert stroke.char_no_arg == "You stroke the air vaguely. "
 
 
@@ -364,7 +368,17 @@ def test_the_json_areas_hold_what_the_stock_loader_holds():
     stock.load_all()
     report = audit_areas.Report()
     audit_areas.compare(stock, report)
-    assert {cls: len(rows) for cls, rows in report.classes.items()} == {"help-port-only": 4}
+    # Owner ruling 2026-10-12 (wave-4 backlog item 19) deliberately moves
+    # four social fields away from the literal stock strings: stroke's and
+    # conspire's others_auto (blanked, 2 fields) and conspire's char_auto
+    # and char_not_found (its self-target lines moved to the fields
+    # check_social actually reads). See test_social_strings_are_as_the_owner_ruled.
+    assert {cls: len(rows) for cls, rows in report.classes.items()} == {
+        "help-port-only": 4,
+        "social-others_auto": 2,
+        "social-char_not_found": 1,
+        "social-char_auto": 1,
+    }
 
 
 # --- create_mobile (db.c 1516-1741) -------------------------------------------

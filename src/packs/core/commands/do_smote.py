@@ -9,12 +9,11 @@ from rom24 import instance
 
 
 def do_smote(ctx):
-    """Stock act_wiz.c do_smote (343-434), letter for letter."""
+    """Stock act_wiz.c do_smote (343-434), letter for letter, except the
+    per-listener match-count reset (owner ruling 2026-10-12, backlog item
+    15; see the comment in the loop below)."""
     ch = ctx.ch
     argument = ctx.arg
-    # Stock sets `matches` once, here, and only the letter loop resets it:
-    # a listener's pass starts with the count the last one ended with.
-    matches = 0
     if not ch.is_npc() and ch.comm.is_set(merc.COMM_NOEMOTE):
         ch.send("You can't show your emotions.\n")
         return
@@ -29,6 +28,12 @@ def do_smote(ctx):
         vch = instance.characters[vch_id]
         if vch.desc is None or vch == ch:
             continue
+        # Owner ruling 2026-10-12 (wave-4 backlog item 15): stock act_wiz.c
+        # do_smote (343-434) sets `matches` once, before this loop, and only
+        # the letter loop resets it, so a listener's pass starts with the
+        # count the last one ended with. Stock plainly meant each listener's
+        # pass to start fresh; the port does what was meant.
+        matches = 0
         start = argument.find(vch.name)
         if start < 0:
             vch.send(argument + "\n")

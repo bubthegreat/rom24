@@ -88,19 +88,23 @@ def test_smote_turns_the_listener_name_into_you(discord, booted_world):
         _gone(actor, bob, other, mob)
 
 
-def test_smote_keeps_the_match_count_from_one_listener_to_the_next(discord, booted_world):
-    """act_wiz.c do_smote 348: `matches` is set to 0 once, before the
-    listener loop, and only the letter loop resets it. When the text ends
+def test_smote_resets_the_match_count_for_each_listener(discord, booted_world):
+    """act_wiz.c do_smote 348 sets `matches` to 0 once, before the listener
+    loop, and only the letter loop resets it: in stock, when the text ends
     with one listener's name, the next listener's pass starts with that
-    count, so a name of another length is not matched. (Stock behavior;
-    wave-4 backlog owner item.)"""
+    count, so a name of another length is not matched.
+
+    Owner ruling 2026-10-12 (wave-4 backlog item 15): stock plainly meant
+    each listener's pass to start fresh, so the port resets `matches` at
+    the top of the per-listener loop. This inverts the old pin of stock's
+    carried-over count (do_smote.py cites this item)."""
     actor = make_pc(name="Smoteamy", level=merc.MAX_LEVEL, room_vnum=ROOM)
     cy = make_pc(name="Smotecy", level=5, room_vnum=ROOM)
     bob = make_pc(name="Smotebob", level=5, room_vnum=ROOM)  # newest: first
     try:
         run(actor, "smote Smoteamy hugs Smotecy and Smotebob")
         assert bob.captured[-1] == "Smoteamy hugs Smotecy and you\n"
-        assert cy.captured[-1] == "Smoteamy hugs Smotecy and Smotebob\n"
+        assert cy.captured[-1] == "Smoteamy hugs you and Smotebob\n"
         assert discord.drain() == []
     finally:
         _gone(actor, cy, bob)

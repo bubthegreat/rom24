@@ -39,6 +39,14 @@ def test_areas_with_progs_have_tests():
     )
 
 
-def test_contract_actually_sees_a_prog_area():
-    """Guard the guard: if this finds nothing, the marker/glob has drifted."""
-    assert list(_areas_with_progs()), "no prog areas discovered — contract check is inert"
+def test_contract_marker_detects_a_registered_prog():
+    """Guard the guard: the marker regex itself must still detect a prog
+    decorator.
+
+    Wave-4 Task 2 (owner ruling 2026-10-12, backlog item 4) removed
+    Midgaard's demo progs, the only shipped area content that used to
+    exercise this. No shipped area is required to carry a prog just to keep
+    this check alive, so test the marker directly against a sample snippet
+    instead of scanning real area files."""
+    sample = "@on_speech(mob=3000, keyword='hello')\ndef handler(ctx):\n    pass\n"
+    assert _PROG_MARKER.search(sample), "the prog marker regex has drifted"

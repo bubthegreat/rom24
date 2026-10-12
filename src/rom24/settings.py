@@ -75,6 +75,18 @@ for rom24_file in (INSTANCE_NUM_FILE, AREA_LIST_FILE):
         rom24_file_path.touch(exist_ok=True)
 
 # Features
-SHOW_DAMAGE_NUMBERS = True
-DETAILED_INVALID_COMMANDS = True
+# Port extras, off by default so stock text is the default (parity wave 4
+# Task 2, owner ruling 2026-10-12). The owner can turn any of these back on
+# for the live server.
+# Backlog item 1: a damage line ends " (N)" (fight.c dam_message 1967-2079).
+SHOW_DAMAGE_NUMBERS = False
+# Backlog item 24: an unknown command names itself instead of stock's "Huh?"
+# (interp.c 457).
+DETAILED_INVALID_COMMANDS = False
+# Backlog item 6: a bare "look <container>" lists its contents like
+# "look in <container>" (act_info.c 1111-1198 does not).
+LOOK_CONTAINER_SHOWS_CONTENTS = False
+# Backlog item 10: "remove all" takes off every worn item in one command
+# (act_obj.c do_remove, 1713-1734, has no "all" keyword).
+REMOVE_ALL = False
 SAVE_LIMITER = 300  # Only save files every N seconds, unless forced.
