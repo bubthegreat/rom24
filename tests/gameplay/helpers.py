@@ -4,7 +4,9 @@ Tests build a real playable Pc + mobs/items in a room, run command STRINGS via
 ``ch.interpret(...)`` (the full dispatch path -> ctx shim -> command logic), and
 assert on captured output + world state.
 """
+import hashlib
 import logging
+import os
 
 from rom24 import handler_pc, const, merc, instance, object_creator
 from rom24 import handler_item, living
@@ -159,6 +161,30 @@ def tick_only(monkeypatch, *chars):
 
 
 # --- test isolation -----------------------------------------------------------
+
+
+SEED_SALT_ENV = "PYROM_TEST_SEED_SALT"
+
+
+def seed_digest(nodeid):
+    """The per-test RNG seed digest: sha256 of the salt, then the node id.
+
+    The salt is the PYROM_TEST_SEED_SALT environment variable (empty by
+    default). The root conftest's _seed_rng seeds the game's RNG from the
+    first 8 bytes. A stable hash (not hash(), which changes per process)
+    keeps each test's seed the same in every order and every run; a run
+    with another salt gives every test other rolls, which shows a test
+    that passes only by luck (wave-4 backlog item 41)."""
+    salt = os.environ.get(SEED_SALT_ENV, "")
+    return hashlib.sha256((salt + nodeid).encode("utf-8")).digest()
+
+
+class BootWorldChangedWarning(UserWarning):
+    """A test moved or destroyed a character or object of the booted
+    world, which every later test shares. The repo-root conftest raises it
+    after a test; it is defined here so pytest-xdist can import it by its
+    module name."""
+
 # The booted world is shared by every test. The repo-root conftest snapshots
 # live_ids() before each test and calls extract_new_objects() after it.
 

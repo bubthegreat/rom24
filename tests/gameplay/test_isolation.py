@@ -186,3 +186,33 @@ def test_guard_part_2_the_leftovers_were_extracted(booted_world):
     for oid in _LEAKED["ids"]:
         assert not _registered(oid), oid
         assert oid not in room.inventory, oid
+
+
+# --- Wave-4 backlog item 41: a salt for the per-test seed ---------------------
+# The root conftest seeds the RNG for each test from its node id, so every
+# test gets the same rolls in any order. A test that passes only on its own
+# lucky rolls hides behind that. PYROM_TEST_SEED_SALT adds a salt to the
+# seed, so a run with another salt gives every test other rolls.
+
+
+def test_the_seed_is_the_salted_node_id(monkeypatch):
+    import hashlib
+
+    from helpers import seed_digest
+
+    monkeypatch.delenv("PYROM_TEST_SEED_SALT", raising=False)
+    assert seed_digest("a/b.py::t") == hashlib.sha256(b"a/b.py::t").digest()
+    monkeypatch.setenv("PYROM_TEST_SEED_SALT", "x")
+    assert seed_digest("a/b.py::t") == hashlib.sha256(b"xa/b.py::t").digest()
+
+
+def test_the_rng_is_seeded_from_the_seed_digest(request):
+    """The autouse _seed_rng fixture seeds the game's RNG (the module-level
+    random) from seed_digest, with whatever salt this run has."""
+    import random
+
+    from helpers import seed_digest
+
+    digest = seed_digest(request.node.nodeid)
+    expected = random.Random(int.from_bytes(digest[:8], "big")).random()
+    assert random.random() == expected

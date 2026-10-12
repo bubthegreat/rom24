@@ -22,7 +22,8 @@ music fire on the first pulse, the area update once (pulse 50), and the
 tick (weather, char_update, obj_update) on the first pulse and then every
 25 pulses: PULSE_TICK is cut from 240 to 25 so 200 pulses hold 8 ticks
 instead of none or one. The RNG is seeded, so the run is the same every
-time.
+time. The breathers' 1-in-8 breath roll is pinned to a hit, so every
+effects.c function runs whatever the seed.
 
 The tick walks char_list. Only this test's characters are on it (a lookup
 by id still finds any character), so no boot mob acts. The areas are aged
@@ -370,6 +371,36 @@ def _object_changes(before):
     )
 
 
+class _BreathHits:
+    """special.py's view of the random module while dragon() runs: its
+    one roll, `number_bits(3) == 0` (special.c 389, a 1-in-8 chance to
+    breathe on a foe), always hits. Every other draw is the real one."""
+
+    def __getattr__(self, name):
+        return getattr(random, name)
+
+    def getrandbits(self, k):
+        return 0
+
+
+def _sure_breath(real_dragon):
+    """dragon() with its breath roll pinned. Unpinned, each effects.c
+    function ran only if its breather won a 1-in-8 roll in one of about
+    13 mobile updates, so 4 of 16 other seeds left one effect unrun
+    (wave-4 backlog item 41: fire_effect under one salt)."""
+
+    @functools.wraps(real_dragon)
+    def dragon(ch, spell_name):
+        real_random = special.random
+        special.random = _BreathHits()
+        try:
+            return real_dragon(ch, spell_name)
+        finally:
+            special.random = real_random
+
+    return dragon
+
+
 @pytest.fixture
 def pinned_tick(monkeypatch):
     """200 pulses, seeded RNG, and every global the tick moves put back."""
@@ -392,6 +423,7 @@ def pinned_tick(monkeypatch):
     monkeypatch.setattr(handler_game.time_info, "hour", 5)  # the mayor's walk starts at 6
     for name in ("pos", "move", "path"):
         monkeypatch.setattr(special, name, getattr(special, name))
+    monkeypatch.setattr(special, "dragon", _sure_breath(special.dragon))
     limbo_area = _room(ROOM).in_area
     for area in instance.areas.values():
         monkeypatch.setattr(area, "age", 30 if area is limbo_area else 0)
