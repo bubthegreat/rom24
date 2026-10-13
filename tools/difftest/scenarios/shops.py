@@ -231,6 +231,7 @@ def refusals(s):
     s.cmd(SHOPPER, "value bread")
     s.cmd(SHOPPER, "sell bread")
     s.cmd(SHOPPER, "list")
+    s.cmd(SHOPPER, "buy 3*bread")  # two in stock (do_buy 2638-2657)
     s.cmd(SHOPPER, "buy 2*bread")
     s.cmd(SHOPPER, "buy bread")
     s.cmd(IMP, "stat obj bread")

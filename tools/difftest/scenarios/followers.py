@@ -18,8 +18,9 @@ Sections (act_comm.c unless named):
   buy with a name, haggle, too poor, too low a level, a second pet, the
   neck tag;
 - order (1609-1694): every refusal, one pet, `all`, a delete, the wait
-  state; an order the pet refuses ("But you'd rather follow $N!", do_follow
-  1482-1486); a pet in the group list, following its master, recalling
+  state; an order the pet refuses (do_follow 1482-1486 answers "But you'd
+  rather follow $N!" to the pet, which has no descriptor; the master sees
+  "Ok."); a pet in the group list, following its master, recalling
   with it (act_move.c do_recall 1463-1464);
 - the pet across save, quit and a new login: stock save.c fwrite_pet and
   fread_pet (the port's pet_persist), then `stat mob` of the pet,
