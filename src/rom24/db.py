@@ -1,3 +1,4 @@
+import json
 import os
 import time
 import logging
@@ -99,6 +100,40 @@ def init_instance():
         logger.info(
             "Global Instance Tracker, instances thus far: %d", instance.max_instance_id
         )
+    # The tracker is written only on area pulses (update.instance_number_save),
+    # so a player made, or an object carried, since the last one was saved
+    # with an id above it. This boot's world would take that id again, and
+    # loading the pfile would then put the player or its object in place of
+    # a room or a mob. Stock has no ids: after a reboot every world object is
+    # new, and fread_obj (save.c) makes each carried object anew. So count
+    # on from the highest id any pfile holds.
+    in_pfiles = _max_pfile_instance_id(settings.PLAYER_DIR)
+    if in_pfiles > instance.max_instance_id:
+        logger.info("The pfiles hold instance ids up to %d; counting on from there.", in_pfiles)
+        instance.max_instance_id = in_pfiles
+
+
+def _max_pfile_instance_id(player_dir):
+    """The highest instance id a pfile holds: each player's own id (its
+    login stub's "instance_id") and each carried object's (its file,
+    <id>-item.json, under inventory/ or equipment/). 0 when there is none.
+    A file that cannot be read is skipped: it never stops the boot."""
+    highest = 0
+    for folder, _dirs, files in os.walk(player_dir):
+        for name in files:
+            if name.endswith("-item.json"):
+                number = name[: -len("-item.json")]
+                if number.isdigit():
+                    highest = max(highest, int(number))
+            elif name == "login.json":
+                try:
+                    with open(os.path.join(folder, name)) as fp:
+                        found = json.load(fp).get("instance_id")
+                except (OSError, ValueError, AttributeError):
+                    continue
+                if isinstance(found, int):
+                    highest = max(highest, found)
+    return highest
 
 
 def fix_exits():
