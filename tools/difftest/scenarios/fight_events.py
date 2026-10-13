@@ -31,7 +31,8 @@ Stock line numbers are from .superpowers/ref/rom24b6/src.
   with `wimpy` flees the cityguard on his own; Pardner (level 40) types
   `flee` (a thief may sneak away: "You snuck away safely."), and from Limbo a
   flight can fail ("PANIC! You couldn't escape!": its one exit is up).
-  The wimpy monster (3703, 100 hit points, fought bare-handed) cannot
+  The wimpy monster (3703, at 100 of 1000 hit points, fought
+  bare-handed) cannot
   flee Limbo (the temple is ROOM_NO_MOB); in mud school's arena (3728)
   it can (up to three fights, until one flees).
 - A link-dead mortal in a fight recalls (fight.c damage 953-960:
@@ -78,6 +79,11 @@ MACE = (3024, "mace")
 HASSAN = 3011  # midgaard.are "Hassan": level 45
 BEGGAR = 3065  # midgaard.are "the beggar": level 1, 1d5 beating
 CAT = 3066  # midgaard.are "an alley cat": OFF_ASSIST_RACE
+# The wimpy monster at 100 of 1000 hit points: below a fifth of its
+# maximum from the first blow, so every blow it lives through rolls
+# number_bits(2) for a flight (fight.c damage 965-975). `set char hp`
+# sets only the maximum (act_wiz.c do_mset 3515-3526), so the restore comes between.
+WIMPY_SETUP = ["set char {foe} hp 100", "restore {foe}", "set char {foe} hp 1000"]
 MAYOR = 3143  # midgaard.are "the mayor": level 23, OFF_ASSIST_PLAYERS, spec_mayor
 SCHOOL_ARENA = 3728  # school.are "Arena": exits to four arena rooms, no flags but indoors
 VOID = 1  # limbo.are "The Void"
@@ -270,11 +276,11 @@ def flee_section(s, arena):
         recover(s, PARDNER, fight, weapon="dagger")
         s.cmd(IMP, "purge")
     # The wimpy monster cannot flee Limbo: its exit leads to a NO_MOB room.
-    # Brawlo fights it with his bare hands, so its last fifth of hit
-    # points takes several hits, each a number_bits(2) chance to flee.
+    # Brawlo fights it with his bare hands, so it lives through more
+    # blows, each a number_bits(2) chance to flee.
     s.cmd(BRAWLO, "remove sword")
     s.seed(arena.next_seed())
-    arena.load_foe(WIMPY, "monster", ["set char {foe} hp 100", "restore {foe}"])
+    arena.load_foe(WIMPY, "monster", WIMPY_SETUP)
     fight = fx.Fight()
     fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
     rounds_until(arena, 40, fight, fx.MOB_DIED, fx.MOB_FLED)
@@ -286,7 +292,7 @@ def flee_section(s, arena):
     for _ in range(3):
         s.cmd(IMP, "transfer %s" % BRAWLO)
         s.seed(arena.next_seed())
-        arena.load_foe(WIMPY, "monster", ["set char {foe} hp 100", "restore {foe}"])
+        arena.load_foe(WIMPY, "monster", WIMPY_SETUP)
         fight = fx.Fight()
         fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
         rounds_until(arena, 40, fight, fx.MOB_DIED, fx.MOB_FLED)
