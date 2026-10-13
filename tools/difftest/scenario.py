@@ -61,9 +61,13 @@ second step for the prompt, ``make_imp`` adds several):
   compared. The first draw that differs gives an ``RNG TRACE`` hunk, with
   up to five draws on each side of it, the step and pass that made it on
   each server, and stock's callers resolved with addr2line. No Allow
-  covers it. A run with ``--no-trace`` compares the counts only. Draws
-  after the last rngcheck are never compared, and a restart starts each
-  server's trace again in a new file.
+  covers it. A run with ``--no-trace`` compares the counts only. The
+  draws after the last rngcheck (the trace tail) are compared too: in
+  the final drain, before ``s.restart`` (which starts each server's
+  trace again in a new file), and, for a scenario that ends with
+  ``s.final``, in a "final trace check" step that runs no pass. A trace
+  file that cannot be read is a harness failure: both servers create
+  theirs before the boot's first draw.
 - ``s.final(who, line)`` is the last step of a scenario, for a command
   that ends the server (``shutdown``, ``reboot``: stock act_wiz.c
   2005-2062 set merc_down and close every socket, and game_loop_unix
@@ -273,10 +277,12 @@ def _sequences(client):
 def compare_traces(stock_lines, port_lines):
     """None when the two traces have the same length and agree on the
     first five fields (op a b result n) of every line. Otherwise
-    ``{"index": i, "stock": [...], "port": [...]}``: ``i`` is the first
-    line that differs (or the first line one side lacks), and each side
-    holds its lines from up to TRACE_CONTEXT before ``i`` to up to
-    TRACE_CONTEXT after it."""
+    ``{"index": i, "first": f, "stock": [...], "port": [...]}``: ``i`` is
+    the first line that differs (or the first line one side lacks), and
+    each side holds its lines from up to TRACE_CONTEXT before ``i`` to up
+    to TRACE_CONTEXT after it. ``f`` is the index of the first line
+    shown, so the report numbers the window without its own copy of
+    TRACE_CONTEXT."""
     shared = min(len(stock_lines), len(port_lines))
     index = None
     for i in range(shared):
@@ -288,7 +294,7 @@ def compare_traces(stock_lines, port_lines):
             return None
         index = shared
     lo, hi = max(0, index - TRACE_CONTEXT), index + TRACE_CONTEXT + 1
-    return {"index": index, "stock": stock_lines[lo:hi], "port": port_lines[lo:hi]}
+    return {"index": index, "first": lo, "stock": stock_lines[lo:hi], "port": port_lines[lo:hi]}
 
 
 def trace_draws(line):
@@ -300,23 +306,31 @@ def trace_draws(line):
         return 0
 
 
-def _file_size(path):
+def _missing_trace(side, path, exc):
+    """Both servers create their trace file before the boot's first draw
+    (tools/stock_c/README.md, "RNG trace"), so a trace file that cannot
+    be read means the harness plumbing broke: no check can be trusted."""
+    return HarnessError(side, "cannot read its RNG trace file %s: %s" % (path, exc))
+
+
+def _file_size(path, side):
     try:
         return os.path.getsize(path)
-    except OSError:
-        return 0
+    except OSError as exc:
+        raise _missing_trace(side, path, exc) from None
 
 
-def _read_trace(path, offset):
+def _read_trace(path, offset, side):
     """The complete lines of the trace file from ``offset``, each with its
     byte offset, and the offset after the last complete line. A line still
-    being written waits for the next check."""
+    being written waits for the next check. A file that cannot be read is
+    a HarnessError."""
     try:
         with open(path, "rb") as trace:
             trace.seek(offset)
             data = trace.read()
-    except OSError:
-        return [], [], offset
+    except OSError as exc:
+        raise _missing_trace(side, path, exc) from None
     data = data[: data.rfind(b"\n") + 1]
     lines, starts = [], []
     at = offset
@@ -366,8 +380,8 @@ class Session:
 
     # plumbing
 
-    def _begin(self, label, kind, who=None):
-        if self.ended is not None:
+    def _begin(self, label, kind, who=None, after_end=False):
+        if self.ended is not None and not after_end:
             raise ScenarioError("the servers ended at step %d (s.final); no step can follow it" % self.ended)
         step = StepRecord(index=len(self.run.steps) + 1, label=label, kind=kind, who=who)
         self.run.steps.append(step)
@@ -397,7 +411,7 @@ class Session:
             return
         name = "step %d (`%s`) pass %d" % (step.index, step.label.replace("`", "'"), step.total_passes + 1)
         for side in sides:
-            self._trace_marks[side].append((_file_size(paths[side]), name))
+            self._trace_marks[side].append((_file_size(paths[side], side), name))
 
     def _trace_where(self, side, offset):
         """The step and pass that wrote the trace line at ``offset``."""
@@ -409,13 +423,17 @@ class Session:
         return name
 
     def _check_traces(self):
-        """Compare the traces from the last check up to now (rngcheck)."""
+        """Compare the traces from the last check up to now: at each
+        rngcheck, and for the tail (the draws after the last rngcheck) in
+        the final drain and before a restart starts new trace files."""
         paths = self._trace_paths()
         if paths is None:
             return None
         lines, starts = {}, {}
         for side in SIDES:
-            lines[side], starts[side], self._trace_read[side] = _read_trace(paths[side], self._trace_read[side])
+            lines[side], starts[side], self._trace_read[side] = _read_trace(
+                paths[side], self._trace_read[side], side
+            )
         found = compare_traces(lines["stock"], lines["port"])
         where, callers = None, {}
         if found is not None:
@@ -709,10 +727,12 @@ class Session:
 
     def drain(self):
         """The final drain: run passes until DRAIN_QUIET passes in a row
-        bring no output, or DRAIN_CAP passes, and compare what came.
-        Nothing runs after s.final: the servers have ended."""
+        bring no output, or DRAIN_CAP passes, and compare what came. Then
+        compare the trace tail: every draw since the last rngcheck. No
+        pass runs after s.final, since the servers have ended; the trace
+        tail is still compared, in a step of its own."""
         if self.ended is not None:
-            return None
+            return self._trace_tail()
         step = self._begin("final drain", "drain")
         quiet = 0
         while quiet < DRAIN_QUIET and step.total_passes < DRAIN_CAP:
@@ -724,7 +744,22 @@ class Session:
         else:
             step.note = "The drain ended after %d passes with no output." % DRAIN_QUIET
         step.passes = {side: step.total_passes for side in SIDES}
+        step.trace = self._check_traces()
         self._finish(step)
+        return step
+
+    def _trace_tail(self):
+        """After s.final (no restart): compare the draws since the last
+        rngcheck, with no pass. None when the trace is off."""
+        if self._trace_paths() is None:
+            return None
+        step = self._begin("final trace check", "drain", after_end=True)
+        step.passes = {side: 0 for side in SIDES}
+        step.note = (
+            "The servers ended at step %d (s.final), so no pass runs. The draws since the last rngcheck are "
+            "compared." % self.ended
+        )
+        step.trace = self._check_traces()
         return step
 
     def _received(self):
@@ -813,6 +848,9 @@ class Session:
         epoch = int(epoch)
         self.ended = None
         step = self._begin("restart", "restart")
+        # The old boot's tail: every draw since the last rngcheck, before
+        # each server starts a new trace file.
+        step.trace = self._check_traces()
         for side in SIDES:
             code = self.servers[side].stop(graceful=True)
             if code not in (0, None):

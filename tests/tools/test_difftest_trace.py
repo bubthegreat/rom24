@@ -365,3 +365,160 @@ def test_stock_writes_no_trace_without_the_harness(tmp_path):
         proc.kill()
         proc.wait()
     assert not trace.exists()
+
+
+# --- wave 5 Task 2: the tail check, a missing file, one window start ----------------
+
+
+def test_compare_traces_gives_the_window_start():
+    stock = ["range 1 %d 1 1 0x1" % i for i in range(2, 22)]
+    port = list(stock)
+    port[10] = "range 0 11 1 1 f"
+    assert compare_traces(stock, port)["first"] == 5
+    port = list(stock)
+    port[2] = "range 0 3 1 1 f"
+    assert compare_traces(stock, port)["first"] == 0
+
+
+def test_the_report_numbers_the_window_from_compare_traces_first():
+    """report.py takes the window start from compare_traces; it keeps no
+    TRACE_CONTEXT of its own."""
+    assert not hasattr(report, "TRACE_CONTEXT")
+    step = report.StepRecord(index=1, label="Imp: rngstat", kind="rng", who="Imp")
+    step.trace = {
+        "lines": {"stock": 9, "port": 9},
+        "draws": {"stock": 9, "port": 9},
+        "diff": {"index": 4, "first": 2, "stock": ["a 1 1 1 1 0x1"] * 3, "port": ["b 1 1 1 1 f"] * 3},
+        "where": {"stock": "boot", "port": "boot"},
+        "callers": {},
+    }
+    hunk = report.HunkResult("1.1", step, "Imp", normalize.Hunk(report.TRACE_KIND, [], []), None)
+    text = "\n".join(report._trace_section(hunk, step.trace))
+    assert "  3 a 1 1 1 1 0x1\n  4 a 1 1 1 1 0x1\n&gt; 5 a 1 1 1 1 0x1" in text
+
+
+def test_the_final_drain_compares_the_draws_after_the_last_rngcheck(tmp_path):
+    s, run, servers_ = _trace_session(tmp_path, counts=((1, 1),))
+    _write_boot(servers_, ["mm - - 9 1 0x1"], ["mm - - 9 1 boot"])
+    assert s.rngcheck().trace["diff"] is None
+    servers_["stock"].queued = {servers_["stock"].passes + 3: ["range 1 100 50 1 0x5"]}
+    servers_["port"].queued = {servers_["port"].passes + 3: ["range 0 99 49 1 saves_spell"]}
+    step = s.drain()
+    assert step.trace is not None, "the drain checks the trace tail"
+    assert step.trace["diff"]["index"] == 0
+    assert step.trace["where"]["port"] == "step %d (`final drain`) pass 3" % step.index
+    analysis = report.analyze(run, allows=[])
+    assert [h.hunk.kind for h in analysis.unallowed] == [report.TRACE_KIND]
+    assert analysis.exit_code == 1
+
+
+def test_the_final_drain_with_equal_tails_adds_no_hunk(tmp_path):
+    s, run, servers_ = _trace_session(tmp_path, counts=((1, 1),))
+    _write_boot(servers_, ["mm - - 9 1 0x1"], ["mm - - 9 1 boot"])
+    s.rngcheck()
+    servers_["stock"].queued = {servers_["stock"].passes + 2: ["bits 2 - 1 1 0x5"]}
+    servers_["port"].queued = {servers_["port"].passes + 2: ["bits 2 - 1 1 hit"]}
+    step = s.drain()
+    assert step.trace["diff"] is None and step.trace["lines"] == {"stock": 1, "port": 1}
+    assert report.analyze(run, allows=[]).exit_code == 0
+
+
+def test_after_s_final_the_drain_still_compares_the_tail(tmp_path):
+    """A scenario that ends with s.final runs no drain passes, but the
+    draws made since the last rngcheck are still compared."""
+    s, run, servers_ = _trace_session(tmp_path, counts=((1, 1),))
+    _write_boot(servers_, ["mm - - 9 1 0x1"], ["mm - - 9 1 boot"])
+    s.rngcheck()
+    with open(servers_["stock"].trace_path, "a") as out:
+        out.write("range 1 6 4 1 0x1\n")
+    with open(servers_["port"].trace_path, "a") as out:
+        out.write("range 0 5 4 1 f\n")
+    s.ended = 1
+    passes = {side: server.passes for side, server in servers_.items()}
+    step = s.drain()
+    assert step is not None and step.trace["diff"]["index"] == 0
+    assert {side: server.passes for side, server in servers_.items()} == passes, "no pass runs after s.final"
+    assert report.analyze(run, allows=[]).exit_code == 1
+
+
+def test_after_s_final_with_the_trace_off_the_drain_does_nothing(tmp_path):
+    s, run, servers_ = _trace_session(tmp_path, counts=((1, 1),))
+    for server in servers_.values():
+        server.trace_path = None
+    s.ended = 1
+    assert s.drain() is None
+
+
+class _RestartServer(_TraceServer):
+    """A trace server that can end and boot again: each boot writes a new
+    trace file, as servers.Server.trace_path does."""
+
+    def __init__(self, name, path):
+        super().__init__(name, path)
+        self.epoch, self.seed, self.boots = 0, 1, 1
+        self.base = path
+
+    def stop(self, graceful=False):
+        return 0
+
+    def start(self):
+        self.boots += 1
+        self.trace_path = self.base.with_name("%s.%d" % (self.base.name, self.boots))
+        self.trace_path.write_text("")
+
+
+def test_restart_compares_the_old_boots_tail_before_it_starts_new_files(tmp_path):
+    servers_ = {side: _RestartServer(side, tmp_path / ("%s.trace" % side)) for side in report.SIDES}
+    run = report.RunRecord(scenario="unit", seed=1, epoch=0)
+    s = scenario.Session(servers_, run, timeout=1)
+    s.players["Imp"] = {side: _ImpClient(servers_[side], [1]) for side in report.SIDES}
+    s.imp = "Imp"
+    _write_boot(servers_, ["mm - - 9 1 0x1"], ["mm - - 9 1 boot"])
+    s.rngcheck()
+    with open(servers_["stock"].trace_path, "a") as out:
+        out.write("percent - - 37 1 0x1\n")
+    with open(servers_["port"].trace_path, "a") as out:
+        out.write("range 1 100 37 1 do_cast\n")
+    s.ended = 1
+    s.players.clear()
+    step = s.restart()
+    assert step.trace is not None and step.trace["diff"]["index"] == 0
+    assert step.trace["where"]["stock"] != "?"
+    assert report.analyze(run, allows=[]).exit_code == 1
+    assert s._trace_read == {"stock": 0, "port": 0}, "the new boot's files are read from the start"
+
+
+def test_a_missing_trace_file_is_a_harness_error(tmp_path):
+    s, run, servers_ = _trace_session(tmp_path, counts=((1, 1),))
+    servers_["port"].trace_path.unlink()
+    with pytest.raises(servers.HarnessError) as caught:
+        s.rngcheck()
+    assert caught.value.server == "port"
+    assert "trace" in caught.value.message
+
+
+def test_a_missing_trace_file_at_a_pass_mark_is_a_harness_error(tmp_path):
+    s, run, servers_ = _trace_session(tmp_path)
+    servers_["stock"].trace_path.unlink()
+    with pytest.raises(servers.HarnessError) as caught:
+        s.step(1)
+    assert caught.value.server == "stock"
+
+
+def test_the_build_adds_only_no_pie_to_stocks_flags():
+    """A fixed load address (-no-pie) is all addr2line needs: x86-64's
+    __builtin_return_address(0) needs no frame pointer (Task 2: every
+    boot caller resolves the same with and without it). Fewer flags move
+    less of stock's undefined behavior."""
+    from tools.stock_c import build
+
+    assert build.PROF == "-O -g -no-pie"
+
+
+@pytest.mark.stock_c
+@pytest.mark.skipif(not BUILD_BINARY.is_file(), reason="stock C build missing: run tools/stock_c/build.py")
+def test_the_stock_binary_has_a_fixed_load_address():
+    import subprocess
+
+    header = subprocess.run(["readelf", "-h", str(BUILD_BINARY)], capture_output=True, text=True).stdout
+    assert re.search(r"Type:\s+EXEC", header), header

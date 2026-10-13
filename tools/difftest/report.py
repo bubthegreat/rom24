@@ -53,7 +53,6 @@ LAG_KINDS = ("cmd", "seed", "rng")  # a late prompt is a lag; for "wait" (wait_o
 OWN_TIMING_KINDS = TIMED + ("login",)
 RNG_RE = re.compile(r"RNG calls: \d+")
 TRACE_KIND = "rng trace"  # a hunk from the RNG draw traces; never allowed
-TRACE_CONTEXT = 5  # scenario.TRACE_CONTEXT: draws shown before the first difference
 TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
 
 
@@ -479,7 +478,7 @@ def _trace_section(h, trace):
     only and never compared."""
     found = trace["diff"]
     index = found["index"]
-    first = max(0, index - TRACE_CONTEXT)
+    first = found["first"]  # scenario.compare_traces: the first draw shown
     callers = trace.get("callers") or {}
     where = trace.get("where") or {}
 
