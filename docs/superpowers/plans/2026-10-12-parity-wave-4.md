@@ -595,6 +595,7 @@ def number_fuzzy(number):
 4. **Fix.** Each DIVERGENCE gets a pure-Python test in `tests/gameplay/test_diff_<name>.py` that fails on the old port code. Then fix the code against stock.
 5. **Re-run until the report has no untriaged hunk and no unexplained drift.** Commit the final report.
 6. **Verify.** Run the full suite (three orders) and ty. Commit fixes in small groups.
+7. **Prove the branches you claim** (added 2026-10-13 after the Task 16 review). For every branch your report says the sweep covered, find that branch's own output text in the transcript, not an early-return message ("They aren't playing.", "You can't find them.", "Target not found.", and so on). Then, with a wrapper port process, plant one divergence in at least three of the claimed branches and show the sweep reports each one. List the planted branches in the report.
 
 A stock behavior that the port lacks entirely, and that is under about 150 lines, is a DIVERGENCE. Implement it.
 
