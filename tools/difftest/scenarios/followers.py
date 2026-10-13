@@ -9,18 +9,31 @@ Sections (act_comm.c unless named):
   (act_info.c do_nofollow, die_follower), following someone who refuses;
   followers walking after their leader (act_move.c move_char 215-233);
 - group (1696-1785): the list, nobody, add, remove, the leader itself, a
-  follower's own group, someone who does not follow;
+  follower's own group, someone who does not follow ("$N isn't following
+  you.", the imp);
 - split (1787-1905): every refusal, silver, gold and both, the remainders,
   a charmed member left out, alone;
 - pets (act_obj.c do_list and do_buy 2502-2614, the pet-shop branches) in
   Midgaard (3031, kennel 3032) and New Thalos (9621, kennel 9706): list,
-  buy with a name, haggle, too poor, too low a level, a second pet;
-- order (1609-1694): every refusal, one pet, `all`, the wait state;
-  a pet in the group list, following its master, recalling with it
-  (act_move.c do_recall 1463-1464);
+  buy with a name, haggle, too poor, too low a level, a second pet, the
+  neck tag;
+- order (1609-1694): every refusal, one pet, `all`, a delete, the wait
+  state; an order the pet refuses ("But you'd rather follow $N!", do_follow
+  1482-1486); a pet in the group list, following its master, recalling
+  with it (act_move.c do_recall 1463-1464);
 - the pet across save, quit and a new login: stock save.c fwrite_pet and
   fread_pet (the port's pet_persist), then `stat mob` of the pet,
-  `group` and an order;
+  `group` and an order. Before the save the pet's level, alignment,
+  silver, hitroll, damroll and saving throw (frenzy and bless) differ from
+  its prototype, so fwrite_pet's conditional lines (save.c 330-397) are
+  written and read back. Its exp stays 0: no stock path gives an NPC exp
+  (fight.c group_gain skips NPCs, and do_mset has no exp field);
+- a pet ordered out of its master's room refuses (move_char 96-101 sends
+  "What?  And leave your beloved master?" to the pet, which has no
+  descriptor; the master sees only "Ok."), so it stays and is saved and
+  comes back at the next login; a pet left in another room when its owner
+  quits is not saved and is lost (save.c 149-150): Third's eagle, left in
+  the New Thalos pet shop;
 - the charmed skip (update.c mobile_update 386-387): Midgaard's janitor,
   flagged charmed with nothing to follow, leaves trash on the floor for
   two ticks; uncharmed, it picks it up (special.c spec_janitor 850-873).
@@ -86,6 +99,7 @@ def section_group(s):
         "group %s" % FRIEND,
         "group %s" % THIRD,
         "group %s" % LEADER,
+        "group %s" % IMP,
         "group",
     ):
         run(s, LEADER, line)
@@ -203,6 +217,16 @@ def section_persist(s):
     s.wait_out(IMP)
     s.cmd(IMP, "cast 'giant strength' rover")
     s.wait_out(IMP)
+    # Hitroll, damroll and saving throw away from the prototype (frenzy:
+    # magic.c spell_frenzy; bless: spell_bless), then level, alignment and
+    # money (act_wiz.c do_mset).
+    s.cmd(IMP, "cast frenzy rover")
+    s.wait_out(IMP)
+    s.cmd(IMP, "cast bless rover")
+    s.wait_out(IMP)
+    s.cmd(IMP, "set char rover level 12")
+    s.cmd(IMP, "set char rover align 350")
+    s.cmd(IMP, "set char rover silver 3")
     s.cmd(IMP, "set char rover gold 7")
     s.cmd(IMP, "stat mob rover")
     run(s, LEADER, "save")

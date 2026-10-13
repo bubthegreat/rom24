@@ -96,9 +96,13 @@ how this build lays out its data, so a sweep hunk on them is
   the array in `.rodata` (`objdump -s -j .rodata` at `movement_loss - 2`):
   the top half of a switch jump-table entry, `0xfffa`, so -6. A move
   between a city or field room (loss 2) and a sector -1 room then costs
-  (2 - 6) / 2 = -2: the player gains 2 move points. The port's Python
-  index -1 reads the last element (desert, 6), so the move costs 4. The
-  hunks went to the owner for a ruling on what sector -1 should cost.
+  (2 - 6) / 2 = -2: the player gains 2 move points. The port follows the
+  Global Constraints ruling "Out-of-range sector": a negative sector counts
+  as SECT_INSIDE (loss 1), so the move costs (2 + 1) / 2 = 1
+  (handler_ch.py `_sector_loss`). A sector above the table keeps stock's
+  UMIN clamp to desert in both. The four `doors_moves` hunks (202 against
+  199 move points) are STOCK-BUILD, covered by an exact Allow in
+  `tools/difftest/allowlist.py`.
 
 ## Run
 

@@ -10,6 +10,11 @@ server boots (``.superpowers/stock_c/area``, in ``area.lst`` order):
 - its wares: the ``G`` resets that follow that ``M`` reset. reset_room gives
   each one to a shop keeper with ITEM_INVENTORY set (db.c 1366-1420), so
   `list` shows them with "--" and they never run out.
+
+A ware is on sale only when get_cost gives it a price above 0 (act_obj.c
+get_cost 2456-2459: cost * profit_buy / 100) and the buyer can see it, so
+``sale_wares`` leaves out a ware that costs nothing ("wild flowers" at
+Luxan, the venison at George's) or is ITEM_INVIS.
 """
 
 from tools.difftest.scenarios import _census
@@ -26,11 +31,57 @@ class Shop:
         self.close_hour = close_hour
         self.room = None
         self.wares = []  # obj vnums of the G resets after the keeper's M reset
+        self.sale_wares = []  # the wares `list` shows (sale_wares below)
         self.keyword = ""  # a word that finds the keeper in its room
         self.room_mobs = []  # every M reset of the keeper's room (mob vnums)
 
     def __repr__(self):
         return "Shop(%d in %s)" % (self.keeper, self.room)
+
+
+class ObjInfo:
+    """What the shop sweep needs of an object prototype (db2.c load_objects:
+    type, extra and wear flags, then the values, then level, weight and
+    cost)."""
+
+    def __init__(self, names, item_type, extra, wear, cost):
+        self.names = names
+        self.item_type = item_type
+        self.extra = extra
+        self.wear = wear
+        self.cost = cost
+
+
+def _flag_letters(field):
+    """An area flag field as letters: stock reads letters or a number
+    (db.c fread_flag)."""
+    if field.lstrip("-").isdigit():
+        n = int(field)
+        return "".join(chr(ord("A") + i) for i in range(26) if n >> i & 1)
+    return field
+
+
+def load_objs(area_dir=_census.AREA_DIR):
+    """vnum -> ObjInfo for every object of the areas in area.lst."""
+    out = {}
+    for name in (area_dir / "area.lst").read_text().split():
+        if name == "$":
+            break
+        text = (area_dir / name).read_text(encoding="latin-1")
+        for section, body in _census._sections(text):
+            if section != "OBJECTS":
+                continue
+            for vnum, entry in _census._entries(body):
+                (names, _short, _long, _material), rest = _census._strings(entry, 4)
+                lines = rest.strip().splitlines()
+                fields = lines[0].split()
+                cost = int(lines[2].split()[2]) if len(lines) > 2 else 0
+                out[vnum] = ObjInfo(names, fields[0], _flag_letters(fields[1]), _flag_letters(fields[2]), cost)
+    return out
+
+
+ITEM_INVIS = "F"  # merc.h ITEM_INVIS (F)
+ITEM_NODROP = "H"  # merc.h ITEM_NODROP (H)
 
 
 def _names(entry_names):
@@ -87,9 +138,22 @@ def load_shops(area_dir=_census.AREA_DIR):
         # get_char_room takes the first name match (is_name: a prefix of a
         # name); pick the first word no other mob of the room starts with.
         shop.keyword = next((w for w in words if not any(o.startswith(w.lower()) for o in others)), words[0])
+    objs = load_objs(area_dir)
+    for shop in shops:
+        shop.sale_wares = [
+            vnum
+            for vnum in shop.wares
+            if vnum in objs and objs[vnum].cost * shop.profit_buy // 100 > 0 and ITEM_INVIS not in objs[vnum].extra
+        ]
     return shops, obj_names
 
 
-def ware_keyword(obj_names, vnum):
+def ware_keyword(obj_names, vnum, others=()):
+    """A word of the ware's names that no other listed object starts with
+    (get_obj_keeper and get_obj_carry take the first is_name match, a
+    prefix of a name), so `buy`, `value` and `sell` reach this ware."""
     words = _names(obj_names.get(vnum, ""))
-    return words[0] if words else str(vnum)
+    if not words:
+        return str(vnum)
+    rivals = [w.lower() for other in others if other != vnum for w in _names(obj_names.get(other, ""))]
+    return next((w for w in words if not any(r.startswith(w.lower()) for r in rivals)), words[0])

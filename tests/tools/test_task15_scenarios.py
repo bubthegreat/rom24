@@ -156,7 +156,8 @@ def test_the_kit_objects_have_the_item_types_they_stand_for():
 
 
 def _rooms():
-    """vnum -> (sector, {dir: (locks, to)}) from the stock area files."""
+    """vnum -> (sector, {dir: (locks, to)}, room flag letters) from the
+    stock area files."""
     rooms = {}
     for name in AREA_LST.read_text().split():
         if name == "$":
@@ -170,7 +171,7 @@ def _rooms():
                 reader.string()
                 reader.string()
                 reader.word()
-                reader.word()
+                flags = _shops._flag_letters(reader.word())
                 sector = int(reader.word())
                 exits = {}
                 while True:
@@ -190,7 +191,7 @@ def _rooms():
                     elif letter == "E":
                         reader.string()
                         reader.string()
-                rooms[vnum] = (sector, exits)
+                rooms[vnum] = (sector, exits, flags)
     return rooms
 
 
@@ -200,8 +201,70 @@ def test_the_sector_moves_are_doorless_exits_one_per_sector_pair():
     dirs = ("north", "east", "south", "west", "up", "down")
     pairs = set()
     for room, direction in doors_moves.SECTOR_MOVES:
-        sector, exits = rooms[room]
+        sector, exits, _flags = rooms[room]
         locks, to = exits[dirs.index(direction)]
         assert locks == 0, (room, direction)
         pairs.add((sector, rooms[to][0]))
     assert len(pairs) == len(doors_moves.SECTOR_MOVES)
+
+
+# merc.h room flags a mortal cannot walk into, or that stop a move by
+# themselves: PRIVATE (J), SOLITARY (L), IMP_ONLY (O), GODS_ONLY (P),
+# HEROES_ONLY (Q), NEWBIES_ONLY (R), NOWHERE (T).
+_CLOSED_ROOM = set("JLOPQRT")
+
+
+@needs_areas
+def test_the_sector_moves_cover_every_pair_the_stock_world_links():
+    """Every (from sector, to sector) pair a doorless exit links between
+    two rooms a mortal can walk, sector -1 aside (SECTOR_MINUS_ONE)."""
+    rooms = _rooms()
+    linked = set()
+    for sector, exits, flags in rooms.values():
+        for locks, to in exits.values():
+            if locks or to not in rooms or sector < 0 or rooms[to][0] < 0:
+                continue
+            if _CLOSED_ROOM & set(flags) or _CLOSED_ROOM & set(rooms[to][2]):
+                continue
+            linked.add((sector, rooms[to][0]))
+    dirs = ("north", "east", "south", "west", "up", "down")
+    covered = {
+        (rooms[room][0], rooms[rooms[room][1][dirs.index(direction)][1]][0])
+        for room, direction in doors_moves.SECTOR_MOVES
+    }
+    assert covered == linked
+    assert len(covered) == 70
+    noswim = {
+        (rooms[room][0], rooms[rooms[room][1][dirs.index(direction)][1]][0])
+        for room, direction in doors_moves.NOSWIM_MOVES
+    }
+    assert noswim == {pair for pair in linked if 7 in pair}
+
+
+@needs_areas
+def test_every_kit_object_can_be_sold():
+    """do_sell stops at "You can't let go of it." for a NODROP object
+    (can_drop_obj) and at "looks uninterested" for a price of 0 (get_cost),
+    so neither would reach get_cost's type match."""
+    objs = _shops.load_objs()
+    for item_type, (vnum, keyword) in shops.KIT.items():
+        info = objs[vnum]
+        assert info.cost > 0, (item_type, vnum)
+        assert _shops.ITEM_NODROP not in info.extra, (item_type, vnum)
+        assert "A" in info.wear, (item_type, vnum)  # ITEM_TAKE: the imp's load gives it to the imp
+        assert keyword in info.names.split(), (item_type, vnum)
+
+
+@needs_areas
+def test_each_shop_buys_only_wares_its_list_shows():
+    found, obj_names = _shops.load_shops()
+    objs = _shops.load_objs()
+    for shop in found:
+        for vnum in shop.sale_wares:
+            assert objs[vnum].cost * shop.profit_buy // 100 > 0
+        rest = [v for v in shop.wares if v not in shop.sale_wares]
+        for vnum in rest:
+            assert objs[vnum].cost * shop.profit_buy // 100 <= 0 or _shops.ITEM_INVIS in objs[vnum].extra
+    by_keeper = {shop.keeper: shop for shop in found}
+    assert 5219 not in by_keeper[5311].sale_wares  # George's venison costs 0
+    assert by_keeper[306].sale_wares == [3030]  # Luxan: the wild flowers cost 0

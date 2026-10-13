@@ -8,11 +8,15 @@ The shops come from the stock area files (``_shops.load_shops``): 62
 keepers, each in the room of its ``M`` reset, with its ``G`` wares. For
 each shop, in area.lst order, one block (act_obj.c, stock line numbers):
 
-    rngseed n   time   stat mob <keeper>   list
-    for each buy type: load an object of that type, give it, value, sell
+    rngseed n   time   stat mob <keeper>   set char <keeper> gold 500   list
     buy <first ware>   buy 2*<second ware>   stat obj <second>
     value <first>   sell <first>
+    for each buy type: load an object of that type, give it, value, sell
+    (a keeper with no wares: list, buy back the first kit object, stat obj)
     list   rngstat   stat mob <keeper>   worth
+
+The wares are the ones `list` shows (``_shops.sale_wares``), each named by
+a word no other ware starts with.
 
 so do_list (2742-2839), do_buy (2502-2738, with mult_argument and the
 haggle roll), do_sell (2843-2931, its haggle roll and number_range timer),
@@ -43,11 +47,13 @@ LIMBO = 2  # limbo.are "Limbo": where the shopper empties its pack between shops
 GROCER = 3010  # midgaard.are, the grocer (3002): buys types 1 8 13 15 19
 GROCER_KW = "grocer"
 KEEPALIVE_EVERY = 4  # shops between the players' keepalive lines (comm.c 736-739)
+KEEPER_GOLD = 500  # each keeper's gold once its own wealth is compared
 PULSE_TICK = 240  # passes per game hour (merc.h PULSE_TICK, 60 seconds at 4 passes a second)
 
 # One takeable object of each item type a shop buys (merc.h ITEM_*), with
-# a keyword no other carried object starts with. Types 16 and 21 appear in
-# two stock #SHOPS lines but are no item type; no object has them.
+# a keyword no other carried object starts with, a cost above 0 (get_cost)
+# and no NODROP (do_sell's can_drop_obj). Types 16 and 21 appear in two
+# stock #SHOPS lines but are no item type; no object has them.
 KIT = {
     1: (3030, "torch"),  # midgaard "a torch"
     2: (3040, "scroll"),  # midgaard "a scroll of identify"
@@ -57,9 +63,9 @@ KIT = {
     8: (3043, "ring"),  # midgaard "a ring of protection"
     9: (3061, "cap"),  # midgaard "a leather cap"
     10: (3083, "potion"),  # midgaard "a potion of cure light wounds"
-    11: (5014, "turban"),  # eastern "a thick padded turban"
+    11: (2116, "whistle"),  # hood "a police whistle" (clothing, cost 100)
     12: (5011, "rope"),  # eastern "a coil of rope" (furniture)
-    13: (6517, "coal"),  # dwarven "a chunk of coal" (trash, cost 0)
+    13: (308, "stick"),  # plains "a druish staff" (trash, cost 10: do_sell extracts it)
     15: (3032, "bag"),  # midgaard "a bag"
     17: (3138, "skin"),  # midgaard "a buffalo water skin"
     19: (3011, "bread"),  # midgaard "a bread"
@@ -99,17 +105,17 @@ def shop_block(s, shop, obj_names, seed):
     s.seed(seed)
     s.cmd(SHOPPER, "time")
     s.cmd(IMP, "stat mob %s" % shop.keyword)
+    # Enough money for every sale (some keepers start too poor to buy
+    # anything: Thaellor, the old wizard). The grocer's "too poor" refusal
+    # is in the refusals section.
+    s.cmd(IMP, "set char %s gold %d" % (shop.keyword, KEEPER_GOLD))
     s.cmd(SHOPPER, "list")
-    for item_type in shop.buy_types:
-        if item_type not in KIT:
-            continue
-        vnum, keyword = KIT[item_type]
-        give(s, vnum, keyword, SHOPPER)
-        s.cmd(SHOPPER, "value %s" % keyword)
-        s.cmd(SHOPPER, "sell %s" % keyword)
-    if shop.wares:
-        first = _shops.ware_keyword(obj_names, shop.wares[0])
-        second = _shops.ware_keyword(obj_names, shop.wares[1] if len(shop.wares) > 1 else shop.wares[0])
+    # The wares first, so no kit object the keeper has just bought shares
+    # a keyword with them (the wizard's "potion").
+    wares = shop.sale_wares
+    if wares:
+        first = _shops.ware_keyword(obj_names, wares[0], wares)
+        second = _shops.ware_keyword(obj_names, wares[1] if len(wares) > 1 else wares[0], wares)
         s.cmd(SHOPPER, "buy %s" % first)
         s.cmd(SHOPPER, "buy 2*%s" % second)
         # The newest object of that name is a bought one: its cost is the
@@ -117,6 +123,21 @@ def shop_block(s, shop, obj_names, seed):
         s.cmd(IMP, "stat obj %s" % second)
         s.cmd(SHOPPER, "value %s" % first)
         s.cmd(SHOPPER, "sell %s" % first)
+    sold = []
+    for item_type in shop.buy_types:
+        if item_type not in KIT:
+            continue
+        vnum, keyword = KIT[item_type]
+        give(s, vnum, keyword, SHOPPER)
+        s.cmd(SHOPPER, "value %s" % keyword)
+        s.cmd(SHOPPER, "sell %s" % keyword)
+        sold.append(keyword)
+    if not wares and sold:
+        # A keeper with no wares (no G reset) sells what it just bought:
+        # do_buy on a non-inventory object, and its sale timer cleared.
+        s.cmd(SHOPPER, "list")
+        s.cmd(SHOPPER, "buy %s" % sold[0])
+        s.cmd(IMP, "stat obj %s" % sold[0])
     s.cmd(SHOPPER, "list")
     s.rngcheck()
     s.cmd(IMP, "stat mob %s" % shop.keyword)
@@ -180,7 +201,7 @@ def refusals(s):
     s.cmd(PAUPER, "buy bag")
     # Pauper sees the invisible box (a potion of see invisible); the grocer
     # does not. A box, not a torch: a lit light is always seen (handler.c
-    # can_see_obj 2558-2559).
+    # can_see_obj 2495-2522, the light at 2506-2507).
     give(s, 3041, "potion", PAUPER)
     s.cmd(PAUPER, "quaff potion")
     s.wait_out(PAUPER)

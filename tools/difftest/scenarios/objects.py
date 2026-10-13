@@ -229,16 +229,30 @@ def section_containers(s):
     s.cmd(IMP, "stat char %s" % HOLDER)
     # Weight multipliers (value[4], handler.c get_obj_weight 2328-2338):
     # a leather pouch (1364: 20%) and a girdle of many pouches (2319: 25%)
-    # with heavy things inside, and the pouch inside the girdle ("leather":
-    # "pouch" also names the girdle, the newer and so the first found).
+    # with a small sword each. A container with a multiplier cannot go into
+    # another ("You have a feeling that would be a bad idea.", do_put
+    # 409-413), so the nested case is a plain bag (100%) holding a sword,
+    # inside the girdle: get_obj_weight recurses through both. The pouch is
+    # "leather": "pouch" also names the girdle, the newer and so the first
+    # found.
     give(s, 1364, "pouch")
     give(s, 2319, "girdle")
-    give(s, 3021, "small", count=2)  # "a small sword", weight 30
-    for line in ("put small leather", "put small girdle", "put leather girdle", "look in girdle", "look in leather"):
+    give(s, 3032, "bag")
+    give(s, 3021, "small", count=3)  # "a small sword", weight 30
+    for line in (
+        "put small leather",
+        "put small girdle",
+        "put leather girdle",
+        "put small bag",
+        "put bag girdle",
+        "look in girdle",
+        "look in leather",
+    ):
         run(s, HOLDER, line)
     s.cmd(IMP, "stat char %s" % HOLDER)
-    run(s, HOLDER, "get leather girdle")
+    run(s, HOLDER, "get bag girdle")
     s.cmd(IMP, "stat char %s" % HOLDER)
+    run(s, HOLDER, "look in bag")
     # A closed, locked container in the room: "the desk" (3130: 34 ABCD
     # 3122, closeable, pickproof, closed, locked) with its key (3122).
     room_obj(s, 3130)

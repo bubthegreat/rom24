@@ -51,7 +51,9 @@ ALTAR = 3054  # by the temple altar, one room north
 NO_RECALL = 3416  # chapel.are "Entrance to the Lower Chambers": ROOM_NO_RECALL
 
 # One exit for each pair of sector types (from, to) the stock world links,
-# from rooms with no dark, private, solitary or level flag: (room, dir).
+# from rooms with no private, solitary or level flag: (room, dir). A dark
+# room (ROOM_DARK) is used only where no lit room links the pair; darkness
+# does not change the cost (move_char 168-170), and Walker carries a light.
 SECTOR_MOVES = [
     (1212, "north"),  # 0 -> 0, immort.are
     (1213, "down"),  # 0 -> 1
@@ -117,6 +119,29 @@ SECTOR_MOVES = [
     (5025, "north"),  # 10 -> 2
     (5029, "east"),  # 10 -> 5
     (5024, "north"),  # 10 -> 10
+    # The pairs only dark rooms link.
+    (6123, "south"),  # 3 -> 7, haon.are (dark)
+    (9774, "north"),  # 7 -> 3, newthalos.are (dark)
+    (5014, "east"),  # 5 -> 6, eastern.are (dark)
+    (5015, "south"),  # 6 -> 5, eastern.are (dark)
+    (5006, "west"),  # 5 -> 7, eastern.are (dark)
+    (5002, "north"),  # 7 -> 5, eastern.are (dark)
+]
+# Every move above that joins a water_noswim room (sector 7): without a
+# boat each one stops at "You need a boat to go there." (move_char 147-166),
+# so they run again with a canoe, and the cost shows.
+NOSWIM_MOVES = [
+    (3150, "north"),  # 0 -> 7
+    (3049, "south"),  # 1 -> 7
+    (1517, "south"),  # 2 -> 7
+    (6123, "south"),  # 3 -> 7
+    (5006, "west"),  # 5 -> 7
+    (3203, "south"),  # 7 -> 0
+    (3203, "north"),  # 7 -> 1
+    (1520, "north"),  # 7 -> 2
+    (9774, "north"),  # 7 -> 3
+    (5002, "north"),  # 7 -> 5
+    (3200, "east"),  # 7 -> 7
 ]
 # The stock world has two rooms of sector -1 (immort.are 1221, sewer.are
 # 7426). Stock move_char indexes movement_loss[UMIN(SECT_MAX - 1, -1)]
@@ -277,6 +302,19 @@ def section_moves(s):
     s.seed(SEED + 12)
     for room, direction in SECTOR_MINUS_ONE:
         move_check(s, room, direction)
+    s.rngcheck()
+
+    # The water_noswim moves again, with a canoe.
+    s.seed(SEED + 13)
+    s.cmd(IMP, "goto %d" % LIMBO)
+    put(s, WALKER, LIMBO)
+    s.cmd(IMP, "load obj 3051")  # "a canoe"
+    s.cmd(IMP, "give canoe %s" % WALKER)
+    for room, direction in NOSWIM_MOVES:
+        move_check(s, room, direction)
+    put(s, WALKER, LIMBO)
+    s.cmd(WALKER, "drop canoe")
+    s.cmd(IMP, "purge")
     s.rngcheck()
 
     # Water without and with a boat; out of the water without one.
