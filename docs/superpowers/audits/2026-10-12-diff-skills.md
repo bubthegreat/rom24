@@ -6,7 +6,7 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 3d1cb7f |
+| Port | git 3d692a2 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 2 allowed |
@@ -51844,3 +51844,7 @@ Earlier runs of this sweep found these hunks. Each is a port bug, fixed test-fir
 ### Task 13 fix round 1
 
 This run follows the review's fix round 1: every block opens with an rngcheck and seeds its set-up on its own; `settle` repeats wait_out while a tick's message cut it short (so no step is lagged); casts whose success hangs on a roll run again with new seeds until stock shows the success text; the plague and poison ticks run on separate targets for at least six 240-pass ticks. The Task 13 report lists each claimed branch's own text with its count in this report, and the planted divergences the sweep caught.
+
+### Task 13 fix round 2
+
+This run follows the review's fix round 2: dispel magic at the buffed beggar runs until one of its own check_dispel room lines comes; six kittens stand at the plague spread's save level, so each saves half the time; the ticks run at least eight 240-pass ticks; ray of truth also has an evil caster; and a block that gives up after TRIES tries writes a note on its last step (none did in this run).
