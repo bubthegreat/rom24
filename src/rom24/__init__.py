@@ -32,7 +32,10 @@ INFO_LOG_PATH = os.path.join(LIBRARY_PATH, INFO_FILENAME)
 
 
 if not os.path.exists(LIBRARY_PATH):
-    os.makedirs(LIBRARY_PATH)
+    # exist_ok: another server booting at the same time may make the dir
+    # between the check and this call (the differential harness boots
+    # several at once).
+    os.makedirs(LIBRARY_PATH, exist_ok=True)
 
 
 class ErrorFilter(logging.Filter):

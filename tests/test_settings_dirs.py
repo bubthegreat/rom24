@@ -42,3 +42,28 @@ def test_a_dir_made_by_another_boot_after_the_check_does_not_raise(tmp_path, mon
     runpy.run_path(settings.__file__, run_name="settings_race_check")
     for path in raced:
         assert path.is_dir()
+
+
+def test_the_log_dir_made_by_another_boot_after_the_check_does_not_raise(tmp_path, monkeypatch):
+    """Fix round 2, M3: rom24/__init__.py makes ~/.rom24 the same way
+    (exists, then makedirs). Its logging setup is skipped here, so the
+    test's process keeps its own log handlers."""
+    import logging.config
+
+    import rom24
+
+    home = tmp_path / "race-home"
+    (home / ".rom24").mkdir(parents=True)
+    monkeypatch.setenv("HOME", str(home))
+    real_exists = os.path.exists
+    inside = str(home)
+
+    def exists(path):
+        if str(path).startswith(inside) and os.path.isdir(path):
+            return False
+        return real_exists(path)
+
+    monkeypatch.setattr(os.path, "exists", exists)
+    monkeypatch.setattr(logging.config, "dictConfig", lambda config: None)
+    runpy.run_path(rom24.__file__, run_name="rom24_race_check")
+    assert (home / ".rom24").is_dir()
