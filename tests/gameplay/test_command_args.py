@@ -31,6 +31,23 @@ def test_title_does_not_get_double_leading_space(booted_world, discord):
     assert discord.drain() == []
 
 
+def test_an_empty_title_becomes_one_space_as_stock_set_title(booted_world, discord):
+    """Stock act_info.c set_title 2364-2387: title[0] of "" is the NUL,
+    which is not '.', ',', '!' or '?' (2374), so buf is " " + "" and the
+    title is " ". The port's setter read title[0] and raised IndexError.
+    No player command passes "" today (do_title and do_string refuse an
+    empty argument), so the setter is called directly (wave 4 parked
+    minor 1, Task 17)."""
+    from rom24 import game_utils
+
+    pc = make_pc(name="TitleEmpty")
+    game_utils.set_title(pc, "")
+    assert pc.title == " ", repr(pc.title)
+    pc.title = ""
+    assert pc.title == " ", repr(pc.title)
+    assert discord.drain() == []
+
+
 # --- Items 2/3/8: do_alias / substitute_alias -------------------------------
 
 

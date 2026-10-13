@@ -619,8 +619,10 @@ class Pc(living.Living):
     def title(self, title):
         if self.is_npc():
             return
+        # Stock act_info.c set_title 2374: title[0] of "" is the NUL, so
+        # "" becomes " " (title[:1] is "" here, which is not in the list).
         nospace = [".", ",", "!", "?"]
-        if title[0] in nospace:
+        if title[:1] in nospace:
             self._title = title
         else:
             self._title = " " + title
