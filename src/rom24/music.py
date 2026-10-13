@@ -149,7 +149,9 @@ def _global_song_update():
 
 
 def _jukebox_song_update():
-    for item in list(instance.items.values()):
+    # Stock music.c 103 walks object_list, which create_object fills at its
+    # head: the newest object first (instance.items reversed, as obj_update).
+    for item in reversed(list(instance.items.values())):
         if item.item_type != merc.ITEM_JUKEBOX or item.value[1] < 0:
             continue
 
