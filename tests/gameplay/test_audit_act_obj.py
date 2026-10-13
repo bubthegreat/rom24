@@ -575,7 +575,9 @@ def test_a_character_target_leaves_the_object_target_empty(
     port looked up both, so an object with the same name was passed too,
     and an object-only spell (detect poison) worked on it instead of
     saying "You can't do that."."""
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)  # roll 1: success
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)
+    # roll 1: success (do_recite and do_zap roll number_percent(), act_obj.c 1931, 2106)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     room = _room(ROOM)
     pc = make_pc(name="Aotarget%s" % command, guild="mage", room_vnum=ROOM, level=30)
     pc.learned = {"scrolls": 100, "wands": 100}
@@ -610,7 +612,9 @@ def test_brandish_a_staff_holding_a_skill_invokes_it(discord, booted_world, monk
     0 ("reserved") is a bad sn. A skill's spell_fun is spell_null, so the
     staff works and obj_cast_spell says "That's not a spell!". The port
     refused any entry without a spell function, silently."""
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)  # roll 1: success
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)
+    # roll 1: success (do_brandish rolls number_percent(), act_obj.c 1985)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     pc = make_pc(name="Aobrandskill", guild="mage", room_vnum=ROOM, level=30)
     pc.learned = {"staves": 100}
     staff = _item(VEST, pc, "aostaff staff", item_type=merc.ITEM_STAFF,
@@ -650,7 +654,9 @@ def test_zap_with_no_argument_while_fighting_lags(discord, booted_world, monkeyp
     """act_obj.c 2089: WAIT_STATE(ch, 2 * PULSE_VIOLENCE) after the target
     is found, also when the target is the opponent (no argument). The port
     lagged only when an argument was given."""
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: b)  # roll 100: smoke
+    # roll 100: smoke (do_zap rolls number_percent(), act_obj.c 2106; with no
+    # wands skill the bar is 20, so a lower real roll would cast the spell)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 100)
     room = _room(ROOM)
     pc = make_pc(name="Aozapfight", guild="mage", room_vnum=ROOM, level=30)
     mob = spawn_mob(CITYGUARD, room, level=5)

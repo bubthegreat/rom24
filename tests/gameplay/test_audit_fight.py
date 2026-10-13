@@ -130,6 +130,9 @@ def test_check_assist_npc_target_walks_char_list_from_room_head(monkeypatch, dis
 
     # The first draw is number_bits(1) (fight.c 156): 1 means "assist".
     monkeypatch.setattr(game_utils, "number_bits", lambda width: 1)
+    # can_see's sneak roll (handler.c 2478) for any sneaking character in
+    # the walk: 1 is below any chance, so a sneaker stays unseen.
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     monkeypatch.setattr(game_utils, "number_range", fake_range)
     victim.captured.clear()
     try:
@@ -163,7 +166,9 @@ def test_mob_hit_area_attack_walks_char_list_from_room_head(monkeypatch, discord
     a_new.fighting = ch
     hit = []
     monkeypatch.setattr(fight, "one_hit", lambda c, v, dt: hit.append(v.instance_id))
-    monkeypatch.setattr(game_utils, "number_range", lambda low, high: high)  # no extra attacks
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: high)
+    # no extra attacks: mob_hit's second and third attack rolls (fight.c 284, 296)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 100)
     try:
         fight.mob_hit(ch, victim, merc.TYPE_UNDEFINED)
         assert a_old.instance_id in hit
@@ -191,9 +196,11 @@ def test_mob_hit_unarmed_warrior_does_not_try_disarm(monkeypatch, discord, boote
             return 0  # no mage/cleric cast
         if (low, high) == (0, 8):
             return 2  # the disarm case
-        return high  # number_percent: no second/third attack
+        return high
 
     monkeypatch.setattr(game_utils, "number_range", fake_range)
+    # no second or third attack (fight.c 284, 296)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 100)
     monkeypatch.setattr(fight, "one_hit", lambda c, v, dt: None)
     tried = []
     monkeypatch.setattr(ch, "do_disarm", lambda arg: tried.append(arg), raising=False)
@@ -264,7 +271,8 @@ def test_one_hit_skill_dt_unarmed_uses_own_dam_type(monkeypatch, discord, booted
     monkeypatch.setattr(
         fight, "damage", lambda c, v, dam, dt, dtype, show: dealt.append(dtype) or False
     )
-    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)  # diceroll 0: a miss
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    pin_bits(monkeypatch, lambda width: 0)  # the d20 (fight.c 499) is 0: a miss
     try:
         fight.one_hit(ch, victim, "backstab")
         assert dealt == [merc.DAM_SLASH]
@@ -287,7 +295,12 @@ def test_check_killer_sets_plr_killer_once(monkeypatch, discord, booted_world):
     attacker.clan = "rom"
     victim.clan = "rom"
     victim.hit = victim.max_hit = 1000
-    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)  # every swing misses
+    # Every swing misses: the d20 (fight.c 499) is 0. Every other roll takes
+    # its low end, the percent rolls (second and third attack, dodge) too.
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
+    real_bits = game_utils.number_bits
+    monkeypatch.setattr(game_utils, "number_bits", lambda width: 0 if width == 5 else real_bits(width))
     banner = "*** You are now a KILLER!! ***"
     try:
         out = run(attacker, "kill Auditkillee")
@@ -374,6 +387,7 @@ def test_do_disarm_armed_npc_without_off_disarm(monkeypatch, discord, booted_wor
     victim.equip(v_sword, to_loc="main_hand")
     _fight(ch, victim)
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)  # the disarm roll (fight.c 3032)
     victim.captured.clear()
     try:
         ch.do_disarm("")

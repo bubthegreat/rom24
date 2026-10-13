@@ -217,16 +217,16 @@ def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(
     fight.set_fighting(victim, ch)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
 
-    calls = {"n": 0}
-    real_range = game_utils.number_range
+    widths = []
+    real_bits = game_utils.number_bits
 
-    def fake_range(a, b):
-        calls["n"] += 1
-        if calls["n"] == 1:
-            return 19  # diceroll 19 always hits, regardless of thac0/AC
-        return real_range(a, b)
+    def fake_bits(width):
+        widths.append(width)
+        if len(widths) == 1:
+            return 19  # diceroll 19 always hits (one_hit's number_bits(5), fight.c 499)
+        return real_bits(width)
 
-    pin_range(monkeypatch, fake_range)
+    pin_bits(monkeypatch, fake_bits)
 
     try:
         fight.one_hit(ch, victim, merc.TYPE_UNDEFINED)

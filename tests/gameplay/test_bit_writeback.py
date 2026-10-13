@@ -78,6 +78,7 @@ def test_pick_a_locked_object(monkeypatch, discord, booted_world, kind):
     thing, word, locked = _locked_thing(kind, pc)
     thing.value[1] |= locked
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)  # do_pick's roll (act_move.c 768)
     try:
         out = run(pc, "pick %s" % word)
         assert "You pick the lock on" in out, out
@@ -100,6 +101,7 @@ def test_pick_checks_every_guard_before_picking(monkeypatch, discord, booted_wor
     thing, word, locked = _locked_thing("bag", pc)
     thing.value[1] |= locked
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)  # do_pick's roll (act_move.c 768)
     try:
         out = run(pc, "pick %s" % word)
         assert "is standing too close to the lock." in out, out
@@ -133,6 +135,7 @@ def test_pick_a_locked_door_unlocks_both_sides(monkeypatch, discord, booted_worl
     pc = make_pc(name="Doorpicker", guild="thief", room_vnum=DOOR_ROOM, level=10)
     pc.learned["pick lock"] = 100
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)  # do_pick's roll (act_move.c 768)
     try:
         out = run(pc, "pick west")
         assert out.count("*Click*") == 1, out

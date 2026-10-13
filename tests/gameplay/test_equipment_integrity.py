@@ -237,7 +237,8 @@ def test_aggr_update_survives_a_pet_owner_killed_mid_loop(
     _give_pet(pc, pet)
     assert list(pc.in_room.people) == [pc.instance_id, brute.instance_id, pet.instance_id]
     monkeypatch.setattr(pc.in_area, "empty", False)
-    pin_range(monkeypatch, lambda a, b: b)  # always attack
+    pin_range(monkeypatch, lambda a, b: b)
+    pin_bits(monkeypatch, lambda width: (1 << width) - 1)  # always attack: number_bits(1) != 0 (update.c 1037)
     monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: fight.raw_kill(victim))
     monkeypatch.setattr(
         instance, "characters", {c.instance_id: c for c in (pc, brute, pet)}

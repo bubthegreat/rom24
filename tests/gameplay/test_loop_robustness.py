@@ -31,7 +31,7 @@ that an earlier step in the very same loop already extracted.
    port's Task 20 model is ``victim.inventory``/``victim.items``, and the
    port's objects expose ``.inventory``, not ``.contents``.
 """
-from helpers import make_pc, pin_range, run, spawn_item, spawn_mob, _room
+from helpers import make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob, _room
 from rom24 import const, fight, handler_ch, handler_magic, instance, merc
 
 ROOM = 3001
@@ -106,6 +106,7 @@ def test_check_assist_survives_an_assister_killing_a_pet_owner_mid_loop(
     victim.fighting = attacker
 
     pin_range(monkeypatch, lambda a, b: b)
+    pin_bits(monkeypatch, lambda width: (1 << width) - 1)  # assist: number_bits(1) != 0 (fight.c 156)
     monkeypatch.setattr(
         fight,
         "multi_hit",

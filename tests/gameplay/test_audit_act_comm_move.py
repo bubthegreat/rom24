@@ -533,6 +533,7 @@ def test_a_keyless_door_cannot_be_locked_unlocked_or_picked(
     The Exit now keeps -1. An exit built with no key at all still has None
     (world_classes.Exit's default), which the three commands read as -1."""
     monkeypatch.setattr(game_utils, "number_range", lambda lo, hi: lo)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)  # do_pick's roll (act_move.c 768)
     pc = make_pc(name="Keyless" + command, room_vnum=HQ, level=30)
     pc.learned["pick lock"] = 100
     try:
@@ -598,6 +599,7 @@ def test_pick_a_pickproof_object_fails(monkeypatch, discord, booted_world, kind)
     """act_move.c do_pick: a PICKPROOF portal (798-802) or container
     (824-825) gives "You failed." and stays locked (test gap)."""
     monkeypatch.setattr(game_utils, "number_range", lambda lo, hi: lo)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)  # do_pick's roll (act_move.c 768)
     room = _room(ROOM)
     pc = make_pc(name="Pickproof" + kind[:4], room_vnum=ROOM, level=30)
     pc.learned["pick lock"] = 100
@@ -617,6 +619,7 @@ def test_pick_a_pickproof_door(monkeypatch, discord, booted_world, immortal):
     """act_move.c do_pick (848-849): a PICKPROOF door fails for a mortal and
     opens its lock for an immortal (test gap)."""
     monkeypatch.setattr(game_utils, "number_range", lambda lo, hi: lo)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)  # do_pick's roll (act_move.c 768)
     pc = make_pc(name="Pickdoor%d" % immortal, room_vnum=HQ, level=55 if immortal else 30)
     pc.learned["pick lock"] = 100
     try:

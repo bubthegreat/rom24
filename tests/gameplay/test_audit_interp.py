@@ -420,7 +420,10 @@ def test_check_improve_skips_a_skill_at_zero(booted_world, discord, monkeypatch)
     """skills.c check_improve 917: learned[sn] == 0 is "not known"."""
     pc = make_pc(name="Zeroimprove", guild="warrior", room_vnum=ROOM, level=10)
     pc.learned = {"bash": 0}
+    # Were the guard gone, both rolls would let it improve: number_range(1,
+    # 1000) (skills.c 929) and number_percent() (skills.c 937).
     monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     try:
         pc.check_improve("bash", True, 1)
         assert pc.learned["bash"] == 0

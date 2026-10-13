@@ -1070,6 +1070,8 @@ def test_multi_hit_wait_drop_lets_a_mob_bash_again(discord, booted_world, monkey
 
     monkeypatch.setattr(fight, "one_hit", lambda ch, v, dt: None)
     monkeypatch.setattr(game_utils, "number_range", lambda a, b: 0)
+    # mob_hit's second and third attack rolls (fight.c 284, 296): the lowest roll
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     bashed = []
     monkeypatch.setattr(mob, "do_bash", lambda arg: bashed.append(arg))
 
