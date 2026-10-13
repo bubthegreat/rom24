@@ -175,6 +175,11 @@ class TelnetClient(object):
         self.recv_buffer = ""
         self.bytes_sent = 0
         self.bytes_received = 0
+        # Set when a read raised ConnectionLost (end of file, a read error,
+        # the input flood kick): the socket was readable, so stock resets
+        # the character's idle timer before the read fails (comm.c 736-746).
+        # A failed write leaves it unset.
+        self.input_lost = False
         self.cmd_ready = False
         self.command_list = []
         self.line_ended = False  # was the last input character a line end?

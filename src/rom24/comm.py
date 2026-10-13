@@ -67,11 +67,6 @@ def process_input():
             # deactivated the client; close it now, so the room hears "$n
             # has lost $s link." in this pass's output, as in stock. The
             # next poll's on_disconnect then finds nothing left to close.
-            # A socket at end of file is readable, so stock resets the
-            # idle timer first (comm.c 736-738), then the read fails: the
-            # link-dead body starts its idle count from 0.
-            if d.character is not None and hasattr(d.character, "timer"):
-                d.character.timer = 0
             with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
                 close_lost_socket(d)
             continue
@@ -755,6 +750,14 @@ def close_lost_socket(d):
     try:
         if d in merc.descriptor_list:
             ch = d.character
+            # A failed read (miniboa marks input_lost) means the socket was
+            # readable: stock resets the idle timer first (comm.c 736-738),
+            # then the read fails (739-746), so the link-dead body starts
+            # its idle count from 0. A failed write (795-800) resets
+            # nothing. In real time the next poll's on_disconnect gets here
+            # before any input pass; in lockstep the input pass does.
+            if getattr(d, "input_lost", False) and ch is not None and hasattr(ch, "timer"):
+                ch.timer = 0
             # Stock save_char_obj returns at once for an NPC (save.c
             # 111-112), so a switched immortal's drop saves nothing.
             if ch is not None and not ch.is_npc() and d.is_connected(nanny.con_playing):

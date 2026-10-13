@@ -405,6 +405,7 @@ class TelnetServer(object):
                 try:
                     self.clients[sock_fileno].socket_recv()
                 except ConnectionLost:
+                    self.clients[sock_fileno].input_lost = True
                     self.clients[sock_fileno].deactivate()
 
         ## Process sockets with data to send
