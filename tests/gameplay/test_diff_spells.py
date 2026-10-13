@@ -52,12 +52,13 @@ def _pin_percent(monkeypatch, value):
 # --- spells_10: locate object, an object an unseen character carries -----------
 #
 # Stock obj->in_room is set only by obj_to_room (handler.c 1773-1781);
-# obj_to_char (1463) and obj_to_obj (1793) set it to NULL. So when
-# spell_locate_object (magic.c 3612-3626) cannot see the carrier, the
-# "else" line reads in_obj->in_room == NULL and prints "one is in
-# somewhere". The port's item.in_room walks up through the carrier to
-# its room, so it named the carrier's room (spells_10 step 642: "One is
-# in Along a Windy Trail on the Rim of the Valley").
+# obj_to_char (starts at 1461, the NULL at 1466) and obj_to_obj (starts
+# at 1788, the NULL at 1793) set it to NULL. So when spell_locate_object
+# (magic.c 3612-3626) cannot see the carrier, the "else" line reads
+# in_obj->in_room == NULL and prints "one is in somewhere". The port's
+# item.in_room walks up through the carrier to its room, so it named the
+# carrier's room (spells_10 step 642: "One is in Along a Windy Trail on
+# the Rim of the Valley").
 
 
 @pytest.mark.parametrize("bagged", [False, True])
@@ -106,8 +107,7 @@ def test_locate_object_in_a_container_on_the_floor_names_the_room(monkeypatch, d
 # line ran, so `stat char` showed "Timer: 0" where stock showed
 # "Timer: 1" (spells_10 steps 513 and 642, skills steps 110, 242, ...).
 
-from test_game_pulse import connect, quiet_pulses  # noqa: E402,F401
-from rom24 import comm  # noqa: E402
+from rom24 import comm  # noqa: E402  (connect and quiet_pulses: tests/gameplay/conftest.py)
 
 
 def test_a_line_waiting_out_a_lag_does_not_reset_the_idle_timer(booted_world, discord, connect, quiet_pulses):
