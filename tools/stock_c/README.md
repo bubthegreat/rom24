@@ -82,6 +82,24 @@ there is no third patch. If a later session finds a real 64-bit crash in
 normal play, fix only that crash in `0003-64bit.patch`, cite the stock
 line, and list it here as a stock-build fix, not a behavior change.
 
+### Build-dependent behavior (not patched)
+
+These stock paths read memory outside an array. What they do depends on
+how this build lays out its data, so a sweep hunk on them is
+`STOCK-BUILD`. No patch changes them: the harness compares stock as it is.
+
+- **Sector -1 moves** (wave 4 Task 15, `doors_moves`). Two stock rooms
+  have sector -1: immort.are 1221 and sewer.are 7426. `move_char`
+  (act_move.c 168-169) adds `movement_loss[UMIN(SECT_MAX-1, sector)]`
+  for both rooms. UMIN does not stop a negative index, so stock reads
+  `movement_loss[-1]`. In this build that is the two bytes just before
+  the array in `.rodata` (`objdump -s -j .rodata` at `movement_loss - 2`):
+  the top half of a switch jump-table entry, `0xfffa`, so -6. A move
+  between a city or field room (loss 2) and a sector -1 room then costs
+  (2 - 6) / 2 = -2: the player gains 2 move points. The port's Python
+  index -1 reads the last element (desert, 6), so the move costs 4. The
+  hunks went to the owner for a ruling on what sector -1 should cost.
+
 ## Run
 
 ```python

@@ -17,7 +17,8 @@ Sections (act_move.c unless named):
 - movement costs (move_char 63-237): one move for every pair of sector
   types the stock world links (from the area files: no door, no dark,
   private or level-locked room), each from full points, with `report`
-  (act_comm.c do_report) for the move points left; water without and
+  (act_comm.c do_report) for the move points left; the rooms of sector -1
+  (stock reads movement_loss[-1], outside the array); water without and
   with a boat, the air without and with flying, too exhausted, resting,
   sleeping, a guild room of another class, no exit;
 - recall (1402-1469): from the city, from a no-recall room, `/`, and a
@@ -116,6 +117,16 @@ SECTOR_MOVES = [
     (5025, "north"),  # 10 -> 2
     (5029, "east"),  # 10 -> 5
     (5024, "north"),  # 10 -> 10
+]
+# The stock world has two rooms of sector -1 (immort.are 1221, sewer.are
+# 7426). Stock move_char indexes movement_loss[UMIN(SECT_MAX - 1, -1)]
+# (act_move.c 168-169): UMIN does not stop a negative index, so it reads
+# the array's element -1, outside the array. Moves into and out of them.
+SECTOR_MINUS_ONE = [
+    (1220, "up"),  # 1 -> -1
+    (1221, "down"),  # -1 -> 1
+    (7427, "north"),  # 2 -> -1
+    (7426, "south"),  # -1 -> 2
 ]
 WATER = (3049, "south")  # city -> water_noswim (3203, the river)
 AIR = (3005, "up")  # city -> air (3057)
@@ -260,6 +271,11 @@ def section_moves(s):
             s.seed(SEED + 100 + n)
             for who in (DOORMAN, WATCHER):
                 s.wait_out(who)  # keepalive (comm.c 736-739)
+        move_check(s, room, direction)
+    s.rngcheck()
+
+    s.seed(SEED + 12)
+    for room, direction in SECTOR_MINUS_ONE:
         move_check(s, room, direction)
     s.rngcheck()
 
