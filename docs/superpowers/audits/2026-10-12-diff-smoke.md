@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git c7d18ef |
+| Port | git 090b9c5 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
-| Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped |
+| Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 1: 12 hunks not allowed (1 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8 |
-| Steps | 18, 107 passes |
+| Steps | 21, 158 passes |
 
 ## Summary
 
@@ -35,7 +35,10 @@
 | 15 | Harnessimp: score | 1 (prompt) / 1 (prompt) |  | same |
 | 16 | Harnessimp: inventory | 1 (prompt) / 1 (prompt) |  | same |
 | 17 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 22 / 22 | same |
-| 18 | final drain | 60 / 60 |  | same |
+| 18 | Harnessmort: save | 1 (prompt) / 1 (prompt) |  | same |
+| 19 | Harnessmort: wait_out | 49 (prompt) / 49 (prompt) |  | same |
+| 20 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 94 / 94 | same |
+| 21 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -43,7 +46,7 @@
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessimp: stock WILL ECHO, WONT ECHO; port DO TTYPE, DO NAWS, WILL ECHO, WILL ECHO, WONT ECHO.
+Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WILL ECHO after 'Give me a password for Harnessimp: Please retype password: ', WONT ECHO after 'Give me a password for Harnessimp: Please retype password: '.
 
 #### Harnessimp
 
@@ -177,7 +180,7 @@ Prompt set to <<%h>>
 
 Passes: stock 1 (closed), port 2 (closed) (ran 2).
 
-Timing hunk 3.1: stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
+Timing hunk 3.1 (Harnessimp): stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
 
 #### Harnessimp
 
@@ -197,7 +200,7 @@ Alas, all good things must come to an end.
 
 Passes: stock 6, port 6 (ran 6).
 
-Telnet differs for Harnessimp: stock WILL ECHO, WONT ECHO; port DO TTYPE, DO NAWS, WILL ECHO, WONT ECHO.
+Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after 'By what name do you wish to be known? Password: '.
 
 #### Harnessimp
 
@@ -339,7 +342,7 @@ RNG calls: N
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessmort: stock WILL ECHO, WONT ECHO; port DO TTYPE, DO NAWS, WILL ECHO, WILL ECHO, WONT ECHO.
+Telnet differs for Harnessmort: stock WILL ECHO after 'Give me a password for Harnessmort: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessmort: ', WILL ECHO after 'Give me a password for Harnessmort: Please retype password: ', WONT ECHO after 'Give me a password for Harnessmort: Please retype password: '.
 
 #### Harnessimp
 
@@ -676,7 +679,61 @@ RNG calls: N
 
 </details>
 
-### Step 18: `final drain`
+### Step 18: `Harnessmort: save`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessmort
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Saving. Remember that ROM has automatic saving now.
+
+<<20>>
+```
+
+</details>
+
+### Step 19: `Harnessmort: wait_out`
+
+Passes: stock 49 (prompt), port 49 (prompt) (ran 49).
+
+#### Harnessmort
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 20: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 94, port 94.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 21: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
@@ -704,9 +761,15 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 ### Triage notes
 
-- **No DRIFT START.** Every `rngcheck` agrees: 0 / 0 right after the seed, then 22 / 22 after the mortal's creation, and 22 / 22 again at the end.
+- **No DRIFT START.** Every `rngcheck` agrees: 0 / 0 right after the seed, 22 / 22 after the mortal's creation and again after the commands, and 94 / 94 after the save and its wait.
+- **The wait after `save` matches.** `wait_out` (step 19) took 49 passes on both servers: stock's `WAIT_STATE(ch, 4 * PULSE_VIOLENCE)` (act_comm.c 1456) is 48 passes, and the empty line runs in the pass after it ends.
 - **No lagged step.** Every command's prompt came in pass 1 on both servers. The final drain ran 60 quiet passes and caught no late output.
-- **Telnet differs (steps 1, 4 and 8, a note only).** Stock sends only IAC WILL ECHO and IAC WONT ECHO around the passwords. The port also sends IAC DO TTYPE and IAC DO NAWS at connect, and IAC WILL ECHO a second time at the retype prompt. The client answers none of them, so the port keeps its defaults (ANSI, 80 columns, 24 rows). No GA is sent by either server: COMM_TELNET_GA is off for new characters (item 26).
+- **Telnet differs (steps 1, 4 and 8, a note only).**
+  - Stock sends IAC WILL ECHO after the password prompt, and IAC WONT ECHO at the start of the next line, after its \n\r.
+  - The port also sends IAC DO TTYPE and IAC DO NAWS after the greeting, and a second IAC WILL ECHO at the retype prompt.
+  - The port sends its IAC WONT ECHO on the password line: the place follows hunks 1.1 and 8.1, the missing \n\r.
+  - The client answers none of them, so the port keeps its defaults (ANSI, 80 columns, 24 rows).
+  - Neither server sends GA: COMM_TELNET_GA is off for new characters (item 26).
 - **Fixed in the harness, not the port.** The port's first-player promotion (nanny.py 663-676) makes the first character in an empty player dir an implementor. Stock has no such promotion, and a live player dir is never empty, so the runner keeps a marker file in the port's temp player dir. No Global Constraints ruling names this port extra.
 - **Greeting.** Both servers' greetings are stripped up to "By what name", as the brief says.
 - The run is reproducible: a second run with the same seed gave a byte-identical report.
