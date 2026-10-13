@@ -6,10 +6,10 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 048a42e |
+| Port | git 4c57175 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 10 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 13, 17, 20, 21, 26, 27, 34, 41, 42, 48, 51, 55, 61, 69 |
 | Steps | 74, 246 passes |
@@ -18,14 +18,14 @@
 
 | Step | Command | Passes stock / port | RNG stock / port | Result |
 |---|---|---|---|---|
-| 1 | login Harnessimp | 13 / 13 |  | 1 hunk, telnet |
+| 1 | login Harnessimp | 13 / 13 |  | telnet |
 | 2 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 3 | Harnessimp: quit | 1 (closed) / 1 (closed) |  | same |
-| 4 | login Harnessimp | 6 / 6 |  | 2 hunks, telnet |
+| 4 | login Harnessimp | 6 / 6 |  | telnet |
 | 5 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 6 | Harnessimp: goto 3700 | 1 (prompt) / 1 (prompt) |  | same |
 | 7 | Harnessimp: rngseed 1300 | 1 (prompt) / 1 (prompt) |  | same |
-| 8 | login Loginmort | 22 / 22 |  | 1 hunk, telnet |
+| 8 | login Loginmort | 22 / 22 |  | telnet |
 | 9 | Loginmort: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 10 | Loginmort: quit | 1 (closed) / 1 (closed) |  | same |
 | 11 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 18 / 18 | same |
@@ -38,7 +38,7 @@
 | 18 | Harnessimp: wizlock | 1 (prompt) / 1 (prompt) |  | same |
 | 19 | Harnessimp: newlock | 1 (prompt) / 1 (prompt) |  | same |
 | 20 | login Brandnew | 3 / 3 |  | telnet |
-| 21 | login Loginmort | 5 / 5 |  | 1 hunk, telnet |
+| 21 | login Loginmort | 5 / 5 |  | telnet |
 | 22 | Loginmort: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 23 | Harnessimp: newlock | 1 (prompt) / 1 (prompt) |  | same |
 | 24 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 16 / 16 | same |
@@ -59,7 +59,7 @@
 | 39 | Loginmort: password harnesspw otherpw7 | 1 (prompt) / 1 (prompt) |  | same |
 | 40 | Loginmort: quit | 1 (closed) / 1 (closed) |  | same |
 | 41 | login Loginmort | 4 / 4 |  | telnet |
-| 42 | login Loginmort | 5 / 5 |  | 1 hunk, telnet |
+| 42 | login Loginmort | 5 / 5 |  | telnet |
 | 43 | Loginmort: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 44 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
 | 45 | Harnessimp: rngseed 1306 | 1 (prompt) / 1 (prompt) |  | same |
@@ -68,17 +68,17 @@
 | 48 | login Loginmort | 3 / 3 |  | telnet |
 | 49 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
 | 50 | Harnessimp: rngseed 1308 | 1 (prompt) / 1 (prompt) |  | same |
-| 51 | login McDuck | 13 / 13 |  | 1 hunk, telnet |
+| 51 | login McDuck | 13 / 13 |  | telnet |
 | 52 | McDuck: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 53 | McDuck: who | 1 (prompt) / 1 (prompt) |  | same |
 | 54 | McDuck: quit | 1 (closed) / 1 (closed) |  | same |
-| 55 | login McDuck | 5 / 5 |  | 1 hunk, telnet |
+| 55 | login McDuck | 5 / 5 |  | telnet |
 | 56 | McDuck: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 57 | McDuck: score | 1 (prompt) / 1 (prompt) |  | same |
 | 58 | McDuck: quit | 1 (closed) / 1 (closed) |  | same |
 | 59 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 35 / 35 | same |
 | 60 | Harnessimp: rngseed 1307 | 1 (prompt) / 1 (prompt) |  | same |
-| 61 | login Deleteme | 13 / 13 |  | 1 hunk, telnet |
+| 61 | login Deleteme | 13 / 13 |  | telnet |
 | 62 | Deleteme: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 63 | Deleteme: delete now | 1 (prompt) / 1 (prompt) |  | same |
 | 64 | Deleteme: delete | 1 (prompt) / 1 (prompt) |  | same |
@@ -86,7 +86,7 @@
 | 66 | Deleteme: delete | 1 (prompt) / 1 (prompt) |  | same |
 | 67 | Deleteme: delete | 1 (closed) / 1 (closed) |  | same |
 | 68 | step 2 | 2 / 2 |  | same |
-| 69 | login Deleteme | 13 / 13 |  | 1 hunk, telnet |
+| 69 | login Deleteme | 13 / 13 |  | telnet |
 | 70 | Deleteme: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 71 | Deleteme: score | 1 (prompt) / 1 (prompt) |  | same |
 | 72 | Deleteme: quit | 1 (closed) / 1 (closed) |  | same |
@@ -103,8 +103,12 @@ Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Har
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
+Same on both (44 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
 Give me a password for Harnessimp:
 Please retype password:
 The following races are available:
@@ -147,56 +151,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp:
-Please retype password:
-The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 1.1 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 2: `Harnessimp: prompt <<%h>>`
 
@@ -242,8 +200,12 @@ Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish t
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (31 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 Welcome Immortal!
 
 You are responsible for following the laws of immortal behavior. These can
@@ -273,46 +235,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-Welcome Immortal!
-
-You are responsible for following the laws of immortal behavior. These can
-be found by typing 'help laws' or 'help commandments'.
-
-* Excessive loading is not allowed, and is grounds for deletion.
-
-* Asking for promotion is grounds for instant deletion.
-
-* Type 'help jobs' to get some idea of what you should be doing.
-
- it Return to continue]
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 4.1 (changed) NOT ALLOWED @@
-- [Hit Return to continue]
-+ it Return to continue]
-@@ hunk 4.2 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<<20>>
 ```
+
+</details>
 
 ### Step 5: `Harnessimp: prompt <<%h>>`
 
@@ -396,8 +322,12 @@ Loginmort has entered the game.
 
 #### Loginmort
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Illegal name, try another.
+Same on both (54 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Illegal name, try another.
 Name: Illegal name, try another.
 Name: Illegal name, try another.
 Name: Illegal name, try another.
@@ -450,66 +380,10 @@ A sign warns 'You may not pass these doors once you have passed level 5.'
 Harnessimp the Swordpupil is here.
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Illegal name, try another.
-Name: Illegal name, try another.
-Name: Illegal name, try another.
-Name: Illegal name, try another.
-Name: Illegal name, try another.
-Name: Illegal name, try another.
-Name: Illegal name, try another.
-Name: Illegal name, try another.
-Name: Illegal name, try another.
-Name: Did I get that right, Loginmort (Y/N)? New character.
-Give me a password for Loginmort:
-Please retype password:
-The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-Harnessimp the Swordpupil is here.
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 8.1 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 9: `Loginmort: prompt <<%h>>`
 
@@ -774,8 +648,12 @@ Loginmort has entered the game.
 
 #### Loginmort
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (19 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 * You are responsible for knowing the rules (type 'rules').  Ignorance of
   the rules is no excuse.
 * Important commands: help, commands, news, notes
@@ -793,31 +671,10 @@ A sign warns 'You may not pass these doors once you have passed level 5.'
 Harnessimp the Swordpupil is here.
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-Harnessimp the Swordpupil is here.
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 21.1 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<<20>>
 ```
+
+</details>
 
 ### Step 22: `Loginmort: prompt <<%h>>`
 
@@ -1295,8 +1152,12 @@ Loginmort has entered the game.
 
 #### Loginmort
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (19 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 * You are responsible for knowing the rules (type 'rules').  Ignorance of
   the rules is no excuse.
 * Important commands: help, commands, news, notes
@@ -1314,31 +1175,10 @@ A sign warns 'You may not pass these doors once you have passed level 5.'
 Harnessimp the Swordpupil is here.
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-Harnessimp the Swordpupil is here.
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 42.1 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<<20>>
 ```
+
+</details>
 
 ### Step 43: `Loginmort: prompt <<%h>>`
 
@@ -1516,8 +1356,12 @@ McDuck has entered the game.
 
 #### McDuck
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, McDuck (Y/N)? New character.
+Same on both (45 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, McDuck (Y/N)? New character.
 Give me a password for McDuck:
 Please retype password:
 The following races are available:
@@ -1561,57 +1405,10 @@ A sign warns 'You may not pass these doors once you have passed level 5.'
 Harnessimp the Swordpupil is here.
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, McDuck (Y/N)? New character.
-Give me a password for McDuck:
-Please retype password:
-The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-Harnessimp the Swordpupil is here.
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 51.1 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 52: `McDuck: prompt <<%h>>`
 
@@ -1708,8 +1505,12 @@ McDuck has entered the game.
 
 #### McDuck
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (19 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 * You are responsible for knowing the rules (type 'rules').  Ignorance of
   the rules is no excuse.
 * Important commands: help, commands, news, notes
@@ -1727,31 +1528,10 @@ A sign warns 'You may not pass these doors once you have passed level 5.'
 Harnessimp the Swordpupil is here.
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-Harnessimp the Swordpupil is here.
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 55.1 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<<20>>
 ```
+
+</details>
 
 ### Step 56: `McDuck: prompt <<%h>>`
 
@@ -1896,8 +1676,12 @@ Deleteme has entered the game.
 
 #### Deleteme
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, Deleteme (Y/N)? New character.
+Same on both (45 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, Deleteme (Y/N)? New character.
 Give me a password for Deleteme:
 Please retype password:
 The following races are available:
@@ -1941,57 +1725,10 @@ A sign warns 'You may not pass these doors once you have passed level 5.'
 Harnessimp the Swordpupil is here.
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Deleteme (Y/N)? New character.
-Give me a password for Deleteme:
-Please retype password:
-The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-Harnessimp the Swordpupil is here.
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 61.1 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 62: `Deleteme: prompt <<%h>>`
 
@@ -2149,8 +1886,12 @@ Deleteme has entered the game.
 
 #### Deleteme
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, Deleteme (Y/N)? New character.
+Same on both (45 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, Deleteme (Y/N)? New character.
 Give me a password for Deleteme:
 Please retype password:
 The following races are available:
@@ -2194,57 +1935,10 @@ A sign warns 'You may not pass these doors once you have passed level 5.'
 Harnessimp the Swordpupil is here.
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Deleteme (Y/N)? New character.
-Give me a password for Deleteme:
-Please retype password:
-The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-Harnessimp the Swordpupil is here.
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 69.1 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 70: `Deleteme: prompt <<%h>>`
 
@@ -2361,20 +2055,13 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 1.1 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H": the port's color table reads "[H" in help text as a pyom code and sends ESC[H (cursor home, miniboa/colors.py). Help text should not go through color conversion; the help sweep (Task 12) owns it, as smoke triage assigned. Every login reads the motd. |
-| 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the imotd at Harnessimp's login. |
-| 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at Harnessimp's login. |
-| 8.1 | login Loginmort | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at Loginmort's login. |
-| 21.1 | login Loginmort | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at Loginmort's login. |
-| 42.1 | login Loginmort | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at Loginmort's login. |
-| 51.1 | login McDuck | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at McDuck's login. |
-| 55.1 | login McDuck | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at McDuck's login. |
-| 61.1 | login Deleteme | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at Deleteme's login. |
-| 69.1 | login Deleteme | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at Deleteme's login. |
+| - | - | - | - | - | none | | |
 
 ### Triage notes
 
-- **Every unallowed hunk is Task 12's "[H" color-code bug** in the motd and imotd text.
+Final re-run (port and runner at git 4c57175, the finished wave-4 code).
+
+- **No hunk is left to triage.** The 10 hunks of the last run were Task 12's "[H" colour-code bug in the motd and imotd text. Task 12 (9074168) fixed it: colour codes are off by default, so every login keeps "[Hit Return to continue]".
 - **Found and fixed by this sweep (Task 11, test-first, tests/gameplay/test_diff_creation.py):**
   - "You are denied access.", "The game is wizlocked." and "The game is newlocked." are stock's texts now (comm.c 1585-1629). The port had "You have been denied access.", "Game is Wizlocked. Try again later." and "Game is newlocked".
   - A new name keeps its case past the first letter (comm.c 1573: `argument[0] = UPPER(argument[0])`). The port title-cased the whole name, so "mcDuck" became "Mcduck", and "LOginmort" was legal. An old name typed in another case gets the pfile's name, and check_playing, check_reconnect and CON_BREAK_CONNECT compare names with str_cmp.
@@ -2390,3 +2077,4 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
   - `delete` (with an argument, twice, undone, twice again) removes the pfile; the name is then new.
 - **No DRIFT START.** All 9 rngchecks agree.
 - **Telnet (a note only).** Only the port's IAC DO TTYPE and DO NAWS after the greeting differ (port extras kept: `term`). The echo commands now come at the same places on both servers.
+- 74 steps, 246 passes on each server.
