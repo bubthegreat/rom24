@@ -3,12 +3,12 @@ Task 11).
 
 One new character for every race and class pair a player can choose:
 stock const.c pc_race_table (human, elf, dwarf, giant; "null race" is
-not a choice) and class_table (mage, cleric, thief, warrior). The 16
-characters spread good, neutral and evil alignment and both sexes; half
-take the default skills (CON_DEFAULT_CHOICE "n") and half customize
-(CON_GEN_GROUPS), and between them they pick each of the eight weapons
-in stock's weapon_table (const.c: sword, mace, dagger, axe, staff, flail,
-whip, polearm). Some of them also give the nanny a wrong answer first:
+not a choice) and class_table (mage, cleric, thief, warrior), and two
+more default warriors. The 18 characters spread good, neutral and evil
+alignment and both sexes; 10 take the default skills (CON_DEFAULT_CHOICE
+"n") and 8 customize (CON_GEN_GROUPS). Each path picks each of the eight
+weapons in stock's weapon_table (const.c: sword, mace, dagger, axe,
+staff, flail, whip, polearm) at CON_PICK_WEAPON. Some of them also give the nanny a wrong answer first:
 "n" at the name check, a short password, a password that does not match,
 race help, a race, sex, class, alignment, customize answer and weapon
 that do not exist, and the customize menu's list, learned, premise,
@@ -23,11 +23,13 @@ toggles). Paged text is paged through with empty lines (stock
 show_string). Then the imp moves the character outdoors (Midgaard's Park
 Entrance, 3105), it saves (a 48-pass wait: Global Constraints, "Sweep
 scenarios wait out lag"), quits and logs in again, and the same commands
-run once more, now with the pfile's state.
+run once more, now with the pfile's state. Before the save it leaves one
+alias and one auto flag changed, and after the new login it lists both
+and uses the alias (save.c fwrite_char "Alias" and "Act").
 
 Each character starts with its own seed, so one drift does not hide the
 others, and each section ends with an rngcheck. The imp waits in
-Midgaard's temple (3001). The last character is snooped by the imp from
+Midgaard's temple (3001). Giantwarrior is snooped by the imp from
 its first command to its quit (stock comm.c close_socket and
 process_output's snoop), so the snoop text and "Your victim has left the
 game." are compared too.
@@ -55,11 +57,11 @@ CHARACTERS = [
     ("Dwarfcleric", "dwarf", "cleric", "f", "n", "flail", ["add weaponsmaster", "add benedictions", "done"], {}),
     ("Giantcleric", "giant", "cleric", "m", "e", "polearm", ["add cleric default", "add polearm", "done"], {}),
     ("Humthief", "human", "thief", "m", "n", "dagger", None, {}),
-    ("Elfthief", "elf", "thief", "f", "e", "whip", ["add thief default", "add whip", "done"], {}),
+    ("Elfthief", "elf", "thief", "f", "e", "dagger", ["add thief default", "add whip", "done"], {}),
     ("Dwarfthief", "dwarf", "thief", "m", "g", "sword", None, {}),
     ("Giantthief", "giant", "thief", "f", "n", "axe", ["add axe", "add thief default", "done"], {}),
-    ("Humwarrior", "human", "warrior", "f", "g", "sword", None, {}),
-    ("Elfwarrior", "elf", "warrior", "m", "n", "axe", ["add axe", "add warrior default", "done"], {}),
+    ("Humwarrior", "human", "warrior", "f", "g", "axe", None, {}),
+    ("Elfwarrior", "elf", "warrior", "m", "n", "mace", ["add axe", "add warrior default", "done"], {}),
     (
         "Dwarfwarrior",
         "dwarf",
@@ -116,7 +118,16 @@ CHARACTERS = [
     ),
 ]
 
+# Two more default warriors (weaponsmaster), so the default path picks
+# every weapon too.
+CHARACTERS += [
+    ("Humstaff", "human", "warrior", "f", "e", "staff", None, {}),
+    ("Dwarfwhip", "dwarf", "warrior", "m", "n", "whip", None, {}),
+]
+
 SNOOPED = "Giantwarrior"
+KEPT_ALIAS = ("ii", "inventory")  # kept across the save (save.c fwrite_char "Alias")
+KEPT_TOGGLE = "autoexit"  # off for a new character (comm.c CON_READ_MOTD); left on
 
 
 def creation_answers(race, guild, sex, align, weapon, custom, extra):
@@ -210,6 +221,8 @@ def character(s, index, spec):
     if name == SNOOPED:
         s.cmd(IMP, "snoop %s" % name)
     info_commands(s, name)
+    s.cmd(name, "alias %s %s" % KEPT_ALIAS)
+    s.cmd(name, KEPT_TOGGLE)
     s.rngcheck()
     s.cmd(IMP, "transfer %s %d" % (name, OUTDOORS))
     s.cmd(name, "save")
@@ -217,6 +230,9 @@ def character(s, index, spec):
     s.cmd(name, "quit")
     s.rngcheck()
     s.login(name)
+    s.cmd(name, "alias")
+    s.cmd(name, "autolist")
+    s.cmd(name, KEPT_ALIAS[0])
     s.rngcheck()
     info_commands(s, name)
     s.cmd(name, "quit")
