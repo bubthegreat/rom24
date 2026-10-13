@@ -217,7 +217,11 @@ def steps(s):
     s.cmd(IMP, "at viewer say At the viewer.")
     s.cmd(IMP, "at rabbit look")
     s.cmd(IMP, "at mace look")
-    s.cmd(IMP, "at pit look")  # an object in a room: the donation pit (3010) in 3054
+    # An object in a room: "pit" also names the pitchforks and a pitch
+    # black cloak (is_name takes a prefix), all carried, so the third
+    # match in object_list is the donation pit in 3054.
+    s.cmd(IMP, "at pit look")
+    s.cmd(IMP, "at 3.pit look")
     s.cmd(IMP, "at %d north" % TEMPLE)
     s.wait_out(IMP)
     s.cmd(IMP, "look")
