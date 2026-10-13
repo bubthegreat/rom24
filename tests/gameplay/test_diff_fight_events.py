@@ -31,12 +31,14 @@ def _gone(pc):
 
 
 class _Sock:
-    """A socket for one TelnetClient: recv gives end of file; send
-    succeeds, or fails like a reset connection."""
+    """A socket for one TelnetClient: recv gives end of file, fails like a
+    reset connection (read="error"), or gives more input (read="more");
+    send succeeds, or fails like a reset connection."""
 
-    def __init__(self, fileno, send_fails=False):
+    def __init__(self, fileno, send_fails=False, read="eof"):
         self._fileno = fileno
         self.send_fails = send_fails
+        self.read = read
         self.sent = []
         self.closed = False
 
@@ -44,6 +46,10 @@ class _Sock:
         return self._fileno
 
     def recv(self, n):
+        if self.read == "error":
+            raise ConnectionResetError(104, "Connection reset by peer")
+        if self.read == "more":
+            return b"x"
         return b""  # the client hung up
 
     def send(self, data):
@@ -64,9 +70,9 @@ def wired(monkeypatch, booted_world, quiet_pulses):
     monkeypatch.setattr(merc, "descriptor_list", [])
     made = []
 
-    def _make(name, send_fails=False):
+    def _make(name, send_fails=False, read="eof"):
         pc = make_pc(name=name, room_vnum=ROOM)
-        d = TelnetClient(_Sock(7, send_fails), ("127.0.0.1", 4007))
+        d = TelnetClient(_Sock(7, send_fails, read), ("127.0.0.1", 4007))
         comm.init_descriptor(d)
         d.send_buffer = ""  # drop the greeting
         d.character = pc
@@ -114,6 +120,35 @@ def test_a_hang_up_resets_the_idle_timer_in_real_time(wired, discord):
     assert pc.desc is None
     assert pc.timer == 0
     comm.game_pulse()
+    assert pc.timer == 0
+    assert discord.drain() == []
+
+
+@pytest.mark.parametrize("closer", ["lockstep", "real time"])
+@pytest.mark.parametrize("loss", ["read error", "flood kick"])
+def test_every_failed_read_resets_the_idle_timer(wired, discord, loss, closer):
+    """Stock game_loop_unix resets the timer for a readable socket (comm.c
+    736-738), then read_from_descriptor fails (739-746) on end of file, on
+    a read error (1086-1090) or on the input overflow kick (1040-1049).
+    The end of file is tested above; these are the other two (wave 4
+    parked minor 4). The flood kick: the input cap was full when the last
+    input pass ended, and more input came."""
+    read = "error" if loss == "read error" else "more"
+    pc, d, server = wired("Hangerrd", read=read)
+    pc.timer = 3
+    if loss == "flood kick":
+        d.recv_buffer = "x" * 1014  # a full inbuf (INPUT_CAP) ...
+        d.full_at_pass = True  # ... left full by the last input pass
+    server.poll()  # the read fails: ConnectionLost
+    assert not d.active
+    assert d.input_lost
+    if loss == "flood kick":
+        assert b"PUT A LID ON IT" in b"".join(d.sock.sent)
+    if closer == "lockstep":
+        comm.game_pulse()
+    else:
+        server.poll()  # on_disconnect: comm.close_lost_socket
+    assert pc.desc is None
     assert pc.timer == 0
     assert discord.drain() == []
 
