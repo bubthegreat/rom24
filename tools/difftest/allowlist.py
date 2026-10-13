@@ -43,6 +43,7 @@ import fnmatch
 import functools
 import pathlib
 import re
+import string
 from dataclasses import dataclass
 
 QUOTE_RE = re.compile(r'"([^"]+)"|“([^”]+)”')
@@ -81,7 +82,7 @@ def quotes(reason):
 HUNK_KINDS = ("changed", "port only", "stock only", "rng", "timing")
 
 
-CR_STAND_INS = ("x", " ", "\n")  # what a wildcard would match in place of a CR
+CR_STAND_INS = string.printable.replace("\r", "")  # what a wildcard could match in place of a CR
 
 
 def _line_match(regex, line):
@@ -89,11 +90,13 @@ def _line_match(regex, line):
 
     A lone CR moves a real terminal's cursor back, so the text after it
     overwrites the text before it. A line holding one matches only when
-    the regex matches each CR as a CR, at its place: put a letter, a
-    space or a LF there instead, and the regex must stop matching. So
-    ".*", "." and "\\s" cannot cover a CR, and naming "\\r" in another
-    branch ("Hello.*|\\r") does not count. This is a fail-closed check:
-    a regex it turns down only leaves the hunk not allowed."""
+    the regex matches each CR as a CR, at its place: put any other
+    printable character there instead (a letter, a digit, a space, a LF
+    ...), and the regex must stop matching. So ".*", "\\s", a negated
+    class ("[^x]") and a class that adds another character ("[ \\r]")
+    cannot cover a CR, and naming "\\r" in another branch ("Hello.*|\\r")
+    does not count. This is a fail-closed check: a regex it turns down
+    only leaves the hunk not allowed."""
     if re.fullmatch(regex, line) is None:
         return False
     for at, char in enumerate(line):

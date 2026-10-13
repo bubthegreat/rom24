@@ -193,6 +193,15 @@ def test_a_lone_cr_can_be_named_with_a_raw_cr_too():
     assert allowlist.find("smoke", two, [first_only]) is None, "each CR must be matched as a CR"
 
 
+def test_no_character_class_that_also_matches_a_printable_character_can_cover_a_lone_cr():
+    """Fail-closed: a negated class, or a class that adds a space or a LF
+    to the CR, could stand for other text in the CR's place."""
+    hunk = normalize.Hunk("changed", ["Hello\rWorld"], ["Hello"])
+    for regex in (r"Hello[^\nx ]*", r"Hello[ \r]World", r"Hello[\r\n]World"):
+        allow = allowlist.Allow("*", [regex], [r"Hello"], RULING)
+        assert allowlist.find("smoke", hunk, [allow]) is None, regex
+
+
 def test_an_allow_matches_by_scenario_glob_kind_and_each_line_in_full():
     allow = allowlist.Allow("smoke*", [r"Port says \w+"], [r"Stock says \w+"], RULING)
     hunk = _hunk("Port says hi", "Stock says hi")
@@ -923,6 +932,58 @@ def test_a_close_seen_only_by_the_end_of_step_read_counts_for_the_last_pass():
     s.step(2)
     assert run.steps[-1].closes == {"Mort": {"stock": 2, "port": 2}}
     assert report.analyze(run, allows=[]).hunks == []
+
+
+def test_an_allowed_end_pass_hunk_does_not_hide_the_own_players_output_and_close():
+    """Stock prompts at pass 1 and closes at 2; the port prompts and closes
+    at 3. An Allow for "ended at pass" covers that fact only."""
+    s, run = _session({1: "X\n\r<<20>> "}, {3: "X\r\n<<20>> "})
+    s.players["Mort"]["stock"].closed_at = 2
+    s.players["Mort"]["port"].closed_at = 3
+    s.cmd("Mort", "smile")
+    end = allowlist.Allow("*", [r"ended at pass 3"], [r"ended at pass 1"], RULING, kind="timing")
+    analysis = report.analyze(run, allows=[end])
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock, h.allow) for h in analysis.hunks] == [
+        ("timing", "Mort", ["ended at pass 3"], ["ended at pass 1"], end),
+        ("timing", "Mort", ["output at passes 3"], ["output at passes 1"], None),
+        ("timing", "Mort", ["closed at pass 3"], ["closed at pass 2"], None),
+    ]
+    assert analysis.exit_code == 1
+    assert [h.hunk.port for h in report.analyze(run, allows=[]).hunks] == [["ended at pass 3"]]
+
+
+def test_a_bystanders_output_and_close_are_compared_in_a_step_with_its_own_end_pass_hunk():
+    s, run = _players_session(
+        {"Mort": ({1: "X\n\r<<20>> "}, {3: "X\r\n<<20>> "}), "Imp": ({1: "Boo\n\r"}, {2: "Boo\r\n"})}
+    )
+    s.players["Imp"]["stock"].closed_at = 2
+    s.players["Imp"]["port"].closed_at = 3
+    s.cmd("Mort", "smile")
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", "Mort", ["ended at pass 3"], ["ended at pass 1"]),
+        ("timing", "Imp", ["output at passes 2"], ["output at passes 1"]),
+        ("timing", "Imp", ["closed at pass 3"], ["closed at pass 2"]),
+    ]
+
+
+@pytest.mark.parametrize("kind", ["cmd", "wait"])
+def test_the_step_players_own_close_is_compared_when_both_servers_end_at_the_same_pass(kind):
+    """Both prompt at pass 2. Stock closes then too; the port closes one
+    pass later, in the next step."""
+    s, run = _session({2: "X\n\r<<20>> "}, {2: "X\r\n<<20>> "})
+    s.players["Mort"]["stock"].closed_at = 2
+    s.players["Mort"]["port"].closed_at = 3
+    if kind == "cmd":
+        s.cmd("Mort", "smile")
+    else:
+        s.wait_out("Mort")
+    s.step(2)
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.step.index, h.player, h.hunk.port, h.hunk.stock) for h in hunks if h.hunk.kind == "timing"] == [
+        (1, "Mort", ["not closed"], ["closed at pass 2"]),
+        (2, "Mort", ["closed at pass 1"], ["not closed"]),
+    ]
 
 
 def test_a_pass_that_brings_only_a_telnet_sequence_counts_as_output():

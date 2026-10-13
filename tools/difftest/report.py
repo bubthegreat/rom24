@@ -17,11 +17,12 @@ passes that brought output) and close (the pass at which the server
 closed the connection) are compared as well: "output at passes 1-3 5"
 or "no output", and "closed at pass N" or "not closed". The step's own
 player is left out of those two only when its step already has an
-"ended at pass" or "prompts at passes" hunk. A cmd, seed or rng step
-whose prompt came after pass 1 is flagged "lagged": the command waited on
-a wait state or behind an earlier line, so its step may hold other
-output, and its own reply may land in a later step. Telnet sequences
-that differ get a note; they never change the exit code.
+"ended at pass" or "prompts at passes" hunk that is not allowed. A cmd,
+seed or rng step whose prompt came after pass 1 is flagged "lagged": the
+command waited on a wait state or behind an earlier line, so its step
+may hold other output, and its own reply may land in a later step.
+Telnet sequences that differ get a note; they never change the exit
+code.
 
 Exit codes: 0 when every hunk is allowed, 1 when any is not, 2 when the
 harness failed (a server crashed, hung or never prompted).
@@ -39,8 +40,8 @@ LAG_KINDS = ("cmd", "seed", "rng")  # a late prompt is a lag; for "wait" (wait_o
 # Every step compares, for each player, the passes that brought output on
 # each server, and the pass at which the server closed the connection. In
 # a timed step and a login that already has a timing hunk ("ended at pass
-# N" or the nanny rounds), the step's own player is left out, so the same
-# difference is not reported twice.
+# N" or the nanny rounds) that is not allowed, the step's own player is
+# left out, so the same difference is not reported twice.
 OWN_TIMING_KINDS = TIMED + ("login",)
 RNG_RE = re.compile(r"RNG calls: \d+")
 TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
@@ -170,6 +171,8 @@ def analyze(run, allows=None):
         timing = _timing_hunk(step)
         if timing is not None:
             add(step.who, timing)
+            if results[-1].allow is not None:
+                timing = None  # an allowed end-pass hunk covers that fact only, not the own player's others
         for player in dict.fromkeys([*step.arrivals, *step.closes]):
             if player == step.who and step.kind in OWN_TIMING_KINDS and timing is not None:
                 continue  # the step's own timing hunk covers it

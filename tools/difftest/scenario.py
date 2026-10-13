@@ -39,7 +39,8 @@ the connection (a close sends no bytes, so it is its own event). Output
 or a close that came at different passes gives a timing hunk, in every
 kind of step. The step's own player is left out only when its step
 already has a timing hunk of its own (a different end pass, or different
-nanny rounds), so one difference is not reported twice.
+nanny rounds) that no Allow covers, so one difference is not reported
+twice.
 
 After ``steps(s)`` returns, the runner calls ``s.drain()``: the "final
 drain" step runs passes until ``DRAIN_QUIET`` passes in a row bring no
