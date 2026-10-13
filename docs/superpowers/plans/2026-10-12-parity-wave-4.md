@@ -85,7 +85,7 @@
   - *Area progs:* the demo progs on the stock Midgaard wizard (3000) are removed. The prog hooks stay as extension points, and they draw no random number while no prog is registered (item 4).
   - *Telnet GA:* sent as stock does it: after the prompt in process_output, only for COMM_TELNET_GA (item 26).
   - *Line ends:* the port sends every line end as "\r\n" (miniboa); stock's occasional bare "\n" (for example act_wiz.c 1448-1499) is not copied (ruled 2026-10-12, Task 8 fix round 1).
-  - *Sweep scenarios wait out lag:* after any command that sets a wait state, a scenario calls `s.wait_out(who)` (an empty line; stock answers it with a prompt once the wait ends, comm.c 1344-1345) before that player's next command, so no reply is filed under the wrong step and the wait length itself is compared (ruled 2026-10-12, Task 8 fix rounds 1-2).
+  - *Sweep scenarios wait out lag:* after any command that sets a wait state, a scenario calls `s.wait_out(who)` (an empty line; stock answers it with a prompt once the wait ends: reference comm.c 1153-1154 turns an empty line into " ", and the wait check is game_loop_unix 753-757) before that player's next command, so no reply is filed under the wrong step and the wait length itself is compared (ruled 2026-10-12, Task 8 fix rounds 1-2).
   - *Saved data, repaired once on load* (Task 3):
     - trust 1 on a character above level 1 becomes 0 (item 23);
     - condition [48, 48, 48, 0] becomes [0, 48, 48, 48] (item 36);
@@ -555,7 +555,7 @@ def number_fuzzy(number):
     - `s.cmd(who, line)`: sends a line, then steps until both servers have sent the sentinel prompt. The prompt is set with `prompt <<%h>>` on login, so its text is stable across servers. Steps cap at 200.
     - `s.step(n)`, `s.seed(n)` (sends `rngseed n` as the imp on both), `s.rngcheck()` (runs `rngstat` on both and records a diff if the counts differ).
   - The report is markdown. For each step it shows the command, both outputs side by side when they differ, and the RNG counts. The first RNG divergence is marked "DRIFT START".
-  - `allowlist.py`: a list of `Allow(scenario_glob, port_regex, stock_regex, reason)`, where `reason` must quote a Global Constraints ruling.
+  - `allowlist.py`: a list of `Allow(scenario_glob, port_lines, stock_lines, reason, kind="*")`. Each side is a LIST of line regexes, one per hunk line, each matched with `re.fullmatch` (no DOTALL); `reason` must quote a Global Constraints ruling of at least 20 characters (as changed in Task 8 fix rounds 1-2; see tools/difftest/allowlist.py).
 - Normalization:
   - strip IAC sequences and ANSI escapes;
   - turn "\n\r" and "\r\n" into "\n";
