@@ -61,9 +61,11 @@ rom24/
 | Environment | Namespace      | Telnet Port | Hostname                      | Log Level | Storage Class |
 |-------------|----------------|-------------|-------------------------------|-----------|---------------|
 | **Local**   | pyrom-local    | 1337        | localhost                     | DEBUG     | hostpath      |
-| Production  | pyrom-prod     | 1337        | pyrom.bubtaylor.com           | WARNING   | longhorn      |
+| Production  | pyrom-prod     | 1337        | pyrom.bubtaylor.com           | WARNING*  | longhorn      |
 | Staging     | pyrom-staging  | 1338        | pyrom-staging.bubtaylor.com   | INFO      | longhorn      |
 | Development | pyrom-dev      | 1339        | pyrom-dev.bubtaylor.com       | DEBUG     | longhorn      |
+
+\* The Log Level column is what each ConfigMap sets in `PYROM_LOG_LEVEL`. No code reads that variable, so every environment really logs at DEBUG. The code reads `ROM24_LOGGING_LEVEL` (see "Wave 4 upgrade", part 3).
 
 ## Quick Start
 
@@ -179,6 +181,10 @@ Read this before you roll out the first build with the stock-parity wave 4 (the 
 - This build saves carried objects in a shorter form. It leaves out each object field that equals the area file: the name, the short and long descriptions, the item type, the weight, the level and the values. On load, it fills those fields from the area file again.
 - An older build does not fill them. It loads such an object blank: name '', item_type 0, value [0, 0, 0, 0, 0]. Its next save then writes the blanks for good.
 - So a rollback must restore the players snapshot together with the old image. Never roll back the image alone. Play since the snapshot is lost either way.
+- Roll back in this order:
+  1. Stop the game (scale the deployment to 0), so nothing saves.
+  2. Restore the players volume from the snapshot.
+  3. Start the old image.
 
 <!-- Source: src/rom24/handler_item.py, _drop_index_fields (fields in _INDEX_FIELDS), called when an item is saved. The whole-branch review loaded such a pfile with master 6df7696 and got every object blank. -->
 
