@@ -472,7 +472,9 @@ def one_hit(ch, victim, dt):
         dam = game_utils.c_div(dam * 3, 2)
 
     if dt == "backstab" and wield:
-        if wield.value[0] != 2:
+        # Stock fight.c one_hit 571-575: `wield->value[0] != 2` (WEAPON_DAGGER).
+        # The port keeps the weapon class as its name, so read stock's number.
+        if handler_item.stock_value(wield, 0) != merc.WEAPON_DAGGER:
             dam *= 2 + game_utils.c_div(ch.level, 10)
         else:
             dam *= 2 + game_utils.c_div(ch.level, 8)
