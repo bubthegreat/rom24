@@ -39,7 +39,7 @@ ROOM = 3008  # The Defunct Reception: empty, lit, indoors, not safe
 
 # Watcher's bytes for the pass that closes Revb: the act line (comm.c
 # 992), then process_output's blank line (COMM_COMPACT off) and the
-# prompt (comm.c 1258-1276). WATCHER_FIRST has write_to_buffer's leading
+# prompt (comm.c 1270-1275). WATCHER_FIRST has write_to_buffer's leading
 # line break (1471-1476); WATCHER_AFTER does not.
 WATCHER_FIRST = b"\r\nRevb has lost his link.\r\n\r\n<P> "
 WATCHER_AFTER = b"Revb has lost his link.\r\n\r\n<P> "
