@@ -74,14 +74,15 @@ def test_unknown_command_says_huh_by_default(booted_world, discord):
 
 
 def test_unknown_command_names_itself_when_the_toggle_is_on(booted_world, discord, monkeypatch):
-    """handler_pc.py:1034-1038: with DETAILED_INVALID_COMMANDS on, a player
+    """handler_pc.py interpret: with DETAILED_INVALID_COMMANDS on, a player
     (not a mob) gets "Huh? '<word>' is not a valid command." instead of
-    stock's "Huh?". That line has no trailing newline (unlike the stock
-    text), so the prompt's blank line follows it directly."""
+    stock's "Huh?". The line ends "\n", as stock's "Huh?\n" does
+    (interp.c 457). Without it the prompt ran onto that line (final review
+    Minor 7)."""
     monkeypatch.setattr(settings, "DETAILED_INVALID_COMMANDS", True)
     pc = make_pc(name="Huhon", room_vnum=ROOM)
     try:
-        assert run(pc, "xyzzy") == "Huh? 'xyzzy' is not a valid command."
+        assert run(pc, "xyzzy") == "Huh? 'xyzzy' is not a valid command.\n"
         assert discord.drain() == []
     finally:
         _gone(pc)
