@@ -27,7 +27,7 @@ PRESENT = [
     ("imm_world", "Harnessimp: whois viewer", "[ Loner ] Viewer the Renamed"),
     # the echoes reach a mortal (do_pecho 731-776)
     ("imm_world", "Harnessimp: pecho viewer A personal echo.", "personal> A personal echo."),
-    ("imm_world", "Lowgod: pecho viewer A lower echo to a mortal.", "A lower echo to a mortal."),
+    ("imm_world", "Lowgod: pecho viewer A lower echo to a mortal.", "personal> A lower echo to a mortal."),
     # clone: recursive_clone with obj_check (2294-2309), a mob's equipment (2409-2419)
     ("imm_world", "Lowgod: look in bag", "a small sword"),
     ("imm_world", "Lowgod: look in 2.bag", "a long sword"),
@@ -83,6 +83,7 @@ ABSENT = [
     ("imm_world", "Harnessimp: flag char viewer plr holylight", "You can't find them."),
     ("imm_world", "Harnessimp: guild viewer none", "They aren't playing."),
     ("imm_world", "Harnessimp: pecho viewer A personal echo.", "Target not found."),
+    ("imm_world", "Lowgod: pecho viewer A lower echo to a mortal.", "Target not found."),
     ("imm_world", "Lowgod: look in bag", "a long sword"),
 ]
 
@@ -97,7 +98,10 @@ def _sections(report, label):
     for index, (start, name) in enumerate(starts):
         end = starts[index + 1][0] if index + 1 < len(starts) else len(text)
         if name == label:
-            found.append(text[start:end])
+            # Leave out the "### Step N: `<label>`" line: a label that holds
+            # the text (a pecho's own words) would pass every check.
+            body = text.index("\n", start) + 1
+            found.append(text[body:end])
     return found
 
 
