@@ -1,5 +1,4 @@
 import os
-import random
 import time
 import logging
 
@@ -318,7 +317,7 @@ def npc_update():
             if (
                 npc.act.is_set(merc.ACT_SCAVENGER)
                 and npc.in_room.items
-                and random.getrandbits(6) == 0
+                and game_utils.number_bits(6) == 0
             ):
                 top = 1
                 item_best = None
@@ -341,8 +340,8 @@ def npc_update():
             # Wander */
             if (
                 not npc.act.is_set(merc.ACT_SENTINEL)
-                and random.getrandbits(3) == 0
-                and (door := random.getrandbits(5)) <= 5
+                and game_utils.number_bits(3) == 0
+                and (door := game_utils.number_bits(5)) <= 5
                 and (pexit := npc.in_room.exit[door])
                 and pexit.to_room
                 and not pexit.exit_info.is_set(merc.EX_CLOSED)
@@ -416,31 +415,31 @@ def weather_update():
 
     if handler_game.weather_info.sky == merc.SKY_CLOUDLESS:
         if handler_game.weather_info.mmhg < 990 or (
-            handler_game.weather_info.mmhg < 1010 and random.getrandbits(2) == 0
+            handler_game.weather_info.mmhg < 1010 and game_utils.number_bits(2) == 0
         ):
             buf += "The sky is getting cloudy.\n"
             handler_game.weather_info.sky = merc.SKY_CLOUDY
     elif handler_game.weather_info.sky == merc.SKY_CLOUDY:
         if handler_game.weather_info.mmhg < 970 or (
-            handler_game.weather_info.mmhg < 990 and random.getrandbits(2) == 0
+            handler_game.weather_info.mmhg < 990 and game_utils.number_bits(2) == 0
         ):
             buf += "It starts to rain.\n"
             handler_game.weather_info.sky = merc.SKY_RAINING
-        if handler_game.weather_info.mmhg > 1030 and random.getrandbits(2) == 0:
+        if handler_game.weather_info.mmhg > 1030 and game_utils.number_bits(2) == 0:
             buf += "The clouds disappear.\n"
             handler_game.weather_info.sky = merc.SKY_CLOUDLESS
     elif handler_game.weather_info.sky == merc.SKY_RAINING:
-        if handler_game.weather_info.mmhg < 970 and random.getrandbits(2) == 0:
+        if handler_game.weather_info.mmhg < 970 and game_utils.number_bits(2) == 0:
             buf += "Lightning flashes in the sky.\n"
             handler_game.weather_info.sky = merc.SKY_LIGHTNING
         if handler_game.weather_info.mmhg > 1030 or (
-            handler_game.weather_info.mmhg > 1010 and random.getrandbits(2) == 0
+            handler_game.weather_info.mmhg > 1010 and game_utils.number_bits(2) == 0
         ):
             buf += "The rain stopped.\n"
             handler_game.weather_info.sky = merc.SKY_CLOUDY
     elif handler_game.weather_info.sky == merc.SKY_LIGHTNING:
         if handler_game.weather_info.mmhg > 1010 or (
-            handler_game.weather_info.mmhg > 990 and random.getrandbits(2) == 0
+            handler_game.weather_info.mmhg > 990 and game_utils.number_bits(2) == 0
         ):
             buf += "The lightning has stopped.\n"
             handler_game.weather_info.sky = merc.SKY_RAINING
@@ -638,7 +637,7 @@ def char_update():
                         and not vch.is_immortal()
                         and not vch.is_affected(merc.AFF_PLAGUE)
                         # Stock: number_bits(4) == 0 (1/16), not randint(0, 4) == 0 (1/5).
-                        and random.getrandbits(4) == 0
+                        and game_utils.number_bits(4) == 0
                     ):
                         vch.send("You feel hot and feverish.\n")
                         handler_game.act(

@@ -17,9 +17,7 @@ Stock switches on number_bits(4) (0..15, fight.c:1552). Values 8..15 hit no
 case, so stock keeps the plain death-cry message and drops no body part half
 the time; the port dropped a part on every death.
 """
-import random
-
-from helpers import _room, make_pc, run, spawn_mob
+from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_mob
 from rom24 import fight, handler_game, handler_magic, instance, merc, update
 
 
@@ -54,7 +52,7 @@ def test_level_zero_plague_spreads_on_room_entry_without_crashing(
     destination = instance.rooms[start.exit[merc.DIR_SOUTH].to_room]
     victim = make_pc(name="Plaguebystander4", room_vnum=destination.vnum, level=10)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
-    monkeypatch.setattr(random, "getrandbits", lambda bits: 0)
+    pin_bits(monkeypatch, lambda bits: 0)
     try:
         run(host, "south")
 
@@ -85,7 +83,7 @@ def test_level_zero_plague_spreads_on_char_update_without_crashing(
     )
     monkeypatch.setattr(update, "save_number", 0)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
-    monkeypatch.setattr(random, "getrandbits", lambda bits: 0)
+    pin_bits(monkeypatch, lambda bits: 0)
     try:
         update.char_update()
 
@@ -126,8 +124,8 @@ def test_death_cry_rolls_number_bits_four(monkeypatch, booted_world):
     # number_bits(4) == 8 matches no case. Any inclusive draw returns its
     # upper bound, so the old number_range(0, 7) would land on case 7
     # (brains) every time instead of passing by luck.
-    monkeypatch.setattr(random, "getrandbits", lambda bits: 8)
-    monkeypatch.setattr(random, "randint", lambda a, b: b)
+    pin_bits(monkeypatch, lambda bits: 8)
+    pin_range(monkeypatch, lambda a, b: b)
     try:
         fight.death_cry(corpse)
 

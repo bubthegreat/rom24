@@ -3,7 +3,6 @@ __author__ = "syn"
 import os
 import re
 import collections
-import random
 import logging
 from typing import *
 
@@ -12,6 +11,7 @@ logger = logging.getLogger(__name__)
 from rom24 import settings
 from rom24 import merc
 from rom24 import instance
+from rom24 import stock_rng
 
 
 # def find_instance_file(
@@ -561,42 +561,79 @@ def c_div(a, b):
     return q if (a >= 0) == (b >= 0) else -q
 
 
+def number_mm():
+    """Stock db.c number_mm (3053-3077): `return random() >> 6;`, glibc's
+    random() (OLD_RAND is not defined). Every stock roll draws through
+    here. stock_rng.calls counts the calls, like the harness patch's
+    rng_calls (the rngstat command reports it)."""
+    stock_rng.calls += 1
+    return stock_rng.random() >> 6
+
+
 def number_range(a, b):
-    """Stock db.c number_range(from, to): uniform over [a, b] inclusive,
-    but with two degenerate cases Python's `random.randint` has no
-    equivalent for:
+    """Stock db.c number_range (2954-2971): uniform over [a, b] inclusive.
 
-    - ``a == 0 and b == 0`` returns 0.
-    - ``b - a + 1 <= 1`` (i.e. ``b <= a``) returns ``a`` outright, with no
-      random draw at all.
-
-    `random.randint(a, b)` requires `a <= b` and raises `ValueError`
-    otherwise, so any call site that can see a reversed or empty range
-    (e.g. a stat-derived upper bound that can dip below the lower bound)
-    must go through this helper instead, or it crashes in live play where
-    stock would not.
+    - ``a == 0 and b == 0`` returns 0, and ``b <= a`` returns ``a``, with
+      no draw at all. A reversed range never raises.
+    - Otherwise it masks number_mm() with the smallest power of two that
+      covers the range, and draws again until the value fits.
     """
     if a == 0 and b == 0:
         return 0
-    if b - a + 1 <= 1:
+    to = b - a + 1
+    if to <= 1:
         return a
-    return random.randint(a, b)
+    power = 2
+    while power < to:
+        power <<= 1
+    while True:
+        number = number_mm() & (power - 1)
+        if number < to:
+            return a + number
+
+
+def number_percent():
+    """Stock db.c number_percent (2979-2986): 1..100. It draws exactly as
+    number_range(1, 100) does."""
+    while True:
+        percent = number_mm() & 127
+        if percent <= 99:
+            return 1 + percent
+
+
+def number_door():
+    """Stock db.c number_door (2994-3001): a door, 0..5. It draws exactly
+    as number_range(0, 5) does."""
+    while True:
+        door = number_mm() & 7
+        if door <= 5:
+            return door
+
+
+def number_bits(width):
+    """Stock db.c number_bits (3004-3007): the low `width` bits of one
+    number_mm(). number_bits(0) still draws, and is always 0."""
+    return number_mm() & ((1 << width) - 1)
 
 
 def dice(number, size):
-    # Stock db.c dice(): size 0 is always 0, size 1 is always `number`,
-    # with no random draw either way (and no chance to crash on a size <
-    # 1 that a random.randint(1, size) call would raise on).
+    # Stock db.c dice (3083-3098): size 0 is always 0, size 1 is always
+    # `number`, with no draw either way. Otherwise `number` rolls of
+    # number_range(1, size); zero dice draw nothing.
     if size == 0:
         return 0
     if size == 1:
         return number
-    return sum([number_range(1, size) for _ in range(number)])
+    total = 0
+    for _ in range(number):
+        total += number_range(1, size)
+    return total
 
 
 def number_fuzzy(number):
-    # Stock: number_bits(2) is 0 -> one less, 3 -> one more, else unchanged.
-    bits = random.getrandbits(2)
+    # Stock db.c number_fuzzy (2938-2947): number_bits(2) is 0 -> one
+    # less, 3 -> one more, else unchanged; never below 1.
+    bits = number_bits(2)
     if bits == 0:
         number -= 1
     elif bits == 3:

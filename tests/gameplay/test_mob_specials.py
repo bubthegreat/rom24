@@ -4,11 +4,9 @@ These paths were dead while npc_update skipped every mob, so latent bugs
 (missing imports, undefined names) never fired. Each test drives one path in
 an otherwise empty room (Limbo) and asserts the in-game effect.
 """
-import random
-
 import pytest
 
-from helpers import _room, make_pc, spawn_item, spawn_mob
+from helpers import _room, make_pc, pin_bits, pin_range, spawn_item, spawn_mob
 from rom24 import handler_game, handler_magic, instance, merc, special, update
 
 TRASH_VNUM = 614  # a takeable ITEM_TRASH object
@@ -44,20 +42,23 @@ def test_janitor_picks_up_trash(limbo):
     assert trash.instance_id not in limbo.inventory
 
 
-def test_mage_casts_at_its_opponent(limbo):
-    random.seed(5)
+def test_mage_casts_at_its_opponent(limbo, monkeypatch):
+    # The opponent roll (number_bits(2) == 0) picks the victim, and
+    # number_bits(4) == 0 is blindness, which any level may cast.
+    pin_range(monkeypatch, lambda a, b: a)
+    pin_bits(monkeypatch, lambda width: 0)
     victim = make_pc(name="Target", room_vnum=merc.ROOM_VNUM_LIMBO, level=50)
     victim.max_hit = victim.hit = 100000
     mage = spawn_mob(MOB_VNUM, limbo, level=30)
     mage.position = merc.POS_FIGHTING
     mage.fighting, victim.fighting = victim, mage
     try:
-        cast = [special.spec_cast_mage(mage) for _ in range(30)]
+        cast = special.spec_cast_mage(mage)
     finally:
         mage.fighting = victim.fighting = None
         mage.position = merc.POS_STANDING
 
-    assert True in cast
+    assert cast is True
 
 
 def test_scavenger_picks_up_a_valuable_item(limbo, monkeypatch, discord):
@@ -69,7 +70,7 @@ def test_scavenger_picks_up_a_valuable_item(limbo, monkeypatch, discord):
     loot.cost = 50
     monkeypatch.setattr(limbo.in_area, "empty", False)
     monkeypatch.setattr(instance, "characters", {scavenger.instance_id: scavenger})
-    monkeypatch.setattr(update.random, "getrandbits", lambda bits: 0)  # number_bits(6) == 0
+    pin_bits(monkeypatch, lambda bits: 0)  # number_bits(6) == 0
 
     update.npc_update()
 
@@ -117,14 +118,15 @@ def test_troll_member_without_an_ogre_does_nothing(limbo):
     assert special.spec_troll_member(troll) is False
 
 
-def test_adept_casts_on_a_low_level_player(limbo):
-    random.seed(3)
+def test_adept_casts_on_a_low_level_player(limbo, monkeypatch):
+    # number_bits(1) == 0 picks the player, and number_bits(4) == 0 is armor.
+    pin_range(monkeypatch, lambda a, b: a)
     adept = spawn_mob(MOB_VNUM, limbo, level=30)
     newbie = make_pc(name="Newbie", room_vnum=merc.ROOM_VNUM_LIMBO, level=5)
 
-    cast = [special.spec_cast_adept(adept) for _ in range(30)]
+    cast = special.spec_cast_adept(adept)
 
-    assert True in cast
+    assert cast is True
     assert newbie.captured  # the adept's utterance and spell reached the player
 
 

@@ -62,9 +62,16 @@ def booted_world(tmp_path_factory):
     system_dir = tmp_path_factory.mktemp("system")
     settings.SYSTEM_DIR = str(system_dir)
 
+    # Boot draws its rolls (the weather, every reset) from the stock
+    # generator, which boot_db seeds itself (db.init_mm, as stock init_mm).
+    # Seed it 1234 through the harness switch, so the shared world is the
+    # same in every run; Python's random gets 1234 for anything else.
     random.seed(1234)
     init_monitoring()
-    db.boot_db()
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("PYROM_HARNESS", "1")
+        mp.setenv("PYROM_RNG_SEED", "1234")
+        db.boot_db()
     return db
 
 
@@ -73,7 +80,9 @@ def _seed_rng(request):
     """Seed the game's RNG for each test from its node id.
 
     Every game roll (game_utils.number_range, number_percent, number_bits,
-    the specs, create_mobile...) draws from the module-level ``random``.
+    the specs, create_mobile...) draws from the stock generator
+    (``rom24.stock_rng``, glibc random()); a few port extras (the greeting
+    art) draw from the module-level ``random``. Both are seeded.
     Without a seed per test, a test's rolls depend on how many draws the
     tests before it made, so a roll could pass in one file order and fail
     in another (Task 8: test_recited_scroll_stores_spell_name failed in

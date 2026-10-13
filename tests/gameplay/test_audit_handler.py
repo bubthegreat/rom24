@@ -14,7 +14,7 @@ number_range / number_percent).
 """
 import pytest
 
-from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from helpers import _room, make_pc, pin_bits, run, spawn_item, spawn_mob
 from rom24 import (
     const,
     fight,
@@ -1442,15 +1442,13 @@ def test_char_to_room_spreads_plague_only_above_level_one(monkeypatch, discord, 
     affect loses AFF_PLAGUE; level 1 spreads nothing; otherwise each
     bystander may catch it at level - 1 (saves_spell, not immortal, not
     already plagued, number_bits(6) == 0)."""
-    import random
-
     from rom24 import handler_magic
 
     room = _room(FAR_ROOM)
     carrier = make_pc(name="Carrierplague", room_vnum=ROOM, level=10)
     bystander = make_pc(name="Bystander", room_vnum=FAR_ROOM, level=10)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
-    monkeypatch.setattr(random, "getrandbits", lambda bits: 0)
+    pin_bits(monkeypatch, lambda bits: 0)
     try:
         carrier.affected_by.set_bit(merc.AFF_PLAGUE)
         _room(ROOM).get(carrier)

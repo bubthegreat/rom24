@@ -383,10 +383,6 @@ def get_random_room(ch):
     return room
 
 
-def number_door(self=None):
-    return game_utils.number_range(0, 5)
-
-
 def find_door(ch, arg):
     if arg == "n" or arg == "north":
         door = 0

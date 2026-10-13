@@ -1,5 +1,4 @@
 import logging
-import random
 
 logger = logging.getLogger(__name__)
 
@@ -789,7 +788,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
         if (
             victim.act.is_set(ACT_WIMPY)
             # Stock: number_bits(2) == 0 (1/4), not randint(0, 4) == 0 (1/5).
-            and random.getrandbits(2) == 0
+            and game_utils.number_bits(2) == 0
             and victim.hit < game_utils.c_div(victim.max_hit, 5)
         ) or (
             victim.is_affected(AFF_CHARM)
@@ -1196,7 +1195,7 @@ def death_cry(ch):
     msg = "You hear $n's death cry."
     # Stock: switch (number_bits(4)), 0..15. Values 8..15 match no case and
     # keep the plain death cry; number_range(0, 7) dropped a part every time.
-    num = random.getrandbits(4)
+    num = game_utils.number_bits(4)
     if num == 0:
         msg = "$n hits the ground ... DEAD."
     elif num in (1, 2):

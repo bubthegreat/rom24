@@ -11,11 +11,10 @@ once; a slot in ``ch.equipped`` holding its id marks it worn.
 only clears the slot.
 """
 import logging
-import random
 
 import pytest
 
-from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
 from rom24 import (
     fight,
     handler_magic,
@@ -230,7 +229,7 @@ def test_successful_steal_moves_the_item_to_the_thief(booted_world, discord, mon
     thief = spawn_mob(FIDO, victim.in_room, level=20)
     thief.captured = []
     thief.send = lambda text: thief.captured.append(text)
-    monkeypatch.setattr(random, "randint", lambda a, b: a)
+    pin_range(monkeypatch, lambda a, b: a)
     try:
         run(thief, "steal sword stealvictim")
 
@@ -283,7 +282,7 @@ def test_check_shield_block_uses_the_victims_shield_not_the_attackers(
     victim = spawn_mob(FIDO, _room(3001), level=20)
     shield = spawn_item(SHIELD, attacker)
     attacker.equip(shield, to_loc="off_hand")
-    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    pin_range(monkeypatch, lambda a, b: 1)
     try:
         assert fight.check_shield_block(attacker, victim) is False
         assert discord.drain() == []
@@ -299,7 +298,7 @@ def test_check_shield_block_blocks_when_the_victim_has_a_shield(
     victim = spawn_mob(FIDO, _room(3001), level=20)
     shield = spawn_item(SHIELD, victim)
     victim.equip(shield, to_loc="off_hand")
-    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    pin_range(monkeypatch, lambda a, b: 1)
     try:
         assert fight.check_shield_block(attacker, victim) is True
         assert discord.drain() == []
@@ -317,7 +316,7 @@ def test_check_parry_requires_an_awake_victim(booted_world, discord, monkeypatch
     sword = spawn_item(SWORD, victim)
     victim.equip(sword, to_loc="main_hand")
     victim.position = merc.POS_SLEEPING
-    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    pin_range(monkeypatch, lambda a, b: 1)
     try:
         assert fight.check_parry(attacker, victim) is False
         assert discord.drain() == []
@@ -331,7 +330,7 @@ def test_check_parry_allows_an_awake_victim_to_parry(booted_world, discord, monk
     victim = spawn_mob(FIDO, _room(3001), level=50)
     sword = spawn_item(SWORD, victim)
     victim.equip(sword, to_loc="main_hand")
-    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    pin_range(monkeypatch, lambda a, b: 1)
     try:
         assert fight.check_parry(attacker, victim) is True
         assert discord.drain() == []
@@ -349,7 +348,7 @@ def test_check_parry_checks_the_victims_weapon_not_the_attackers(
     sword = spawn_item(SWORD, attacker)
     attacker.equip(sword, to_loc="main_hand")
     victim = make_pc(name="Parryvictim", room_vnum=3001, level=50)
-    monkeypatch.setattr(fight.random, "randint", lambda a, b: 1)
+    pin_range(monkeypatch, lambda a, b: 1)
     try:
         assert fight.check_parry(attacker, victim) is False
         assert discord.drain() == []

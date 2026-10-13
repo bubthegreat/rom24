@@ -245,12 +245,16 @@ def test_control_weather_reads_target_name(monkeypatch, discord, booted_world, w
         _gone(pc)
 
 
-def test_create_water_fills_a_container_already_holding_water(discord, booted_world):
+def test_create_water_fills_a_container_already_holding_water(
+    discord, booted_world, monkeypatch
+):
     """magic.c spell_create_water (1517-1555, 1528): it refuses only when
     `value[2] != LIQ_WATER && value[1] != 0`. The port stores the liquid by
     name ("water"), but compared value[2] with 0, so a part-full water
     container read as "some other liquid". It also appended " water" to the
     name only when the name already held "water" (stock: `!is_name`)."""
+    # No rain: stock gives level * 2 then (1533-1536), level * 4 in rain.
+    monkeypatch.setattr(handler_game.weather_info, "sky", merc.SKY_CLOUDLESS)
     pc = _caster("Waterer", level=20, spells=["create water"])
     flask = spawn_item(VEST, pc)
     flask.item_type = merc.ITEM_DRINK_CON

@@ -21,10 +21,8 @@ says None; stock's one NULL spell_fun ("reserved") says "NULL".
 pgsn is not compared: the port names skills by string, not by gsn pointer.
 """
 
-import random
-
 import pytest
-from helpers import make_pc, run
+from helpers import make_pc, pin_range, run
 
 from rom24 import const, handler_magic, interp, merc, special
 
@@ -593,7 +591,7 @@ def test_cast_ventriloquate_end_to_end(booted_world, monkeypatch, discord):
     saves_spell succeeds. The listener whose name is exactly the speaker
     word hears nothing (stock is_exact_name); a name that only starts with
     it still hears. The caster does not utter the spell's words."""
-    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # win the concentration roll
+    pin_range(monkeypatch, lambda a, b: 1)  # win the concentration roll
     caster = make_pc(name="Ventcaster", guild="mage", level=5, room_vnum=3001)
     believer = make_pc(name="Ventbeliever", room_vnum=3001)
     skeptic = make_pc(name="Ventskeptic", room_vnum=3001)

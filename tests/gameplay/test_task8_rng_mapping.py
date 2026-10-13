@@ -20,12 +20,10 @@ spec_poison already uses correctly a few functions down. The tests below
 now drive a real fight (``fight.set_fighting``) instead of working around
 the crash by hand.
 """
-import random
-
 import pytest
 
-from helpers import _room, make_pc, spawn_mob
-from rom24 import fight, instance, merc, special
+from helpers import _room, make_pc, pin_bits, pin_range, spawn_mob
+from rom24 import fight, game_utils, instance, merc, special
 
 
 MOB_VNUM = 3068
@@ -38,28 +36,27 @@ def limbo(booted_world):
 
 def _forbid_randint(monkeypatch):
     """Make spec_nasty's steal/flee roll fail loudly, not quietly, if it
-    ever goes back to random.randint(0, 2). Patching only getrandbits left
-    a regression to randint free to call the real, unpatched function and
-    (depending on draw) pass by luck instead of failing deterministically.
+    ever goes back to a number_range(0, 2) roll. Pinning only number_bits
+    left such a regression free to call the real, unpinned number_range
+    and (depending on draw) pass by luck instead of failing
+    deterministically.
 
-    ``random`` is one shared module object, so this can't patch
-    ``randint`` wholesale: do_flee's own number_door() roll
-    (``random.randint(0, 5)``) runs in the same test (bits == 1 flees) and
-    must still work. Only the specific (0, 2) call spec_nasty's old,
-    too-narrow range used is forbidden; every other call falls through to
-    the real randint.
+    This can't forbid number_range wholesale: do_flee's own rolls
+    (number_range(0, daze) and the rest) run in the same test (bits == 1
+    flees) and must still work. Only the specific (0, 2) call spec_nasty's
+    old, too-narrow range used is forbidden; every other call falls
+    through to the real number_range.
     """
-    real_randint = special.random.randint
+    real_range = game_utils.number_range
 
     def _guarded(a, b):
         if (a, b) == (0, 2):
             raise AssertionError(
-                "spec_nasty must roll via random.getrandbits(2), not "
-                "random.randint(0, 2)"
+                "spec_nasty must roll via number_bits(2), not number_range(0, 2)"
             )
-        return real_randint(a, b)
+        return real_range(a, b)
 
-    monkeypatch.setattr(special.random, "randint", _guarded)
+    pin_range(monkeypatch, _guarded)
 
 
 def test_spec_nasty_steal_roll_covers_the_full_number_bits_two_range(
@@ -74,7 +71,7 @@ def test_spec_nasty_steal_roll_covers_the_full_number_bits_two_range(
     starting_gold = victim.gold = 1000
 
     _forbid_randint(monkeypatch)
-    monkeypatch.setattr(special.random, "getrandbits", lambda bits: 3)
+    pin_bits(monkeypatch, lambda bits: 3)
 
     try:
         assert special.spec_nasty(mugger) is False
@@ -94,7 +91,7 @@ def test_spec_nasty_steal_roll_still_steals_on_bits_zero(limbo, monkeypatch, dis
     victim.gold = 1000
 
     _forbid_randint(monkeypatch)
-    monkeypatch.setattr(special.random, "getrandbits", lambda bits: 0)
+    pin_bits(monkeypatch, lambda bits: 0)
 
     try:
         assert special.spec_nasty(mugger) is True
@@ -114,7 +111,7 @@ def test_spec_nasty_steal_roll_flees_on_bits_one(limbo, monkeypatch, discord):
     victim.gold = 1000
 
     _forbid_randint(monkeypatch)
-    monkeypatch.setattr(special.random, "getrandbits", lambda bits: 1)
+    pin_bits(monkeypatch, lambda bits: 1)
 
     try:
         assert special.spec_nasty(mugger) is True
@@ -175,7 +172,7 @@ def test_spell_calm_ignores_idle_bystanders_level(monkeypatch, booted_world):
     fight.set_fighting(fighter_a, fighter_b)
     fight.set_fighting(fighter_b, fighter_a)
     mlevel = fighter_b.level + fighter_a.level // 2  # NPC full, PC half
-    monkeypatch.setattr(random, "randint", lambda a, b: mlevel)
+    pin_range(monkeypatch, lambda a, b: mlevel)
 
     try:
         assert sorted(room.people) == sorted(ch.instance_id for ch in own)

@@ -8,11 +8,10 @@ section. Fix round 2 made several of these tests deterministic or bounded;
 its "Fix round 2" section lists the RNG/division conversion per file.
 """
 import inspect
-import random
 
 import pytest
 
-from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
 from rom24 import (
     fight,
     game_utils,
@@ -219,15 +218,15 @@ def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
 
     calls = {"n": 0}
-    real_randint = fight.random.randint
+    real_range = game_utils.number_range
 
-    def fake_randint(a, b):
+    def fake_range(a, b):
         calls["n"] += 1
         if calls["n"] == 1:
             return 19  # diceroll 19 always hits, regardless of thac0/AC
-        return real_randint(a, b)
+        return real_range(a, b)
 
-    monkeypatch.setattr(fight.random, "randint", fake_randint)
+    pin_range(monkeypatch, fake_range)
 
     try:
         fight.one_hit(ch, victim, merc.TYPE_UNDEFINED)
@@ -257,18 +256,18 @@ def test_damage_wimpy_flee_uses_number_bits_two(monkeypatch, booted_world):
     victim.max_hit = 100
     victim.hit = 25  # 25 - 10 (dam below) == 15, which is < max_hit // 5 (20)
     victim.wait = 0
-    monkeypatch.setattr(fight.random, "getrandbits", lambda bits: 0)
+    pin_bits(monkeypatch, lambda bits: 0)
 
-    real_randint = fight.random.randint
+    real_range = game_utils.number_range
 
     def guarded(a, b):
         if (a, b) == (0, 4):
             raise AssertionError(
-                "wimpy flee must roll via getrandbits(2), not randint(0, 4)"
+                "wimpy flee must roll via number_bits(2), not number_range(0, 4)"
             )
-        return real_randint(a, b)
+        return real_range(a, b)
 
-    monkeypatch.setattr(fight.random, "randint", guarded)
+    pin_range(monkeypatch, guarded)
 
     flee_calls = {"n": 0}
     real_do_flee = victim.do_flee
@@ -287,7 +286,7 @@ def test_damage_wimpy_flee_uses_number_bits_two(monkeypatch, booted_world):
         # (20).
         assert victim.hit == 15
         assert flee_calls["n"] == 1, (
-            "getrandbits(2) == 0 must trigger the wimpy flee branch"
+            "number_bits(2) == 0 must trigger the wimpy flee branch"
         )
     finally:
         fight.stop_fighting(ch, True)
@@ -328,13 +327,9 @@ def test_char_update_plague_spread_uses_number_bits_four(
     # plague does not decay, and the old randint(0, 4) == 0 spread roll
     # can never pass, so a regression to it fails every run instead of
     # passing by luck.
-    real_randint = update.random.randint
-    monkeypatch.setattr(
-        update.random,
-        "randint",
-        lambda a, b: 4 if (a, b) == (0, 4) else real_randint(a, b),
-    )
-    monkeypatch.setattr(update.random, "getrandbits", lambda bits: 0)
+    real_range = game_utils.number_range
+    pin_range(monkeypatch, lambda a, b: 4 if (a, b) == (0, 4) else real_range(a, b))
+    pin_bits(monkeypatch, lambda bits: 0)
 
     try:
         update.char_update()
@@ -369,18 +364,18 @@ def test_spread_plague_uses_number_bits_six(monkeypatch, booted_world):
     )
     host.affect_add(plague)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
-    monkeypatch.setattr(environment.random, "getrandbits", lambda bits: 0)
+    pin_bits(monkeypatch, lambda bits: 0)
 
-    real_randint = environment.random.randint
+    real_range = game_utils.number_range
 
     def guarded(a, b):
         if (a, b) == (0, 5):
             raise AssertionError(
-                "spread_plague must roll via getrandbits(6), not randint(0, 5)"
+                "spread_plague must roll via number_bits(6), not number_range(0, 5)"
             )
-        return real_randint(a, b)
+        return real_range(a, b)
 
-    monkeypatch.setattr(environment.random, "randint", guarded)
+    pin_range(monkeypatch, guarded)
 
     try:
         room.spread_plague(host)
@@ -404,7 +399,7 @@ def test_do_kick_number_percent_uses_the_full_1_100_range(monkeypatch, booted_wo
     # possible roll from the old ctx.rand(1, 99) (max 99), so it always
     # "hit"; the fixed ctx.rand(1, 100) can draw 100, and skill(100) >
     # roll(100) is False, so it must miss.
-    monkeypatch.setattr(game_utils.random, "randint", lambda a, b: b)
+    pin_range(monkeypatch, lambda a, b: b)
 
     try:
         run(ch, "kick")
@@ -519,7 +514,7 @@ def test_do_pose_uses_min_level_and_pose_table_size_minus_one(
     pc = make_pc(name="Poseur10", room_vnum=3001, level=10, guild="mage")
     # Always draw the requested upper bound (number_range(0, level)'s
     # "level" arg).
-    monkeypatch.setattr(game_utils.random, "randint", lambda a, b: b)
+    pin_range(monkeypatch, lambda a, b: b)
     poses = pose_table["to_ch"]["mage"]
     try:
         out = run(pc, "pose")
@@ -559,8 +554,8 @@ def _forbid_draws(monkeypatch):
     def no_draw(*args):
         raise AssertionError("must not draw: %r" % (args,))
 
-    monkeypatch.setattr(game_utils.random, "randint", no_draw)
-    monkeypatch.setattr(game_utils.random, "getrandbits", no_draw)
+    # Every stock helper draws through number_mm (db.c 2938-3098).
+    monkeypatch.setattr(game_utils, "number_mm", no_draw)
 
 
 def test_dice_size_zero_returns_zero_without_drawing(monkeypatch):
@@ -735,7 +730,7 @@ def test_do_berserk_hp_percent_truncates_toward_zero(monkeypatch, booted_world):
     ch.max_hit = 150
     ch.hit = -1
     ch.position = merc.POS_STANDING  # not POS_FIGHTING, so no +10 to chance
-    monkeypatch.setattr(random, "randint", lambda a, b: 35)
+    pin_range(monkeypatch, lambda a, b: 35)
     try:
         run(ch, "berserk")
         assert "nothing happens" in "".join(ch.captured).lower(), (

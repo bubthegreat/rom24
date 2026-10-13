@@ -7,9 +7,8 @@ remainder came back lowercased too. Every command that prints its argument
 (say, tell, emote, title, ...) lost the player's capitals.
 """
 import hashlib
-import random
 
-from helpers import make_pc, spawn_item, spawn_mob, run
+from helpers import make_pc, pin_range, spawn_item, spawn_mob, run
 from rom24 import game_utils, handler_game, instance, merc, settings
 
 
@@ -97,7 +96,7 @@ def test_get_uppercase_name_still_finds_the_item(booted_world, discord):
 
 
 def test_cast_quoted_mixed_case_spell_resolves(booted_world, monkeypatch, discord):
-    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # always win the skill roll
+    pin_range(monkeypatch, lambda a, b: 1)  # always win the skill roll
     pc = make_pc(name="CaseCaster", guild="mage", level=20, room_vnum=3001)
     pc.learned["magic missile"] = 100
     pc.mana = 100

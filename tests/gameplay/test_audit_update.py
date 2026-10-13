@@ -9,7 +9,7 @@ These files have no commands. tests/gameplay/test_audit_update_fuzz.py ticks
 update_handler instead of running commands.
 
 The RNG is pinned by monkeypatching game_utils.number_range (stock
-number_range / number_percent) and random.getrandbits (stock number_bits).
+number_range / number_percent) and game_utils.number_bits (helpers.pin_bits).
 Tests that tick limit char_list to their own characters with
 helpers.tick_only (instance.characters is in insertion order, oldest
 first; stock's char_list is that order reversed, newest first). Every test that ticks
@@ -17,12 +17,11 @@ asserts discord stays empty.
 """
 import logging
 import os
-import random
 import time
 
 import pytest
 
-from helpers import _room, make_pc, run, spawn_item, spawn_mob, tick_only
+from helpers import _room, make_pc, pin_bits, run, spawn_item, spawn_mob, tick_only
 from rom24 import (
     fight,
     game_utils,
@@ -121,7 +120,7 @@ def test_mobile_update_rolls_for_scavenging_only_when_the_floor_has_objects(
     mob.act.set_bit(merc.ACT_SCAVENGER)
     mob.act.rem_bit(merc.ACT_SENTINEL)
     draws = []
-    monkeypatch.setattr(random, "getrandbits", lambda n: draws.append(n) or 1)
+    pin_bits(monkeypatch, lambda n: draws.append(n) or 1)
     _awake_area(monkeypatch, room)
     _only(monkeypatch, mob)
     try:
@@ -154,7 +153,7 @@ def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
     heavy.flags.take = False  # not takeable: skipped
     free.cost = 1  # not above max (1): skipped
     newer.short_descr = "the newer loaf"
-    monkeypatch.setattr(random, "getrandbits", lambda n: 0 if n == 6 else 1)
+    pin_bits(monkeypatch, lambda n: 0 if n == 6 else 1)
     _awake_area(monkeypatch, room)
     _only(monkeypatch, mob)
     try:
@@ -188,7 +187,7 @@ def test_mobile_update_wanders_through_an_open_exit(
     mob.act.rem_bit(
         merc.ACT_SENTINEL | merc.ACT_SCAVENGER | merc.ACT_STAY_AREA | merc.ACT_OUTDOORS | merc.ACT_INDOORS
     )
-    monkeypatch.setattr(random, "getrandbits", lambda n: {3: 0, 5: door}[n])
+    pin_bits(monkeypatch, lambda n: {3: 0, 5: door}[n])
     _awake_area(monkeypatch, room)
     _only(monkeypatch, mob)
     try:

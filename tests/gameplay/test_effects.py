@@ -16,27 +16,27 @@ Two bugs in the port's acid_effect:
    each of the wearer's four armor slots (``ch->armor[i] += 1``) when the
    item is actually worn.
 
-Rolls are pinned via monkeypatch so these tests don't depend on random.randint:
-the "is this immune/no-op" roll (``randint(0, 4)``) is pinned away from 0, and
-the "does it hit" roll (``randint(1, 100)``) is pinned to 1, which always
-clears the stock chance clamp (minimum 5).
+Rolls are pinned via monkeypatch (helpers.pin_range) so these tests don't
+depend on the seed: the "is this immune/no-op" roll (``number_range(0, 4)``)
+is pinned away from 0, and the "does it hit" roll (``number_range(1, 100)``)
+is pinned to 1, which always clears the stock chance clamp (minimum 5).
 """
-from helpers import _room, make_pc, spawn_item
+from helpers import _room, make_pc, pin_range, spawn_item
 from rom24 import effects, handler_magic, instance, merc
 
 
 def _pin_rolls(monkeypatch):
-    """Pin effects.py's two number_range call sites (which draw through
-    random.randint) to deterministic values."""
+    """Pin effects.py's two number_range call sites to deterministic
+    values."""
 
-    def fake_randint(a, b):
+    def fake_range(a, b):
         if (a, b) == (0, 4):
             return 1  # never the 1-in-5 "no effect at all" roll
         if (a, b) == (1, 100):
             return 1  # always beats the stock chance clamp (min 5)
         return a
 
-    monkeypatch.setattr(effects.game_utils.random, "randint", fake_randint)
+    pin_range(monkeypatch, fake_range)
 
 
 def test_acid_destroys_floor_scroll(monkeypatch, booted_world):
@@ -127,15 +127,26 @@ def test_fire_effect_on_character_does_not_crash_at_non_multiple_of_ten_level(
     the fix is `level // 10`.
 
     Pin the save (not the roll) so the vulnerable branch is guaranteed to
-    run: the real random.randint is left alone, so a true regression here
-    would still raise.
+    run. The stock-shaped number_range (wave 4 Task 7) no longer raises on
+    a float bound, so every bound the rolls get is recorded and must be an
+    int, as C's int parameters are.
     """
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
+    real_range = effects.game_utils.number_range
+    bounds = []
+
+    def recording(a, b):
+        bounds.append((a, b))
+        return real_range(a, b)
+
+    monkeypatch.setattr(effects.game_utils, "number_range", recording)
     victim = make_pc(name="Scorchvictim", room_vnum=3001)
 
     effects.fire_effect(victim, 25, 50, merc.TARGET_CHAR)  # must not raise
 
     assert victim.is_affected(merc.AFF_BLIND), "the blind affect never landed"
+    assert (0, 2) in bounds
+    assert all(type(a) is int and type(b) is int for a, b in bounds), bounds
 
 
 def test_poison_effect_poisons_food(monkeypatch, booted_world):
@@ -167,14 +178,14 @@ def test_acid_chance_uses_stock_integer_division(monkeypatch, booted_world):
     chance (17.65) would have passed it (item destroyed).
     """
 
-    def fake_randint(a, b):
+    def fake_range(a, b):
         if (a, b) == (0, 4):
             return 1  # never the 1-in-5 "no effect at all" roll
         if (a, b) == (1, 100):
             return 17  # strictly between the int (16) and float (19.65) chance
         return a
 
-    monkeypatch.setattr(effects.game_utils.random, "randint", fake_randint)
+    pin_range(monkeypatch, fake_range)
     room = _room(3001)
     scroll = spawn_item(1362, room)  # "an old scroll", level 0, no special flags
     scroll_id = scroll.instance_id

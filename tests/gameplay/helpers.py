@@ -14,6 +14,7 @@ import shutil
 
 from rom24 import handler_pc, const, merc, instance, object_creator
 from rom24 import handler_item, living
+from rom24 import game_utils
 
 logger = logging.getLogger(__name__)
 
@@ -109,6 +110,36 @@ def spawn_item(vnum, dest):
     item = object_creator.create_item(instance.item_templates[vnum], 0)
     dest.put(item)
     return item
+
+
+# --- pinned rolls ---------------------------------------------------------
+#
+# Every game roll draws from the stock generator through game_utils
+# (number_range, number_bits, number_percent, number_door, number_fuzzy,
+# dice). A test that needs a roll pins the helper, not Python's random.
+
+
+def pin_range(monkeypatch, roll):
+    """Pin game_utils.number_range: roll(a, b) is the result of every call
+    that draws. The calls stock answers without a draw (0 and 0 gives 0;
+    b <= a gives a, db.c 2959-2963) keep their stock answer, so roll only
+    ever sees a < b. dice() rolls through number_range, so it is pinned
+    too."""
+
+    def number_range(a, b):
+        if a == 0 and b == 0:
+            return 0
+        if b - a + 1 <= 1:
+            return a
+        return roll(a, b)
+
+    monkeypatch.setattr(game_utils, "number_range", number_range)
+
+
+def pin_bits(monkeypatch, roll):
+    """Pin game_utils.number_bits: roll(width) is the result of each call.
+    number_fuzzy draws number_bits(2), so it is pinned too."""
+    monkeypatch.setattr(game_utils, "number_bits", roll)
 
 
 def run(pc, command):
@@ -262,10 +293,16 @@ def seed_digest(nodeid):
 
 
 def seed_rng(nodeid):
-    """Seed the game's RNG (the module-level random) for the test
-    `nodeid`, from the first 8 bytes of seed_digest(nodeid). The root
+    """Seed the game's RNGs for the test `nodeid`, from the first 8 bytes
+    of seed_digest(nodeid): the stock generator (rom24.stock_rng, every
+    game roll) with their low 32 bits, as srandom takes an unsigned int,
+    and the module-level random (port extras) with all 64. The root
     conftest's autouse _seed_rng calls this before every test."""
-    random.seed(int.from_bytes(seed_digest(nodeid)[:8], "big"))
+    from rom24 import stock_rng
+
+    seed = int.from_bytes(seed_digest(nodeid)[:8], "big")
+    stock_rng.srandom(seed & 0xFFFFFFFF)
+    random.seed(seed)
 
 
 class BootWorldChangedWarning(UserWarning):

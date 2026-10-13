@@ -36,12 +36,25 @@ silver or affects, and every boot object is still where it was. Area
 resets would be legitimate changes; none are due here.
 """
 import functools
-import random
+import sys
 
 import pytest
 
 from helpers import _room, make_pc, spawn_item, spawn_mob, tick_only
-from rom24 import comm, effects, fight, handler_game, hotfix, instance, merc, nanny, special, update
+from rom24 import (
+    comm,
+    effects,
+    fight,
+    game_utils,
+    handler_game,
+    hotfix,
+    instance,
+    merc,
+    nanny,
+    special,
+    stock_rng,
+    update,
+)
 from rom24.miniboa.telnet import TelnetClient
 
 ROOM = 1  # The Void (Limbo area): no exits, city sector, not safe
@@ -401,16 +414,18 @@ def _object_changes(before):
     )
 
 
-class _BreathHits:
-    """special.py's view of the random module while dragon() runs: its
-    one roll, `number_bits(3) == 0` (special.c 389, a 1-in-8 chance to
-    breathe on a foe), always hits. Every other draw is the real one."""
+def _breath_hits(real_bits):
+    """game_utils.number_bits while dragon() runs: special.py's own roll,
+    `number_bits(3) == 0` (special.c 389, a 1-in-8 chance to breathe on a
+    foe), always hits. Every other caller (the breath spells, the effects)
+    gets the real draw."""
 
-    def __getattr__(self, name):
-        return getattr(random, name)
+    def number_bits(width):
+        if sys._getframe(1).f_globals is vars(special):
+            return 0
+        return real_bits(width)
 
-    def getrandbits(self, k):
-        return 0
+    return number_bits
 
 
 def _sure_breath(real_dragon):
@@ -421,21 +436,21 @@ def _sure_breath(real_dragon):
 
     @functools.wraps(real_dragon)
     def dragon(ch, spell_name):
-        real_random = special.random
-        special.random = _BreathHits()
+        real_bits = game_utils.number_bits
+        game_utils.number_bits = _breath_hits(real_bits)
         try:
             return real_dragon(ch, spell_name)
         finally:
-            special.random = real_random
+            game_utils.number_bits = real_bits
 
     return dragon
 
 
 @pytest.fixture
 def pinned_tick(monkeypatch):
-    """200 pulses, seeded RNG, and every global the tick moves put back."""
-    state = random.getstate()
-    random.seed(20261009)
+    """200 pulses, seeded RNG, and every global the tick moves put back.
+    The root conftest seeds the RNG again before the next test."""
+    stock_rng.srandom(20261009)
     monkeypatch.setattr(update, "pulse_area", 50)
     monkeypatch.setattr(update, "pulse_music", 1)
     monkeypatch.setattr(update, "pulse_npc", 1)
@@ -455,10 +470,7 @@ def pinned_tick(monkeypatch):
     for area in instance.areas.values():
         monkeypatch.setattr(area, "age", 30 if area is limbo_area else 0)
         monkeypatch.setattr(area, "empty", area is not limbo_area)
-    try:
-        yield
-    finally:
-        random.setstate(state)
+    yield
 
 
 def test_update_handler_survives_200_pulses_in_a_busy_room(

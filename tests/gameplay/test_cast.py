@@ -8,14 +8,12 @@ Bug 2: a successful cast by an fMana (spellcasting) class -- mage or cleric --
 never called check_improve, because the call lived inside the wrong else
 branch (the non-fMana, 3/4-level branch).
 """
-import random
-
-from helpers import make_pc, spawn_item, run
+from helpers import make_pc, pin_range, spawn_item, run
 
 
 def test_cast_bless_other_player_blesses_target(booted_world, monkeypatch, discord):
     """`cast bless <other player>` blesses the target (TAR_OBJ_CHAR_DEF char path)."""
-    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # always win the skill roll
+    pin_range(monkeypatch, lambda a, b: 1)  # always win the skill roll
     caster = make_pc(name="Blesser", guild="cleric", level=20, room_vnum=3001)
     target = make_pc(name="Blessee", guild="cleric", level=20, room_vnum=3001)
     caster.learned["bless"] = 100
@@ -42,7 +40,7 @@ def test_cast_remove_curse_item_in_inventory_resolves_to_the_item(booted_world, 
     crashes any TAR_OBJ_CHAR_DEF spell -- bless or invis included -- cast on an
     object when it tries to add a real affect with a bitvector.
     """
-    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # always win the skill roll
+    pin_range(monkeypatch, lambda a, b: 1)  # always win the skill roll
     pc = make_pc(name="Uncurser", guild="cleric", level=20, room_vnum=3001)
     pc.learned["remove curse"] = 100
     pc.mana = 100
@@ -58,7 +56,7 @@ def test_cast_remove_curse_item_in_inventory_resolves_to_the_item(booted_world, 
 
 def test_successful_cast_calls_check_improve_true_for_mana_class(booted_world, monkeypatch, discord):
     """A successful cast by an fMana class calls check_improve(.., True, 1)."""
-    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # always win the skill roll
+    pin_range(monkeypatch, lambda a, b: 1)  # always win the skill roll
     pc = make_pc(name="Improver", guild="cleric", level=20, room_vnum=3001)
     pc.learned["bless"] = 100
     pc.mana = 100

@@ -1,5 +1,4 @@
 import os
-import random
 import shutil
 import time
 import json
@@ -1032,7 +1031,7 @@ class Pc(living.Living):
                 # the found message, 9-12 slap, and 13-15 fall through to no
                 # default (do nothing). randint(0, 12) dropped the 13-15
                 # no-op outcomes, making this always do something.
-                num = random.getrandbits(4)
+                num = game_utils.number_bits(4)
                 if num in [0, 1, 2, 3, 4, 5, 6, 7, 8]:
                     handler_game.act(
                         cmd.others_found, victim, None, ch, merc.TO_NOTVICT

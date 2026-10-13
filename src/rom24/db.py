@@ -18,6 +18,7 @@ from rom24 import instance
 from rom24 import ban
 from rom24 import music
 from rom24 import notes
+from rom24 import stock_rng
 
 
 def boot_db():
@@ -25,6 +26,9 @@ def boot_db():
     from rom24 import handler_room
     from rom24 import world_classes
 
+    # Stock boot_db 249-254: init_mm seeds the generator before the first
+    # roll (the weather's number_range in the time setup below).
+    init_mm()
     init_time()
     init_instance()
     read.read_tables()
@@ -478,9 +482,29 @@ def clear_char(ch):
     return
 
 
+def init_mm():
+    """Stock db.c init_mm (3027-3051): `srandom(time(NULL)^getpid())`.
+
+    The harness patch (tools/stock_c/patches/0002-harness.patch) seeds
+    `atoi(ROM_SEED)` instead, and zeroes the call counter, when ROM_HARNESS
+    is set. The port does the same with PYROM_RNG_SEED under
+    PYROM_HARNESS=1. Without the harness switch the seed variable does
+    nothing, as in stock."""
+    seed = os.environ.get("PYROM_RNG_SEED")
+    if settings.harness_on() and seed is not None:
+        stock_rng.srandom(game_utils.atoi(seed))
+        stock_rng.calls = 0
+    else:
+        stock_rng.srandom(int(time.time()) ^ os.getpid())
+
+
 def init_time():
-    lhour = (time.time() - 650336715) // (merc.PULSE_TICK // merc.PULSE_PER_SECOND)
-    lhour = int(lhour)
+    # Stock boot_db 262-263 reads current_time, the clock main() stamped
+    # before boot (the virtual epoch under the harness clock), not a
+    # fresh wall-clock read.
+    lhour = game_utils.c_div(
+        merc.current_time - 650336715, merc.PULSE_TICK // merc.PULSE_PER_SECOND
+    )
     handler_game.time_info.hour = lhour % 24
     lday = lhour // 24
     handler_game.time_info.day = int(lday % 35)

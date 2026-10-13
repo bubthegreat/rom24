@@ -5,13 +5,12 @@ update.c mobile_update (wander and scavenge odds) and char_update (wander home).
 """
 import copy
 import pathlib
-import random
 import re
 from types import SimpleNamespace
 
 import pytest
 
-from helpers import _room, spawn_item, spawn_mob
+from helpers import _room, pin_bits, pin_range, spawn_item, spawn_mob
 from rom24 import db, handler_magic, instance, merc, update
 
 
@@ -160,7 +159,7 @@ def test_r_reset_shuffles_every_exit(booted_world, monkeypatch, discord):
     monkeypatch.setattr(room, "exit", list(original))
     # number_range(d0, 5) always picks 5: every exit moves up one slot and the
     # last exit wraps to slot 0.
-    monkeypatch.setattr(random, "randint", lambda a, b: b)
+    pin_range(monkeypatch, lambda a, b: b)
 
     db.reset_area(SimpleNamespace(reset_list=[rand], player_count=0))
 
@@ -172,7 +171,7 @@ def test_r_reset_shuffles_every_exit(booted_world, monkeypatch, discord):
 
 
 class _Bits:
-    """Stand-in for random.getrandbits (stock number_bits) with scripted results."""
+    """Stand-in for game_utils.number_bits with scripted results."""
 
     def __init__(self, **script):
         self.script = {int(k[1:]): v for k, v in script.items()}
@@ -198,7 +197,7 @@ def walker(booted_world, monkeypatch):
     monkeypatch.setattr(instance, "characters", {mob.instance_id: mob})
     monkeypatch.setattr(mob.in_area, "empty", False)
     # The old port rolled randint for these checks; pin it to "yes".
-    monkeypatch.setattr(update.random, "randint", lambda a, b: a)
+    pin_range(monkeypatch, lambda a, b: a)
     north = room.exit[merc.DIR_NORTH]
     assert north and north.to_room and not north.exit_info.is_set(merc.EX_CLOSED)
     yield SimpleNamespace(
@@ -216,7 +215,7 @@ def walker(booted_world, monkeypatch):
 
 def test_mob_does_not_wander_when_number_bits_3_is_nonzero(walker, monkeypatch, discord):
     bits = _Bits(b3=1, b5=merc.DIR_NORTH)
-    monkeypatch.setattr(update.random, "getrandbits", bits)
+    pin_bits(monkeypatch, bits)
 
     update.npc_update()
 
@@ -227,7 +226,7 @@ def test_mob_does_not_wander_when_number_bits_3_is_nonzero(walker, monkeypatch, 
 
 def test_mob_does_not_wander_when_door_roll_is_above_5(walker, monkeypatch, discord):
     bits = _Bits(b3=0, b5=6)
-    monkeypatch.setattr(update.random, "getrandbits", bits)
+    pin_bits(monkeypatch, bits)
 
     update.npc_update()
 
@@ -238,7 +237,7 @@ def test_mob_does_not_wander_when_door_roll_is_above_5(walker, monkeypatch, disc
 
 def test_mob_wanders_through_the_rolled_door(walker, monkeypatch, discord):
     bits = _Bits(b3=0, b5=merc.DIR_NORTH)
-    monkeypatch.setattr(update.random, "getrandbits", bits)
+    pin_bits(monkeypatch, bits)
 
     update.npc_update()
 
@@ -255,7 +254,7 @@ def test_scavenger_uses_number_bits_6(walker, monkeypatch, discord, roll, takes)
     loot = spawn_item(3011, walker.room)  # bread: takeable
     loot.cost = 10 ** 9  # the most valuable thing in the room
     bits = _Bits(b6=roll)
-    monkeypatch.setattr(update.random, "getrandbits", bits)
+    pin_bits(monkeypatch, bits)
 
     try:
         update.npc_update()
@@ -398,7 +397,7 @@ def test_m_reset_replaces_an_extracted_mob_exactly_once(booted_world, discord):
 def test_g_reset_respects_the_item_world_limit(booted_world, monkeypatch, discord):
     mob_vnum, item_vnum = _unused_mob_vnum(), _unused_item_vnum()
     elsewhere = spawn_item(item_vnum, _room(3014))  # the one copy the limit allows
-    monkeypatch.setattr(random, "randint", lambda a, b: b)  # number_range(0,4) != 0
+    pin_range(monkeypatch, lambda a, b: b)  # number_range(0,4) != 0
     area = SimpleNamespace(
         reset_list=[_reset("M", mob_vnum, 1, 3001, 1), _reset("G", item_vnum, 1)],
         player_count=0,
@@ -454,7 +453,7 @@ def test_p_reset_fills_a_container_up_to_arg4(chest, discord):
 def test_p_reset_respects_the_item_world_limit(chest, monkeypatch, discord):
     item_vnum = _unused_item_vnum()
     elsewhere = spawn_item(item_vnum, _room(3014))
-    monkeypatch.setattr(random, "randint", lambda a, b: b)  # number_range(0,4) != 0
+    pin_range(monkeypatch, lambda a, b: b)  # number_range(0,4) != 0
     try:
         db.reset_area(_p_reset(chest, item_vnum, 1, 2))
 
@@ -526,13 +525,14 @@ def test_d_reset_sets_last(booted_world, monkeypatch, discord):
 
 # --- number_percent ---------------------------------------------------------------
 #
-# Stock number_percent() returns 1..100. The port inlines it as random.randint;
-# it rolled randint(1, 99), so a 100% chance could never miss.
+# Stock number_percent() returns 1..100. The port inlines it as
+# number_range(1, 100); it rolled randint(1, 99), so a 100% chance could never
+# miss.
 
 
 def test_number_percent_can_roll_100(monkeypatch):
     rolls = []
-    monkeypatch.setattr(random, "randint", lambda a, b: rolls.append((a, b)) or b)
+    pin_range(monkeypatch, lambda a, b: rolls.append((a, b)) or b)
 
     handler_magic.saves_dispel(10, 10, 5)  # one number_percent() roll
 
@@ -543,6 +543,6 @@ def test_no_percentile_roll_is_capped_at_99():
     src = pathlib.Path(db.__file__).parent.parent
     capped = sorted(
         str(path.relative_to(src)) for path in src.rglob("*.py")
-        if re.search(r"randint\(1,\s*99\)", path.read_text())
+        if re.search(r"(randint|number_range)\(1,\s*99\)", path.read_text())
     )
     assert capped == []

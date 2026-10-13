@@ -5,11 +5,10 @@ substitute_alias), magic.c (do_cast / spell_ventriloquate), act_wiz.c
 (do_ofind / do_mwhere / do_switch / do_return / do_disconnect / do_outfit),
 handler.c (wiznet).
 """
-import random
 import re
 from types import MethodType
 
-from helpers import make_pc, run, spawn_mob
+from helpers import make_pc, pin_range, run, spawn_mob
 
 from rom24 import comm, handler_game, instance, merc, nanny
 
@@ -169,7 +168,7 @@ def test_cast_sets_target_name_to_whole_remainder(booted_world, monkeypatch, dis
     after the spell name, not just the second word."""
     from rom24 import handler_magic, const
 
-    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # win concentration roll
+    pin_range(monkeypatch, lambda a, b: 1)  # win concentration roll
     seen = {}
 
     def _fake_spell_fun(sn, level, ch, vo, target):

@@ -5,13 +5,11 @@ Each test pins one divergence the audit found, against the stock C under
 docs/superpowers/audits/2026-10-09-fight-audit.md.
 
 RNG is pinned by monkeypatching game_utils.number_range (stock
-number_range / number_percent) or random.getrandbits (stock number_bits).
+number_range / number_percent) or game_utils.number_bits (helpers.pin_bits).
 """
-import random
-
 import pytest
 
-from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from helpers import _room, make_pc, pin_bits, run, spawn_item, spawn_mob
 from rom24 import (
     const,
     effects,
@@ -328,7 +326,7 @@ def test_death_cry_does_not_move_the_dying_char(monkeypatch, discord, booted_wor
     mob.affect_add(af)
     # number_bits(4) == 8: the plain death cry. Any number_bits(6) (plague
     # spread) rolls 0, and every save fails.
-    monkeypatch.setattr(random, "getrandbits", lambda n: 8 if n == 4 else 0)
+    pin_bits(monkeypatch, lambda n: 8 if n == 4 else 0)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
     people_before = list(room.people)
     try:

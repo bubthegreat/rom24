@@ -1,4 +1,3 @@
-import random
 import logging
 
 logger = logging.getLogger(__name__)
@@ -210,7 +209,7 @@ def spec_nasty(ch):
     # Stock switches on number_bits(2) (0..3): case 0 steal, case 1 flee,
     # default (2 and 3) do nothing. randint(0, 2) only ever produced 0..2,
     # so "do nothing" fired 1/3 of the time instead of stock's 2/4 (1/2).
-    num = random.getrandbits(2)
+    num = game_utils.number_bits(2)
     if num == 0:
         handler_game.act(
             "$n rips apart your coin purse, spilling your gold!",
@@ -250,7 +249,7 @@ def dragon(ch, spell_name):
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
         # Stock: number_bits(3) == 0 (1/8 chance), not number_bits(2).
-        if vch.fighting == ch and random.getrandbits(3) == 0:
+        if vch.fighting == ch and game_utils.number_bits(3) == 0:
             victim = vch
             break
 
@@ -272,7 +271,7 @@ def spec_breath_any(ch):
     # Stock switches on number_bits(3) (0..7) with a weighted mapping, not a
     # uniform pick over the 5 breath types: 0->fire, 1-2->lightning,
     # 3->gas, 4->acid, 5-7->frost.
-    bits = random.getrandbits(3)
+    bits = game_utils.number_bits(3)
     if bits == 0:
         return spec_breath_fire(ch)
     elif bits in (1, 2):
@@ -400,7 +399,7 @@ def spec_cast_cleric(ch):
 
     while True:
         # Stock switches on number_bits(4) (0..15); randint(0, 16) added a 17th outcome.
-        num = random.getrandbits(4)
+        num = game_utils.number_bits(4)
         if num == 0:
             min_level = 0
             spell = "blindness"
@@ -481,7 +480,7 @@ def spec_cast_mage(ch):
 
     while True:
         # Stock switches on number_bits(4) (0..15); randint(0, 16) added a 17th outcome.
-        num = random.getrandbits(4)
+        num = game_utils.number_bits(4)
         if num == 0:
             min_level = 0
             spell = "blindness"
@@ -540,7 +539,7 @@ def spec_cast_undead(ch):
 
     while True:
         # Stock switches on number_bits(4) (0..15); randint(0, 16) added a 17th outcome.
-        num = random.getrandbits(4)
+        num = game_utils.number_bits(4)
         if num == 0:
             min_level = 0
             spell = "curse"

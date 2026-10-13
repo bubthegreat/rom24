@@ -24,15 +24,13 @@ Root causes fixed:
    anyone else was standing in the room -- which is exactly when a dragon's
    breath attack fires.
 """
-import random
-
 from rom24 import const, handler_game, handler_magic, instance, merc
-from helpers import _room, make_pc, spawn_item, spawn_mob, run
+from helpers import _room, make_pc, pin_range, spawn_item, spawn_mob, run
 
 
 def test_cast_enchant_weapon_raises_hit_and_dam(booted_world, monkeypatch, discord):
     """`cast 'enchant weapon'` adds hitroll/damroll affects on a forced-success roll."""
-    monkeypatch.setattr(random, "randint", lambda a, b: 50)  # win the skill roll and land a plain success
+    pin_range(monkeypatch, lambda a, b: 50)  # win the skill roll and land a plain success
     pc = make_pc(name="Enchanter", guild="mage", level=50, room_vnum=3001)
     pc.learned["enchant weapon"] = 100
     pc.mana = 500
@@ -58,7 +56,7 @@ def test_enchant_armor_lowers_ac(booted_world, monkeypatch, discord):
     sidestepping the need to know a keyword for a dynamically-found armor
     template.
     """
-    monkeypatch.setattr(random, "randint", lambda a, b: 50)
+    pin_range(monkeypatch, lambda a, b: 50)
     pc = make_pc(name="Armorer", guild="mage", level=50, room_vnum=3001)
     armor_vnum = next(
         vnum
@@ -91,7 +89,7 @@ def test_enchant_armor_destroyed_returns_without_falling_into_disenchant(
     object (removing its affects, sending a second "glows brightly" message)
     -- unlike `spell_enchant_weapon.py`, which already has the `return`.
     """
-    monkeypatch.setattr(random, "randint", lambda a, b: 1)  # land in the destroy branch
+    pin_range(monkeypatch, lambda a, b: 1)  # land in the destroy branch
     pc = make_pc(name="Unlucky", guild="mage", level=50, room_vnum=3001)
     armor_vnum = next(
         vnum
@@ -122,7 +120,7 @@ def test_enchant_armor_destroyed_returns_without_falling_into_disenchant(
 
 def test_cast_remove_curse_clears_nodrop_and_noremove(booted_world, monkeypatch, discord):
     """`cast 'remove curse'` clears NODROP/NOREMOVE on a cursed inventory item."""
-    monkeypatch.setattr(random, "randint", lambda a, b: 50)  # win the skill roll and the dispel check
+    pin_range(monkeypatch, lambda a, b: 50)  # win the skill roll and the dispel check
     pc = make_pc(name="Uncurser", guild="cleric", level=50, room_vnum=3001)
     pc.learned["remove curse"] = 100
     pc.mana = 100
@@ -139,7 +137,7 @@ def test_cast_remove_curse_clears_nodrop_and_noremove(booted_world, monkeypatch,
 
 def test_cast_bless_item_sets_bless_flag(booted_world, monkeypatch, discord):
     """`cast bless <item>` sets the BLESS flag on a carried item."""
-    monkeypatch.setattr(random, "randint", lambda a, b: 50)  # win the skill roll
+    pin_range(monkeypatch, lambda a, b: 50)  # win the skill roll
     pc = make_pc(name="Blesser", guild="cleric", level=50, room_vnum=3001)
     pc.learned["bless"] = 100
     pc.mana = 100
@@ -162,7 +160,7 @@ def test_cast_bless_evil_item_without_curse_affect_clears_evil(
     and fell into the "too powerful" message whenever no curse affect was
     found, even when the dispel attempt itself succeeded.
     """
-    monkeypatch.setattr(random, "randint", lambda a, b: 50)  # win the skill roll
+    pin_range(monkeypatch, lambda a, b: 50)  # win the skill roll
     monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **kw: False)  # dispel succeeds
     pc = make_pc(name="Purifier", guild="cleric", level=50, room_vnum=3001)
     pc.learned["bless"] = 100
@@ -184,7 +182,7 @@ def test_cast_invis_item_in_inventory_makes_it_invisible(booted_world, monkeypat
     affect (ITEM_INVIS) to an object called `.intersection()` on a
     comma-joined display string.
     """
-    monkeypatch.setattr(random, "randint", lambda a, b: 50)  # win the skill roll
+    pin_range(monkeypatch, lambda a, b: 50)  # win the skill roll
     pc = make_pc(name="Vanisher", guild="mage", level=50, room_vnum=3001)
     pc.learned["invisibility"] = 100
     pc.mana = 100
@@ -204,7 +202,7 @@ def test_dragon_fire_breath_damages_player_without_crashing(booted_world, monkey
     up with a KeyError the moment it hit a person's id while "nailing objects
     on the floor" -- i.e. every time anyone stood in the room with the dragon.
     """
-    monkeypatch.setattr(random, "randint", lambda a, b: a)  # deterministic, always non-zero damage
+    pin_range(monkeypatch, lambda a, b: a)  # deterministic, always non-zero damage
     room = _room(3001)
     dragon = spawn_mob(3068, room, level=60)
     dragon.position = merc.POS_FIGHTING
@@ -236,7 +234,7 @@ def test_dragon_fire_breath_burns_a_carried_item_to_destruction(
     on 0 (burn_proof/no_purge/``random.randint(0,4)==0`` all `return`
     early), so an item never actually burns there. Force every
     probability gate to the OTHER side here and assert the item is gone."""
-    monkeypatch.setattr(random, "randint", lambda a, b: max(a, 1))
+    pin_range(monkeypatch, lambda a, b: max(a, 1))
     room = _room(3001)
     dragon = spawn_mob(3068, room, level=60)
     dragon.position = merc.POS_FIGHTING

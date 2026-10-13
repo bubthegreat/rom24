@@ -16,7 +16,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
 from rom24 import (
     db,
     fight,
@@ -237,7 +237,7 @@ def test_aggr_update_survives_a_pet_owner_killed_mid_loop(
     _give_pet(pc, pet)
     assert list(pc.in_room.people) == [pc.instance_id, brute.instance_id, pet.instance_id]
     monkeypatch.setattr(pc.in_area, "empty", False)
-    monkeypatch.setattr(update.random, "randint", lambda a, b: b)  # always attack
+    pin_range(monkeypatch, lambda a, b: b)  # always attack
     monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: fight.raw_kill(victim))
     monkeypatch.setattr(
         instance, "characters", {c.instance_id: c for c in (pc, brute, pet)}
@@ -808,11 +808,11 @@ def test_p_reset_fills_the_newest_container(booted_world, discord):
 def test_number_fuzzy_follows_stock_number_bits_2(monkeypatch, bits, number, expected):
     widths = []
 
-    def getrandbits(width):
+    def number_bits(width):
         widths.append(width)
         return bits
 
-    monkeypatch.setattr(game_utils.random, "getrandbits", getrandbits)
+    pin_bits(monkeypatch, number_bits)
 
     assert game_utils.number_fuzzy(number) == expected
     assert widths == [2]

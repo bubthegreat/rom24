@@ -20,18 +20,16 @@ another test file.
 import tempfile
 import time as time_mod
 
-import random
-
-from helpers import make_pc, spawn_mob
+from helpers import make_pc, pin_range, spawn_mob
 
 from rom24 import comm, merc, fight, settings, handler_pc
 
 
 def _pin_randint_low(monkeypatch):
-    """Stock's number_range(a, b) is random.randint(a, b). Pin it to the low
-    end of the range so xp_compute's output is a single deterministic value
-    instead of a range."""
-    monkeypatch.setattr(random, "randint", lambda a, b: a)
+    """Pin stock's number_range(a, b) to the low end of the range so
+    xp_compute's output is a single deterministic value instead of a
+    range."""
+    pin_range(monkeypatch, lambda a, b: a)
 
 
 def test_tick_clock_sets_current_time_to_wall_clock(monkeypatch):

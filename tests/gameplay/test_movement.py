@@ -5,7 +5,7 @@ changes rooms, and that a closed exit stops the move instead of silently
 teleporting through it.
 """
 from helpers import make_pc, spawn_mob, run, _room
-from rom24 import handler_room, merc, settings
+from rom24 import game_utils, merc, settings
 
 
 def test_move_changes_room(booted_world):
@@ -48,7 +48,7 @@ def test_flee_moves_pc_stops_fighting_and_loses_exp(booted_world, discord, monke
     exp_before = pc.exp = 2000  # above the level floor, well below the next level-up
     before_room = pc.in_room.instance_id
     # Force a known, open exit (south, matching test_move_changes_room).
-    monkeypatch.setattr(handler_room, "number_door", lambda *a, **k: merc.DIR_SOUTH)
+    monkeypatch.setattr(game_utils, "number_door", lambda: merc.DIR_SOUTH)
 
     out = run(pc, "flee")
 
@@ -72,7 +72,7 @@ def test_flee_announces_in_the_room_fled_from(booted_world, discord, monkeypatch
     victim.fighting = pc
     pc.position = merc.POS_FIGHTING
     victim.position = merc.POS_FIGHTING
-    monkeypatch.setattr(handler_room, "number_door", lambda *a, **k: merc.DIR_SOUTH)
+    monkeypatch.setattr(game_utils, "number_door", lambda: merc.DIR_SOUTH)
 
     run(pc, "flee")
 

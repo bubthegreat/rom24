@@ -13,12 +13,11 @@ only; ITEM_TAKE and ITEM_NO_SAC are wear flags).
 import json
 import logging
 import os
-import random
 from types import SimpleNamespace
 
 import pytest
 
-from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
 from rom24 import const, db, effects, handler_pc, instance, merc, settings, update
 
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
@@ -170,7 +169,7 @@ def test_a_missing_furniture_id_reads_as_no_furniture(booted_world, discord):
 def _burn_everything(monkeypatch):
     # randint(0, 4) never rolls the 0 that spares an item, and the
     # randint(1, 100) chance roll always lands under the chance.
-    monkeypatch.setattr(random, "randint", lambda a, b: max(a, 1))
+    pin_range(monkeypatch, lambda a, b: max(a, 1))
 
 
 def test_fire_on_a_floor_scroll_burns_it_in_an_occupied_room(
@@ -236,12 +235,10 @@ def test_disenchant_clears_extra_flags_but_keeps_take_and_no_sac(
     item.flags.no_drop = True
     item.flags.no_sac = True
     assert item.flags.take
-    randint = random.randint
-    monkeypatch.setattr(random, "randint", lambda a, b: 4)  # the disenchant band at level 1
+    with monkeypatch.context() as pinned:
+        pin_range(pinned, lambda a, b: 4)  # the disenchant band at level 1
+        const.skill_table[spell].spell_fun(spell, 1, pc, item, merc.TARGET_ITEM)
 
-    const.skill_table[spell].spell_fun(spell, 1, pc, item, merc.TARGET_ITEM)
-
-    monkeypatch.setattr(random, "randint", randint)
     assert "glows brightly, then fades" in "".join(pc.captured)
     assert not item.flags.glow and not item.flags.no_drop  # extra flags cleared
     assert item.flags.take and item.flags.no_sac  # wear flags kept

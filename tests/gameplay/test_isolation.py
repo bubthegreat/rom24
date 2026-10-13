@@ -206,32 +206,55 @@ def test_the_seed_is_the_salted_node_id(monkeypatch):
     assert seed_digest("a/b.py::t") == hashlib.sha256(b"xa/b.py::t").digest()
 
 
+def _stock_first_draw(seed):
+    """The first glibc random() after srandom(seed). It reseeds the stock
+    generator; the root conftest seeds it again before the next test."""
+    from rom24 import stock_rng
+
+    stock_rng.srandom(seed)
+    return stock_rng.random()
+
+
 def test_seed_rng_uses_the_salt(monkeypatch):
     """helpers.seed_rng is the body of the root conftest's _seed_rng. With
-    a salt set, the game's RNG draws what the salted digest gives, which
-    is not what the bare node id gives."""
+    a salt set, the game's RNGs draw what the salted digest gives, which
+    is not what the bare node id gives: the stock generator (every game
+    roll, wave 4 Task 7) from the digest's first 8 bytes cut to 32 bits,
+    and the module-level random from all 8."""
     import hashlib
     import random
 
     from helpers import seed_rng
+    from rom24 import stock_rng
+
+    def seed_of(text):
+        return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "big")
 
     def first_draw(text):
-        seed = int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "big")
-        return random.Random(seed).random()
+        return random.Random(seed_of(text)).random()
 
     monkeypatch.setenv("PYROM_TEST_SEED_SALT", "x")
     seed_rng("a/b.py::t")
+    stock_draw = stock_rng.random()
     assert random.random() == first_draw("xa/b.py::t")
     assert first_draw("xa/b.py::t") != first_draw("a/b.py::t")
+    salted = seed_of("xa/b.py::t") & 0xFFFFFFFF
+    assert stock_draw == _stock_first_draw(salted)
+    assert stock_draw != _stock_first_draw(seed_of("a/b.py::t") & 0xFFFFFFFF)
 
 
 def test_the_rng_is_seeded_from_the_seed_digest(request):
-    """The autouse _seed_rng fixture seeds the game's RNG (the module-level
-    random) from seed_digest, with whatever salt this run has."""
+    """The autouse _seed_rng fixture seeds the game's RNGs from
+    seed_digest, with whatever salt this run has: the stock generator and
+    the module-level random."""
     import random
 
     from helpers import seed_digest
+    from rom24 import stock_rng
 
+    stock_draw = stock_rng.random()
     digest = seed_digest(request.node.nodeid)
-    expected = random.Random(int.from_bytes(digest[:8], "big")).random()
+    seed = int.from_bytes(digest[:8], "big")
+    expected = random.Random(seed).random()
     assert random.random() == expected
+    assert stock_draw == _stock_first_draw(seed & 0xFFFFFFFF)

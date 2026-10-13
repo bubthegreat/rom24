@@ -236,10 +236,10 @@ def test_fire_random_draws_nothing_without_progs(booted_world, monkeypatch):
 
     The mob is isolated (area.empty, no spec_fun, ACT_UPDATE_ALWAYS off) so
     fire_random's call is the only thing npc_update() can draw from for it
-    (update.py 298-299 continues right after fire_random)."""
-    import random as random_module
-
-    from rom24 import update
+    (update.py 298-299 continues right after fire_random). Every game
+    roll draws through game_utils.number_mm, which stock_rng.calls counts.
+    """
+    from rom24 import stock_rng, update
 
     mob = spawn_mob(CITYGUARD, _room(ROOM))
     mob.spec_fun = None
@@ -249,29 +249,15 @@ def test_fire_random_draws_nothing_without_progs(booted_world, monkeypatch):
 
     assert prog_triggers._random.get(mob.vnum) is None
 
-    counter = {"n": 0}
-    real_randint = random_module.randint
-    real_getrandbits = random_module.getrandbits
-
-    def randint(*args, **kwargs):
-        counter["n"] += 1
-        return real_randint(*args, **kwargs)
-
-    def getrandbits(*args, **kwargs):
-        counter["n"] += 1
-        return real_getrandbits(*args, **kwargs)
-
-    monkeypatch.setattr(random_module, "randint", randint)
-    monkeypatch.setattr(random_module, "getrandbits", getrandbits)
-
     try:
+        before = stock_rng.calls
         update.npc_update()
-        real_count = counter["n"]
+        real_count = stock_rng.calls - before
 
-        counter["n"] = 0
         monkeypatch.setattr(prog_triggers, "fire_random", lambda npc: None)
+        before = stock_rng.calls
         update.npc_update()
-        noop_count = counter["n"]
+        noop_count = stock_rng.calls - before
 
         assert real_count == noop_count == 0
     finally:

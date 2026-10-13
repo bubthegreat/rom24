@@ -14,9 +14,7 @@ Items 2-3: fight.death_cry (stock fight.c:1552).
 - Stock always obj_to_room()s the body part. Only the poison/trash change is
   limited to ITEM_FOOD.
 """
-import random
-
-from helpers import _room, make_pc, run, spawn_mob
+from helpers import _room, make_pc, pin_bits, run, spawn_mob
 from rom24 import fight, handler_game, handler_magic, instance, merc
 
 CITYGUARD = 3068
@@ -49,7 +47,7 @@ def test_plague_carrier_walks_in_and_infects_a_bystander(
     destination = instance.rooms[host.in_room.exit[merc.DIR_SOUTH].to_room]
     bystander = make_pc(name="Plaguebystander31", room_vnum=destination.vnum, level=10)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
-    monkeypatch.setattr(random, "getrandbits", lambda bits: 0)  # number_bits(6) == 0
+    pin_bits(monkeypatch, lambda bits: 0)  # number_bits(6) == 0
     try:
         run(host, "south")
 
@@ -74,7 +72,7 @@ def _death_cry(monkeypatch, victim, bits):
     room = victim.in_room
     observer = make_pc(name="Deathcrywitness3%d" % bits, room_vnum=room.vnum)
     before = set(room.items)
-    monkeypatch.setattr(random, "getrandbits", lambda n: bits)
+    pin_bits(monkeypatch, lambda n: bits)
     try:
         fight.death_cry(victim)
         left = [instance.items[i] for i in room.items if i not in before]

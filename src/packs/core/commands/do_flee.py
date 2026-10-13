@@ -3,7 +3,6 @@ import logging
 logger = logging.getLogger(__name__)
 
 from rom24 import handler_game
-from rom24 import handler_room
 from rom24 import handler_ch
 from rom24 import state_checks
 from rom24 import merc
@@ -27,7 +26,7 @@ def do_flee(ctx):
 
     was_in = ch.in_room
     for attempt in range(6):
-        door = handler_room.number_door()
+        door = game_utils.number_door()  # stock fight.c 2823
         pexit = was_in.exit[door]
         if (
             not pexit

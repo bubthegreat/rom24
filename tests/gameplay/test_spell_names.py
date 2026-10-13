@@ -17,7 +17,7 @@ with stock:
 - ``do_recite`` only showed the recite messages when a target argument was
   given; stock always shows them.
 """
-from helpers import _room, make_pc, run, spawn_item, spawn_mob
+from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
 from rom24 import const, fight, handler_game, handler_magic, instance, merc, special
 
 MOB_VNUM = 3068  # a cityguard (killable, not protected)
@@ -151,9 +151,10 @@ def test_obj_cast_spell_unknown_sn_is_silent_not_raises(capsys):
 
 def test_spec_cast_adept_can_cast_armor_with_pinned_randomness(booted_world, monkeypatch):
     """random.randint(1, 15) can never roll the stock number_bits(4) value 0
-    (the armor case). Pin randint to always return the low end of its range:
-    with the old (1, 15) call that rolls case 1 ('bless'), not case 0."""
-    monkeypatch.setattr(special.random, "randint", lambda a, b: a)
+    (the armor case). Pin number_range to always return the low end of its
+    range: with the old (1, 15) call that rolls case 1 ('bless'), not case
+    0."""
+    pin_range(monkeypatch, lambda a, b: a)
     limbo = _room(merc.ROOM_VNUM_LIMBO)
     adept = spawn_mob(MOB_VNUM, limbo, level=30)
     newbie = make_pc(name="Armortarget", room_vnum=merc.ROOM_VNUM_LIMBO, level=5)

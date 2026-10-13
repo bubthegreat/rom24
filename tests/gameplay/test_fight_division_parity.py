@@ -23,8 +23,8 @@ A hit always leaves the victim with less hit than before (damage floors at
 1); a miss leaves hit unchanged. So the hit/miss outcome at diceroll=14 is a
 direct, deterministic witness of truncating vs. floor division.
 """
-from helpers import _room, make_pc, spawn_mob
-from rom24 import fight, merc, state_checks
+from helpers import _room, make_pc, pin_range, spawn_mob
+from rom24 import fight, game_utils, merc, state_checks
 
 
 def test_one_hit_ac_division_truncates_toward_zero(monkeypatch, booted_world):
@@ -45,15 +45,15 @@ def test_one_hit_ac_division_truncates_toward_zero(monkeypatch, booted_world):
     monkeypatch.setattr(state_checks, "GET_DAMROLL", lambda ch: 0)
 
     calls = {"n": 0}
-    real_randint = fight.random.randint
+    real_range = game_utils.number_range
 
-    def fake_randint(a, b):
+    def fake_range(a, b):
         calls["n"] += 1
         if calls["n"] == 1:
             return 14  # the diceroll
-        return real_randint(a, b)
+        return real_range(a, b)
 
-    monkeypatch.setattr(fight.random, "randint", fake_randint)
+    pin_range(monkeypatch, fake_range)
 
     try:
         fight.one_hit(attacker, victim, merc.TYPE_UNDEFINED)

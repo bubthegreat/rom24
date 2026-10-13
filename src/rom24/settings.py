@@ -6,7 +6,9 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 # Game settings
-PORT = 1337
+# The game port. PYROM_PORT lets the differential harness (wave 4 Task 8)
+# start the port on a free port.
+PORT = int(os.environ.get("PYROM_PORT", "1337"))
 WIZLOCK = False
 NEWLOCK = False
 ENCRYPT_PASSWORD = True
@@ -95,4 +97,18 @@ REMOVE_ALL = False
 # closed, and only the proxy may reach the game port. DEPLOYMENT.md has the
 # safe order for turning it on (PROXY v1 at the route first).
 PROXY_PROTOCOL = os.environ.get("PYROM_PROXY_PROTOCOL", "") in ("1", "true", "yes")
+
+# The differential harness (parity wave 4 Task 7; tools/stock_c/README.md).
+# PYROM_HARNESS=1 turns on the harness-only features, as ROM_HARNESS does
+# for the stock C build: the rngseed and rngstat commands, PYROM_RNG_SEED at
+# boot, the PYROM_EPOCH virtual clock and PYROM_LOCKSTEP_PORT lockstep mode.
+# Unset, the command table and the game loop are exactly as before.
+HARNESS_ENV = "PYROM_HARNESS"
+
+
+def harness_on():
+    """Whether PYROM_HARNESS=1 is set (read when asked, not at import)."""
+    return os.environ.get(HARNESS_ENV) == "1"
+
+
 SAVE_LIMITER = 300  # Only save files every N seconds, unless forced.
