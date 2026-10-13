@@ -373,3 +373,34 @@ def test_the_sites_lines_name_the_host_without_the_client_port(new_login, monkey
         assert discord.drain() == []
     finally:
         _gone(d.character)
+
+
+def test_an_unsaved_playing_character_is_taken_over_by_a_name_in_another_case(new_login, discord):
+    """Fix round 1, I2 (the reviewer's case). "McHonk" plays and was never
+    saved, so the only match is the one in the game. A second connection
+    types "mchonk": check_reconnect hands it the password (comm.c
+    2251-2255), check_playing finds the player with str_cmp (2296-2302)
+    and asks; "y" closes the old connection with str_cmp
+    (CON_BREAK_CONNECT, 1695-1697) and check_reconnect takes McHonk over.
+    With `==` in check_playing, the second connection enters the game as
+    a blank "Mchonk"; with `!=` in CON_BREAK_CONNECT, the old connection
+    stays and "Reconnect attempt failed."."""
+    d = new_login
+    ch = None
+    try:
+        _to(d, _creation("McHonk"))
+        ch = d.character
+        d2 = _connect()
+        _type(d2, "mchonk")
+        out = _type(d2, PASSWORD)
+        assert "That character is already playing.\nDo you wish to connect anyway (Y/N)?" in out, out
+        out = _type(d2, "y")
+        assert "Reconnecting." in out, out
+        assert "Reconnect attempt failed." not in out
+        assert _closed(d), "the old connection is broken"
+        assert d2.character is ch and ch.desc is d2
+        assert d2.is_connected(nanny.con_playing)
+        assert ch.name == "McHonk"
+        assert discord.drain() == []
+    finally:
+        _gone(ch)
