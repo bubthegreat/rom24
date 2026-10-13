@@ -31,6 +31,7 @@ import sys
 import socket
 import time
 import logging
+from collections import deque
 
 logger = logging.getLogger(__name__)
 
@@ -171,6 +172,12 @@ class TelnetClient(object):
         self.columns = 80
         self.rows = 24
         self.send_pending = False
+        # The output queue (backlog Robustness 2): a deque of chunks
+        # instead of one str, so an append (queue_output) costs only the
+        # appended text. `self.send_buffer = ""` below goes through the
+        # property setter and clears it.
+        self._out = deque()
+        self._out_len = 0
         self.send_buffer = ""
         self.recv_buffer = ""
         self.bytes_sent = 0
@@ -200,6 +207,58 @@ class TelnetClient(object):
         self.telnet_echo_password = False  # Echo back '*' for passwords?
         self.telnet_sb_buffer = ""  # Buffer for sub-negotiations
         self.telnet_sb_cut = False  # Did this subnegotiation pass SB_MAX?
+
+    def queue_output(self, text):
+        """Append text to the output queue. Backlog Robustness 2: this
+        costs only the appended text, not the whole queue (a plain
+        ``send_buffer += text`` copied everything pending, each time)."""
+        if text:
+            self._out.append(text)
+            self._out_len += len(text)
+
+    def queued_output(self):
+        """The number of characters waiting in the output queue."""
+        return self._out_len
+
+    @property
+    def send_buffer(self):
+        """Read-write for the ~100 existing tests. A read joins every
+        chunk into one and keeps that one chunk, so repeated reads do not
+        re-join each time."""
+        if len(self._out) > 1:
+            joined = "".join(self._out)
+            self._out.clear()
+            self._out.append(joined)
+        return self._out[0] if self._out else ""
+
+    @send_buffer.setter
+    def send_buffer(self, text):
+        self._out.clear()
+        self._out_len = 0
+        self.queue_output(text)
+
+    def _take_front(self, limit):
+        """Up to `limit` characters from the front of the queue, without
+        removing them (socket_send removes only what the socket took)."""
+        parts, size = [], 0
+        for chunk in self._out:
+            if size >= limit:
+                break
+            parts.append(chunk[: limit - size])
+            size += len(parts[-1])
+        return "".join(parts)
+
+    def _drop_front(self, count):
+        """Remove `count` characters from the front of the queue."""
+        self._out_len -= count
+        while count:
+            head = self._out[0]
+            if len(head) <= count:
+                self._out.popleft()
+                count -= len(head)
+            else:
+                self._out[0] = head[count:]
+                count = 0
 
     def get_command(self):
         """
@@ -236,7 +295,7 @@ class TelnetClient(object):
                 text = color_convert(
                     text, "pyom", terminal
                 )  # Note self.terminal_type is negotiated
-            self.send_buffer += text.replace("\n", "\r\n")
+            self.queue_output(text.replace("\n", "\r\n"))
             self.send_pending = True
 
     # def send_cc(self, text):
@@ -335,19 +394,21 @@ class TelnetClient(object):
         """
         Called by TelnetServer when send data is ready.
         """
-        if len(self.send_buffer):
+        if self.queued_output():
             try:
                 # convert to ansi before sending; "?" for characters cp1252
                 # lacks. cp1252 is one byte a character, so `sent` counts
-                # characters of send_buffer too.
-                chunk = bytes(self.send_buffer[:SEND_SLICE], "cp1252", "replace")
+                # characters of the queue too. _take_front reads only the
+                # slice to encode, so a queue bigger than SEND_SLICE is
+                # not copied whole here either.
+                chunk = bytes(self._take_front(SEND_SLICE), "cp1252", "replace")
                 sent = self.sock.send(chunk)
             except socket.error as err:
                 logger.error("SEND error '{}' from {}".format(err, self.addrport()))
                 self.active = False
                 return
             self.bytes_sent += sent
-            self.send_buffer = self.send_buffer[sent:]
+            self._drop_front(sent)
         else:
             self.send_pending = False
 
@@ -367,7 +428,7 @@ class TelnetClient(object):
         when the last input pass ended is read again: more input there
         gets the stock kick (socket_recv). Nothing is read while more than
         OUTPUT_HOLD of output waits for the client."""
-        if len(self.send_buffer) > OUTPUT_HOLD:
+        if self.queued_output() > OUTPUT_HOLD:
             return False
         return self.unread() < INPUT_CAP or self.full_at_pass
 
@@ -491,11 +552,11 @@ class TelnetClient(object):
         Echo a character back to the client and convert LF into CR\\LF.
         """
         if byte == "\n":
-            self.send_buffer += "\r"
+            self.queue_output("\r")
         if self.telnet_echo_password:
-            self.send_buffer += "*"
+            self.queue_output("*")
         else:
-            self.send_buffer += byte
+            self.queue_output(byte)
 
     def _iac_sniffer(self, byte):
         """

@@ -115,6 +115,20 @@ def process_input():
             d.full_at_pass = unread() >= INPUT_CAP
 
 
+def _queued_output(d):
+    """Characters waiting in a descriptor's output queue, for a
+    truthiness or length check (backlog Robustness 2). A real
+    TelnetClient exposes queued_output(), an O(1) counter, so this never
+    joins the queue just to check it. A test double with no socket may
+    only set ``send_buffer`` by hand (never calling queue_output), so
+    this falls back to that attribute's length, the same value these
+    checks read before TelnetClient's queue became chunks."""
+    queued = getattr(d, "queued_output", None)
+    if queued is not None:
+        return queued()
+    return len(getattr(d, "send_buffer", ""))
+
+
 def process_output_pass(out_set=None):
     """Stock comm.c game_loop_unix's output pass (785-803): process_output
     for each descriptor that read a line this pass or has output waiting,
@@ -151,7 +165,7 @@ def process_output_pass(out_set=None):
     for d in walk:
         if not d.active or d not in merc.descriptor_list:
             continue  # an earlier descriptor's output closed this one
-        if not (getattr(d, "fcommand", False) or getattr(d, "send_buffer", "")):
+        if not (getattr(d, "fcommand", False) or _queued_output(d)):
             continue
         if id(d) not in writable:
             continue
@@ -314,7 +328,7 @@ def write_to_buffer(d, txt, *args, **kwargs):
     if not isinstance(txt, str) or not txt or txt.startswith(IAC):
         d.raw_send(txt, *args, **kwargs)
         return
-    if not d.send_buffer:
+    if not _queued_output(d):
         # Nothing is waiting, so a snooper has seen everything before this.
         d.snoop_text = []
         if not getattr(d, "fcommand", False):
@@ -469,7 +483,7 @@ def process_output(self):
     ch = handler_ch.CH(self)
     # Stock runs this for a descriptor with output waiting or a line read
     # this pass (d->fcommand). Test stand-ins may lack the flag.
-    prompt_due = self.send_buffer or getattr(self, "fcommand", False)
+    prompt_due = _queued_output(self) or getattr(self, "fcommand", False)
     # A broken prompt reaches only this player; their queued output still goes out.
     with boundary.guard("output", ch=ch, trips=False):
         # Stock process_output: while paged text is waiting, this line
@@ -541,7 +555,7 @@ def _snoop_output(d):
     character's name, "> ", and all the output about to go out."""
     snooped = "".join(getattr(d, "snoop_text", []))
     d.snoop_text = []
-    if snooped and d.send_buffer and d.snoop_by is not None:
+    if snooped and _queued_output(d) and d.snoop_by is not None:
         if d.character is not None:
             d.snoop_by.send(d.character.name)
         d.snoop_by.send("> ")
@@ -555,12 +569,12 @@ def _flush(d):
     miniboa clears it only when it is called with an empty buffer, and
     its next poll would then run process_output again, with fcommand
     still set from this pass, and send a second prompt."""
-    while getattr(d, "send_buffer", ""):
-        left = len(d.send_buffer)
+    while _queued_output(d):
+        left = _queued_output(d)
         d.miniboa_send()
-        if len(getattr(d, "send_buffer", "")) >= left:
+        if _queued_output(d) >= left:
             break
-    if not getattr(d, "send_buffer", ""):
+    if not _queued_output(d):
         d.send_pending = False
 
 
@@ -791,7 +805,7 @@ def close_socket(d):
         # line (no prompt: fPrompt is FALSE), the snoop text (1290-1296),
         # then the write. Test descriptor stand-ins may have neither
         # attribute; skip the flush then.
-        if getattr(d, "send_buffer", "") and hasattr(d, "miniboa_send") and _sock_open(d):
+        if _queued_output(d) and hasattr(d, "miniboa_send") and _sock_open(d):
             if not done and _paging(d):
                 d.send("[[Hit Return to continue]]\n")
             _snoop_output(d)

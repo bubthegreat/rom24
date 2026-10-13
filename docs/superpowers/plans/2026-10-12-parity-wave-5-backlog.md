@@ -11,12 +11,6 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
    - Fix: switch miniboa's poll to `selectors.DefaultSelector` (epoll on Linux). Or lower MAX_CONNECTIONS to leave headroom.
    - Size: about 40 lines in asyncio.py, plus a test that opens a socket on an fd above 1024 (raise RLIMIT_NOFILE in the test).
 
-2. **Appending to a large send queue copies the whole queue** (wave 4 Task 4 round-2 re-review; `src/rom24/miniboa/telnet.py:225` `send()`).
-   - `self.send_buffer += text` copies the whole pending string on every append. At 16 MB queued, one 300-byte message costs about 5 ms; building 16 MB from 300-byte messages costs about 127 s of CPU in total.
-   - The queue grows that large only for a client that stops reading while game output (channels, other players) keeps arriving. Wave-4 backlog item 31 ruled "no output cap", so nothing bounds it.
-   - Fix options: a list-of-chunks send buffer (changes the `send_buffer` str contract that `process_output` and tests use), or adopt stock's bound — write_to_buffer closes the socket with "Buffer overflow. Closing." once one pass's output reaches 32000 bytes (comm.c 1483-1495) — which would also revisit item 31.
-   - Size: about 30 lines plus tests either way.
-
 3. **In real time, a lost link closes between passes** (wave 4 whole-branch review, Minor 2; `src/rom24/pyom.py` `on_disconnect`, called from miniboa's `TelnetServer.poll`).
    - What happens. miniboa polls several times a pulse. When a client hangs up, the next poll calls `on_disconnect`, and that closes the link at once, between two passes. `fcommand` is still set from the last pass, so write_to_buffer adds no leading line break. So anyone who typed a command in the last pulse sees the line on the prompt line: "<20hp 100m 100mv> Revb has lost his link."
    - Repro (the review's, on a real-time server with real sockets): two players in one room. One types a command, then the other hangs up within the same pulse. The first player sees "Revb has lost his link." after the prompt, on the same line. The review saw it 6 times out of 6.
