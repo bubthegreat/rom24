@@ -330,7 +330,7 @@ def p_reset(pArea, pReset, last, level, npc):
     if item_to_list:
         item_to = instance.global_instances[item_to_list[-1]]
 
-    # Stock obj_to->in_room (db.c 1342) is set only for an object lying in
+    # Stock obj_to->in_room (db.c 1344) is set only for an object lying in
     # a room (obj_to_room, handler.c 1773-1781); a carried or contained
     # container has none. The port's in_room walks up to the holder's
     # room, so read the direct holder.

@@ -1,7 +1,7 @@
 """Parity wave 5 Task 2: a P reset skips a carried container after a
 failed reset, as stock does.
 
-db.c reset_room 1340-1348 (the 'P' case) gives up on
+db.c reset_room 1342-1350 (the 'P' case) gives up on
 
     (obj_to->in_room == NULL && !last)
 
@@ -10,8 +10,8 @@ an object a character carries, or one inside another object, has none.
 The port's ``in_room`` walks up through the carrier to its room. So after
 a reset that failed (``last`` false), the port filled the newest copy of
 a container that a mob carries, and stock did not. The RNG trace showed
-it as an extra ``fuzzy`` (create_object's level, db.c 1352) or an extra
-``range 0 4`` (the limit roll, db.c 1344) in the census_rooms_05 and
+it as an extra ``fuzzy`` (create_object's level, db.c 1355) or an extra
+``range 0 4`` (the limit roll, db.c 1345) in the census_rooms_05 and
 weather sweeps.
 """
 import io
