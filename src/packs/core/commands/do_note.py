@@ -28,14 +28,6 @@ def _prefix(abbrev, full):
     return full.startswith(abbrev)
 
 
-def _is_number(s):
-    if not s:
-        return False
-    if s[0] in "+-":
-        s = s[1:]
-    return s.isdigit() and s != ""
-
-
 def _no_notes_message(type):
     return {
         notes.NOTE_NOTE: "There are no notes for you.\n",
@@ -86,15 +78,18 @@ def _read_numbered(ch, type, name, anum, fAll):
 
 
 def _do_read(ch, type, name, remainder):
-    stripped = remainder.strip()
-    if stripped.lower() == "all":
+    # Stock note.c 587-623 tests the rest of the line as it is (one_argument
+    # skipped only the spaces before it): str_cmp "all", str_prefix "next",
+    # then is_number and atoi (interp.c 640-656: a lone "+" or "-" is a
+    # number, and atoi reads it as 0).
+    if remainder.lower() == "all":
         _read_numbered(ch, type, name, 0, True)
         return
-    if stripped == "" or _prefix(stripped.lower(), "next"):
+    if remainder == "" or _prefix(remainder.lower(), "next"):
         _read_next(ch, type, name)
         return
-    if _is_number(stripped):
-        _read_numbered(ch, type, name, int(stripped), False)
+    if game_utils.is_number(remainder):
+        _read_numbered(ch, type, name, game_utils.atoi(remainder), False)
         return
     ch.send("Read which number?\n")
 
@@ -114,10 +109,11 @@ def _do_list(ch, type, name):
 
 
 def _do_remove_or_delete(ch, type, name, remainder, delete):
-    if not _is_number(remainder.strip()):
+    # Stock note.c 695-701 and 720-726: is_number and atoi, as in read.
+    if not game_utils.is_number(remainder):
         ch.send("Note %s which number?\n" % ("delete" if delete else "remove"))
         return
-    anum = int(remainder.strip())
+    anum = game_utils.atoi(remainder)
     pos = 0
     for note in notes.boards[type]:
         if notes.is_note_to(ch, note):

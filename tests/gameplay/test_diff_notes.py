@@ -76,3 +76,44 @@ def test_a_line_that_keeps_stocks_text_under_4096_is_added(booted_world):
     # 3952 + 143 = 4095 < 4096
     assert "Ok." in run(pc, "note + %s" % ("y" * 143))
     assert pc.pnote.text.count("\n") == 27
+
+
+def _two_notes(sender):
+    for subject, body in (("First", "body one"), ("Second", "body two")):
+        run(sender, "note to all")
+        run(sender, "note subject %s" % subject)
+        run(sender, "note + %s" % body)
+        run(sender, "note post")
+
+
+@pytest.mark.parametrize("word", ["-", "+", "~"])
+def test_a_bare_sign_reads_note_zero(booted_world, word):
+    """Stock is_number (interp.c 640-656) takes a lone "+" or "-", and atoi
+    reads it as 0, so `note read -` reads note 0 (note.c 620-623).
+    A "~" is smashed to "-" first (note.c 581). Task 17 fix round 1, I1."""
+    sender = make_pc(name="Signposter")
+    reader = make_pc(name="Signreader")
+    _two_notes(sender)
+    out = run(reader, "note read %s" % word)
+    assert "Read which number?" not in out
+    assert "Signposter: First" in out
+
+
+def test_a_bare_sign_removes_note_zero(booted_world):
+    """note.c 695-701: `note remove -` passes is_number, atoi gives 0."""
+    sender = make_pc(name="Signremover")
+    _two_notes(sender)
+    assert "Ok." in run(sender, "note remove -")
+    subjects = [n.subject for n in notes.boards[notes.NOTE_NOTE] if n.sender == "Signremover"]
+    assert subjects == ["Second"]
+
+
+def test_a_number_with_a_trailing_space_is_not_a_number(booted_world):
+    """Stock is_number reads the whole argument, trailing spaces too
+    (one_argument skips only the spaces before the rest), so "0 " is not
+    a number: "Read which number?"."""
+    sender = make_pc(name="Spaceposter")
+    reader = make_pc(name="Spacereader")
+    _two_notes(sender)
+    assert "Read which number?" in run(reader, "note read 0 ")
+    assert "Note remove which number?" in run(sender, "note remove 0 ")
