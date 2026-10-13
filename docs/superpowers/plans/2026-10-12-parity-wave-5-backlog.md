@@ -58,6 +58,8 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
      - `force` (`do_force.py` 36: "$n forces you to '%s'." puts the forced line into the act format);
      - the alias lines "<word> is now aliased to '...'" and "is now realiased to" (`do_alias.py` 59 and 65) and the alias list;
      - `echo` / `recho` / `zecho` / `gecho` / `pecho`, and `prefix`.
+     - the "Your poofin is now ..." and "Your poofout is now ..." confirmations (`do_bamfin.py` 18 and 24, `do_bamfout.py` 18 and 24; only the act lines that show poofin/poofout to others are fixed);
+     - `string` text an immortal sets on a mob or object (`do_string.py` 48 and 51 for mobs, 80 on for objects), shown in the room look.
    - No stock area text or help holds a doubled bracket (a scan of `src/areas` found none), so only player text is affected.
    - **Fix.** Wrap each such piece of player text in `terminal.as_typed` where it is formatted into port text. Each later sweep that shows a hunk for one of these paths fixes it as a DIVERGENCE. If the owner turns colour codes on, `as_typed` leaves text as it is, so nothing changes there.
    - Size: about 20 call sites, 1 line each, plus a test each. With colour codes on, none of these can send a line break or a cursor move: those codes are out of the active map (`colors.PLAYER_UNSAFE_CODES`, Task 12 fix round 1).
