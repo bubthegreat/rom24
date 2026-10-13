@@ -653,9 +653,9 @@ def _number_bits(width):
 
 
 def _dice(number, size):
-    # Stock db.c dice (3083-3098): size 0 is always 0, size 1 is always
-    # `number`, with no draw either way. Otherwise `number` rolls of
-    # number_range(1, size); zero dice draw nothing.
+    """Stock db.c dice (3083-3098): size 0 is always 0, size 1 is always
+    `number`, with no draw either way. Otherwise `number` rolls of
+    number_range(1, size); zero dice draw nothing."""
     if not (isinstance(number, int) and isinstance(size, int)):
         raise _not_ints("dice", number, size)
     if size == 0:
@@ -669,8 +669,8 @@ def _dice(number, size):
 
 
 def _number_fuzzy(number):
-    # Stock db.c number_fuzzy (2938-2947): number_bits(2) is 0 -> one
-    # less, 3 -> one more, else unchanged; never below 1.
+    """Stock db.c number_fuzzy (2938-2947): number_bits(2) is 0 -> one
+    less, 3 -> one more, else unchanged; never below 1."""
     if not isinstance(number, int):
         raise _not_ints("number_fuzzy", number)
     bits = number_bits(2)
@@ -773,6 +773,20 @@ def number_fuzzy(number):
     finally:
         rng_trace.leave(outer, "fuzzy", number, "-", result)
     return result
+
+
+# Each public RNG function documents what its body does.
+for _public, _body in (
+    (number_mm, _number_mm),
+    (number_range, _number_range),
+    (number_percent, _number_percent),
+    (number_door, _number_door),
+    (number_bits, _number_bits),
+    (dice, _dice),
+    (number_fuzzy, _number_fuzzy),
+):
+    _public.__doc__ = _body.__doc__
+del _public, _body
 
 
 def number_argument(argument):

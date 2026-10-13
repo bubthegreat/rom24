@@ -254,3 +254,16 @@ def test_the_trace_stays_off_without_the_harness_or_a_path(monkeypatch, tmp_path
     comm.harness_init()
     assert rng_trace.out is None
     assert not os.path.exists(tmp_path / "rngtrace.txt")
+
+
+RNG_PUBLIC = ("number_mm", "number_range", "number_percent", "number_door", "number_bits", "dice", "number_fuzzy")
+
+
+@pytest.mark.parametrize("name", RNG_PUBLIC)
+def test_each_public_rng_function_keeps_its_body_docstring(name):
+    """The trace wrappers took the public names (Task 1); each public
+    function still documents what it does: the body's docstring."""
+    public = getattr(game_utils, name)
+    body = getattr(game_utils, "_" + name)
+    assert body.__doc__ and "Stock db.c" in body.__doc__
+    assert public.__doc__ == body.__doc__
