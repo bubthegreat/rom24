@@ -31,10 +31,12 @@ Stock line numbers are from .superpowers/ref/rom24b6/src.
   with `wimpy` flees the cityguard on his own; Pardner (level 40) types
   `flee` (a thief may sneak away: "You snuck away safely."), and from Limbo a
   flight can fail ("PANIC! You couldn't escape!": its one exit is up).
-  The wimpy monster (3703, 100 hit points) cannot flee Limbo (the
-  temple is ROOM_NO_MOB); in mud school's arena (3728) it can.
+  The wimpy monster (3703, 100 hit points, fought bare-handed) cannot
+  flee Limbo (the temple is ROOM_NO_MOB); in mud school's arena (3728)
+  it can (up to three fights, until one flees).
 - A link-dead mortal in a fight recalls (fight.c damage 953-960:
-  number_range(0, wait) == 0, then do_recall, act_move.c 1402-1467).
+  number_range(0, wait) == 0, then do_recall, act_move.c 1402-1467):
+  the knight hits Pardner after his link drops.
 - Stunned, incapacitated and mortally wounded (fight.c damage 817-846,
   update_pos 1350-1376; update.c char_update 659 and 810-817): Brawlo
   with 12 hit points and no weapon fights a beggar with 500 until stock
@@ -67,6 +69,7 @@ WIMPY = 3703  # school.are "the wimpy monster": ACT_WIMPY
 VAGABOND = 3063  # midgaard.are "the vagabond": level 5
 DRUNK = 3064  # midgaard.are "the drunk": level 2
 GUARD = 3060  # midgaard.are "the cityguard": level 15, spec_guard
+KNIGHT = 3027  # midgaard.are "the knight": level 30
 BLOB = 3701  # school.are "the blob": level 5, OFF_AREA_ATTACK and TRIP, resists weapons
 # newthalos.are "Nabil": level 23, immune to weapons (IMM_WEAPON), no shop
 # (a shopkeeper is safe: fight.c is_safe 1012-1016).
@@ -267,6 +270,9 @@ def flee_section(s, arena):
         recover(s, PARDNER, fight, weapon="dagger")
         s.cmd(IMP, "purge")
     # The wimpy monster cannot flee Limbo: its exit leads to a NO_MOB room.
+    # Brawlo fights it with his bare hands, so its last fifth of hit
+    # points takes several hits, each a number_bits(2) chance to flee.
+    s.cmd(BRAWLO, "remove sword")
     s.seed(arena.next_seed())
     arena.load_foe(WIMPY, "monster", ["set char {foe} hp 100", "restore {foe}"])
     fight = fx.Fight()
@@ -275,23 +281,30 @@ def flee_section(s, arena):
     s.cmd(IMP, "purge")
     s.cmd(IMP, "purge %s" % fx.FOE)
     settle(s)
-    # In mud school's arena it can.
+    # In mud school's arena it can: up to three fights, until one flees.
     s.cmd(IMP, "goto %d" % SCHOOL_ARENA)
-    s.cmd(IMP, "transfer %s" % BRAWLO)
-    s.seed(arena.next_seed())
-    arena.load_foe(WIMPY, "monster", ["set char {foe} hp 100", "restore {foe}"])
-    fight = fx.Fight()
-    fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
-    rounds_until(arena, 40, fight, fx.MOB_DIED, fx.MOB_FLED)
-    s.cmd(IMP, "purge")
-    s.cmd(IMP, "purge %s" % fx.FOE)
+    for _ in range(3):
+        s.cmd(IMP, "transfer %s" % BRAWLO)
+        s.seed(arena.next_seed())
+        arena.load_foe(WIMPY, "monster", ["set char {foe} hp 100", "restore {foe}"])
+        fight = fx.Fight()
+        fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
+        rounds_until(arena, 40, fight, fx.MOB_DIED, fx.MOB_FLED)
+        s.cmd(IMP, "peace")
+        s.cmd(IMP, "purge")
+        s.cmd(IMP, "purge %s" % fx.FOE)
+        if fight.has(BRAWLO, "The wimpy monster has fled!"):
+            break
     s.cmd(IMP, "goto %d" % fx.ARENA)
     settle(s)
+    s.cmd(BRAWLO, "wield sword")
 
 
 def linkdead_section(s, arena):
+    # The knight, so that its blows land on the level-40 thief: the
+    # recall roll comes only with damage (fight.c damage 803-804, 953-960).
     s.seed(arena.next_seed())
-    arena.load_foe(GUARD, "cityguard", fx.wields(*MACE))
+    arena.load_foe(KNIGHT, "knight")
     s.cmd(IMP, "force %s kill %s" % (fx.FOE, PARDNER))
     s.drop(PARDNER)
     fight = fx.Fight()
