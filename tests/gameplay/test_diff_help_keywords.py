@@ -17,7 +17,7 @@ import pytest
 
 from rom24 import settings
 
-from tests.gameplay.helpers import make_pc
+from tests.gameplay.helpers import make_pc, run
 from tests.gameplay.wire import on_the_wire, wire_text
 
 
@@ -54,3 +54,45 @@ def test_colour_codes_are_off_by_default():
     extra, so it is off unless the owner turns it on (Global Constraints:
     port extras are "off by default behind settings toggles")."""
     assert settings.COLOR_CODES is False
+
+
+def test_a_help_for_a_command_that_does_not_exist_is_gone(booted_world):
+    """Global Constraints, "Port-only helps" (ruled 2026-10-13): the DOAT
+    help is removed. It described a "doat" command; the port's command is
+    stock's "at" (interp.c 80). Stock has no DOAT help, so an implementor's
+    "help doat" gets do_help's "No help on that word." (act_info.c 1803)."""
+    pc = make_pc(name="Helpdoat", level=60)
+    assert run(pc, "help doat") == "No help on that word.\n"
+
+
+@pytest.mark.parametrize("keyword", ["DEBUG", "SSET", "OWHERE"])
+def test_the_port_keeps_its_helps_for_immortal_commands(booted_world, keyword):
+    """The same ruling keeps the helps the port adds for its own or stock
+    immortal commands (debug and sset are port tools; owhere is stock's,
+    interp.c 331)."""
+    pc = make_pc(name="Helpkeep", level=60)
+    assert run(pc, "help %s" % keyword.lower()).startswith(keyword + "\n")
+
+
+def test_the_area_fixer_rebuilds_helps_json_as_it_is(booted_world, monkeypatch):
+    """tools/stock_audit/fix_area_data.py rebuilds helps.json from the stock
+    files (db.c load_helps). It must give back the file as it is now: the
+    stock helps with their brackets escaped for the colour pass, then the
+    port's DEBUG, OWHERE and SSET helps, and no DOAT. The stock area files
+    are git-ignored; without them this test skips."""
+    import json
+    import os
+    import sys
+
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    if not os.path.isdir(os.path.join(root, ".superpowers", "ref", "rom24b6", "area")):
+        pytest.skip("the stock area files are not here")
+    monkeypatch.syspath_prepend(os.path.join(root, "tools", "stock_audit"))
+    import audit_areas
+    import fix_area_data
+
+    stock = audit_areas.StockWorld(audit_areas.Tables())
+    stock.load_all()
+    with open(os.path.join(root, "src", "areas", "_global", "helps.json")) as fp:
+        helps = json.load(fp)
+    assert fix_area_data.fix_helps(helps, stock) == helps

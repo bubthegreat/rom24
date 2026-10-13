@@ -33,8 +33,11 @@ StockWorld) and writes the stock values into the JSON, field by field:
 - socials: the strings as fread_string_eol reads them.
 - helps: a list in stock file order (help.are, rom.are, group.are), so two
   helps may share a keyword (stock has two STEAL helps). The port's own
-  helps for its own commands (debug, doat, owhere, sset) follow them, and
-  its placeholder "at" help gives way to stock's AT.
+  helps for its own or stock immortal commands (debug, owhere, sset) follow
+  them, and its placeholder "at" help gives way to stock's AT. (Its DOAT
+  help, for a command that does not exist, is gone: ruled 2026-10-13.) A
+  literal bracket in help text is stored as "[[" or "]]", the port's colour
+  escapes, so the colour pass prints it as written (wave 4 Task 12).
 
 Re-running it is harmless: a second run changes nothing.
 """
@@ -46,10 +49,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import audit_areas as aa  # noqa: E402
+from rom24.miniboa.terminal import escape  # noqa: E402
 
 REPO = aa.REPO
 AREAS = os.path.join(REPO, "src", "areas")
-PORT_ONLY_HELPS = ("DEBUG", "DOAT", "OWHERE", "SSET")
+PORT_ONLY_HELPS = ("DEBUG", "OWHERE", "SSET")
 
 ROOM = "__class__/rom24.handler_room.Room"
 NPC = "__class__/rom24.handler_npc.Npc"
@@ -158,7 +162,7 @@ def fix_helps(helps, stock):
     else:
         port = helps
     out = [
-        {HELP: {"keyword": h["keyword"], "level": h["level"], "text": text(h["text"])}}
+        {HELP: {"keyword": h["keyword"], "level": h["level"], "text": escape(text(h["text"]), "pyom")}}
         for h in stock.helps
     ]
     for keyword in PORT_ONLY_HELPS:

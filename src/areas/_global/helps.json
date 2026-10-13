@@ -1744,13 +1744,6 @@
   },
   {
     "__class__/rom24.handler_game.HELP_DATA": {
-      "keyword": "DOAT",
-      "level": 54,
-      "text": "Syntax: doat <location> <command>\n\nAt executes the given command (which may have arguments) at the given\nlocation.  The location may be specified as a vnum, as the name of\na mobile, or as the name of an object.\n\nAt works by temporarily moving you to that location, executing the\ncommand, and then moving you back (if the command didn't change your\nlocation).\n"
-    }
-  },
-  {
-    "__class__/rom24.handler_game.HELP_DATA": {
       "keyword": "OWHERE",
       "level": 57,
       "text": "Syntax: owhere <key word>\n\nowhere command will allow you to find the vnum and location of keywords.  The\nresult is the short description, vnum, and then the room or mob that carries It\nalong with the room vnum.\n\n<551hp 218m 454mv> owhere vorpal\n  1) the Vorpal Blade (10407) is carried by skeletal warrior [[Room 10426]]\n  2) the Vorpal Blade (10407) is carried by skeletal warrior [[Room 10428]]\n\nsee also: OLOAD\n"

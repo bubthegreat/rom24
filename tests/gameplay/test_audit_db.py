@@ -374,7 +374,7 @@ def test_the_json_areas_hold_what_the_stock_loader_holds():
     # and char_not_found (its self-target lines moved to the fields
     # check_social actually reads). See test_social_strings_are_as_the_owner_ruled.
     assert {cls: len(rows) for cls, rows in report.classes.items()} == {
-        "help-port-only": 4,
+        "help-port-only": 3,
         "social-others_auto": 2,
         "social-char_not_found": 1,
         "social-char_auto": 1,
