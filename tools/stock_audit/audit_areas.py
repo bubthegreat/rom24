@@ -791,7 +791,7 @@ def compare(stock, rep):
 
     # Helps and socials.
     from rom24 import merc as m
-    from rom24.miniboa import colors
+    from rom24.miniboa import colors, terminal
 
     phelps = list(m.help_list)
     for ph in phelps[len(stock.helps):]:
@@ -805,8 +805,12 @@ def compare(stock, rep):
         # The port's help text is read by its colour pass, so a literal
         # bracket that would read as a code is stored as "[[" or "]]"
         # (wave 4 Task 12: "[Hit Return to continue]", "[God]"). Compare
-        # the text as the pass prints it (colors.stock_text).
+        # the text as the pass prints it, with colour codes off (the
+        # default: colors.stock_text) and on (settings.COLOR_CODES), so a
+        # raw "[R" in a help is flagged too.
         rep.text(sh["text"], colors.stock_text(ph.text), "help-text", w)
+        coloured = terminal.color_convert(ph.text, "pyom", "ansi", codes=True)
+        rep.text(sh["text"], coloured, "help-text-colour-codes", w)
     psoc = list(m.social_list)
     if [s["name"] for s in stock.socials] != [s.name for s in psoc]:
         rep.add("social-names", "socials", len(stock.socials), len(psoc))

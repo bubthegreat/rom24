@@ -96,3 +96,33 @@ def test_the_area_fixer_rebuilds_helps_json_as_it_is(booted_world, monkeypatch):
     with open(os.path.join(root, "src", "areas", "_global", "helps.json")) as fp:
         helps = json.load(fp)
     assert fix_area_data.fix_helps(helps, stock) == helps
+
+
+def test_the_help_audit_reads_help_text_with_colour_codes_on_too(booted_world, monkeypatch):
+    """tools/stock_audit/audit_areas.py compares each port help with stock's
+    text as the colour pass prints it. Colour codes are off by default, so
+    a raw "[G" prints as written there; with them on it is bold green. The
+    audit must read the text both ways, so a help that holds a raw colour
+    code is flagged (review M6)."""
+    import os
+
+    from rom24 import merc
+
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    if not os.path.isdir(os.path.join(root, ".superpowers", "ref", "rom24b6", "area")):
+        pytest.skip("the stock area files are not here")
+    monkeypatch.syspath_prepend(os.path.join(root, "tools", "stock_audit"))
+    import audit_areas
+
+    stock = audit_areas.StockWorld(audit_areas.Tables())
+    stock.load_all()
+    clean = audit_areas.Report()
+    audit_areas.compare(stock, clean)
+    assert "help-text" not in clean.classes and "help-text-colour-codes" not in clean.classes
+
+    diku = next(h for h in merc.help_list if h.keyword == "DIKU")
+    monkeypatch.setattr(diku, "text", diku.text.replace("[[God]]", "[God]"))
+    flagged = audit_areas.Report()
+    audit_areas.compare(stock, flagged)
+    assert "help-text" not in flagged.classes  # colour codes off: "[God]" prints as written
+    assert [row[0] for row in flagged.classes["help-text-colour-codes"]] == ["help 'DIKU'"]

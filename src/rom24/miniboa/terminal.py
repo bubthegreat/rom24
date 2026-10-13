@@ -112,10 +112,14 @@ class Xlator(dict):
         return self._make_regex().sub(self, text)
 
 
-def color_convert(text: Optional[str] = None, input_type="pyom", output_type="ansi"):
+def color_convert(text: Optional[str] = None, input_type="pyom", output_type="ansi", *, codes=None):
     """
     Given a chunk of text, replace color tokens of the specified input type
-    with the appropriate color codes for the given output terminal type
+    with the appropriate color codes for the given output terminal type.
+
+    ``codes`` says whether pyom colour codes are read: None (the default)
+    follows settings.COLOR_CODES; True or False overrides it (the area
+    audit reads help text both ways).
     """
     if not output_type:
         output_type = "ansi"
@@ -125,7 +129,7 @@ def color_convert(text: Optional[str] = None, input_type="pyom", output_type="an
         return text
     if input_type is None or input_type == "unknown" or input_type not in COLOR_MAP:
         return text
-    if input_type == "pyom" and not settings.COLOR_CODES:
+    if input_type == "pyom" and not (settings.COLOR_CODES if codes is None else codes):
         # Stock text: no colour codes, only the port's "[[" and "]]"
         # escapes (colors.stock_text; settings.COLOR_CODES).
         return stock_text(text)
