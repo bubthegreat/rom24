@@ -148,9 +148,9 @@ def refusals(s):
         s.cmd(SHOPPER, line)
     s.rngcheck()
 
-    # Money and level: Pauper has no gold, then little, then enough for a
-    # ware above its level (the lantern is level 0; the box is level 0; the
-    # level test uses a scroll of recall, level 17, given to the grocer).
+    # Money: Pauper has no gold, then little, then enough; then too many
+    # items at once. (A keeper takes no gifts, act_obj.c do_give 790-795,
+    # so the level refusal is at the wizard below.)
     s.seed(SEED + 2)
     s.cmd(IMP, "set char %s gold 0" % PAUPER)
     s.cmd(IMP, "set char %s silver 0" % PAUPER)
@@ -160,9 +160,7 @@ def refusals(s):
     s.cmd(PAUPER, "buy 2*bag")
     s.cmd(PAUPER, "buy bag")
     s.cmd(IMP, "set char %s gold 50" % PAUPER)
-    give(s, 3042, "recall", GROCER_KW)
     s.cmd(PAUPER, "list")
-    s.cmd(PAUPER, "buy recall")
     s.cmd(PAUPER, "buy 99*torch")
     s.cmd(PAUPER, "buy 30*torch")
     s.rngcheck()
@@ -245,6 +243,10 @@ def refusals(s):
     s.cmd(SHOPPER, "value wand")
     s.cmd(SHOPPER, "sell wand")
     s.cmd(SHOPPER, "list")
+    # Too high a level: the wizard's scroll of recall is level 17.
+    s.cmd(IMP, "transfer %s 3033" % PAUPER)
+    s.cmd(PAUPER, "buy recall")
+    s.cmd(IMP, "transfer %s %d" % (PAUPER, GROCER))
     s.rngcheck()
     empty_pack(s, 3033)
 
@@ -265,6 +267,7 @@ def steps(s):
     s.seed(SEED)
     for who in (IMP, SHOPPER, PAUPER):
         s.cmd(who, "scroll 0")
+    s.cmd(IMP, "holylight")  # the imp sees the invisible box it gives (refusals)
     s.cmd(IMP, "advance %s 51" % SHOPPER)
     s.cmd(IMP, "set skill %s haggle 60" % SHOPPER)
     s.rngcheck()

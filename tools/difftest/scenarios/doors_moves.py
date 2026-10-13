@@ -277,7 +277,7 @@ def section_moves(s):
     # Exhausted: a maximum of 1 move point (do_mset sets the maximum).
     s.cmd(IMP, "set char %s move 1" % WALKER)
     move_check(s, 3005, "north")  # city to inside: (2 + 1) / 2 = 1, just enough
-    move_check(s, 3005, "east")  # city to city: 2
+    move_check(s, 3005, "south")  # city to city (3014): 2
     s.cmd(IMP, "set char %s move 200" % WALKER)
     # Resting, sleeping; no exit; a guild of another class (move_char
     # 120-132: the mage guild, 3018, for a warrior).

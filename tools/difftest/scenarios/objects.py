@@ -112,9 +112,10 @@ def section_get_drop(s):
     run(s, TAKER, "get bench")
     run(s, TAKER, "get all")
     run(s, HOLDER, "stand")
-    # Weight: two rafts (750 each) are more than a level-10 warrior carries.
-    room_obj(s, 3050, "raft")
-    room_obj(s, 3050, "raft")
+    # Weight: three rafts (750 each) are more than a level-10 warrior with
+    # strength 16 carries (can_carry_w: str_app carry * 10 + level * 25).
+    for _ in range(3):
+        room_obj(s, 3050, "raft")
     run(s, HOLDER, "get all.raft")
     state(s, HOLDER, TAKER)
     clean(s)
