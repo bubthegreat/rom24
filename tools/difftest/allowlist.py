@@ -412,7 +412,7 @@ _PORT_TOOLS = (
     "line; the harness commands rngseed and rngstat end stock's list, and the port's tools join that last line."
 )
 _PREFIX = (
-    'PORT-DESIGN. Stock bugs the port fixes: "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix 
+    'PORT-DESIGN. Stock bugs the port fixes: "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix '
     "4367-4377 builds the 'Prefix set to' or 'Prefix changed to' line and never sends it."
 )
 _SMOTE = (
