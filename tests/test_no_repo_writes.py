@@ -117,3 +117,15 @@ def test_instance_number_save_does_not_touch_repo_file(booted_world, tmp_path, m
         os.stat(repo_instance_file).st_mtime_ns if os.path.isfile(repo_instance_file) else None
     )
     assert after == before, "instance_number_save wrote into the repo's instance_tracker.txt"
+
+
+def test_the_session_boot_reads_no_real_pfile(booted_world):
+    """The boot counts instance ids on from the highest one any pfile in
+    settings.PLAYER_DIR holds (db.init_instance, Task 17). ``booted_world``
+    points PLAYER_DIR at an empty tmp dir before the boot, so the test
+    world's ids start at 1 and do not depend on the owner's untracked
+    pfiles (src/data/players holds ids near 4,000,000 on the owner's
+    machine, 841,942 in git). Task 17 fix round 1, minor 2."""
+    from rom24 import instance
+
+    assert min(instance.areas) == 1

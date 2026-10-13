@@ -51,6 +51,13 @@ def booted_world(tmp_path_factory):
     default. Redirect ``SYSTEM_DIR`` here too, before boot, for the same
     reason: the per-test ``_no_repo_writes`` fixture runs too late for this
     one-time session boot.
+
+    ``db.init_instance()`` counts instance ids on from the highest id any
+    pfile in ``settings.PLAYER_DIR`` holds (wave 4 Task 17). Point
+    ``PLAYER_DIR`` at an empty tmp dir before boot too, so the test world's
+    ids start at 1 and never depend on the owner's untracked pfiles.
+    test_audit_save_fuzz.py reads copies of the real pfiles on purpose; it
+    names that folder itself.
     """
     from rom24 import db, settings
     from rom24.hotfix import init_monitoring
@@ -61,6 +68,8 @@ def booted_world(tmp_path_factory):
 
     system_dir = tmp_path_factory.mktemp("system")
     settings.SYSTEM_DIR = str(system_dir)
+
+    settings.PLAYER_DIR = str(tmp_path_factory.mktemp("players"))
 
     # Boot draws its rolls (the weather, every reset) from the stock
     # generator, which boot_db seeds itself (db.init_mm, as stock init_mm).
