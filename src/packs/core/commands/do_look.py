@@ -150,7 +150,9 @@ def do_look(ctx):
             if not ch.can_see_item(item):
                 continue
             pdesc = game_utils.get_extra_descr(arg3, item.extra_descr)
-            if pdesc:
+            # Stock tests `pdesc != NULL` (act_info.c 1121, 1152): an empty
+            # text still matches (sewer.are object 7209 has one).
+            if pdesc is not None:
                 count += 1
                 if count == number:
                     ch.send(pdesc)
@@ -163,7 +165,7 @@ def do_look(ctx):
                     ch.send("%s\n" % item.description)
                     return
     pdesc = game_utils.get_extra_descr(arg3, room.extra_descr)
-    if pdesc:
+    if pdesc is not None:  # stock act_info.c 1173
         count += 1
         if count == number:
             ch.send(pdesc)

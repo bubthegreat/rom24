@@ -30,3 +30,47 @@ def test_new_thalos_exit_keywords_have_one_line_end(booted_world):
     assert _exit_keyword(9689, 2) == "secret door\n"
     assert _exit_keyword(9703, 0) == "cell\ncell"
     assert _exit_keyword(9704, 0) == "cell\ncell"
+
+
+# --- census_descs_objs: an extra description with an empty text --------------
+#
+# sewer.are object 7209 (muddy boots) has one 'E' block whose keyword is a
+# whole sentence ("The boots are muddy ...") and whose description is
+# empty. Stock do_look (act_info.c 1117-1179) tests `pdesc != NULL`, so
+# "look the" matches it and sends the empty text: only the prompt follows.
+# The port tested the text for truth, so an empty one fell through to
+# "You do not see that here."
+
+import pytest  # noqa: E402
+
+from helpers import _room, make_pc, run, spawn_item  # noqa: E402
+from rom24 import world_classes  # noqa: E402
+
+ROOM = 3008  # The Defunct Reception: empty, lit, not safe
+MUDDY_BOOTS = 7209
+
+
+@pytest.mark.parametrize("where", ["carried", "room"])
+def test_an_empty_object_extra_description_still_matches(booted_world, discord, where):
+    """act_info.c 1120-1127 (carried) and 1151-1157 (in the room)."""
+    pc = make_pc(name="Muddylook", room_vnum=ROOM)
+    boots = spawn_item(MUDDY_BOOTS, pc if where == "carried" else _room(ROOM))
+    try:
+        assert run(pc, "look the") == ""
+        assert discord.drain() == []
+    finally:
+        boots.extract()
+        pc.extract(True)
+
+
+def test_an_empty_room_extra_description_still_matches(booted_world, discord, monkeypatch):
+    """act_info.c 1172-1179: the room's own extra descriptions."""
+    pc = make_pc(name="Emptyedlook", room_vnum=ROOM)
+    room = _room(ROOM)
+    blank = world_classes.ExtraDescrData(keyword="blankness", description="")
+    monkeypatch.setattr(room, "extra_descr", [blank])
+    try:
+        assert run(pc, "look blankness") == ""
+        assert discord.drain() == []
+    finally:
+        pc.extract(True)
