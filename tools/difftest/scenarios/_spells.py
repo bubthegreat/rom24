@@ -19,12 +19,25 @@ spell, and no mob lives in its area). The imp sets the level with
 mana with `set char` (act_wiz.c do_advance, do_sset, do_mset). Each cast
 is one block:
 
-    (setup)  rngseed n  cast  peace  wait_out  rngstat  stat  (cleanup)  restore room  (after)
+    rngstat  [rngseed a  (mob, setup)  rngstat]  rngseed b  cast  peace
+    settle  rngstat  stat  (cleanup)  restore room  (after)
 
 so one wrong cast cannot hide the next one (Diff Protocol step 1), the
 caster's wait state is compared (Global Constraints, "Sweep scenarios
 wait out lag"), and the RNG count of the cast, the mob's answer in
-do_cast (magic.c 560-572) and the passes of its wait are compared.
+do_cast (magic.c 560-572) and the passes of its wait are compared. The
+rngstat that opens each block compares the draws since the last one (the
+previous block's tail), and a block with a set-up seeds and checks the
+set-up on its own, so a set-up cast's draws are compared too. `settle`
+is a wait_out repeated until the caster's own output is only its
+prompt: a tick's message can end a wait_out before the lag does.
+
+A cast whose success path hangs on a roll (a cure's dispel, heat metal's
+saves, calm in a fight) names the text of that path (``until``). When
+the stock server's output of the cast lacks it, the whole block runs
+again with the next seeds, up to TRIES times. Stock's output drives the
+choice, and both servers get the same lines, so the transcript shows the
+success path on both (Diff Protocol step 7).
 After the rngstat, the imp's `stat char` (the caster, and the other
 player or the mob when the cast went at it) and `stat obj` (the object
 cast at) compare the state the cast left: points, affects with their
@@ -44,6 +57,8 @@ and vulnerable to magic.
 """
 
 import re
+
+from tools.difftest.normalize import BARE_LF
 
 IMP = "Harnessimp"
 MAGE = "Magus"
@@ -68,6 +83,14 @@ SCHOOL_MOB = 3702
 SCHOOL_KW = "monster"
 MOB_HP = 30000
 KEEPALIVE_EVERY = 5  # cast blocks between the mortals' keepalive lines
+TRIES = 12  # blocks with an ``until`` text run at most this many times
+SETTLE_TRIES = 4  # wait_outs in one settle
+# Lightning breath dazes its victim for UMAX(12, level/4 + dam/20) passes
+# (effects.c shock_effect 554-559); at 30000 hit points a self cast's dam
+# reaches about 7600, so the daze can last 392 passes. A dazed caster's
+# skill is halved (handler.c get_skill 443-449), so the next cast waits it
+# out.
+DAZE_PASSES = 400
 
 # Objects (vnum, keyword). Each keyword is unique among what the casters carry.
 LONG_SWORD = (3022, "long")  # midgaard "a long sword", weapon
@@ -216,15 +239,17 @@ class Cast:
     asks for a fresh mob first; ``mob_setup`` are imp lines run on the
     fresh mob. ``setup``, ``cleanup`` and ``after`` (run after the
     restore) are (who, line) pairs; who is
-    "imp", "caster", "other", "caster-cast" (the caster casts and waits
-    out its lag) or "buff" (the mortal who knows the spell casts it and
-    waits out its lag; the imp only when no mortal knows it). A mortal
-    casts the setup spells, so the imp never has a lag: a tick's output
-    can end a wait_out early, and an imp left with a lag would answer the
-    next rngstat late. ``remote`` puts a fresh kitten in The Void first.
+    "imp", "imp-cast" (the imp casts and settles its lag), "caster",
+    "other", "caster-cast" (the caster casts and settles its lag), "buff"
+    (the mortal who knows the spell casts it and settles; the imp only
+    when no mortal knows it) or "step" (that many passes). ``remote`` puts
+    a fresh kitten in The Void first. ``until`` names the success text
+    (see TRIES).
     """
 
-    def __init__(self, arg="", mob=False, mob_setup=(), setup=(), cleanup=(), remote=False, note="", after=()):
+    def __init__(
+        self, arg="", mob=False, mob_setup=(), setup=(), cleanup=(), remote=False, note="", after=(), until=()
+    ):
         self.arg = arg
         self.mob = mob
         self.mob_setup = list(mob_setup)
@@ -234,6 +259,7 @@ class Cast:
         self.note = note
         self.obj = None  # the keyword of the object cast at (set by _obj)
         self.after = list(after)  # (who, line) pairs run after the restore
+        self.until = (until,) if isinstance(until, str) else tuple(until)  # success texts (see TRIES)
 
 
 def _mob(arg=MOB_KW, **kw):
@@ -292,6 +318,16 @@ WIELDS_METAL = [
     "give %s %s" % (SMALL_SWORD[1], MOB_KW),
     "force %s wield %s" % (MOB_KW, SMALL_SWORD[1]),
 ]
+# magic.c spell_heat_metal 3035-3162: each message whose branch sets
+# fail = FALSE.
+HEAT_METAL_HITS = (
+    "yelps and throws",
+    "before it burns you",
+    "Your skin is seared",
+    "is burned by",
+    "sears your flesh",
+    "throws a burning hot",
+)
 STONE = [("imp", "load obj %d" % EMERALD[0]), ("imp", "give %s {caster}" % EMERALD[1]), ("caster", "hold %s" % EMERALD[1])]
 
 
@@ -299,7 +335,26 @@ def casts(spell, level):
     """Every cast of ``spell`` for a level-``level`` caster."""
     target = TARGET[spell]
     special = {
-        "calm": [Cast(""), _mob("", setup=[("imp", "force %s kill %s" % (MOB_KW, OTHER))], note="a fight to calm")],
+        # The fight first: calm puts AFF_CALM on everyone in the room, and
+        # any AFF_CALM there makes the next calm return at once (magic.c
+        # spell_calm 984-989). So the second, fightless calm shows that
+        # return.
+        "calm": [
+            _mob(
+                "",
+                setup=[("imp", "force %s kill %s" % (MOB_KW, OTHER))],
+                note="a fight to calm",
+                until="A wave of calm passes over you.",
+            ),
+            Cast(""),
+        ],
+        # Protection evil is still on the caster from the block before
+        # ("You are already protected.", magic.c 3903-3910): the imp's
+        # cancellation takes it off first.
+        "protection good": [
+            Cast("", setup=[("imp-cast", "cast cancellation {caster}")], until="You feel aligned with darkness."),
+            Cast(OTHER),
+        ],
         "cancellation": [Cast(""), Cast(OTHER, setup=_buffs(OTHER)), _mob()],
         "dispel magic": [
             _mob(setup=_buffs(MOB_KW)),
@@ -307,9 +362,13 @@ def casts(spell, level):
             Cast("self", setup=_buffs("{caster}")),
             Cast(""),
         ],
-        "cure blindness": [Cast("", setup=_afflict("blindness")), Cast(OTHER), _mob()],
-        "cure poison": [Cast("", setup=_afflict("poison")), Cast(OTHER), _mob()],
-        "cure disease": [Cast("", setup=_afflict("plague")), Cast(OTHER), _mob()],
+        "cure blindness": [Cast("", setup=_afflict("blindness"), until="Your vision returns!"), Cast(OTHER), _mob()],
+        "cure poison": [
+            Cast("", setup=_afflict("poison"), until="A warm feeling runs through your body."),
+            Cast(OTHER),
+            _mob(),
+        ],
+        "cure disease": [Cast("", setup=_afflict("plague"), until="Your sores vanish."), Cast(OTHER), _mob()],
         "remove curse": [
             Cast("", setup=_afflict("curse")),
             Cast(OTHER),
@@ -349,7 +408,8 @@ def casts(spell, level):
         # The sleep affect stops `wake` ("You can't wake up!", act_move.c
         # do_stand 1019-1024); restore strips it first (act_wiz.c 2773).
         "sleep": [_mob(), Cast(OTHER), Cast("self", after=WAKE), Cast("")],
-        "heat metal": [_mob(mob_setup=WIELDS_METAL), Cast(OTHER), Cast("self"), Cast("")],
+        "heat metal": [_mob(mob_setup=WIELDS_METAL, until=HEAT_METAL_HITS), Cast(OTHER), Cast("self"), Cast("")],
+        "lightning breath": [_mob(), Cast(OTHER), Cast("self", after=[("step", str(DAZE_PASSES))]), Cast("")],
         "dispel evil": [_mob(mob_setup=EVIL_MOB), _mob(mob_setup=EVIL_MOB + LOW_HP), _mob(), Cast(OTHER), Cast("self"), Cast("")],
         "dispel good": [_mob(mob_setup=GOOD_MOB), _mob(mob_setup=GOOD_MOB + LOW_HP), _mob(), Cast(OTHER), Cast("self"), Cast("")],
         "harm": [_mob(), _mob(mob_setup=LOW_HP), Cast(OTHER), Cast("self"), Cast("")],
@@ -371,6 +431,27 @@ def casts(spell, level):
 
 # --- the session helpers ---------------------------------------------------------
 
+PROMPT_LINE = re.compile(r"^<<-?\d+>>\s*$")
+
+
+def stock_text(step):
+    """Everything the stock server sent in a step, to every player. A
+    recording session (the scenario tests) has no steps: ""."""
+    outputs = getattr(step, "outputs", None) or {}
+    return "".join(sides.get("stock", "") for sides in outputs.values())
+
+
+def only_prompt(step, who):
+    """``who`` got nothing but its prompt from the stock server in this
+    step (or there is no step to read: a recording session)."""
+    outputs = getattr(step, "outputs", None)
+    if outputs is None:
+        return True
+    text = outputs.get(who, {}).get("stock", "")
+    lines = [line.replace(BARE_LF, "").strip() for line in text.splitlines()]
+    return all(not line or PROMPT_LINE.match(line) for line in lines)
+
+
 
 class Sweep:
     """Runs the cast blocks with one seed each."""
@@ -386,12 +467,13 @@ class Sweep:
         self.seed += 1
         return self.seed
 
-    def fresh_mob(self, extra=(), vnum=MOB, keyword=MOB_KW):
+    def fresh_mob(self, extra=(), vnum=MOB, keyword=MOB_KW, level=None, purge=True):
         s = self.s
-        s.cmd(IMP, "purge")
+        if purge:
+            s.cmd(IMP, "purge")
         s.cmd(IMP, "load mob %d" % vnum)
         s.cmd(IMP, "set char %s hp %d" % (keyword, MOB_HP))
-        s.cmd(IMP, "set char %s level %d" % (keyword, self.level))
+        s.cmd(IMP, "set char %s level %d" % (keyword, self.level if level is None else level))
         for line in extra:
             s.cmd(IMP, line)
         s.cmd(IMP, "restore %s" % keyword)
@@ -408,21 +490,37 @@ class Sweep:
         line = line.format(caster=caster)
         if who == "imp":
             s.cmd(IMP, line)
+        elif who == "imp-cast":
+            s.cmd(IMP, line)
+            self.settle(IMP)
         elif who == "buff":
             spell = re.match(r"cast '?([^']+?)'? \S+$", line).group(1)
             by = caster_for(spell, self.level) or IMP
             s.cmd(by, line)
-            s.wait_out(by)
+            self.settle(by)
         elif who == "caster":
             s.cmd(caster, line)
         elif who == "caster-cast":
             s.cmd(caster, line)
-            s.wait_out(caster)
+            self.settle(caster)
         elif who == "other":
             s.cmd(OTHER, line)
-            s.wait_out(OTHER)
+            self.settle(OTHER)
+        elif who == "step":
+            s.step(int(line))
         else:
             raise ValueError(who)
+
+    def settle(self, who):
+        """wait_out until ``who``'s own output is only its prompt. A tick's
+        message (an affect wearing off, a fight round) ends a wait_out at
+        the first prompt, while the lag may still run; the empty line then
+        waits, and the next wait_out ends when the lag does (Global
+        Constraints, "Sweep scenarios wait out lag")."""
+        for _ in range(SETTLE_TRIES):
+            step = self.s.wait_out(who)
+            if only_prompt(step, who):
+                return
 
     def keepalive(self):
         """Every mortal sends a line now and then: stock resets the idle
@@ -434,25 +532,38 @@ class Sweep:
                 self.s.wait_out(who)
 
     def cast(self, caster, spell, cast, vnum=MOB, keyword=MOB_KW):
+        """One cast block; with ``until``, again with new seeds until the
+        stock server shows the success text (at most TRIES times)."""
+        for _ in range(TRIES if cast.until else 1):
+            step = self.block(caster, spell, cast, vnum, keyword)
+            if not cast.until or step is None or any(text in stock_text(step) for text in cast.until):
+                return step
+        return step
+
+    def block(self, caster, spell, cast, vnum=MOB, keyword=MOB_KW):
         s = self.s
         self.keepalive()
-        if cast.mob:
-            self.fresh_mob(cast.mob_setup, vnum, keyword)
-        if cast.remote:
-            self.remote_mob()
-        for who, line in cast.setup:
-            self.run(who, line, caster)
+        s.rngcheck()  # the draws since the last check: the previous block's tail
+        if cast.mob or cast.remote or cast.setup:
+            s.seed(self.next_seed())
+            if cast.mob:
+                self.fresh_mob(cast.mob_setup, vnum, keyword)
+            if cast.remote:
+                self.remote_mob()
+            for who, line in cast.setup:
+                self.run(who, line, caster)
+            s.rngcheck()
         s.seed(self.next_seed())
         line = "cast %s" % quoted(spell)
         if cast.arg:
             line += " " + cast.arg.format(caster=caster)
-        s.cmd(caster, line)
+        step = s.cmd(caster, line)
         if caster == IMP:
-            s.wait_out(IMP)  # the imp's own lag first: its peace would wait behind it
+            self.settle(IMP)  # the imp's own lag first: its peace would wait behind it
             s.cmd(IMP, "peace")
         else:
             s.cmd(IMP, "peace")
-            s.wait_out(caster)
+            self.settle(caster)
         s.rngcheck()
         self.stat(caster, cast, keyword)
         for who, line in cast.cleanup:
@@ -460,6 +571,7 @@ class Sweep:
         s.cmd(IMP, "restore room")
         for who, line in cast.after:
             self.run(who, line, caster)
+        return step
 
     def stat(self, caster, cast, keyword=MOB_KW):
         """The state the cast left, which no message shows: each touched
@@ -506,36 +618,87 @@ def setup_players(s, level, seed, casters=(MAGE, CLERIC)):
     s.rngcheck()
 
 
+TICK = 240  # PULSE_TICK = 60 * PULSE_PER_SECOND (merc.h 147); stock's tick is fixed (update.c 1114-1118)
 TICK_STEP = 20  # passes between rngchecks while the plague and poison ticks run
-TICK_PASSES = 720  # six ticks: stock PULSE_TICK is a fixed 120 passes (update.c 1114-1118)
+TICKS = 6  # ticks the section runs at least
+TICK_CAP = 40  # ticks it runs at most, waiting for every TICK_TEXTS line
+TICK_KEEPALIVE = 4  # ticks between the mortals' keepalive lines
+SICK_LEVEL = 1  # the spread victims' level
+# update.c char_update: the plague carrier (750-751), the spread's
+# infection branch (781-782), and the poison tick (803-804), seen by
+# the room and by the poisoned player.
+TICK_TEXTS = (
+    "writhes in agony as plague sores erupt",
+    "You feel hot and feverish.",
+    "shivers and looks very ill.",
+    "shivers and suffers.",
+    "You shiver and suffer.",
+)
 
 
 def tick_section(sweep):
-    """Plague and poison on the mob and on the caster, then the ticks:
-    the damage, "$n writhes in agony", "$n shivers and suffers", and the
-    plague's spread to the others in the room (update.c char_update
-    740-810)."""
+    """The plague and poison ticks (update.c char_update 740-806).
+
+    The plague branch is an `if` and the poison tick its `else if`, so a
+    plagued character never takes the poison tick: the plague goes on the
+    beggar, the poison on a kitten and on the cleric. All three casts
+    land (each is tried until stock shows it landed). The spread's
+    infection needs a failed save at the plague's level less 3 and
+    number_bits(4) == 0 (update.c 775-780), so the mage and the other
+    player are lowered to level 1 (`advance`) as its victims. The ticks
+    run at least TICKS ticks, and on until every TICK_TEXTS line has come
+    (at most TICK_CAP ticks), with an rngcheck every TICK_STEP passes.
+    The cleric casts: plague and poison are cleric spells at 17 and 12.
+    It runs last, since it lowers two players."""
     s = sweep.s
-    plaguer, poisoner = caster_for("plague", sweep.level), caster_for("poison", sweep.level)
-    if plaguer is None and poisoner is None:
+    if sweep.level < LEVELS["plague"][1]:
         return
+    caster = CLERIC
+    sick = (MAGE, OTHER)
     sweep.keepalive()
-    sweep.fresh_mob()
-    s.seed(sweep.next_seed())
-    for spell, caster in (("plague", plaguer), ("poison", poisoner)):
-        if caster is None:
-            continue
-        s.cmd(caster, "cast %s %s" % (spell, MOB_KW))
-        s.cmd(IMP, "peace")
-        s.wait_out(caster)
-        s.cmd(caster, "cast %s self" % spell)
-        s.wait_out(caster)
     s.rngcheck()
-    for _ in range(TICK_PASSES // TICK_STEP):
-        s.step(TICK_STEP)
-        s.rngcheck()
-    for who in sweep.players:
-        s.wait_out(who)
+    s.seed(sweep.next_seed())
+    for who in sick:
+        s.cmd(IMP, "advance %s %d" % (who, SICK_LEVEL))
+        for stat in ("hp", "mana", "move"):
+            s.cmd(IMP, "set char %s %s %d" % (who, stat, MOB_HP))
+    sweep.fresh_mob(level=SICK_LEVEL)
+    sweep.fresh_mob(vnum=REMOTE_MOB, keyword=REMOTE_KW, level=SICK_LEVEL, purge=False)
+    s.cmd(IMP, "restore room")
+    for line, landed in (
+        ("cast plague %s" % MOB_KW, "screams in agony as plague sores erupt"),
+        ("cast poison %s" % REMOTE_KW, "looks very ill."),
+        ("cast poison self", "You feel very sick."),
+    ):
+        for _ in range(TRIES):
+            s.rngcheck()
+            s.seed(sweep.next_seed())
+            step = s.cmd(caster, line)
+            s.cmd(IMP, "peace")
+            sweep.settle(caster)
+            s.rngcheck()
+            s.cmd(IMP, "stat char %s" % caster)
+            if step is None or landed in stock_text(step):
+                break
+    s.rngcheck()
+    s.seed(sweep.next_seed())
+    seen = set()
+    ticks = 0
+    while ticks < TICK_CAP:
+        for _ in range(TICK // TICK_STEP):
+            step = s.step(TICK_STEP)
+            seen.update(text for text in TICK_TEXTS if text in stock_text(step))
+            s.rngcheck()
+        ticks += 1
+        if ticks % TICK_KEEPALIVE == 0:
+            for who in sweep.players:
+                s.wait_out(who)
+        if ticks >= TICKS and (step is None or len(seen) == len(TICK_TEXTS)):
+            break
+    for who in (caster, *sick):
+        s.cmd(IMP, "stat char %s" % who)
+    s.cmd(IMP, "stat char %s" % MOB_KW)
+    s.cmd(IMP, "stat char %s" % REMOTE_KW)
     s.cmd(IMP, "restore room")
 
 
@@ -553,11 +716,14 @@ def outdoor_section(sweep):
         if line.startswith("cast 'control") and caster_for("control weather", sweep.level) != caster:
             continue
         sweep.keepalive()
+        s.rngcheck()
         s.seed(sweep.next_seed())
         s.cmd(caster, line)
         s.cmd(IMP, "peace")
-        s.wait_out(caster)
+        sweep.settle(caster)
         s.rngcheck()
+        s.cmd(IMP, "stat char %s" % caster)
+        s.cmd(IMP, "stat char %s" % MOB_KW)
     s.cmd(IMP, "purge")
     s.cmd(IMP, "goto %d" % ARENA)
     s.cmd(IMP, "transfer %s" % caster)
@@ -631,8 +797,9 @@ def imp_section(sweep):
 
 def spell_sweep(s, level, seed):
     """Every spell a level-``level`` mage or cleric knows, in stock order,
-    then the plague and poison ticks, call lightning out of doors and
-    failed casts."""
+    then the immune mob, casts in a fight, call lightning out of doors and
+    failed casts. The scenario runs tick_section last (it lowers two
+    players), after imp_section at level 51."""
     setup_players(s, level, seed)
     sweep = Sweep(s, level, seed)
     for name, _, _, _ in SPELLS:
@@ -642,7 +809,6 @@ def spell_sweep(s, level, seed):
         sweep.spell(caster, name)
     immune_section(sweep)
     fight_section(sweep)
-    tick_section(sweep)
     outdoor_section(sweep)
     concentration_section(sweep)
     return sweep

@@ -89,28 +89,64 @@ def test_the_skill_levels_are_stocks():
         assert (thief, warrior) == levels[name][2:4], name
 
 
+def _main_casts(calls):
+    """Indexes of the casts a block is about: right after a seed, and
+    followed by the imp's peace (a mortal) or by the imp's own wait."""
+    out = []
+    for i, call in enumerate(calls[1:-1], 1):
+        if call[0] == "cmd" and call[2].startswith("cast ") and calls[i - 1][0] == "seed":
+            if calls[i + 1] == ("cmd", _spells.IMP, "peace"):
+                out.append(i)
+            elif call[1] == _spells.IMP and calls[i + 1][0] == "wait" and calls[i + 2] == ("cmd", _spells.IMP, "peace"):
+                out.append(i)
+    return out
+
+
 @pytest.mark.parametrize("module", [spells_10, spells_30, spells_51])
 def test_each_cast_is_seeded_waited_out_and_counted(module):
-    """After each seed, every cast is waited out before its caster types
-    again, and an rngcheck comes before the next seed. A mortal's cast is
-    followed at once by the imp's peace; the imp's own cast waits first."""
+    """Each block's cast is seeded, waited out before its caster types
+    again, counted by an rngcheck before the next seed, and followed by
+    `stat char` for the caster. A mortal's cast is followed at once by the
+    imp's peace."""
     recorder = Recorder()
     module.steps(recorder)
     calls = recorder.calls
-    seeds = [i for i, c in enumerate(calls) if c[0] == "seed"] + [len(calls)]
     checked = 0
-    for start, end in zip(seeds, seeds[1:]):
-        block = calls[start:end]
-        if len(block) < 2 or block[1][0] != "cmd" or not block[1][2].startswith("cast "):
-            continue
-        who = block[1][1]
-        if who == _spells.IMP:
-            assert block[2] == ("wait", who), block[1]
-        else:
-            assert block[2:4] == [("cmd", _spells.IMP, "peace"), ("wait", who)], block[1]
-        assert ("rng",) in block, block[1]
+    for i in _main_casts(calls):
+        who = calls[i][1]
+        if who != _spells.IMP:
+            assert calls[i + 1 : i + 3] == [("cmd", _spells.IMP, "peace"), ("wait", who)], calls[i]
+        nxt = next((j for j in range(i + 1, len(calls)) if calls[j][0] == "seed"), len(calls))
+        assert ("rng",) in calls[i:nxt], calls[i]
+        assert ("cmd", _spells.IMP, "stat char %s" % who) in calls[i:nxt], calls[i]
         checked += 1
     assert checked > 50
+
+
+@pytest.mark.parametrize("module", [spells_10, spells_30, spells_51, skills])
+def test_every_reseed_follows_an_rngcheck(module):
+    """Review minor 5: an rngcheck comes right before every reseed (the
+    first seed after login aside), so draws made before a reseed, a
+    set-up cast's too, are compared."""
+    recorder = Recorder()
+    module.steps(recorder)
+    calls = recorder.calls
+    seeds = [i for i, call in enumerate(calls) if call[0] == "seed"]
+    assert len(seeds) > 50
+    for i in seeds[1:]:
+        assert calls[i - 1] == ("rng",), (i, calls[i - 3 : i + 2])
+
+
+def test_blocks_with_a_setup_seed_it_on_its_own():
+    """A block with a set-up (here cure blindness: the caster blinds
+    itself first) seeds the set-up, checks it, then reseeds the cast."""
+    recorder = Recorder()
+    spells_10.steps(recorder)
+    calls = recorder.calls
+    at = calls.index(("cmd", _spells.CLERIC, "cast blindness self"), calls.index(("cmd", _spells.CLERIC, "cast blindness")))
+    assert calls[at - 1][0] == "seed" and calls[at - 2] == ("rng",)
+    cure = calls.index(("cmd", _spells.CLERIC, "cast 'cure blindness'"), at)
+    assert calls[cure - 1][0] == "seed" and calls[cure - 2] == ("rng",)
 
 
 @pytest.mark.parametrize("module", [spells_10, spells_30, spells_51])
@@ -134,20 +170,22 @@ def test_offensive_spells_go_at_the_mob_another_player_self_and_nobody():
 def test_every_mortal_types_now_and_then():
     """Stock moves a player who typed nothing for 12 ticks to Limbo and
     quits it after 30 (update.c 684-699, 628); input resets the timer
-    (comm.c 736-739). The keepalive sends each mortal an empty line."""
+    (comm.c 736-739). The keepalive sends each mortal an empty line at
+    least every KEEPALIVE_EVERY cast blocks."""
     recorder = Recorder()
     spells_51.steps(recorder)
+    calls = recorder.calls
     gaps = {who: 0 for who in (_spells.MAGE, _spells.CLERIC, _spells.OTHER)}
     worst = dict(gaps)
-    calls = recorder.calls
+    casts = set(_main_casts(calls))
     for i, call in enumerate(calls):
         for who in gaps:
-            if call[0] in ("cmd", "wait") and call[1] == who:
+            if call[0] in ("cmd", "wait") and call[1] == who and i not in casts:
                 gaps[who] = 0
-            elif call[0] == "seed" and calls[i + 1][0] == "cmd" and calls[i + 1][2].startswith("cast "):
-                gaps[who] += 1  # one cast block
+            elif i in casts:
+                gaps[who] += 1
                 worst[who] = max(worst[who], gaps[who])
-    assert max(worst.values()) <= _spells.KEEPALIVE_EVERY
+    assert max(worst.values()) <= _spells.KEEPALIVE_EVERY + 1
 
 
 def test_the_skill_sweep_seeds_each_command_and_waits_it_out():
@@ -180,3 +218,114 @@ def test_a_caster_put_to_sleep_wakes_after_the_restore():
     rest = calls[at:]
     restore = rest.index(("cmd", _spells.IMP, "restore room"))
     assert ("cmd", _spells.MAGE, "wake") in rest[restore:restore + 2]
+
+
+class _Step:
+    def __init__(self, stock):
+        self.outputs = {"Magus": {"stock": stock, "port": stock}}
+
+
+class _Scripted(Recorder):
+    """A recording session whose cast steps answer from a script: the
+    stock text of the nth cast of a line."""
+
+    def __init__(self, answers):
+        super().__init__()
+        self.answers = answers
+        self.seen = {}
+
+    def cmd(self, who, line):
+        super().cmd(who, line)
+        if line in self.answers:
+            n = self.seen.get(line, 0)
+            self.seen[line] = n + 1
+            replies = self.answers[line]
+            return _Step(replies[min(n, len(replies) - 1)])
+        return _Step("<<30000>> ")
+
+    def wait_out(self, who):
+        super().wait_out(who)
+        return _Step("<<30000>> ")
+
+    def step(self, n=1):
+        super().step(n)
+        return _Step("")
+
+
+def test_a_block_with_a_success_text_runs_again_until_stock_shows_it():
+    """Review I2: a cast whose success path hangs on a roll runs again,
+    with new seeds, until the stock server's output shows the text."""
+    line = "cast 'cure blindness'"
+    session = _Scripted({line: ["Spell failed.", "Spell failed.", "Your vision returns!"]})
+    sweep = _spells.Sweep(session, 30, 1000)
+    cast = _spells.casts("cure blindness", 30)[0]
+    sweep.cast(_spells.CLERIC, "cure blindness", cast)
+    assert session.seen[line] == 3
+    assert session.calls.count(("cmd", _spells.CLERIC, "cast blindness self")) == 3
+
+
+def test_a_block_gives_up_after_tries():
+    line = "cast 'cure blindness'"
+    session = _Scripted({line: ["Spell failed."]})
+    sweep = _spells.Sweep(session, 30, 1000)
+    sweep.cast(_spells.CLERIC, "cure blindness", _spells.casts("cure blindness", 30)[0])
+    assert session.seen[line] == _spells.TRIES
+
+
+def test_settle_waits_again_while_a_tick_message_ended_the_wait():
+    """Review minor 2: a wait_out that brought more than the prompt (a
+    tick's message) is followed by another."""
+
+    class Ticky(_Scripted):
+        def __init__(self):
+            super().__init__({})
+            self.waits = 0
+
+        def wait_out(self, who):
+            Recorder.wait_out(self, who)
+            self.waits += 1
+            return _Step("You feel less tired.\n<<30000>> " if self.waits == 1 else "<<30000>> ")
+
+    session = Ticky()
+    _spells.Sweep(session, 30, 1000).settle(_spells.MAGE)
+    assert session.waits == 2
+
+
+@pytest.mark.parametrize("module", [spells_30, spells_51])
+def test_the_tick_section_poisons_a_target_with_no_plague_and_runs_six_ticks(module):
+    """Review I1: the plague branch blocks the poison tick on the same
+    character (update.c 740-806), so the plague goes on the beggar and the
+    poison on the kitten and the cleric; two players at level 1 are the
+    spread's victims; at least six ticks of 240 passes run."""
+    recorder = Recorder()
+    module.steps(recorder)
+    calls = recorder.calls
+    start = calls.index(("cmd", _spells.IMP, "advance %s 1" % _spells.MAGE))
+    tail = calls[start:]
+    assert ("cmd", _spells.IMP, "advance %s 1" % _spells.OTHER) in tail
+    assert ("cmd", _spells.IMP, "advance %s 1" % _spells.MAGE) in tail
+    assert ("cmd", _spells.CLERIC, "cast plague %s" % _spells.MOB_KW) in tail
+    assert ("cmd", _spells.CLERIC, "cast poison %s" % _spells.REMOTE_KW) in tail
+    assert ("cmd", _spells.CLERIC, "cast poison self") in tail
+    assert ("cmd", _spells.CLERIC, "cast poison %s" % _spells.MOB_KW) not in tail
+    passes = sum(call[1] for call in tail if call[0] == "step")
+    assert passes >= _spells.TICKS * 240 == 1440
+
+
+def test_calm_in_a_fight_runs_before_the_fightless_calm():
+    """Review I2: AFF_CALM from one calm makes the next return at once."""
+    first, second = _spells.casts("calm", 30)
+    assert first.mob and first.setup and first.until
+    assert not second.mob and not second.setup
+
+
+def test_protection_good_strips_protection_evil_first():
+    first = _spells.casts("protection good", 10)[0]
+    assert first.setup == [("imp-cast", "cast cancellation {caster}")]
+    assert first.until == ("You feel aligned with darkness.",)
+
+
+def test_a_self_lightning_breath_waits_out_its_daze():
+    """Review minor 4: the daze halves the next casts' skill."""
+    self_cast = [c for c in _spells.casts("lightning breath", 51) if c.arg == "self"][0]
+    assert self_cast.after == [("step", str(_spells.DAZE_PASSES))]

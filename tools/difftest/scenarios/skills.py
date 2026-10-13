@@ -6,7 +6,8 @@ imp gives them with `advance`, each at 100% (`set skill`). The other
 player (Targo) is the rescue subject and the peek and steal target.
 Each skill command is one block, as in the spell sweeps (_spells.py):
 
-    (setup)  rngseed n  command  peace  wait_out  rngstat  (cleanup)  restore room
+    rngstat  [rngseed a  (setup)  rngstat]  rngseed b  command  peace
+    settle  rngstat  stat  (cleanup)  restore room
 
 A skill that needs a fight (kick, disarm, berserk and recall in a fight,
 and rescue) gets one first: the imp forces the mob to `kill` the player,
@@ -75,26 +76,29 @@ def user_for(skill, level):
 
 
 class Skills(_spells.Sweep):
-    def block(self, user, line, mob=False, mob_setup=(), setup=(), fight=False, cleanup=(), seed_setup=False):
+    def block(self, user, line, mob=False, mob_setup=(), setup=(), fight=False, cleanup=()):
+        """rngstat  [rngseed a  (mob, setup, fight)  rngstat]  rngseed b
+        command  peace  settle  rngstat  stat  (cleanup)  restore room.
+        The opening rngstat compares the previous block's tail, and the
+        set-up is seeded and checked on its own (as _spells.Sweep.block)."""
         s = self.s
         self.keepalive()
-        if mob:
-            self.fresh_mob(mob_setup)
-        if seed_setup:
+        s.rngcheck()
+        if mob or setup or fight:
             s.seed(self.next_seed())
-        for who, text in setup:
-            self.run_as(who, text, user)
-        if fight:
-            # The mob starts the fight, so the user has no lag of its own
-            # (a `kill` would: fight.c do_kill 2646), and a combat round's
-            # prompt cannot end a wait_out early.
-            s.seed(self.next_seed())
-            s.cmd(IMP, "force %s kill %s" % (MOB_KW, user))
+            if mob:
+                self.fresh_mob(mob_setup)
+            for who, text in setup:
+                self.run_as(who, text, user)
+            if fight:
+                # The mob starts the fight, so the user has no lag of its
+                # own (a `kill` would: fight.c do_kill 2646).
+                s.cmd(IMP, "force %s kill %s" % (MOB_KW, user))
             s.rngcheck()
         s.seed(self.next_seed())
         s.cmd(user, line)
         s.cmd(IMP, "peace")
-        s.wait_out(user)
+        self.settle(user)
         s.rngcheck()
         # The state the skill left (act_wiz.c do_mstat): points, affects.
         s.cmd(IMP, "stat char %s" % user)
@@ -113,10 +117,10 @@ class Skills(_spells.Sweep):
             s.cmd(IMP, text)
         elif who == "user":
             s.cmd(user, text)
-            s.wait_out(user)
+            self.settle(user)
         elif who == "other":
             s.cmd(OTHER, text)
-            s.wait_out(OTHER)
+            self.settle(OTHER)
         else:
             raise ValueError(who)
 
@@ -225,9 +229,10 @@ def haggle(sk, level):
     s.cmd(IMP, "set char %s gold 1000" % user)
     s.cmd(IMP, "transfer %s %d" % (user, GROCER_ROOM))
     for line in ("list", "buy bag", "buy 2*box", "sell bag", "value box", "sell box"):
+        s.rngcheck()
         s.seed(sk.next_seed())
         s.cmd(user, line)
-        s.wait_out(user)
+        sk.settle(user)
         s.rngcheck()
     s.cmd(IMP, "transfer %s" % user)
 
@@ -250,6 +255,7 @@ def steps(s):
     for level in LEVELS:
         sk.level = level
         sk.seed = SEED + level * 100
+        s.rngcheck()
         s.seed(sk.seed)
         for who in (THIEF, WARRIOR, OTHER):
             s.cmd(IMP, "advance %s %d" % (who, level))
@@ -266,6 +272,7 @@ def steps(s):
     # 236-243): every player far below its maximums for two ticks. `set
     # char` changes only the maximum (act_wiz.c do_mset 3515-3526), so the
     # points drop with a restore at a low maximum first.
+    s.rngcheck()
     s.seed(SEED + 9000)
     for who in (THIEF, WARRIOR, OTHER):
         for stat in ("hp", "mana", "move"):

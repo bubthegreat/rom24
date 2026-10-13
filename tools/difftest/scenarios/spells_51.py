@@ -10,3 +10,4 @@ SEED = 135100
 def steps(s):
     sweep = _spells.spell_sweep(s, LEVEL, SEED)
     _spells.imp_section(sweep)
+    _spells.tick_section(sweep)
