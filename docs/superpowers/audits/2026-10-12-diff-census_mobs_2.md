@@ -6,7 +6,7 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 42f63a0 |
+| Port | git bd43239 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 1: 8 hunks not allowed (1 timing), 0 allowed |
@@ -56357,5 +56357,5 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 - **No DRIFT START.** 489 rngcheck steps, and stock and port agree in every one.
 - **Coverage.** 488 mob indexes from 23 areas, one at a time in room 1 (The Void: no exits, NO_MOB): rngseed <vnum>, load mob, rngcheck, stat mob, purge by name. The rngcheck right after each load counts that index's create_mobile draws alone, so each index's creation is checked on its own.
 - **The 8 hunks not allowed are smoke's login hunks.** The census makes its imp the same way smoke does (create, quit, Levl 60, log in again), so smoke hunks 1.1-1.4, 3.1 and 4.1-4.3 show up here unchanged. Tasks 11 and 12 own them (smoke report triage). They do not block the census, so no temporary Allow was added.
-- **Timing.** The run uses the round-3 runner (42f63a0), which compares every pass that brought output, for every player and step. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches.
+- **Timing.** The run uses the round-4 runner (bd43239). It compares every pass that brought output and the pass at which each socket closed, for every player and step. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches. On the round-3 runner (42f63a0) the report was the same apart from its Port line.
 - 2450 steps, 2527 passes on each server.

@@ -6,7 +6,7 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 42f63a0 |
+| Port | git bd43239 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 1: 8 hunks not allowed (1 timing), 0 allowed |
@@ -36354,5 +36354,5 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 - A reset mob that has wandered off, or died, gives the same "not here" line on both servers (5 such lines per server).
 - **Fixed on the first run (commit 520bb6c).** Room 319's object "black gyvel" (plains.are #301) showed an extra blank line in `goto` and `look`. The stock file has a bare CR at the start of the description's second line; stock fread_string skips it (db.c 2344), but the old conversion read the file with universal newlines and made it a second line end. Now the same on both.
 - **The 8 hunks not allowed are smoke's login hunks.** The census makes its imp the same way smoke does (create, quit, Levl 60, log in again), so smoke hunks 1.1-1.4, 3.1 and 4.1-4.3 show up here unchanged. Tasks 11 and 12 own them (smoke report triage). They do not block the census, so no temporary Allow was added.
-- **Timing.** The run uses the round-3 runner (42f63a0), which compares every pass that brought output, for every player and step. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches.
+- **Timing.** The run uses the round-4 runner (bd43239). It compares every pass that brought output and the pass at which each socket closed, for every player and step. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches. On the round-3 runner (42f63a0) the report was the same apart from its Port line.
 - 1386 steps, 1501 passes on each server.
