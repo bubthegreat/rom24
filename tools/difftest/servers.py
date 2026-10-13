@@ -190,6 +190,22 @@ class Server:
             raise HarnessError(self.name, "lockstep ack %r does not echo %r" % (got, expect))
         self.passes += n
 
+    # exit
+
+    def exit_status(self):
+        """The process's exit status, or None while it runs."""
+        return None if self.proc is None else self.proc.poll()
+
+    def wait_exit(self, timeout):
+        """Wait up to ``timeout`` seconds for the process to exit on its
+        own. Its exit status, or None if it is still running."""
+        if self.proc is None:
+            return None
+        try:
+            return self.proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return None
+
     # stop
 
     def stop(self, graceful=True):
@@ -226,6 +242,12 @@ class StockServer(Server):
     name = "stock"
     log_name = "rom.log"
 
+    @property
+    def game_dir(self):
+        """The server's working directory, where do_dump writes its files
+        (run.start runs ../src/rom in workdir/area)."""
+        return self.workdir / "area"
+
     def _launch(self):
         return stock_run.start(self.port, self.workdir, self.seed, self.epoch, self.lock_port)
 
@@ -252,6 +274,11 @@ class PortServer(Server):
     PFILE_CLASS = "__class__/rom24.handler_pc.Pc"
 
     MARKER = ".difftest"
+
+    @property
+    def game_dir(self):
+        """The port's working directory (cwd), where do_dump writes."""
+        return self.workdir / "cwd"
 
     def _dirs(self):
         dirs = {key: self.workdir / key for key in ("players", "system", "world", "home", "cwd")}

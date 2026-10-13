@@ -52,9 +52,18 @@ second step for the prompt, ``make_imp`` adds several):
   833 then stops after the pass is acked). It runs passes until each
   server has closed every player connection, and sends no more passes
   to a server that has. The step's passes are the pass of each
-  server's last close ("ended at pass" when they differ). No step can
-  follow it, the final drain is skipped, and the runner still checks
-  each server's exit status (0) as it stops it.
+  server's last close ("ended at pass" when they differ). Before each
+  pass it checks that the process still runs: one that exited first is
+  a harness failure. After its last close, each server must exit on
+  its own within ``FINAL_EXIT_TIMEOUT``: one that keeps running is a
+  harness failure too. The step's note gives each exit status, and the
+  runner still checks it (0) as it stops the servers. No step can
+  follow it, and the final drain is skipped.
+- ``s.files(*names)`` compares files the servers wrote in their working
+  directories (stock's area dir, the port's cwd), such as ``dump``'s
+  mem.dmp, mob.dmp and obj.dmp (stock db.c do_dump 2806-2926 opens them
+  by bare name). It runs no pass. Each file is compared as one output,
+  named by the file; a missing file reads as "[no file <name>]".
 
 Every step records, for each player and each server, every pass that
 brought output (text or telnet), and the pass at which the server closed
@@ -106,6 +115,7 @@ SENTINEL_COMMAND = "prompt <<%h>>"
 IMP_LEVEL = 60
 READ_GRACE = 0.05  # seconds to wait for late bytes at the end of a step
 DROP_PASSES = 2  # a hang-up is read in the next pass's poll (stock: its select)
+FINAL_EXIT_TIMEOUT = 30.0  # seconds a server has to exit after s.final closed its last connection
 
 LINE_END_RE = re.compile(r"\n\r|\r\n|\n|\r")
 SENTINEL_RE = re.compile(r"^<<-?\d+>>\s*$")
@@ -583,6 +593,13 @@ class Session:
                 step.passes = ended
                 raise HarnessError(" and ".join(live), "player connections still open after %d passes" % self.cap)
             for side in live:
+                code = self.servers[side].exit_status()
+                if code is not None:
+                    step.passes = ended
+                    raise HarnessError(
+                        side, "the server exited (status %s) before it closed every player connection" % code
+                    )
+            for side in live:
                 self.servers[side].send_steps(1)
             for side in live:
                 self.servers[side].wait_acks(1)
@@ -602,6 +619,31 @@ class Session:
                     ended[side] = ran
         step.passes = ended
         step.ends = {side: "closed" for side in SIDES}
+        codes = {}
+        for side in SIDES:
+            codes[side] = self.servers[side].wait_exit(FINAL_EXIT_TIMEOUT)
+            if codes[side] is None:
+                self._finish(step, grace=0)
+                raise HarnessError(
+                    side, "closed every player connection but did not exit within %g s" % FINAL_EXIT_TIMEOUT
+                )
+        step.note = "Each server exited by itself: %s." % ", ".join("%s %s" % (side, codes[side]) for side in SIDES)
         self._finish(step, grace=0)
         self.ended = step.index
+        return step
+
+    def files(self, *names):
+        """Compare files the servers wrote in their working directories
+        (see the module docstring). No pass runs."""
+        step = self._begin("files: %s" % " ".join(names), "files")
+        for name in names:
+            out = {}
+            for side in SIDES:
+                path = self.servers[side].game_dir / name
+                try:
+                    out[side] = path.read_text(encoding="latin-1")
+                except OSError:
+                    out[side] = "[no file %s]\n" % name
+            step.outputs[name] = out
+        step.passes = {side: 0 for side in SIDES}
         return step

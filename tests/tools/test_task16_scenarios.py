@@ -11,16 +11,34 @@ from tools.difftest.scenarios import communication, imm_info, imm_punish, imm_re
 
 
 class _FakeServer:
-    def __init__(self, name):
+    """``exits_at``: a pass after which the process has already exited
+    (None: it runs until the session waits for its exit).
+    ``keeps_running``: it never exits by itself. ``code``: its exit
+    status."""
+
+    def __init__(self, name, code=0, game_dir=None):
         self.name = name
         self.port = 0
         self.passes = 0
+        self.exits_at = None
+        self.keeps_running = False
+        self.code = code
+        self.game_dir = game_dir
+        self.sent = 0
 
     def send_steps(self, n):
-        pass
+        self.sent += n
 
     def wait_acks(self, n):
         self.passes += n
+
+    def exit_status(self):
+        if self.exits_at is not None and self.passes >= self.exits_at:
+            return self.code
+        return None
+
+    def wait_exit(self, timeout):
+        return None if self.keeps_running else self.code
 
 
 class _FakeClient:
@@ -101,6 +119,62 @@ def test_a_server_that_closes_later_gets_a_timing_hunk_and_the_ended_one_runs_no
     assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in hunks] == [
         ("timing", ["ended at pass 2"], ["ended at pass 1"])
     ]
+
+
+def test_a_server_that_closes_every_connection_but_keeps_running_is_a_harness_failure():
+    """Review M5: closing the sockets is not enough; the server must exit
+    (stock main() returns after game_loop_unix). One that keeps running
+    is reported, not passed."""
+    s, run = _session({"Imp": (({}, 1), ({}, 1))})
+    s.servers["port"].keeps_running = True
+    with pytest.raises(servers.HarnessError) as caught:
+        s.final("Imp", "shutdown")
+    assert caught.value.server == "port"
+    assert "did not exit" in caught.value.message
+
+
+def test_a_server_that_exits_before_closing_its_connections_gets_no_more_passes():
+    """Review M5: check the process before each extra pass, so a dead
+    server is named as dead, not as a lockstep fault."""
+    s, run = _session({"Imp": (({}, 1), ({}, 3))})
+    s.servers["port"].exits_at = 1
+    with pytest.raises(servers.HarnessError) as caught:
+        s.final("Imp", "shutdown")
+    assert caught.value.server == "port"
+    assert "exited" in caught.value.message and "before" in caught.value.message
+    assert s.servers["port"].sent == 1, "no pass is sent to a server that has exited"
+
+
+def test_final_notes_each_servers_exit_status():
+    s, run = _session({"Imp": (({}, 1), ({}, 1))})
+    step = s.final("Imp", "shutdown")
+    assert "stock 0" in step.note and "port 0" in step.note
+
+
+def test_files_compares_what_each_server_wrote_in_its_game_directory(tmp_path):
+    """Review M4: dump writes mem.dmp, mob.dmp and obj.dmp in the
+    server's working directory (stock db.c do_dump 2806, 2896 and 2911:
+    fopen with a bare name); the step compares them by content."""
+    s, run = _session({"Imp": (({}, None), ({}, None))})
+    for side in ("stock", "port"):
+        game_dir = tmp_path / side
+        game_dir.mkdir()
+        s.servers[side].game_dir = game_dir
+        (game_dir / "mob.dmp").write_text("\nMobile Analysis\n#3000   1 active   0 killed     the wizard\n")
+    (tmp_path / "port" / "mob.dmp").write_text("\nMobile Analysis\n#3000   2 active   0 killed     the wizard\n")
+    step = s.files("mob.dmp", "obj.dmp")
+    assert step.kind == "files" and step.label == "files: mob.dmp obj.dmp"
+    assert s.servers["stock"].passes == 0, "no pass runs"
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.player, h.hunk.kind, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        (
+            "mob.dmp",
+            "changed",
+            ["#3000   2 active   0 killed     the wizard"],
+            ["#3000   1 active   0 killed     the wizard"],
+        )
+    ]
+    assert step.outputs["obj.dmp"]["stock"] == step.outputs["obj.dmp"]["port"] == "[no file obj.dmp]\n"
 
 
 def test_a_server_that_never_closes_its_connections_is_a_harness_failure():
