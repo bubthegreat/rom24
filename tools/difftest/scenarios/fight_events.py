@@ -400,9 +400,10 @@ def death_section(s, arena):
     # 1882-1886), and free_obj points a freed object's next at the free
     # list (recycle.c 290-291). So when an object's first content is next
     # in object_list, stock walks the free list for the rest of that hour
-    # and skips every older object's timer. The port walks on: a stock
-    # bug reported for a ruling (Task 14 fix round 1), kept out of this
-    # sweep.
+    # and skips every older object's timer. The port walks on, under the
+    # Global Constraints ruling "obj_update use-after-free not copied"
+    # (2026-10-13, Task 14): the hunks it causes are STOCK-BUILD. This
+    # sweep keeps the case out.
     s.cmd(IMP, "advance %s 20" % BRAWLO)
     s.cmd(IMP, "restore %s" % BRAWLO)
     s.seed(arena.next_seed())
