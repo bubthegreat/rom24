@@ -330,10 +330,14 @@ def p_reset(pArea, pReset, last, level, npc):
     if item_to_list:
         item_to = instance.global_instances[item_to_list[-1]]
 
+    # Stock obj_to->in_room (db.c 1342) is set only for an object lying in
+    # a room (obj_to_room, handler.c 1773-1781); a carried or contained
+    # container has none. The port's in_room walks up to the holder's
+    # room, so read the direct holder.
     if (
         pArea.player_count > 0
         or not item_to
-        or (not item_to.in_room and not last)
+        or (not (item_to.environment is not None and item_to.environment.is_room) and not last)
         or (item_count(itemTemplate.vnum) >= limit and game_utils.number_range(0, 4) != 0)
         or handler_item.count_obj_list(itemTemplate, item_to.inventory) > pReset.arg4
     ):
