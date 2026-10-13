@@ -50,6 +50,12 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
    - **Fix options.** On load, give a pfile object whose id is already live a fresh id (as stock makes a new object), or drop it from the second inventory with a log line for an immortal to look at. Either way, test both login orders and an object nested in a container.
    - **Size.** About 30 lines in `Pc.__init__` and `Items.load_inventory`, plus tests.
 
+3. **A huge object id in a pfile name can push the id counter past the filename limit** (wave 4 Task 17 round-1 re-review; `src/rom24/db.py` 116-137, `src/rom24/handler_item.py` `save` near line 885).
+   - The boot raises the instance-id counter above every id in a pfile's `<id>-item.json` names. A hand-made or corrupted name of 245 nines is accepted, and the next id needs a 256-byte file name, so the next `open()` of an item file raises `OSError: [Errno 36] File name too long`. `save` has no guard around that `open()`, so any later carried-object save can crash.
+   - Players cannot make such a name; only a hand edit or disk corruption can. The boot itself does not crash.
+   - Fix: ignore (and log) item-file ids above a sane bound at boot, for example ids with more than 18 digits, and keep the counter within that bound.
+   - Size: about 10 lines plus a test.
+
 ## Text
 
 1. **Doubled brackets in player text outside act's $t / $T still print as one** (wave 4 Task 12; `src/rom24/miniboa/terminal.py` `as_typed`, `src/rom24/miniboa/colors.py` `stock_text`).
