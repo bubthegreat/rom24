@@ -160,3 +160,31 @@ def test_every_spec_caster_casts(vnum, keyword):
     end = next(i for i in range(start, len(steps)) if steps[i][0] == "Harnessimp: peace")
     text = "".join(players.get(fight_specs.BRAWLO, "") for _, _, players in steps[start:end])
     assert any(mark in text for mark in fight_specs.CAST_MARKS), "%s (%d) showed Brawlo no cast" % (keyword, vnum)
+
+
+def test_the_stunned_fighter_stopped_while_the_mob_still_fights_him():
+    """Fix round 1, minor 4 (wave 4 parked minor 5): fight.c damage
+    858-859 stops a stunned victim's fight, and the mob still fights him.
+    PRESENT proves only the beggar's half ("Fighting: Brawlo" at `stat
+    char foe`). This ties Brawlo's half to the same moment: the step just
+    before that `stat char foe` is `stat char Brawlo`, and it shows him
+    stunned and fighting no one."""
+    steps = _steps("fight_events")
+    foes = [
+        i
+        for i, (name, _, players) in enumerate(steps)
+        if name == "Harnessimp: stat char foe" and "Fighting: Brawlo" in players.get("Harnessimp", "")
+    ]
+    assert foes, "no `stat char foe` step shows Fighting: Brawlo"
+    tied = []
+    for i in foes:
+        name, _, players = steps[i - 1]
+        text = players.get("Harnessimp", "")
+        if (
+            name == "Harnessimp: stat char Brawlo"
+            and "Name: Brawlo\n" in text
+            and "Position: stunned" in text
+            and "\nFighting: (none)\n" in text
+        ):
+            tied.append(i)
+    assert tied, "no `stat char foe` with Fighting: Brawlo follows Brawlo's own Fighting: (none)"
