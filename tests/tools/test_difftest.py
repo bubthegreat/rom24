@@ -29,6 +29,7 @@ PLAN = REPO / "docs" / "superpowers" / "plans" / "2026-10-12-parity-wave-4.md"
 BACKLOG = REPO / "docs" / "superpowers" / "plans" / "2026-10-12-parity-wave-5-backlog.md"
 
 IAC, SB, SE, WILL, WONT, DO, DONT, GA = 255, 250, 240, 251, 252, 253, 254, 249
+RULING = 'ruling: "The authenticator (TOTP) step is a port feature."'
 ECHO, TTYPE, NAWS = 1, 24, 31
 
 
@@ -64,6 +65,15 @@ def test_iac_filter_handles_a_sequence_split_across_reads():
     assert out == b"onetwothree"
 
 
+def test_iac_filter_records_each_sequence_by_name_and_place():
+    stream = normalize.IacFilter()
+    out = stream.feed(
+        b"ab" + bytes([IAC, WILL, ECHO]) + b"c" + bytes([IAC, SB, TTYPE, 1, IAC, SE, IAC, GA, IAC, DO, 99])
+    )
+    assert out == b"abc"
+    assert stream.sequences == [(2, "WILL ECHO"), (3, "SB TTYPE"), (3, "GA"), (3, "DO 99")]
+
+
 def test_strip_ansi_removes_color_and_cursor_escapes():
     text = "\x1b[1;31mred\x1b[0m plain \x1b[2J\x1b[Hhome\x1b7"
     assert normalize.strip_ansi(text) == "red plain home"
@@ -76,7 +86,8 @@ def test_strip_ansi_removes_color_and_cursor_escapes():
         ("a\r\nb\r\n", "a\nb\n"),  # the port
         ("\n\r\n\r", "\n\n"),  # stock blank line
         ("\r\n\r\n", "\n\n"),  # the port's blank line
-        ("a\nb", "a\nb"),
+        ("a\nb", "a⏎LF\nb"),  # a bare LF (some stock lines) is marked, never equal to a full line end
+        ("x\n\n\r", "x⏎LF\n\n"),  # stock "Adds ... affect.\n" then the "\n\r" before the prompt
         ("a\rb", "a\rb"),  # a lone CR is kept: it may be a real difference
     ],
 )
@@ -96,13 +107,16 @@ def test_normalize_runs_every_step_in_order():
     assert normalize.normalize("You smile.\n\r\n\r<<20>> ") == "You smile.\n\n<<20>> "
 
 
-def test_trailing_spaces_go_only_where_both_servers_send_them():
-    port = "same \nport only \nboth differ  \nend\n<<20>> "
+def test_only_the_trailing_spaces_both_servers_send_are_stripped():
+    port = "same \nport only \nboth differ  \nend\n<<20>>  "
     stock = "same \nport only\nboth differ \nend\n<<20>> "
     result = normalize.compare(port, stock)
-    assert result.port_lines == ["same", "port only ", "both differ", "end", "<<20>>"]
+    assert result.port_lines == ["same", "port only ", "both differ ", "end", "<<20>> "]
     assert result.stock_lines == ["same", "port only", "both differ", "end", "<<20>>"]
-    assert [(h.kind, h.port, h.stock) for h in result.hunks] == [("changed", ["port only "], ["port only"])]
+    assert [(h.kind, h.port, h.stock) for h in result.hunks] == [
+        ("changed", ["port only ", "both differ "], ["port only", "both differ"]),
+        ("changed", ["<<20>> "], ["<<20>>"]),
+    ]
 
 
 def test_compare_finds_each_hunk_with_its_kind():
@@ -127,20 +141,51 @@ def test_an_allow_must_quote_its_ruling():
     with pytest.raises(ValueError, match="quote"):
         allowlist.Allow("*", "x", "y", "the port does this on purpose")
     with pytest.raises(ValueError, match="regex"):
-        allowlist.Allow("*", "(", "y", 'ruling: "Bans are by IP only."')
-    allowlist.Allow("*", "x", "y", 'ruling: "Bans are by IP only."')
+        allowlist.Allow("*", "(", "y", RULING)
+    allowlist.Allow("*", "x", "y", RULING)
 
 
-def test_an_allow_matches_by_scenario_glob_and_both_regexes():
-    allow = allowlist.Allow("smoke*", r"^Port says", r"^Stock says", 'ruling: "Bans are by IP only."')
+def test_an_allow_matches_by_scenario_glob_and_both_regexes_in_full():
+    allow = allowlist.Allow("smoke*", r"Port says \w+", r"Stock says \w+", RULING)
     hunk = _hunk("Port says hi", "Stock says hi")
     assert allowlist.find("smoke", hunk, [allow]) is allow
     assert allowlist.find("smoke-two", hunk, [allow]) is allow
     assert allowlist.find("login", hunk, [allow]) is None
     assert allowlist.find("smoke", _hunk("Port says hi", "Other"), [allow]) is None
-    # An empty side is the empty string: "^$" matches it.
-    only = allowlist.Allow("*", r"^extra$", r"^$", 'ruling: "Bans are by IP only."')
-    assert allowlist.find("smoke", _hunk("extra", "", "port only"), [only]) is only
+    # The regex must account for the whole side, not a piece of it.
+    assert allowlist.find("smoke", _hunk("Port says hi there", "Stock says hi"), [allow]) is None
+    # A side's lines are joined with "\n" and the match spans them (DOTALL).
+    two = allowlist.Allow("*", r"Port.*there", r"Stock says hi", RULING)
+    assert allowlist.find("smoke", _hunk("Port says\nhi there", "Stock says hi"), [two]) is two
+
+
+def test_a_one_line_allow_does_not_cover_a_hunk_with_an_extra_line():
+    """difflib merges neighbouring changed lines into one hunk. An Allow
+    written for the terminal line must not also cover a real diff merged
+    next to it."""
+    allow = allowlist.Allow("*", r"\n\nTerminal Type is ANSI \(80 columns, 24 rows\)", r"", RULING)
+    alone = normalize.Hunk("port only", ["", "", "Terminal Type is ANSI (80 columns, 24 rows)"], [])
+    merged = normalize.Hunk(
+        "port only", ["", "", "Terminal Type is ANSI (80 columns, 24 rows)", "You have 50 extra gold."], []
+    )
+    assert allowlist.find("smoke", alone, [allow]) is allow
+    assert allowlist.find("smoke", merged, [allow]) is None
+
+
+def test_an_empty_side_matches_only_an_empty_side():
+    allow = allowlist.Allow("*", r"extra", r"", RULING)
+    assert allowlist.find("smoke", _hunk("extra", "", "port only"), [allow]) is allow
+    assert allowlist.find("smoke", _hunk("extra", "You feel hungry."), [allow]) is None
+    lax = allowlist.Allow("*", r"", r"", RULING)
+    assert allowlist.find("smoke", normalize.Hunk("rng", ["RNG calls: 9"], ["RNG calls: 8"]), [lax]) is None
+
+
+def test_an_allow_quote_must_be_a_real_ruling_of_twenty_characters_or_more():
+    with pytest.raises(ValueError, match="quote"):
+        allowlist.Allow("*", "x", "y", 'ruling: "item 1"')  # too short to name a ruling
+    with pytest.raises(ValueError, match="quote"):
+        allowlist.Allow("*", "x", "y", 'ruling: "The port may do anything it likes here."')  # not a ruling
+    allowlist.Allow("*", "x", "y", 'ruling: "The connection greeting art."')
 
 
 def _ruling_text():
@@ -234,15 +279,15 @@ def test_report_shows_a_one_sided_trailing_space():
 
 
 def test_allowed_hunks_give_exit_code_zero_and_name_their_reason():
-    allow = allowlist.Allow("uni*", r"<b>", r"bed", 'ruling: "Bans are by IP only."')
+    allow = allowlist.Allow("uni*", r"A <b>\.", r"A bed\.", RULING)
     run = _run(_step(1, "Mort: look", port="A <b>.\n<<20>> ", stock="A bed.\n<<20>> "))
     analysis = report.analyze(run, allows=[allow])
     assert analysis.exit_code == 0
-    assert "Bans are by IP only." in report.render(run, analysis)
+    assert "The authenticator (TOTP) step is a port feature." in report.render(run, analysis)
 
 
 def test_rng_counts_can_be_allowed_too():
-    allow = allowlist.Allow("*", r"RNG calls: 9", r"RNG calls: 8", 'backlog: "item 1"')
+    allow = allowlist.Allow("*", r"RNG calls: 9", r"RNG calls: 8", RULING)
     run = _run(_step(1, "Imp: rngstat", kind="rng", who="Imp", rng=(8, 9)))
     assert report.analyze(run, allows=[allow]).exit_code == 0
 
@@ -258,6 +303,99 @@ def test_a_failure_names_the_step_and_the_server_and_gives_exit_code_two():
     assert "HARNESS FAILURE" in text
     assert "step 4 (Mort: look): stock: server exited with code -9" in text
     assert "boom" in text
+
+
+def test_drift_start_again_after_the_counts_agree_without_a_reseed():
+    """Equal counts after the same seed mean the same generator state, so
+    a later mismatch is a new drift."""
+    run = _run(
+        _step(1, "Imp: rngseed 5", kind="seed", who="Imp"),
+        _step(2, "Imp: rngstat", kind="rng", who="Imp", rng=(9, 8)),
+        _step(3, "Imp: rngstat", kind="rng", who="Imp", rng=(12, 12)),
+        _step(4, "Imp: rngstat", kind="rng", who="Imp", rng=(14, 13)),
+    )
+    assert report.analyze(run, allows=[]).drift_starts == [2, 4]
+
+
+def test_an_rng_step_gives_one_hunk_not_a_second_text_hunk():
+    step = _step(1, "Imp: rngstat", kind="rng", who="Imp", rng=(8, 9))
+    step.outputs["Imp"] = {"port": "RNG calls: 9\n\n<<20>> ", "stock": "RNG calls: 8\n\n<<20>> "}
+    hunks = report.analyze(_run(step), allows=[]).hunks
+    assert [h.hunk.kind for h in hunks] == ["rng"]
+
+
+def test_a_timing_difference_alone_is_a_hunk():
+    run = _run(_step(1, "Mort: kick", port="x\n<<20>> ", stock="x\n<<20>> ", passes=(1, 13)))
+    analysis = report.analyze(run, allows=[])
+    assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in analysis.hunks] == [
+        ("timing", ["ended at pass 13"], ["ended at pass 1"])
+    ]
+    assert analysis.exit_code == 1
+    text = report.render(run, analysis)
+    row = [line for line in text.splitlines() if line.startswith("| 1 |")][0]
+    assert "timing" in row
+    assert "1 timing" in text.split("## Summary")[0]
+    allow = allowlist.Allow("*", r"ended at pass 13", r"ended at pass 1", RULING)
+    assert report.analyze(run, allows=[allow]).exit_code == 0
+
+
+def test_a_login_with_different_prompt_timing_is_a_hunk():
+    step = _step(1, "login Mort", kind="login", port="a", stock="a", passes=(13, 13))
+    step.rounds = {"stock": [2, 1, 1], "port": [1, 1, 1]}
+    hunks = report.analyze(_run(step), allows=[]).hunks
+    assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", ["prompts at passes 1 1 1"], ["prompts at passes 2 1 1"])
+    ]
+
+
+def test_steps_and_drains_have_no_timing_hunk():
+    run = _run(_step(1, "step 5", kind="step", port="", stock="", passes=(5, 5)))
+    assert report.analyze(run, allows=[]).hunks == []
+
+
+def test_a_command_whose_prompt_came_after_pass_one_is_flagged_lagged():
+    run = _run(
+        _step(1, "Mort: look", port="x\n<<20>> ", stock="x\n<<20>> ", passes=(49, 49)),
+        _step(2, "Mort: look", port="x\n<<20>> ", stock="x\n<<20>> ", passes=(1, 1)),
+    )
+    analysis = report.analyze(run, allows=[])
+    assert [s.lagged for s in analysis.steps] == [True, False]
+    assert analysis.exit_code == 0, "a lag on both servers is not a diff"
+    text = report.render(run, analysis)
+    rows = [line for line in text.splitlines() if line.startswith("| 1 |") or line.startswith("| 2 |")]
+    assert "lagged" in rows[0] and "lagged" not in rows[1]
+    assert "lagged" in _sections(text)[1]
+
+
+def test_a_late_close_is_a_timing_hunk_but_not_a_lag():
+    step = _step(1, "Mort: quit", port="Alas.\n", stock="Alas.\n", passes=(1, 2))
+    step.ends = {"stock": "closed", "port": "closed"}
+    analysis = report.analyze(_run(step), allows=[])
+    assert [h.hunk.kind for h in analysis.hunks] == ["timing"]
+    assert analysis.steps[0].lagged is False
+    assert "stock 1 (closed), port 2 (closed)" in report.render(_run(step), analysis)
+
+
+def test_cmd_records_how_each_server_ended_the_step():
+    s, run = _session({1: "Alas.\r\n"}, {1: "Alas.\r\n"})
+    s.players["Mort"]["stock"].closed_at = 1
+    s.players["Mort"]["port"].closed_at = 2
+    s.cmd("Mort", "quit")
+    assert run.steps[-1].ends == {"stock": "closed", "port": "closed"}
+    assert run.steps[-1].passes == {"stock": 1, "port": 2}
+
+
+def test_report_notes_telnet_sequences_that_differ_without_changing_the_exit_code():
+    step = _step(1, "login Mort", kind="login", port="a", stock="a")
+    step.iac = {"Mort": {"stock": ["WILL ECHO", "WONT ECHO"], "port": ["DO TTYPE", "WILL ECHO", "WONT ECHO"]}}
+    same = _step(2, "Mort: look", port="b", stock="b")
+    same.iac = {"Mort": {"stock": ["GA"], "port": ["GA"]}}
+    run = _run(step, same)
+    analysis = report.analyze(run, allows=[])
+    assert analysis.exit_code == 0
+    sections = _sections(report.render(run, analysis))
+    assert "Telnet differs" in sections[1] and "DO TTYPE" in sections[1]
+    assert "Telnet differs" not in sections[2]
 
 
 def test_report_lists_passes_per_server():
@@ -340,8 +478,12 @@ class _FakeClient:
     def send_line(self, line):
         self.sent.append(line)
 
+    closed_at = None
+
     def pump(self, wait=0.0):
         self.text += self.script.pop(self.server.passes, "")
+        if self.closed_at is not None and self.server.passes >= self.closed_at:
+            self.closed = True
 
     def close(self):
         pass
@@ -377,12 +519,88 @@ def test_a_server_that_never_prompts_is_a_harness_failure_naming_it():
     assert run.steps[-1].passes == {"stock": 1, "port": None}
 
 
+def test_the_greeting_is_stripped_only_in_the_login_step():
+    s, run = _session(
+        {1: "Earlier line\nYou say 'By what name'\n<<20>> "}, {1: "Earlier line\nYou say 'By what name'\n<<20>> "}
+    )
+    s._greeting_for = "Mort"  # as login leaves it
+    s.cmd("Mort", "say By what name")
+    assert run.steps[-1].outputs["Mort"]["stock"].startswith("Earlier line")
+
+
+def test_a_seed_that_runs_at_different_passes_is_a_harness_failure():
+    s, run = _session({1: "<<20>> "}, {2: "<<20>> "})
+    s.imp = "Mort"
+    with pytest.raises(servers.HarnessError) as caught:
+        s.seed(5)
+    assert caught.value.server == "stock and port"
+    assert "rngseed" in caught.value.message
+
+
+def test_the_final_drain_waits_out_the_longest_lag_and_records_late_output():
+    late = scenario.DRAIN_QUIET - 1  # output after a silence just short of the quiet window
+    s, run = _session({late: "You look around.\n\r<<20>> "}, {late: "You look around.\r\n<<20>> "})
+    s.drain()
+    step = run.steps[-1]
+    assert step.kind == "drain" and step.label == "final drain"
+    assert step.outputs["Mort"]["stock"] == "You look around.\n<<20>> "
+    assert step.total_passes == late + scenario.DRAIN_QUIET
+    assert scenario.DRAIN_QUIET > 48, "stock's longest wait state is 4 * PULSE_VIOLENCE (save)"
+
+
+def test_the_final_drain_stops_at_its_cap():
+    noisy = {k: "tick\n" for k in range(1, scenario.DRAIN_CAP + 10)}
+    s, run = _session(dict(noisy), dict(noisy))
+    s.drain()
+    assert run.steps[-1].total_passes == scenario.DRAIN_CAP
+    assert run.steps[-1].note
+
+
+class _NannyClient(_FakeClient):
+    """Greets at pass ``greet``; answers each line one pass later."""
+
+    def __init__(self, server, greet, replies):
+        super().__init__(server, {greet: "ART\r\nBy what name do you wish to be known? "})
+        self.replies = list(replies)
+
+    def send_line(self, line):
+        super().send_line(line)
+        if self.replies:
+            self.script[self.server.passes + 1] = self.replies.pop(0)
+
+
+def test_login_records_each_servers_prompt_timing(monkeypatch):
+    s, run = _session({}, {})
+    del s.players["Mort"]
+    replies = ["Welcome.\n<20hp 100m 100mv> ", "Prompt set to <<%h>>\n<<20>> "]
+    greet = {"stock": 2, "port": 1}
+    monkeypatch.setattr(
+        scenario, "Client", lambda side, port, timeout: _NannyClient(s.servers[side], greet[side], replies)
+    )
+    s.login("Mort")
+    login = run.steps[0]
+    assert login.rounds == {"stock": [2, 1], "port": [1, 1]}
+    assert login.outputs["Mort"]["stock"].startswith("By what name")
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [h.hunk.kind for h in hunks] == ["timing"]
+
+
 def test_rngcheck_needs_an_imp():
     s, _run = _session({}, {})
     with pytest.raises(scenario.ScenarioError, match="imp"):
         s.rngcheck()
     with pytest.raises(scenario.ScenarioError, match="not logged in"):
         s.cmd("Nobody", "look")
+
+
+def test_the_default_report_path_is_outside_the_working_dir(tmp_path, monkeypatch):
+    from tools.difftest import __main__ as cli
+
+    monkeypatch.chdir(tmp_path)
+    path = cli.default_report_path("smoke")
+    assert tmp_path not in path.resolve().parents
+    assert REPO not in path.resolve().parents
+    assert path.name.startswith("difftest-smoke-") and path.suffix == ".md"
 
 
 # --- end to end: both real servers --------------------------------------------
@@ -409,6 +627,7 @@ def runner(tmp_path):
     tmpdir = tmp_path / "tmp"
     tmpdir.mkdir()
     pids = tmp_path / "pids"
+    players_before = _players_snapshot()
 
     def _run(scenario_text, *args, timeout=600):
         path = tmp_path / "scenario_under_test.py"
@@ -428,6 +647,7 @@ def runner(tmp_path):
 
     _run.tmpdir = tmpdir
     _run.pids = pids
+    _run.players_before = players_before
     yield _run
     if pids.is_file():
         for pid in map(int, pids.read_text().split()):
@@ -439,13 +659,30 @@ RECORD_PIDS = """
 import pathlib
 def record_pids(s):
     pathlib.Path(PIDS).write_text(" ".join(str(srv.proc.pid) for srv in s.servers.values()))
+    pathlib.Path(PIDS + ".workdir").write_text(str(s.servers["port"].workdir))
 """
+
+REAL_PLAYERS = REPO / "src" / "data" / "players"
+
+
+def _players_snapshot():
+    """Every file under the real players dir, with its size and mtime."""
+    if not REAL_PLAYERS.is_dir():
+        return {}
+    return {
+        str(path.relative_to(REAL_PLAYERS)): (path.stat().st_size, path.stat().st_mtime_ns)
+        for path in REAL_PLAYERS.rglob("*")
+    }
 
 
 def _assert_clean(runner):
     assert list(runner.tmpdir.iterdir()) == [], "the runner left temp files"
     for pid in map(int, runner.pids.read_text().split()):
         assert not _pid_alive(pid), "server pid %d is still running" % pid
+    workdir = pathlib.Path(pathlib.Path(str(runner.pids) + ".workdir").read_text()).resolve()
+    assert runner.tmpdir.resolve() in workdir.parents, "the port ran outside the runner's TMPDIR"
+    assert REPO not in workdir.parents, "the port's workdir is inside the repo"
+    assert _players_snapshot() == runner.players_before, "the real players dir changed"
 
 
 @pytest.mark.stock_c
@@ -467,6 +704,7 @@ def test_smoke_runs_to_the_end_and_writes_a_report(runner, tmp_path):
         "Harnessmort: score",
         "Harnessmort: inventory",
         "Harnessimp: rngstat",
+        "final drain",
     ):
         assert label in body, label
     assert re.search(r"RNG calls stock \d+, port \d+", body)
@@ -523,4 +761,39 @@ def test_a_stalled_port_lockstep_socket_gives_exit_two_within_the_timeout(runner
     stalled = float(pathlib.Path(str(runner.pids) + ".stalled").read_text())
     assert finished - stalled < timeout + 10, "the runner took %.1f s after the stall" % (finished - stalled)
     assert "HARNESS FAILURE" in out.read_text()
+    _assert_clean(runner)
+
+
+LAG = (
+    RECORD_PIDS
+    + """
+def steps(s):
+    record_pids(s)
+    s.make_imp("Lagimp")
+    s.login("Lagmort")
+    s.cmd("Lagmort", "save")
+    s.cmd("Lagmort", "look")  # waits out save's 48-pass lag
+    s.cmd("Lagmort", "save")
+    for client in s.players["Lagimp"].values():
+        client.send_line("gecho Boo from the imp.")
+    s.cmd("Lagmort", "look")  # ends at pass 1 on the gecho; the look itself is still lagged
+"""
+)
+
+
+@pytest.mark.stock_c
+@needs_stock_c
+def test_lagged_steps_are_flagged_and_the_final_drain_catches_a_last_lagged_command(runner, tmp_path):
+    out = tmp_path / "lag.md"
+    done = runner(LAG, "--report", str(out))
+    assert done.returncode in (0, 1), done.stdout[-2000:] + done.stderr[-3000:]
+    sections = _sections(out.read_text())
+    looks = [n for n, text in sections.items() if text.startswith(": `Lagmort: look`")]
+    assert len(looks) == 2
+    assert "lagged" in sections[looks[0]].split("####")[0], "the look that waited out the save is flagged"
+    assert "Boo from the imp." in sections[looks[1]]
+    assert "Entrance to Mud School" not in sections[looks[1]], "the second look had not run yet"
+    drain = [n for n, text in sections.items() if text.startswith(": `final drain`")]
+    assert drain == [max(sections)], "the final drain is the last step"
+    assert "Entrance to Mud School" in sections[drain[0]], "the drain caught the lagged look"
     _assert_clean(runner)

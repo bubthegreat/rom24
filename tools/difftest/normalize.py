@@ -7,15 +7,17 @@ The steps, in order:
    client that answers nothing changes neither server's output.
 2. Decode as latin-1, so every byte stays one character.
 3. Strip ANSI escapes. Stock ROM 2.4b6 has no color; the port can.
-4. Turn "\\n\\r" (stock) and "\\r\\n" (the port) into "\\n". A lone "\\r"
-   stays: it can be a real difference.
+4. Turn "\\n\\r" (stock) and "\\r\\n" (the port) into "\\n". A bare "\\n"
+   (stock sends a few, e.g. act_wiz.c 1448-1499 "Adds %s affect.\\n") is
+   kept visible as "⏎LF" before its newline, so it never compares equal to
+   a full line end. A lone "\\r" stays: it can be a real difference.
 5. For the first output of a connection, strip the greeting up to
    "By what name". The port keeps its own greeting art (Global
    Constraints, port extras kept: "The connection greeting art.").
 
-Trailing spaces are handled by ``compare``: a line loses its trailing
-spaces only where stock and the port both send some. Where only one
-server does, the space stays, because it can be a real difference.
+Trailing spaces are handled by ``compare``: on two aligned lines, only
+the trailing spaces both lines have are stripped (the smaller count). An
+extra space on one side stays, because it can be a real difference.
 """
 
 import difflib
@@ -28,16 +30,32 @@ SE = 240
 WILL, WONT, DO, DONT = 251, 252, 253, 254
 
 ANSI_RE = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|[@-Z\\-_]|[0-9])")
-NEWLINE_RE = re.compile(r"\n\r|\r\n")
+NEWLINE_RE = re.compile(r"\n\r|\r\n|\n")
+BARE_LF = "⏎LF"
 GREETING_END = "By what name"
+
+
+COMMANDS = {241: "NOP", 242: "DM", 243: "BRK", 244: "IP", 245: "AO", 246: "AYT", 247: "EC", 248: "EL", 249: "GA"}
+VERBS = {WILL: "WILL", WONT: "WONT", DO: "DO", DONT: "DONT"}
+OPTIONS = {0: "BINARY", 1: "ECHO", 3: "SGA", 24: "TTYPE", 31: "NAWS", 34: "LINEMODE"}
 
 
 class IacFilter:
     """A telnet IAC stripper that keeps its state between reads, so a
-    sequence split across two reads is still removed whole."""
+    sequence split across two reads is still removed whole.
+
+    ``sequences`` lists each stripped sequence as (offset, name): the
+    offset is the number of data bytes passed through before it, which is
+    the place in the client's text where it arrived."""
 
     def __init__(self):
         self.state = "data"
+        self.sequences = []
+        self.passed = 0
+        self._verb = None
+
+    def _record(self, name):
+        self.sequences.append((self.passed, name))
 
     def feed(self, data):
         out = bytearray()
@@ -48,18 +66,26 @@ class IacFilter:
                     self.state = "iac"
                 else:
                     out.append(byte)
+                    self.passed += 1
             elif state == "iac":
                 if byte == IAC:  # IAC IAC is an escaped data byte 255
                     out.append(IAC)
+                    self.passed += 1
                     self.state = "data"
-                elif byte in (WILL, WONT, DO, DONT):
+                elif byte in VERBS:
+                    self._verb = VERBS[byte]
                     self.state = "option"
                 elif byte == SB:
-                    self.state = "sb"
+                    self.state = "sb_option"
                 else:  # a two-byte command: GA, NOP, ...
+                    self._record(COMMANDS.get(byte, "IAC %d" % byte))
                     self.state = "data"
             elif state == "option":
+                self._record("%s %s" % (self._verb, OPTIONS.get(byte, byte)))
                 self.state = "data"
+            elif state == "sb_option":
+                self._record("SB %s" % OPTIONS.get(byte, byte))
+                self.state = "sb_iac" if byte == IAC else "sb"
             elif state == "sb":
                 if byte == IAC:
                     self.state = "sb_iac"
@@ -76,10 +102,15 @@ def strip_ansi(text):
     return ANSI_RE.sub("", text)
 
 
+def _newline(match):
+    return BARE_LF + "\n" if match.group(0) == "\n" else "\n"
+
+
 def fix_newlines(text):
-    """Scan left to right: at each spot try "\\n\\r" first, then "\\r\\n".
-    So stock's "\\n\\r\\n\\r" and the port's "\\r\\n\\r\\n" both give "\\n\\n"."""
-    return NEWLINE_RE.sub("\n", text)
+    """Scan left to right: at each spot try "\\n\\r" first, then "\\r\\n",
+    then a bare "\\n". So stock's "\\n\\r\\n\\r" and the port's
+    "\\r\\n\\r\\n" both give "\\n\\n", and a bare LF is marked."""
+    return NEWLINE_RE.sub(_newline, text)
 
 
 def strip_greeting(text):
@@ -113,9 +144,14 @@ class Comparison:
     hunks: list
 
 
+def _trailing(line):
+    return len(line) - len(line.rstrip(" "))
+
+
 def _pair_trailing(port_lines, stock_lines):
-    """Strip trailing spaces from each aligned line pair where both lines
-    have some. Lines are aligned by their text without trailing spaces."""
+    """On each aligned line pair, strip the trailing spaces both lines
+    have: the smaller of the two counts, from each. Lines are aligned by
+    their text without trailing spaces. "a  " and "a " give "a " and "a"."""
     port_lines, stock_lines = list(port_lines), list(stock_lines)
     keys_p = [line.rstrip(" ") for line in port_lines]
     keys_s = [line.rstrip(" ") for line in stock_lines]
@@ -124,9 +160,10 @@ def _pair_trailing(port_lines, stock_lines):
         if tag not in ("equal", "replace"):
             continue
         for i, j in zip(range(i1, i2), range(j1, j2)):
-            if port_lines[i].endswith(" ") and stock_lines[j].endswith(" "):
-                port_lines[i] = keys_p[i]
-                stock_lines[j] = keys_s[j]
+            shared = min(_trailing(port_lines[i]), _trailing(stock_lines[j]))
+            if shared:
+                port_lines[i] = port_lines[i][:-shared]
+                stock_lines[j] = stock_lines[j][:-shared]
     return port_lines, stock_lines
 
 

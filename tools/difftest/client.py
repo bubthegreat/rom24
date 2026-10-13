@@ -72,6 +72,11 @@ class Client:
             self.text += self.filter.feed(data).decode("latin-1")
             timeout = 0.0
 
+    @property
+    def sequences(self):
+        """Each telnet sequence the server sent, as (place in text, name)."""
+        return self.filter.sequences
+
     def close(self):
         try:
             self.sock.close()

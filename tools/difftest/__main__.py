@@ -5,10 +5,13 @@
 
 ``<scenario>`` is a name in tools/difftest/scenarios or a path to a
 scenario file. Both servers run in one temp dir, which is removed at the
-end (unless --keep-temp). Every server is stopped on every path.
+end (unless --keep-temp). Every server is stopped on every path. After
+the scenario's steps, the final drain runs (scenario.Session.drain).
+Without --report, the report is a new file in the temp dir.
 """
 
 import argparse
+import os
 import pathlib
 import shutil
 import signal
@@ -43,6 +46,14 @@ def _port_version():
     return text
 
 
+def default_report_path(name):
+    """A fresh file in the system temp dir, so a run without --report
+    never leaves a stray file in the repo."""
+    fd, path = tempfile.mkstemp(prefix="difftest-%s-" % name, suffix=".md")
+    os.close(fd)
+    return pathlib.Path(path)
+
+
 def _raise_interrupt(signum, frame):
     raise KeyboardInterrupt("signal %d" % signum)
 
@@ -52,7 +63,7 @@ def run_scenario(
 ):
     """Run one scenario and write its report. Returns the exit code."""
     name = scenario.scenario_name(spec)
-    report_path = pathlib.Path(report_path or "difftest-%s.md" % name)
+    report_path = pathlib.Path(report_path) if report_path else default_report_path(name)
     run = report.RunRecord(scenario=name, seed=seed, epoch=epoch)
     run.info["Stock"] = "ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1)"
     run.info["Port"] = _port_version()
@@ -76,6 +87,7 @@ def run_scenario(
             server.start()
         session = scenario.Session(started, run, timeout=timeout)
         module.steps(session)
+        session.drain()
         graceful = True
     except servers.HarnessError as exc:
         run.failure = _failure(run, exc.server, exc.message)
@@ -140,7 +152,7 @@ def main(argv=None):
     run_p.add_argument("scenario", help="a name in tools/difftest/scenarios, or a path to a scenario .py file")
     run_p.add_argument("--seed", type=int, default=DEFAULT_SEED)
     run_p.add_argument("--epoch", type=int, default=DEFAULT_EPOCH)
-    run_p.add_argument("--report", help="where to write the markdown report (default: ./difftest-<scenario>.md)")
+    run_p.add_argument("--report", help="where to write the markdown report (default: a new file in the temp dir)")
     run_p.add_argument(
         "--timeout", type=float, default=servers.STEP_TIMEOUT, help="seconds to wait for each ack or read"
     )

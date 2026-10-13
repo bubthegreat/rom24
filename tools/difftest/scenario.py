@@ -20,17 +20,28 @@ second step for the prompt, ``make_imp`` adds several):
   passes. Each server's pass count goes in the report; the text is what
   is compared.
 - ``s.step(n)`` runs n passes and records any output.
-- ``s.seed(n)`` sends ``rngseed n`` as the imp on both servers.
+- ``s.seed(n)`` sends ``rngseed n`` as the imp on both servers. If the
+  two servers run it at different passes, the generators are not seeded
+  in step, and that is a harness failure.
 - ``s.rngcheck()`` runs ``rngstat`` as the imp on both and records both
   counts. Counts that differ are a diff.
+
+After ``steps(s)`` returns, the runner calls ``s.drain()``: the "final
+drain" step runs passes until ``DRAIN_QUIET`` passes in a row bring no
+output (longer than stock's longest wait state, 48 passes), capped at
+``DRAIN_CAP``. A command still waiting on a lag at the end of the
+scenario runs there, and its output is compared.
 
 Both servers always run the same number of passes, so their virtual
 clocks agree. A step that runs out of passes, a server that dies, and a
 lockstep ack that never comes are harness failures (exit code 2).
 
-A command can end early: if other output (a tick, a mob) brings a
-sentinel prompt before the command has run (a wait state), the step ends
-there. Use ``s.step(n)`` to wait out a lag first.
+A command can end early: if other output (a tick, a mob, another
+player) brings a sentinel prompt before the command has run (a wait
+state), the step ends there and the reply lands in a later step. A step
+whose prompt came after pass 1 is flagged "lagged" in the report; a step
+ended at pass 1 by other output is not (the runner cannot see a server's
+pending input). Use ``s.step(n)`` to wait out a lag first.
 """
 
 import importlib
@@ -45,11 +56,14 @@ from tools.difftest.servers import HarnessError
 
 DEFAULT_PASSWORD = "harnesspw"
 STEP_CAP = 200
+DRAIN_QUIET = 60  # passes with no output that end the final drain (stock's longest wait is 48)
+DRAIN_CAP = 480  # the final drain never runs longer (two game ticks)
 LOGIN_ROUNDS = 40  # nanny prompts in one login; a refused answer must not loop forever
 SENTINEL_COMMAND = "prompt <<%h>>"
 IMP_LEVEL = 60
 READ_GRACE = 0.05  # seconds to wait for late bytes at the end of a step
 
+LINE_END_RE = re.compile(r"\n\r|\r\n|\n|\r")
 SENTINEL_RE = re.compile(r"^<<-?\d+>>\s*$")
 GAME_PROMPT_RE = re.compile(r"^<-?\d+hp -?\d+m -?\d+mv>\s*$")
 PAGER_RE = re.compile(r"^\[Hit Return to continue\]\s*$")
@@ -94,7 +108,9 @@ def load(spec):
 
 
 def last_line(text):
-    for line in reversed(normalize.normalize(text).split("\n")):
+    """The last non-blank line, for prompt detection. Any line end counts
+    here (the report's ⏎LF mark is for comparing, not for this)."""
+    for line in reversed(LINE_END_RE.split(normalize.strip_ansi(text))):
         if line.strip():
             return line
     return ""
@@ -210,8 +226,10 @@ class Session:
             client.pump(grace)
         for name, pair in list(self.players.items()):
             out = {}
+            iac = {}
             for side, client in pair.items():
                 start = self._marks.get((name, side), 0)
+                iac[side] = [seq for at, seq in getattr(client, "sequences", []) if at >= start]
                 text = normalize.normalize(client.text[start:], greeting=(name == greeting_for))
                 if client.closed and (name, side, id(client)) not in self._reported_closed:
                     self._reported_closed.add((name, side, id(client)))
@@ -219,6 +237,8 @@ class Session:
                 out[side] = text
             if any(out.values()):
                 step.outputs[name] = out
+            if any(iac.values()):
+                step.iac[name] = iac
             if all(client.closed for client in pair.values()):
                 for client in pair.values():
                     client.close()
@@ -266,6 +286,7 @@ class Session:
         in_game = {side: None for side in SIDES}
 
         step.passes = in_game  # the pass at which each server reached the game
+        step.rounds = {side: [] for side in SIDES}  # passes to each nanny prompt, round by round
         rounds = 0
         while any(value is None for value in in_game.values()):
             rounds += 1
@@ -290,7 +311,9 @@ class Session:
                     raise HarnessError(side, "the connection closed during login: %r" % last_line(new))
                 return False
 
-            self._until(step, ready, "no login prompt", record=False)
+            reached = self._until(step, ready, "no login prompt", record=False)
+            for side in SIDES:
+                step.rounds[side].append(reached[side])
             for side, answer in pending.items():
                 pair[side].send_line(answer)
                 nanny_mark[side] = len(pair[side].text)
@@ -320,7 +343,16 @@ class Session:
         def done(side):
             client = pair[side]
             new = client.text[self._marks[(who, side)] :]
-            return client.closed or (bool(new) and (at_sentinel(new) or at_pager(new)))
+            if client.closed:
+                end = "closed"
+            elif new and at_sentinel(new):
+                end = "prompt"
+            elif new and at_pager(new):
+                end = "pager"
+            else:
+                return False
+            step.ends.setdefault(side, end)
+            return True
 
         step.passes = self._until(step, done, "no prompt")
         self._finish(step)
@@ -342,7 +374,33 @@ class Session:
     def seed(self, n):
         step = self._command(self._imp(), "rngseed %d" % int(n), "seed")
         step.seed = int(n)
+        if step.passes["stock"] != step.passes["port"]:
+            raise HarnessError(
+                "stock and port",
+                "rngseed ran at pass %s on stock and pass %s on the port, so the generators are not seeded in step"
+                % (step.passes["stock"], step.passes["port"]),
+            )
         return step
+
+    def drain(self):
+        """The final drain: run passes until DRAIN_QUIET passes in a row
+        bring no output, or DRAIN_CAP passes, and compare what came."""
+        step = self._begin("final drain", "drain")
+        quiet = 0
+        while quiet < DRAIN_QUIET and step.total_passes < DRAIN_CAP:
+            before = self._received()
+            self._pass(step)
+            quiet = 0 if self._received() != before else quiet + 1
+        if quiet < DRAIN_QUIET:
+            step.note = "The drain stopped at its cap of %d passes with output still arriving." % DRAIN_CAP
+        else:
+            step.note = "The drain ended after %d passes with no output." % DRAIN_QUIET
+        step.passes = {side: step.total_passes for side in SIDES}
+        self._finish(step)
+        return step
+
+    def _received(self):
+        return sum(len(client.text) + len(getattr(client, "sequences", [])) for client in self._clients())
 
     def rngcheck(self):
         imp = self._imp()
