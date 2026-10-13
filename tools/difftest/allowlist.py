@@ -638,3 +638,84 @@ ALLOWS += [
         step="Walker: report",
     ),
 ]
+
+# Task 17 (notes, bans, music): the wave-2 systems and persistence sweeps.
+_NOTE_REMOVE = (
+    'PORT-DESIGN. Owner-approved deliberate differences: "A recipient\'s `note remove` persists." '
+    "Stock note.c note_remove 397-414 changes the recipient list in memory only, and load_thread reads "
+    "the old list back at the next boot, so Perusa sees the note again."
+)
+_BAN_MATCHING = (
+    'PORT-DESIGN. Ban matching: "`ban <site>` with no `*` bans that exact address, and `ban *<name>*` bans '
+    'any address that contains <name>". Stock check_ban (ban.c 117-128) matches neither ban here, so its '
+    "connection gets in, and the wizlock closes it at the name (comm.c 1601-1610)."
+)
+_PLAY_LOUD = (
+    'PORT-DESIGN. Owner-approved deliberate differences: "`play loud` is immortal-only." Stock music.c '
+    "do_play 290-306 lets a mortal queue a global song; here the global queue is full, or no song is named."
+)
+
+ALLOWS += [
+    # notes: the new clan member is told (as in communication and skills).
+    Allow(
+        "notes",
+        _exact("You are now a member of clan Rom.", "") + [_PROMPT],
+        [],
+        _GUILD,
+        kind="port only",
+        step="Harnessimp: guild Clansa rom",
+    ),
+    Allow("notes", ["output at passes 1"], ["no output"], _GUILD, kind="timing", step="Harnessimp: guild Clansa rom"),
+    # notes, after the first reboot: Perusa's remove (before the reboot)
+    # was saved by the port only.
+    Allow(
+        "notes",
+        _exact("[  0 ] Quillon: For everyone", "[  1N] Quillon: While you were away"),
+        _exact(
+            "[  0 ] Quillon: Plans for the-weekend",
+            "[  1 ] Quillon: For everyone",
+            "[  2N] Quillon: While you were away",
+        ),
+        _NOTE_REMOVE,
+        kind="changed",
+        step="Perusa: note list",
+    ),
+    Allow(
+        "notes",
+        _exact("To: witnessa"),
+        _exact("To: Perusa Witnessa"),
+        _NOTE_REMOVE,
+        kind="changed",
+        step="Witnessa: note read 0",
+    ),
+    # music: a mortal's `play loud`.
+    Allow(
+        "music",
+        _exact("Only immortals can play music to the whole realm."),
+        _exact("The jukebox is full up right now."),
+        _PLAY_LOUD,
+        kind="changed",
+        step="Bopper: play loud bullet",
+    ),
+    Allow(
+        "music",
+        _exact("Only immortals can play music to the whole realm."),
+        _exact("Play what?"),
+        _PLAY_LOUD,
+        kind="changed",
+        step="Bopper: play loud",
+    ),
+]
+# bans: an exact ban and a "*x*" ban with x in the middle of the host.
+for _step in ("login Regulara as Exact from 127.0.0.2", "login Regulara as Middle from 127.0.0.25"):
+    ALLOWS += [
+        Allow(
+            "bans",
+            _exact("Your site has been banned from this mud."),
+            _exact("By what name do you wish to be known? The game is wizlocked."),
+            _BAN_MATCHING,
+            kind="changed",
+            step=_step,
+        ),
+        Allow("bans", ["prompts at passes 1 0"], ["prompts at passes 2 1"], _BAN_MATCHING, kind="timing", step=_step),
+    ]
