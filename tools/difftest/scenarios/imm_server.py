@@ -20,9 +20,11 @@ The sections:
   the port, and stock's host is "localhost": Global Constraints "Bans
   are by IP only" and "Hosts are IP addresses"), so no login is
   refused;
-- log all, with Lowgod on wiznet secure; the imp is on wiznet secure
-  too, so each of Lowgod's LOG_ALWAYS commands shows as "Log Lowgod:
-  ..." (interp.c 442-445: wiznet at the logger's trust);
+- log all. Lowgod's `wiznet secure` is refused ("No such option.":
+  stock const.c 114 sets the secure option to L1, level 59), so only
+  the imp is on wiznet secure; it sees each of Lowgod's LOG_ALWAYS
+  commands, and every line while `log all` or `log mortal` is on, as
+  "Log <name>: ..." (interp.c 438-445: wiznet at the logger's trust);
 - reboo and shutdow (the "spell it out" replies);
 - shutdown as the scenario's final step (s.final): stock act_wiz.c
   2037-2062 echoes "Shutdown by <name>." to every player, saves and

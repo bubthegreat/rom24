@@ -17,8 +17,9 @@ The sections (act_wiz.c unless named):
   of range, a bad vnum, bad syntax;
 - clone (2312-2428): an object (a bag that holds a potion, so
   recursive_clone runs), a mob with its equipment, a player, the "both"
-  form, and nothing; then at trust 55, where obj_check leaves out a
-  high-level object and refuses a level-30 mob;
+  form, and nothing; then at trust 55, where obj_check leaves a
+  level-30 sword out of a bag's clone and refuses a level-42 scimitar
+  and a level-30 mob;
 - purge (2545-2621): the room, a mob, a player below the imp, a higher
   player, the imp itself;
 - set (3204-3245) with each of mset (3324-3698), oset (3864-3974),
@@ -29,8 +30,10 @@ The sections (act_wiz.c unless named):
   flag that does not exist, and the syntax errors;
 - echo (gecho), recho (the "echo" command), zecho and pecho (655-776),
   heard in the room, the area and the world, with the trust prefixes;
-- dump (db.c 2790-2931: no output), guild (177-230), penalty (note.c
-  132-135).
+- dump (db.c 2790-2931: no output; s.files then compares the mem.dmp,
+  mob.dmp and obj.dmp it wrote), guild (177-230: each branch, with
+  `whois viewer` after each change), penalty (note.c 132-135);
+- memory after the loads and after the purges (the "(in use)" count).
 
 Each section starts with its own seed and ends with an rngcheck.
 """
@@ -91,6 +94,7 @@ def steps(s):
     s.cmd(IMP, "put potion bag")
     s.cmd(IMP, "inventory")
     s.cmd(VIEWER, "look")
+    s.cmd(IMP, "memory")
     s.rngcheck()
 
     # clone
@@ -106,6 +110,8 @@ def steps(s):
         "clone mob viewer",
         "clone character monster",
         "clone wimpy",
+        "look wimpy",
+        "look 2.wimpy",
         "inventory",
         "look in bag",
         "look in 2.bag",
@@ -116,22 +122,29 @@ def steps(s):
         s.cmd(IMP, line)
     s.cmd(VIEWER, "look")
     # obj_check (act_wiz.c 2281-2292) at trust 55 (IMMORTAL): level 20 and
-    # cost 1000 at most, so the clone of a bag that holds Hassan's
-    # scimitar (level 42) and a long sword (level 7) holds only the sword.
+    # cost 1000 at most. A new bag holds a long sword set to level 30 (it
+    # fails) and a small sword (it passes), so the clone's contents
+    # (recursive_clone 2294-2309) hold only the small sword. Hassan's
+    # scimitar (level 42) and the acolyte (level 30) are refused outright.
     s.cmd(IMP, "load obj %d" % BAG)
-    s.cmd(IMP, "load obj 3005")
     s.cmd(IMP, "load obj 3022")
-    s.cmd(IMP, "put scimitar 3.bag")
-    s.cmd(IMP, "put long 3.bag")
-    s.cmd(IMP, "drop 3.bag")
+    s.cmd(IMP, "load obj 3021")
+    s.cmd(IMP, "set obj long level 30")
+    s.cmd(IMP, "put long bag")
+    s.cmd(IMP, "put small bag")
+    s.cmd(IMP, "look in bag")
+    s.cmd(IMP, "drop bag")
+    s.cmd(IMP, "load obj 3005")
     s.cmd(IMP, "drop scimitar")
     s.cmd(IMP, "load mob 3700")
     s.cmd(IMP, "trust lowgod 55")
     s.cmd(LOWGOD, "clone obj bag")
     s.cmd(LOWGOD, "look in bag")
+    s.cmd(LOWGOD, "look in 2.bag")
     s.cmd(LOWGOD, "clone obj scimitar")
     s.cmd(LOWGOD, "clone mob acolyte")
     s.cmd(LOWGOD, "clone mob wimpy")
+    s.cmd(LOWGOD, "look wimpy")
     s.cmd(IMP, "trust lowgod 0")
     s.rngcheck()
 
@@ -148,6 +161,7 @@ def steps(s):
     s.step(2)
     s.login(NEARBY)
     s.cmd(NEARBY, "look")
+    s.cmd(IMP, "memory")
     s.rngcheck()
 
     # set: mset
@@ -252,9 +266,10 @@ def steps(s):
         "set skill viewer dagger abc",
         "set skill viewer dagger 101",
         "set skill viewer dagger 75",
-        "set spell viewer all 40",
     ):
         s.cmd(IMP, line)
+    s.cmd(VIEWER, "practice")
+    s.cmd(IMP, "set spell viewer all 40")
     s.cmd(VIEWER, "skills")
     s.cmd(VIEWER, "spells")
     s.cmd(IMP, "set room %d flags 12" % SCHOOL)
@@ -315,6 +330,7 @@ def steps(s):
         "flag mob monster act +aggressive",
         "flag mob monster act + aggressive",
         "flag mob monster act - aggressive",
+        "peace",
         "flag mob monster act = sentinel scavenger",
         "flag mob monster act nosuchflag",
         "flag mob monster act scavenger",
@@ -339,13 +355,15 @@ def steps(s):
         "look",
         "holylight",
         "look",
-        "holylight",
         "flag char viewer aff - invisible",
+        "flag char viewer aff - flying",
+        "flag char viewer plr holylight",
+        "holylight",
+        "look",
+        "stat char viewer",
     ):
         s.cmd(IMP, line)
     s.cmd(VIEWER, "look")
-    s.cmd(IMP, "flag char viewer aff - flying")
-    s.cmd(IMP, "flag char viewer plr holylight")
     s.rngcheck()
 
     # the echoes
@@ -378,15 +396,21 @@ def steps(s):
     # dump, guild, penalty
     _section(s, 9)
     s.cmd(IMP, "dump")
+    s.files("mem.dmp", "mob.dmp", "obj.dmp")
     for line in (
         "guild",
         "guild viewer",
         "guild nosuchone rom",
         "guild viewer bogusclan",
+        "whois viewer",
         "guild viewer loner",
+        "whois viewer",
         "guild viewer none",
+        "whois viewer",
         "guild monster loner",
+        "guild viewer loner",
         "guild viewer n",
+        "whois viewer",
     ):
         s.cmd(IMP, line)
     s.cmd(VIEWER, "who")

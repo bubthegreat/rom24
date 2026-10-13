@@ -220,6 +220,9 @@ class Recorder:
     def final(self, who, line):
         self.calls.append(("final", who, line))
 
+    def files(self, *names):
+        self.calls.append(("files",) + names)
+
     def wait_out(self, who):
         self.calls.append(("wait", who))
 

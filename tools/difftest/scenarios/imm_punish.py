@@ -27,6 +27,7 @@ the NPC, the imp itself, a higher trust, and a name nobody has):
   process_output), "No snoop loops." after a lowered trust, and protect
   (2064-2094);
 - force (4090-4228): all, players, gods, a player, the NPC, delete;
+  snoop and force refused for a lower god at a private room;
 - transfer and teleport (780-861), to the imp, to a room, all;
 - peace (3105-3119) on a fight and on an aggressive mob (it loses
   ACT_AGGRESSIVE), and a transfer out of a fight;
@@ -48,6 +49,7 @@ MONSTER = 3702  # school.are "the monster": AB (npc, sentinel)
 AGGRESSIVE = 3704  # school.are "the aggressive monster": ACT_AGGRESSIVE
 SCHOOL = 3700
 TEMPLE = 3001
+PRIVATE = 3161  # midgaard.are "Melancholy's Room", flags BCJS (J = ROOM_PRIVATE)
 
 
 def _section(s, n):
@@ -84,9 +86,10 @@ def steps(s):
         "trust victim -1",
         "trust victim 61",
         "trust victim 10",
-        "trust victim 0",
     ):
         s.cmd(IMP, line)
+    s.cmd(VICTIM, "score")  # "You are trusted at level 10." (act_info.c do_score)
+    s.cmd(IMP, "trust victim 0")
     s.cmd(LOWGOD, "advance victim 10")
     s.cmd(LOWGOD, "advance victim 56")
     s.cmd(LOWGOD, "trust victim 56")
@@ -114,8 +117,20 @@ def steps(s):
     s.cmd(IMP, "freeze victim")
     s.cmd(VICTIM, "say I am thawed.")
     s.cmd(LOWGOD, "freeze harnessimp")
-    for line in ("log", "log nosuchone", "log monster", "log victim", "log victim", "log all", "log all"):
+    # The imp watches wiznet secure while Victim is logged: interp.c
+    # 438-445 sends "Log <name>: <line>" to it for each logged line.
+    s.cmd(IMP, "wiznet on")
+    s.cmd(IMP, "wiznet secure")
+    for line in ("log", "log nosuchone", "log monster", "log victim"):
         s.cmd(IMP, line)
+    s.cmd(VICTIM, "say A logged line.")
+    s.cmd(IMP, "log victim")
+    s.cmd(VICTIM, "say An unlogged line.")
+    s.cmd(IMP, "log all")
+    s.cmd(BYSTANDER, "say Everyone is logged.")
+    s.cmd(IMP, "log all")
+    s.cmd(BYSTANDER, "say Nobody is logged.")
+    s.cmd(IMP, "wiznet off")
     for command in ("noemote", "noshout", "notell", "nochannels"):
         s.cmd(IMP, command)
         s.cmd(IMP, "%s nosuchone" % command)
@@ -207,6 +222,17 @@ def steps(s):
     s.cmd(LOWGOD, "force monster say Forced by a lower god.")
     s.cmd(LOWGOD, "force all look")
     s.cmd(LOWGOD, "force players look")
+    # A god below IMPLEMENTOR cannot reach into a private room (Midgaard
+    # 3161 with two players in it): do_snoop 2141-2146, do_force
+    # 4197-4202. The imp can.
+    s.cmd(IMP, "transfer victim %d" % PRIVATE)
+    s.cmd(IMP, "transfer bystander %d" % PRIVATE)
+    s.cmd(LOWGOD, "snoop victim")
+    s.cmd(LOWGOD, "force victim look")
+    s.cmd(LOWGOD, "force monster look")
+    s.cmd(IMP, "force victim say The imp reaches in.")
+    s.cmd(IMP, "transfer victim")
+    s.cmd(IMP, "transfer bystander")
     s.rngcheck()
 
     # transfer, teleport

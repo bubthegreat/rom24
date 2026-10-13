@@ -217,6 +217,7 @@ def steps(s):
     s.cmd(IMP, "at viewer say At the viewer.")
     s.cmd(IMP, "at rabbit look")
     s.cmd(IMP, "at mace look")
+    s.cmd(IMP, "at pit look")  # an object in a room: the donation pit (3010) in 3054
     s.cmd(IMP, "at %d north" % TEMPLE)
     s.wait_out(IMP)
     s.cmd(IMP, "look")
