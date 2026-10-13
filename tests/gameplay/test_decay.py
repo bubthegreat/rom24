@@ -197,3 +197,39 @@ def test_nested_item_affect_wears_off_silently(booted_world):
     assert paf not in nested.affected
     out = "".join(pc.captured[start:])
     assert "holy aura fades" not in out
+
+
+def test_a_decaying_npc_corpse_does_not_stop_the_walk(booted_world):
+    """Global Constraints, "obj_update use-after-free not copied" (Task 14
+    ruling). Stock obj_update walks object_list newest first and saves
+    obj_next before it handles obj (update.c 855-858). When an NPC corpse
+    decays, extract_obj frees its contents too (handler.c 1882-1886). If
+    the corpse's first content is obj_next, that pointer now points at a
+    freed object, whose next is the free list (recycle.c 290-291), so
+    stock skips every older object's timer for that hour. That is
+    undefined behavior. The port walks the real list, so an older object's
+    timer still counts down that hour (wave 4 parked minor 3)."""
+    room = _room(merc.ROOM_VNUM_SCHOOL)
+    older = spawn_item(3011, room)  # bread, older than both
+    older.timer = 5
+    loot = spawn_item(3032, room)  # made just before the corpse ...
+    corpse = spawn_item(3010, room)
+    corpse.item_type = merc.ITEM_CORPSE_NPC
+    corpse.timer = 1
+    room.get(loot)
+    corpse.put(loot)  # ... so the corpse's first content is obj_next
+    walk = list(reversed(list(instance.items)))  # object_list, newest first
+    at = walk.index(corpse.instance_id)
+    assert walk[at + 1] == loot.instance_id
+    assert corpse.inventory[0] == loot.instance_id
+    assert walk.index(older.instance_id) > at + 1
+    try:
+        update.item_update()
+
+        assert corpse.instance_id not in instance.items
+        assert loot.instance_id not in instance.items
+        assert older.timer == 4
+    finally:
+        for item in (loot, corpse, older):
+            if item.instance_id in instance.items:
+                item.extract()
