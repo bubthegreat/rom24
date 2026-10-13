@@ -4,11 +4,10 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
 
 ## Robustness
 
-4. **The prod log level is never applied, and the log files never rotate** (wave 4 final fix wave and its re-review; `src/rom24/__init__.py` 17 and 59-80).
+4. **The prod log level is never applied** (owner; wave 4 final fix wave and its re-review; `src/rom24/__init__.py` 17).
    - The k8s ConfigMaps set `PYROM_LOG_LEVEL` (prod: WARNING). No code reads it. The code reads `ROM24_LOGGING_LEVEL`, and with that unset it logs at DEBUG. So every environment logs at DEBUG today.
-   - The `info` and `error` handlers are `RotatingFileHandler`s with no `maxBytes`, so `~/.rom24/info.log` and the error log never rotate. At DEBUG, in a container, the file grows until the pod restarts.
-   - Fix options: read `PYROM_LOG_LEVEL` as a fallback for `ROM24_LOGGING_LEVEL` (this changes prod to WARNING and hides the wave-4 INFO repair lines, so the owner decides when), and give both file handlers a `maxBytes` and a `backupCount`. The k8s side is the owner's.
-   - Not a parity item: stock writes its log to stderr only. Size: about 6 lines plus a test.
+   - Fix: read `PYROM_LOG_LEVEL` as a fallback for `ROM24_LOGGING_LEVEL`. This changes prod to WARNING and hides the wave-4 INFO repair lines, so the owner decides when. The k8s side is the owner's.
+   - Not a parity item: stock writes its log to stderr only. Size: about 5 lines plus a test.
 
 ## Data
 

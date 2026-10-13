@@ -66,6 +66,8 @@ LOGGING_CONFIG = {
             "level": LOGGING_LEVEL,
             "class": "logging.handlers.RotatingFileHandler",
             "filename": INFO_LOG_PATH,
+            "maxBytes": 10 * 1024 * 1024,
+            "backupCount": 5,
             "formatter": LOGGING_FORMATTER,
         },
         "null": {
@@ -77,6 +79,8 @@ LOGGING_CONFIG = {
             "level": logging.ERROR,
             "class": "logging.handlers.RotatingFileHandler",
             "filename": ERROR_LOG_PATH,
+            "maxBytes": 10 * 1024 * 1024,
+            "backupCount": 5,
             "filters": ["errorfilter"],
             "formatter": LOGGING_FORMATTER,
         },
