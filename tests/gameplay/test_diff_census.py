@@ -36,7 +36,7 @@ def test_new_thalos_exit_keywords_have_one_line_end(booted_world):
 #
 # sewer.are object 7209 (muddy boots) has one 'E' block whose keyword is a
 # whole sentence ("The boots are muddy ...") and whose description is
-# empty. Stock do_look (act_info.c 1117-1179) tests `pdesc != NULL`, so
+# empty. Stock do_look (act_info.c 1116-1186) tests `pdesc != NULL`, so
 # "look the" matches it and sends the empty text: only the prompt follows.
 # The port tested the text for truth, so an empty one fell through to
 # "You do not see that here."
@@ -52,7 +52,7 @@ MUDDY_BOOTS = 7209
 
 @pytest.mark.parametrize("where", ["carried", "room"])
 def test_an_empty_object_extra_description_still_matches(booted_world, discord, where):
-    """act_info.c 1120-1127 (carried) and 1151-1157 (in the room)."""
+    """act_info.c 1121-1137 (carried) and 1153-1167 (in the room)."""
     pc = make_pc(name="Muddylook", room_vnum=ROOM)
     boots = spawn_item(MUDDY_BOOTS, pc if where == "carried" else _room(ROOM))
     try:
@@ -64,7 +64,7 @@ def test_an_empty_object_extra_description_still_matches(booted_world, discord, 
 
 
 def test_an_empty_room_extra_description_still_matches(booted_world, discord, monkeypatch):
-    """act_info.c 1172-1179: the room's own extra descriptions."""
+    """act_info.c 1179-1186: the room's own extra descriptions."""
     pc = make_pc(name="Emptyedlook", room_vnum=ROOM)
     room = _room(ROOM)
     blank = world_classes.ExtraDescrData(keyword="blankness", description="")
