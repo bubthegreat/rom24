@@ -113,9 +113,10 @@ def init_instance():
         instance.max_instance_id = in_pfiles
 
 
-# The most digits a pfile item file's id may have (wave-5 backlog Data 3).
-# 18 digits is below 2**63, and far below the 255-byte file name limit.
-MAX_ITEM_ID_DIGITS = 18
+# The highest instance id the boot takes from a pfile (wave-5 backlog
+# Data 3): 18 digits, below 2**63 and far below the 255-byte file name
+# limit. A larger id is ignored wherever the walk below reads one.
+MAX_PFILE_ID = 10**18 - 1
 
 
 def _max_pfile_instance_id(player_dir):
@@ -124,19 +125,21 @@ def _max_pfile_instance_id(player_dir):
     <id>-item.json, under inventory/ or equipment/). 0 when there is none.
     A file that cannot be read is skipped: it never stops the boot. The
     port writes ids in ASCII digits, so a name in other digits is no id.
-    A name with more than MAX_ITEM_ID_DIGITS digits is no id either: only
-    a hand edit or a corrupt disk makes one, and counting on from it
-    could make the next item file name too long to open (Errno 36)."""
+    An id above MAX_PFILE_ID, in a file name or a login stub, is ignored
+    and logged: only a hand edit or a corrupt disk makes one, and counting
+    on from it could make the next item file name too long to open (Errno
+    36). So the walk never puts the counter above MAX_PFILE_ID."""
     highest = 0
     for folder, _dirs, files in os.walk(player_dir):
         for name in files:
             if name.endswith("-item.json"):
                 number = name[: -len("-item.json")]
                 if number.isascii() and number.isdigit():
-                    if len(number) > MAX_ITEM_ID_DIGITS:
+                    if int(number) > MAX_PFILE_ID:
                         logger.warning(
-                            "Ignoring item file %s: its id has more than 18 digits.",
+                            "Ignoring item file %s: its id is above %d.",
                             os.path.join(folder, name),
+                            MAX_PFILE_ID,
                         )
                         continue
                     highest = max(highest, int(number))
@@ -147,6 +150,13 @@ def _max_pfile_instance_id(player_dir):
                 except (OSError, ValueError, AttributeError, RecursionError):
                     continue
                 if isinstance(found, int):
+                    if found > MAX_PFILE_ID:
+                        logger.warning(
+                            "Ignoring %s: its instance id is above %d.",
+                            os.path.join(folder, name),
+                            MAX_PFILE_ID,
+                        )
+                        continue
                     highest = max(highest, found)
     return highest
 

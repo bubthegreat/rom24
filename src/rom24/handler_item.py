@@ -955,7 +955,9 @@ class Items(
         (load_inventory). ``live_before`` holds the ids that were live
         before this pfile began to load: another character's objects, or
         the world's. ``copies`` maps each of those ids this pfile has
-        already loaded a copy of to the copy's id. A content with an id in
+        already loaded a copy of to the copy's id; a fresh load records
+        its copy there as soon as the copy has its id, before its contents
+        load. A content with an id in
         live_before and not yet in copies loads with a fresh id too. A
         content this pfile already loaded (a save cut short can list one
         object twice) keeps the old rule: the first holder keeps it.
@@ -973,7 +975,7 @@ class Items(
         if live_before is not None and copies is None:
             copies = {}
         if instance_id and instance_id in instance.items and not fresh:
-            logger.warn("Instance %d of item already loaded!", instance_id)
+            logger.warning("Instance %d of item already loaded!", instance_id)
             return
 
         if player_name:
@@ -1039,6 +1041,12 @@ class Items(
             # The copy is not in the live object's holder; the caller
             # gives it its own.
             fields["_environment"] = None
+            # Record the copy before its contents load. A content that
+            # names this id again (two files that list each other, left by
+            # a save cut short) is then a repeat inside this pfile, and the
+            # first holder keeps it; copying it again would recurse
+            # without end.
+            copies[instance_id] = ticket.instance_id
             obj = json.loads(json.dumps(raw), object_hook=object_hook)
         if not isinstance(obj, Items):
             raise TypeError("Could not load instance %r!" % number)
@@ -1227,7 +1235,7 @@ class Items(
             if not isinstance(obj, Items):
                 raise TypeError("Could not load instance %r!" % number)
             if fresh:
-                copies[number] = obj.instance_id
+                # Items.load recorded the copy in copies.
                 self.inventory[self.inventory.index(number)] = obj.instance_id
                 logger.info(
                     "Items.load_inventory: %s's item %d in container %d is also %s's; loaded as %d.",

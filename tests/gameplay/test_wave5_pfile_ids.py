@@ -16,9 +16,10 @@ id held by two pfiles becomes two objects"). A duplicate inside one
 pfile keeps the old rule: the first holder keeps it.
 
 The boot counts instance ids on from the highest id in any pfile's item
-file names (db._max_pfile_instance_id). A hand-made name of 245 nines
-pushed the counter so far that the next item file name was too long to
-open. Now a name with more than 18 digits is ignored, with a warning.
+file names and login stubs (db._max_pfile_instance_id). A hand-made name
+of 245 nines pushed the counter so far that the next item file name was
+too long to open. Now an id above db.MAX_PFILE_ID (10**18 - 1) is
+ignored, with a warning, in an item file name and in a login stub.
 """
 import json
 import logging
@@ -173,10 +174,16 @@ def _log_in(logins, name):
 
 
 def _held_ids(ch):
-    """Every object id ch holds: carried, worn, and inside carried containers."""
-    ids = set(ch.inventory) | {i for i in ch.equipped.values() if i}
-    for item_id in list(ids):
-        ids |= set(getattr(instance.items[item_id], "inventory", []) or [])
+    """Every object id ch holds: carried, worn, and inside carried
+    containers, at any depth."""
+    ids = set()
+    stack = list(ch.inventory) + [i for i in ch.equipped.values() if i]
+    while stack:
+        item_id = stack.pop()
+        if item_id in ids:
+            continue
+        ids.add(item_id)
+        stack.extend(getattr(instance.items[item_id], "inventory", []) or [])
     return ids
 
 
@@ -229,7 +236,8 @@ def _copy_items(src_name, dst_name):
 
 @pytest.fixture
 def two_pfiles_at(logins):
-    """A with a sword (carried, worn or in a bag), saved and logged out;
+    """A with a sword (carried, worn, in a bag, or in a bag inside a bag),
+    saved and logged out;
     B, saved and logged out, whose pfile lists A's sword id at the same
     place, with a copy of A's item file.
 
@@ -245,7 +253,12 @@ def two_pfiles_at(logins):
         ch = d.character
         if where == "in a bag":
             spawn_item(BAG, ch)
-        sword = spawn_item(SWORD, ch)
+        if where == "in a bag in a bag":
+            outer = spawn_item(BAG, ch)
+            inner = spawn_item(BAG, outer)
+            sword = spawn_item(SWORD, inner)
+        else:
+            sword = spawn_item(SWORD, ch)
         if where == "worn":
             out = _play(d, "wield small")
             assert "You wield a small sword." in out
@@ -281,8 +294,11 @@ def _both_in(logins, a_name, b_name, order):
 # --- Data 2: an id two pfiles hold -----------------------------------------
 
 
+WHERE = ["carried", "worn", "in a bag", "in a bag in a bag"]
+
+
 @pytest.mark.parametrize("order", ["A first", "B first"])
-@pytest.mark.parametrize("where", ["carried", "worn", "in a bag"])
+@pytest.mark.parametrize("where", WHERE)
 def test_a_shared_id_gives_each_character_its_own_object(
     two_pfiles_at, logins, where, order, discord, caplog
 ):
@@ -314,6 +330,18 @@ def test_a_shared_id_gives_each_character_its_own_object(
             (sword_id,) = instance.items[bag_id].inventory
             assert instance.items[sword_id].vnum == SWORD
             assert instance.items[sword_id]._environment == bag_id
+    if where == "in a bag in a bag":
+        for d in (da, db_):
+            (outer_id,) = [
+                i for i in d.character.inventory if instance.items[i].vnum == BAG
+            ]
+            (inner_id,) = instance.items[outer_id].inventory
+            assert instance.items[inner_id].vnum == BAG
+            assert instance.items[inner_id]._environment == outer_id
+            (sword_id,) = instance.items[inner_id].inventory
+            assert instance.items[sword_id].vnum == SWORD
+            assert instance.items[sword_id]._environment == inner_id
+            assert instance.items[sword_id].in_living is d.character
     # The second to log in loads the copies: one INFO line per object split,
     # nested ones too. Its carried list keeps the pfile's order.
     second = db_.character if order == "A first" else da.character
@@ -330,7 +358,7 @@ def test_a_shared_id_gives_each_character_its_own_object(
     assert discord.drain() == []
 
 
-@pytest.mark.parametrize("where", ["carried", "worn", "in a bag"])
+@pytest.mark.parametrize("where", WHERE)
 def test_the_split_is_stable_over_two_saves_and_loads(two_pfiles_at, logins, where, discord):
     a_name, b_name = two_pfiles_at(where)
     a_files_before = _item_files(a_name)
@@ -518,7 +546,57 @@ def test_items_load_with_fresh_id_copies_a_live_object_and_its_contents(booted_w
         pc.extract(True)
 
 
-# --- Data 3: a huge id in an item file name --------------------------------
+@pytest.mark.parametrize("order", ["A first", "B first"])
+def test_a_cycle_of_two_bags_loads_once_and_leaks_nothing(
+    two_pfiles_at, logins, order, discord, caplog
+):
+    """A save cut short can leave two bag files that list each other (the
+    outer bag's old file and the inner bag's new one). With a crash
+    duplicate, another character holds both bags. The copy of the outer
+    bag then meets its own id again inside the inner bag's copy. It is a
+    duplicate inside one pfile, so the first holder keeps it (wave-5
+    ruling): the repeat is dropped. Copying it again recursed until
+    Python's recursion limit and left hundreds of copies that nothing
+    held."""
+    a_name, b_name = two_pfiles_at("in a bag in a bag")
+    outer_id = next(
+        i for i in _saved(a_name)["inventory"]
+        if f"{i}-item.json" in os.listdir(_item_dir(b_name))
+        and json.load(open(os.path.join(_item_dir(b_name), f"{i}-item.json")))[ITEM_KEY]["vnum"] == BAG
+    )
+    outer_path = os.path.join(_item_dir(b_name), f"{outer_id}-item.json")
+    with open(outer_path) as fp:
+        (inner_id,) = json.load(fp)[ITEM_KEY]["inventory"]
+    inner_path = os.path.join(_item_dir(b_name), f"{inner_id}-item.json")
+    with open(inner_path) as fp:
+        data = json.load(fp)
+    data[ITEM_KEY]["inventory"].append(outer_id)
+    with open(inner_path, "w") as fp:
+        json.dump(data, fp)
+    before = set(instance.items)
+
+    da, db_ = _both_in(logins, a_name, b_name, order)
+
+    a_ids, b_ids = _held_ids(da.character), _held_ids(db_.character)
+    assert a_ids.isdisjoint(b_ids)
+    # Every object the two logins made is held by one of them.
+    assert set(instance.items) - before == a_ids | b_ids
+    for d in (da, db_):
+        (outer,) = [i for i in d.character.inventory if instance.items[i].vnum == BAG]
+        (inner,) = instance.items[outer].inventory
+        (sword,) = instance.items[inner].inventory
+        assert instance.items[sword].vnum == SWORD
+    assert "is already loaded; dropping it here" in caplog.text
+    assert discord.drain() == []
+
+
+# --- Data 3: a huge id in a pfile ------------------------------------------
+
+
+def _stub(tmp_path, name, instance_id):
+    folder = tmp_path / name[0].lower() / name
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "login.json").write_text(json.dumps({"name": name, "instance_id": instance_id}))
 
 
 def test_a_huge_item_id_is_ignored_at_boot(tmp_path, caplog):
@@ -527,13 +605,29 @@ def test_a_huge_item_id_is_ignored_at_boot(tmp_path, caplog):
     (inv / ("9" * 245 + "-item.json")).write_text("{}")
     (inv / "1234-item.json").write_text("{}")
     assert db._max_pfile_instance_id(str(tmp_path)) == 1234
-    assert "more than 18 digits" in caplog.text
+    assert "its id is above %d" % db.MAX_PFILE_ID in caplog.text
 
 
-def test_an_id_of_18_digits_still_counts(tmp_path, caplog):
+def test_ids_are_bounded_by_value_in_item_names_and_login_stubs(tmp_path, caplog):
+    """One value bound, db.MAX_PFILE_ID (10**18 - 1), for every id the boot
+    reads from the pfiles: an id above it is ignored and logged, so the
+    walk never sets the counter above it. An id at the bound still counts."""
+    assert db.MAX_PFILE_ID == 10**18 - 1
     inv = tmp_path / "z" / "Zed" / "inventory"
     inv.mkdir(parents=True)
-    (inv / ("9" * 18 + "-item.json")).write_text("{}")
-    (inv / ("1" * 19 + "-item.json")).write_text("{}")
-    assert db._max_pfile_instance_id(str(tmp_path)) == int("9" * 18)
-    assert caplog.text.count("more than 18 digits") == 1
+    (inv / ("%d-item.json" % (db.MAX_PFILE_ID + 1))).write_text("{}")
+    (inv / ("0%d-item.json" % (db.MAX_PFILE_ID + 1))).write_text("{}")
+    (inv / "1234-item.json").write_text("{}")
+    _stub(tmp_path, "Zed", db.MAX_PFILE_ID + 1)
+    _stub(tmp_path, "Yod", 10**300)
+    _stub(tmp_path, "Xan", 77)
+    assert db._max_pfile_instance_id(str(tmp_path)) == 1234
+    assert caplog.text.count("its id is above %d" % db.MAX_PFILE_ID) == 2
+    assert caplog.text.count("its instance id is above %d" % db.MAX_PFILE_ID) == 2
+    assert os.path.join(str(tmp_path), "z", "Zed", "login.json") in caplog.text
+
+    _stub(tmp_path, "Wil", db.MAX_PFILE_ID)
+    assert db._max_pfile_instance_id(str(tmp_path)) == db.MAX_PFILE_ID
+    (tmp_path / "w" / "Wil" / "login.json").unlink()
+    (inv / ("%d-item.json" % db.MAX_PFILE_ID)).write_text("{}")
+    assert db._max_pfile_instance_id(str(tmp_path)) == db.MAX_PFILE_ID

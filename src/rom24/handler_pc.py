@@ -576,7 +576,7 @@ class Pc(living.Living):
             copies=copies,
         )
         if fresh:
-            copies[item_id] = obj.instance_id
+            # Items.load recorded the copy in copies.
             self._follow_copy(item_id, obj.instance_id)
             logger.info(
                 "Pc.__init__: %s's item %d is also %s's; loaded as %d.",
