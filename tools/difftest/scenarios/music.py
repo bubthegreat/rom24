@@ -4,8 +4,8 @@ Task 17).
 Stock music.c: do_play (218-350), load_songs (158-216, music.txt: 16
 songs), and song_update (45-154), which runs every PULSE_MUSIC (merc.h
 146: 24 passes). The jukebox in the stock world is Midgaard's object 3200
-("the juke"); its area values are 0 0 0 0 0, so a new one starts at once
-on song 0, line 0, with all four queue slots on song 0.
+("the juke"); db.c create_object (1906-1909) sets a new jukebox's five
+values to -1, so it starts idle.
 
 Players: the imp (Harnessimp) and Bopper (level 5) at the Temple of
 Mota (3001), where the imp loads the jukebox; Listener, Muted (`music`
@@ -14,9 +14,9 @@ off: COMM_NOMUSIC) and Hushed (`quiet`) stay in mud school (3700).
 Sections:
 
 - no jukebox: "Play what?", "You see nothing to play.";
-- the new jukebox: it bops song 0 at once; `play list` (two columns),
-  `play list artist`, an artist filter, a name filter after the skipped
-  word; "The jukebox is full up right now." (value[4] is 0);
+- the new jukebox: `play list` (two columns), `play list artist`, an
+  artist filter, a name filter after the skipped word; a first play
+  ("Coming right up.") and "$p starts playing";
 - the imp empties the queue (`set obj juke v1 -1` ... `v4 -1`): "That
   song isn't available.", four plays ("Coming right up."), "full up";
   "$p starts playing <group>, <song>.", the lines, and the queue moving
@@ -121,7 +121,7 @@ def section_carried(s):
 
 def section_two(s):
     s.seed(SEED + 5)
-    s.cmd(IMP, "load obj %d" % JUKEBOX)  # the second one plays song 0 at once
+    s.cmd(IMP, "load obj %d" % JUKEBOX)  # the second one, idle; do_play finds it first (room contents, newest first)
     s.cmd(BOPPER, "play camarillo")
     s.step(MUSIC * 4)
     s.cmd(IMP, "stat obj juke")
