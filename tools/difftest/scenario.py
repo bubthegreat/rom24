@@ -17,7 +17,15 @@ second step for the prompt, ``make_imp`` adds several):
   ``closes=True`` is a login the server should refuse (wizlock, a wrong
   password): it ends when the server closes the connection, and sets no
   prompt. ``player=`` names the connection in the session (default: the
-  character's name), so one character can connect twice.
+  character's name), so one character can connect twice. ``source=``
+  connects from another loopback address, for example "127.0.0.2":
+  Linux routes all of 127.0.0.0/8 to the loopback. Stock's
+  gethostbyaddr (comm.c new_descriptor 914-916) finds no name for such
+  an address in /etc/hosts, so stock's host is the dotted address, the
+  same as the port's (Global Constraints: "Hosts are IP addresses"). A
+  ban then matches the same host on both servers. ``imp=True`` makes
+  this login the session's imp (an implementor made earlier, for
+  example logging in again after ``s.restart``).
 - ``s.drop(who)`` hangs up: the player's sockets close on both servers,
   and two passes run, so each server reads the end of file.
 - ``s.make_imp(name)`` makes an implementor the stock way (Task 6):
@@ -58,7 +66,19 @@ second step for the prompt, ``make_imp`` adds several):
   its own within ``FINAL_EXIT_TIMEOUT``: one that keeps running is a
   harness failure too. The step's note gives each exit status, and the
   runner still checks it (0) as it stops the servers. No step can
-  follow it, and the final drain is skipped.
+  follow it but ``s.restart``, and without one the final drain is
+  skipped.
+- ``s.restart(epoch=None)`` boots both servers again after ``s.final``,
+  on the data their last run left: a second boot, as an owner starts
+  the game after a ``reboot``. Each server keeps its working directory:
+  stock's area dir (the note files and ban.txt; merc.h NOTE_FILE ...
+  BAN_FILE are bare names) and player dir, and the port's player and
+  system dirs. Both boot with the run's seed, and ``epoch`` (the same on
+  both) is the new virtual clock; the default is the old epoch plus the
+  seconds the passes so far took (4 passes a second), so the clock never
+  runs back. An exit status other than 0 from the ended run is a harness
+  failure. No player is connected afterwards: log in again, the imp with
+  ``s.login(name, imp=True)``. The step runs no pass.
 - ``s.files(*names)`` compares files the servers wrote in their working
   directories (stock's area dir, the port's cwd), such as ``dump``'s
   mem.dmp, mob.dmp and obj.dmp (stock db.c do_dump 2806-2926 opens them
@@ -116,6 +136,7 @@ IMP_LEVEL = 60
 READ_GRACE = 0.05  # seconds to wait for late bytes at the end of a step
 DROP_PASSES = 2  # a hang-up is read in the next pass's poll (stock: its select)
 FINAL_EXIT_TIMEOUT = 30.0  # seconds a server has to exit after s.final closed its last connection
+PULSE_PER_SECOND = 4  # merc.h; the virtual clock's passes per second (tools/stock_c/README.md)
 
 LINE_END_RE = re.compile(r"\n\r|\r\n|\n|\r")
 SENTINEL_RE = re.compile(r"^<<-?\d+>>\s*$")
@@ -379,18 +400,23 @@ class Session:
 
     # the scenario API
 
-    def login(self, name, password=DEFAULT_PASSWORD, answers=(), closes=False, player=None):
+    def login(self, name, password=DEFAULT_PASSWORD, answers=(), closes=False, player=None, source=None, imp=False):
         player = player or name
         if player in self.players:
             raise ScenarioError("%s is already logged in" % player)
         label = "login %s" % name if player == name else "login %s as %s" % (name, player)
+        if source:
+            label += " from %s" % source
         step = self._begin(label, "login", player)
         self._greeting_for = player  # strip the greeting from this connection's first output
         pair = {}
         self.players[player] = pair
         for side in SIDES:
             try:
-                pair[side] = Client(side, self.servers[side].port, self.timeout)
+                if source:
+                    pair[side] = Client(side, self.servers[side].port, self.timeout, source=source)
+                else:
+                    pair[side] = Client(side, self.servers[side].port, self.timeout)
             except OSError as exc:
                 raise HarnessError(side, "could not connect a player: %s" % exc) from None
         self._connections += 1
@@ -440,6 +466,8 @@ class Session:
                 nanny_mark[side] = len(pair[side].text)
         self._finish(step)
         if not closes:
+            if imp:
+                self.imp = player
             self.cmd(player, SENTINEL_COMMAND)
 
     def make_imp(self, name, password=DEFAULT_PASSWORD, answers=()):
@@ -630,6 +658,32 @@ class Session:
         step.note = "Each server exited by itself: %s." % ", ".join("%s %s" % (side, codes[side]) for side in SIDES)
         self._finish(step, grace=0)
         self.ended = step.index
+        return step
+
+    def restart(self, epoch=None):
+        """Boot both servers again after s.final, on the data their last
+        run left (see the module docstring). Both get the same seed and
+        the same ``epoch``."""
+        if self.ended is None:
+            raise ScenarioError("s.restart follows s.final: the servers are still running")
+        if epoch is None:
+            ran = max(self.servers[side].passes for side in SIDES)
+            epoch = max(self.servers[side].epoch for side in SIDES) + -(-ran // PULSE_PER_SECOND)
+        epoch = int(epoch)
+        self.ended = None
+        step = self._begin("restart", "restart")
+        for side in SIDES:
+            code = self.servers[side].stop(graceful=True)
+            if code not in (0, None):
+                raise HarnessError(side, "server exited with code %s after s.final" % code)
+        for side in SIDES:
+            server = self.servers[side]
+            server.epoch = epoch
+            server.passes = 0  # the new boot's clock counts from its own first pass
+            server.start()
+        step.passes = {side: 0 for side in SIDES}
+        step.note = "Both servers booted again on the data the last run left, with epoch %d." % epoch
+        self._finish(step, grace=0)
         return step
 
     def files(self, *names):

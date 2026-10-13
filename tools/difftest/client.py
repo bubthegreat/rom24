@@ -17,9 +17,13 @@ from tools.difftest.servers import HarnessError
 
 
 class Client:
-    def __init__(self, server, port, timeout):
+    def __init__(self, server, port, timeout, source=None):
+        """``source`` is the local address to connect from (default: the
+        system's choice, 127.0.0.1). Linux routes all of 127.0.0.0/8 to
+        the loopback, so "127.0.0.2" connects as another host."""
         self.server = server  # "stock" or "port", for messages
-        self.sock = socket.create_connection(("127.0.0.1", port), timeout=timeout)
+        source_address = (source, 0) if source else None
+        self.sock = socket.create_connection(("127.0.0.1", port), timeout=timeout, source_address=source_address)
         self.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         self.sock.setblocking(False)
         self.filter = normalize.IacFilter()
