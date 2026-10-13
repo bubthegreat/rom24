@@ -1,9 +1,7 @@
 """The census scenarios' helper (tools/difftest/scenarios/_census.py, parity
-wave 4, Task 9): the stock area parser and the census Allow. Pure Python:
+wave 4, Task 9): the stock area parser. Pure Python:
 a small area file stands in for the git-ignored stock areas."""
 
-from tools.difftest import allowlist
-from tools.difftest.normalize import Hunk
 from tools.difftest.scenarios import _census
 
 AREA = """#AREA
@@ -60,6 +58,17 @@ gold~
 jewelry O AB
 0 0 0 0 0
 1 10 100 P
+A
+1 2
+E
+ring~
+A ring of gold.
+E
+~
+E
+inscription~
+It says nothing.
+~
 #0
 
 #ROOMS
@@ -74,6 +83,22 @@ Another room~
 Another.
 ~
 0 0 0
+H 110 M 120
+D0
+A door north.
+E
+~
+door~
+1 -1 120
+E
+sign plaque~
+The sign reads: E
+S
+~
+E
+plaque brass~
+A brass plaque.
+~
 S
 #0
 
@@ -120,21 +145,31 @@ def test_room_keyword_skips_oldstyle():
     assert _census.room_keyword("oldstyle") == "oldstyle"
 
 
-def test_census_allow_covers_only_ostats_bare_lf_lines(monkeypatch):
-    """act_wiz.c 1448-1499: do_ostat's bare \\n lines, under the "Line
-    ends" ruling. A \\n\\r line ("Adds resistance to ...") is not covered.
-    The Allows join the runner's list only when a census starts."""
-    monkeypatch.setattr(allowlist, "ALLOWS", [])
-    _census.register_allows()
-    _census.register_allows()
-    assert allowlist.ALLOWS == _census.ALLOWS
+def test_the_census_helper_keeps_no_allow_of_its_own():
+    """Fix round 1, I1: the census's ostat lines are covered by the exact
+    LineEndAllow in allowlist.ALLOWS (tests/tools/test_allowlist_line_ends.py),
+    not by a regex Allow that the census adds at run time."""
+    assert not hasattr(_census, "ALLOWS")
+    assert not hasattr(_census, "register_allows")
 
-    def hunk(port, stock):
-        return Hunk(kind="changed", stock=[stock], port=[port])
 
-    covered = ["Adds invisible affect.", "Adds sharp vorpal weapon flags.", "Adds glow object flag.", "Adds immunity to fire."]
-    for line in covered:
-        assert allowlist.find("census_objs_1", hunk(line, line + "⏎LF")) is not None
-    assert allowlist.find("census_objs_1", hunk("Adds resistance to fire.", "Adds resistance to fire.⏎LF")) is None
-    assert allowlist.find("census_rooms_01", hunk(covered[0], covered[0] + "⏎LF")) is None
-    assert allowlist.find("census_objs_1", hunk("Adds invisible affect.", "Adds invisible affect.")) is None
+def test_load_areas_reads_extra_description_keywords(tmp_path):
+    """Fix round 1, M1: the 'E' blocks of rooms (db.c load_rooms) and
+    objects (db2.c load_objects), in file order. A door's description,
+    or a description, that holds a line "E" or "S" is not a block."""
+    (area,) = _census.load_areas(_area_dir(tmp_path))
+    assert area.rooms == [120, 121]
+    assert area.room_eds == {121: ["sign plaque", "plaque brass"]}
+    assert area.obj_eds == {111: ["ring", "inscription"]}
+
+
+def test_ed_keyword_skips_a_word_a_later_block_shadows():
+    """Stock puts each 'E' block at the head of the list, so the last block
+    in the file is tried first, and is_name matches a prefix."""
+    keywords = ["sign plaque", "plaque brass"]
+    assert _census.ed_keyword(keywords, 0) == "sign"
+    assert _census.ed_keyword(keywords, 1) == "plaque"
+    # "plaq" would be found by the later "plaque brass" block first.
+    assert _census.ed_keyword(["plaq board", "plaque"], 0) == "board"
+    # No word is free: the first one stays (both servers show the same).
+    assert _census.ed_keyword(["rose", "rose bush"], 0) == "rose"

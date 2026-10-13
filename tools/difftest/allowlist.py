@@ -37,6 +37,15 @@ appear word for word in a ruling: the plan's Global Constraints section
 (docs/superpowers/plans/2026-10-12-parity-wave-4.md), the SDD copy of it,
 or the wave-5 backlog (for a DEFERRED item). Runs of white space count as
 one space.
+
+``LineEndAllow(scenario_glob, reason)`` is the exact form of the "Line
+ends" ruling (the port sends every line end as "\\r\\n"; stock's
+occasional bare "\\n" is not copied). It covers a "changed" hunk only
+when both sides have the same number of lines and each port line equals
+its paired stock line once the "⏎LF" mark (normalize.BARE_LF) is taken
+off the end of the stock line. Every stock line must carry the mark, and
+nothing else may differ, so a wrong word next to a bare LF is never
+covered. Its reason must quote the "Line ends" ruling itself.
 """
 
 import fnmatch
@@ -45,6 +54,8 @@ import pathlib
 import re
 import string
 from dataclasses import dataclass
+
+from tools.difftest.normalize import BARE_LF
 
 QUOTE_RE = re.compile(r'"([^"]+)"|“([^”]+)”')
 MIN_QUOTE = 20
@@ -149,6 +160,51 @@ class Allow:
         )
 
 
+LINE_ENDS_RE = re.compile(r"\*Line ends:\*(.*?)(?=\n\s*- |\Z)", re.S)
+
+
+@functools.lru_cache(maxsize=1)
+def line_ends_ruling():
+    """The "Line ends" ruling's text, white space squashed (from the SDD
+    Global Constraints, or the plan's copy)."""
+    for path in (SDD_CONSTRAINTS, PLAN):
+        if path.is_file():
+            found = LINE_ENDS_RE.search(path.read_text())
+            if found:
+                return _squash(found.group(1))
+    return ""
+
+
+@dataclass(frozen=True)
+class LineEndAllow:
+    """A "changed" hunk whose only difference is stock's bare LF (the
+    "Line ends" ruling): see the module docstring."""
+
+    scenario_glob: str
+    reason: str
+    kind = "changed"
+
+    def __post_init__(self):
+        ruling = line_ends_ruling()
+        if not ruling or not any(
+            len(_squash(q)) >= MIN_QUOTE and _squash(q) in ruling for q in quotes(self.reason)
+        ):
+            raise ValueError(
+                "a LineEndAllow reason must quote, word for word, %d or more characters of the "
+                '"Line ends" ruling: %r' % (MIN_QUOTE, self.reason)
+            )
+
+    def covers(self, scenario, hunk):
+        if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
+            return False
+        if not hunk.port or len(hunk.port) != len(hunk.stock):
+            return False
+        return all(
+            stock.endswith(BARE_LF) and BARE_LF not in port and stock[: -len(BARE_LF)] == port
+            for port, stock in zip(hunk.port, hunk.stock)
+        )
+
+
 def find(scenario, hunk, allows=None):
     """The first Allow that covers ``hunk``, or None."""
     for allow in ALLOWS if allows is None else allows:
@@ -157,4 +213,12 @@ def find(scenario, hunk, allows=None):
     return None
 
 
-ALLOWS = []
+ALLOWS = [
+    # Task 9 (the world census): stock do_ostat ends "Adds <bit> affect.",
+    # "... weapon flags.", "... object flag." and "Adds immunity to ..."
+    # with a bare \n (act_wiz.c 1448-1460 and 1491-1499).
+    LineEndAllow(
+        "census_*",
+        'PORT-DESIGN. The ruling on line ends: "(for example act_wiz.c 1448-1499) is not copied".',
+    ),
+]

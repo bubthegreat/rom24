@@ -24,7 +24,6 @@ NO_MOB (none wanders in), and no reset puts anything there.
 import pathlib
 import re
 
-from tools.difftest import allowlist
 from tools.stock_c import run as stock_run
 
 AREA_DIR = stock_run.BUILD / "area"
@@ -33,31 +32,6 @@ IMP = "Harnessimp"
 
 ITEM_TAKE = "A"  # merc.h ITEM_TAKE (A), the first wear flag
 ITEM_NOPURGE = "O"  # merc.h ITEM_NOPURGE (O), an extra flag
-
-
-# Census hunks that a Global Constraints ruling covers. They live here,
-# with the census, and join the runner's list when a census scenario
-# starts (setup calls register_allows; the runner analyzes the run with
-# allowlist.ALLOWS after the scenario's steps).
-_OSTAT_BARE_LF = r"Adds (?:[a-z_ ]+ affect|[a-z_ ]+ weapon flags|[a-z_ ]+ object flag|immunity to [a-z_ ]+)\."
-ALLOWS = [
-    allowlist.Allow(
-        "census_objs_*",
-        [_OSTAT_BARE_LF],
-        [_OSTAT_BARE_LF + "⏎LF"],
-        "PORT-DESIGN. Stock do_ostat ends four of its affect lines with a bare \\n (act_wiz.c 1448-1460 and "
-        "1491-1499: Adds <bit> affect, Adds <bits> weapon flags, Adds <bits> object flag, Adds immunity to <bits>). "
-        'The ruling on line ends: "(for example act_wiz.c 1448-1499) is not copied".',
-        kind="changed",
-    ),
-]
-
-
-def register_allows():
-    """Add the census Allows to the runner's list (once)."""
-    for allow in ALLOWS:
-        if allow not in allowlist.ALLOWS:
-            allowlist.ALLOWS.append(allow)
 
 
 class Area:
@@ -73,6 +47,8 @@ class Area:
         self.room_mobs = {}  # room vnum -> mob vnums of its 'M' resets, in order
         self.room_objs = {}  # room vnum -> obj vnums of its 'O' resets, in order
         self.put_into = set()  # obj vnums that a 'P' reset puts something in
+        self.room_eds = {}  # room vnum -> extra-description keyword lists, file order
+        self.obj_eds = {}  # obj vnum -> extra-description keyword lists, file order
 
 
 def _sections(text):
@@ -102,6 +78,103 @@ def _strings(entry, n):
         value, _, rest = rest.partition("~")
         out.append(value.strip())
     return out, rest
+
+
+class _Reader:
+    """Just enough of stock's fread_letter / fread_word / fread_string
+    (db.c) to walk a room entry's blocks."""
+
+    def __init__(self, text):
+        self.text = text
+        self.at = 0
+
+    def _skip(self):
+        while self.at < len(self.text) and self.text[self.at].isspace():
+            self.at += 1
+
+    def letter(self):
+        self._skip()
+        if self.at >= len(self.text):
+            return ""
+        self.at += 1
+        return self.text[self.at - 1]
+
+    def word(self):
+        self._skip()
+        start = self.at
+        while self.at < len(self.text) and not self.text[self.at].isspace():
+            self.at += 1
+        return self.text[start : self.at]
+
+    def string(self):
+        self._skip()
+        end = self.text.index("~", self.at)
+        value = self.text[self.at : end]
+        self.at = end + 1
+        return value
+
+
+def _room_eds(entry):
+    """The 'E' blocks of a room entry (db.c load_rooms 944-1003): name~,
+    description~, three numbers, then letters until 'S'. Each 'E' block
+    is keyword~ description~."""
+    reader = _Reader(entry)
+    reader.string()
+    reader.string()
+    for _ in range(3):
+        reader.word()
+    eds = []
+    while True:
+        letter = reader.letter()
+        if letter in ("S", ""):
+            return eds
+        if letter in "HM":
+            reader.word()
+        elif letter in "CO":
+            reader.string()
+        elif letter == "D":
+            reader.word()
+            reader.string()
+            reader.string()
+            for _ in range(3):
+                reader.word()
+        elif letter == "E":
+            eds.append(reader.string())
+            reader.string()
+        else:
+            raise ValueError("room entry: unknown block %r" % letter)
+
+
+def _obj_eds(rest):
+    """The 'E' blocks of an object entry, after its four strings (db2.c
+    load_objects 452-525): the numeric lines, 'A' and 'F' lines, and
+    'E' blocks of keyword~ description~."""
+    reader = _Reader(rest)
+    eds = []
+    while True:
+        line_start = reader.text.find("\n", reader.at)
+        if line_start < 0:
+            return eds
+        reader.at = line_start + 1
+        if reader.text[reader.at : reader.at + 1] == "E" and reader.text[reader.at + 1 : reader.at + 2] in ("\n", " "):
+            reader.at += 1
+            eds.append(reader.string())
+            reader.string()
+
+
+def ed_keyword(keywords, index):
+    """A word that `look` resolves to extra description ``index`` of
+    ``keywords`` (keyword lists in file order). Stock puts each 'E' block
+    at the head of the list (db.c 983-984, db2.c 521-522), so
+    get_extra_descr (handler.c) tries the LAST one in the file first, and
+    is_name matches a word as a prefix of a keyword. So take the first
+    word of this block that no later block's keyword starts with."""
+    words = keywords[index].split()
+    later = [w.lower() for kw in keywords[index + 1 :] for w in kw.split()]
+    for word in words:
+        if not any(other.startswith(word.lower()) for other in later):
+            return word
+    return words[0] if words else ""
 
 
 def first_word(names):
@@ -146,7 +219,11 @@ def load_areas(area_dir=AREA_DIR):
         text = (area_dir / name).read_text(encoding="latin-1")
         for section, body in _sections(text):
             if section == "ROOMS":
-                area.rooms = [vnum for vnum, _ in _entries(body)]
+                for vnum, entry in _entries(body):
+                    area.rooms.append(vnum)
+                    eds = _room_eds(entry)
+                    if eds:
+                        area.room_eds[vnum] = eds
             elif section == "MOBILES":
                 for vnum, entry in _entries(body):
                     (names,), _ = _strings(entry, 1)
@@ -162,6 +239,9 @@ def load_areas(area_dir=AREA_DIR):
                     area.objs.append((vnum, first_word(names), ITEM_TAKE in wear, ITEM_NOPURGE in extra))
                     area.obj_names[vnum] = names
                     area.obj_types[vnum] = fields[0] if fields else ""
+                    eds = _obj_eds(rest)
+                    if eds:
+                        area.obj_eds[vnum] = eds
             elif section == "RESETS":
                 _resets(area, body)
             elif section == "SHOPS":
@@ -181,7 +261,6 @@ def area_seed(index):
 
 def setup(s, seed):
     """The census imp: made the stock way, with holy light on."""
-    register_allows()
     s.make_imp(IMP)
     s.seed(seed)
     s.rngcheck()
@@ -274,3 +353,68 @@ def objs(s, files):
                 s.cmd(IMP, "drop %s" % keyword)
             if not nopurge:
                 s.cmd(IMP, "purge")
+
+
+# --- descriptions (fix round 1, finding M1) ------------------------------------
+#
+# stat room and stat obj print only the keywords of each extra description,
+# and stat mob prints no description at all. These passes make every one
+# of those texts appear: `look <keyword>` (act_info.c do_look 1199-1310:
+# a character, then carried and room objects' extra descriptions, then the
+# room's) and `look <mob>` (show_char_to_char_1, its description).
+
+
+def room_descs(s, files):
+    """For each listed area: reseed, then for each room with extra
+    descriptions: goto, and `look <keyword>` for each of them."""
+    for index, area in enumerate(load_areas()):
+        if area.file not in files or not area.room_eds:
+            continue
+        s.seed(area_seed(index))
+        for vnum in area.rooms:
+            eds = area.room_eds.get(vnum)
+            if not eds:
+                continue
+            s.cmd(IMP, "goto %d" % vnum)
+            for i in range(len(eds)):
+                s.cmd(IMP, "look %s" % ed_keyword(eds, i))
+        s.rngcheck()
+
+
+def obj_descs(s, files):
+    """For each listed area: reseed, then for each object index with extra
+    descriptions, in the scratch room: load obj, `look <keyword>` for each
+    extra description, then drop (if takeable) and purge, as objs()."""
+    s.cmd(IMP, "goto %d" % SCRATCH_ROOM)
+    for index, area in enumerate(load_areas()):
+        if area.file not in files or not area.obj_eds:
+            continue
+        s.seed(area_seed(index))
+        for vnum, keyword, takeable, nopurge in area.objs:
+            eds = area.obj_eds.get(vnum)
+            if not eds:
+                continue
+            s.cmd(IMP, "load obj %d" % vnum)
+            for i in range(len(eds)):
+                s.cmd(IMP, "look %s" % ed_keyword(eds, i))
+            if takeable and not nopurge:
+                s.cmd(IMP, "drop %s" % keyword)
+            if not nopurge:
+                s.cmd(IMP, "purge")
+        s.rngcheck()
+
+
+def mob_descs(s, files):
+    """For each listed area: reseed, then for each mob index, in the
+    scratch room: load mob, `look <mob>` (its description, condition and
+    equipment), purge it by name."""
+    s.cmd(IMP, "goto %d" % SCRATCH_ROOM)
+    for index, area in enumerate(load_areas()):
+        if area.file not in files or not area.mobs:
+            continue
+        s.seed(area_seed(index))
+        for vnum, keyword in area.mobs:
+            s.cmd(IMP, "load mob %d" % vnum)
+            s.cmd(IMP, "look %s" % keyword)
+            s.cmd(IMP, "purge %s" % keyword)
+        s.rngcheck()
