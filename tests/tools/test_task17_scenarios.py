@@ -20,9 +20,11 @@ class _FakeServer:
         self.port = 0
         self.passes = 0
         self.epoch = epoch
+        self.seed = 7
         self.code = code
         self.calls = []
         self.started_epochs = []
+        self.started_seeds = []
 
     def send_steps(self, n):
         pass
@@ -43,6 +45,7 @@ class _FakeServer:
     def start(self):
         self.calls.append(("start",))
         self.started_epochs.append(self.epoch)
+        self.started_seeds.append(self.seed)
         return self
 
 
@@ -109,6 +112,18 @@ def test_restart_takes_the_same_given_epoch_on_both_servers():
     s.servers["stock"].passes, s.servers["port"].passes = 4, 8
     s.restart(epoch=5000)
     assert s.servers["stock"].started_epochs == s.servers["port"].started_epochs == [5000]
+
+
+def test_restart_keeps_the_runs_seed_or_takes_a_new_one_on_both_servers():
+    s, run = _ended_session()
+    s.restart()
+    assert s.servers["stock"].started_seeds == s.servers["port"].started_seeds == [7]
+    assert "seed 7" in run.steps[-1].note
+    s.players["Imp"] = {side: _FakeClient(s.servers[side], {}, 1) for side in ("stock", "port")}
+    s.final("Imp", "reboot")
+    s.restart(seed=4)
+    assert s.servers["stock"].started_seeds == s.servers["port"].started_seeds == [7, 4]
+    assert "seed 4" in run.steps[-1].note
 
 
 def test_the_default_epoch_is_the_same_on_both_servers_when_their_passes_differ():

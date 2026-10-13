@@ -68,15 +68,17 @@ second step for the prompt, ``make_imp`` adds several):
   runner still checks it (0) as it stops the servers. No step can
   follow it but ``s.restart``, and without one the final drain is
   skipped.
-- ``s.restart(epoch=None)`` boots both servers again after ``s.final``,
-  on the data their last run left: a second boot, as an owner starts
-  the game after a ``reboot``. Each server keeps its working directory:
-  stock's area dir (the note files and ban.txt; merc.h NOTE_FILE ...
-  BAN_FILE are bare names) and player dir, and the port's player and
-  system dirs. Both boot with the run's seed, and ``epoch`` (the same on
-  both) is the new virtual clock; the default is the old epoch plus the
-  seconds the passes so far took (4 passes a second), so the clock never
-  runs back. An exit status other than 0 from the ended run is a harness
+- ``s.restart(epoch=None, seed=None)`` boots both servers again after
+  ``s.final``, on the data their last run left: a second boot, as an
+  owner starts the game after a ``reboot``. Each server keeps its
+  working directory: stock's area dir (the note files and ban.txt;
+  merc.h NOTE_FILE ... BAN_FILE are bare names) and player dir, and the
+  port's player and system dirs. Both boot with ``seed`` (default: the
+  run's seed), and ``epoch`` (the same on both) is the new virtual
+  clock; the default is the old epoch plus the seconds the passes so far
+  took (4 passes a second), so the clock never runs back. The seed and
+  the epoch set the boot's time and weather (stock db.c boot_db
+  259-290: the first draws after the seed). An exit status other than 0 from the ended run is a harness
   failure. No player is connected afterwards: log in again, the imp with
   ``s.login(name, imp=True)``. The step runs no pass.
 - ``s.files(*names)`` compares files the servers wrote in their working
@@ -660,10 +662,10 @@ class Session:
         self.ended = step.index
         return step
 
-    def restart(self, epoch=None):
+    def restart(self, epoch=None, seed=None):
         """Boot both servers again after s.final, on the data their last
-        run left (see the module docstring). Both get the same seed and
-        the same ``epoch``."""
+        run left (see the module docstring). Both get the same ``seed``
+        and the same ``epoch``."""
         if self.ended is None:
             raise ScenarioError("s.restart follows s.final: the servers are still running")
         if epoch is None:
@@ -679,10 +681,15 @@ class Session:
         for side in SIDES:
             server = self.servers[side]
             server.epoch = epoch
+            if seed is not None:
+                server.seed = int(seed)
             server.passes = 0  # the new boot's clock counts from its own first pass
             server.start()
         step.passes = {side: 0 for side in SIDES}
-        step.note = "Both servers booted again on the data the last run left, with epoch %d." % epoch
+        step.note = "Both servers booted again on the data the last run left, with epoch %d and seed %d." % (
+            epoch,
+            self.servers[SIDES[0]].seed,
+        )
         self._finish(step, grace=0)
         return step
 
