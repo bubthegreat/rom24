@@ -72,7 +72,7 @@ TYPED = "[Hello] [*bell [/break [Rred"
 
 
 def test_say_reaches_the_listener_as_typed(talker_and_hearer):
-    """act_comm.c do_say 755-756: act("$n says '$T'") and act("You say
+    """act_comm.c do_say 754-755: act("$n says '$T'") and act("You say
     '$T'"). Stock sends the player's text as it is."""
     talker, d_talker, hearer, d_hearer = talker_and_hearer
     d_talker.send_buffer = d_hearer.send_buffer = ""
@@ -84,7 +84,7 @@ def test_say_reaches_the_listener_as_typed(talker_and_hearer):
 
 
 def test_gossip_reaches_the_listener_as_typed(talker_and_hearer):
-    """act_comm.c do_gossip 357-358 and 370-371: sprintf("You gossip
+    """act_comm.c do_gossip 359-360 and 372-373: sprintf("You gossip
     '%s'") to the speaker and act("$n gossips '$t'") to each listener."""
     talker, d_talker, hearer, d_hearer = talker_and_hearer
     d_talker.send_buffer = d_hearer.send_buffer = ""
@@ -99,22 +99,22 @@ DOUBLED = "a ]] b [[x c [[[ ]]]"
 @pytest.mark.parametrize(
     "command, own_line, heard_line",
     [
-        # act_comm.c do_say 755-756: act $T.
+        # act_comm.c do_say 754-755: act $T.
         ("say", "You say '%s'", "Wiretalker says '%s'"),
-        # do_emote 1023-1024: act $T to the room and to the speaker.
+        # do_emote 1021-1022: act $T to the room and to the speaker.
         ("emote", "Wiretalker %s", "Wiretalker %s"),
-        # do_pmote 1044 and 1053: act $t (no listener name in the text).
+        # do_pmote 1046 and 1055: act $t (no listener name in the text).
         ("pmote", "Wiretalker %s", "Wiretalker %s"),
-        # do_yell 993 and 1001: act $t.
+        # do_yell 990 and 999: act $t.
         ("yell", "You yell '%s'", "Wiretalker yells '%s'"),
         # do_shout 790 and 802: act $T and act $t.
         ("shout", "You shout '%s'", "Wiretalker shouts '%s'"),
-        # do_tell 893-894: act $t to both.
+        # do_tell 892-893: act $t to both.
         ("tell wirehearer", "You tell Wirehearer '%s'", "Wiretalker tells you '%s'"),
         # The channels: sprintf "You <verb> '%s'" to the speaker, act $t to
-        # each listener (do_gossip 357/370, do_grats 412/425, do_quote
-        # 467/480, do_question 522/535, do_answer 577/590, do_music 633/647,
-        # do_auction 302/315).
+        # each listener (do_gossip 359/372, do_grats 414/427, do_quote
+        # 469/482, do_question 524/537, do_answer 579/592, do_music 634/648,
+        # do_auction 304/317).
         ("gossip", "You gossip '%s'", "Wiretalker gossips '%s'"),
         ("grats", "You grats '%s'", "Wiretalker grats '%s'"),
         ("quote", "You quote '%s'", "Wiretalker quotes '%s'"),
@@ -137,7 +137,7 @@ def test_doubled_brackets_reach_the_listener_as_typed(talker_and_hearer, command
 
 
 def test_clan_talk_reaches_the_clan_as_typed(talker_and_hearer):
-    """act_comm.c do_clantalk 685-697: sprintf "You clan '%s'" to the
+    """act_comm.c do_clantalk 689 and 700: sprintf "You clan '%s'" to the
     speaker, act("$n clans '$t'") to each clan member."""
     from rom24 import tables
 
@@ -153,9 +153,9 @@ def test_clan_talk_reaches_the_clan_as_typed(talker_and_hearer):
 
 
 def test_a_kept_tell_replays_as_typed(talker_and_hearer):
-    """act_comm.c do_tell 870-881: a tell to an AFK player is kept with
+    """act_comm.c do_tell 886-888: a tell to an AFK player is kept with
     sprintf("%s tells you '%s'") and add_buf; do_replay (act_comm.c
-    250-266) pages it out later. do_reply 953-964 keeps one the same way."""
+    250-266) pages it out later. do_reply 958-960 keeps one the same way."""
     from rom24 import merc
 
     talker, d_talker, hearer, d_hearer = talker_and_hearer

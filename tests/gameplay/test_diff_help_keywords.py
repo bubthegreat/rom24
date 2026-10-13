@@ -5,7 +5,7 @@ Stock ROM 2.4b6 has no colour codes: send_to_char and page_to_char
 (comm.c) write help text byte for byte. The port sends every line through
 its colour pass (miniboa telnet.send -> terminal.color_convert). That
 pass read "[H" in "[Hit Return to continue]" (the MOTD and IMOTD helps,
-help.are) as cursor home, and "[G" in "[God]" (the DIKU help, help.are)
+rom.are 259-275) as cursor home, and "[G" in "[God]" (the DIKU help, help.are)
 as bold green, so the text lost those two characters and the player's
 cursor jumped. The help sweep showed it (hunks 12.1, 265.1, 266.1 and the
 motd at every login).
@@ -62,17 +62,17 @@ def _wire_text(d, pc, command):
         # help.are, the DIKU help (act_info.c do_help; do_credits shows it too).
         ("help diku", "Hans Henrik Staerfeldt           [God] (bombman@freja.diku.dk)"),
         ("credits", "Hans Henrik Staerfeldt           [God] (bombman@freja.diku.dk)"),
-        # help.are, the MOTD help: its last line.
+        # rom.are, the MOTD help: its last line.
         ("help motd", "[Hit Return to continue]"),
         ("motd", "[Hit Return to continue]"),
-        # help.are, the IMOTD help (level 52): its last line.
+        # rom.are, the IMOTD help (level 52): its last line.
         ("help imotd", " [Hit Return to continue]"),
     ],
 )
 def test_help_text_reaches_the_client_as_stock_wrote_it(
     booted_world, monkeypatch, colour_codes, command, stock_line
 ):
-    """Stock prints help text as it is (act_info.c do_help 2012-2027 adds it
+    """Stock prints help text as it is (act_info.c do_help 1787-1793 adds it
     to a buffer; page_to_char sends it). In either colour setting the port
     must send the same line, with no escape code in it."""
     monkeypatch.setattr(settings, "COLOR_CODES", colour_codes, raising=False)
