@@ -679,7 +679,7 @@ def test_new_name_is_refused_during_wizlock(new_login, monkeypatch, discord):
 
     out = _type(d, "Nlnewwizlock")
 
-    assert "Wizlocked" in out
+    assert "The game is wizlocked." in out  # stock comm.c 1601-1610
     assert _closed(d)
     assert _held("Nlnewwizlock") == []
     assert discord.drain() == []

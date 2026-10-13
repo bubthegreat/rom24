@@ -529,16 +529,20 @@ def process_output(self):
             # (write_to_buffer), past the snoop.
             if ch.comm.is_set(merc.COMM_TELNET_GA):
                 self.send(IAC + GA)
-        # Stock comm.c 1290-1296: "Snoop-o-rama". The snooper gets the
-        # character's name, "> ", and all the output about to go out.
-        snooped = "".join(getattr(self, "snoop_text", []))
-        self.snoop_text = []
-        if snooped and self.send_buffer and self.snoop_by is not None:
-            if self.character is not None:
-                self.snoop_by.send(self.character.name)
-            self.snoop_by.send("> ")
-            self.snoop_by.send(snooped)
+        _snoop_output(self)
     _flush(self)
+
+
+def _snoop_output(d):
+    """Stock comm.c 1290-1296: "Snoop-o-rama". The snooper gets the
+    character's name, "> ", and all the output about to go out."""
+    snooped = "".join(getattr(d, "snoop_text", []))
+    d.snoop_text = []
+    if snooped and d.send_buffer and d.snoop_by is not None:
+        if d.character is not None:
+            d.snoop_by.send(d.character.name)
+        d.snoop_by.send("> ")
+        d.snoop_by.send(snooped)
 
 
 def _flush(d):
@@ -609,6 +613,8 @@ def init_descriptor(d):
         # here -- the process_output patch below hasn't run yet.
         d.socket_send()
         d.deactivate()
+        # Stock new_descriptor: close(desc) at once, in the accept pass.
+        _close_os_socket(d)
         return
 
     # Stock output goes through write_to_buffer (leading line, snoop); the
@@ -644,7 +650,8 @@ def check_playing(d, name):
             and not dold.is_connected(nanny.con_get_name)
             and not dold.is_connected(nanny.con_get_old_password)
             and not dold.is_connected(nanny.con_get_timecode)
-            and name == (dold.original.name if dold.original else dold.character.name)
+            # Stock str_cmp: case does not matter (comm.c 2290-2300).
+            and name.lower() == (dold.original.name if dold.original else dold.character.name).lower()
         ):
             d.send("That character is already playing.\n")
             d.send("Do you wish to connect anyway (Y/N)?")
@@ -664,7 +671,7 @@ def check_reconnect(d, name, fConn):
         if (
             not ch.is_npc()
             and (not fConn or not ch.desc)
-            and d.character.name == ch.name
+            and d.character.name.lower() == ch.name.lower()  # stock str_cmp (comm.c 2263-2266)
         ):
             if not fConn:
                 d.character.pwd = ch.pwd
@@ -760,16 +767,24 @@ def close_socket(d):
     game code already closed (con_break_connect, do_disconnect, quit). So
     this clears what free_descriptor would have wiped - the character,
     original and snoop links - and a second call finds nothing left to do.
+
+    The OS socket closes here, as stock's close() does (comm.c 1022), so
+    the client sees the connection end in the same pass. Only marking the
+    client inactive left the socket open until miniboa's next poll, one
+    pass later (parity wave 4, Task 11).
     """
     try:
-        # Stock flushes outbuf with write_to_descriptor before closing, so
-        # anything queued right before a disconnect (deny, wizlock, quit,
-        # ...) still reaches the client. The raw sender (not the patched
-        # process_output) matches write_to_descriptor's no-prompt flush.
-        # Test descriptor stand-ins may have neither attribute; skip the
-        # flush then.
-        if getattr(d, "send_buffer", "") and hasattr(d, "miniboa_send"):
-            d.miniboa_send()
+        # Stock comm.c 966-967: `if (dclose->outtop > 0) process_output(
+        # dclose, FALSE)`, so anything queued right before a disconnect
+        # (deny, wizlock, quit, ...) still reaches the client: the pager
+        # line (no prompt: fPrompt is FALSE), the snoop text (1290-1296),
+        # then the write. Test descriptor stand-ins may have neither
+        # attribute; skip the flush then.
+        if getattr(d, "send_buffer", "") and hasattr(d, "miniboa_send") and _sock_open(d):
+            if not done and _paging(d):
+                d.send("[[Hit Return to continue]]\n")
+            _snoop_output(d)
+            _flush(d)  # write_to_descriptor: until all is out, or the write fails
 
         if d.snoop_by is not None:
             d.snoop_by.send("Your victim has left the game.\n")
@@ -830,6 +845,28 @@ def close_socket(d):
         d.active = False
         # Stock frees the descriptor, paged text included.
         d.showstr_point = None
+        # Stock comm.c 1022: close(dclose->descriptor), now, in this pass.
+        # miniboa's next poll only drops the client from its table.
+        _close_os_socket(d)
+
+
+def _sock_open(d):
+    """Whether d's OS socket is still open. A test stand-in without a real
+    socket counts as open."""
+    sock = getattr(d, "sock", None)
+    return not isinstance(sock, socket.socket) or sock.fileno() >= 0
+
+
+def _close_os_socket(d):
+    """Close d's OS socket (a real one only; a test stand-in is left as
+    it is). The peer reads the end of the connection at once. Closing a
+    socket never blocks, also when the peer reads nothing."""
+    sock = getattr(d, "sock", None)
+    if isinstance(sock, socket.socket):
+        try:
+            sock.close()
+        except OSError:
+            pass
 
 
 def _paging(d):

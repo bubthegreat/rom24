@@ -92,7 +92,7 @@ def test_denied_character_receives_message_before_close(monkeypatch, booted_worl
     # Before the fix: deactivate() dropped send_buffer, so nothing reached
     # the fake socket here.
     sent = b"".join(d.sock.sent).decode("cp1252")
-    assert "You have been denied access." in sent
+    assert "You are denied access." in sent  # stock comm.c 1585-1592
 
 
 # --- Fix round 1 (task review): three items found on top of this task. ---

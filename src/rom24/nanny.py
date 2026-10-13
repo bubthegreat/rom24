@@ -111,15 +111,19 @@ def con_get_name(self):
     if not argument:
         comm.close_socket(self)
         return
-    name = argument.title()
+    # Stock comm.c 1573: argument[0] = UPPER(argument[0]). Only the first
+    # letter: a new character keeps the case it was typed in, and
+    # check_parse_name sees it (two capitals in a row are refused).
+    name = argument[:1].upper() + argument[1:]
 
     # Stock checks the name at every login (comm.c 1573-1577). The port
     # checks a NEW name only: a character whose pfile exists still logs in
     # when its name passes the rules the port used before Task 18, though
     # stock would refuse it (a mob's keyword, "Rom", "Alan...", a letter
-    # outside ASCII). An owner decision: wave-4 backlog item 28.
+    # outside ASCII). An owner decision: wave-4 backlog item 28. Those
+    # rules saw the name title-cased.
     legal = check_parse_name(name)
-    if not legal and not _old_port_name_ok(name):
+    if not legal and not _old_port_name_ok(name.title()):
         self.send("Illegal name, try another.\nName: ")
         return
 
@@ -138,6 +142,9 @@ def con_get_name(self):
             ch_dummy.send = self.send
         else:
             ch_dummy = self.character
+        # Stock load_char_obj finds the pfile by capitalize(name) and takes
+        # the name the pfile holds (save.c fread_char "Name").
+        name = stub.get("name") or name
         ch_dummy.name = name
         ch_dummy.stub = stub
         ch_dummy.pwd = stub.get("pwd")
@@ -159,7 +166,7 @@ def con_get_name(self):
 
     if denied:
         logger.info("Denying access to %s@%s" % (name, self.host))
-        self.send("You have been denied access.")
+        self.send("You are denied access.\n")  # stock comm.c 1585-1592
         comm.close_socket(self)
         return
     if ban.check_ban(self.host, ban.BAN_PERMIT) and not permitted:
@@ -176,7 +183,7 @@ def con_get_name(self):
     elif settings.WIZLOCK and not (
         stub["is_immortal"] if stub else ch_dummy.is_immortal()
     ):
-        self.send("Game is Wizlocked. Try again later.")
+        self.send("The game is wizlocked.\n")  # stock comm.c 1601-1610
         comm.close_socket(self)
         return
 
@@ -187,7 +194,7 @@ def con_get_name(self):
         return
     else:
         if settings.NEWLOCK:
-            ch_dummy.send("Game is newlocked")
+            ch_dummy.send("The game is newlocked.\n")  # stock comm.c 1624-1629
             comm.close_socket(self)
             return
         if ban.check_ban(self.host, ban.BAN_NEWBIES):
@@ -221,6 +228,9 @@ def con_confirm_new_name(self):
 def con_get_new_password(self):
     argument = self.get_command()
     ch_dummy = self.character
+    # Stock comm.c 1751-1753: "\n\r" first. The client echoes nothing
+    # while the echo is off, so the next prompt would share the line.
+    ch_dummy.send("\n")
     if len(argument) < 5:
         ch_dummy.send("Password must be at least five characters long.\nPassword: ")
         return
@@ -232,22 +242,25 @@ def con_get_new_password(self):
 
     ch_dummy.pwd = pwdnew
 
+    # Stock sends no echo_off_str here: the echo is still off from
+    # CON_CONFIRM_NEW_NAME (comm.c 1722-1724, 1774-1776).
     ch_dummy.send("Please retype password: ")
-    ch_dummy.desc.password_mode_on()
     self.set_connected(con_confirm_new_password)
 
 
 def con_confirm_new_password(self):
     argument = self.get_command()
     ch_dummy = self.character
+    # Stock comm.c 1782-1784: "\n\r" first, as in CON_GET_NEW_PASSWORD.
+    ch_dummy.send("\n")
 
     if settings.ENCRYPT_PASSWORD:
         argument = argument.encode("utf8")
         argument = hashlib.sha512(argument).hexdigest()
 
     if argument != ch_dummy.pwd:
+        # The echo stays off (stock 1786-1791 sends no echo_off_str).
         ch_dummy.send("Passwords don't match.\nRetype password: ")
-        ch_dummy.desc.password_mode_on()
         self.set_connected(con_get_new_password)
         return
     # Stock keeps using the one character load_char_obj made in
@@ -267,13 +280,16 @@ def con_confirm_new_password(self):
 def con_get_new_race(self):
     argument = self.get_command().lower()
     ch = self.character
-    if argument.startswith("help"):
-        argument, arg = game_utils.read_word(argument)
-        if not argument:
+    # Stock comm.c 1810-1821: one_argument, then strcmp(arg, "help"), so
+    # only the word "help" asks for help. The prompt follows the help
+    # text at once.
+    rest, word = game_utils.read_word(argument)
+    if word == "help":
+        if not rest:
             ch.do_help("race help")
         else:
-            ch.do_help(argument)
-        ch.send("\nWhat is your race (help for more information)? ")
+            ch.do_help(rest)
+        ch.send("What is your race (help for more information)? ")
         return
 
     race = state_checks.prefix_lookup(const.pc_race_table, argument)
@@ -327,10 +343,9 @@ def con_get_new_sex(self):
         ch.send("That's not a sex.\nWhat IS your sex? ")
         return
 
-    ch.send("Select a class [[")
-    for name, guild in const.guild_table.items():
-        ch.send("%s " % guild.name)
-    ch.send("]]: ")
+    # Stock comm.c 1884-1891: the names joined by single spaces. "[[" and
+    # "]]" are the color-code escapes for "[" and "]".
+    ch.send("Select a class [[%s]]: " % " ".join(guild.name for guild in const.guild_table.values()))
     self.set_connected(con_get_new_class)
     return
 
@@ -483,7 +498,9 @@ def _password_hash(text):
 def con_get_old_password(self):
     argument = self.get_command() or ""
     ch_dummy = self.character
-    ch_dummy.desc.password_mode_off()
+    # Stock comm.c 1652-1654: "\n\r" first (the typed password was not
+    # echoed); echo_on_str only after a right password (1663).
+    ch_dummy.send("\n")
     # ch_dummy.pwd is the pfile's password, or the one check_reconnect
     # handed over from the character already in the game. The line as
     # typed is tried first, as stock checks it (spaces kept). Then the
@@ -492,14 +509,14 @@ def con_get_old_password(self):
     # ends (wave-4 backlog item 29, ruled 2026-10-12).
     if not any(_password_hash(typed) == ch_dummy.pwd for typed in (argument, argument.strip())):
         # Stock closes the connection on the first wrong password.
-        ch_dummy.send("\nWrong password.\n")
+        ch_dummy.send("Wrong password.\n")
         comm.close_socket(self)
         return
-    # write_to_buffer( d, echo_on_str, 0 );
+    ch_dummy.desc.password_mode_off()  # write_to_buffer(d, echo_on_str, 0)
 
     if ch_dummy.auth:
         ch_dummy.failed_attempts = 0
-        ch_dummy.send("\nAuthenticator code: ")
+        ch_dummy.send("Authenticator code: ")
         self.set_connected(con_get_timecode)
         return
 
@@ -521,13 +538,13 @@ def con_get_timecode(self):
             self.set_connected(con_get_timecode)
         return
 
+    ch_dummy.send("\n")
     _password_accepted(self, ch_dummy)
 
 
 def _password_accepted(self, ch_dummy):
     """The rest of stock CON_GET_OLD_PASSWORD, once the password (and the
     authenticator code) is right."""
-    ch_dummy.send("\n")
     if comm.check_playing(self, ch_dummy.name):
         return
 
@@ -581,7 +598,7 @@ def con_break_connect(self):
             chname = (
                 d_old.original.name if d_old.original else d_old.character.name
             )
-            if ch.name != chname:
+            if ch.name.lower() != chname.lower():  # stock str_cmp
                 continue
             comm.close_socket(d_old)
         if comm.check_reconnect(self, ch.name, True):
@@ -695,8 +712,6 @@ def con_read_motd(self):
 
     handler_game.act("$n has entered the game.", ch, None, None, merc.TO_ROOM)
     ch.do_look("auto")
-    ch.send("\n\n")
-    ch.do_term("")
 
     handler_game.wiznet(
         "$N has left real life behind.",
