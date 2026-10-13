@@ -113,18 +113,32 @@ def init_instance():
         instance.max_instance_id = in_pfiles
 
 
+# The most digits a pfile item file's id may have (wave-5 backlog Data 3).
+# 18 digits is below 2**63, and far below the 255-byte file name limit.
+MAX_ITEM_ID_DIGITS = 18
+
+
 def _max_pfile_instance_id(player_dir):
     """The highest instance id a pfile holds: each player's own id (its
     login stub's "instance_id") and each carried object's (its file,
     <id>-item.json, under inventory/ or equipment/). 0 when there is none.
     A file that cannot be read is skipped: it never stops the boot. The
-    port writes ids in ASCII digits, so a name in other digits is no id."""
+    port writes ids in ASCII digits, so a name in other digits is no id.
+    A name with more than MAX_ITEM_ID_DIGITS digits is no id either: only
+    a hand edit or a corrupt disk makes one, and counting on from it
+    could make the next item file name too long to open (Errno 36)."""
     highest = 0
     for folder, _dirs, files in os.walk(player_dir):
         for name in files:
             if name.endswith("-item.json"):
                 number = name[: -len("-item.json")]
                 if number.isascii() and number.isdigit():
+                    if len(number) > MAX_ITEM_ID_DIGITS:
+                        logger.warning(
+                            "Ignoring item file %s: its id has more than 18 digits.",
+                            os.path.join(folder, name),
+                        )
+                        continue
                     highest = max(highest, int(number))
             elif name == "login.json":
                 try:

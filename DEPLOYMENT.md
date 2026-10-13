@@ -192,13 +192,14 @@ Read this before you roll out the first build with the stock-parity wave 4 (the 
 
 - `Pc.__init__: <name>'s wave4 repair: ...`: one line for each repair, on a character's first login with this build.
 - `The pfiles hold instance ids up to N; counting on from there.`: once at boot, when a pfile holds a higher instance id than the id tracker. The id counter then jumps to N.
-- Both are INFO lines. You see them only when the log level is INFO or DEBUG.
+- `Pc.__init__: <name>'s item <old> is also <holder>'s; loaded as <new>.` (or `Items.load_inventory: ...` for an object in a container): two pfiles held one object id, so this character got its own copy with a new id, and its next save drops the old id's file.
+- All three are INFO lines. You see them only when the log level is INFO or DEBUG.
 - The setting the code reads is `ROM24_LOGGING_LEVEL`. When it is unset, the level is DEBUG, so these lines show. Do not set it to `WARNING` during the rollout, or these lines are hidden.
 - `PYROM_LOG_LEVEL` (WARNING in the prod ConfigMap) does nothing today. No code reads it.
 - The log files rotate at 10 MB and keep 5 old files (10 MB each).
 - The lines go to the container's console (`kubectl logs`) and to `.rom24/info.log` in the home directory of the user that runs the server.
 
-<!-- Source: src/rom24/__init__.py (ROM24_LOGGING_LEVEL, default DEBUG; console and info.log handlers); src/rom24/handler_pc.py, _repair_wave4; src/rom24/db.py (the instance id walk at boot). -->
+<!-- Source: src/rom24/__init__.py (ROM24_LOGGING_LEVEL, default DEBUG; console and info.log handlers); src/rom24/handler_pc.py, _repair_wave4 and _load_pfile_object; src/rom24/handler_item.py, Items.load_inventory; src/rom24/db.py (the instance id walk at boot). -->
 
 ### 4. One-time pfile repairs
 

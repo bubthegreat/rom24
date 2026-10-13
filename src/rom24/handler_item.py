@@ -936,17 +936,43 @@ class Items(
         vnum: int = None,
         player_name: str = None,
         oldest_first: bool = False,
+        fresh_id: bool = False,
+        live_before=None,
+        copies=None,
     ):
         """Load an item and its contents. ``oldest_first`` marks a pfile
         written before Task 2 (handler_pc.LIST_ORDER): its contents lists
-        are reversed once into stock's newest-first order."""
+        are reversed once into stock's newest-first order.
+
+        ``fresh_id``: when ``instance_id`` is already live, read the file
+        into a new object with a new instance id and return it; the live
+        object is never touched. Stock has no ids: fread_obj (save.c 1375)
+        makes a new object for every one a pfile holds, so two pfiles that
+        hold the same id each get their own (wave-5 ruling "an object id
+        held by two pfiles becomes two objects").
+
+        ``live_before`` and ``copies`` are for the contents
+        (load_inventory). ``live_before`` holds the ids that were live
+        before this pfile began to load: another character's objects, or
+        the world's. ``copies`` maps each of those ids this pfile has
+        already loaded a copy of to the copy's id. A content with an id in
+        live_before and not yet in copies loads with a fresh id too. A
+        content this pfile already loaded (a save cut short can list one
+        object twice) keeps the old rule: the first holder keeps it.
+        Without live_before, a fresh load takes every id live now as
+        another holder's."""
         if not vnum and not instance_id:
             raise ValueError("You must provide either a vnum or an instance_id!")
         if vnum and instance_id:
             raise ValueError(
                 "You must provide either a vnum or an instance_id, not BOTH!"
             )
-        if instance_id and instance_id in instance.items:
+        fresh = bool(fresh_id and instance_id and instance_id in instance.items)
+        if fresh and live_before is None:
+            live_before = set(instance.items)
+        if live_before is not None and copies is None:
+            copies = {}
+        if instance_id and instance_id in instance.items and not fresh:
             logger.warn("Instance %d of item already loaded!", instance_id)
             return
 
@@ -994,7 +1020,26 @@ class Items(
             return instance.from_json(data)
 
         with open(filename) as fp:
-            obj = json.load(fp, object_hook=object_hook)
+            if fresh:
+                raw = json.load(fp)
+            else:
+                obj = json.load(fp, object_hook=object_hook)
+        if fresh:
+            # Decoding builds the object with Items(**fields), which
+            # registers it under the id it holds: the saved id would put
+            # this copy in place of the live object. Give the file's
+            # object its new id before it is decoded (Pc.load does the
+            # same with a raw pfile).
+            fields = raw.get(_ITEM_KEY) if isinstance(raw, dict) else None
+            if not isinstance(fields, dict):
+                raise TypeError("Could not load instance %r!" % number)
+            ticket = instance.Instancer()
+            ticket.instancer()
+            fields["instance_id"] = ticket.instance_id
+            # The copy is not in the live object's holder; the caller
+            # gives it its own.
+            fields["_environment"] = None
+            obj = json.loads(json.dumps(raw), object_hook=object_hook)
         if not isinstance(obj, Items):
             raise TypeError("Could not load instance %r!" % number)
         if player_name:
@@ -1002,7 +1047,9 @@ class Items(
         if obj.inventory:
             if oldest_first:
                 obj.inventory.reverse()
-            obj.load_inventory(player_name, oldest_first)
+            obj.load_inventory(
+                player_name, oldest_first, live_before=live_before, copies=copies
+            )
         if obj.environment:
             if (
                 obj.environment.is_room
@@ -1109,12 +1156,36 @@ class Items(
                 )
                 self.extra_descr = own
 
-    def load_inventory(self, player_name: str = None, oldest_first: bool = False):
+    def load_inventory(
+        self,
+        player_name: str = None,
+        oldest_first: bool = False,
+        live_before=None,
+        copies=None,
+    ):
+        """Load what this container holds. ``live_before`` and ``copies``
+        are Items.load's: a content another holder had before this pfile
+        began to load loads as a copy with a fresh id (stock fread_obj,
+        save.c 1375 and 1530, makes a new object for each one a pfile
+        holds), and the container lists the copy in its place."""
+        if copies is None:
+            copies = {}
         for number in self.inventory[:]:
-            if player_name and number in instance.items:
+            fresh = bool(
+                player_name
+                and live_before is not None
+                and number in live_before
+                and number not in copies
+                and number in instance.items
+            )
+            if (
+                not fresh
+                and player_name
+                and (number in instance.items or number in copies)
+            ):
                 # A pfile save cut short before player.json (Pc.save) can
                 # list an object in two holders. It stays with the first
-                # one that loaded it.
+                # one that loaded it (a copy, when it is another's too).
                 logger.warning(
                     "Items.load_inventory: item %d in container %d is already loaded; dropping it here.",
                     number,
@@ -1122,12 +1193,16 @@ class Items(
                 )
                 self.inventory.remove(number)
                 continue
+            holder = holder_name(instance.items[number]) if fresh else None
             try:
                 if self.instance_id:
                     obj = Items.load(
                         instance_id=number,
                         player_name=player_name,
                         oldest_first=oldest_first,
+                        fresh_id=fresh,
+                        live_before=live_before,
+                        copies=copies,
                     )
                 else:
                     obj = Items.load(
@@ -1151,8 +1226,31 @@ class Items(
                 continue
             if not isinstance(obj, Items):
                 raise TypeError("Could not load instance %r!" % number)
+            if fresh:
+                copies[number] = obj.instance_id
+                self.inventory[self.inventory.index(number)] = obj.instance_id
+                logger.info(
+                    "Items.load_inventory: %s's item %d in container %d is also %s's; loaded as %d.",
+                    player_name,
+                    number,
+                    self.instance_id,
+                    holder,
+                    obj.instance_id,
+                )
             if player_name:
                 obj._environment = self.instance_id
+
+
+def holder_name(item):
+    """Who holds a live object, for a log line: the character that carries
+    it (or carries its container), else the room it lies in."""
+    living = item.in_living
+    if living is not None:
+        return living.name
+    room = item.in_room
+    if room is not None:
+        return "room %d" % room.vnum
+    return "no one"
 
 
 def get_item(ch, item, this_container):

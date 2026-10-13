@@ -260,11 +260,18 @@ class Pc(living.Living):
                         worn.add(item_id)
                 # A save cut short before player.json (Pc.save) can leave
                 # an object listed here and in a container's newer file.
-                # It stays with the first holder that loads it.
+                # It stays with the first holder that loads it. An id that
+                # was live before this pfile began to load is another
+                # holder's (another pfile's object, or the world's): it
+                # loads as a copy with a fresh id (_load_pfile_object).
+                # copies maps each such id to its copy's id.
                 live_before = set(instance.items)
+                copies = {}
                 if self.inventory:
                     for instance_id in self.inventory[:]:
-                        if instance_id in instance.items and instance_id not in live_before:
+                        if instance_id in copies or (
+                            instance_id in instance.items and instance_id not in live_before
+                        ):
                             logger.warning(
                                 "Pc.__init__: %s's item %d is also in a container; keeping it there.",
                                 self.name,
@@ -273,10 +280,8 @@ class Pc(living.Living):
                             self.inventory.remove(instance_id)
                             continue
                         try:
-                            obj = handler_item.Items.load(
-                                instance_id=instance_id,
-                                player_name=self.name,
-                                oldest_first=oldest_first,
+                            obj = self._load_pfile_object(
+                                instance_id, oldest_first, live_before, copies
                             )
                             if obj is not None:
                                 obj._environment = self.instance_id
@@ -302,12 +307,16 @@ class Pc(living.Living):
                 # carry it again, so the worn armor and affects the pfile
                 # still counts stay matched and extract frees it.
                 for item_id in dict.fromkeys(self.equipped.values()):
+                    if item_id in copies:
+                        # Another holder's object, which this pfile has
+                        # already loaded a copy of in a container: the
+                        # slot wears the copy.
+                        self._follow_copy(item_id, copies[item_id])
+                        item_id = copies[item_id]
                     if item_id and item_id not in self.inventory:
                         try:
-                            handler_item.Items.load(
-                                instance_id=item_id,
-                                player_name=self.name,
-                                oldest_first=oldest_first,
+                            obj = self._load_pfile_object(
+                                item_id, oldest_first, live_before, copies
                             )
                         except ValueError as exc:
                             logger.warning(
@@ -320,6 +329,8 @@ class Pc(living.Living):
                                 if slot_item_id == item_id:
                                     self.equipped[slot] = None
                             continue
+                        if obj is not None:
+                            item_id = obj.instance_id
                         self._carry_worn_item(instance.items[item_id])
                 # A dropped stale id (above) never shrank carry_number /
                 # carry_weight, and an orphaned equipped item grew them
@@ -539,6 +550,51 @@ class Pc(living.Living):
                 "Pc.__init__: %s's wave4 repair: pet armor/act repaired.",
                 self.name,
             )
+
+    def _load_pfile_object(self, item_id, oldest_first, live_before, copies):
+        """Items.load for an object at the top of this pfile (carried or
+        worn). Stock fread_obj (save.c 1375) makes a new object for each
+        one a pfile holds, so an id another holder had before this pfile
+        began to load (in live_before) loads as a copy with a fresh id
+        (wave-5 ruling "an object id held by two pfiles becomes two
+        objects"). The copy takes the id's place in the carried list and in
+        each worn slot, and copies records it. Returns the object, or None
+        when Items.load finds the id already live (this pfile loaded it).
+        Raises ValueError as Items.load does."""
+        fresh = (
+            item_id in live_before
+            and item_id not in copies
+            and item_id in instance.items
+        )
+        holder = handler_item.holder_name(instance.items[item_id]) if fresh else None
+        obj = handler_item.Items.load(
+            instance_id=item_id,
+            player_name=self.name,
+            oldest_first=oldest_first,
+            fresh_id=fresh,
+            live_before=live_before,
+            copies=copies,
+        )
+        if fresh:
+            copies[item_id] = obj.instance_id
+            self._follow_copy(item_id, obj.instance_id)
+            logger.info(
+                "Pc.__init__: %s's item %d is also %s's; loaded as %d.",
+                self.name,
+                item_id,
+                holder,
+                obj.instance_id,
+            )
+        return obj
+
+    def _follow_copy(self, old_id, new_id):
+        """Put a copy's id in place of the id it was copied from, in the
+        carried list and in each worn slot."""
+        if old_id in self.inventory:
+            self.inventory[self.inventory.index(old_id)] = new_id
+        for slot, slot_item_id in list(self.equipped.items()):
+            if slot_item_id == old_id:
+                self.equipped[slot] = new_id
 
     def _carry_worn_item(self, item):
         holder = item.environment  # eg. the room it was dropped in
