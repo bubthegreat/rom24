@@ -642,7 +642,7 @@ ALLOWS += [
 # Task 17 (notes, bans, music): the wave-2 systems and persistence sweeps.
 _NOTE_REMOVE = (
     'PORT-DESIGN. Owner-approved deliberate differences: "A recipient\'s `note remove` persists." '
-    "Stock note.c note_remove 397-414 changes the recipient list in memory only, and load_thread reads "
+    "Stock note.c note_remove 395-416 changes the recipient list in memory only, and load_thread reads "
     "the old list back at the next boot, so Perusa sees the note again."
 )
 _BAN_MATCHING = (

@@ -20,7 +20,7 @@ second step for the prompt, ``make_imp`` adds several):
   character's name), so one character can connect twice. ``source=``
   connects from another loopback address, for example "127.0.0.2":
   Linux routes all of 127.0.0.0/8 to the loopback. Stock's
-  gethostbyaddr (comm.c new_descriptor 914-916) finds no name for such
+  gethostbyaddr (comm.c new_descriptor 918-920) finds no name for such
   an address in /etc/hosts, so stock's host is the dotted address, the
   same as the port's (Global Constraints: "Hosts are IP addresses"). A
   ban then matches the same host on both servers. ``imp=True`` makes
