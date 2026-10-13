@@ -126,6 +126,7 @@ def steps(s):
     s.cmd(IMP, "affects")
     s.cmd(IMP, "score")
     s.cmd(TALKER, "affects")
+    s.rngcheck()
 
     # tells to and from the body
     _section(s, 3)
