@@ -145,7 +145,9 @@ def _global_song_update():
         victim = handler_ch.CH(d)
         if victim.comm.is_set(merc.COMM_NOMUSIC) or victim.comm.is_set(merc.COMM_QUIET):
             continue
-        d.character.send(buf + "\n")
+        # Stock music.c 94: act_new("$t", d->character, buf, NULL, TO_CHAR,
+        # POS_SLEEPING), which skips a character below sleeping.
+        handler_game.act("$t", d.character, buf, None, merc.TO_CHAR, merc.POS_SLEEPING)
 
 
 def _jukebox_song_update():
