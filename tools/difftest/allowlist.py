@@ -575,12 +575,12 @@ ALLOWS += [
         kind="changed",
         step="login Otherone",
     ),
-    # prefix (steps 175 and 177).
+    # prefix (steps 177 and 179).
     Allow("imm_info", _exact("Prefix set to say."), [], _PREFIX, kind="port only", step="Harnessimp: prefix say"),
     Allow(
         "imm_info", _exact("Prefix changed to emote."), [], _PREFIX, kind="port only", step="Harnessimp: prefix emote"
     ),
-    # smote with a name cut short at the end (step 185): Otherone hears it
+    # smote with a name cut short at the end (step 187): Otherone hears it
     # first, then Viewer.
     Allow(
         "imm_info",
