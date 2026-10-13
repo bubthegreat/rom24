@@ -1,0 +1,324 @@
+"""The run record, its analysis and the markdown report.
+
+A run is a list of steps. Each step keeps, for every player that got
+output during it, the normalized text from each server, the passes each
+server took, and (for ``rngcheck``) both RNG counts.
+
+``analyze`` diffs every step and matches each hunk against the
+allowlist. The first RNG divergence after a seed (or after the counts
+agreed again) is a DRIFT START: the same seed and the same count mean
+the same generator state, so equal counts are back in step.
+
+Exit codes: 0 when every hunk is allowed, 1 when any is not, 2 when the
+harness failed (a server crashed, hung or never prompted).
+"""
+
+import html
+import re
+from dataclasses import dataclass, field
+
+from tools.difftest import allowlist, normalize
+
+SIDES = ("stock", "port")
+RNG_RE = re.compile(r"RNG calls: \d+")
+TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
+
+
+@dataclass
+class StepRecord:
+    index: int
+    label: str
+    kind: str  # login, cmd, seed, rng, step
+    who: str = None
+    outputs: dict = field(default_factory=dict)  # player -> {"stock": text, "port": text}
+    passes: dict = field(default_factory=dict)  # side -> passes until its end, None if never
+    total_passes: int = 0
+    rng: dict = None  # side -> RNG count, for rngcheck
+    seed: int = None
+
+
+@dataclass
+class Failure:
+    step_index: int
+    step_label: str
+    server: str  # "stock", "port" or "runner"
+    message: str
+    log_tail: str = ""
+
+    def line(self):
+        return "step %d (%s): %s: %s" % (self.step_index, self.step_label, self.server, self.message)
+
+
+@dataclass
+class RunRecord:
+    scenario: str
+    seed: int
+    epoch: int
+    steps: list = field(default_factory=list)
+    failure: Failure = None
+    info: dict = field(default_factory=dict)
+
+
+@dataclass
+class HunkResult:
+    id: str
+    step: StepRecord
+    player: str
+    hunk: normalize.Hunk
+    allow: allowlist.Allow = None
+
+
+@dataclass
+class StepAnalysis:
+    step: StepRecord
+    comparisons: dict
+    hunks: list
+    drift_start: bool = False
+
+
+@dataclass
+class Analysis:
+    steps: list
+    failure: Failure = None
+
+    @property
+    def hunks(self):
+        return [h for s in self.steps for h in s.hunks]
+
+    @property
+    def unallowed(self):
+        return [h for h in self.hunks if h.allow is None]
+
+    @property
+    def allowed(self):
+        return [h for h in self.hunks if h.allow is not None]
+
+    @property
+    def drift_starts(self):
+        return [s.step.index for s in self.steps if s.drift_start]
+
+    @property
+    def exit_code(self):
+        if self.failure is not None:
+            return 2
+        return 1 if self.unallowed else 0
+
+
+def analyze(run, allows=None):
+    steps = []
+    in_drift = False
+    for step in run.steps:
+        if step.kind == "seed":
+            in_drift = False
+        results, comparisons = [], {}
+
+        def add(player, hunk):
+            hunk_id = "%d.%d" % (step.index, len(results) + 1)
+            results.append(HunkResult(hunk_id, step, player, hunk, allowlist.find(run.scenario, hunk, allows)))
+
+        drift_start = False
+        if step.rng is not None and step.rng.get("stock") != step.rng.get("port"):
+            add(
+                step.who,
+                normalize.Hunk(
+                    "rng", ["RNG calls: %s" % step.rng.get("port")], ["RNG calls: %s" % step.rng.get("stock")]
+                ),
+            )
+            drift_start = not in_drift
+            in_drift = True
+        elif step.rng is not None:
+            in_drift = False
+
+        for player, out in step.outputs.items():
+            port, stock = out.get("port", ""), out.get("stock", "")
+            if step.kind == "rng" and player == step.who:
+                # The counts are compared above; the text would only repeat them.
+                port, stock = RNG_RE.sub("RNG calls: N", port), RNG_RE.sub("RNG calls: N", stock)
+            comparison = normalize.compare(port, stock)
+            comparisons[player] = comparison
+            for hunk in comparison.hunks:
+                add(player, hunk)
+        steps.append(StepAnalysis(step, comparisons, results, drift_start))
+    return Analysis(steps, run.failure)
+
+
+# --- rendering ---------------------------------------------------------------
+
+
+def _visible(line):
+    """Show control characters and trailing spaces, which markdown and
+    editors would hide or eat."""
+    line = "".join(chr(0x2400 + ord(c)) if ord(c) < 32 and c != "\t" else c for c in line)
+    body = line.rstrip(" ")
+    return body + "␠" * (len(line) - len(body))
+
+
+def _fence(lines, lang="text"):
+    longest = max((len(m) for line in lines for m in re.findall(r"`+", line)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return "\n".join([fence + lang] + lines + [fence])
+
+
+def _pre(lines):
+    return "<pre>" + "\n".join(html.escape(_visible(line), quote=False) for line in lines) + "</pre>"
+
+
+def _cell(lines, width=60):
+    text = " / ".join(_visible(line) for line in lines) or "(none)"
+    if len(text) > width:
+        text = text[: width - 1] + "…"
+    return text.replace("\\", "\\\\").replace("|", "\\|").replace("`", "'")
+
+
+def _code(text):
+    return "`%s`" % text if "`" not in text else "``%s``" % text
+
+
+def _passes(step):
+    def one(side):
+        value = step.passes.get(side)
+        return "never" if value is None and side in step.passes else ("-" if value is None else str(value))
+
+    return one("stock"), one("port")
+
+
+def _rng(step):
+    if step.rng is None:
+        return ""
+    return "%s / %s" % (step.rng.get("stock"), step.rng.get("port"))
+
+
+def _result(analysis_step):
+    parts = []
+    if analysis_step.drift_start:
+        parts.append("**DRIFT START**")
+    bad = [h for h in analysis_step.hunks if h.allow is None]
+    ok = [h for h in analysis_step.hunks if h.allow is not None]
+    if bad:
+        parts.append("%d hunk%s" % (len(bad), "" if len(bad) == 1 else "s"))
+    if ok:
+        parts.append("%d allowed" % len(ok))
+    return ", ".join(parts) or "same"
+
+
+def _header(run, analysis):
+    out = ["# Differential run: %s" % _code(run.scenario), ""]
+    rows = [("Scenario", _code(run.scenario)), ("Seed", str(run.seed)), ("Epoch", str(run.epoch))]
+    rows += [(key, str(value)) for key, value in run.info.items()]
+    drift = analysis.drift_starts
+    result = "exit %d: %d hunk%s not allowed, %d allowed" % (
+        analysis.exit_code,
+        len(analysis.unallowed),
+        "" if len(analysis.unallowed) == 1 else "s",
+        len(analysis.allowed),
+    )
+    if drift:
+        result += "; DRIFT START at step %s" % ", ".join(map(str, drift))
+    if analysis.failure is not None:
+        result += "; HARNESS FAILURE"
+    rows.append(("Result", result))
+    rows.append(("Steps", "%d, %d passes" % (len(run.steps), sum(s.total_passes for s in run.steps))))
+    out += ["| | |", "|---|---|"] + ["| %s | %s |" % (k, v.replace("|", "\\|")) for k, v in rows] + [""]
+    if analysis.failure is not None:
+        failure = analysis.failure
+        out += ["> **HARNESS FAILURE** at %s" % failure.line(), ""]
+        if failure.log_tail:
+            out += ["Last lines of the %s server's log:" % failure.server, ""]
+            out += [_fence([_visible(line) for line in failure.log_tail.splitlines()]), ""]
+    return out
+
+
+def _summary(analysis):
+    out = [
+        "## Summary",
+        "",
+        "| Step | Command | Passes stock / port | RNG stock / port | Result |",
+        "|---|---|---|---|---|",
+    ]
+    for item in analysis.steps:
+        step = item.step
+        stock, port = _passes(step)
+        out.append(
+            "| %d | %s | %s / %s | %s | %s |"
+            % (step.index, _cell([step.label], 80), stock, port, _rng(step), _result(item))
+        )
+    return out + [""]
+
+
+def _step_section(item):
+    step = item.step
+    stock, port = _passes(step)
+    out = ["### Step %d: %s" % (step.index, _code(step.label)), ""]
+    out.append("Passes: stock %s, port %s (ran %d)." % (stock, port, step.total_passes))
+    if step.seed is not None:
+        out.append("Seeded both servers with %d." % step.seed)
+    if step.rng is not None:
+        line = "RNG calls stock %s, port %s." % (step.rng.get("stock"), step.rng.get("port"))
+        if item.drift_start:
+            line += " **DRIFT START**"
+        out.append(line)
+    out.append("")
+    if not any(o.get("port") or o.get("stock") for o in step.outputs.values()):
+        return out + ["No output.", ""]
+    for player, comparison in item.comparisons.items():
+        out += ["#### %s" % player, ""]
+        hunks = [h for h in item.hunks if h.player == player and h.hunk.kind != "rng"]
+        if not hunks:
+            lines = comparison.port_lines
+            out += [
+                "Same on both (%d lines)." % len(lines),
+                "",
+                "<details><summary>output</summary>",
+                "",
+                _fence([_visible(line) for line in lines]),
+                "",
+                "</details>",
+                "",
+            ]
+            continue
+        out += [
+            "<table><tr><th>stock</th><th>port</th></tr>",
+            "<tr><td>%s</td><td>%s</td></tr></table>" % (_pre(comparison.stock_lines), _pre(comparison.port_lines)),
+            "",
+        ]
+        diff = []
+        for h in hunks:
+            status = "NOT ALLOWED" if h.allow is None else "allowed: %s" % h.allow.reason
+            diff.append("@@ hunk %s (%s) %s @@" % (h.id, h.hunk.kind, status))
+            diff += ["-" + _visible(line) for line in h.hunk.stock]
+            diff += ["+" + _visible(line) for line in h.hunk.port]
+        out += [_fence(diff, "diff"), ""]
+    rng = [h for h in item.hunks if h.hunk.kind == "rng"]
+    for h in rng:
+        status = "NOT ALLOWED" if h.allow is None else "allowed: %s" % h.allow.reason
+        out += ["RNG hunk %s: %s" % (h.id, status), ""]
+    return out
+
+
+def _triage(analysis):
+    out = [
+        "## Triage",
+        "",
+        "One row per hunk that is not allowed. Class: %s (Diff Protocol)." % TRIAGE_CLASSES,
+        "",
+        "| Hunk | Step | Kind | Stock | Port | Class | Owner | Note |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    rows = analysis.unallowed
+    for h in rows:
+        out.append(
+            "| %s | %s | %s | %s | %s | untriaged | | |"
+            % (h.id, _cell([h.step.label], 40), h.hunk.kind, _cell(h.hunk.stock), _cell(h.hunk.port))
+        )
+    if not rows:
+        out.append("| - | - | - | - | - | none | | |")
+    return out + [""]
+
+
+def render(run, analysis):
+    out = _header(run, analysis) + _summary(analysis) + ["## Steps", ""]
+    for item in analysis.steps:
+        out += _step_section(item)
+    out += _triage(analysis)
+    text = "\n".join(out).rstrip("\n") + "\n"
+    return "\n".join(line.rstrip(" ") for line in text.split("\n"))

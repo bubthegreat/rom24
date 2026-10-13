@@ -1,0 +1,21 @@
+"""The smoke scenario: log in an imp and a mortal, and run the basic
+information commands on both servers.
+
+The imp is made the stock way (create, quit, Levl 60, log in again). The
+seed comes right after the imp's login, so the mortal's creation and
+everything after it draw from the same generator state on both servers.
+"""
+
+SEED = 1001
+
+
+def steps(s):
+    s.make_imp("Harnessimp")
+    s.seed(SEED)
+    s.rngcheck()
+    s.login("Harnessmort")
+    for who in ("Harnessmort", "Harnessimp"):
+        s.cmd(who, "look")
+        s.cmd(who, "score")
+        s.cmd(who, "inventory")
+        s.rngcheck()
