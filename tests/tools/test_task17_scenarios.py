@@ -75,7 +75,7 @@ def _ended_session():
     """A session whose only player's connections closed at s.final's
     first pass, so both servers have ended."""
     fakes = {"stock": _FakeServer("stock"), "port": _FakeServer("port")}
-    run = report.RunRecord(scenario="unit", seed=1, epoch=1000)
+    run = report.RunRecord(scenario="unit", seed=7, epoch=1000)  # the fake servers' seed
     s = scenario.Session(fakes, run, timeout=1)
     s.players["Imp"] = {side: _FakeClient(fakes[side], {}, 1) for side in fakes}
     s.final("Imp", "reboot")
@@ -124,6 +124,11 @@ def test_restart_keeps_the_runs_seed_or_takes_a_new_one_on_both_servers():
     s.restart(seed=4)
     assert s.servers["stock"].started_seeds == s.servers["port"].started_seeds == [7, 4]
     assert "seed 4" in run.steps[-1].note
+    # A later restart with no seed goes back to the run's seed (finding 5).
+    s.players["Imp"] = {side: _FakeClient(s.servers[side], {}, 1) for side in ("stock", "port")}
+    s.final("Imp", "reboot")
+    s.restart()
+    assert s.servers["stock"].started_seeds == s.servers["port"].started_seeds == [7, 4, 7]
 
 
 def test_the_default_epoch_is_the_same_on_both_servers_when_their_passes_differ():

@@ -74,11 +74,12 @@ second step for the prompt, ``make_imp`` adds several):
   working directory: stock's area dir (the note files and ban.txt;
   merc.h NOTE_FILE ... BAN_FILE are bare names) and player dir, and the
   port's player and system dirs. Both boot with ``seed`` (default: the
-  run's seed), and ``epoch`` (the same on both) is the new virtual
-  clock; the default is the old epoch plus the seconds the passes so far
-  took (4 passes a second), so the clock never runs back. The seed and
-  the epoch set the boot's time and weather (stock db.c boot_db
-  259-290: the first draws after the seed). An exit status other than 0 from the ended run is a harness
+  run's seed, even after a restart that took another), and ``epoch``
+  (the same on both) is the new virtual clock; the default is the old
+  epoch plus the seconds the passes so far took (4 passes a second), so
+  the clock never runs back. The seed and the epoch set the boot's time
+  and weather (stock db.c boot_db 259-288: the first draws after the
+  seed). An exit status other than 0 from the ended run is a harness
   failure. No player is connected afterwards: log in again, the imp with
   ``s.login(name, imp=True)``. The step runs no pass.
 - ``s.files(*names)`` compares files the servers wrote in their working
@@ -681,8 +682,8 @@ class Session:
         for side in SIDES:
             server = self.servers[side]
             server.epoch = epoch
-            if seed is not None:
-                server.seed = int(seed)
+            # The default is the run's seed, not the last restart's.
+            server.seed = int(self.run.seed if seed is None else seed)
             server.passes = 0  # the new boot's clock counts from its own first pass
             server.start()
         step.passes = {side: 0 for side in SIDES}
