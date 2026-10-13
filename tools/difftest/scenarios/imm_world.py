@@ -115,7 +115,7 @@ def steps(s):
     ):
         s.cmd(IMP, line)
     s.cmd(VIEWER, "look")
-    # obj_check (act_wiz.c 2280-2290) at trust 55 (IMMORTAL): level 20 and
+    # obj_check (act_wiz.c 2281-2292) at trust 55 (IMMORTAL): level 20 and
     # cost 1000 at most, so the clone of a bag that holds Hassan's
     # scimitar (level 42) and a long sword (level 7) holds only the sword.
     s.cmd(IMP, "load obj %d" % BAG)

@@ -7,7 +7,7 @@ Players, in mud school's entrance (3700):
   monster (3702, sentinel, no spec_fun);
 - Lowgod, advanced to level 58: it switches too, so the imp's wiznet
   (switches) sees "$N switches into ..." (min level is the switcher's
-  trust: act_wiz.c do_switch 2223-2224);
+  trust: act_wiz.c do_switch 2231-2232);
 - Talker and Hearer, level-1 mortals; Farer one room down (3001,
   another area).
 
@@ -24,9 +24,9 @@ act_comm.c):
   (act_comm.c do_gossip 365, d->original ? d->original : d->character);
 - tells: from the body to a player, a player's reply to the body, and
   a tell to the body from a player in its room and from one who is not
-  (an NPC hears tells only in its own room: do_tell 830-835); a tell to
+  (an NPC hears tells only in its own room: do_tell 846-850); a tell to
   the imp's own name while it is switched waits in its buffer (the body
-  left has no link: do_tell 837-845), and `replay` after `return` shows
+  left has no link: do_tell 853-861), and `replay` after `return` shows
   it;
 - immtalk, yell and shout from the body;
 - casts from the body (magic.c do_cast: an NPC with a link may cast, at

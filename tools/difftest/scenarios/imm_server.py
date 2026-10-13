@@ -28,7 +28,7 @@ The sections:
   2037-2062 echoes "Shutdown by <name>." to every player, saves and
   closes every connection, and the server exits; the imp snoops Mortal
   then, so close_socket's "Your victim has left the game." runs too
-  (comm.c 966-970).
+  (comm.c 969-973).
 
 Each section starts with its own seed and ends with an rngcheck.
 """

@@ -246,7 +246,7 @@ def steps(s):
     s.cmd(IMP, "smote Harnessimp waves at Viewer.")
     s.cmd(IMP, "smote Harnessimp takes Viewer's hat and Otherone's coat.")
     # A name cut short at the end of the text: stock's match count
-    # carries into the next listener (do_smote 347, "int matches = 0"
+    # carries into the next listener (do_smote 348, "int matches = 0"
     # once, before the loop); the port resets it for each one (Global
     # Constraints: "`smote` resets its match count for each listener").
     s.cmd(IMP, "smote Harnessimp sees Viewer and Otherone near Oth")

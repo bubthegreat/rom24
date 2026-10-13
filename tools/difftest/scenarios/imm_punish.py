@@ -18,7 +18,7 @@ the NPC, the imp itself, a higher trust, and a name nobody has):
 - advance (2623-2712: up and down; advance_level draws hit, mana and
   move gains) and trust (2714-2754);
 - restore (2756-2841): the room, all, a player, the NPC;
-- freeze (2843-2896; a frozen player's line: interp.c 386-390), log
+- freeze (2843-2896; a frozen player's line: interp.c 391-395), log
   (2898-2955), noemote, noshout, notell (2957-3103) and nochannels
   (295-341);
 - pardon (600-653), after `flag char <victim> plr killer thief`
@@ -173,7 +173,7 @@ def steps(s):
     s.cmd(IMP, "protect victim")
     s.cmd(IMP, "snoop victim")
     s.cmd(IMP, "snoop harnessimp")
-    # "No snoop loops." (do_snoop 2154-2164) needs the victim to snoop
+    # "No snoop loops." (do_snoop 2156-2166) needs the victim to snoop
     # the snooper already, and the trust check before it then fails;
     # a trust lowered after the first snoop gets past it.
     s.cmd(IMP, "advance bystander 55")
