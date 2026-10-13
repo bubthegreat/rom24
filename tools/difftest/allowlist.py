@@ -222,4 +222,27 @@ ALLOWS = [
         "*",
         'PORT-DESIGN. The ruling on line ends: "(for example act_wiz.c 1448-1499) is not copied".',
     ),
+    # Task 11 (creation): a level-1 mortal's `commands` (act_info.c
+    # do_commands, "%-12s", six to a line). The port lists its three kept
+    # mortal commands after stock's last one, "where".
+    Allow(
+        "creation",
+        [r"steal {7}train {7}visible {5}wake {8}where {7}authenticator", r"scan {8}term {8}"],
+        [r"steal {7}train {7}visible {5}wake {8}where {7}"],
+        "PORT-DESIGN. Port extras kept: \"The mortal commands `scan` (stock ships do_scan but left it out of "
+        "cmd_table), `term` and `authenticator`\".",
+        kind="changed",
+    ),
+    # Task 11 (idle_reset): the WIZ_SITES lines at login. Stock d->host is
+    # the client's reverse-DNS name (comm.c new_descriptor,
+    # gethostbyaddr), "localhost" here; the port keeps the address only,
+    # as its bans do (comm.init_descriptor: d.host = d.address).
+    Allow(
+        "idle_reset",
+        [r"[A-Z][a-z]+@127\.0\.0\.1 (new player|has connected)\."],
+        [r"[A-Z][a-z]+@localhost (new player|has connected)\."],
+        'PORT-DESIGN. Owner-approved deliberate differences: "Bans are by IP only." The port names a site by '
+        "its address, never by a looked-up host name.",
+        kind="changed",
+    ),
 ]

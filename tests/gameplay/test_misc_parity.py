@@ -35,6 +35,7 @@ def test_nanny_timecode_login_does_not_crash(monkeypatch):
             )
             self.sent = []
             self.connected = None
+            self.host = "127.0.0.1"  # comm.init_descriptor sets it; the sites line reads it
 
         def get_command(self):
             return "123456"
