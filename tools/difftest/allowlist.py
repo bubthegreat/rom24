@@ -1,14 +1,19 @@
 """Diffs that are allowed, each for a stated reason.
 
-An ``Allow`` covers one diff hunk when all three match:
+``Allow(scenario_glob, port_lines, stock_lines, reason, kind="*")``
+covers one diff hunk when all of these match:
 
 - ``scenario_glob`` matches the scenario name (fnmatch);
-- ``port_regex`` matches ALL of the port's lines of the hunk, joined with
-  "\\n" (``re.fullmatch`` with DOTALL). An empty side is the empty
-  string, so ``""`` matches only an empty side;
-- ``stock_regex`` matches all of stock's lines of the hunk the same way.
+- ``kind`` matches the hunk kind ("changed", "port only", "stock only",
+  "rng", "timing"; fnmatch, so "*" is any kind);
+- ``port_lines`` is a list of line regexes, one per line of the port's
+  side of the hunk. The counts must be equal, and each regex must
+  ``re.fullmatch`` its own line (no DOTALL). So no regex can reach into a
+  neighbouring line, and ``[]`` (no lines) differs from ``[""]`` (one
+  blank line);
+- ``stock_lines`` matches stock's side the same way.
 
-The whole-side match matters: difflib merges neighbouring changed lines
+The per-line match matters: difflib merges neighbouring changed lines
 into one hunk, and an Allow written for one line must not cover a real
 diff merged next to it.
 
@@ -62,21 +67,32 @@ def quotes(reason):
     return [a or b for a, b in QUOTE_RE.findall(reason)]
 
 
+def _lines_match(regexes, lines):
+    """One regex per line, in order; each must match its whole line."""
+    return len(regexes) == len(lines) and all(re.fullmatch(rx, line) is not None for rx, line in zip(regexes, lines))
+
+
 @dataclass(frozen=True)
 class Allow:
     scenario_glob: str
-    port_regex: str
-    stock_regex: str
+    port_lines: tuple
+    stock_lines: tuple
     reason: str
+    kind: str = "*"
 
     def __post_init__(self):
+        for name in ("port_lines", "stock_lines"):
+            side = getattr(self, name)
+            if not isinstance(side, (list, tuple)) or not all(isinstance(rx, str) for rx in side):
+                raise ValueError("%s must be a list of line regexes, one per line: %r" % (name, side))
+            object.__setattr__(self, name, tuple(side))
         rulings = ruling_text()
-        if not any(len(q) >= MIN_QUOTE and _squash(q) in rulings for q in quotes(self.reason)):
+        if not any(len(_squash(q)) >= MIN_QUOTE and _squash(q) in rulings for q in quotes(self.reason)):
             raise ValueError(
                 "an Allow reason must quote, word for word, %d or more characters of a Global Constraints "
                 "ruling or a wave-5 backlog item: %r" % (MIN_QUOTE, self.reason)
             )
-        for pattern in (self.port_regex, self.stock_regex):
+        for pattern in self.port_lines + self.stock_lines:
             try:
                 re.compile(pattern)
             except re.error as exc:
@@ -85,8 +101,9 @@ class Allow:
     def covers(self, scenario, hunk):
         return (
             fnmatch.fnmatchcase(scenario, self.scenario_glob)
-            and re.fullmatch(self.port_regex, "\n".join(hunk.port), re.DOTALL) is not None
-            and re.fullmatch(self.stock_regex, "\n".join(hunk.stock), re.DOTALL) is not None
+            and fnmatch.fnmatchcase(hunk.kind, self.kind)
+            and _lines_match(self.port_lines, hunk.port)
+            and _lines_match(self.stock_lines, hunk.stock)
         )
 
 

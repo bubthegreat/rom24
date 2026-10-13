@@ -4,6 +4,11 @@ information commands on both servers.
 The imp is made the stock way (create, quit, Levl 60, log in again). The
 seed comes right after the imp's login, so the mortal's creation and
 everything after it draw from the same generator state on both servers.
+
+At the end the mortal saves. `save` sets a wait state (act_comm.c 1456,
+4 * PULSE_VIOLENCE), so the scenario waits it out with `s.wait_out`,
+which compares the wait length on both servers (Global Constraints:
+"Sweep scenarios wait out lag").
 """
 
 SEED = 1001
@@ -19,3 +24,6 @@ def steps(s):
         s.cmd(who, "score")
         s.cmd(who, "inventory")
         s.rngcheck()
+    s.cmd("Harnessmort", "save")
+    s.wait_out("Harnessmort")
+    s.rngcheck()

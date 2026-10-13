@@ -19,7 +19,17 @@ second step for the prompt, ``make_imp`` adds several):
   "[Hit Return to continue]", or closed the connection). The cap is 200
   passes. Each server's pass count goes in the report; the text is what
   is compared.
-- ``s.step(n)`` runs n passes and records any output.
+- ``s.wait_out(who)`` sends an empty line and waits for its prompt, as a
+  "wait" step. Stock turns the empty line into " " (comm.c 1344-1345) and
+  runs it only once the wait state is over (comm.c 724-726), so the
+  step's pass count is the wait length on each server, and a different
+  wait gives a timing hunk. Call it after any command that sets a wait
+  state, before that player's next command (Global Constraints: "Sweep
+  scenarios wait out lag").
+- ``s.step(n)`` runs n passes and records any output, with the first and
+  last pass at which each server's output came for each player. Output
+  that came at different passes gives a timing hunk. The final drain
+  records the same.
 - ``s.seed(n)`` sends ``rngseed n`` as the imp on both servers. If the
   two servers run it at different passes, the generators are not seeded
   in step, and that is a harness failure.
@@ -41,7 +51,11 @@ player) brings a sentinel prompt before the command has run (a wait
 state), the step ends there and the reply lands in a later step. A step
 whose prompt came after pass 1 is flagged "lagged" in the report; a step
 ended at pass 1 by other output is not (the runner cannot see a server's
-pending input). Use ``s.step(n)`` to wait out a lag first.
+pending input). Use ``s.wait_out(who)`` to wait out a lag first.
+
+Each step also keeps each server's telnet sequences for each player,
+with their place: the text on the line before the sequence, and "(end)"
+when nothing followed it in the step. The report notes any difference.
 """
 
 import importlib
@@ -161,6 +175,23 @@ def answer_for(text, rules):
     return None
 
 
+def _sequences(client):
+    return getattr(client, "sequences", [])
+
+
+def _size(client):
+    """Text and telnet sequences received so far: it grows with any output."""
+    return len(client.text) + len(_sequences(client))
+
+
+def _place(text, at, name):
+    """A telnet sequence with its place: the text before it on its line,
+    and "(end)" when nothing came after it in the step."""
+    line_start = max(text.rfind("\n", 0, at), text.rfind("\r", 0, at)) + 1
+    place = "%s after %r" % (name, normalize.strip_ansi(text[line_start:at]))
+    return place + " (end)" if at == len(text) else place
+
+
 # --- the session ---------------------------------------------------------------
 
 
@@ -174,7 +205,8 @@ class Session:
         self.imp = None
         self.current = None
         self._greeting_for = None
-        self._marks = {}
+        self._marks = {}  # (name, side) -> text length at the step's start
+        self._iac_marks = {}  # (name, side) -> number of telnet sequences at the step's start
         self._reported_closed = set()
 
     # plumbing
@@ -184,9 +216,12 @@ class Session:
         self.run.steps.append(step)
         self.current = step
         self._greeting_for = None
-        self._marks = {
-            (name, side): len(client.text) for name, pair in self.players.items() for side, client in pair.items()
-        }
+        self._marks = {}
+        self._iac_marks = {}
+        for name, pair in self.players.items():
+            for side, client in pair.items():
+                self._marks[(name, side)] = len(client.text)
+                self._iac_marks[(name, side)] = len(_sequences(client))
         return step
 
     def _clients(self):
@@ -199,8 +234,17 @@ class Session:
         for server in servers:
             server.wait_acks(1)
         step.total_passes += 1
-        for client in self._clients():
-            client.pump(0)
+        for name, pair in self.players.items():
+            for side, client in pair.items():
+                before = _size(client)
+                client.pump(0)
+                if _size(client) != before:
+                    self._arrived(step, name, side)
+
+    def _arrived(self, step, name, side):
+        """Output for ``name`` came from ``side`` in the step's latest pass."""
+        span = step.arrivals.setdefault(name, {}).setdefault(side, [step.total_passes, step.total_passes])
+        span[1] = step.total_passes
 
     def _until(self, step, done, what, record=True):
         """Run passes until ``done(side)`` holds for both servers. Returns
@@ -222,14 +266,19 @@ class Session:
 
     def _finish(self, step, grace=READ_GRACE):
         greeting_for = self._greeting_for
-        for client in self._clients():
-            client.pump(grace)
+        for name, pair in self.players.items():
+            for side, client in pair.items():
+                before = _size(client)
+                client.pump(grace)
+                if _size(client) != before and step.total_passes:
+                    self._arrived(step, name, side)  # late bytes of the last pass
         for name, pair in list(self.players.items()):
             out = {}
             iac = {}
             for side, client in pair.items():
                 start = self._marks.get((name, side), 0)
-                iac[side] = [seq for at, seq in getattr(client, "sequences", []) if at >= start]
+                new_seqs = _sequences(client)[self._iac_marks.get((name, side), 0) :]
+                iac[side] = [_place(client.text, at, name_) for at, name_ in new_seqs]
                 text = normalize.normalize(client.text[start:], greeting=(name == greeting_for))
                 if client.closed and (name, side, id(client)) not in self._reported_closed:
                     self._reported_closed.add((name, side, id(client)))
@@ -281,6 +330,7 @@ class Session:
                 raise HarnessError(side, "could not connect a player: %s" % exc) from None
         for side in SIDES:
             self._marks[(name, side)] = 0
+            self._iac_marks[(name, side)] = 0
         rules = login_rules(name, password, answers)
         nanny_mark = {side: 0 for side in SIDES}
         in_game = {side: None for side in SIDES}
@@ -334,9 +384,14 @@ class Session:
     def cmd(self, who, line):
         return self._command(who, line, "cmd")
 
-    def _command(self, who, line, kind):
+    def wait_out(self, who):
+        """Send an empty line and wait for its prompt: the step's passes
+        are the wait length (stock comm.c 1344-1345 and 724-726)."""
+        return self._command(who, "", "wait", label="%s: wait_out" % who)
+
+    def _command(self, who, line, kind, label=None):
         pair = self._pair(who)
-        step = self._begin("%s: %s" % (who, line), kind, who)
+        step = self._begin(label or "%s: %s" % (who, line), kind, who)
         for client in pair.values():
             client.send_line(line)
 
@@ -400,7 +455,7 @@ class Session:
         return step
 
     def _received(self):
-        return sum(len(client.text) + len(getattr(client, "sequences", [])) for client in self._clients())
+        return sum(_size(client) for client in self._clients())
 
     def rngcheck(self):
         imp = self._imp()

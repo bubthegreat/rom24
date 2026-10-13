@@ -119,6 +119,13 @@ def test_only_the_trailing_spaces_both_servers_send_are_stripped():
     ]
 
 
+def test_shared_trailing_spaces_are_stripped_on_changed_lines_too():
+    """A changed line pair keeps only its unshared trailing spaces, so the
+    hunk shows the text difference, not a space both servers sent."""
+    hunks = normalize.compare("Hello  \n<<1>>", "Hallo \n<<1>>").hunks
+    assert [(h.port, h.stock) for h in hunks] == [(["Hello "], ["Hallo"])]
+
+
 def test_compare_finds_each_hunk_with_its_kind():
     port = "a\nb\nextra\nc\nd"
     stock = "a\nB\nc\nd\nstock tail"
@@ -139,31 +146,38 @@ def _hunk(port, stock, kind="changed"):
 
 def test_an_allow_must_quote_its_ruling():
     with pytest.raises(ValueError, match="quote"):
-        allowlist.Allow("*", "x", "y", "the port does this on purpose")
+        allowlist.Allow("*", ["x"], ["y"], "the port does this on purpose")
     with pytest.raises(ValueError, match="regex"):
-        allowlist.Allow("*", "(", "y", RULING)
-    allowlist.Allow("*", "x", "y", RULING)
+        allowlist.Allow("*", ["("], ["y"], RULING)
+    with pytest.raises(ValueError, match="list of line regexes"):
+        allowlist.Allow("*", "x", ["y"], RULING)
+    allowlist.Allow("*", ["x"], ["y"], RULING)
 
 
-def test_an_allow_matches_by_scenario_glob_and_both_regexes_in_full():
-    allow = allowlist.Allow("smoke*", r"Port says \w+", r"Stock says \w+", RULING)
+def test_an_allow_matches_by_scenario_glob_kind_and_each_line_in_full():
+    allow = allowlist.Allow("smoke*", [r"Port says \w+"], [r"Stock says \w+"], RULING)
     hunk = _hunk("Port says hi", "Stock says hi")
     assert allowlist.find("smoke", hunk, [allow]) is allow
     assert allowlist.find("smoke-two", hunk, [allow]) is allow
     assert allowlist.find("login", hunk, [allow]) is None
     assert allowlist.find("smoke", _hunk("Port says hi", "Other"), [allow]) is None
-    # The regex must account for the whole side, not a piece of it.
+    # The regex must account for the whole line, not a piece of it.
     assert allowlist.find("smoke", _hunk("Port says hi there", "Stock says hi"), [allow]) is None
-    # A side's lines are joined with "\n" and the match spans them (DOTALL).
-    two = allowlist.Allow("*", r"Port.*there", r"Stock says hi", RULING)
+    # One regex per line: two lines need two regexes, in order.
+    two = allowlist.Allow("*", [r"Port says", r"hi there"], [r"Stock says hi"], RULING)
     assert allowlist.find("smoke", _hunk("Port says\nhi there", "Stock says hi"), [two]) is two
+    assert allowlist.find("smoke", _hunk("Port says hi there", "Stock says hi"), [two]) is None
+    # The hunk kind: any by default, or the one named.
+    changed = allowlist.Allow("*", [r"x"], [r"y"], RULING, kind="changed")
+    assert allowlist.find("smoke", _hunk("x", "y", "changed"), [changed]) is changed
+    assert allowlist.find("smoke", _hunk("x", "y", "timing"), [changed]) is None
 
 
 def test_a_one_line_allow_does_not_cover_a_hunk_with_an_extra_line():
     """difflib merges neighbouring changed lines into one hunk. An Allow
     written for the terminal line must not also cover a real diff merged
     next to it."""
-    allow = allowlist.Allow("*", r"\n\nTerminal Type is ANSI \(80 columns, 24 rows\)", r"", RULING)
+    allow = allowlist.Allow("*", ["", "", r"Terminal Type is ANSI \(80 columns, 24 rows\)"], [], RULING)
     alone = normalize.Hunk("port only", ["", "", "Terminal Type is ANSI (80 columns, 24 rows)"], [])
     merged = normalize.Hunk(
         "port only", ["", "", "Terminal Type is ANSI (80 columns, 24 rows)", "You have 50 extra gold."], []
@@ -172,20 +186,42 @@ def test_a_one_line_allow_does_not_cover_a_hunk_with_an_extra_line():
     assert allowlist.find("smoke", merged, [allow]) is None
 
 
+def test_no_line_regex_can_reach_into_a_neighbouring_line():
+    alone = normalize.Hunk("port only", ["", "Terminal Type is ANSI (80 columns, 24 rows)"], [])
+    merged = normalize.Hunk(
+        "port only", ["", "Terminal Type is ANSI (80 columns, 24 rows)", "You have 50 extra gold."], []
+    )
+    for regex in (r"\nTerminal Type is ANSI.*", r".*Terminal Type is ANSI.*", r"\s*Terminal Type is ANSI.*\s*.*"):
+        allow = allowlist.Allow("*", [regex], [], RULING)
+        assert allowlist.find("smoke", alone, [allow]) is None, regex
+        assert allowlist.find("smoke", merged, [allow]) is None, regex
+    dot_star = allowlist.Allow("*", [r".*"], [], RULING)
+    assert allowlist.find("smoke", normalize.Hunk("port only", ["a", "b", "c"], []), [dot_star]) is None
+
+
 def test_an_empty_side_matches_only_an_empty_side():
-    allow = allowlist.Allow("*", r"extra", r"", RULING)
+    allow = allowlist.Allow("*", [r"extra"], [], RULING)
     assert allowlist.find("smoke", _hunk("extra", "", "port only"), [allow]) is allow
     assert allowlist.find("smoke", _hunk("extra", "You feel hungry."), [allow]) is None
-    lax = allowlist.Allow("*", r"", r"", RULING)
+    x_only = allowlist.Allow("*", [r"X"], [], RULING)
+    assert allowlist.find("smoke", normalize.Hunk("changed", ["X"], [""]), [x_only]) is None, (
+        "one blank line is not none"
+    )
+    one_blank = allowlist.Allow("*", [r""], [], RULING)
+    assert allowlist.find("smoke", normalize.Hunk("port only", ["", ""], []), [one_blank]) is None
+    lax = allowlist.Allow("*", [], [], RULING)
     assert allowlist.find("smoke", normalize.Hunk("rng", ["RNG calls: 9"], ["RNG calls: 8"]), [lax]) is None
 
 
 def test_an_allow_quote_must_be_a_real_ruling_of_twenty_characters_or_more():
     with pytest.raises(ValueError, match="quote"):
-        allowlist.Allow("*", "x", "y", 'ruling: "item 1"')  # too short to name a ruling
+        allowlist.Allow("*", ["x"], ["y"], 'ruling: "item 1"')  # too short to name a ruling
     with pytest.raises(ValueError, match="quote"):
-        allowlist.Allow("*", "x", "y", 'ruling: "The port may do anything it likes here."')  # not a ruling
-    allowlist.Allow("*", "x", "y", 'ruling: "The connection greeting art."')
+        allowlist.Allow("*", ["x"], ["y"], 'ruling: "The port may do anything it likes here."')  # not a ruling
+    with pytest.raises(ValueError, match="quote"):
+        # 23 characters as typed, but only "Bans are by IP" (14) once the white space is squashed.
+        allowlist.Allow("*", ["x"], ["y"], 'ruling: "Bans   are   by    IP"')
+    allowlist.Allow("*", ["x"], ["y"], 'ruling: "The connection greeting art."')
 
 
 def _ruling_text():
@@ -279,7 +315,7 @@ def test_report_shows_a_one_sided_trailing_space():
 
 
 def test_allowed_hunks_give_exit_code_zero_and_name_their_reason():
-    allow = allowlist.Allow("uni*", r"A <b>\.", r"A bed\.", RULING)
+    allow = allowlist.Allow("uni*", [r"A <b>\."], [r"A bed\."], RULING)
     run = _run(_step(1, "Mort: look", port="A <b>.\n<<20>> ", stock="A bed.\n<<20>> "))
     analysis = report.analyze(run, allows=[allow])
     assert analysis.exit_code == 0
@@ -287,7 +323,7 @@ def test_allowed_hunks_give_exit_code_zero_and_name_their_reason():
 
 
 def test_rng_counts_can_be_allowed_too():
-    allow = allowlist.Allow("*", r"RNG calls: 9", r"RNG calls: 8", RULING)
+    allow = allowlist.Allow("*", [r"RNG calls: 9"], [r"RNG calls: 8"], RULING, kind="rng")
     run = _run(_step(1, "Imp: rngstat", kind="rng", who="Imp", rng=(8, 9)))
     assert report.analyze(run, allows=[allow]).exit_code == 0
 
@@ -335,7 +371,7 @@ def test_a_timing_difference_alone_is_a_hunk():
     row = [line for line in text.splitlines() if line.startswith("| 1 |")][0]
     assert "timing" in row
     assert "1 timing" in text.split("## Summary")[0]
-    allow = allowlist.Allow("*", r"ended at pass 13", r"ended at pass 1", RULING)
+    allow = allowlist.Allow("*", [r"ended at pass 13"], [r"ended at pass 1"], RULING, kind="timing")
     assert report.analyze(run, allows=[allow]).exit_code == 0
 
 
@@ -348,9 +384,34 @@ def test_a_login_with_different_prompt_timing_is_a_hunk():
     ]
 
 
-def test_steps_and_drains_have_no_timing_hunk():
-    run = _run(_step(1, "step 5", kind="step", port="", stock="", passes=(5, 5)))
-    assert report.analyze(run, allows=[]).hunks == []
+def test_an_rng_step_gets_timing_hunks_and_lag_flags_too():
+    timing = report.analyze(_run(_step(1, "Imp: rngstat", kind="rng", who="Imp", rng=(5, 5), passes=(1, 3))), [])
+    assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in timing.hunks] == [
+        ("timing", ["ended at pass 3"], ["ended at pass 1"])
+    ]
+    lagged = report.analyze(_run(_step(1, "Imp: rngstat", kind="rng", who="Imp", rng=(5, 5), passes=(2, 2))), [])
+    assert lagged.steps[0].lagged is True
+
+
+def test_a_prompt_at_pass_two_is_already_a_lag():
+    analysis = report.analyze(_run(_step(1, "Mort: look", port="x", stock="x", passes=(2, 2))), allows=[])
+    assert analysis.steps[0].lagged is True
+
+
+def test_steps_and_drains_with_output_at_the_same_passes_have_no_timing_hunk():
+    step = _step(1, "step 5", kind="step", port="", stock="", passes=(5, 5))
+    step.arrivals = {"Mort": {"stock": [2, 4], "port": [2, 4]}}
+    assert report.analyze(_run(step), allows=[]).hunks == []
+
+
+def test_output_that_arrives_at_different_passes_in_a_step_or_drain_is_a_timing_hunk():
+    for kind in ("step", "drain"):
+        step = _step(1, "final drain", kind=kind, port="Boo\n", stock="Boo\n", passes=(60, 60))
+        step.arrivals = {"Mort": {"stock": [10, 10], "port": [12, 12]}}
+        hunks = report.analyze(_run(step), allows=[]).hunks
+        assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+            ("timing", "Mort", ["output at passes 12 to 12"], ["output at passes 10 to 10"])
+        ], kind
 
 
 def test_a_command_whose_prompt_came_after_pass_one_is_flagged_lagged():
@@ -466,7 +527,9 @@ class _FakeServer:
 
 
 class _FakeClient:
-    """Gets ``script[k]`` after pass k (1-based) of the current step."""
+    """Gets ``script[k]`` after pass k (1-based). A script value is text,
+    or a list of parts: text, and lists of telnet sequence names that
+    arrive at that place."""
 
     def __init__(self, server, script):
         self.server = server
@@ -474,6 +537,7 @@ class _FakeClient:
         self.text = ""
         self.closed = False
         self.sent = []
+        self.sequences = []
 
     def send_line(self, line):
         self.sent.append(line)
@@ -481,7 +545,12 @@ class _FakeClient:
     closed_at = None
 
     def pump(self, wait=0.0):
-        self.text += self.script.pop(self.server.passes, "")
+        parts = self.script.pop(self.server.passes, "")
+        for part in [parts] if isinstance(parts, str) else parts:
+            if isinstance(part, str):
+                self.text += part
+            else:
+                self.sequences += [(len(self.text), name) for name in part]
         if self.closed_at is not None and self.server.passes >= self.closed_at:
             self.closed = True
 
@@ -553,7 +622,7 @@ def test_the_final_drain_stops_at_its_cap():
     s, run = _session(dict(noisy), dict(noisy))
     s.drain()
     assert run.steps[-1].total_passes == scenario.DRAIN_CAP
-    assert run.steps[-1].note
+    assert "cap" in run.steps[-1].note
 
 
 class _NannyClient(_FakeClient):
@@ -585,6 +654,50 @@ def test_login_records_each_servers_prompt_timing(monkeypatch):
     assert [h.hunk.kind for h in hunks] == ["timing"]
 
 
+def test_wait_out_sends_an_empty_line_and_compares_the_wait_length():
+    s, run = _session({3: "\n\r<<20>> "}, {5: "\r\n<<20>> "})
+    s.wait_out("Mort")
+    step = run.steps[-1]
+    assert step.label == "Mort: wait_out" and step.kind == "wait"
+    assert s.players["Mort"]["stock"].sent == [""] and s.players["Mort"]["port"].sent == [""]
+    assert step.passes == {"stock": 3, "port": 5}
+    analysis = report.analyze(run, allows=[])
+    assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in analysis.hunks] == [
+        ("timing", ["ended at pass 5"], ["ended at pass 3"])
+    ]
+    assert analysis.steps[0].lagged is False, "waiting is what wait_out is for"
+
+
+def test_step_and_drain_record_when_each_servers_output_arrived():
+    s, run = _session({3: "Boo\n\r", 7: "Boo\n\r"}, {3: "Boo\r\n", 9: "Boo\r\n"})
+    s.step(10)
+    assert run.steps[-1].arrivals == {"Mort": {"stock": [3, 7], "port": [3, 9]}}
+    s, run = _session({12: "Late\n\r"}, {14: "Late\r\n"})
+    s.drain()
+    assert run.steps[-1].arrivals == {"Mort": {"stock": [12, 12], "port": [14, 14]}}
+    assert [h.hunk.kind for h in report.analyze(run, allows=[]).hunks] == ["timing"]
+
+
+def test_a_pass_that_brings_only_a_telnet_sequence_counts_as_output():
+    s, run = _session({2: [["GA"]]}, {})
+    s.step(3)
+    assert run.steps[-1].arrivals == {"Mort": {"stock": [2, 2]}}
+
+
+def test_each_step_keeps_only_its_own_telnet_sequences_with_their_place():
+    s, run = _session(
+        {1: ["one\n\r<<20>> ", ["GA"]], 2: ["two\n\r<<20>> ", ["GA"]]},
+        {1: ["one\r\n", ["GA"], "<<20>> "], 2: "two\r\n<<20>> "},
+    )
+    s.cmd("Mort", "a")
+    s.cmd("Mort", "b")
+    first, second = run.steps
+    assert first.iac["Mort"] == {"stock": ["GA after '<<20>> ' (end)"], "port": ["GA after ''"]}
+    assert second.iac["Mort"] == {"stock": ["GA after '<<20>> ' (end)"], "port": []}
+    analysis = report.analyze(run, allows=[])
+    assert [bool(st.telnet) for st in analysis.steps] == [True, True]
+
+
 def test_rngcheck_needs_an_imp():
     s, _run = _session({}, {})
     with pytest.raises(scenario.ScenarioError, match="imp"):
@@ -598,9 +711,12 @@ def test_the_default_report_path_is_outside_the_working_dir(tmp_path, monkeypatc
 
     monkeypatch.chdir(tmp_path)
     path = cli.default_report_path("smoke")
-    assert tmp_path not in path.resolve().parents
-    assert REPO not in path.resolve().parents
-    assert path.name.startswith("difftest-smoke-") and path.suffix == ".md"
+    try:
+        assert tmp_path not in path.resolve().parents
+        assert REPO not in path.resolve().parents
+        assert path.name.startswith("difftest-smoke-") and path.suffix == ".md"
+    finally:
+        path.unlink()
 
 
 # --- end to end: both real servers --------------------------------------------
@@ -704,6 +820,8 @@ def test_smoke_runs_to_the_end_and_writes_a_report(runner, tmp_path):
         "Harnessmort: score",
         "Harnessmort: inventory",
         "Harnessimp: rngstat",
+        "Harnessmort: save",
+        "Harnessmort: wait_out",
         "final drain",
     ):
         assert label in body, label

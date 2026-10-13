@@ -68,7 +68,10 @@ def run_scenario(
     run.info["Stock"] = "ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1)"
     run.info["Port"] = _port_version()
     run.info["Rules"] = "same seed and epoch; both servers run the same passes; step cap %d" % scenario.STEP_CAP
-    run.info["Client"] = "raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped"
+    run.info["Client"] = (
+        "raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and "
+        "each server's sequences compared per step with their place (a note, not a hunk)"
+    )
 
     try:
         module = scenario.load(spec)

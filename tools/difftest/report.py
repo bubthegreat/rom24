@@ -28,7 +28,9 @@ from dataclasses import dataclass, field
 from tools.difftest import allowlist, normalize
 
 SIDES = ("stock", "port")
-TIMED = ("cmd", "seed", "rng")  # steps that end at a prompt the step's own line asked for
+TIMED = ("cmd", "seed", "rng", "wait")  # steps that end at a prompt the step's own line asked for
+LAG_KINDS = ("cmd", "seed", "rng")  # a late prompt is a lag; for "wait" (wait_out) waiting is the point
+ARRIVAL_KINDS = ("step", "drain")  # steps that compare when each server's output came
 RNG_RE = re.compile(r"RNG calls: \d+")
 TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
 
@@ -46,6 +48,7 @@ class StepRecord:
     seed: int = None
     rounds: dict = None  # login: side -> passes to each nanny prompt, round by round
     ends: dict = field(default_factory=dict)  # side -> how the step ended: "prompt", "pager" or "closed"
+    arrivals: dict = field(default_factory=dict)  # player -> side -> [first, last] pass with output
     iac: dict = field(default_factory=dict)  # player -> side -> telnet sequences, by name
     note: str = ""
 
@@ -155,6 +158,11 @@ def analyze(run, allows=None):
         timing = _timing_hunk(step)
         if timing is not None:
             add(step.who, timing)
+        if step.kind in ARRIVAL_KINDS:
+            for player, sides in step.arrivals.items():
+                stock, port = sides.get("stock"), sides.get("port")
+                if stock != port:
+                    add(player, normalize.Hunk("timing", [_arrival(port)], [_arrival(stock)]))
 
         for player, out in step.outputs.items():
             port, stock = out.get("port", ""), out.get("stock", "")
@@ -167,7 +175,7 @@ def analyze(run, allows=None):
                 add(player, hunk)
         # A late prompt (or pager line) means the line waited; a late close
         # alone is a timing hunk, not a lag.
-        lagged = step.kind in TIMED and any(
+        lagged = step.kind in LAG_KINDS and any(
             passes is not None and passes > 1 and step.ends.get(side) != "closed"
             for side, passes in step.passes.items()
         )
@@ -178,6 +186,10 @@ def analyze(run, allows=None):
         }
         steps.append(StepAnalysis(step, comparisons, results, drift_start, lagged, telnet))
     return Analysis(steps, run.failure)
+
+
+def _arrival(span):
+    return "no output" if not span else "output at passes %d to %d" % (span[0], span[1])
 
 
 def _timing_hunk(step):
@@ -336,10 +348,11 @@ def _step_section(item):
         if h.hunk.kind in ("rng", "timing"):
             status = "NOT ALLOWED" if h.allow is None else "allowed: %s" % h.allow.reason
             out += [
-                "%s hunk %s: stock %s, port %s: %s"
+                "%s hunk %s%s: stock %s, port %s: %s"
                 % (
                     h.hunk.kind.upper() if h.hunk.kind == "rng" else "Timing",
                     h.id,
+                    " (%s)" % h.player if h.player else "",
                     _code(" / ".join(h.hunk.stock)),
                     _code(" / ".join(h.hunk.port)),
                     status,
