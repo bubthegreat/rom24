@@ -43,6 +43,13 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
      - unmarked object files whose index has NO extra descriptions but whose list is not empty. This is how "every keyword removed" looks; it does not warn.
    - **Residual risk the scan cannot find.** A list made only of own entries that carry the index's keywords, in order, with no index copy (an object created before its index gained those entries) is taken for the copy on its first load, and its own text is replaced. Copies can also differ from today's index by more than whitespace (the 3162 map in Bub and Ztestchar does): an object with only the copy still refreshes, but one with own entries before such a copy warns and keeps the old text.
 
+2. **Two pfiles that hold the same object id both keep it** (wave 4 Task 17 review; `src/rom24/handler_pc.py` 260-300, `src/rom24/handler_item.py` `Items.load` 949-951).
+   - **How it happens.** The port saves each carried object under its instance id (`<PLAYER_DIR>/<x>/<Name>/inventory/<id>-item.json`). Two pfiles can hold the same id: a crash between two saves (a "crash dupe": the object moved from A to B, B saved, A did not), or data the instance-id bug fixed in Task 17 (2ad67ae) left behind.
+   - **What the port does.** A logs in first, and its object loads. When B logs in, `Items.load` finds the id already live, logs "Instance <id> of item already loaded!" and returns None. `Pc.__init__` keeps the id in B's inventory list anyway (it drops an id only when the load raises ValueError). So both characters list the one live object. The reviewer's repro shows `A inv [849490] B inv [849490]`. Moving it from one leaves a stale id in the other, and the next save of the other writes it back.
+   - **Stock.** No ids: fread_obj makes a new object for each pfile, so each character has its own copy (a dupe, but no shared object).
+   - **Fix options.** On load, give a pfile object whose id is already live a fresh id (as stock makes a new object), or drop it from the second inventory with a log line for an immortal to look at. Either way, test both login orders and an object nested in a container.
+   - **Size.** About 30 lines in `Pc.__init__` and `Items.load_inventory`, plus tests.
+
 ## Text
 
 1. **Doubled brackets in player text outside act's $t / $T still print as one** (wave 4 Task 12; `src/rom24/miniboa/terminal.py` `as_typed`, `src/rom24/miniboa/colors.py` `stock_text`).
