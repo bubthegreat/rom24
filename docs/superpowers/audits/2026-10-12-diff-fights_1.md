@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git e49675f |
+| Port | git 331fa2b |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6 |
-| Steps | 460, 1997 passes |
+| Steps | 323, 981 passes |
 
 ## Summary
 
@@ -150,334 +150,197 @@
 | 130 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1030 / 1030 | same |
 | 131 | step 11 | 11 / 11 |  | same |
 | 132 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1062 / 1062 | same |
-| 133 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 134 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1062 / 1062 | same |
-| 135 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 136 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 137 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 138 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 139 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 140 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1330 / 1330 | same |
-| 141 | Harnessimp: rngseed 140104 | 1 (prompt) / 1 (prompt) |  | same |
-| 142 | Harnessimp: load mob 3093 | 1 (prompt) / 1 (prompt) |  | same |
-| 143 | Harnessimp: string char rottweiler name foe rottweiler | 1 (prompt) / 1 (prompt) |  | same |
-| 144 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
-| 145 | step 11 | 11 / 11 |  | same |
-| 146 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 66 / 66 | same |
-| 147 | step 11 | 11 / 11 |  | same |
-| 148 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 96 / 96 | same |
-| 149 | step 11 | 11 / 11 |  | same |
-| 150 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 139 / 139 | same |
-| 151 | step 11 | 11 / 11 |  | same |
-| 152 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 170 / 170 | same |
-| 153 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 154 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 170 / 170 | same |
-| 155 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 156 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 157 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 158 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 159 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 160 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 161 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 162 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 163 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 164 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 165 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 166 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 167 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 527 / 527 | same |
-| 168 | Harnessimp: rngseed 140105 | 1 (prompt) / 1 (prompt) |  | same |
-| 169 | Harnessimp: load mob 3060 | 1 (prompt) / 1 (prompt) |  | same |
-| 170 | Harnessimp: string char cityguard name foe cityguard | 1 (prompt) / 1 (prompt) |  | same |
-| 171 | Harnessimp: load obj 3024 | 1 (prompt) / 1 (prompt) |  | same |
-| 172 | Harnessimp: give mace foe | 1 (prompt) / 1 (prompt) |  | same |
-| 173 | Harnessimp: force foe wield mace | 1 (prompt) / 1 (prompt) |  | same |
-| 174 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
-| 175 | step 11 | 11 / 11 |  | same |
-| 176 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 153 / 153 | same |
-| 177 | step 11 | 11 / 11 |  | same |
-| 178 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 260 / 260 | same |
-| 179 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 180 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 260 / 260 | same |
-| 181 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 182 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 183 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 184 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 185 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 186 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 187 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 188 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 189 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 190 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 191 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 192 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 193 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 610 / 610 | same |
-| 194 | Harnessimp: rngseed 140106 | 1 (prompt) / 1 (prompt) |  | same |
-| 195 | Harnessimp: load mob 3161 | 1 (prompt) / 1 (prompt) |  | same |
-| 196 | Harnessimp: string char lister name foe lister | 1 (prompt) / 1 (prompt) |  | same |
-| 197 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
-| 198 | step 11 | 11 / 11 |  | same |
-| 199 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 141 / 141 | same |
-| 200 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 201 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 141 / 141 | same |
-| 202 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 203 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 204 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 205 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 206 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 207 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 208 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 209 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 210 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 211 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 212 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 213 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 214 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 248 / 248 | same |
-| 215 | Harnessimp: rngseed 140107 | 1 (prompt) / 1 (prompt) |  | same |
-| 216 | Harnessimp: load mob 3027 | 1 (prompt) / 1 (prompt) |  | same |
-| 217 | Harnessimp: string char knight name foe knight | 1 (prompt) / 1 (prompt) |  | same |
-| 218 | Harnessimp: load obj 3029 | 1 (prompt) / 1 (prompt) |  | same |
-| 219 | Harnessimp: give flail foe | 1 (prompt) / 1 (prompt) |  | same |
-| 220 | Harnessimp: force foe wield flail | 1 (prompt) / 1 (prompt) |  | same |
-| 221 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
-| 222 | step 11 | 11 / 11 |  | same |
-| 223 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 113 / 113 | same |
-| 224 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 225 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 113 / 113 | same |
-| 226 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 227 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 228 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 229 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 230 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 231 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 232 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 233 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 234 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 235 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 236 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 237 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 238 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 216 / 216 | same |
-| 239 | Harnessimp: rngseed 140108 | 1 (prompt) / 1 (prompt) |  | same |
-| 240 | Harnessimp: load mob 9011 | 1 (prompt) / 1 (prompt) |  | same |
-| 241 | Harnessimp: string char primus name foe primus | 1 (prompt) / 1 (prompt) |  | same |
-| 242 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
-| 243 | step 11 | 11 / 11 |  | same |
-| 244 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 121 / 121 | same |
-| 245 | step 11 | 11 / 11 |  | same |
-| 246 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 121 / 121 | same |
-| 247 | step 11 | 11 / 11 |  | same |
-| 248 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 213 / 213 | same |
-| 249 | step 11 | 11 / 11 |  | same |
-| 250 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 306 / 306 | same |
-| 251 | step 11 | 11 / 11 |  | same |
-| 252 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 413 / 413 | same |
-| 253 | step 11 | 11 / 11 |  | same |
-| 254 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 413 / 413 | same |
-| 255 | step 11 | 11 / 11 |  | same |
-| 256 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 503 / 503 | same |
-| 257 | step 11 | 11 / 11 |  | same |
-| 258 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 604 / 604 | same |
-| 259 | step 11 | 11 / 11 |  | same |
-| 260 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 703 / 703 | same |
-| 261 | step 11 | 11 / 11 |  | same |
-| 262 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 703 / 703 | same |
-| 263 | step 11 | 11 / 11 |  | same |
-| 264 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 795 / 795 | same |
-| 265 | step 11 | 11 / 11 |  | same |
-| 266 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 893 / 893 | same |
-| 267 | step 11 | 11 / 11 |  | same |
-| 268 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 991 / 991 | same |
-| 269 | step 11 | 11 / 11 |  | same |
-| 270 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 991 / 991 | same |
-| 271 | step 11 | 11 / 11 |  | same |
-| 272 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1096 / 1096 | same |
-| 273 | step 11 | 11 / 11 |  | same |
-| 274 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1196 / 1196 | same |
-| 275 | step 11 | 11 / 11 |  | same |
-| 276 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1305 / 1305 | same |
-| 277 | step 11 | 11 / 11 |  | same |
-| 278 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1305 / 1305 | same |
-| 279 | step 11 | 11 / 11 |  | same |
-| 280 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1401 / 1401 | same |
-| 281 | step 11 | 11 / 11 |  | same |
-| 282 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1497 / 1497 | same |
+| 133 | step 11 | 11 / 11 |  | same |
+| 134 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1094 / 1094 | same |
+| 135 | step 11 | 11 / 11 |  | same |
+| 136 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1127 / 1127 | same |
+| 137 | step 11 | 11 / 11 |  | same |
+| 138 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1134 / 1134 | same |
+| 139 | step 11 | 11 / 11 |  | same |
+| 140 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1163 / 1163 | same |
+| 141 | step 11 | 11 / 11 |  | same |
+| 142 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1195 / 1195 | same |
+| 143 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 144 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1195 / 1195 | same |
+| 145 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 146 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 147 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 148 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 149 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 150 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 151 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 152 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 153 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 154 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 155 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 156 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 157 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1542 / 1542 | same |
+| 158 | Harnessimp: rngseed 140104 | 1 (prompt) / 1 (prompt) |  | same |
+| 159 | Harnessimp: load mob 3093 | 1 (prompt) / 1 (prompt) |  | same |
+| 160 | Harnessimp: string char rottweiler name foe rottweiler | 1 (prompt) / 1 (prompt) |  | same |
+| 161 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
+| 162 | step 11 | 11 / 11 |  | same |
+| 163 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 141 / 141 | same |
+| 164 | step 11 | 11 / 11 |  | same |
+| 165 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 263 / 263 | same |
+| 166 | step 11 | 11 / 11 |  | same |
+| 167 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 288 / 288 | same |
+| 168 | step 11 | 11 / 11 |  | same |
+| 169 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 397 / 397 | same |
+| 170 | step 11 | 11 / 11 |  | same |
+| 171 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 502 / 502 | same |
+| 172 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 173 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 502 / 502 | same |
+| 174 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 175 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 176 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 177 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 178 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 179 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 180 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 181 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 182 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 183 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 184 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 185 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 186 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 844 / 844 | same |
+| 187 | Harnessimp: rngseed 140105 | 1 (prompt) / 1 (prompt) |  | same |
+| 188 | Harnessimp: load mob 3060 | 1 (prompt) / 1 (prompt) |  | same |
+| 189 | Harnessimp: string char cityguard name foe cityguard | 1 (prompt) / 1 (prompt) |  | same |
+| 190 | Harnessimp: load obj 3024 | 1 (prompt) / 1 (prompt) |  | same |
+| 191 | Harnessimp: give mace foe | 1 (prompt) / 1 (prompt) |  | same |
+| 192 | Harnessimp: force foe wield mace | 1 (prompt) / 1 (prompt) |  | same |
+| 193 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
+| 194 | step 11 | 11 / 11 |  | same |
+| 195 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 154 / 154 | same |
+| 196 | step 11 | 11 / 11 |  | same |
+| 197 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 269 / 269 | same |
+| 198 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 199 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 269 / 269 | same |
+| 200 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 201 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 202 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 203 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 204 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 205 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 206 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 207 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 208 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 209 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 210 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 211 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 212 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 610 / 610 | same |
+| 213 | Harnessimp: rngseed 140106 | 1 (prompt) / 1 (prompt) |  | same |
+| 214 | Harnessimp: load mob 3161 | 1 (prompt) / 1 (prompt) |  | same |
+| 215 | Harnessimp: string char lister name foe lister | 1 (prompt) / 1 (prompt) |  | same |
+| 216 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
+| 217 | step 11 | 11 / 11 |  | same |
+| 218 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 141 / 141 | same |
+| 219 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 220 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 141 / 141 | same |
+| 221 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 222 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 223 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 224 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 225 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 226 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 227 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 228 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 229 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 230 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 231 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 232 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 233 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 241 / 241 | same |
+| 234 | Harnessimp: rngseed 140107 | 1 (prompt) / 1 (prompt) |  | same |
+| 235 | Harnessimp: load mob 3027 | 1 (prompt) / 1 (prompt) |  | same |
+| 236 | Harnessimp: string char knight name foe knight | 1 (prompt) / 1 (prompt) |  | same |
+| 237 | Harnessimp: load obj 3029 | 1 (prompt) / 1 (prompt) |  | same |
+| 238 | Harnessimp: give flail foe | 1 (prompt) / 1 (prompt) |  | same |
+| 239 | Harnessimp: force foe wield flail | 1 (prompt) / 1 (prompt) |  | same |
+| 240 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
+| 241 | step 11 | 11 / 11 |  | same |
+| 242 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 113 / 113 | same |
+| 243 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 244 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 113 / 113 | same |
+| 245 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 246 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 247 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 248 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 249 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 250 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 251 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 252 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 253 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 254 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 255 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 256 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 257 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 217 / 217 | same |
+| 258 | Harnessimp: rngseed 140108 | 1 (prompt) / 1 (prompt) |  | same |
+| 259 | Harnessimp: load mob 9011 | 1 (prompt) / 1 (prompt) |  | same |
+| 260 | Harnessimp: string char primus name foe primus | 1 (prompt) / 1 (prompt) |  | same |
+| 261 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 262 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 20 / 20 | same |
+| 263 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 264 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 265 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 266 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 267 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 268 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 269 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 270 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 271 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 272 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 273 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 274 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 275 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 372 / 372 | same |
+| 276 | Harnessimp: rngseed 140109 | 1 (prompt) / 1 (prompt) |  | same |
+| 277 | Harnessimp: load mob 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 278 | Harnessimp: string char hassan name foe hassan | 1 (prompt) / 1 (prompt) |  | same |
+| 279 | Harnessimp: load obj 3026 | 1 (prompt) / 1 (prompt) |  | same |
+| 280 | Harnessimp: give battle foe | 1 (prompt) / 1 (prompt) |  | same |
+| 281 | Harnessimp: force foe wield battle | 1 (prompt) / 1 (prompt) |  | same |
+| 282 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
 | 283 | step 11 | 11 / 11 |  | same |
-| 284 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1604 / 1604 | same |
-| 285 | step 11 | 11 / 11 |  | same |
-| 286 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1604 / 1604 | same |
-| 287 | step 11 | 11 / 11 |  | same |
-| 288 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1703 / 1703 | same |
-| 289 | step 11 | 11 / 11 |  | same |
-| 290 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1810 / 1810 | same |
-| 291 | step 11 | 11 / 11 |  | same |
-| 292 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1908 / 1908 | same |
-| 293 | step 11 | 11 / 11 |  | same |
-| 294 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1908 / 1908 | same |
-| 295 | step 11 | 11 / 11 |  | same |
-| 296 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2007 / 2007 | same |
-| 297 | step 11 | 11 / 11 |  | same |
-| 298 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2107 / 2107 | same |
-| 299 | step 11 | 11 / 11 |  | same |
-| 300 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2209 / 2209 | same |
-| 301 | step 11 | 11 / 11 |  | same |
-| 302 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2209 / 2209 | same |
-| 303 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 304 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2304 / 2304 | same |
-| 305 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 306 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 307 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 308 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 309 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 310 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2555 / 2555 | same |
-| 311 | Harnessimp: rngseed 140109 | 1 (prompt) / 1 (prompt) |  | same |
-| 312 | Harnessimp: load mob 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 313 | Harnessimp: string char hassan name foe hassan | 1 (prompt) / 1 (prompt) |  | same |
-| 314 | Harnessimp: load obj 3026 | 1 (prompt) / 1 (prompt) |  | same |
-| 315 | Harnessimp: give battle foe | 1 (prompt) / 1 (prompt) |  | same |
-| 316 | Harnessimp: force foe wield battle | 1 (prompt) / 1 (prompt) |  | same |
-| 317 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
-| 318 | step 11 | 11 / 11 |  | same |
-| 319 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 98 / 98 | same |
-| 320 | step 11 | 11 / 11 |  | same |
-| 321 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 193 / 193 | same |
-| 322 | step 11 | 11 / 11 |  | same |
-| 323 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 287 / 287 | same |
-| 324 | step 11 | 11 / 11 |  | same |
-| 325 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 287 / 287 | same |
-| 326 | step 11 | 11 / 11 |  | same |
-| 327 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 382 / 382 | same |
-| 328 | step 11 | 11 / 11 |  | same |
-| 329 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 487 / 487 | same |
-| 330 | step 11 | 11 / 11 |  | same |
-| 331 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 592 / 592 | same |
-| 332 | step 11 | 11 / 11 |  | same |
-| 333 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 592 / 592 | same |
-| 334 | step 11 | 11 / 11 |  | same |
-| 335 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 694 / 694 | same |
-| 336 | step 11 | 11 / 11 |  | same |
-| 337 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 804 / 804 | same |
-| 338 | step 11 | 11 / 11 |  | same |
-| 339 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 894 / 894 | same |
-| 340 | step 11 | 11 / 11 |  | same |
-| 341 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 894 / 894 | same |
-| 342 | step 11 | 11 / 11 |  | same |
-| 343 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 998 / 998 | same |
-| 344 | step 11 | 11 / 11 |  | same |
-| 345 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1113 / 1113 | same |
-| 346 | step 11 | 11 / 11 |  | same |
-| 347 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1220 / 1220 | same |
-| 348 | step 11 | 11 / 11 |  | same |
-| 349 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1220 / 1220 | same |
-| 350 | step 11 | 11 / 11 |  | same |
-| 351 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1321 / 1321 | same |
-| 352 | step 11 | 11 / 11 |  | same |
-| 353 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1429 / 1429 | same |
-| 354 | step 11 | 11 / 11 |  | same |
-| 355 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1532 / 1532 | same |
-| 356 | step 11 | 11 / 11 |  | same |
-| 357 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1532 / 1532 | same |
-| 358 | step 11 | 11 / 11 |  | same |
-| 359 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1641 / 1641 | same |
-| 360 | step 11 | 11 / 11 |  | same |
-| 361 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1736 / 1736 | same |
-| 362 | step 11 | 11 / 11 |  | same |
-| 363 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1840 / 1840 | same |
-| 364 | step 11 | 11 / 11 |  | same |
-| 365 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1840 / 1840 | same |
-| 366 | step 11 | 11 / 11 |  | same |
-| 367 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1943 / 1943 | same |
-| 368 | step 11 | 11 / 11 |  | same |
-| 369 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2051 / 2051 | same |
-| 370 | step 11 | 11 / 11 |  | same |
-| 371 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2156 / 2156 | same |
-| 372 | step 11 | 11 / 11 |  | same |
-| 373 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2156 / 2156 | same |
-| 374 | step 11 | 11 / 11 |  | same |
-| 375 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2256 / 2256 | same |
-| 376 | step 11 | 11 / 11 |  | same |
-| 377 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2354 / 2354 | same |
-| 378 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 379 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2354 / 2354 | same |
-| 380 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 381 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 382 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 383 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 384 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 385 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2354 / 2354 | same |
-| 386 | Harnessimp: rngseed 140110 | 1 (prompt) / 1 (prompt) |  | same |
-| 387 | Harnessimp: load mob 10449 | 1 (prompt) / 1 (prompt) |  | same |
-| 388 | Harnessimp: string char lawyer name foe lawyer | 1 (prompt) / 1 (prompt) |  | same |
-| 389 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
-| 390 | step 11 | 11 / 11 |  | same |
-| 391 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 246 / 246 | same |
-| 392 | step 11 | 11 / 11 |  | same |
-| 393 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 344 / 344 | same |
-| 394 | step 11 | 11 / 11 |  | same |
-| 395 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 434 / 434 | same |
-| 396 | step 11 | 11 / 11 |  | same |
-| 397 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 532 / 532 | same |
-| 398 | step 11 | 11 / 11 |  | same |
-| 399 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 532 / 532 | same |
-| 400 | step 11 | 11 / 11 |  | same |
-| 401 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 632 / 632 | same |
-| 402 | step 11 | 11 / 11 |  | same |
-| 403 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 734 / 734 | same |
-| 404 | step 11 | 11 / 11 |  | same |
-| 405 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 836 / 836 | same |
-| 406 | step 11 | 11 / 11 |  | same |
-| 407 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 836 / 836 | same |
-| 408 | step 11 | 11 / 11 |  | same |
-| 409 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 932 / 932 | same |
-| 410 | step 11 | 11 / 11 |  | same |
-| 411 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1033 / 1033 | same |
-| 412 | step 11 | 11 / 11 |  | same |
-| 413 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1128 / 1128 | same |
-| 414 | step 11 | 11 / 11 |  | same |
-| 415 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1128 / 1128 | same |
-| 416 | step 11 | 11 / 11 |  | same |
-| 417 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1233 / 1233 | same |
-| 418 | step 11 | 11 / 11 |  | same |
-| 419 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1343 / 1343 | same |
-| 420 | step 11 | 11 / 11 |  | same |
-| 421 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1437 / 1437 | same |
-| 422 | step 11 | 11 / 11 |  | same |
-| 423 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1437 / 1437 | same |
-| 424 | step 11 | 11 / 11 |  | same |
-| 425 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1549 / 1549 | same |
-| 426 | step 11 | 11 / 11 |  | same |
-| 427 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1648 / 1648 | same |
-| 428 | step 11 | 11 / 11 |  | same |
-| 429 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1751 / 1751 | same |
-| 430 | step 11 | 11 / 11 |  | same |
-| 431 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1751 / 1751 | same |
-| 432 | step 11 | 11 / 11 |  | same |
-| 433 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1857 / 1857 | same |
-| 434 | step 11 | 11 / 11 |  | same |
-| 435 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1954 / 1954 | same |
-| 436 | step 11 | 11 / 11 |  | same |
-| 437 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2059 / 2059 | same |
-| 438 | step 11 | 11 / 11 |  | same |
-| 439 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2059 / 2059 | same |
-| 440 | step 11 | 11 / 11 |  | same |
-| 441 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2170 / 2170 | same |
-| 442 | step 11 | 11 / 11 |  | same |
-| 443 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2272 / 2272 | same |
-| 444 | step 11 | 11 / 11 |  | same |
-| 445 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2368 / 2368 | same |
-| 446 | step 11 | 11 / 11 |  | same |
-| 447 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2368 / 2368 | same |
-| 448 | step 11 | 11 / 11 |  | same |
-| 449 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2475 / 2475 | same |
-| 450 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 451 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2475 / 2475 | same |
-| 452 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 453 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 454 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 455 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 456 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 457 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2833 / 2833 | same |
-| 458 | Brawlo: score | 1 (prompt) / 1 (prompt) |  | same |
-| 459 | Brawlo: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 460 | final drain | 119 / 119 |  | same |
+| 284 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 110 / 110 | same |
+| 285 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 286 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 110 / 110 | same |
+| 287 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 288 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 289 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 290 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 291 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 292 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 293 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 294 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 295 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 296 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 297 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 298 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 299 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 203 / 203 | same |
+| 300 | Harnessimp: rngseed 140110 | 1 (prompt) / 1 (prompt) |  | same |
+| 301 | Harnessimp: load mob 10449 | 1 (prompt) / 1 (prompt) |  | same |
+| 302 | Harnessimp: string char lawyer name foe lawyer | 1 (prompt) / 1 (prompt) |  | same |
+| 303 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
+| 304 | step 11 | 11 / 11 |  | same |
+| 305 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 238 / 238 | same |
+| 306 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 307 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 238 / 238 | same |
+| 308 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 309 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 310 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 311 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 312 | Brawlo: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 313 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 314 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 315 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 316 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 317 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 318 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 319 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 320 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 581 / 581 | same |
+| 321 | Brawlo: score | 1 (prompt) / 1 (prompt) |  | same |
+| 322 | Brawlo: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 323 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -4146,7 +4009,279 @@ RNG calls: N
 
 </details>
 
-### Step 133: `Harnessimp: peace`
+### Step 133: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The vagabond's stab scratches Brawlo.
+Brawlo is incapacitated and will slowly die, if not aided.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You are incapacitated and will slowly die, if not aided.
+
+<<-3>>
+```
+
+</details>
+
+### Step 134: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1094, port 1094.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 135: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The vagabond's stab scratches Brawlo.
+Brawlo is mortally wounded, and will die soon, if not aided.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You are mortally wounded, and will die soon, if not aided.
+
+<<-7>>
+```
+
+</details>
+
+### Step 136: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1127, port 1127.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 137: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The vagabond's stab scratches Brawlo.
+Brawlo is mortally wounded, and will die soon, if not aided.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You are mortally wounded, and will die soon, if not aided.
+
+<<-9>>
+```
+
+</details>
+
+### Step 138: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1134, port 1134.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 139: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The vagabond's stab scratches Brawlo.
+Brawlo is mortally wounded, and will die soon, if not aided.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You are mortally wounded, and will die soon, if not aided.
+
+<<-10>>
+```
+
+</details>
+
+### Step 140: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1163, port 1163.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 141: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The vagabond's stab scratches Brawlo.
+Brawlo is DEAD!!
+You hear Brawlo's death cry.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You have been KILLED!!
+
+
+<<1>>
+```
+
+</details>
+
+### Step 142: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1195, port 1195.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 143: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4164,10 +4299,10 @@ Ok.
 
 </details>
 
-### Step 134: `Harnessimp: rngstat`
+### Step 144: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1062, port 1062.
+RNG calls stock 1195, port 1195.
 
 #### Harnessimp
 
@@ -4183,7 +4318,49 @@ RNG calls: N
 
 </details>
 
-### Step 135: `Harnessimp: restore Brawlo`
+### Step 145: `Harnessimp: transfer Brawlo`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Brawlo arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (12 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Limbo
+  You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
+     The corpse of Brawlo is lying here.
+A vagabond is here, looking for victims.
+Harnessimp the Swordpupil is here.
+
+<<1>>
+```
+
+</details>
+
+### Step 146: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4216,7 +4393,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 136: `Brawlo: wait_out`
+### Step 147: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4233,7 +4410,195 @@ Same on both (2 lines).
 
 </details>
 
-### Step 137: `Harnessimp: purge`
+### Step 148: `Brawlo: stand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo stands up.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stand up.
+
+<<20>>
+```
+
+</details>
+
+### Step 149: `Brawlo: look in corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+The corpse of Brawlo holds:
+     (Glowing) a war banner
+     a sub issue vest
+     a sub issue sword
+     a sub issue shield
+     a map of the city of Midgaard
+
+<<20>>
+```
+
+</details>
+
+### Step 150: `Brawlo: get all corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo gets a war banner from the corpse of Brawlo.
+Brawlo gets a sub issue vest from the corpse of Brawlo.
+Brawlo gets a sub issue sword from the corpse of Brawlo.
+Brawlo gets a sub issue shield from the corpse of Brawlo.
+Brawlo gets a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You get a war banner from the corpse of Brawlo.
+You get a sub issue vest from the corpse of Brawlo.
+You get a sub issue sword from the corpse of Brawlo.
+You get a sub issue shield from the corpse of Brawlo.
+You get a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+### Step 151: `Brawlo: sacrifice corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo sacrifices the corpse of Brawlo to Mota.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Mota gives you 3 silver coins for your sacrifice.
+
+<<20>>
+```
+
+</details>
+
+### Step 152: `Brawlo: wear all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo wears a sub issue shield as a shield.
+Brawlo wields a sub issue sword.
+Brawlo wears a sub issue vest on his torso.
+Brawlo lights a war banner and holds it.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You wear a sub issue shield as a shield.
+You wield a sub issue sword.
+A sub issue sword feels a little clumsy in your hands.
+You wear a sub issue vest on your torso.
+You light a war banner and hold it.
+
+<<20>>
+```
+
+</details>
+
+### Step 153: `Brawlo: wield sword`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You do not have that item.
+
+<<20>>
+```
+
+</details>
+
+### Step 154: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4266,7 +4631,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 138: `Harnessimp: purge foe`
+### Step 155: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4284,7 +4649,7 @@ They aren't here.
 
 </details>
 
-### Step 139: `Harnessimp: stat char Brawlo`
+### Step 156: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4299,7 +4664,7 @@ Name: Brawlo
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 20/20  Mana: 100/100  Move: 100/100  Practices: 5
-Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 0  Exp: 1338
+Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 3  Exp: 1163
 Armor: pierce: 95  bash: 95  slash: 95  magic: 99
 Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
@@ -4319,10 +4684,10 @@ Long  description: (none)
 
 </details>
 
-### Step 140: `Harnessimp: rngstat`
+### Step 157: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1330, port 1330.
+RNG calls stock 1542, port 1542.
 
 #### Harnessimp
 
@@ -4338,7 +4703,7 @@ RNG calls: N
 
 </details>
 
-### Step 141: `Harnessimp: rngseed 140104`
+### Step 158: `Harnessimp: rngseed 140104`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 140104.
@@ -4356,7 +4721,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 142: `Harnessimp: load mob 3093`
+### Step 159: `Harnessimp: load mob 3093`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4389,7 +4754,7 @@ Harnessimp has created the rottweiler!
 
 </details>
 
-### Step 143: `Harnessimp: string char rottweiler name foe rottweiler`
+### Step 160: `Harnessimp: string char rottweiler name foe rottweiler`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4406,7 +4771,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 144: `Brawlo: kill foe`
+### Step 161: `Brawlo: kill foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4439,66 +4804,7 @@ The rottweiler is in excellent condition.
 
 </details>
 
-### Step 145: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The rottweiler's bite grazes Brawlo.
-The rottweiler's bite misses Brawlo.
-Brawlo's slash misses the rottweiler.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The rottweiler's bite grazes you.
-That really did HURT!
-The rottweiler's bite misses you.
-Your slash misses the rottweiler.
-The rottweiler is in excellent condition.
-
-<<14>>
-```
-
-</details>
-
-### Step 146: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 66, port 66.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 147: `step 11`
+### Step 162: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -4532,15 +4838,15 @@ The rottweiler's bite scratches you.
 Your slash misses the rottweiler.
 The rottweiler is in excellent condition.
 
-<<8>>
+<<14>>
 ```
 
 </details>
 
-### Step 148: `Harnessimp: rngstat`
+### Step 163: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 96, port 96.
+RNG calls stock 141, port 141.
 
 #### Harnessimp
 
@@ -4556,7 +4862,65 @@ RNG calls: N
 
 </details>
 
-### Step 149: `step 11`
+### Step 164: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The rottweiler's bite misses Brawlo.
+The rottweiler's bite misses Brawlo.
+Brawlo's slash misses the rottweiler.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The rottweiler's bite misses you.
+The rottweiler's bite misses you.
+Your slash misses the rottweiler.
+The rottweiler is in excellent condition.
+
+<<14>>
+```
+
+</details>
+
+### Step 165: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 263, port 263.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 166: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -4570,7 +4934,7 @@ Same on both (6 lines).
 
 The rottweiler's bite grazes Brawlo.
 The rottweiler's bite grazes Brawlo.
-Brawlo is incapacitated and will slowly die, if not aided.
+Brawlo's slash misses the rottweiler.
 
 <<20>>
 ```
@@ -4586,20 +4950,20 @@ Same on both (8 lines).
 ```text
 
 The rottweiler's bite grazes you.
-That really did HURT!
-You sure are BLEEDING!
 The rottweiler's bite grazes you.
-You are incapacitated and will slowly die, if not aided.
+You sure are BLEEDING!
+Your slash misses the rottweiler.
+The rottweiler is in excellent condition.
 
-<<-4>>
+<<4>>
 ```
 
 </details>
 
-### Step 150: `Harnessimp: rngstat`
+### Step 167: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 139, port 139.
+RNG calls stock 288, port 288.
 
 #### Harnessimp
 
@@ -4615,7 +4979,63 @@ RNG calls: N
 
 </details>
 
-### Step 151: `step 11`
+### Step 168: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The rottweiler's bite grazes Brawlo.
+Brawlo is stunned, but will probably recover.
+The rottweiler's bite misses Brawlo.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The rottweiler's bite grazes you.
+You are stunned, but will probably recover.
+
+<<-1>>
+```
+
+</details>
+
+### Step 169: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 397, port 397.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 170: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -4652,10 +5072,10 @@ You have been KILLED!!
 
 </details>
 
-### Step 152: `Harnessimp: rngstat`
+### Step 171: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 170, port 170.
+RNG calls stock 502, port 502.
 
 #### Harnessimp
 
@@ -4671,7 +5091,7 @@ RNG calls: N
 
 </details>
 
-### Step 153: `Harnessimp: peace`
+### Step 172: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4689,10 +5109,10 @@ Ok.
 
 </details>
 
-### Step 154: `Harnessimp: rngstat`
+### Step 173: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 170, port 170.
+RNG calls stock 502, port 502.
 
 #### Harnessimp
 
@@ -4708,7 +5128,7 @@ RNG calls: N
 
 </details>
 
-### Step 155: `Harnessimp: transfer Brawlo`
+### Step 174: `Harnessimp: transfer Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4750,7 +5170,7 @@ Harnessimp the Swordpupil is here.
 
 </details>
 
-### Step 156: `Harnessimp: restore Brawlo`
+### Step 175: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4783,7 +5203,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 157: `Brawlo: wait_out`
+### Step 176: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4800,7 +5220,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 158: `Brawlo: stand`
+### Step 177: `Brawlo: stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4833,7 +5253,7 @@ You stand up.
 
 </details>
 
-### Step 159: `Brawlo: look in corpse`
+### Step 178: `Brawlo: look in corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4856,7 +5276,7 @@ The corpse of Brawlo holds:
 
 </details>
 
-### Step 160: `Brawlo: get all corpse`
+### Step 179: `Brawlo: get all corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4897,7 +5317,7 @@ You get a map of the city of Midgaard from the corpse of Brawlo.
 
 </details>
 
-### Step 161: `Brawlo: sacrifice corpse`
+### Step 180: `Brawlo: sacrifice corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4930,7 +5350,7 @@ Mota gives you 3 silver coins for your sacrifice.
 
 </details>
 
-### Step 162: `Brawlo: wear all`
+### Step 181: `Brawlo: wear all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4970,7 +5390,7 @@ You light a war banner and hold it.
 
 </details>
 
-### Step 163: `Brawlo: wield sword`
+### Step 182: `Brawlo: wield sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4988,7 +5408,7 @@ You do not have that item.
 
 </details>
 
-### Step 164: `Harnessimp: purge`
+### Step 183: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5021,7 +5441,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 165: `Harnessimp: purge foe`
+### Step 184: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5039,7 +5459,7 @@ They aren't here.
 
 </details>
 
-### Step 166: `Harnessimp: stat char Brawlo`
+### Step 185: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5054,13 +5474,13 @@ Name: Brawlo
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 20/20  Mana: 100/100  Move: 100/100  Practices: 5
-Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 3  Exp: 1163
+Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 6  Exp: 1105
 Armor: pierce: 95  bash: 95  slash: 95  magic: 99
 Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 46  Hunger: 46  Full: 44  Drunk: 0
+Thirst: 45  Hunger: 45  Full: 42  Drunk: 0
 Carry number: 5  Carry weight: 14
-Age: 17  Played: 0  Last Level: 0  Timer: 0
+Age: 17  Played: 0  Last Level: 0  Timer: 1
 Act: player no_summon
 Comm: prompt combine
 Form: edible sentient biped mammal
@@ -5074,10 +5494,10 @@ Long  description: (none)
 
 </details>
 
-### Step 167: `Harnessimp: rngstat`
+### Step 186: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 527, port 527.
+RNG calls stock 844, port 844.
 
 #### Harnessimp
 
@@ -5093,7 +5513,7 @@ RNG calls: N
 
 </details>
 
-### Step 168: `Harnessimp: rngseed 140105`
+### Step 187: `Harnessimp: rngseed 140105`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 140105.
@@ -5111,7 +5531,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 169: `Harnessimp: load mob 3060`
+### Step 188: `Harnessimp: load mob 3060`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5144,7 +5564,7 @@ Harnessimp has created the cityguard!
 
 </details>
 
-### Step 170: `Harnessimp: string char cityguard name foe cityguard`
+### Step 189: `Harnessimp: string char cityguard name foe cityguard`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5161,7 +5581,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 171: `Harnessimp: load obj 3024`
+### Step 190: `Harnessimp: load obj 3024`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5194,7 +5614,7 @@ Harnessimp has created a mace!
 
 </details>
 
-### Step 172: `Harnessimp: give mace foe`
+### Step 191: `Harnessimp: give mace foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5227,7 +5647,7 @@ Harnessimp gives a mace to the cityguard.
 
 </details>
 
-### Step 173: `Harnessimp: force foe wield mace`
+### Step 192: `Harnessimp: force foe wield mace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5261,7 +5681,7 @@ The cityguard wields a mace.
 
 </details>
 
-### Step 174: `Brawlo: kill foe`
+### Step 193: `Brawlo: kill foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5280,19 +5700,20 @@ The cityguard is in excellent condition.
 
 </details>
 
-### Step 175: `step 11`
+### Step 194: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The cityguard's pound hits Brawlo.
+The cityguard's pound injures Brawlo.
+Brawlo's slash scratches the cityguard.
 
 <<20>>
 ```
@@ -5307,20 +5728,20 @@ Same on both (7 lines).
 
 ```text
 
-The cityguard's pound hits you.
+The cityguard's pound injures you.
 That really did HURT!
-The cityguard parries your attack.
-The cityguard is in excellent condition.
+Your slash scratches the cityguard.
+The cityguard has a few scratches.
 
-<<8>>
+<<6>>
 ```
 
 </details>
 
-### Step 176: `Harnessimp: rngstat`
+### Step 195: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 153, port 153.
+RNG calls stock 154, port 154.
 
 #### Harnessimp
 
@@ -5336,7 +5757,7 @@ RNG calls: N
 
 </details>
 
-### Step 177: `step 11`
+### Step 196: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -5350,7 +5771,7 @@ Same on both (8 lines).
 
 The cityguard's pound hits Brawlo.
 Brawlo is incapacitated and will slowly die, if not aided.
-The cityguard's pound mauls Brawlo.
+The cityguard's pound wounds Brawlo.
 Brawlo is DEAD!!
 You hear Brawlo's death cry.
 
@@ -5361,7 +5782,7 @@ You hear Brawlo's death cry.
 
 #### Brawlo
 
-Same on both (7 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -5373,14 +5794,17 @@ You have been KILLED!!
 
 
 <<1>>
+The healer utters the words 'judicandus sausabru'.
+
+<<1>>
 ```
 
 </details>
 
-### Step 178: `Harnessimp: rngstat`
+### Step 197: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 260, port 260.
+RNG calls stock 269, port 269.
 
 #### Harnessimp
 
@@ -5396,7 +5820,7 @@ RNG calls: N
 
 </details>
 
-### Step 179: `Harnessimp: peace`
+### Step 198: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5414,10 +5838,10 @@ Ok.
 
 </details>
 
-### Step 180: `Harnessimp: rngstat`
+### Step 199: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 260, port 260.
+RNG calls stock 269, port 269.
 
 #### Harnessimp
 
@@ -5433,7 +5857,7 @@ RNG calls: N
 
 </details>
 
-### Step 181: `Harnessimp: transfer Brawlo`
+### Step 200: `Harnessimp: transfer Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5475,7 +5899,7 @@ Harnessimp the Swordpupil is here.
 
 </details>
 
-### Step 182: `Harnessimp: restore Brawlo`
+### Step 201: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5508,7 +5932,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 183: `Brawlo: wait_out`
+### Step 202: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5525,7 +5949,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 184: `Brawlo: stand`
+### Step 203: `Brawlo: stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5558,7 +5982,7 @@ You stand up.
 
 </details>
 
-### Step 185: `Brawlo: look in corpse`
+### Step 204: `Brawlo: look in corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5581,7 +6005,7 @@ The corpse of Brawlo holds:
 
 </details>
 
-### Step 186: `Brawlo: get all corpse`
+### Step 205: `Brawlo: get all corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5622,7 +6046,7 @@ You get a map of the city of Midgaard from the corpse of Brawlo.
 
 </details>
 
-### Step 187: `Brawlo: sacrifice corpse`
+### Step 206: `Brawlo: sacrifice corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5655,7 +6079,7 @@ Mota gives you 3 silver coins for your sacrifice.
 
 </details>
 
-### Step 188: `Brawlo: wear all`
+### Step 207: `Brawlo: wear all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5695,7 +6119,7 @@ You light a war banner and hold it.
 
 </details>
 
-### Step 189: `Brawlo: wield sword`
+### Step 208: `Brawlo: wield sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5713,7 +6137,7 @@ You do not have that item.
 
 </details>
 
-### Step 190: `Harnessimp: purge`
+### Step 209: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5746,7 +6170,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 191: `Harnessimp: purge foe`
+### Step 210: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5764,7 +6188,7 @@ They aren't here.
 
 </details>
 
-### Step 192: `Harnessimp: stat char Brawlo`
+### Step 211: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5779,11 +6203,11 @@ Name: Brawlo
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 20/20  Mana: 100/100  Move: 100/100  Practices: 5
-Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 6  Exp: 1105
+Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 9  Exp: 1085
 Armor: pierce: 95  bash: 95  slash: 95  magic: 99
 Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 46  Hunger: 46  Full: 44  Drunk: 0
+Thirst: 45  Hunger: 45  Full: 42  Drunk: 0
 Carry number: 5  Carry weight: 14
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
@@ -5799,7 +6223,7 @@ Long  description: (none)
 
 </details>
 
-### Step 193: `Harnessimp: rngstat`
+### Step 212: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 610, port 610.
@@ -5818,7 +6242,7 @@ RNG calls: N
 
 </details>
 
-### Step 194: `Harnessimp: rngseed 140106`
+### Step 213: `Harnessimp: rngseed 140106`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 140106.
@@ -5836,7 +6260,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 195: `Harnessimp: load mob 3161`
+### Step 214: `Harnessimp: load mob 3161`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5869,7 +6293,7 @@ Harnessimp has created Lister!
 
 </details>
 
-### Step 196: `Harnessimp: string char lister name foe lister`
+### Step 215: `Harnessimp: string char lister name foe lister`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5886,7 +6310,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 197: `Brawlo: kill foe`
+### Step 216: `Brawlo: kill foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5905,7 +6329,7 @@ Lister is in excellent condition.
 
 </details>
 
-### Step 198: `step 11`
+### Step 217: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -5946,7 +6370,7 @@ You have been KILLED!!
 
 </details>
 
-### Step 199: `Harnessimp: rngstat`
+### Step 218: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 141, port 141.
@@ -5965,7 +6389,7 @@ RNG calls: N
 
 </details>
 
-### Step 200: `Harnessimp: peace`
+### Step 219: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5983,7 +6407,7 @@ Ok.
 
 </details>
 
-### Step 201: `Harnessimp: rngstat`
+### Step 220: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 141, port 141.
@@ -6002,7 +6426,7 @@ RNG calls: N
 
 </details>
 
-### Step 202: `Harnessimp: transfer Brawlo`
+### Step 221: `Harnessimp: transfer Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6044,7 +6468,7 @@ Harnessimp the Swordpupil is here.
 
 </details>
 
-### Step 203: `Harnessimp: restore Brawlo`
+### Step 222: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6077,7 +6501,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 204: `Brawlo: wait_out`
+### Step 223: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6094,7 +6518,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 205: `Brawlo: stand`
+### Step 224: `Brawlo: stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6127,7 +6551,7 @@ You stand up.
 
 </details>
 
-### Step 206: `Brawlo: look in corpse`
+### Step 225: `Brawlo: look in corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6150,7 +6574,7 @@ The corpse of Brawlo holds:
 
 </details>
 
-### Step 207: `Brawlo: get all corpse`
+### Step 226: `Brawlo: get all corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6191,7 +6615,7 @@ You get a map of the city of Midgaard from the corpse of Brawlo.
 
 </details>
 
-### Step 208: `Brawlo: sacrifice corpse`
+### Step 227: `Brawlo: sacrifice corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6224,7 +6648,7 @@ Mota gives you 3 silver coins for your sacrifice.
 
 </details>
 
-### Step 209: `Brawlo: wear all`
+### Step 228: `Brawlo: wear all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6264,7 +6688,7 @@ You light a war banner and hold it.
 
 </details>
 
-### Step 210: `Brawlo: wield sword`
+### Step 229: `Brawlo: wield sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6282,7 +6706,7 @@ You do not have that item.
 
 </details>
 
-### Step 211: `Harnessimp: purge`
+### Step 230: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6315,7 +6739,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 212: `Harnessimp: purge foe`
+### Step 231: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6347,691 +6771,7 @@ Harnessimp purges Lister.
 
 </details>
 
-### Step 213: `Harnessimp: stat char Brawlo`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (20 lines).
-
-<details><summary>output</summary>
-
-```text
-Name: Brawlo
-Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
-Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: 20/20  Mana: 100/100  Move: 100/100  Practices: 5
-Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 9  Exp: 1085
-Armor: pierce: 95  bash: 95  slash: 95  magic: 99
-Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
-Fighting: (none)
-Thirst: 45  Hunger: 45  Full: 42  Drunk: 0
-Carry number: 5  Carry weight: 14
-Age: 17  Played: 0  Last Level: 0  Timer: 1
-Act: player no_summon
-Comm: prompt combine
-Form: edible sentient biped mammal
-Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Master: (none)  Leader: (none)  Pet: (none)
-Short description:
-Long  description: (none)
-
-<<20>>
-```
-
-</details>
-
-### Step 214: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 248, port 248.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 215: `Harnessimp: rngseed 140107`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-Seeded both servers with 140107.
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 216: `Harnessimp: load mob 3027`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created the knight!
-
-<<20>>
-```
-
-</details>
-
-### Step 217: `Harnessimp: string char knight name foe knight`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 218: `Harnessimp: load obj 3029`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created a flail!
-
-<<20>>
-```
-
-</details>
-
-### Step 219: `Harnessimp: give flail foe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You give a flail to the knight.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp gives a flail to the knight.
-
-<<20>>
-```
-
-</details>
-
-### Step 220: `Harnessimp: force foe wield flail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The knight wields a flail.
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The knight wields a flail.
-
-<<20>>
-```
-
-</details>
-
-### Step 221: `Brawlo: kill foe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The knight parries your attack.
-The knight is in excellent condition.
-
-<<20>>
-```
-
-</details>
-
-### Step 222: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Harnessimp
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The knight's pound mauls Brawlo.
-Brawlo is stunned, but will probably recover.
-The knight's pound mauls Brawlo.
-Brawlo is DEAD!!
-Brawlo's head is shattered, and his brains splash all over you.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The knight's pound mauls you.
-You are stunned, but will probably recover.
-You have been KILLED!!
-
-
-<<1>>
-```
-
-</details>
-
-### Step 223: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 113, port 113.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 224: `Harnessimp: peace`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 225: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 113, port 113.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 226: `Harnessimp: transfer Brawlo`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-Brawlo arrives from a puff of smoke.
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (13 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has transferred you.
-Limbo
-  You are floating in a formless void, detached from all sensation of physical
-matter, surrounded by swirling glowing light, which fades into the relative
-darkness around you without any trace of edges or shadow.
-   There is a "No Tipping" notice pinned to the darkness.
-     The corpse of Brawlo is lying here.
-     The splattered brains of Brawlo are lying here.
-A knight is guarding the entrance.
-Harnessimp the Swordpupil is here.
-
-<<1>>
-```
-
-</details>
-
-### Step 227: `Harnessimp: restore Brawlo`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has restored you.
-
-<<20>>
-```
-
-</details>
-
-### Step 228: `Brawlo: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 229: `Brawlo: stand`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Brawlo stands up.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You stand up.
-
-<<20>>
-```
-
-</details>
-
-### Step 230: `Brawlo: look in corpse`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-The corpse of Brawlo holds:
-     (Glowing) a war banner
-     a sub issue vest
-     a sub issue sword
-     a sub issue shield
-     a map of the city of Midgaard
-
-<<20>>
-```
-
-</details>
-
-### Step 231: `Brawlo: get all corpse`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Brawlo gets a war banner from the corpse of Brawlo.
-Brawlo gets a sub issue vest from the corpse of Brawlo.
-Brawlo gets a sub issue sword from the corpse of Brawlo.
-Brawlo gets a sub issue shield from the corpse of Brawlo.
-Brawlo gets a map of the city of Midgaard from the corpse of Brawlo.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-You get a war banner from the corpse of Brawlo.
-You get a sub issue vest from the corpse of Brawlo.
-You get a sub issue sword from the corpse of Brawlo.
-You get a sub issue shield from the corpse of Brawlo.
-You get a map of the city of Midgaard from the corpse of Brawlo.
-
-<<20>>
-```
-
-</details>
-
-### Step 232: `Brawlo: sacrifice corpse`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Brawlo sacrifices the corpse of Brawlo to Mota.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Mota gives you 3 silver coins for your sacrifice.
-
-<<20>>
-```
-
-</details>
-
-### Step 233: `Brawlo: wear all`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Brawlo wears a sub issue shield as a shield.
-Brawlo wields a sub issue sword.
-Brawlo wears a sub issue vest on his torso.
-Brawlo lights a war banner and holds it.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-You wear a sub issue shield as a shield.
-You wield a sub issue sword.
-A sub issue sword feels a little clumsy in your hands.
-You wear a sub issue vest on your torso.
-You light a war banner and hold it.
-
-<<20>>
-```
-
-</details>
-
-### Step 234: `Brawlo: wield sword`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You do not have that item.
-
-<<20>>
-```
-
-</details>
-
-### Step 235: `Harnessimp: purge`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp purges the room!
-
-<<20>>
-```
-
-</details>
-
-### Step 236: `Harnessimp: purge foe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp purges the knight.
-
-<<20>>
-```
-
-</details>
-
-### Step 237: `Harnessimp: stat char Brawlo`
+### Step 232: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7066,10 +6806,10 @@ Long  description: (none)
 
 </details>
 
-### Step 238: `Harnessimp: rngstat`
+### Step 233: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 216, port 216.
+RNG calls stock 241, port 241.
 
 #### Harnessimp
 
@@ -7085,7 +6825,690 @@ RNG calls: N
 
 </details>
 
-### Step 239: `Harnessimp: rngseed 140108`
+### Step 234: `Harnessimp: rngseed 140107`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+Seeded both servers with 140107.
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 235: `Harnessimp: load mob 3027`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created the knight!
+
+<<20>>
+```
+
+</details>
+
+### Step 236: `Harnessimp: string char knight name foe knight`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 237: `Harnessimp: load obj 3029`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a flail!
+
+<<20>>
+```
+
+</details>
+
+### Step 238: `Harnessimp: give flail foe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You give a flail to the knight.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives a flail to the knight.
+
+<<20>>
+```
+
+</details>
+
+### Step 239: `Harnessimp: force foe wield flail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The knight wields a flail.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The knight wields a flail.
+
+<<20>>
+```
+
+</details>
+
+### Step 240: `Brawlo: kill foe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The knight parries your attack.
+The knight is in excellent condition.
+
+<<20>>
+```
+
+</details>
+
+### Step 241: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The knight's pound mauls Brawlo.
+Brawlo is incapacitated and will slowly die, if not aided.
+The knight's pound mauls Brawlo.
+Brawlo is DEAD!!
+You hear Brawlo's death cry.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The knight's pound mauls you.
+You are incapacitated and will slowly die, if not aided.
+You have been KILLED!!
+
+
+<<1>>
+```
+
+</details>
+
+### Step 242: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 113, port 113.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 243: `Harnessimp: peace`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 244: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 113, port 113.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 245: `Harnessimp: transfer Brawlo`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Brawlo arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (12 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Limbo
+  You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
+     The corpse of Brawlo is lying here.
+A knight is guarding the entrance.
+Harnessimp the Swordpupil is here.
+
+<<1>>
+```
+
+</details>
+
+### Step 246: `Harnessimp: restore Brawlo`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<20>>
+```
+
+</details>
+
+### Step 247: `Brawlo: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 248: `Brawlo: stand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo stands up.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stand up.
+
+<<20>>
+```
+
+</details>
+
+### Step 249: `Brawlo: look in corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+The corpse of Brawlo holds:
+     (Glowing) a war banner
+     a sub issue vest
+     a sub issue sword
+     a sub issue shield
+     a map of the city of Midgaard
+
+<<20>>
+```
+
+</details>
+
+### Step 250: `Brawlo: get all corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo gets a war banner from the corpse of Brawlo.
+Brawlo gets a sub issue vest from the corpse of Brawlo.
+Brawlo gets a sub issue sword from the corpse of Brawlo.
+Brawlo gets a sub issue shield from the corpse of Brawlo.
+Brawlo gets a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You get a war banner from the corpse of Brawlo.
+You get a sub issue vest from the corpse of Brawlo.
+You get a sub issue sword from the corpse of Brawlo.
+You get a sub issue shield from the corpse of Brawlo.
+You get a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+### Step 251: `Brawlo: sacrifice corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo sacrifices the corpse of Brawlo to Mota.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Mota gives you 3 silver coins for your sacrifice.
+
+<<20>>
+```
+
+</details>
+
+### Step 252: `Brawlo: wear all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo wears a sub issue shield as a shield.
+Brawlo wields a sub issue sword.
+Brawlo wears a sub issue vest on his torso.
+Brawlo lights a war banner and holds it.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You wear a sub issue shield as a shield.
+You wield a sub issue sword.
+A sub issue sword feels a little clumsy in your hands.
+You wear a sub issue vest on your torso.
+You light a war banner and hold it.
+
+<<20>>
+```
+
+</details>
+
+### Step 253: `Brawlo: wield sword`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You do not have that item.
+
+<<20>>
+```
+
+</details>
+
+### Step 254: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the room!
+
+<<20>>
+```
+
+</details>
+
+### Step 255: `Harnessimp: purge foe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the knight.
+
+<<20>>
+```
+
+</details>
+
+### Step 256: `Harnessimp: stat char Brawlo`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (20 lines).
+
+<details><summary>output</summary>
+
+```text
+Name: Brawlo
+Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
+Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
+Hp: 20/20  Mana: 100/100  Move: 100/100  Practices: 5
+Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 15  Exp: 1077
+Armor: pierce: 95  bash: 95  slash: 95  magic: 99
+Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
+Fighting: (none)
+Thirst: 45  Hunger: 45  Full: 42  Drunk: 0
+Carry number: 5  Carry weight: 14
+Age: 17  Played: 0  Last Level: 0  Timer: 0
+Act: player no_summon
+Comm: prompt combine
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Master: (none)  Leader: (none)  Pet: (none)
+Short description:
+Long  description: (none)
+
+<<20>>
+```
+
+</details>
+
+### Step 257: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 217, port 217.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 258: `Harnessimp: rngseed 140108`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 140108.
@@ -7103,7 +7526,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 240: `Harnessimp: load mob 9011`
+### Step 259: `Harnessimp: load mob 9011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7142,7 +7565,7 @@ You have been KILLED!!
 
 </details>
 
-### Step 241: `Harnessimp: string char primus name foe primus`
+### Step 260: `Harnessimp: string char primus name foe primus`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7159,842 +7582,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 242: `Brawlo: kill foe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Nah... You feel too relaxed...
-
-<<1>>
-```
-
-</details>
-
-### Step 243: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 244: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 121, port 121.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 245: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 246: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 121, port 121.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 247: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 248: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 213, port 213.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 249: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 250: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 306, port 306.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 251: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 252: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 413, port 413.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 253: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 254: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 413, port 413.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 255: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 256: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 503, port 503.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 257: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 258: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 604, port 604.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 259: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 260: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 703, port 703.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 261: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 262: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 703, port 703.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 263: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 264: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 795, port 795.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 265: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus eugzagz'.
-
-<<1>>
-```
-
-</details>
-
-### Step 266: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 893, port 893.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 267: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Brawlo
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the word 'candusima'.
-You feel fully refreshed!
-
-<<1>>
-```
-
-</details>
-
-### Step 268: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 991, port 991.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 269: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 270: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 991, port 991.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 271: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 272: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1096, port 1096.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 273: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 274: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1196, port 1196.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 275: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 276: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1305, port 1305.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 277: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 278: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1305, port 1305.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 279: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 280: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1401, port 1401.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 281: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus sausabru'.
-
-<<8>>
-```
-
-</details>
-
-### Step 282: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1497, port 1497.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 283: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Brawlo
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the word 'abrazak'.
-You feel someone protecting you.
-
-<<8>>
-```
-
-</details>
-
-### Step 284: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1604, port 1604.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 285: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 286: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1604, port 1604.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 287: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 288: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1703, port 1703.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 289: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 290: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1810, port 1810.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 291: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 292: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1908, port 1908.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 293: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 294: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1908, port 1908.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 295: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 296: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2007, port 2007.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 297: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus noselacri'.
-
-<<8>>
-```
-
-</details>
-
-### Step 298: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2107, port 2107.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 299: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 300: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2209, port 2209.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 301: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 302: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2209, port 2209.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 303: `Harnessimp: peace`
+### Step 261: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8012,10 +7600,10 @@ Ok.
 
 </details>
 
-### Step 304: `Harnessimp: rngstat`
+### Step 262: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2304, port 2304.
+RNG calls stock 20, port 20.
 
 #### Harnessimp
 
@@ -8031,7 +7619,50 @@ RNG calls: N
 
 </details>
 
-### Step 305: `Harnessimp: restore Brawlo`
+### Step 263: `Harnessimp: transfer Brawlo`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Brawlo arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (13 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Limbo
+  You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
+     The corpse of Brawlo is lying here.
+     The torn-out heart of Brawlo is lying here.
+(White Aura) Primus, ruler of the Plane of Nirvana, forms out of an energy pool.
+Harnessimp the Swordpupil is here.
+
+<<1>>
+```
+
+</details>
+
+### Step 264: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8064,7 +7695,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 306: `Brawlo: wait_out`
+### Step 265: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8081,7 +7712,195 @@ Same on both (2 lines).
 
 </details>
 
-### Step 307: `Harnessimp: purge`
+### Step 266: `Brawlo: stand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo stands up.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stand up.
+
+<<20>>
+```
+
+</details>
+
+### Step 267: `Brawlo: look in corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+The corpse of Brawlo holds:
+     (Glowing) a war banner
+     a sub issue vest
+     a sub issue sword
+     a sub issue shield
+     a map of the city of Midgaard
+
+<<20>>
+```
+
+</details>
+
+### Step 268: `Brawlo: get all corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo gets a war banner from the corpse of Brawlo.
+Brawlo gets a sub issue vest from the corpse of Brawlo.
+Brawlo gets a sub issue sword from the corpse of Brawlo.
+Brawlo gets a sub issue shield from the corpse of Brawlo.
+Brawlo gets a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You get a war banner from the corpse of Brawlo.
+You get a sub issue vest from the corpse of Brawlo.
+You get a sub issue sword from the corpse of Brawlo.
+You get a sub issue shield from the corpse of Brawlo.
+You get a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+### Step 269: `Brawlo: sacrifice corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo sacrifices the corpse of Brawlo to Mota.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Mota gives you 3 silver coins for your sacrifice.
+
+<<20>>
+```
+
+</details>
+
+### Step 270: `Brawlo: wear all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo wears a sub issue shield as a shield.
+Brawlo wields a sub issue sword.
+Brawlo wears a sub issue vest on his torso.
+Brawlo lights a war banner and holds it.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You wear a sub issue shield as a shield.
+You wield a sub issue sword.
+A sub issue sword feels a little clumsy in your hands.
+You wear a sub issue vest on your torso.
+You light a war banner and hold it.
+
+<<20>>
+```
+
+</details>
+
+### Step 271: `Brawlo: wield sword`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You do not have that item.
+
+<<20>>
+```
+
+</details>
+
+### Step 272: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8099,7 +7918,22 @@ Ok.
 
 </details>
 
-### Step 308: `Harnessimp: purge foe`
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the room!
+
+<<20>>
+```
+
+</details>
+
+### Step 273: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8117,27 +7951,27 @@ They aren't here.
 
 </details>
 
-### Step 309: `Harnessimp: stat char Brawlo`
+### Step 274: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (21 lines).
+Same on both (20 lines).
 
 <details><summary>output</summary>
 
 ```text
 Name: Brawlo
-Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 3054
+Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 20/20  Mana: 100/100  Move: 100/100  Practices: 5
-Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 12  Exp: 1077
-Armor: pierce: 80  bash: 80  slash: 80  magic: 80
-Hit: 1  Dam: 2  Saves: 0  Size: medium  Position: resting  Wimpy: 0
+Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 18  Exp: 1076
+Armor: pierce: 95  bash: 95  slash: 95  magic: 99
+Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 44  Hunger: 44  Full: 40  Drunk: 0
-Carry number: 0  Carry weight: 0
+Thirst: 45  Hunger: 45  Full: 42  Drunk: 0
+Carry number: 5  Carry weight: 14
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
 Comm: prompt combine
@@ -8146,17 +7980,16 @@ Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
-Spell: 'armor' modifies armor class by -20 for 24 hours with bits none, level 40.
 
 <<20>>
 ```
 
 </details>
 
-### Step 310: `Harnessimp: rngstat`
+### Step 275: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2555, port 2555.
+RNG calls stock 372, port 372.
 
 #### Harnessimp
 
@@ -8172,7 +8005,7 @@ RNG calls: N
 
 </details>
 
-### Step 311: `Harnessimp: rngseed 140109`
+### Step 276: `Harnessimp: rngseed 140109`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 140109.
@@ -8190,7 +8023,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 312: `Harnessimp: load mob 3011`
+### Step 277: `Harnessimp: load mob 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8208,7 +8041,22 @@ Ok.
 
 </details>
 
-### Step 313: `Harnessimp: string char hassan name foe hassan`
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created Hassan!
+
+<<20>>
+```
+
+</details>
+
+### Step 278: `Harnessimp: string char hassan name foe hassan`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8225,7 +8073,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 314: `Harnessimp: load obj 3026`
+### Step 279: `Harnessimp: load obj 3026`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8243,7 +8091,22 @@ Ok.
 
 </details>
 
-### Step 315: `Harnessimp: give battle foe`
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a battle axe!
+
+<<20>>
+```
+
+</details>
+
+### Step 280: `Harnessimp: give battle foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8261,7 +8124,22 @@ You give a battle axe to Hassan.
 
 </details>
 
-### Step 316: `Harnessimp: force foe wield battle`
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives a battle axe to Hassan.
+
+<<20>>
+```
+
+</details>
+
+### Step 281: `Harnessimp: force foe wield battle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8280,53 +8158,6 @@ Ok.
 
 </details>
 
-### Step 317: `Brawlo: kill foe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Nah... You feel too relaxed...
-
-<<20>>
-```
-
-</details>
-
-### Step 318: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 319: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 98, port 98.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 320: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
 #### Brawlo
 
 Same on both (4 lines).
@@ -8335,85 +8166,16 @@ Same on both (4 lines).
 
 ```text
 
-The healer utters the word 'abrazak'.
+Hassan wields a battle axe.
 
 <<20>>
 ```
 
 </details>
 
-### Step 321: `Harnessimp: rngstat`
+### Step 282: `Brawlo: kill foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 193, port 193.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 322: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 323: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 287, port 287.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 324: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 325: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 287, port 287.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 326: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
 
 #### Brawlo
 
@@ -8422,232 +8184,56 @@ Same on both (4 lines).
 <details><summary>output</summary>
 
 ```text
-
-The healer utters the words 'judicandus sausabru'.
+Hassan dodges your attack.
+Hassan is in excellent condition.
 
 <<20>>
 ```
 
 </details>
 
-### Step 327: `Harnessimp: rngstat`
+### Step 283: `step 11`
 
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 382, port 382.
+Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
-RNG calls: N
+
+Hassan's chop DISMEMBERS Brawlo!
+Brawlo is DEAD!!
+Brawlo hits the ground ... DEAD.
 
 <<20>>
 ```
 
 </details>
-
-### Step 328: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 329: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 487, port 487.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 330: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 331: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 592, port 592.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 332: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 333: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 592, port 592.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 334: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 335: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 694, port 694.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 336: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 337: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 804, port 804.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 338: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 339: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 894, port 894.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 340: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 341: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 894, port 894.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 342: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
 
 #### Brawlo
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The healer utters the words 'judicandus dies'.
-You feel better!
+Hassan's chop DISMEMBERS you!
+You have been KILLED!!
 
-<<20>>
+
+<<1>>
 ```
 
 </details>
 
-### Step 343: `Harnessimp: rngstat`
+### Step 284: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 998, port 998.
+RNG calls stock 110, port 110.
 
 #### Harnessimp
 
@@ -8663,458 +8249,7 @@ RNG calls: N
 
 </details>
 
-### Step 344: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 345: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1113, port 1113.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 346: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the word 'abrazak'.
-
-<<20>>
-```
-
-</details>
-
-### Step 347: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1220, port 1220.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 348: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 349: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1220, port 1220.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 350: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 351: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1321, port 1321.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 352: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 353: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1429, port 1429.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 354: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the word 'abrazak'.
-
-<<20>>
-```
-
-</details>
-
-### Step 355: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1532, port 1532.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 356: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 357: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1532, port 1532.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 358: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 359: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1641, port 1641.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 360: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 361: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1736, port 1736.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 362: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 363: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1840, port 1840.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 364: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 365: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1840, port 1840.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 366: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 367: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1943, port 1943.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 368: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 369: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2051, port 2051.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 370: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 371: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2156, port 2156.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 372: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 373: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2156, port 2156.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 374: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 375: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2256, port 2256.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 376: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 377: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2354, port 2354.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 378: `Harnessimp: peace`
+### Step 285: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9132,10 +8267,10 @@ Ok.
 
 </details>
 
-### Step 379: `Harnessimp: rngstat`
+### Step 286: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2354, port 2354.
+RNG calls stock 110, port 110.
 
 #### Harnessimp
 
@@ -9151,7 +8286,49 @@ RNG calls: N
 
 </details>
 
-### Step 380: `Harnessimp: restore Brawlo`
+### Step 287: `Harnessimp: transfer Brawlo`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Brawlo arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (12 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Limbo
+  You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
+     The corpse of Brawlo is lying here.
+Hassan is here, waiting to dispense some justice.
+Harnessimp the Swordpupil is here.
+
+<<1>>
+```
+
+</details>
+
+### Step 288: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9184,7 +8361,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 381: `Brawlo: wait_out`
+### Step 289: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9201,7 +8378,195 @@ Same on both (2 lines).
 
 </details>
 
-### Step 382: `Harnessimp: purge`
+### Step 290: `Brawlo: stand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo stands up.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stand up.
+
+<<20>>
+```
+
+</details>
+
+### Step 291: `Brawlo: look in corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+The corpse of Brawlo holds:
+     (Glowing) a war banner
+     a sub issue vest
+     a sub issue sword
+     a sub issue shield
+     a map of the city of Midgaard
+
+<<20>>
+```
+
+</details>
+
+### Step 292: `Brawlo: get all corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo gets a war banner from the corpse of Brawlo.
+Brawlo gets a sub issue vest from the corpse of Brawlo.
+Brawlo gets a sub issue sword from the corpse of Brawlo.
+Brawlo gets a sub issue shield from the corpse of Brawlo.
+Brawlo gets a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You get a war banner from the corpse of Brawlo.
+You get a sub issue vest from the corpse of Brawlo.
+You get a sub issue sword from the corpse of Brawlo.
+You get a sub issue shield from the corpse of Brawlo.
+You get a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+### Step 293: `Brawlo: sacrifice corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo sacrifices the corpse of Brawlo to Mota.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Mota gives you 3 silver coins for your sacrifice.
+
+<<20>>
+```
+
+</details>
+
+### Step 294: `Brawlo: wear all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo wears a sub issue shield as a shield.
+Brawlo wields a sub issue sword.
+Brawlo wears a sub issue vest on his torso.
+Brawlo lights a war banner and holds it.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You wear a sub issue shield as a shield.
+You wield a sub issue sword.
+A sub issue sword feels a little clumsy in your hands.
+You wear a sub issue vest on your torso.
+You light a war banner and hold it.
+
+<<20>>
+```
+
+</details>
+
+### Step 295: `Brawlo: wield sword`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You do not have that item.
+
+<<20>>
+```
+
+</details>
+
+### Step 296: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9219,7 +8584,22 @@ Ok.
 
 </details>
 
-### Step 383: `Harnessimp: purge foe`
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the room!
+
+<<20>>
+```
+
+</details>
+
+### Step 297: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9236,27 +8616,42 @@ Same on both (2 lines).
 
 </details>
 
-### Step 384: `Harnessimp: stat char Brawlo`
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges Hassan.
+
+<<20>>
+```
+
+</details>
+
+### Step 298: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (21 lines).
+Same on both (20 lines).
 
 <details><summary>output</summary>
 
 ```text
 Name: Brawlo
-Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 3054
+Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 20/20  Mana: 100/100  Move: 100/100  Practices: 5
-Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 12  Exp: 1077
-Armor: pierce: 80  bash: 80  slash: 80  magic: 80
-Hit: 1  Dam: 2  Saves: 0  Size: medium  Position: resting  Wimpy: 0
+Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 21  Exp: 1076
+Armor: pierce: 95  bash: 95  slash: 95  magic: 99
+Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 42  Hunger: 42  Full: 36  Drunk: 0
-Carry number: 0  Carry weight: 0
+Thirst: 45  Hunger: 45  Full: 42  Drunk: 0
+Carry number: 5  Carry weight: 14
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
 Comm: prompt combine
@@ -9265,17 +8660,16 @@ Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
-Spell: 'armor' modifies armor class by -20 for 22 hours with bits none, level 40.
 
 <<20>>
 ```
 
 </details>
 
-### Step 385: `Harnessimp: rngstat`
+### Step 299: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2354, port 2354.
+RNG calls stock 203, port 203.
 
 #### Harnessimp
 
@@ -9291,7 +8685,7 @@ RNG calls: N
 
 </details>
 
-### Step 386: `Harnessimp: rngseed 140110`
+### Step 300: `Harnessimp: rngseed 140110`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 140110.
@@ -9309,7 +8703,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 387: `Harnessimp: load mob 10449`
+### Step 301: `Harnessimp: load mob 10449`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9327,7 +8721,22 @@ Ok.
 
 </details>
 
-### Step 388: `Harnessimp: string char lawyer name foe lawyer`
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created Lawyer from Hell!
+
+<<20>>
+```
+
+</details>
+
+### Step 302: `Harnessimp: string char lawyer name foe lawyer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9344,302 +8753,9 @@ Same on both (2 lines).
 
 </details>
 
-### Step 389: `Brawlo: kill foe`
+### Step 303: `Brawlo: kill foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Nah... You feel too relaxed...
-
-<<20>>
-```
-
-</details>
-
-### Step 390: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 391: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 246, port 246.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 392: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 393: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 344, port 344.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 394: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 395: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 434, port 434.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 396: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 397: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 532, port 532.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 398: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 399: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 532, port 532.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 400: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 401: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 632, port 632.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 402: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 403: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 734, port 734.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 404: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 405: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 836, port 836.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 406: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 407: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 836, port 836.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 408: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 409: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 932, port 932.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 410: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 411: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1033, port 1033.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 412: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
 
 #### Brawlo
 
@@ -9648,381 +8764,56 @@ Same on both (4 lines).
 <details><summary>output</summary>
 
 ```text
-
-The healer utters the words 'judicandus sausabru'.
+Lawyer from Hell parries your attack.
+Lawyer from Hell is in excellent condition.
 
 <<20>>
 ```
 
 </details>
 
-### Step 413: `Harnessimp: rngstat`
+### Step 304: `step 11`
 
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1128, port 1128.
+Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
-RNG calls: N
+
+Lawyer from Hell's pierce DISEMBOWELS Brawlo!
+Brawlo is DEAD!!
+Brawlo splatters blood on your armor.
 
 <<20>>
 ```
 
 </details>
-
-### Step 414: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 415: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1128, port 1128.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 416: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 417: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1233, port 1233.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 418: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 419: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1343, port 1343.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 420: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 421: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1437, port 1437.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 422: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 423: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1437, port 1437.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 424: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 425: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1549, port 1549.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 426: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 427: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1648, port 1648.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 428: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 429: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1751, port 1751.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 430: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 431: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1751, port 1751.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 432: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 433: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1857, port 1857.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 434: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 435: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1954, port 1954.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 436: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 437: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2059, port 2059.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 438: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 439: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2059, port 2059.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 440: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
 
 #### Brawlo
 
-Same on both (4 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The healer utters the words 'judicandus noselacri'.
+Lawyer from Hell's pierce DISEMBOWELS you!
+You have been KILLED!!
 
-<<20>>
+
+<<1>>
 ```
 
 </details>
 
-### Step 441: `Harnessimp: rngstat`
+### Step 305: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2170, port 2170.
+RNG calls stock 238, port 238.
 
 #### Harnessimp
 
@@ -10038,107 +8829,7 @@ RNG calls: N
 
 </details>
 
-### Step 442: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 443: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2272, port 2272.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 444: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 445: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2368, port 2368.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 446: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 447: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2368, port 2368.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 448: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-No output.
-
-### Step 449: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2475, port 2475.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 450: `Harnessimp: peace`
+### Step 306: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10156,10 +8847,10 @@ Ok.
 
 </details>
 
-### Step 451: `Harnessimp: rngstat`
+### Step 307: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2475, port 2475.
+RNG calls stock 238, port 238.
 
 #### Harnessimp
 
@@ -10175,7 +8866,49 @@ RNG calls: N
 
 </details>
 
-### Step 452: `Harnessimp: restore Brawlo`
+### Step 308: `Harnessimp: transfer Brawlo`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Brawlo arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (12 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Limbo
+  You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
+     The corpse of Brawlo is lying here.
+The Lawyer from Hell sits here, playing games on his laptop computer.
+Harnessimp the Swordpupil is here.
+
+<<1>>
+```
+
+</details>
+
+### Step 309: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10208,7 +8941,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 453: `Brawlo: wait_out`
+### Step 310: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10225,7 +8958,195 @@ Same on both (2 lines).
 
 </details>
 
-### Step 454: `Harnessimp: purge`
+### Step 311: `Brawlo: stand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo stands up.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stand up.
+
+<<20>>
+```
+
+</details>
+
+### Step 312: `Brawlo: look in corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+The corpse of Brawlo holds:
+     (Glowing) a war banner
+     a sub issue vest
+     a sub issue sword
+     a sub issue shield
+     a map of the city of Midgaard
+
+<<20>>
+```
+
+</details>
+
+### Step 313: `Brawlo: get all corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo gets a war banner from the corpse of Brawlo.
+Brawlo gets a sub issue vest from the corpse of Brawlo.
+Brawlo gets a sub issue sword from the corpse of Brawlo.
+Brawlo gets a sub issue shield from the corpse of Brawlo.
+Brawlo gets a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You get a war banner from the corpse of Brawlo.
+You get a sub issue vest from the corpse of Brawlo.
+You get a sub issue sword from the corpse of Brawlo.
+You get a sub issue shield from the corpse of Brawlo.
+You get a map of the city of Midgaard from the corpse of Brawlo.
+
+<<20>>
+```
+
+</details>
+
+### Step 314: `Brawlo: sacrifice corpse`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo sacrifices the corpse of Brawlo to Mota.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Mota gives you 3 silver coins for your sacrifice.
+
+<<20>>
+```
+
+</details>
+
+### Step 315: `Brawlo: wear all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo wears a sub issue shield as a shield.
+Brawlo wields a sub issue sword.
+Brawlo wears a sub issue vest on his torso.
+Brawlo lights a war banner and holds it.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+You wear a sub issue shield as a shield.
+You wield a sub issue sword.
+A sub issue sword feels a little clumsy in your hands.
+You wear a sub issue vest on your torso.
+You light a war banner and hold it.
+
+<<20>>
+```
+
+</details>
+
+### Step 316: `Brawlo: wield sword`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You do not have that item.
+
+<<20>>
+```
+
+</details>
+
+### Step 317: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10243,7 +9164,22 @@ Ok.
 
 </details>
 
-### Step 455: `Harnessimp: purge foe`
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the room!
+
+<<20>>
+```
+
+</details>
+
+### Step 318: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10261,27 +9197,27 @@ They aren't here.
 
 </details>
 
-### Step 456: `Harnessimp: stat char Brawlo`
+### Step 319: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (21 lines).
+Same on both (20 lines).
 
 <details><summary>output</summary>
 
 ```text
 Name: Brawlo
-Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 3054
+Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 20/20  Mana: 100/100  Move: 100/100  Practices: 5
-Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 12  Exp: 1077
-Armor: pierce: 80  bash: 80  slash: 80  magic: 80
-Hit: 1  Dam: 2  Saves: 0  Size: medium  Position: resting  Wimpy: 0
+Lv: 1  Class: warrior  Align: 0  Gold: 0  Silver: 24  Exp: 1076
+Armor: pierce: 95  bash: 95  slash: 95  magic: 99
+Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 41  Hunger: 41  Full: 34  Drunk: 0
-Carry number: 0  Carry weight: 0
+Thirst: 45  Hunger: 45  Full: 42  Drunk: 0
+Carry number: 5  Carry weight: 14
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
 Comm: prompt combine
@@ -10290,17 +9226,16 @@ Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
-Spell: 'armor' modifies armor class by -20 for 21 hours with bits none, level 40.
 
 <<20>>
 ```
 
 </details>
 
-### Step 457: `Harnessimp: rngstat`
+### Step 320: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2833, port 2833.
+RNG calls stock 581, port 581.
 
 #### Harnessimp
 
@@ -10316,7 +9251,7 @@ RNG calls: N
 
 </details>
 
-### Step 458: `Brawlo: score`
+### Step 321: `Brawlo: score`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10331,12 +9266,12 @@ You are Brawlo the Swordpupil, level 1, 17 years old (0 hours).
 Race: human  Sex: male  Class: warrior
 You have 20/20 hit, 100/100 mana, 100/100 movement.
 You have 5 practices and 3 training sessions.
-You are carrying 0/46 items with weight 0/167 pounds.
+You are carrying 5/46 items with weight 14/167 pounds.
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-You have scored 1077 exp, and have 0 gold and 12 silver coins.
-You need 923 exp to level.
+You have scored 1076 exp, and have 0 gold and 24 silver coins.
+You need 924 exp to level.
 Wimpy set to 0 hit points.
-You are resting.
+You are standing.
 You are defenseless against piercing.
 You are defenseless against bashing.
 You are defenseless against slashing.
@@ -10348,48 +9283,34 @@ You are neutral.
 
 </details>
 
-### Step 459: `Brawlo: equipment`
+### Step 322: `Brawlo: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Brawlo
 
-Same on both (4 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
 ```text
 You are using:
-Nothing.
+<used as light>     (Glowing) a war banner
+<worn on torso>     a sub issue vest
+<worn as shield>    a sub issue shield
+<wielded>           a sub issue sword
 
 <<20>>
 ```
 
 </details>
 
-### Step 460: `final drain`
+### Step 323: `final drain`
 
-Passes: stock 119, port 119 (ran 119).
+Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
 
-#### Brawlo
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the word 'candusima'.
-You feel fully refreshed!
-
-<<20>>
-The healer utters the word 'abrazak'.
-
-<<20>>
-```
-
-</details>
+No output.
 
 ## Triage
 
@@ -10407,8 +9328,8 @@ None.
 
 None.
 
-### Fixed before this run
+### Fixed before this run (Task 14 fix round 1)
 
-None: no run of this sweep showed a hunk.
+No hunk. The scenario missed a death in the load of Primus (aggressive: it kills the fighter from aggr_update in the `load mob` step), so the fighter stayed resting and Hassan and the Lawyer were never fought ("Nah... You feel too relaxed..."). The fight block now counts the load's steps.
 
-The Task 14 report (.superpowers/sdd/2026-10-12-parity-wave-4/task-14-report.md) lists each claimed branch's own text with its count in this report, and the planted divergences the sweeps caught.
+tests/tools/test_task14_reports.py checks that each claimed branch's own text is in this report, and the Task 14 report lists the counts and the planted divergences the sweeps caught.

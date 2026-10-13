@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git e49675f |
+| Port | git 331fa2b |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 8, 741 |
-| Steps | 1655, 10629 passes |
+| Steps | 1657, 10641 passes |
 
 ## Summary
 
@@ -795,501 +795,501 @@
 | 775 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 542 / 542 | same |
 | 776 | step 11 | 11 / 11 |  | same |
 | 777 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 553 / 553 | same |
-| 778 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 779 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 780 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 781 | step 23 | 23 / 23 |  | same |
-| 782 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 782 / 782 | same |
-| 783 | step 23 | 23 / 23 |  | same |
-| 784 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1011 / 1011 | same |
-| 785 | step 23 | 23 / 23 |  | same |
-| 786 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1120 / 1120 | same |
-| 787 | step 23 | 23 / 23 |  | same |
-| 788 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1350 / 1350 | same |
-| 789 | step 23 | 23 / 23 |  | same |
-| 790 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1462 / 1462 | same |
-| 791 | step 23 | 23 / 23 |  | same |
-| 792 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1687 / 1687 | same |
-| 793 | step 23 | 23 / 23 |  | same |
-| 794 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1804 / 1804 | same |
-| 795 | step 23 | 23 / 23 |  | same |
-| 796 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2030 / 2030 | same |
-| 797 | step 23 | 23 / 23 |  | same |
-| 798 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2136 / 2136 | same |
-| 799 | step 23 | 23 / 23 |  | same |
-| 800 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2364 / 2364 | same |
-| 801 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 802 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 803 | step 23 | 23 / 23 |  | same |
-| 804 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2479 / 2479 | same |
-| 805 | step 23 | 23 / 23 |  | same |
-| 806 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2715 / 2715 | same |
-| 807 | step 23 | 23 / 23 |  | same |
-| 808 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2822 / 2822 | same |
-| 809 | step 23 | 23 / 23 |  | same |
-| 810 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3050 / 3050 | same |
-| 811 | step 23 | 23 / 23 |  | same |
-| 812 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3154 / 3154 | same |
-| 813 | step 23 | 23 / 23 |  | same |
-| 814 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3374 / 3374 | same |
-| 815 | step 23 | 23 / 23 |  | same |
-| 816 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3484 / 3484 | same |
-| 817 | step 23 | 23 / 23 |  | same |
-| 818 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3706 / 3706 | same |
-| 819 | step 23 | 23 / 23 |  | same |
-| 820 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3816 / 3816 | same |
-| 821 | step 23 | 23 / 23 |  | same |
-| 822 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4055 / 4055 | same |
-| 823 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 824 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 825 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 826 | Harnessimp: set char Brawlo hp 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 827 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 828 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 829 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 830 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 831 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 832 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 833 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 834 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 835 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 836 | Harnessimp: set char Brawlo hp 12 | 1 (prompt) / 1 (prompt) |  | same |
-| 837 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 838 | Brawlo: remove sword | 1 (prompt) / 1 (prompt) |  | same |
-| 839 | Harnessimp: rngseed 141022 | 1 (prompt) / 1 (prompt) |  | same |
-| 840 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
-| 841 | Harnessimp: string char beggar name foe beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 842 | Harnessimp: set char foe hp 500 | 1 (prompt) / 1 (prompt) |  | same |
-| 843 | Harnessimp: restore foe | 1 (prompt) / 1 (prompt) |  | same |
-| 844 | Harnessimp: force foe kill Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 845 | step 11 | 11 / 11 |  | same |
-| 846 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 145 / 145 | same |
-| 847 | step 11 | 11 / 11 |  | same |
-| 848 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 295 / 295 | same |
-| 849 | step 11 | 11 / 11 |  | same |
-| 850 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 318 / 318 | same |
-| 851 | step 11 | 11 / 11 |  | same |
-| 852 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 364 / 364 | same |
-| 853 | step 11 | 11 / 11 |  | same |
-| 854 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 414 / 414 | same |
-| 855 | step 11 | 11 / 11 |  | same |
-| 856 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 449 / 449 | same |
-| 857 | step 11 | 11 / 11 |  | same |
-| 858 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 460 / 460 | same |
-| 859 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 860 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 861 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 862 | step 23 | 23 / 23 |  | same |
-| 863 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 515 / 515 | same |
+| 778 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 779 | Harnessimp: stat char foe | 1 (prompt) / 1 (prompt) |  | same |
+| 780 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 781 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 782 | step 23 | 23 / 23 |  | same |
+| 783 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 794 / 794 | same |
+| 784 | step 23 | 23 / 23 |  | same |
+| 785 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1019 / 1019 | same |
+| 786 | step 23 | 23 / 23 |  | same |
+| 787 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1129 / 1129 | same |
+| 788 | step 23 | 23 / 23 |  | same |
+| 789 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1358 / 1358 | same |
+| 790 | step 23 | 23 / 23 |  | same |
+| 791 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1478 / 1478 | same |
+| 792 | step 23 | 23 / 23 |  | same |
+| 793 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1719 / 1719 | same |
+| 794 | step 23 | 23 / 23 |  | same |
+| 795 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1829 / 1829 | same |
+| 796 | step 23 | 23 / 23 |  | same |
+| 797 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2053 / 2053 | same |
+| 798 | step 23 | 23 / 23 |  | same |
+| 799 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2159 / 2159 | same |
+| 800 | step 23 | 23 / 23 |  | same |
+| 801 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2394 / 2394 | same |
+| 802 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 803 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 804 | step 23 | 23 / 23 |  | same |
+| 805 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2505 / 2505 | same |
+| 806 | step 23 | 23 / 23 |  | same |
+| 807 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2738 / 2738 | same |
+| 808 | step 23 | 23 / 23 |  | same |
+| 809 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2854 / 2854 | same |
+| 810 | step 23 | 23 / 23 |  | same |
+| 811 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3085 / 3085 | same |
+| 812 | step 23 | 23 / 23 |  | same |
+| 813 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3204 / 3204 | same |
+| 814 | step 23 | 23 / 23 |  | same |
+| 815 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3427 / 3427 | same |
+| 816 | step 23 | 23 / 23 |  | same |
+| 817 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3540 / 3540 | same |
+| 818 | step 23 | 23 / 23 |  | same |
+| 819 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3768 / 3768 | same |
+| 820 | step 23 | 23 / 23 |  | same |
+| 821 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3879 / 3879 | same |
+| 822 | step 23 | 23 / 23 |  | same |
+| 823 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4112 / 4112 | same |
+| 824 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 825 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 826 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 827 | Harnessimp: set char Brawlo hp 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 828 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 829 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 830 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 831 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 832 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 833 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 834 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 835 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 836 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 837 | Harnessimp: set char Brawlo hp 12 | 1 (prompt) / 1 (prompt) |  | same |
+| 838 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 839 | Brawlo: remove sword | 1 (prompt) / 1 (prompt) |  | same |
+| 840 | Harnessimp: rngseed 141022 | 1 (prompt) / 1 (prompt) |  | same |
+| 841 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
+| 842 | Harnessimp: string char beggar name foe beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 843 | Harnessimp: set char foe hp 500 | 1 (prompt) / 1 (prompt) |  | same |
+| 844 | Harnessimp: restore foe | 1 (prompt) / 1 (prompt) |  | same |
+| 845 | Harnessimp: force foe kill Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 846 | step 11 | 11 / 11 |  | same |
+| 847 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 147 / 147 | same |
+| 848 | step 11 | 11 / 11 |  | same |
+| 849 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 294 / 294 | same |
+| 850 | step 11 | 11 / 11 |  | same |
+| 851 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 318 / 318 | same |
+| 852 | step 11 | 11 / 11 |  | same |
+| 853 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 364 / 364 | same |
+| 854 | step 11 | 11 / 11 |  | same |
+| 855 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 414 / 414 | same |
+| 856 | step 11 | 11 / 11 |  | same |
+| 857 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 449 / 449 | same |
+| 858 | step 11 | 11 / 11 |  | same |
+| 859 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 460 / 460 | same |
+| 860 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 861 | Harnessimp: stat char foe | 1 (prompt) / 1 (prompt) |  | same |
+| 862 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 863 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
 | 864 | step 23 | 23 / 23 |  | same |
-| 865 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 567 / 567 | same |
+| 865 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 515 / 515 | same |
 | 866 | step 23 | 23 / 23 |  | same |
-| 867 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 591 / 591 | same |
+| 867 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 567 / 567 | same |
 | 868 | step 23 | 23 / 23 |  | same |
-| 869 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 646 / 646 | same |
+| 869 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 591 / 591 | same |
 | 870 | step 23 | 23 / 23 |  | same |
-| 871 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 674 / 674 | same |
+| 871 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 646 / 646 | same |
 | 872 | step 23 | 23 / 23 |  | same |
-| 873 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 728 / 728 | same |
+| 873 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 674 / 674 | same |
 | 874 | step 23 | 23 / 23 |  | same |
-| 875 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 756 / 756 | same |
+| 875 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 728 / 728 | same |
 | 876 | step 23 | 23 / 23 |  | same |
-| 877 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 817 / 817 | same |
+| 877 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 756 / 756 | same |
 | 878 | step 23 | 23 / 23 |  | same |
-| 879 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 846 / 846 | same |
+| 879 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 817 / 817 | same |
 | 880 | step 23 | 23 / 23 |  | same |
-| 881 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 898 / 898 | same |
-| 882 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 883 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 884 | step 23 | 23 / 23 |  | same |
-| 885 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 924 / 924 | same |
+| 881 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 846 / 846 | same |
+| 882 | step 23 | 23 / 23 |  | same |
+| 883 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 898 / 898 | same |
+| 884 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 885 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 886 | step 23 | 23 / 23 |  | same |
-| 887 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 975 / 975 | same |
+| 887 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 924 / 924 | same |
 | 888 | step 23 | 23 / 23 |  | same |
-| 889 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1002 / 1002 | same |
+| 889 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 975 / 975 | same |
 | 890 | step 23 | 23 / 23 |  | same |
-| 891 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1053 / 1053 | same |
+| 891 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1002 / 1002 | same |
 | 892 | step 23 | 23 / 23 |  | same |
-| 893 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1080 / 1080 | same |
+| 893 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1053 / 1053 | same |
 | 894 | step 23 | 23 / 23 |  | same |
-| 895 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1133 / 1133 | same |
+| 895 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1080 / 1080 | same |
 | 896 | step 23 | 23 / 23 |  | same |
-| 897 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1157 / 1157 | same |
+| 897 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1133 / 1133 | same |
 | 898 | step 23 | 23 / 23 |  | same |
-| 899 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1214 / 1214 | same |
+| 899 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1157 / 1157 | same |
 | 900 | step 23 | 23 / 23 |  | same |
-| 901 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1240 / 1240 | same |
+| 901 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1214 / 1214 | same |
 | 902 | step 23 | 23 / 23 |  | same |
-| 903 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1298 / 1298 | same |
-| 904 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 905 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 906 | step 23 | 23 / 23 |  | same |
-| 907 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1326 / 1326 | same |
+| 903 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1240 / 1240 | same |
+| 904 | step 23 | 23 / 23 |  | same |
+| 905 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1298 / 1298 | same |
+| 906 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 907 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 908 | step 23 | 23 / 23 |  | same |
-| 909 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1376 / 1376 | same |
+| 909 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1326 / 1326 | same |
 | 910 | step 23 | 23 / 23 |  | same |
-| 911 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1400 / 1400 | same |
+| 911 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1376 / 1376 | same |
 | 912 | step 23 | 23 / 23 |  | same |
-| 913 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1453 / 1453 | same |
+| 913 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1400 / 1400 | same |
 | 914 | step 23 | 23 / 23 |  | same |
-| 915 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1481 / 1481 | same |
+| 915 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1453 / 1453 | same |
 | 916 | step 23 | 23 / 23 |  | same |
-| 917 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1532 / 1532 | same |
+| 917 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1481 / 1481 | same |
 | 918 | step 23 | 23 / 23 |  | same |
-| 919 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1559 / 1559 | same |
+| 919 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1532 / 1532 | same |
 | 920 | step 23 | 23 / 23 |  | same |
-| 921 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1622 / 1622 | same |
+| 921 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1559 / 1559 | same |
 | 922 | step 23 | 23 / 23 |  | same |
-| 923 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1649 / 1649 | same |
+| 923 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1622 / 1622 | same |
 | 924 | step 23 | 23 / 23 |  | same |
-| 925 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1706 / 1706 | same |
-| 926 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 927 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 928 | step 23 | 23 / 23 |  | same |
-| 929 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1734 / 1734 | same |
+| 925 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1649 / 1649 | same |
+| 926 | step 23 | 23 / 23 |  | same |
+| 927 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1706 / 1706 | same |
+| 928 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 929 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 930 | step 23 | 23 / 23 |  | same |
-| 931 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1789 / 1789 | same |
+| 931 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1763 / 1763 | same |
 | 932 | step 23 | 23 / 23 |  | same |
-| 933 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1816 / 1816 | same |
+| 933 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1789 / 1789 | same |
 | 934 | step 23 | 23 / 23 |  | same |
-| 935 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1869 / 1869 | same |
+| 935 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1842 / 1842 | same |
 | 936 | step 23 | 23 / 23 |  | same |
-| 937 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1897 / 1897 | same |
+| 937 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1869 / 1869 | same |
 | 938 | step 23 | 23 / 23 |  | same |
-| 939 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1953 / 1953 | same |
+| 939 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1925 / 1925 | same |
 | 940 | step 23 | 23 / 23 |  | same |
-| 941 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1979 / 1979 | same |
+| 941 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1953 / 1953 | same |
 | 942 | step 23 | 23 / 23 |  | same |
-| 943 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2049 / 2049 | same |
+| 943 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2020 / 2020 | same |
 | 944 | step 23 | 23 / 23 |  | same |
-| 945 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2076 / 2076 | same |
+| 945 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2049 / 2049 | same |
 | 946 | step 23 | 23 / 23 |  | same |
-| 947 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2134 / 2134 | same |
-| 948 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 949 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 950 | step 23 | 23 / 23 |  | same |
-| 951 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2187 / 2187 | same |
+| 947 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2104 / 2104 | same |
+| 948 | step 23 | 23 / 23 |  | same |
+| 949 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2134 / 2134 | same |
+| 950 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 951 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 952 | step 23 | 23 / 23 |  | same |
-| 953 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2215 / 2215 | same |
+| 953 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2187 / 2187 | same |
 | 954 | step 23 | 23 / 23 |  | same |
-| 955 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2273 / 2273 | same |
+| 955 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2215 / 2215 | same |
 | 956 | step 23 | 23 / 23 |  | same |
-| 957 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2301 / 2301 | same |
+| 957 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2273 / 2273 | same |
 | 958 | step 23 | 23 / 23 |  | same |
-| 959 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2354 / 2354 | same |
+| 959 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2301 / 2301 | same |
 | 960 | step 23 | 23 / 23 |  | same |
-| 961 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2381 / 2381 | same |
+| 961 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2354 / 2354 | same |
 | 962 | step 23 | 23 / 23 |  | same |
-| 963 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2440 / 2440 | same |
+| 963 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2381 / 2381 | same |
 | 964 | step 23 | 23 / 23 |  | same |
-| 965 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2466 / 2466 | same |
+| 965 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2440 / 2440 | same |
 | 966 | step 23 | 23 / 23 |  | same |
-| 967 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2520 / 2520 | same |
+| 967 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2466 / 2466 | same |
 | 968 | step 23 | 23 / 23 |  | same |
-| 969 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2549 / 2549 | same |
-| 970 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 971 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 972 | step 23 | 23 / 23 |  | same |
-| 973 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2599 / 2599 | same |
+| 969 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2520 / 2520 | same |
+| 970 | step 23 | 23 / 23 |  | same |
+| 971 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2549 / 2549 | same |
+| 972 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 973 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 974 | step 23 | 23 / 23 |  | same |
-| 975 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2626 / 2626 | same |
+| 975 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2599 / 2599 | same |
 | 976 | step 23 | 23 / 23 |  | same |
-| 977 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2679 / 2679 | same |
+| 977 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2626 / 2626 | same |
 | 978 | step 23 | 23 / 23 |  | same |
-| 979 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2704 / 2704 | same |
+| 979 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2679 / 2679 | same |
 | 980 | step 23 | 23 / 23 |  | same |
-| 981 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2755 / 2755 | same |
+| 981 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2704 / 2704 | same |
 | 982 | step 23 | 23 / 23 |  | same |
-| 983 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2783 / 2783 | same |
+| 983 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2755 / 2755 | same |
 | 984 | step 23 | 23 / 23 |  | same |
-| 985 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2845 / 2845 | same |
+| 985 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2783 / 2783 | same |
 | 986 | step 23 | 23 / 23 |  | same |
-| 987 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2870 / 2870 | same |
+| 987 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2845 / 2845 | same |
 | 988 | step 23 | 23 / 23 |  | same |
-| 989 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2923 / 2923 | same |
+| 989 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2870 / 2870 | same |
 | 990 | step 23 | 23 / 23 |  | same |
-| 991 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2948 / 2948 | same |
-| 992 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 993 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 994 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 995 | Harnessimp: set char Brawlo hp 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 996 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 997 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 998 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 999 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 1000 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 1001 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 1002 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 1003 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 1004 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 1005 | Harnessimp: set char Brawlo hp 12 | 1 (prompt) / 1 (prompt) |  | same |
-| 1006 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1007 | Brawlo: remove sword | 1 (prompt) / 1 (prompt) |  | same |
-| 1008 | Harnessimp: rngseed 141023 | 1 (prompt) / 1 (prompt) |  | same |
-| 1009 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
-| 1010 | Harnessimp: string char beggar name foe beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 1011 | Harnessimp: set char foe hp 500 | 1 (prompt) / 1 (prompt) |  | same |
-| 1012 | Harnessimp: restore foe | 1 (prompt) / 1 (prompt) |  | same |
-| 1013 | Harnessimp: force foe kill Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1014 | step 11 | 11 / 11 |  | same |
-| 1015 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 60 / 60 | same |
+| 991 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2923 / 2923 | same |
+| 992 | step 23 | 23 / 23 |  | same |
+| 993 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2948 / 2948 | same |
+| 994 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 995 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 996 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 997 | Harnessimp: set char Brawlo hp 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 998 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 999 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1000 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1001 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 1002 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 1003 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 1004 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 1005 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 1006 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1007 | Harnessimp: set char Brawlo hp 12 | 1 (prompt) / 1 (prompt) |  | same |
+| 1008 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1009 | Brawlo: remove sword | 1 (prompt) / 1 (prompt) |  | same |
+| 1010 | Harnessimp: rngseed 141023 | 1 (prompt) / 1 (prompt) |  | same |
+| 1011 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
+| 1012 | Harnessimp: string char beggar name foe beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 1013 | Harnessimp: set char foe hp 500 | 1 (prompt) / 1 (prompt) |  | same |
+| 1014 | Harnessimp: restore foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1015 | Harnessimp: force foe kill Brawlo | 1 (prompt) / 1 (prompt) |  | same |
 | 1016 | step 11 | 11 / 11 |  | same |
-| 1017 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 107 / 107 | same |
+| 1017 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 60 / 60 | same |
 | 1018 | step 11 | 11 / 11 |  | same |
-| 1019 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 152 / 152 | same |
+| 1019 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 107 / 107 | same |
 | 1020 | step 11 | 11 / 11 |  | same |
-| 1021 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 200 / 200 | same |
+| 1021 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 152 / 152 | same |
 | 1022 | step 11 | 11 / 11 |  | same |
-| 1023 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 214 / 214 | same |
+| 1023 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 200 / 200 | same |
 | 1024 | step 11 | 11 / 11 |  | same |
-| 1025 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 258 / 258 | same |
+| 1025 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 214 / 214 | same |
 | 1026 | step 11 | 11 / 11 |  | same |
-| 1027 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 303 / 303 | same |
+| 1027 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 258 / 258 | same |
 | 1028 | step 11 | 11 / 11 |  | same |
-| 1029 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 351 / 351 | same |
+| 1029 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 303 / 303 | same |
 | 1030 | step 11 | 11 / 11 |  | same |
-| 1031 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 364 / 364 | same |
+| 1031 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 351 / 351 | same |
 | 1032 | step 11 | 11 / 11 |  | same |
-| 1033 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 403 / 403 | same |
-| 1034 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 1035 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1033 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 364 / 364 | same |
+| 1034 | step 11 | 11 / 11 |  | same |
+| 1035 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 403 / 403 | same |
 | 1036 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1037 | step 23 | 23 / 23 |  | same |
-| 1038 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 460 / 460 | same |
-| 1039 | step 23 | 23 / 23 |  | same |
-| 1040 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 486 / 486 | same |
-| 1041 | step 23 | 23 / 23 |  | same |
-| 1042 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 538 / 538 | same |
-| 1043 | step 23 | 23 / 23 |  | same |
-| 1044 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 563 / 563 | same |
-| 1045 | step 23 | 23 / 23 |  | same |
-| 1046 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 618 / 618 | same |
-| 1047 | step 23 | 23 / 23 |  | same |
-| 1048 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 645 / 645 | same |
-| 1049 | step 23 | 23 / 23 |  | same |
-| 1050 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 698 / 698 | same |
-| 1051 | step 23 | 23 / 23 |  | same |
-| 1052 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 725 / 725 | same |
-| 1053 | step 23 | 23 / 23 |  | same |
-| 1054 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 784 / 784 | same |
-| 1055 | step 23 | 23 / 23 |  | same |
-| 1056 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 809 / 809 | same |
-| 1057 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1058 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1059 | step 23 | 23 / 23 |  | same |
-| 1060 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 873 / 873 | same |
-| 1061 | step 23 | 23 / 23 |  | same |
-| 1062 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 903 / 903 | same |
-| 1063 | step 23 | 23 / 23 |  | same |
-| 1064 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 955 / 955 | same |
-| 1065 | step 23 | 23 / 23 |  | same |
-| 1066 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 981 / 981 | same |
-| 1067 | step 23 | 23 / 23 |  | same |
-| 1068 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1038 / 1038 | same |
-| 1069 | step 23 | 23 / 23 |  | same |
-| 1070 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1065 / 1065 | same |
-| 1071 | step 23 | 23 / 23 |  | same |
-| 1072 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1118 / 1118 | same |
-| 1073 | step 23 | 23 / 23 |  | same |
-| 1074 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1145 / 1145 | same |
-| 1075 | step 23 | 23 / 23 |  | same |
-| 1076 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1201 / 1201 | same |
-| 1077 | step 23 | 23 / 23 |  | same |
-| 1078 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1226 / 1226 | same |
-| 1079 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1080 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1081 | step 23 | 23 / 23 |  | same |
-| 1082 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1284 / 1284 | same |
-| 1083 | step 23 | 23 / 23 |  | same |
-| 1084 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1312 / 1312 | same |
-| 1085 | step 23 | 23 / 23 |  | same |
-| 1086 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1369 / 1369 | same |
-| 1087 | step 23 | 23 / 23 |  | same |
-| 1088 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1394 / 1394 | same |
-| 1089 | step 23 | 23 / 23 |  | same |
-| 1090 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1444 / 1444 | same |
-| 1091 | step 23 | 23 / 23 |  | same |
-| 1092 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1471 / 1471 | same |
-| 1093 | step 23 | 23 / 23 |  | same |
-| 1094 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1525 / 1525 | same |
-| 1095 | step 23 | 23 / 23 |  | same |
-| 1096 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1551 / 1551 | same |
-| 1097 | step 23 | 23 / 23 |  | same |
-| 1098 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1605 / 1605 | same |
-| 1099 | step 23 | 23 / 23 |  | same |
-| 1100 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1633 / 1633 | same |
-| 1101 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1102 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1103 | step 23 | 23 / 23 |  | same |
-| 1104 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1696 / 1696 | same |
-| 1105 | step 23 | 23 / 23 |  | same |
-| 1106 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1945 / 1945 | same |
-| 1107 | step 23 | 23 / 23 |  | same |
-| 1108 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2072 / 2072 | same |
-| 1109 | step 23 | 23 / 23 |  | same |
-| 1110 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2323 / 2323 | same |
-| 1111 | step 23 | 23 / 23 |  | same |
-| 1112 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2452 / 2452 | same |
-| 1113 | step 23 | 23 / 23 |  | same |
-| 1114 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2712 / 2712 | same |
-| 1115 | step 23 | 23 / 23 |  | same |
-| 1116 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2847 / 2847 | same |
-| 1117 | step 23 | 23 / 23 |  | same |
-| 1118 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3100 / 3100 | same |
-| 1119 | step 23 | 23 / 23 |  | same |
-| 1120 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3226 / 3226 | same |
-| 1121 | step 23 | 23 / 23 |  | same |
-| 1122 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3468 / 3468 | same |
-| 1123 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1124 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1125 | step 23 | 23 / 23 |  | same |
-| 1126 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3598 / 3598 | same |
-| 1127 | step 23 | 23 / 23 |  | same |
-| 1128 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3843 / 3843 | same |
-| 1129 | step 23 | 23 / 23 |  | same |
-| 1130 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3965 / 3965 | same |
-| 1131 | step 23 | 23 / 23 |  | same |
-| 1132 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4226 / 4226 | same |
-| 1133 | step 23 | 23 / 23 |  | same |
-| 1134 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4351 / 4351 | same |
-| 1135 | step 23 | 23 / 23 |  | same |
-| 1136 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4598 / 4598 | same |
-| 1137 | step 23 | 23 / 23 |  | same |
-| 1138 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4719 / 4719 | same |
-| 1139 | step 23 | 23 / 23 |  | same |
-| 1140 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4985 / 4985 | same |
-| 1141 | step 23 | 23 / 23 |  | same |
-| 1142 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5101 / 5101 | same |
-| 1143 | step 23 | 23 / 23 |  | same |
-| 1144 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5352 / 5352 | same |
-| 1145 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1146 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1147 | step 23 | 23 / 23 |  | same |
-| 1148 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5492 / 5492 | same |
-| 1149 | step 23 | 23 / 23 |  | same |
-| 1150 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5744 / 5744 | same |
-| 1151 | step 23 | 23 / 23 |  | same |
-| 1152 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5873 / 5873 | same |
-| 1153 | step 23 | 23 / 23 |  | same |
-| 1154 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6126 / 6126 | same |
-| 1155 | step 23 | 23 / 23 |  | same |
-| 1156 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6256 / 6256 | same |
-| 1157 | step 23 | 23 / 23 |  | same |
-| 1158 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6496 / 6496 | same |
-| 1159 | step 23 | 23 / 23 |  | same |
-| 1160 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6613 / 6613 | same |
-| 1161 | step 23 | 23 / 23 |  | same |
-| 1162 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6876 / 6876 | same |
-| 1163 | step 23 | 23 / 23 |  | same |
-| 1164 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 7000 / 7000 | same |
-| 1165 | step 23 | 23 / 23 |  | same |
-| 1166 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 7265 / 7265 | same |
-| 1167 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1168 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1169 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1170 | Harnessimp: set char Brawlo hp 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 1171 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1172 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1173 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1174 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 1175 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 1176 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 1177 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 1178 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 1179 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 1180 | Harnessimp: advance Brawlo 5 | 1 (prompt) / 1 (prompt) |  | same |
-| 1181 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1182 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1183 | Harnessimp: rngseed 141024 | 1 (prompt) / 1 (prompt) |  | same |
-| 1184 | Harnessimp: load mob 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 1185 | Harnessimp: string char hassan name foe hassan | 1 (prompt) / 1 (prompt) |  | same |
-| 1186 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
-| 1187 | step 11 | 11 / 11 |  | same |
-| 1188 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 169 / 169 | same |
-| 1189 | step 11 | 11 / 11 |  | same |
-| 1190 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 306 / 306 | same |
-| 1191 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 1192 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
-| 1193 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1194 | Brawlo: look | 1 (prompt) / 1 (prompt) |  | same |
-| 1195 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1196 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 1197 | Pardner: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 1198 | Pardner: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 1199 | Harnessimp: set obj corpse timer 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1200 | step 23 | 23 / 23 |  | same |
-| 1201 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 560 / 560 | same |
-| 1202 | step 23 | 23 / 23 |  | same |
-| 1203 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 685 / 685 | same |
-| 1204 | step 23 | 23 / 23 |  | same |
-| 1205 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 943 / 943 | same |
-| 1206 | step 23 | 23 / 23 |  | same |
-| 1207 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1064 / 1064 | same |
-| 1208 | step 23 | 23 / 23 |  | same |
-| 1209 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1319 / 1319 | same |
-| 1210 | step 23 | 23 / 23 |  | same |
-| 1211 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1440 / 1440 | same |
-| 1212 | step 23 | 23 / 23 |  | same |
-| 1213 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1710 / 1710 | same |
-| 1214 | step 23 | 23 / 23 |  | same |
-| 1215 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1842 / 1842 | same |
-| 1216 | step 23 | 23 / 23 |  | same |
-| 1217 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2104 / 2104 | same |
-| 1218 | step 23 | 23 / 23 |  | same |
-| 1219 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2226 / 2226 | same |
-| 1220 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1221 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1222 | step 23 | 23 / 23 |  | same |
-| 1223 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2472 / 2472 | same |
-| 1224 | step 23 | 23 / 23 |  | same |
-| 1225 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2603 / 2603 | same |
-| 1226 | step 23 | 23 / 23 |  | same |
-| 1227 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2848 / 2848 | same |
-| 1228 | step 23 | 23 / 23 |  | same |
-| 1229 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2965 / 2965 | same |
-| 1230 | step 23 | 23 / 23 |  | same |
-| 1231 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3223 / 3223 | same |
-| 1232 | step 23 | 23 / 23 |  | same |
-| 1233 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3344 / 3344 | same |
-| 1234 | step 23 | 23 / 23 |  | same |
-| 1235 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3601 / 3601 | same |
-| 1236 | step 23 | 23 / 23 |  | same |
-| 1237 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3719 / 3719 | same |
-| 1238 | step 23 | 23 / 23 |  | same |
-| 1239 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3986 / 3986 | same |
-| 1240 | step 23 | 23 / 23 |  | same |
-| 1241 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4107 / 4107 | same |
-| 1242 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1243 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1244 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 1245 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1246 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1247 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1248 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 1249 | Brawlo: get all | 1 (prompt) / 1 (prompt) |  | same |
-| 1250 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 1251 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 1252 | Harnessimp: advance Brawlo 20 | 1 (prompt) / 1 (prompt) |  | same |
-| 1253 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
-| 1254 | Harnessimp: rngseed 141025 | 1 (prompt) / 1 (prompt) |  | same |
-| 1255 | Harnessimp: load mob 3063 | 1 (prompt) / 1 (prompt) |  | same |
-| 1256 | Harnessimp: string char vagabond name foe vagabond | 1 (prompt) / 1 (prompt) |  | same |
-| 1257 | Harnessimp: load obj 3020 | 1 (prompt) / 1 (prompt) |  | same |
-| 1258 | Harnessimp: give dagger foe | 1 (prompt) / 1 (prompt) |  | same |
-| 1259 | Harnessimp: force foe wield dagger | 1 (prompt) / 1 (prompt) |  | same |
-| 1260 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1037 | Harnessimp: stat char foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1038 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 1039 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1040 | step 23 | 23 / 23 |  | same |
+| 1041 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 460 / 460 | same |
+| 1042 | step 23 | 23 / 23 |  | same |
+| 1043 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 486 / 486 | same |
+| 1044 | step 23 | 23 / 23 |  | same |
+| 1045 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 538 / 538 | same |
+| 1046 | step 23 | 23 / 23 |  | same |
+| 1047 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 563 / 563 | same |
+| 1048 | step 23 | 23 / 23 |  | same |
+| 1049 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 618 / 618 | same |
+| 1050 | step 23 | 23 / 23 |  | same |
+| 1051 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 645 / 645 | same |
+| 1052 | step 23 | 23 / 23 |  | same |
+| 1053 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 698 / 698 | same |
+| 1054 | step 23 | 23 / 23 |  | same |
+| 1055 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 725 / 725 | same |
+| 1056 | step 23 | 23 / 23 |  | same |
+| 1057 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 784 / 784 | same |
+| 1058 | step 23 | 23 / 23 |  | same |
+| 1059 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 809 / 809 | same |
+| 1060 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1061 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1062 | step 23 | 23 / 23 |  | same |
+| 1063 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 873 / 873 | same |
+| 1064 | step 23 | 23 / 23 |  | same |
+| 1065 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 929 / 929 | same |
+| 1066 | step 23 | 23 / 23 |  | same |
+| 1067 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 955 / 955 | same |
+| 1068 | step 23 | 23 / 23 |  | same |
+| 1069 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1007 / 1007 | same |
+| 1070 | step 23 | 23 / 23 |  | same |
+| 1071 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1038 / 1038 | same |
+| 1072 | step 23 | 23 / 23 |  | same |
+| 1073 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1092 / 1092 | same |
+| 1074 | step 23 | 23 / 23 |  | same |
+| 1075 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1118 / 1118 | same |
+| 1076 | step 23 | 23 / 23 |  | same |
+| 1077 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1174 / 1174 | same |
+| 1078 | step 23 | 23 / 23 |  | same |
+| 1079 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1201 / 1201 | same |
+| 1080 | step 23 | 23 / 23 |  | same |
+| 1081 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1251 / 1251 | same |
+| 1082 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1083 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1084 | step 23 | 23 / 23 |  | same |
+| 1085 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1284 / 1284 | same |
+| 1086 | step 23 | 23 / 23 |  | same |
+| 1087 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1341 / 1341 | same |
+| 1088 | step 23 | 23 / 23 |  | same |
+| 1089 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1369 / 1369 | same |
+| 1090 | step 23 | 23 / 23 |  | same |
+| 1091 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1420 / 1420 | same |
+| 1092 | step 23 | 23 / 23 |  | same |
+| 1093 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1444 / 1444 | same |
+| 1094 | step 23 | 23 / 23 |  | same |
+| 1095 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1498 / 1498 | same |
+| 1096 | step 23 | 23 / 23 |  | same |
+| 1097 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1525 / 1525 | same |
+| 1098 | step 23 | 23 / 23 |  | same |
+| 1099 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1577 / 1577 | same |
+| 1100 | step 23 | 23 / 23 |  | same |
+| 1101 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1605 / 1605 | same |
+| 1102 | step 23 | 23 / 23 |  | same |
+| 1103 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1658 / 1658 | same |
+| 1104 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1105 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1106 | step 23 | 23 / 23 |  | same |
+| 1107 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1696 / 1696 | same |
+| 1108 | step 23 | 23 / 23 |  | same |
+| 1109 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1948 / 1948 | same |
+| 1110 | step 23 | 23 / 23 |  | same |
+| 1111 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2073 / 2073 | same |
+| 1112 | step 23 | 23 / 23 |  | same |
+| 1113 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2326 / 2326 | same |
+| 1114 | step 23 | 23 / 23 |  | same |
+| 1115 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2452 / 2452 | same |
+| 1116 | step 23 | 23 / 23 |  | same |
+| 1117 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2712 / 2712 | same |
+| 1118 | step 23 | 23 / 23 |  | same |
+| 1119 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2847 / 2847 | same |
+| 1120 | step 23 | 23 / 23 |  | same |
+| 1121 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3100 / 3100 | same |
+| 1122 | step 23 | 23 / 23 |  | same |
+| 1123 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3226 / 3226 | same |
+| 1124 | step 23 | 23 / 23 |  | same |
+| 1125 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3468 / 3468 | same |
+| 1126 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1127 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1128 | step 23 | 23 / 23 |  | same |
+| 1129 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3599 / 3599 | same |
+| 1130 | step 23 | 23 / 23 |  | same |
+| 1131 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3843 / 3843 | same |
+| 1132 | step 23 | 23 / 23 |  | same |
+| 1133 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3967 / 3967 | same |
+| 1134 | step 23 | 23 / 23 |  | same |
+| 1135 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4228 / 4228 | same |
+| 1136 | step 23 | 23 / 23 |  | same |
+| 1137 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4351 / 4351 | same |
+| 1138 | step 23 | 23 / 23 |  | same |
+| 1139 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4597 / 4597 | same |
+| 1140 | step 23 | 23 / 23 |  | same |
+| 1141 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4719 / 4719 | same |
+| 1142 | step 23 | 23 / 23 |  | same |
+| 1143 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4985 / 4985 | same |
+| 1144 | step 23 | 23 / 23 |  | same |
+| 1145 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5101 / 5101 | same |
+| 1146 | step 23 | 23 / 23 |  | same |
+| 1147 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5352 / 5352 | same |
+| 1148 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1149 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1150 | step 23 | 23 / 23 |  | same |
+| 1151 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5621 / 5621 | same |
+| 1152 | step 23 | 23 / 23 |  | same |
+| 1153 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5734 / 5734 | same |
+| 1154 | step 23 | 23 / 23 |  | same |
+| 1155 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5989 / 5989 | same |
+| 1156 | step 23 | 23 / 23 |  | same |
+| 1157 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6115 / 6115 | same |
+| 1158 | step 23 | 23 / 23 |  | same |
+| 1159 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6364 / 6364 | same |
+| 1160 | step 23 | 23 / 23 |  | same |
+| 1161 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6485 / 6485 | same |
+| 1162 | step 23 | 23 / 23 |  | same |
+| 1163 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6745 / 6745 | same |
+| 1164 | step 23 | 23 / 23 |  | same |
+| 1165 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6876 / 6876 | same |
+| 1166 | step 23 | 23 / 23 |  | same |
+| 1167 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 7132 / 7132 | same |
+| 1168 | step 23 | 23 / 23 |  | same |
+| 1169 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 7270 / 7270 | same |
+| 1170 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1171 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1172 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1173 | Harnessimp: set char Brawlo hp 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 1174 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1175 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1176 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1177 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 1178 | Brawlo: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 1179 | Brawlo: sacrifice corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 1180 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 1181 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 1182 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1183 | Harnessimp: advance Brawlo 5 | 1 (prompt) / 1 (prompt) |  | same |
+| 1184 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1185 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1186 | Harnessimp: rngseed 141024 | 1 (prompt) / 1 (prompt) |  | same |
+| 1187 | Harnessimp: load mob 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 1188 | Harnessimp: string char hassan name foe hassan | 1 (prompt) / 1 (prompt) |  | same |
+| 1189 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1190 | step 11 | 11 / 11 |  | same |
+| 1191 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 172 / 172 | same |
+| 1192 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 1193 | Harnessimp: purge foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1194 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1195 | Brawlo: look | 1 (prompt) / 1 (prompt) |  | same |
+| 1196 | Harnessimp: stat char Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1197 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 1198 | Pardner: look in corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 1199 | Pardner: get all corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 1200 | Harnessimp: set obj corpse timer 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1201 | step 23 | 23 / 23 |  | same |
+| 1202 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 416 / 416 | same |
+| 1203 | step 23 | 23 / 23 |  | same |
+| 1204 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 657 / 657 | same |
+| 1205 | step 23 | 23 / 23 |  | same |
+| 1206 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 774 / 774 | same |
+| 1207 | step 23 | 23 / 23 |  | same |
+| 1208 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1028 / 1028 | same |
+| 1209 | step 23 | 23 / 23 |  | same |
+| 1210 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1160 / 1160 | same |
+| 1211 | step 23 | 23 / 23 |  | same |
+| 1212 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1414 / 1414 | same |
+| 1213 | step 23 | 23 / 23 |  | same |
+| 1214 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1555 / 1555 | same |
+| 1215 | step 23 | 23 / 23 |  | same |
+| 1216 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1800 / 1800 | same |
+| 1217 | step 23 | 23 / 23 |  | same |
+| 1218 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1930 / 1930 | same |
+| 1219 | step 23 | 23 / 23 |  | same |
+| 1220 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2186 / 2186 | same |
+| 1221 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1222 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1223 | step 23 | 23 / 23 |  | same |
+| 1224 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2319 / 2319 | same |
+| 1225 | step 23 | 23 / 23 |  | same |
+| 1226 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2583 / 2583 | same |
+| 1227 | step 23 | 23 / 23 |  | same |
+| 1228 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2706 / 2706 | same |
+| 1229 | step 23 | 23 / 23 |  | same |
+| 1230 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2952 / 2952 | same |
+| 1231 | step 23 | 23 / 23 |  | same |
+| 1232 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3075 / 3075 | same |
+| 1233 | step 23 | 23 / 23 |  | same |
+| 1234 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3329 / 3329 | same |
+| 1235 | step 23 | 23 / 23 |  | same |
+| 1236 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3456 / 3456 | same |
+| 1237 | step 23 | 23 / 23 |  | same |
+| 1238 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3711 / 3711 | same |
+| 1239 | step 23 | 23 / 23 |  | same |
+| 1240 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3853 / 3853 | same |
+| 1241 | step 23 | 23 / 23 |  | same |
+| 1242 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4096 / 4096 | same |
+| 1243 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1244 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1245 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 1246 | Harnessimp: transfer Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1247 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1248 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1249 | Brawlo: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 1250 | Brawlo: get all | 1 (prompt) / 1 (prompt) |  | same |
+| 1251 | Brawlo: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 1252 | Brawlo: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 1253 | Harnessimp: advance Brawlo 20 | 1 (prompt) / 1 (prompt) |  | same |
+| 1254 | Harnessimp: restore Brawlo | 1 (prompt) / 1 (prompt) |  | same |
+| 1255 | Harnessimp: rngseed 141025 | 1 (prompt) / 1 (prompt) |  | same |
+| 1256 | Harnessimp: load mob 3063 | 1 (prompt) / 1 (prompt) |  | same |
+| 1257 | Harnessimp: string char vagabond name foe vagabond | 1 (prompt) / 1 (prompt) |  | same |
+| 1258 | Brawlo: kill foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1259 | step 11 | 11 / 11 |  | same |
+| 1260 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 46 / 46 | same |
 | 1261 | step 11 | 11 / 11 |  | same |
-| 1262 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 166 / 166 | same |
+| 1262 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 191 / 191 | same |
 | 1263 | step 11 | 11 / 11 |  | same |
-| 1264 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 332 / 332 | same |
+| 1264 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 329 / 329 | same |
 | 1265 | step 11 | 11 / 11 |  | same |
-| 1266 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 475 / 475 | same |
+| 1266 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 472 / 472 | same |
 | 1267 | step 11 | 11 / 11 |  | same |
-| 1268 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 506 / 506 | same |
+| 1268 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 491 / 491 | same |
 | 1269 | step 11 | 11 / 11 |  | same |
-| 1270 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 649 / 649 | same |
+| 1270 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 631 / 631 | same |
 | 1271 | step 11 | 11 / 11 |  | same |
-| 1272 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 803 / 803 | same |
+| 1272 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 800 / 800 | same |
 | 1273 | step 11 | 11 / 11 |  | same |
 | 1274 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 969 / 969 | same |
 | 1275 | step 11 | 11 / 11 |  | same |
@@ -1299,380 +1299,382 @@
 | 1279 | step 11 | 11 / 11 |  | same |
 | 1280 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1320 / 1320 | same |
 | 1281 | step 11 | 11 / 11 |  | same |
-| 1282 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1467 / 1467 | same |
-| 1283 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 1284 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 1285 | step 23 | 23 / 23 |  | same |
-| 1286 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1588 / 1588 | same |
+| 1282 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1469 / 1469 | same |
+| 1283 | step 11 | 11 / 11 |  | same |
+| 1284 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1487 / 1487 | same |
+| 1285 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 1286 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
 | 1287 | step 23 | 23 / 23 |  | same |
-| 1288 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1779 / 1779 | same |
+| 1288 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1740 / 1740 | same |
 | 1289 | step 23 | 23 / 23 |  | same |
-| 1290 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1808 / 1808 | same |
+| 1290 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1845 / 1845 | same |
 | 1291 | step 23 | 23 / 23 |  | same |
-| 1292 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1859 / 1859 | same |
+| 1292 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1871 / 1871 | same |
 | 1293 | step 23 | 23 / 23 |  | same |
-| 1294 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1887 / 1887 | same |
+| 1294 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1923 / 1923 | same |
 | 1295 | step 23 | 23 / 23 |  | same |
-| 1296 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1939 / 1939 | same |
+| 1296 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1952 / 1952 | same |
 | 1297 | step 23 | 23 / 23 |  | same |
-| 1298 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1966 / 1966 | same |
+| 1298 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2006 / 2006 | same |
 | 1299 | step 23 | 23 / 23 |  | same |
-| 1300 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2023 / 2023 | same |
+| 1300 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2035 / 2035 | same |
 | 1301 | step 23 | 23 / 23 |  | same |
-| 1302 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2049 / 2049 | same |
+| 1302 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2085 / 2085 | same |
 | 1303 | step 23 | 23 / 23 |  | same |
-| 1304 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2100 / 2100 | same |
-| 1305 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1306 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1307 | step 23 | 23 / 23 |  | same |
-| 1308 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2127 / 2127 | same |
+| 1304 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2112 / 2112 | same |
+| 1305 | step 23 | 23 / 23 |  | same |
+| 1306 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2170 / 2170 | same |
+| 1307 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1308 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1309 | step 23 | 23 / 23 |  | same |
-| 1310 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2194 / 2194 | same |
+| 1310 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2197 / 2197 | same |
 | 1311 | step 23 | 23 / 23 |  | same |
-| 1312 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2218 / 2218 | same |
+| 1312 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2259 / 2259 | same |
 | 1313 | step 23 | 23 / 23 |  | same |
-| 1314 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2267 / 2267 | same |
+| 1314 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2285 / 2285 | same |
 | 1315 | step 23 | 23 / 23 |  | same |
-| 1316 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2295 / 2295 | same |
+| 1316 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2341 / 2341 | same |
 | 1317 | step 23 | 23 / 23 |  | same |
-| 1318 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2350 / 2350 | same |
+| 1318 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2369 / 2369 | same |
 | 1319 | step 23 | 23 / 23 |  | same |
-| 1320 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2377 / 2377 | same |
+| 1320 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2423 / 2423 | same |
 | 1321 | step 23 | 23 / 23 |  | same |
-| 1322 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2432 / 2432 | same |
+| 1322 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2449 / 2449 | same |
 | 1323 | step 23 | 23 / 23 |  | same |
-| 1324 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2458 / 2458 | same |
+| 1324 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2502 / 2502 | same |
 | 1325 | step 23 | 23 / 23 |  | same |
-| 1326 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2511 / 2511 | same |
-| 1327 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1328 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1329 | step 23 | 23 / 23 |  | same |
-| 1330 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2565 / 2565 | same |
+| 1326 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2529 / 2529 | same |
+| 1327 | step 23 | 23 / 23 |  | same |
+| 1328 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2581 / 2581 | same |
+| 1329 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1330 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1331 | step 23 | 23 / 23 |  | same |
-| 1332 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2607 / 2607 | same |
+| 1332 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2609 / 2609 | same |
 | 1333 | step 23 | 23 / 23 |  | same |
-| 1334 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2664 / 2664 | same |
+| 1334 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2676 / 2676 | same |
 | 1335 | step 23 | 23 / 23 |  | same |
-| 1336 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2693 / 2693 | same |
+| 1336 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2703 / 2703 | same |
 | 1337 | step 23 | 23 / 23 |  | same |
-| 1338 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2745 / 2745 | same |
+| 1338 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2755 / 2755 | same |
 | 1339 | step 23 | 23 / 23 |  | same |
-| 1340 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2769 / 2769 | same |
+| 1340 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2783 / 2783 | same |
 | 1341 | step 23 | 23 / 23 |  | same |
-| 1342 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2828 / 2828 | same |
+| 1342 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2837 / 2837 | same |
 | 1343 | step 23 | 23 / 23 |  | same |
-| 1344 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2855 / 2855 | same |
+| 1344 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2864 / 2864 | same |
 | 1345 | step 23 | 23 / 23 |  | same |
-| 1346 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2906 / 2906 | same |
+| 1346 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2916 / 2916 | same |
 | 1347 | step 23 | 23 / 23 |  | same |
-| 1348 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2932 / 2932 | same |
-| 1349 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1350 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1351 | step 23 | 23 / 23 |  | same |
-| 1352 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2983 / 2983 | same |
+| 1348 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2943 / 2943 | same |
+| 1349 | step 23 | 23 / 23 |  | same |
+| 1350 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2995 / 2995 | same |
+| 1351 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1352 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1353 | step 23 | 23 / 23 |  | same |
-| 1354 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3022 / 3022 | same |
+| 1354 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3021 / 3021 | same |
 | 1355 | step 23 | 23 / 23 |  | same |
-| 1356 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3080 / 3080 | same |
+| 1356 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3089 / 3089 | same |
 | 1357 | step 23 | 23 / 23 |  | same |
-| 1358 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3107 / 3107 | same |
+| 1358 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3114 / 3114 | same |
 | 1359 | step 23 | 23 / 23 |  | same |
-| 1360 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3159 / 3159 | same |
+| 1360 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3167 / 3167 | same |
 | 1361 | step 23 | 23 / 23 |  | same |
-| 1362 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3185 / 3185 | same |
+| 1362 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3192 / 3192 | same |
 | 1363 | step 23 | 23 / 23 |  | same |
-| 1364 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3235 / 3235 | same |
+| 1364 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3242 / 3242 | same |
 | 1365 | step 23 | 23 / 23 |  | same |
-| 1366 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3262 / 3262 | same |
+| 1366 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3270 / 3270 | same |
 | 1367 | step 23 | 23 / 23 |  | same |
-| 1368 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3316 / 3316 | same |
+| 1368 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3324 / 3324 | same |
 | 1369 | step 23 | 23 / 23 |  | same |
-| 1370 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3343 / 3343 | same |
-| 1371 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1372 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1373 | step 23 | 23 / 23 |  | same |
-| 1374 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3396 / 3396 | same |
+| 1370 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3352 / 3352 | same |
+| 1371 | step 23 | 23 / 23 |  | same |
+| 1372 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3405 / 3405 | same |
+| 1373 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1374 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1375 | step 23 | 23 / 23 |  | same |
-| 1376 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3435 / 3435 | same |
+| 1376 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3470 / 3470 | same |
 | 1377 | step 23 | 23 / 23 |  | same |
-| 1378 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3488 / 3488 | same |
+| 1378 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3495 / 3495 | same |
 | 1379 | step 23 | 23 / 23 |  | same |
-| 1380 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3514 / 3514 | same |
+| 1380 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3547 / 3547 | same |
 | 1381 | step 23 | 23 / 23 |  | same |
-| 1382 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3566 / 3566 | same |
+| 1382 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3573 / 3573 | same |
 | 1383 | step 23 | 23 / 23 |  | same |
-| 1384 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3592 / 3592 | same |
+| 1384 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3627 / 3627 | same |
 | 1385 | step 23 | 23 / 23 |  | same |
-| 1386 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3646 / 3646 | same |
+| 1386 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3655 / 3655 | same |
 | 1387 | step 23 | 23 / 23 |  | same |
-| 1388 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3677 / 3677 | same |
+| 1388 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3711 / 3711 | same |
 | 1389 | step 23 | 23 / 23 |  | same |
-| 1390 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3731 / 3731 | same |
+| 1390 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3738 / 3738 | same |
 | 1391 | step 23 | 23 / 23 |  | same |
-| 1392 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3758 / 3758 | same |
-| 1393 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1394 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1395 | step 23 | 23 / 23 |  | same |
-| 1396 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3811 / 3811 | same |
+| 1392 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3793 / 3793 | same |
+| 1393 | step 23 | 23 / 23 |  | same |
+| 1394 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3819 / 3819 | same |
+| 1395 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1396 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1397 | step 23 | 23 / 23 |  | same |
-| 1398 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3848 / 3848 | same |
+| 1398 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3886 / 3886 | same |
 | 1399 | step 23 | 23 / 23 |  | same |
-| 1400 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3903 / 3903 | same |
+| 1400 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3915 / 3915 | same |
 | 1401 | step 23 | 23 / 23 |  | same |
-| 1402 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3931 / 3931 | same |
+| 1402 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3968 / 3968 | same |
 | 1403 | step 23 | 23 / 23 |  | same |
-| 1404 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3983 / 3983 | same |
+| 1404 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3995 / 3995 | same |
 | 1405 | step 23 | 23 / 23 |  | same |
-| 1406 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4009 / 4009 | same |
+| 1406 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4048 / 4048 | same |
 | 1407 | step 23 | 23 / 23 |  | same |
-| 1408 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4061 / 4061 | same |
+| 1408 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4072 / 4072 | same |
 | 1409 | step 23 | 23 / 23 |  | same |
-| 1410 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4086 / 4086 | same |
+| 1410 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4122 / 4122 | same |
 | 1411 | step 23 | 23 / 23 |  | same |
-| 1412 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4136 / 4136 | same |
+| 1412 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4148 / 4148 | same |
 | 1413 | step 23 | 23 / 23 |  | same |
-| 1414 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4164 / 4164 | same |
-| 1415 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1416 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1417 | step 23 | 23 / 23 |  | same |
-| 1418 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4220 / 4220 | same |
+| 1414 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4204 / 4204 | same |
+| 1415 | step 23 | 23 / 23 |  | same |
+| 1416 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4232 / 4232 | same |
+| 1417 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1418 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1419 | step 23 | 23 / 23 |  | same |
-| 1420 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4290 / 4290 | same |
+| 1420 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4299 / 4299 | same |
 | 1421 | step 23 | 23 / 23 |  | same |
-| 1422 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4315 / 4315 | same |
+| 1422 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4325 / 4325 | same |
 | 1423 | step 23 | 23 / 23 |  | same |
-| 1424 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4368 / 4368 | same |
+| 1424 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4378 / 4378 | same |
 | 1425 | step 23 | 23 / 23 |  | same |
-| 1426 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4393 / 4393 | same |
+| 1426 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4404 / 4404 | same |
 | 1427 | step 23 | 23 / 23 |  | same |
-| 1428 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4449 / 4449 | same |
+| 1428 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4459 / 4459 | same |
 | 1429 | step 23 | 23 / 23 |  | same |
-| 1430 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4476 / 4476 | same |
+| 1430 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4487 / 4487 | same |
 | 1431 | step 23 | 23 / 23 |  | same |
-| 1432 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4529 / 4529 | same |
+| 1432 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4539 / 4539 | same |
 | 1433 | step 23 | 23 / 23 |  | same |
-| 1434 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4556 / 4556 | same |
+| 1434 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4567 / 4567 | same |
 | 1435 | step 23 | 23 / 23 |  | same |
-| 1436 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4609 / 4609 | same |
-| 1437 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1438 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1439 | step 23 | 23 / 23 |  | same |
-| 1440 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4635 / 4635 | same |
+| 1436 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4621 / 4621 | same |
+| 1437 | step 23 | 23 / 23 |  | same |
+| 1438 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4648 / 4648 | same |
+| 1439 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1440 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1441 | step 23 | 23 / 23 |  | same |
-| 1442 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4702 / 4702 | same |
+| 1442 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4715 / 4715 | same |
 | 1443 | step 23 | 23 / 23 |  | same |
-| 1444 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4731 / 4731 | same |
+| 1444 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4744 / 4744 | same |
 | 1445 | step 23 | 23 / 23 |  | same |
-| 1446 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4786 / 4786 | same |
+| 1446 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4800 / 4800 | same |
 | 1447 | step 23 | 23 / 23 |  | same |
-| 1448 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4811 / 4811 | same |
+| 1448 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4827 / 4827 | same |
 | 1449 | step 23 | 23 / 23 |  | same |
-| 1450 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4868 / 4868 | same |
+| 1450 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4884 / 4884 | same |
 | 1451 | step 23 | 23 / 23 |  | same |
-| 1452 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4895 / 4895 | same |
+| 1452 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4912 / 4912 | same |
 | 1453 | step 23 | 23 / 23 |  | same |
-| 1454 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4952 / 4952 | same |
+| 1454 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4969 / 4969 | same |
 | 1455 | step 23 | 23 / 23 |  | same |
-| 1456 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4979 / 4979 | same |
+| 1456 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4995 / 4995 | same |
 | 1457 | step 23 | 23 / 23 |  | same |
-| 1458 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5035 / 5035 | same |
-| 1459 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1460 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1461 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 1462 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 1463 | Harnessimp: rngseed 141026 | 1 (prompt) / 1 (prompt) |  | same |
-| 1464 | Harnessimp: goto 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1465 | Harnessimp: transfer drunk 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1466 | Harnessimp: transfer beggar 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1467 | Harnessimp: transfer cat 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1468 | Harnessimp: transfer crier 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1469 | Harnessimp: transfer sparrow 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1470 | Harnessimp: transfer duck 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1471 | Harnessimp: transfer swan 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1472 | Harnessimp: transfer secretary 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 1473 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 1474 | step 23 | 23 / 23 |  | same |
-| 1475 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1350 / 1350 | same |
+| 1458 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5054 / 5054 | same |
+| 1459 | step 23 | 23 / 23 |  | same |
+| 1460 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5080 / 5080 | same |
+| 1461 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1462 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1463 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 1464 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1465 | Harnessimp: rngseed 141026 | 1 (prompt) / 1 (prompt) |  | same |
+| 1466 | Harnessimp: goto 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1467 | Harnessimp: transfer drunk 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1468 | Harnessimp: transfer beggar 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1469 | Harnessimp: transfer cat 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1470 | Harnessimp: transfer crier 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1471 | Harnessimp: transfer sparrow 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1472 | Harnessimp: transfer duck 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1473 | Harnessimp: transfer swan 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1474 | Harnessimp: transfer secretary 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 1475 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
 | 1476 | step 23 | 23 / 23 |  | same |
-| 1477 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1414 / 1414 | same |
+| 1477 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1359 / 1359 | same |
 | 1478 | step 23 | 23 / 23 |  | same |
-| 1479 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1446 / 1446 | same |
+| 1479 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1389 / 1389 | same |
 | 1480 | step 23 | 23 / 23 |  | same |
-| 1481 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1514 / 1514 | same |
+| 1481 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1454 / 1454 | same |
 | 1482 | step 23 | 23 / 23 |  | same |
-| 1483 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1546 / 1546 | same |
+| 1483 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1486 / 1486 | same |
 | 1484 | step 23 | 23 / 23 |  | same |
-| 1485 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1613 / 1613 | same |
+| 1485 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1553 / 1553 | same |
 | 1486 | step 23 | 23 / 23 |  | same |
-| 1487 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1645 / 1645 | same |
+| 1487 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1587 / 1587 | same |
 | 1488 | step 23 | 23 / 23 |  | same |
-| 1489 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1708 / 1708 | same |
+| 1489 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1652 / 1652 | same |
 | 1490 | step 23 | 23 / 23 |  | same |
-| 1491 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1741 / 1741 | same |
+| 1491 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1683 / 1683 | same |
 | 1492 | step 23 | 23 / 23 |  | same |
-| 1493 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1807 / 1807 | same |
-| 1494 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1495 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1496 | step 23 | 23 / 23 |  | same |
-| 1497 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1863 / 1863 | same |
+| 1493 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1750 / 1750 | same |
+| 1494 | step 23 | 23 / 23 |  | same |
+| 1495 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1783 / 1783 | same |
+| 1496 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1497 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1498 | step 23 | 23 / 23 |  | same |
-| 1499 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1928 / 1928 | same |
+| 1499 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1872 / 1872 | same |
 | 1500 | step 23 | 23 / 23 |  | same |
-| 1501 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1962 / 1962 | same |
+| 1501 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1936 / 1936 | same |
 | 1502 | step 23 | 23 / 23 |  | same |
-| 1503 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2027 / 2027 | same |
+| 1503 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1968 / 1968 | same |
 | 1504 | step 23 | 23 / 23 |  | same |
-| 1505 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2058 / 2058 | same |
+| 1505 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2034 / 2034 | same |
 | 1506 | step 23 | 23 / 23 |  | same |
-| 1507 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2120 / 2120 | same |
+| 1507 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2066 / 2066 | same |
 | 1508 | step 23 | 23 / 23 |  | same |
-| 1509 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2149 / 2149 | same |
+| 1509 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2126 / 2126 | same |
 | 1510 | step 23 | 23 / 23 |  | same |
-| 1511 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2212 / 2212 | same |
+| 1511 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2155 / 2155 | same |
 | 1512 | step 23 | 23 / 23 |  | same |
-| 1513 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2243 / 2243 | same |
+| 1513 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2219 / 2219 | same |
 | 1514 | step 23 | 23 / 23 |  | same |
-| 1515 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2305 / 2305 | same |
-| 1516 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1517 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1518 | step 23 | 23 / 23 |  | same |
-| 1519 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2360 / 2360 | same |
+| 1515 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2249 / 2249 | same |
+| 1516 | step 23 | 23 / 23 |  | same |
+| 1517 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2334 / 2334 | same |
+| 1518 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1519 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1520 | step 23 | 23 / 23 |  | same |
-| 1521 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2421 / 2421 | same |
+| 1521 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2364 / 2364 | same |
 | 1522 | step 23 | 23 / 23 |  | same |
-| 1523 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2452 / 2452 | same |
+| 1523 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2424 / 2424 | same |
 | 1524 | step 23 | 23 / 23 |  | same |
-| 1525 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2514 / 2514 | same |
+| 1525 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2455 / 2455 | same |
 | 1526 | step 23 | 23 / 23 |  | same |
-| 1527 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2545 / 2545 | same |
+| 1527 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2519 / 2519 | same |
 | 1528 | step 23 | 23 / 23 |  | same |
-| 1529 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2606 / 2606 | same |
+| 1529 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2550 / 2550 | same |
 | 1530 | step 23 | 23 / 23 |  | same |
-| 1531 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2640 / 2640 | same |
+| 1531 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2609 / 2609 | same |
 | 1532 | step 23 | 23 / 23 |  | same |
-| 1533 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2705 / 2705 | same |
+| 1533 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2642 / 2642 | same |
 | 1534 | step 23 | 23 / 23 |  | same |
-| 1535 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2744 / 2744 | same |
+| 1535 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2708 / 2708 | same |
 | 1536 | step 23 | 23 / 23 |  | same |
-| 1537 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2809 / 2809 | same |
-| 1538 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1539 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1540 | step 23 | 23 / 23 |  | same |
-| 1541 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2891 / 2891 | same |
+| 1537 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2745 / 2745 | same |
+| 1538 | step 23 | 23 / 23 |  | same |
+| 1539 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2832 / 2832 | same |
+| 1540 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1541 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1542 | step 23 | 23 / 23 |  | same |
-| 1543 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2924 / 2924 | same |
+| 1543 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2867 / 2867 | same |
 | 1544 | step 23 | 23 / 23 |  | same |
-| 1545 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2993 / 2993 | same |
+| 1545 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2929 / 2929 | same |
 | 1546 | step 23 | 23 / 23 |  | same |
-| 1547 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3024 / 3024 | same |
+| 1547 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2968 / 2968 | same |
 | 1548 | step 23 | 23 / 23 |  | same |
-| 1549 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3090 / 3090 | same |
+| 1549 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3030 / 3030 | same |
 | 1550 | step 23 | 23 / 23 |  | same |
-| 1551 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3123 / 3123 | same |
+| 1551 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3062 / 3062 | same |
 | 1552 | step 23 | 23 / 23 |  | same |
-| 1553 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3185 / 3185 | same |
+| 1553 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3130 / 3130 | same |
 | 1554 | step 23 | 23 / 23 |  | same |
-| 1555 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3215 / 3215 | same |
+| 1555 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3161 / 3161 | same |
 | 1556 | step 23 | 23 / 23 |  | same |
-| 1557 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3274 / 3274 | same |
+| 1557 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3221 / 3221 | same |
 | 1558 | step 23 | 23 / 23 |  | same |
-| 1559 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3304 / 3304 | same |
-| 1560 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1561 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1562 | step 23 | 23 / 23 |  | same |
-| 1563 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3389 / 3389 | same |
+| 1559 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3249 / 3249 | same |
+| 1560 | step 23 | 23 / 23 |  | same |
+| 1561 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3331 / 3331 | same |
+| 1562 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1563 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1564 | step 23 | 23 / 23 |  | same |
-| 1565 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3420 / 3420 | same |
+| 1565 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3360 / 3360 | same |
 | 1566 | step 23 | 23 / 23 |  | same |
-| 1567 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3480 / 3480 | same |
+| 1567 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3422 / 3422 | same |
 | 1568 | step 23 | 23 / 23 |  | same |
-| 1569 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3515 / 3515 | same |
+| 1569 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3451 / 3451 | same |
 | 1570 | step 23 | 23 / 23 |  | same |
-| 1571 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3578 / 3578 | same |
+| 1571 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3517 / 3517 | same |
 | 1572 | step 23 | 23 / 23 |  | same |
-| 1573 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3609 / 3609 | same |
+| 1573 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3550 / 3550 | same |
 | 1574 | step 23 | 23 / 23 |  | same |
-| 1575 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3667 / 3667 | same |
+| 1575 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3611 / 3611 | same |
 | 1576 | step 23 | 23 / 23 |  | same |
-| 1577 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3699 / 3699 | same |
+| 1577 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3639 / 3639 | same |
 | 1578 | step 23 | 23 / 23 |  | same |
-| 1579 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3760 / 3760 | same |
+| 1579 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3701 / 3701 | same |
 | 1580 | step 23 | 23 / 23 |  | same |
-| 1581 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3789 / 3789 | same |
-| 1582 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1583 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1584 | step 23 | 23 / 23 |  | same |
-| 1585 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3872 / 3872 | same |
+| 1581 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3731 / 3731 | same |
+| 1582 | step 23 | 23 / 23 |  | same |
+| 1583 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3808 / 3808 | same |
+| 1584 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1585 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1586 | step 23 | 23 / 23 |  | same |
-| 1587 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3900 / 3900 | same |
+| 1587 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3873 / 3873 | same |
 | 1588 | step 23 | 23 / 23 |  | same |
-| 1589 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3963 / 3963 | same |
+| 1589 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3901 / 3901 | same |
 | 1590 | step 23 | 23 / 23 |  | same |
-| 1591 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3996 / 3996 | same |
+| 1591 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3964 / 3964 | same |
 | 1592 | step 23 | 23 / 23 |  | same |
-| 1593 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4057 / 4057 | same |
+| 1593 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3997 / 3997 | same |
 | 1594 | step 23 | 23 / 23 |  | same |
-| 1595 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4087 / 4087 | same |
+| 1595 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4058 / 4058 | same |
 | 1596 | step 23 | 23 / 23 |  | same |
-| 1597 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4152 / 4152 | same |
+| 1597 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4089 / 4089 | same |
 | 1598 | step 23 | 23 / 23 |  | same |
-| 1599 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4184 / 4184 | same |
+| 1599 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4154 / 4154 | same |
 | 1600 | step 23 | 23 / 23 |  | same |
-| 1601 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4244 / 4244 | same |
+| 1601 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4186 / 4186 | same |
 | 1602 | step 23 | 23 / 23 |  | same |
-| 1603 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4276 / 4276 | same |
-| 1604 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1605 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1606 | step 23 | 23 / 23 |  | same |
-| 1607 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4361 / 4361 | same |
+| 1603 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4247 / 4247 | same |
+| 1604 | step 23 | 23 / 23 |  | same |
+| 1605 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4296 / 4296 | same |
+| 1606 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1607 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1608 | step 23 | 23 / 23 |  | same |
-| 1609 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4389 / 4389 | same |
+| 1609 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4360 / 4360 | same |
 | 1610 | step 23 | 23 / 23 |  | same |
-| 1611 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4449 / 4449 | same |
+| 1611 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4389 / 4389 | same |
 | 1612 | step 23 | 23 / 23 |  | same |
-| 1613 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4477 / 4477 | same |
+| 1613 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4451 / 4451 | same |
 | 1614 | step 23 | 23 / 23 |  | same |
-| 1615 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4538 / 4538 | same |
+| 1615 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4480 / 4480 | same |
 | 1616 | step 23 | 23 / 23 |  | same |
-| 1617 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4569 / 4569 | same |
+| 1617 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4543 / 4543 | same |
 | 1618 | step 23 | 23 / 23 |  | same |
-| 1619 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4627 / 4627 | same |
+| 1619 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4575 / 4575 | same |
 | 1620 | step 23 | 23 / 23 |  | same |
-| 1621 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4655 / 4655 | same |
+| 1621 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4635 / 4635 | same |
 | 1622 | step 23 | 23 / 23 |  | same |
-| 1623 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4712 / 4712 | same |
+| 1623 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4664 / 4664 | same |
 | 1624 | step 23 | 23 / 23 |  | same |
-| 1625 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4742 / 4742 | same |
-| 1626 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1627 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1628 | step 23 | 23 / 23 |  | same |
-| 1629 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4816 / 4816 | same |
+| 1625 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4723 / 4723 | same |
+| 1626 | step 23 | 23 / 23 |  | same |
+| 1627 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4772 / 4772 | same |
+| 1628 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1629 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 1630 | step 23 | 23 / 23 |  | same |
-| 1631 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4875 / 4875 | same |
+| 1631 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4834 / 4834 | same |
 | 1632 | step 23 | 23 / 23 |  | same |
-| 1633 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4906 / 4906 | same |
+| 1633 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4865 / 4865 | same |
 | 1634 | step 23 | 23 / 23 |  | same |
-| 1635 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4968 / 4968 | same |
+| 1635 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4930 / 4930 | same |
 | 1636 | step 23 | 23 / 23 |  | same |
-| 1637 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4999 / 4999 | same |
+| 1637 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4961 / 4961 | same |
 | 1638 | step 23 | 23 / 23 |  | same |
-| 1639 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5059 / 5059 | same |
+| 1639 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5025 / 5025 | same |
 | 1640 | step 23 | 23 / 23 |  | same |
-| 1641 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5089 / 5089 | same |
+| 1641 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5056 / 5056 | same |
 | 1642 | step 23 | 23 / 23 |  | same |
-| 1643 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5152 / 5152 | same |
+| 1643 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5123 / 5123 | same |
 | 1644 | step 23 | 23 / 23 |  | same |
-| 1645 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5181 / 5181 | same |
+| 1645 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5154 / 5154 | same |
 | 1646 | step 23 | 23 / 23 |  | same |
-| 1647 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5260 / 5260 | same |
-| 1648 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1649 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 1650 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 1651 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 1652 | Harnessimp: goto 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 1653 | Brawlo: score | 1 (prompt) / 1 (prompt) |  | same |
-| 1654 | Pardner: score | 1 (prompt) / 1 (prompt) |  | same |
-| 1655 | final drain | 60 / 60 |  | same |
+| 1647 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5215 / 5215 | same |
+| 1648 | step 23 | 23 / 23 |  | same |
+| 1649 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5265 / 5265 | same |
+| 1650 | Brawlo: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1651 | Pardner: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 1652 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 1653 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1654 | Harnessimp: goto 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 1655 | Brawlo: score | 1 (prompt) / 1 (prompt) |  | same |
+| 1656 | Pardner: score | 1 (prompt) / 1 (prompt) |  | same |
+| 1657 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -27748,7 +27750,112 @@ RNG calls: N
 
 </details>
 
-### Step 778: `Harnessimp: peace`
+### Step 778: `Harnessimp: stat char Brawlo`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (22 lines).
+
+<details><summary>output</summary>
+
+```text
+Name: Brawlo
+Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
+Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
+Hp: -2/12  Mana: 102/102  Move: 106/106  Practices: 14
+Lv: 1  Class: warrior  Align: 0  Gold: 57  Silver: 110  Exp: 1000
+Armor: pierce: 95  bash: 95  slash: 95  magic: 99
+Hit: 1  Dam: 2  Saves: -1  Size: medium  Position: stunned  Wimpy: 0
+Fighting: (none)
+Thirst: 39  Hunger: 39  Full: 30  Drunk: 0
+Carry number: 5  Carry weight: 17
+Age: 17  Played: 0  Last Level: 0  Timer: 0
+Act: player autoassist autosplit no_summon
+Comm: prompt combine
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Master: (none)  Leader: (none)  Pet: (none)
+Short description:
+Long  description: (none)
+The beggar's beating scratches Brawlo.
+Brawlo is incapacitated and will slowly die, if not aided.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You are incapacitated and will slowly die, if not aided.
+
+<<-4>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The beggar's beating scratches Brawlo.
+Brawlo is incapacitated and will slowly die, if not aided.
+
+<<363>>
+```
+
+</details>
+
+### Step 779: `Harnessimp: stat char foe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (22 lines).
+
+<details><summary>output</summary>
+
+```text
+Name: foe beggar
+Vnum: 3065  Format: new  Race: human  Group: 0  Sex: female  Room: 2
+Count: 3  Killed: 0
+Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
+Hp: 495/500  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 1  Class: mobile  Align: 400  Gold: 0  Silver: 0  Exp: 0
+Armor: pierce: 80  bash: 80  slash: 80  magic: 100
+Hit: 0  Dam: 0  Saves: 0  Size: medium  Position: fighting  Wimpy: 0
+Damage: 1d5  Message:  beating
+Fighting: Brawlo
+Carry number: 0  Carry weight: 0
+Act: npc sentinel
+Comm: no_shout no_tell no_channels
+Offense: dodge kick_dirt trip assist_vnum
+Vulnerable: magic
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Master: (none)  Leader: (none)  Pet: (none)
+Short description: the beggar
+Long  description: A beggar is here, asking for a few coins.
+
+<<20>>
+```
+
+</details>
+
+### Step 780: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27766,7 +27873,7 @@ Ok.
 
 </details>
 
-### Step 779: `Harnessimp: purge foe`
+### Step 781: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27798,51 +27905,16 @@ Harnessimp purges the beggar.
 
 </details>
 
-### Step 780: `Harnessimp: stat char Brawlo`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (20 lines).
-
-<details><summary>output</summary>
-
-```text
-Name: Brawlo
-Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
-Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: -2/12  Mana: 102/102  Move: 106/106  Practices: 14
-Lv: 1  Class: warrior  Align: 0  Gold: 57  Silver: 110  Exp: 1000
-Armor: pierce: 95  bash: 95  slash: 95  magic: 99
-Hit: 1  Dam: 2  Saves: -1  Size: medium  Position: stunned  Wimpy: 0
-Fighting: (none)
-Thirst: 39  Hunger: 39  Full: 30  Drunk: 0
-Carry number: 5  Carry weight: 17
-Age: 17  Played: 0  Last Level: 0  Timer: 0
-Act: player autoassist autosplit no_summon
-Comm: prompt combine
-Form: edible sentient biped mammal
-Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Master: (none)  Leader: (none)  Pet: (none)
-Short description:
-Long  description: (none)
-
-<<20>>
-```
-
-</details>
-
-### Step 781: `step 23`
+### Step 782: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 782: `Harnessimp: rngstat`
+### Step 783: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 782, port 782.
+RNG calls stock 794, port 794.
 
 #### Harnessimp
 
@@ -27858,16 +27930,59 @@ RNG calls: N
 
 </details>
 
-### Step 783: `step 23`
+### Step 784: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
-No output.
+#### Harnessimp
 
-### Step 784: `Harnessimp: rngstat`
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo is incapacitated and will slowly die, if not aided.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You are incapacitated and will slowly die, if not aided.
+
+<<-5>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo is incapacitated and will slowly die, if not aided.
+
+<<363>>
+```
+
+</details>
+
+### Step 785: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1011, port 1011.
+RNG calls stock 1019, port 1019.
 
 #### Harnessimp
 
@@ -27883,16 +27998,16 @@ RNG calls: N
 
 </details>
 
-### Step 785: `step 23`
+### Step 786: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 786: `Harnessimp: rngstat`
+### Step 787: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1120, port 1120.
+RNG calls stock 1129, port 1129.
 
 #### Harnessimp
 
@@ -27908,16 +28023,16 @@ RNG calls: N
 
 </details>
 
-### Step 787: `step 23`
+### Step 788: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 788: `Harnessimp: rngstat`
+### Step 789: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1350, port 1350.
+RNG calls stock 1358, port 1358.
 
 #### Harnessimp
 
@@ -27933,16 +28048,16 @@ RNG calls: N
 
 </details>
 
-### Step 789: `step 23`
+### Step 790: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 790: `Harnessimp: rngstat`
+### Step 791: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1462, port 1462.
+RNG calls stock 1478, port 1478.
 
 #### Harnessimp
 
@@ -27958,16 +28073,16 @@ RNG calls: N
 
 </details>
 
-### Step 791: `step 23`
+### Step 792: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 792: `Harnessimp: rngstat`
+### Step 793: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1687, port 1687.
+RNG calls stock 1719, port 1719.
 
 #### Harnessimp
 
@@ -27983,16 +28098,16 @@ RNG calls: N
 
 </details>
 
-### Step 793: `step 23`
+### Step 794: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 794: `Harnessimp: rngstat`
+### Step 795: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1804, port 1804.
+RNG calls stock 1829, port 1829.
 
 #### Harnessimp
 
@@ -28008,16 +28123,16 @@ RNG calls: N
 
 </details>
 
-### Step 795: `step 23`
+### Step 796: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 796: `Harnessimp: rngstat`
+### Step 797: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2030, port 2030.
+RNG calls stock 2053, port 2053.
 
 #### Harnessimp
 
@@ -28033,16 +28148,16 @@ RNG calls: N
 
 </details>
 
-### Step 797: `step 23`
+### Step 798: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 798: `Harnessimp: rngstat`
+### Step 799: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2136, port 2136.
+RNG calls stock 2159, port 2159.
 
 #### Harnessimp
 
@@ -28058,16 +28173,16 @@ RNG calls: N
 
 </details>
 
-### Step 799: `step 23`
+### Step 800: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 800: `Harnessimp: rngstat`
+### Step 801: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2364, port 2364.
+RNG calls stock 2394, port 2394.
 
 #### Harnessimp
 
@@ -28083,7 +28198,7 @@ RNG calls: N
 
 </details>
 
-### Step 801: `Brawlo: wait_out`
+### Step 802: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28095,12 +28210,12 @@ Same on both (2 lines).
 
 ```text
 
-<<1>>
+<<-5>>
 ```
 
 </details>
 
-### Step 802: `Pardner: wait_out`
+### Step 803: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28117,16 +28232,16 @@ Same on both (2 lines).
 
 </details>
 
-### Step 803: `step 23`
+### Step 804: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 804: `Harnessimp: rngstat`
+### Step 805: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2479, port 2479.
+RNG calls stock 2505, port 2505.
 
 #### Harnessimp
 
@@ -28142,16 +28257,16 @@ RNG calls: N
 
 </details>
 
-### Step 805: `step 23`
+### Step 806: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 806: `Harnessimp: rngstat`
+### Step 807: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2715, port 2715.
+RNG calls stock 2738, port 2738.
 
 #### Harnessimp
 
@@ -28167,16 +28282,16 @@ RNG calls: N
 
 </details>
 
-### Step 807: `step 23`
+### Step 808: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 808: `Harnessimp: rngstat`
+### Step 809: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2822, port 2822.
+RNG calls stock 2854, port 2854.
 
 #### Harnessimp
 
@@ -28192,16 +28307,16 @@ RNG calls: N
 
 </details>
 
-### Step 809: `step 23`
+### Step 810: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 810: `Harnessimp: rngstat`
+### Step 811: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3050, port 3050.
+RNG calls stock 3085, port 3085.
 
 #### Harnessimp
 
@@ -28217,16 +28332,16 @@ RNG calls: N
 
 </details>
 
-### Step 811: `step 23`
+### Step 812: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 812: `Harnessimp: rngstat`
+### Step 813: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3154, port 3154.
+RNG calls stock 3204, port 3204.
 
 #### Harnessimp
 
@@ -28242,16 +28357,16 @@ RNG calls: N
 
 </details>
 
-### Step 813: `step 23`
+### Step 814: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 814: `Harnessimp: rngstat`
+### Step 815: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3374, port 3374.
+RNG calls stock 3427, port 3427.
 
 #### Harnessimp
 
@@ -28267,16 +28382,16 @@ RNG calls: N
 
 </details>
 
-### Step 815: `step 23`
+### Step 816: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 816: `Harnessimp: rngstat`
+### Step 817: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3484, port 3484.
+RNG calls stock 3540, port 3540.
 
 #### Harnessimp
 
@@ -28292,16 +28407,16 @@ RNG calls: N
 
 </details>
 
-### Step 817: `step 23`
+### Step 818: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 818: `Harnessimp: rngstat`
+### Step 819: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3706, port 3706.
+RNG calls stock 3768, port 3768.
 
 #### Harnessimp
 
@@ -28317,16 +28432,16 @@ RNG calls: N
 
 </details>
 
-### Step 819: `step 23`
+### Step 820: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 820: `Harnessimp: rngstat`
+### Step 821: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3816, port 3816.
+RNG calls stock 3879, port 3879.
 
 #### Harnessimp
 
@@ -28342,16 +28457,16 @@ RNG calls: N
 
 </details>
 
-### Step 821: `step 23`
+### Step 822: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 822: `Harnessimp: rngstat`
+### Step 823: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4055, port 4055.
+RNG calls stock 4112, port 4112.
 
 #### Harnessimp
 
@@ -28367,7 +28482,7 @@ RNG calls: N
 
 </details>
 
-### Step 823: `Brawlo: wait_out`
+### Step 824: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28379,12 +28494,12 @@ Same on both (2 lines).
 
 ```text
 
-<<4>>
+<<-5>>
 ```
 
 </details>
 
-### Step 824: `Pardner: wait_out`
+### Step 825: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28401,7 +28516,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 825: `Harnessimp: stat char Brawlo`
+### Step 826: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28415,10 +28530,10 @@ Same on both (20 lines).
 Name: Brawlo
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: 4/12  Mana: 102/102  Move: 106/106  Practices: 14
+Hp: -5/12  Mana: 102/102  Move: 106/106  Practices: 14
 Lv: 1  Class: warrior  Align: 0  Gold: 57  Silver: 110  Exp: 1000
 Armor: pierce: 95  bash: 95  slash: 95  magic: 99
-Hit: 1  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
+Hit: 1  Dam: 2  Saves: -1  Size: medium  Position: incapacitated  Wimpy: 0
 Fighting: (none)
 Thirst: 37  Hunger: 37  Full: 26  Drunk: 0
 Carry number: 5  Carry weight: 17
@@ -28436,7 +28551,7 @@ Long  description: (none)
 
 </details>
 
-### Step 826: `Harnessimp: set char Brawlo hp 100`
+### Step 827: `Harnessimp: set char Brawlo hp 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28453,7 +28568,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 827: `Harnessimp: transfer Brawlo`
+### Step 828: `Harnessimp: transfer Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28475,22 +28590,15 @@ Ok.
 
 #### Brawlo
 
-Same on both (11 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-Harnessimp has transferred you.
-Limbo
-  You are floating in a formless void, detached from all sensation of physical
-matter, surrounded by swirling glowing light, which fades into the relative
-darkness around you without any trace of edges or shadow.
-   There is a "No Tipping" notice pinned to the darkness.
-Pardner the Master Thief is here.
-Harnessimp the Swordpupil is here.
+You can't see anything but stars!
 
-<<4>>
+<<-5>>
 ```
 
 </details>
@@ -28511,7 +28619,7 @@ Brawlo arrives from a puff of smoke.
 
 </details>
 
-### Step 828: `Harnessimp: restore Brawlo`
+### Step 829: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28544,7 +28652,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 829: `Brawlo: wait_out`
+### Step 830: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28561,7 +28669,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 830: `Brawlo: stand`
+### Step 831: `Brawlo: stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28579,7 +28687,7 @@ You are already standing.
 
 </details>
 
-### Step 831: `Brawlo: get all corpse`
+### Step 832: `Brawlo: get all corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28597,7 +28705,7 @@ I see no corpse here.
 
 </details>
 
-### Step 832: `Brawlo: sacrifice corpse`
+### Step 833: `Brawlo: sacrifice corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28615,7 +28723,7 @@ You can't find it.
 
 </details>
 
-### Step 833: `Brawlo: wear all`
+### Step 834: `Brawlo: wear all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28664,7 +28772,7 @@ Brawlo wields a sub issue sword.
 
 </details>
 
-### Step 834: `Brawlo: wield sword`
+### Step 835: `Brawlo: wield sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28682,7 +28790,7 @@ You do not have that item.
 
 </details>
 
-### Step 835: `Harnessimp: purge`
+### Step 836: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28730,7 +28838,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 836: `Harnessimp: set char Brawlo hp 12`
+### Step 837: `Harnessimp: set char Brawlo hp 12`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28747,7 +28855,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 837: `Harnessimp: restore Brawlo`
+### Step 838: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28780,7 +28888,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 838: `Brawlo: remove sword`
+### Step 839: `Brawlo: remove sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28827,7 +28935,7 @@ Brawlo stops using a sub issue sword.
 
 </details>
 
-### Step 839: `Harnessimp: rngseed 141022`
+### Step 840: `Harnessimp: rngseed 141022`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 141022.
@@ -28845,7 +28953,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 840: `Harnessimp: load mob 3065`
+### Step 841: `Harnessimp: load mob 3065`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28893,7 +29001,7 @@ Harnessimp has created the beggar!
 
 </details>
 
-### Step 841: `Harnessimp: string char beggar name foe beggar`
+### Step 842: `Harnessimp: string char beggar name foe beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28910,7 +29018,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 842: `Harnessimp: set char foe hp 500`
+### Step 843: `Harnessimp: set char foe hp 500`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28927,7 +29035,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 843: `Harnessimp: restore foe`
+### Step 844: `Harnessimp: restore foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28945,7 +29053,7 @@ Ok.
 
 </details>
 
-### Step 844: `Harnessimp: force foe kill Brawlo`
+### Step 845: `Harnessimp: force foe kill Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -28996,19 +29104,18 @@ The beggar's beating grazes Brawlo.
 
 </details>
 
-### Step 845: `step 11`
+### Step 846: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The beggar's beating misses Brawlo.
 Brawlo grazes the beggar.
 
 <<20>>
@@ -29024,7 +29131,7 @@ Same on both (6 lines).
 
 ```text
 
-The beggar's beating misses you.
+You block the beggar's attack with your shield.
 You graze the beggar.
 The beggar has a few scratches.
 
@@ -29035,13 +29142,12 @@ The beggar has a few scratches.
 
 #### Pardner
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The beggar's beating misses Brawlo.
 Brawlo grazes the beggar.
 
 <<363>>
@@ -29049,10 +29155,10 @@ Brawlo grazes the beggar.
 
 </details>
 
-### Step 846: `Harnessimp: rngstat`
+### Step 847: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 145, port 145.
+RNG calls stock 147, port 147.
 
 #### Harnessimp
 
@@ -29068,7 +29174,7 @@ RNG calls: N
 
 </details>
 
-### Step 847: `step 11`
+### Step 848: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -29123,10 +29229,10 @@ Brawlo misses the beggar.
 
 </details>
 
-### Step 848: `Harnessimp: rngstat`
+### Step 849: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 295, port 295.
+RNG calls stock 294, port 294.
 
 #### Harnessimp
 
@@ -29142,7 +29248,7 @@ RNG calls: N
 
 </details>
 
-### Step 849: `step 11`
+### Step 850: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -29196,7 +29302,7 @@ Brawlo grazes the beggar.
 
 </details>
 
-### Step 850: `Harnessimp: rngstat`
+### Step 851: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 318, port 318.
@@ -29215,7 +29321,7 @@ RNG calls: N
 
 </details>
 
-### Step 851: `step 11`
+### Step 852: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -29268,7 +29374,7 @@ Brawlo grazes the beggar.
 
 </details>
 
-### Step 852: `Harnessimp: rngstat`
+### Step 853: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 364, port 364.
@@ -29287,7 +29393,7 @@ RNG calls: N
 
 </details>
 
-### Step 853: `step 11`
+### Step 854: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -29338,7 +29444,7 @@ Brawlo misses the beggar.
 
 </details>
 
-### Step 854: `Harnessimp: rngstat`
+### Step 855: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 414, port 414.
@@ -29357,7 +29463,7 @@ RNG calls: N
 
 </details>
 
-### Step 855: `step 11`
+### Step 856: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -29409,7 +29515,7 @@ Brawlo is stunned, but will probably recover.
 
 </details>
 
-### Step 856: `Harnessimp: rngstat`
+### Step 857: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 449, port 449.
@@ -29428,7 +29534,7 @@ RNG calls: N
 
 </details>
 
-### Step 857: `step 11`
+### Step 858: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -29479,7 +29585,7 @@ Brawlo is incapacitated and will slowly die, if not aided.
 
 </details>
 
-### Step 858: `Harnessimp: rngstat`
+### Step 859: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 460, port 460.
@@ -29498,57 +29604,7 @@ RNG calls: N
 
 </details>
 
-### Step 859: `Harnessimp: peace`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 860: `Harnessimp: purge foe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp purges the beggar.
-
-<<363>>
-```
-
-</details>
-
-### Step 861: `Harnessimp: stat char Brawlo`
+### Step 860: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -29583,16 +29639,46 @@ Long  description: (none)
 
 </details>
 
-### Step 862: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 863: `Harnessimp: rngstat`
+### Step 861: `Harnessimp: stat char foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 515, port 515.
+
+#### Harnessimp
+
+Same on both (22 lines).
+
+<details><summary>output</summary>
+
+```text
+Name: foe beggar
+Vnum: 3065  Format: new  Race: human  Group: 0  Sex: female  Room: 2
+Count: 3  Killed: 0
+Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
+Hp: 487/500  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 1  Class: mobile  Align: 400  Gold: 0  Silver: 0  Exp: 0
+Armor: pierce: 80  bash: 80  slash: 80  magic: 100
+Hit: 0  Dam: 0  Saves: 0  Size: medium  Position: fighting  Wimpy: 0
+Damage: 1d5  Message:  beating
+Fighting: Brawlo
+Carry number: 0  Carry weight: 0
+Act: npc sentinel
+Comm: no_shout no_tell no_channels
+Offense: dodge kick_dirt trip assist_vnum
+Vulnerable: magic
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Master: (none)  Leader: (none)  Pet: (none)
+Short description: the beggar
+Long  description: A beggar is here, asking for a few coins.
+
+<<20>>
+```
+
+</details>
+
+### Step 862: `Harnessimp: peace`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
@@ -29601,9 +29687,41 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
-RNG calls: N
+Ok.
 
 <<20>>
+```
+
+</details>
+
+### Step 863: `Harnessimp: purge foe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the beggar.
+
+<<363>>
 ```
 
 </details>
@@ -29617,7 +29735,7 @@ No output.
 ### Step 865: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 567, port 567.
+RNG calls stock 515, port 515.
 
 #### Harnessimp
 
@@ -29642,7 +29760,7 @@ No output.
 ### Step 867: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 591, port 591.
+RNG calls stock 567, port 567.
 
 #### Harnessimp
 
@@ -29667,7 +29785,7 @@ No output.
 ### Step 869: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 646, port 646.
+RNG calls stock 591, port 591.
 
 #### Harnessimp
 
@@ -29692,7 +29810,7 @@ No output.
 ### Step 871: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 674, port 674.
+RNG calls stock 646, port 646.
 
 #### Harnessimp
 
@@ -29717,7 +29835,7 @@ No output.
 ### Step 873: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 728, port 728.
+RNG calls stock 674, port 674.
 
 #### Harnessimp
 
@@ -29742,7 +29860,7 @@ No output.
 ### Step 875: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 756, port 756.
+RNG calls stock 728, port 728.
 
 #### Harnessimp
 
@@ -29767,7 +29885,7 @@ No output.
 ### Step 877: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 817, port 817.
+RNG calls stock 756, port 756.
 
 #### Harnessimp
 
@@ -29792,7 +29910,7 @@ No output.
 ### Step 879: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 846, port 846.
+RNG calls stock 817, port 817.
 
 #### Harnessimp
 
@@ -29817,6 +29935,31 @@ No output.
 ### Step 881: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 846, port 846.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 882: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 883: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 898, port 898.
 
 #### Harnessimp
@@ -29833,7 +29976,7 @@ RNG calls: N
 
 </details>
 
-### Step 882: `Brawlo: wait_out`
+### Step 884: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -29850,7 +29993,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 883: `Pardner: wait_out`
+### Step 885: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -29867,31 +30010,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 884: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 885: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 924, port 924.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 886: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -29901,7 +30019,7 @@ No output.
 ### Step 887: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 975, port 975.
+RNG calls stock 924, port 924.
 
 #### Harnessimp
 
@@ -29926,7 +30044,7 @@ No output.
 ### Step 889: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1002, port 1002.
+RNG calls stock 975, port 975.
 
 #### Harnessimp
 
@@ -29951,7 +30069,7 @@ No output.
 ### Step 891: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1053, port 1053.
+RNG calls stock 1002, port 1002.
 
 #### Harnessimp
 
@@ -29976,7 +30094,7 @@ No output.
 ### Step 893: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1080, port 1080.
+RNG calls stock 1053, port 1053.
 
 #### Harnessimp
 
@@ -30001,7 +30119,7 @@ No output.
 ### Step 895: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1133, port 1133.
+RNG calls stock 1080, port 1080.
 
 #### Harnessimp
 
@@ -30026,7 +30144,7 @@ No output.
 ### Step 897: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1157, port 1157.
+RNG calls stock 1133, port 1133.
 
 #### Harnessimp
 
@@ -30043,6 +30161,31 @@ RNG calls: N
 </details>
 
 ### Step 898: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 899: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1157, port 1157.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 900: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -30091,35 +30234,10 @@ Brawlo is incapacitated and will slowly die, if not aided.
 
 </details>
 
-### Step 899: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1214, port 1214.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 900: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
 ### Step 901: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1240, port 1240.
+RNG calls stock 1214, port 1214.
 
 #### Harnessimp
 
@@ -30144,6 +30262,31 @@ No output.
 ### Step 903: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1240, port 1240.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 904: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 905: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1298, port 1298.
 
 #### Harnessimp
@@ -30160,7 +30303,7 @@ RNG calls: N
 
 </details>
 
-### Step 904: `Brawlo: wait_out`
+### Step 906: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -30177,7 +30320,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 905: `Pardner: wait_out`
+### Step 907: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -30194,31 +30337,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 906: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 907: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1326, port 1326.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 908: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -30228,7 +30346,7 @@ No output.
 ### Step 909: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1376, port 1376.
+RNG calls stock 1326, port 1326.
 
 #### Harnessimp
 
@@ -30253,7 +30371,7 @@ No output.
 ### Step 911: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1400, port 1400.
+RNG calls stock 1376, port 1376.
 
 #### Harnessimp
 
@@ -30278,7 +30396,7 @@ No output.
 ### Step 913: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1453, port 1453.
+RNG calls stock 1400, port 1400.
 
 #### Harnessimp
 
@@ -30303,7 +30421,7 @@ No output.
 ### Step 915: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1481, port 1481.
+RNG calls stock 1453, port 1453.
 
 #### Harnessimp
 
@@ -30328,7 +30446,7 @@ No output.
 ### Step 917: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1532, port 1532.
+RNG calls stock 1481, port 1481.
 
 #### Harnessimp
 
@@ -30353,7 +30471,7 @@ No output.
 ### Step 919: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1559, port 1559.
+RNG calls stock 1532, port 1532.
 
 #### Harnessimp
 
@@ -30370,6 +30488,31 @@ RNG calls: N
 </details>
 
 ### Step 920: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 921: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1559, port 1559.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 922: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -30418,35 +30561,10 @@ Brawlo is incapacitated and will slowly die, if not aided.
 
 </details>
 
-### Step 921: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1622, port 1622.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 922: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
 ### Step 923: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1649, port 1649.
+RNG calls stock 1622, port 1622.
 
 #### Harnessimp
 
@@ -30471,6 +30589,31 @@ No output.
 ### Step 925: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1649, port 1649.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 926: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 927: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1706, port 1706.
 
 #### Harnessimp
@@ -30487,7 +30630,7 @@ RNG calls: N
 
 </details>
 
-### Step 926: `Brawlo: wait_out`
+### Step 928: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -30504,7 +30647,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 927: `Pardner: wait_out`
+### Step 929: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -30521,31 +30664,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 928: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 929: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1734, port 1734.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 930: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -30555,7 +30673,7 @@ No output.
 ### Step 931: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1789, port 1789.
+RNG calls stock 1763, port 1763.
 
 #### Harnessimp
 
@@ -30580,7 +30698,7 @@ No output.
 ### Step 933: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1816, port 1816.
+RNG calls stock 1789, port 1789.
 
 #### Harnessimp
 
@@ -30605,7 +30723,7 @@ No output.
 ### Step 935: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1869, port 1869.
+RNG calls stock 1842, port 1842.
 
 #### Harnessimp
 
@@ -30630,7 +30748,7 @@ No output.
 ### Step 937: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1897, port 1897.
+RNG calls stock 1869, port 1869.
 
 #### Harnessimp
 
@@ -30655,7 +30773,7 @@ No output.
 ### Step 939: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1953, port 1953.
+RNG calls stock 1925, port 1925.
 
 #### Harnessimp
 
@@ -30680,7 +30798,7 @@ No output.
 ### Step 941: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1979, port 1979.
+RNG calls stock 1953, port 1953.
 
 #### Harnessimp
 
@@ -30705,7 +30823,7 @@ No output.
 ### Step 943: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2049, port 2049.
+RNG calls stock 2020, port 2020.
 
 #### Harnessimp
 
@@ -30730,7 +30848,7 @@ No output.
 ### Step 945: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2076, port 2076.
+RNG calls stock 2049, port 2049.
 
 #### Harnessimp
 
@@ -30755,6 +30873,31 @@ No output.
 ### Step 947: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2104, port 2104.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 948: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 949: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2134, port 2134.
 
 #### Harnessimp
@@ -30771,7 +30914,7 @@ RNG calls: N
 
 </details>
 
-### Step 948: `Brawlo: wait_out`
+### Step 950: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -30788,7 +30931,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 949: `Pardner: wait_out`
+### Step 951: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -30805,31 +30948,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 950: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 951: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2187, port 2187.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 952: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -30839,7 +30957,7 @@ No output.
 ### Step 953: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2215, port 2215.
+RNG calls stock 2187, port 2187.
 
 #### Harnessimp
 
@@ -30864,7 +30982,7 @@ No output.
 ### Step 955: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2273, port 2273.
+RNG calls stock 2215, port 2215.
 
 #### Harnessimp
 
@@ -30889,7 +31007,7 @@ No output.
 ### Step 957: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2301, port 2301.
+RNG calls stock 2273, port 2273.
 
 #### Harnessimp
 
@@ -30914,7 +31032,7 @@ No output.
 ### Step 959: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2354, port 2354.
+RNG calls stock 2301, port 2301.
 
 #### Harnessimp
 
@@ -30939,7 +31057,7 @@ No output.
 ### Step 961: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2381, port 2381.
+RNG calls stock 2354, port 2354.
 
 #### Harnessimp
 
@@ -30956,6 +31074,31 @@ RNG calls: N
 </details>
 
 ### Step 962: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 963: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2381, port 2381.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 964: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -31004,35 +31147,10 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 </details>
 
-### Step 963: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2440, port 2440.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 964: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
 ### Step 965: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2466, port 2466.
+RNG calls stock 2440, port 2440.
 
 #### Harnessimp
 
@@ -31057,7 +31175,7 @@ No output.
 ### Step 967: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2520, port 2520.
+RNG calls stock 2466, port 2466.
 
 #### Harnessimp
 
@@ -31082,6 +31200,31 @@ No output.
 ### Step 969: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2520, port 2520.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 970: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 971: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2549, port 2549.
 
 #### Harnessimp
@@ -31098,7 +31241,7 @@ RNG calls: N
 
 </details>
 
-### Step 970: `Brawlo: wait_out`
+### Step 972: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31115,7 +31258,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 971: `Pardner: wait_out`
+### Step 973: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31132,31 +31275,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 972: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 973: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2599, port 2599.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 974: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -31166,7 +31284,7 @@ No output.
 ### Step 975: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2626, port 2626.
+RNG calls stock 2599, port 2599.
 
 #### Harnessimp
 
@@ -31191,7 +31309,7 @@ No output.
 ### Step 977: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2679, port 2679.
+RNG calls stock 2626, port 2626.
 
 #### Harnessimp
 
@@ -31216,7 +31334,7 @@ No output.
 ### Step 979: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2704, port 2704.
+RNG calls stock 2679, port 2679.
 
 #### Harnessimp
 
@@ -31241,7 +31359,7 @@ No output.
 ### Step 981: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2755, port 2755.
+RNG calls stock 2704, port 2704.
 
 #### Harnessimp
 
@@ -31266,7 +31384,7 @@ No output.
 ### Step 983: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2783, port 2783.
+RNG calls stock 2755, port 2755.
 
 #### Harnessimp
 
@@ -31283,6 +31401,31 @@ RNG calls: N
 </details>
 
 ### Step 984: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 985: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2783, port 2783.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 986: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -31331,35 +31474,10 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 </details>
 
-### Step 985: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2845, port 2845.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 986: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
 ### Step 987: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2870, port 2870.
+RNG calls stock 2845, port 2845.
 
 #### Harnessimp
 
@@ -31384,7 +31502,7 @@ No output.
 ### Step 989: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2923, port 2923.
+RNG calls stock 2870, port 2870.
 
 #### Harnessimp
 
@@ -31409,6 +31527,31 @@ No output.
 ### Step 991: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2923, port 2923.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 992: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 993: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2948, port 2948.
 
 #### Harnessimp
@@ -31425,7 +31568,7 @@ RNG calls: N
 
 </details>
 
-### Step 992: `Brawlo: wait_out`
+### Step 994: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31442,7 +31585,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 993: `Pardner: wait_out`
+### Step 995: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31459,7 +31602,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 994: `Harnessimp: stat char Brawlo`
+### Step 996: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31494,7 +31637,7 @@ Long  description: (none)
 
 </details>
 
-### Step 995: `Harnessimp: set char Brawlo hp 100`
+### Step 997: `Harnessimp: set char Brawlo hp 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31511,7 +31654,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 996: `Harnessimp: transfer Brawlo`
+### Step 998: `Harnessimp: transfer Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31562,7 +31705,7 @@ Brawlo arrives from a puff of smoke.
 
 </details>
 
-### Step 997: `Harnessimp: restore Brawlo`
+### Step 999: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31595,7 +31738,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 998: `Brawlo: wait_out`
+### Step 1000: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31612,7 +31755,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 999: `Brawlo: stand`
+### Step 1001: `Brawlo: stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31630,7 +31773,7 @@ You are already standing.
 
 </details>
 
-### Step 1000: `Brawlo: get all corpse`
+### Step 1002: `Brawlo: get all corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31648,7 +31791,7 @@ I see no corpse here.
 
 </details>
 
-### Step 1001: `Brawlo: sacrifice corpse`
+### Step 1003: `Brawlo: sacrifice corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31666,7 +31809,7 @@ You can't find it.
 
 </details>
 
-### Step 1002: `Brawlo: wear all`
+### Step 1004: `Brawlo: wear all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31715,7 +31858,7 @@ Brawlo wields a sub issue sword.
 
 </details>
 
-### Step 1003: `Brawlo: wield sword`
+### Step 1005: `Brawlo: wield sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31733,7 +31876,7 @@ You do not have that item.
 
 </details>
 
-### Step 1004: `Harnessimp: purge`
+### Step 1006: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31781,7 +31924,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 1005: `Harnessimp: set char Brawlo hp 12`
+### Step 1007: `Harnessimp: set char Brawlo hp 12`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31798,7 +31941,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1006: `Harnessimp: restore Brawlo`
+### Step 1008: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31831,7 +31974,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 1007: `Brawlo: remove sword`
+### Step 1009: `Brawlo: remove sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31878,7 +32021,7 @@ Brawlo stops using a sub issue sword.
 
 </details>
 
-### Step 1008: `Harnessimp: rngseed 141023`
+### Step 1010: `Harnessimp: rngseed 141023`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 141023.
@@ -31896,7 +32039,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1009: `Harnessimp: load mob 3065`
+### Step 1011: `Harnessimp: load mob 3065`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31944,7 +32087,7 @@ Harnessimp has created the beggar!
 
 </details>
 
-### Step 1010: `Harnessimp: string char beggar name foe beggar`
+### Step 1012: `Harnessimp: string char beggar name foe beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31961,7 +32104,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1011: `Harnessimp: set char foe hp 500`
+### Step 1013: `Harnessimp: set char foe hp 500`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31978,7 +32121,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1012: `Harnessimp: restore foe`
+### Step 1014: `Harnessimp: restore foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -31996,7 +32139,7 @@ Ok.
 
 </details>
 
-### Step 1013: `Harnessimp: force foe kill Brawlo`
+### Step 1015: `Harnessimp: force foe kill Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -32047,7 +32190,7 @@ The beggar's beating grazes Brawlo.
 
 </details>
 
-### Step 1014: `step 11`
+### Step 1016: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -32100,7 +32243,7 @@ Brawlo grazes the beggar.
 
 </details>
 
-### Step 1015: `Harnessimp: rngstat`
+### Step 1017: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 60, port 60.
@@ -32119,7 +32262,7 @@ RNG calls: N
 
 </details>
 
-### Step 1016: `step 11`
+### Step 1018: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -32172,7 +32315,7 @@ Brawlo misses the beggar.
 
 </details>
 
-### Step 1017: `Harnessimp: rngstat`
+### Step 1019: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 107, port 107.
@@ -32191,7 +32334,7 @@ RNG calls: N
 
 </details>
 
-### Step 1018: `step 11`
+### Step 1020: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -32245,7 +32388,7 @@ Brawlo misses the beggar.
 
 </details>
 
-### Step 1019: `Harnessimp: rngstat`
+### Step 1021: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 152, port 152.
@@ -32264,7 +32407,7 @@ RNG calls: N
 
 </details>
 
-### Step 1020: `step 11`
+### Step 1022: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -32317,7 +32460,7 @@ Brawlo misses the beggar.
 
 </details>
 
-### Step 1021: `Harnessimp: rngstat`
+### Step 1023: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 200, port 200.
@@ -32336,7 +32479,7 @@ RNG calls: N
 
 </details>
 
-### Step 1022: `step 11`
+### Step 1024: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -32387,7 +32530,7 @@ Brawlo misses the beggar.
 
 </details>
 
-### Step 1023: `Harnessimp: rngstat`
+### Step 1025: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 214, port 214.
@@ -32406,7 +32549,7 @@ RNG calls: N
 
 </details>
 
-### Step 1024: `step 11`
+### Step 1026: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -32459,80 +32602,10 @@ Brawlo grazes the beggar.
 
 </details>
 
-### Step 1025: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 258, port 258.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1026: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Brawlo grazes the beggar.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-
-You block the beggar's attack with your shield.
-You graze the beggar.
-The beggar has a few scratches.
-
-<<3>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Brawlo grazes the beggar.
-
-<<363>>
-```
-
-</details>
-
 ### Step 1027: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 303, port 303.
+RNG calls stock 258, port 258.
 
 #### Harnessimp
 
@@ -32602,7 +32675,7 @@ Brawlo grazes the beggar.
 ### Step 1029: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 351, port 351.
+RNG calls stock 303, port 303.
 
 #### Harnessimp
 
@@ -32619,6 +32692,76 @@ RNG calls: N
 </details>
 
 ### Step 1030: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo grazes the beggar.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You block the beggar's attack with your shield.
+You graze the beggar.
+The beggar has a few scratches.
+
+<<3>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo grazes the beggar.
+
+<<363>>
+```
+
+</details>
+
+### Step 1031: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 351, port 351.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1032: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -32670,7 +32813,7 @@ Brawlo is stunned, but will probably recover.
 
 </details>
 
-### Step 1031: `Harnessimp: rngstat`
+### Step 1033: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 364, port 364.
@@ -32689,7 +32832,7 @@ RNG calls: N
 
 </details>
 
-### Step 1032: `step 11`
+### Step 1034: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -32740,7 +32883,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 </details>
 
-### Step 1033: `Harnessimp: rngstat`
+### Step 1035: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 403, port 403.
@@ -32755,56 +32898,6 @@ Same on both (3 lines).
 RNG calls: N
 
 <<20>>
-```
-
-</details>
-
-### Step 1034: `Harnessimp: peace`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 1035: `Harnessimp: purge foe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp purges the beggar.
-
-<<363>>
 ```
 
 </details>
@@ -32844,7 +32937,94 @@ Long  description: (none)
 
 </details>
 
-### Step 1037: `step 23`
+### Step 1037: `Harnessimp: stat char foe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (22 lines).
+
+<details><summary>output</summary>
+
+```text
+Name: foe beggar
+Vnum: 3065  Format: new  Race: human  Group: 0  Sex: female  Room: 2
+Count: 3  Killed: 0
+Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
+Hp: 480/500  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 1  Class: mobile  Align: 400  Gold: 0  Silver: 0  Exp: 0
+Armor: pierce: 80  bash: 80  slash: 80  magic: 100
+Hit: 0  Dam: 0  Saves: 0  Size: medium  Position: fighting  Wimpy: 0
+Damage: 1d5  Message:  beating
+Fighting: Brawlo
+Carry number: 0  Carry weight: 0
+Act: npc sentinel
+Comm: no_shout no_tell no_channels
+Offense: dodge kick_dirt trip assist_vnum
+Vulnerable: magic
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Master: (none)  Leader: (none)  Pet: (none)
+Short description: the beggar
+Long  description: A beggar is here, asking for a few coins.
+
+<<20>>
+```
+
+</details>
+
+### Step 1038: `Harnessimp: peace`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1039: `Harnessimp: purge foe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the beggar.
+
+<<363>>
+```
+
+</details>
+
+### Step 1040: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -32893,7 +33073,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 </details>
 
-### Step 1038: `Harnessimp: rngstat`
+### Step 1041: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 460, port 460.
@@ -32912,13 +33092,13 @@ RNG calls: N
 
 </details>
 
-### Step 1039: `step 23`
+### Step 1042: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1040: `Harnessimp: rngstat`
+### Step 1043: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 486, port 486.
@@ -32937,13 +33117,13 @@ RNG calls: N
 
 </details>
 
-### Step 1041: `step 23`
+### Step 1044: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1042: `Harnessimp: rngstat`
+### Step 1045: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 538, port 538.
@@ -32962,13 +33142,13 @@ RNG calls: N
 
 </details>
 
-### Step 1043: `step 23`
+### Step 1046: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1044: `Harnessimp: rngstat`
+### Step 1047: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 563, port 563.
@@ -32987,13 +33167,13 @@ RNG calls: N
 
 </details>
 
-### Step 1045: `step 23`
+### Step 1048: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1046: `Harnessimp: rngstat`
+### Step 1049: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 618, port 618.
@@ -33012,13 +33192,13 @@ RNG calls: N
 
 </details>
 
-### Step 1047: `step 23`
+### Step 1050: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1048: `Harnessimp: rngstat`
+### Step 1051: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 645, port 645.
@@ -33037,13 +33217,13 @@ RNG calls: N
 
 </details>
 
-### Step 1049: `step 23`
+### Step 1052: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1050: `Harnessimp: rngstat`
+### Step 1053: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 698, port 698.
@@ -33062,13 +33242,13 @@ RNG calls: N
 
 </details>
 
-### Step 1051: `step 23`
+### Step 1054: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1052: `Harnessimp: rngstat`
+### Step 1055: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 725, port 725.
@@ -33087,13 +33267,13 @@ RNG calls: N
 
 </details>
 
-### Step 1053: `step 23`
+### Step 1056: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1054: `Harnessimp: rngstat`
+### Step 1057: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 784, port 784.
@@ -33112,13 +33292,13 @@ RNG calls: N
 
 </details>
 
-### Step 1055: `step 23`
+### Step 1058: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1056: `Harnessimp: rngstat`
+### Step 1059: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 809, port 809.
@@ -33137,7 +33317,7 @@ RNG calls: N
 
 </details>
 
-### Step 1057: `Brawlo: wait_out`
+### Step 1060: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -33154,7 +33334,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1058: `Pardner: wait_out`
+### Step 1061: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -33171,7 +33351,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1059: `step 23`
+### Step 1062: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -33220,7 +33400,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 </details>
 
-### Step 1060: `Harnessimp: rngstat`
+### Step 1063: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 873, port 873.
@@ -33239,16 +33419,16 @@ RNG calls: N
 
 </details>
 
-### Step 1061: `step 23`
+### Step 1064: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1062: `Harnessimp: rngstat`
+### Step 1065: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 903, port 903.
+RNG calls stock 929, port 929.
 
 #### Harnessimp
 
@@ -33264,13 +33444,13 @@ RNG calls: N
 
 </details>
 
-### Step 1063: `step 23`
+### Step 1066: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1064: `Harnessimp: rngstat`
+### Step 1067: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 955, port 955.
@@ -33289,16 +33469,16 @@ RNG calls: N
 
 </details>
 
-### Step 1065: `step 23`
+### Step 1068: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1066: `Harnessimp: rngstat`
+### Step 1069: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 981, port 981.
+RNG calls stock 1007, port 1007.
 
 #### Harnessimp
 
@@ -33314,13 +33494,13 @@ RNG calls: N
 
 </details>
 
-### Step 1067: `step 23`
+### Step 1070: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1068: `Harnessimp: rngstat`
+### Step 1071: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1038, port 1038.
@@ -33339,16 +33519,16 @@ RNG calls: N
 
 </details>
 
-### Step 1069: `step 23`
+### Step 1072: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1070: `Harnessimp: rngstat`
+### Step 1073: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1065, port 1065.
+RNG calls stock 1092, port 1092.
 
 #### Harnessimp
 
@@ -33364,13 +33544,13 @@ RNG calls: N
 
 </details>
 
-### Step 1071: `step 23`
+### Step 1074: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1072: `Harnessimp: rngstat`
+### Step 1075: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1118, port 1118.
@@ -33389,16 +33569,16 @@ RNG calls: N
 
 </details>
 
-### Step 1073: `step 23`
+### Step 1076: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1074: `Harnessimp: rngstat`
+### Step 1077: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1145, port 1145.
+RNG calls stock 1174, port 1174.
 
 #### Harnessimp
 
@@ -33414,13 +33594,13 @@ RNG calls: N
 
 </details>
 
-### Step 1075: `step 23`
+### Step 1078: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1076: `Harnessimp: rngstat`
+### Step 1079: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1201, port 1201.
@@ -33439,16 +33619,16 @@ RNG calls: N
 
 </details>
 
-### Step 1077: `step 23`
+### Step 1080: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1078: `Harnessimp: rngstat`
+### Step 1081: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1226, port 1226.
+RNG calls stock 1251, port 1251.
 
 #### Harnessimp
 
@@ -33464,7 +33644,7 @@ RNG calls: N
 
 </details>
 
-### Step 1079: `Brawlo: wait_out`
+### Step 1082: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -33481,7 +33661,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1080: `Pardner: wait_out`
+### Step 1083: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -33498,7 +33678,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1081: `step 23`
+### Step 1084: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -33547,7 +33727,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 </details>
 
-### Step 1082: `Harnessimp: rngstat`
+### Step 1085: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1284, port 1284.
@@ -33566,16 +33746,16 @@ RNG calls: N
 
 </details>
 
-### Step 1083: `step 23`
+### Step 1086: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1084: `Harnessimp: rngstat`
+### Step 1087: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1312, port 1312.
+RNG calls stock 1341, port 1341.
 
 #### Harnessimp
 
@@ -33591,13 +33771,13 @@ RNG calls: N
 
 </details>
 
-### Step 1085: `step 23`
+### Step 1088: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1086: `Harnessimp: rngstat`
+### Step 1089: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1369, port 1369.
@@ -33616,16 +33796,16 @@ RNG calls: N
 
 </details>
 
-### Step 1087: `step 23`
+### Step 1090: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1088: `Harnessimp: rngstat`
+### Step 1091: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1394, port 1394.
+RNG calls stock 1420, port 1420.
 
 #### Harnessimp
 
@@ -33641,13 +33821,13 @@ RNG calls: N
 
 </details>
 
-### Step 1089: `step 23`
+### Step 1092: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1090: `Harnessimp: rngstat`
+### Step 1093: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1444, port 1444.
@@ -33666,16 +33846,16 @@ RNG calls: N
 
 </details>
 
-### Step 1091: `step 23`
+### Step 1094: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1092: `Harnessimp: rngstat`
+### Step 1095: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1471, port 1471.
+RNG calls stock 1498, port 1498.
 
 #### Harnessimp
 
@@ -33691,13 +33871,13 @@ RNG calls: N
 
 </details>
 
-### Step 1093: `step 23`
+### Step 1096: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1094: `Harnessimp: rngstat`
+### Step 1097: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1525, port 1525.
@@ -33716,16 +33896,16 @@ RNG calls: N
 
 </details>
 
-### Step 1095: `step 23`
+### Step 1098: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1096: `Harnessimp: rngstat`
+### Step 1099: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1551, port 1551.
+RNG calls stock 1577, port 1577.
 
 #### Harnessimp
 
@@ -33741,13 +33921,13 @@ RNG calls: N
 
 </details>
 
-### Step 1097: `step 23`
+### Step 1100: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1098: `Harnessimp: rngstat`
+### Step 1101: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1605, port 1605.
@@ -33766,16 +33946,16 @@ RNG calls: N
 
 </details>
 
-### Step 1099: `step 23`
+### Step 1102: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1100: `Harnessimp: rngstat`
+### Step 1103: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1633, port 1633.
+RNG calls stock 1658, port 1658.
 
 #### Harnessimp
 
@@ -33791,7 +33971,7 @@ RNG calls: N
 
 </details>
 
-### Step 1101: `Brawlo: wait_out`
+### Step 1104: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -33808,7 +33988,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1102: `Pardner: wait_out`
+### Step 1105: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -33825,7 +34005,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1103: `step 23`
+### Step 1106: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -33877,7 +34057,7 @@ You hear Brawlo's death cry.
 
 </details>
 
-### Step 1104: `Harnessimp: rngstat`
+### Step 1107: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1696, port 1696.
@@ -33896,29 +34076,16 @@ RNG calls: N
 
 </details>
 
-### Step 1105: `step 23`
+### Step 1108: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
-#### Brawlo
+No output.
 
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus eugzagz'.
-
-<<1>>
-```
-
-</details>
-
-### Step 1106: `Harnessimp: rngstat`
+### Step 1109: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1945, port 1945.
+RNG calls stock 1948, port 1948.
 
 #### Harnessimp
 
@@ -33934,16 +34101,16 @@ RNG calls: N
 
 </details>
 
-### Step 1107: `step 23`
+### Step 1110: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1108: `Harnessimp: rngstat`
+### Step 1111: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2072, port 2072.
+RNG calls stock 2073, port 2073.
 
 #### Harnessimp
 
@@ -33959,16 +34126,16 @@ RNG calls: N
 
 </details>
 
-### Step 1109: `step 23`
+### Step 1112: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1110: `Harnessimp: rngstat`
+### Step 1113: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2323, port 2323.
+RNG calls stock 2326, port 2326.
 
 #### Harnessimp
 
@@ -33984,13 +34151,13 @@ RNG calls: N
 
 </details>
 
-### Step 1111: `step 23`
+### Step 1114: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1112: `Harnessimp: rngstat`
+### Step 1115: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2452, port 2452.
@@ -34009,13 +34176,13 @@ RNG calls: N
 
 </details>
 
-### Step 1113: `step 23`
+### Step 1116: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1114: `Harnessimp: rngstat`
+### Step 1117: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2712, port 2712.
@@ -34034,7 +34201,7 @@ RNG calls: N
 
 </details>
 
-### Step 1115: `step 23`
+### Step 1118: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -34053,7 +34220,7 @@ The healer utters the words 'judicandus eugzagz'.
 
 </details>
 
-### Step 1116: `Harnessimp: rngstat`
+### Step 1119: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2847, port 2847.
@@ -34072,7 +34239,7 @@ RNG calls: N
 
 </details>
 
-### Step 1117: `step 23`
+### Step 1120: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -34091,7 +34258,7 @@ The healer utters the words 'judicandus eugzagz'.
 
 </details>
 
-### Step 1118: `Harnessimp: rngstat`
+### Step 1121: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3100, port 3100.
@@ -34110,13 +34277,13 @@ RNG calls: N
 
 </details>
 
-### Step 1119: `step 23`
+### Step 1122: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1120: `Harnessimp: rngstat`
+### Step 1123: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3226, port 3226.
@@ -34135,13 +34302,13 @@ RNG calls: N
 
 </details>
 
-### Step 1121: `step 23`
+### Step 1124: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1122: `Harnessimp: rngstat`
+### Step 1125: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3468, port 3468.
@@ -34160,7 +34327,7 @@ RNG calls: N
 
 </details>
 
-### Step 1123: `Brawlo: wait_out`
+### Step 1126: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -34177,7 +34344,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1124: `Pardner: wait_out`
+### Step 1127: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -34194,30 +34361,16 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1125: `step 23`
+### Step 1128: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
-#### Brawlo
+No output.
 
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus dies'.
-You feel better!
-
-<<12>>
-```
-
-</details>
-
-### Step 1126: `Harnessimp: rngstat`
+### Step 1129: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3598, port 3598.
+RNG calls stock 3599, port 3599.
 
 #### Harnessimp
 
@@ -34233,7 +34386,433 @@ RNG calls: N
 
 </details>
 
-### Step 1127: `step 23`
+### Step 1130: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1131: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 3843, port 3843.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1132: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Brawlo
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the word 'candusima'.
+You feel fully refreshed!
+
+<<8>>
+```
+
+</details>
+
+### Step 1133: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 3967, port 3967.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1134: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1135: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4228, port 4228.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1136: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1137: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4351, port 4351.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1138: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1139: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4597, port 4597.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1140: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1141: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4719, port 4719.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1142: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the words 'judicandus sausabru'.
+
+<<8>>
+```
+
+</details>
+
+### Step 1143: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4985, port 4985.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1144: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1145: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 5101, port 5101.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1146: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the words 'judicandus eugzagz'.
+
+<<8>>
+```
+
+</details>
+
+### Step 1147: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 5352, port 5352.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1148: `Brawlo: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<8>>
+```
+
+</details>
+
+### Step 1149: `Pardner: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Pardner
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<363>>
+```
+
+</details>
+
+### Step 1150: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Brawlo
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the word 'candusima'.
+You feel fully refreshed!
+
+<<12>>
+```
+
+</details>
+
+### Step 1151: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 5621, port 5621.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1152: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1153: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 5734, port 5734.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1154: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the words 'judicandus noselacri'.
+
+<<12>>
+```
+
+</details>
+
+### Step 1155: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 5989, port 5989.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1156: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1157: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 6115, port 6115.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1158: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -34253,10 +34832,10 @@ You feel someone protecting you.
 
 </details>
 
-### Step 1128: `Harnessimp: rngstat`
+### Step 1159: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3843, port 3843.
+RNG calls stock 6364, port 6364.
 
 #### Harnessimp
 
@@ -34272,32 +34851,7 @@ RNG calls: N
 
 </details>
 
-### Step 1129: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1130: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3965, port 3965.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1131: `step 23`
+### Step 1160: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -34309,17 +34863,17 @@ Same on both (4 lines).
 
 ```text
 
-The healer utters the word 'abrazak'.
+The healer utters the words 'judicandus sausabru'.
 
 <<12>>
 ```
 
 </details>
 
-### Step 1132: `Harnessimp: rngstat`
+### Step 1161: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4226, port 4226.
+RNG calls stock 6485, port 6485.
 
 #### Harnessimp
 
@@ -34335,16 +34889,16 @@ RNG calls: N
 
 </details>
 
-### Step 1133: `step 23`
+### Step 1162: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1134: `Harnessimp: rngstat`
+### Step 1163: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4351, port 4351.
+RNG calls stock 6745, port 6745.
 
 #### Harnessimp
 
@@ -34360,414 +34914,13 @@ RNG calls: N
 
 </details>
 
-### Step 1135: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Brawlo
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus dies'.
-You feel better!
-
-<<12>>
-```
-
-</details>
-
-### Step 1136: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4598, port 4598.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1137: `step 23`
+### Step 1164: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1138: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4719, port 4719.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1139: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1140: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4985, port 4985.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1141: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1142: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5101, port 5101.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1143: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus eugzagz'.
-
-<<12>>
-```
-
-</details>
-
-### Step 1144: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5352, port 5352.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1145: `Brawlo: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<12>>
-```
-
-</details>
-
-### Step 1146: `Pardner: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Pardner
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<363>>
-```
-
-</details>
-
-### Step 1147: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1148: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5492, port 5492.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1149: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus noselacri'.
-
-<<12>>
-```
-
-</details>
-
-### Step 1150: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5744, port 5744.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1151: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the word 'abrazak'.
-
-<<12>>
-```
-
-</details>
-
-### Step 1152: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5873, port 5873.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1153: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1154: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 6126, port 6126.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1155: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1156: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 6256, port 6256.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1157: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1158: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 6496, port 6496.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1159: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1160: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 6613, port 6613.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1161: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Brawlo
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the word 'fido'.
-You feel righteous.
-
-<<12>>
-```
-
-</details>
-
-### Step 1162: `Harnessimp: rngstat`
+### Step 1165: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6876, port 6876.
@@ -34786,16 +34939,29 @@ RNG calls: N
 
 </details>
 
-### Step 1163: `step 23`
+### Step 1166: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
-No output.
+#### Brawlo
 
-### Step 1164: `Harnessimp: rngstat`
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the word 'abrazak'.
+
+<<12>>
+```
+
+</details>
+
+### Step 1167: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 7000, port 7000.
+RNG calls stock 7132, port 7132.
 
 #### Harnessimp
 
@@ -34811,16 +34977,16 @@ RNG calls: N
 
 </details>
 
-### Step 1165: `step 23`
+### Step 1168: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1166: `Harnessimp: rngstat`
+### Step 1169: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 7265, port 7265.
+RNG calls stock 7270, port 7270.
 
 #### Harnessimp
 
@@ -34836,7 +35002,7 @@ RNG calls: N
 
 </details>
 
-### Step 1167: `Brawlo: wait_out`
+### Step 1170: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -34853,7 +35019,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1168: `Pardner: wait_out`
+### Step 1171: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -34870,13 +35036,13 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1169: `Harnessimp: stat char Brawlo`
+### Step 1172: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (23 lines).
+Same on both (21 lines).
 
 <details><summary>output</summary>
 
@@ -34887,7 +35053,7 @@ Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 12/12  Mana: 102/102  Move: 106/106  Practices: 14
 Lv: 1  Class: warrior  Align: 0  Gold: 57  Silver: 110  Exp: 1000
 Armor: pierce: 80  bash: 80  slash: 80  magic: 80
-Hit: 6  Dam: 2  Saves: -5  Size: medium  Position: resting  Wimpy: 0
+Hit: 1  Dam: 2  Saves: 0  Size: medium  Position: resting  Wimpy: 0
 Fighting: (none)
 Thirst: 24  Hunger: 24  Full: 0  Drunk: 0
 Carry number: 0  Carry weight: 3
@@ -34899,16 +35065,14 @@ Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
-Spell: 'bless' modifies save vs spell by -5 for 46 hours with bits none, level 40.
-Spell: 'bless' modifies hit roll by 5 for 46 hours with bits none, level 40.
-Spell: 'armor' modifies armor class by -20 for 23 hours with bits none, level 40.
+Spell: 'armor' modifies armor class by -20 for 24 hours with bits none, level 40.
 
 <<20>>
 ```
 
 </details>
 
-### Step 1170: `Harnessimp: set char Brawlo hp 100`
+### Step 1173: `Harnessimp: set char Brawlo hp 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -34925,7 +35089,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1171: `Harnessimp: transfer Brawlo`
+### Step 1174: `Harnessimp: transfer Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -34982,7 +35146,7 @@ Brawlo arrives from a puff of smoke.
 
 </details>
 
-### Step 1172: `Harnessimp: restore Brawlo`
+### Step 1175: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35015,7 +35179,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 1173: `Brawlo: wait_out`
+### Step 1176: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35032,7 +35196,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1174: `Brawlo: stand`
+### Step 1177: `Brawlo: stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35080,7 +35244,7 @@ Brawlo stands up.
 
 </details>
 
-### Step 1175: `Brawlo: get all corpse`
+### Step 1178: `Brawlo: get all corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35140,7 +35304,7 @@ Brawlo gets a map of the city of Midgaard from the corpse of Brawlo.
 
 </details>
 
-### Step 1176: `Brawlo: sacrifice corpse`
+### Step 1179: `Brawlo: sacrifice corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35188,7 +35352,7 @@ Brawlo sacrifices the corpse of Brawlo to Mota.
 
 </details>
 
-### Step 1177: `Brawlo: wear all`
+### Step 1180: `Brawlo: wear all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35246,7 +35410,7 @@ Brawlo lights a war banner and holds it.
 
 </details>
 
-### Step 1178: `Brawlo: wield sword`
+### Step 1181: `Brawlo: wield sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35264,7 +35428,7 @@ You do not have that item.
 
 </details>
 
-### Step 1179: `Harnessimp: purge`
+### Step 1182: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35312,7 +35476,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 1180: `Harnessimp: advance Brawlo 5`
+### Step 1183: `Harnessimp: advance Brawlo 5`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35346,7 +35510,7 @@ You are now level 5.
 
 </details>
 
-### Step 1181: `Harnessimp: restore Brawlo`
+### Step 1184: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35374,18 +35538,18 @@ Same on both (4 lines).
 
 Harnessimp has restored you.
 
-<<143>>
+<<145>>
 ```
 
 </details>
 
-### Step 1182: `Harnessimp: stat char Brawlo`
+### Step 1185: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (23 lines).
+Same on both (21 lines).
 
 <details><summary>output</summary>
 
@@ -35393,10 +35557,10 @@ Same on both (23 lines).
 Name: Brawlo
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: 143/143  Mana: 110/110  Move: 130/130  Practices: 18
+Hp: 145/145  Mana: 110/110  Move: 130/130  Practices: 18
 Lv: 5  Class: warrior  Align: 0  Gold: 57  Silver: 113  Exp: 5000
 Armor: pierce: 75  bash: 75  slash: 75  magic: 79
-Hit: 7  Dam: 2  Saves: -6  Size: medium  Position: standing  Wimpy: 0
+Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
 Thirst: 23  Hunger: 23  Full: 0  Drunk: 0
 Carry number: 5  Carry weight: 17
@@ -35408,16 +35572,14 @@ Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
-Spell: 'bless' modifies save vs spell by -5 for 45 hours with bits none, level 40.
-Spell: 'bless' modifies hit roll by 5 for 45 hours with bits none, level 40.
-Spell: 'armor' modifies armor class by -20 for 22 hours with bits none, level 40.
+Spell: 'armor' modifies armor class by -20 for 23 hours with bits none, level 40.
 
 <<20>>
 ```
 
 </details>
 
-### Step 1183: `Harnessimp: rngseed 141024`
+### Step 1186: `Harnessimp: rngseed 141024`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 141024.
@@ -35435,7 +35597,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1184: `Harnessimp: load mob 3011`
+### Step 1187: `Harnessimp: load mob 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35463,7 +35625,7 @@ Same on both (4 lines).
 
 Harnessimp has created Hassan!
 
-<<143>>
+<<145>>
 ```
 
 </details>
@@ -35483,7 +35645,7 @@ Harnessimp has created Hassan!
 
 </details>
 
-### Step 1185: `Harnessimp: string char hassan name foe hassan`
+### Step 1188: `Harnessimp: string char hassan name foe hassan`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35500,7 +35662,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1186: `Brawlo: kill foe`
+### Step 1189: `Brawlo: kill foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35514,105 +35676,27 @@ Same on both (4 lines).
 Hassan dodges your attack.
 Hassan is in excellent condition.
 
-<<143>>
+<<145>>
 ```
 
 </details>
 
-### Step 1187: `step 11`
+### Step 1190: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
 ```text
 
+Hassan's crush MASSACRES Brawlo!
 Hassan's crush DISMEMBERS Brawlo!
 Hassan's crush DISMEMBERS Brawlo!
-Hassan gets a wild look in his eyes.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (11 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Hassan's crush DISMEMBERS you!
-That really did HURT!
-Hassan's crush DISMEMBERS you!
-That really did HURT!
-Hassan gets a wild look in his eyes.
-Hassan parries your attack.
-Hassan parries your attack.
-Hassan is in excellent condition.
-
-<<47>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Hassan's crush DISMEMBERS Brawlo!
-Hassan's crush DISMEMBERS Brawlo!
-Hassan gets a wild look in his eyes.
-
-<<363>>
-```
-
-</details>
-
-### Step 1188: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 169, port 169.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1189: `step 11`
-
-Passes: stock 11, port 11 (ran 11).
-
-#### Harnessimp
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Hassan's crush MANGLES Brawlo!
-Brawlo is mortally wounded, and will die soon, if not aided.
-Hassan's crush MANGLES Brawlo!
+Hassan sends Brawlo sprawling with a powerful bash.
 Brawlo is DEAD!!
 Brawlo's heart is torn from his chest.
 
@@ -35623,37 +35707,40 @@ Brawlo's heart is torn from his chest.
 
 #### Brawlo
 
-Same on both (11 lines).
+Same on both (13 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-Hassan's crush MANGLES you!
-You are mortally wounded, and will die soon, if not aided.
+Hassan's crush MASSACRES you!
+That really did HURT!
+Hassan's crush DISMEMBERS you!
+That really did HURT!
+Hassan's crush DISMEMBERS you!
+That really did HURT!
+You sure are BLEEDING!
+Hassan sends you sprawling with a powerful bash!
 You have been KILLED!!
 
 
 <<1>>
-The healer utters the word 'fido'.
-You feel righteous.
-
-<<1>>
 ```
 
 </details>
 
 #### Pardner
 
-Same on both (8 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-Hassan's crush MANGLES Brawlo!
-Brawlo is mortally wounded, and will die soon, if not aided.
-Hassan's crush MANGLES Brawlo!
+Hassan's crush MASSACRES Brawlo!
+Hassan's crush DISMEMBERS Brawlo!
+Hassan's crush DISMEMBERS Brawlo!
+Hassan sends Brawlo sprawling with a powerful bash.
 Brawlo is DEAD!!
 Brawlo's heart is torn from his chest.
 
@@ -35662,10 +35749,10 @@ Brawlo's heart is torn from his chest.
 
 </details>
 
-### Step 1190: `Harnessimp: rngstat`
+### Step 1191: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 306, port 306.
+RNG calls stock 172, port 172.
 
 #### Harnessimp
 
@@ -35681,7 +35768,7 @@ RNG calls: N
 
 </details>
 
-### Step 1191: `Harnessimp: peace`
+### Step 1192: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35699,7 +35786,7 @@ Ok.
 
 </details>
 
-### Step 1192: `Harnessimp: purge foe`
+### Step 1193: `Harnessimp: purge foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35731,7 +35818,7 @@ Harnessimp purges Hassan.
 
 </details>
 
-### Step 1193: `Brawlo: wait_out`
+### Step 1194: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35748,7 +35835,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1194: `Brawlo: look`
+### Step 1195: `Brawlo: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35773,13 +35860,13 @@ seen a rainbow.
 
 </details>
 
-### Step 1195: `Harnessimp: stat char Brawlo`
+### Step 1196: `Harnessimp: stat char Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (22 lines).
+Same on both (20 lines).
 
 <details><summary>output</summary>
 
@@ -35787,10 +35874,10 @@ Same on both (22 lines).
 Name: Brawlo
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 3054
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: 1/143  Mana: 110/110  Move: 130/130  Practices: 18
+Hp: 1/145  Mana: 110/110  Move: 130/130  Practices: 18
 Lv: 5  Class: warrior  Align: 0  Gold: 57  Silver: 113  Exp: 5000
 Armor: pierce: 100  bash: 100  slash: 100  magic: 100
-Hit: 6  Dam: 2  Saves: -5  Size: medium  Position: resting  Wimpy: 0
+Hit: 1  Dam: 2  Saves: 0  Size: medium  Position: resting  Wimpy: 0
 Fighting: (none)
 Thirst: 23  Hunger: 23  Full: 0  Drunk: 0
 Carry number: 0  Carry weight: 3
@@ -35802,15 +35889,13 @@ Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
-Spell: 'bless' modifies save vs spell by -5 for 46 hours with bits none, level 40.
-Spell: 'bless' modifies hit roll by 5 for 46 hours with bits none, level 40.
 
 <<20>>
 ```
 
 </details>
 
-### Step 1196: `Harnessimp: look`
+### Step 1197: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35835,7 +35920,7 @@ Pardner the Master Thief is here.
 
 </details>
 
-### Step 1197: `Pardner: look in corpse`
+### Step 1198: `Pardner: look in corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35858,7 +35943,7 @@ The corpse of Brawlo holds:
 
 </details>
 
-### Step 1198: `Pardner: get all corpse`
+### Step 1199: `Pardner: get all corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35876,7 +35961,7 @@ You can't do that.
 
 </details>
 
-### Step 1199: `Harnessimp: set obj corpse timer 1`
+### Step 1200: `Harnessimp: set obj corpse timer 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -35893,16 +35978,29 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1200: `step 23`
+### Step 1201: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
-No output.
+#### Brawlo
 
-### Step 1201: `Harnessimp: rngstat`
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the words 'judicandus noselacri'.
+
+<<1>>
+```
+
+</details>
+
+### Step 1202: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 560, port 560.
+RNG calls stock 416, port 416.
 
 #### Harnessimp
 
@@ -35918,16 +36016,34 @@ RNG calls: N
 
 </details>
 
-### Step 1202: `step 23`
+### Step 1203: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
-No output.
+#### Brawlo
 
-### Step 1203: `Harnessimp: rngstat`
+Same on both (9 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the word 'fido'.
+You feel righteous.
+
+<<1>>
+The healer utters the word 'candusima'.
+You feel fully refreshed!
+
+<<1>>
+```
+
+</details>
+
+### Step 1204: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 685, port 685.
+RNG calls stock 657, port 657.
 
 #### Harnessimp
 
@@ -35943,7 +36059,239 @@ RNG calls: N
 
 </details>
 
-### Step 1204: `step 23`
+### Step 1205: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1206: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 774, port 774.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1207: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1208: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1028, port 1028.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1209: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1210: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1160, port 1160.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1211: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Brawlo
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the word 'candusima'.
+You feel fully refreshed!
+
+<<1>>
+```
+
+</details>
+
+### Step 1212: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1414, port 1414.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1213: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1214: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1555, port 1555.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1215: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1216: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1800, port 1800.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1217: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The corpse of Brawlo decays into dust.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the words 'judicandus eugzagz'.
+
+<<9>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The corpse of Brawlo decays into dust.
+
+<<363>>
+```
+
+</details>
+
+### Step 1218: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1930, port 1930.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1219: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -35957,15 +36305,15 @@ Same on both (4 lines).
 
 The healer utters the words 'judicandus sausabru'.
 
-<<1>>
+<<9>>
 ```
 
 </details>
 
-### Step 1205: `Harnessimp: rngstat`
+### Step 1220: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 943, port 943.
+RNG calls stock 2186, port 2186.
 
 #### Harnessimp
 
@@ -35981,7 +36329,192 @@ RNG calls: N
 
 </details>
 
-### Step 1206: `step 23`
+### Step 1221: `Brawlo: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Brawlo
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<9>>
+```
+
+</details>
+
+### Step 1222: `Pardner: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Pardner
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<363>>
+```
+
+</details>
+
+### Step 1223: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1224: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2319, port 2319.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1225: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1226: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2583, port 2583.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1227: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the words 'judicandus eugzagz'.
+
+<<9>>
+```
+
+</details>
+
+### Step 1228: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2706, port 2706.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1229: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1230: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2952, port 2952.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1231: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Brawlo
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the words 'judicandus noselacri'.
+
+<<9>>
+```
+
+</details>
+
+### Step 1232: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 3075, port 3075.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1233: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -35996,15 +36529,15 @@ Same on both (5 lines).
 The healer utters the word 'abrazak'.
 You feel someone protecting you.
 
-<<1>>
+<<9>>
 ```
 
 </details>
 
-### Step 1207: `Harnessimp: rngstat`
+### Step 1234: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1064, port 1064.
+RNG calls stock 3329, port 3329.
 
 #### Harnessimp
 
@@ -36020,16 +36553,16 @@ RNG calls: N
 
 </details>
 
-### Step 1208: `step 23`
+### Step 1235: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1209: `Harnessimp: rngstat`
+### Step 1236: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1319, port 1319.
+RNG calls stock 3456, port 3456.
 
 #### Harnessimp
 
@@ -36045,411 +36578,7 @@ RNG calls: N
 
 </details>
 
-### Step 1210: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1211: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1440, port 1440.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1212: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1213: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1710, port 1710.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1214: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1215: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1842, port 1842.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1216: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The corpse of Brawlo decays into dust.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus dies'.
-You feel better!
-
-<<28>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The corpse of Brawlo decays into dust.
-
-<<363>>
-```
-
-</details>
-
-### Step 1217: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2104, port 2104.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1218: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1219: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2226, port 2226.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1220: `Brawlo: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<28>>
-```
-
-</details>
-
-### Step 1221: `Pardner: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Pardner
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<363>>
-```
-
-</details>
-
-### Step 1222: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1223: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2472, port 2472.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1224: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1225: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2603, port 2603.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1226: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus noselacri'.
-
-<<28>>
-```
-
-</details>
-
-### Step 1227: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2848, port 2848.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1228: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1229: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2965, port 2965.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1230: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus sausabru'.
-
-<<28>>
-```
-
-</details>
-
-### Step 1231: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3223, port 3223.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1232: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1233: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3344, port 3344.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1234: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1235: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3601, port 3601.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1236: `step 23`
+### Step 1237: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
@@ -36463,15 +36592,15 @@ Same on both (4 lines).
 
 The healer utters the word 'fido'.
 
-<<28>>
+<<9>>
 ```
 
 </details>
 
-### Step 1237: `Harnessimp: rngstat`
+### Step 1238: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3719, port 3719.
+RNG calls stock 3711, port 3711.
 
 #### Harnessimp
 
@@ -36487,29 +36616,16 @@ RNG calls: N
 
 </details>
 
-### Step 1238: `step 23`
+### Step 1239: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
-#### Brawlo
+No output.
 
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the word 'abrazak'.
-
-<<36>>
-```
-
-</details>
-
-### Step 1239: `Harnessimp: rngstat`
+### Step 1240: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3986, port 3986.
+RNG calls stock 3853, port 3853.
 
 #### Harnessimp
 
@@ -36525,29 +36641,16 @@ RNG calls: N
 
 </details>
 
-### Step 1240: `step 23`
+### Step 1241: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
-#### Brawlo
+No output.
 
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The healer utters the words 'judicandus eugzagz'.
-
-<<36>>
-```
-
-</details>
-
-### Step 1241: `Harnessimp: rngstat`
+### Step 1242: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4107, port 4107.
+RNG calls stock 4096, port 4096.
 
 #### Harnessimp
 
@@ -36563,7 +36666,7 @@ RNG calls: N
 
 </details>
 
-### Step 1242: `Brawlo: wait_out`
+### Step 1243: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36575,12 +36678,12 @@ Same on both (2 lines).
 
 ```text
 
-<<36>>
+<<17>>
 ```
 
 </details>
 
-### Step 1243: `Pardner: wait_out`
+### Step 1244: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36597,7 +36700,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1244: `Harnessimp: look`
+### Step 1245: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36626,7 +36729,7 @@ Pardner the Master Thief is here.
 
 </details>
 
-### Step 1245: `Harnessimp: transfer Brawlo`
+### Step 1246: `Harnessimp: transfer Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36668,7 +36771,7 @@ darkness around you without any trace of edges or shadow.
 Pardner the Master Thief is here.
 Harnessimp the Swordpupil is here.
 
-<<36>>
+<<17>>
 ```
 
 </details>
@@ -36688,7 +36791,7 @@ Brawlo arrives from a puff of smoke.
 
 </details>
 
-### Step 1246: `Harnessimp: restore Brawlo`
+### Step 1247: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36716,12 +36819,12 @@ Same on both (4 lines).
 
 Harnessimp has restored you.
 
-<<143>>
+<<145>>
 ```
 
 </details>
 
-### Step 1247: `Brawlo: wait_out`
+### Step 1248: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36733,12 +36836,12 @@ Same on both (2 lines).
 
 ```text
 
-<<143>>
+<<145>>
 ```
 
 </details>
 
-### Step 1248: `Brawlo: stand`
+### Step 1249: `Brawlo: stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36766,7 +36869,7 @@ Same on both (3 lines).
 ```text
 You stand up.
 
-<<143>>
+<<145>>
 ```
 
 </details>
@@ -36786,7 +36889,7 @@ Brawlo stands up.
 
 </details>
 
-### Step 1249: `Brawlo: get all`
+### Step 1250: `Brawlo: get all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36824,7 +36927,7 @@ You get a sub issue vest.
 You get a war banner.
 You get the heart of Brawlo.
 
-<<143>>
+<<145>>
 ```
 
 </details>
@@ -36849,7 +36952,7 @@ Brawlo gets the heart of Brawlo.
 
 </details>
 
-### Step 1250: `Brawlo: wear all`
+### Step 1251: `Brawlo: wear all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36884,7 +36987,7 @@ You wield a sub issue sword.
 You are skilled with a sub issue sword.
 You wear a sub issue shield as a shield.
 
-<<143>>
+<<145>>
 ```
 
 </details>
@@ -36907,7 +37010,7 @@ Brawlo wears a sub issue shield as a shield.
 
 </details>
 
-### Step 1251: `Brawlo: wield sword`
+### Step 1252: `Brawlo: wield sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36920,12 +37023,12 @@ Same on both (3 lines).
 ```text
 You do not have that item.
 
-<<143>>
+<<145>>
 ```
 
 </details>
 
-### Step 1252: `Harnessimp: advance Brawlo 20`
+### Step 1253: `Harnessimp: advance Brawlo 20`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36954,12 +37057,12 @@ Same on both (5 lines).
 **** OOOOHHHHHHHHHH  YYYYEEEESSS ****
 You are now level 20.
 
-<<143>>
+<<145>>
 ```
 
 </details>
 
-### Step 1253: `Harnessimp: restore Brawlo`
+### Step 1254: `Harnessimp: restore Brawlo`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -36987,12 +37090,12 @@ Same on both (4 lines).
 
 Harnessimp has restored you.
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1254: `Harnessimp: rngseed 141025`
+### Step 1255: `Harnessimp: rngseed 141025`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 141025.
@@ -37010,7 +37113,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1255: `Harnessimp: load mob 3063`
+### Step 1256: `Harnessimp: load mob 3063`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -37038,7 +37141,7 @@ Same on both (4 lines).
 
 Harnessimp has created the vagabond!
 
-<<303>>
+<<314>>
 ```
 
 </details>
@@ -37058,7 +37161,7 @@ Harnessimp has created the vagabond!
 
 </details>
 
-### Step 1256: `Harnessimp: string char vagabond name foe vagabond`
+### Step 1257: `Harnessimp: string char vagabond name foe vagabond`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -37075,152 +37178,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1257: `Harnessimp: load obj 3020`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created a dagger!
-
-<<303>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created a dagger!
-
-<<363>>
-```
-
-</details>
-
-### Step 1258: `Harnessimp: give dagger foe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You give a dagger to the vagabond.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp gives a dagger to the vagabond.
-
-<<303>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp gives a dagger to the vagabond.
-
-<<363>>
-```
-
-</details>
-
-### Step 1259: `Harnessimp: force foe wield dagger`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The vagabond wields a dagger.
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The vagabond wields a dagger.
-
-<<303>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The vagabond wields a dagger.
-
-<<363>>
-```
-
-</details>
-
-### Step 1260: `Brawlo: kill foe`
+### Step 1258: `Brawlo: kill foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -37250,7 +37208,7 @@ Your slash scratches the vagabond.
 Your slash misses the vagabond.
 The vagabond has a few scratches.
 
-<<303>>
+<<314>>
 ```
 
 </details>
@@ -37271,7 +37229,7 @@ Brawlo's slash misses the vagabond.
 
 </details>
 
-### Step 1261: `step 11`
+### Step 1259: `step 11`
 
 Passes: stock 11, port 11 (ran 11).
 
@@ -37283,8 +37241,80 @@ Same on both (5 lines).
 
 ```text
 
-The vagabond's stab scratches Brawlo.
-Brawlo's slash misses the vagabond.
+Brawlo's slash grazes the vagabond.
+Brawlo's slash grazes the vagabond.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You parry the vagabond's attack.
+Your slash grazes the vagabond.
+Your slash grazes the vagabond.
+The vagabond has some small wounds and bruises.
+
+<<314>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo's slash grazes the vagabond.
+Brawlo's slash grazes the vagabond.
+
+<<363>>
+```
+
+</details>
+
+### Step 1260: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 46, port 46.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1261: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo's slash scratches the vagabond.
 
 <<20>>
 ```
@@ -37299,25 +37329,24 @@ Same on both (6 lines).
 
 ```text
 
-The vagabond's stab scratches you.
-Your slash misses the vagabond.
-The vagabond has a few scratches.
+You parry the vagabond's attack.
+Your slash scratches the vagabond.
+The vagabond has some small wounds and bruises.
 
-<<301>>
+<<314>>
 ```
 
 </details>
 
 #### Pardner
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The vagabond's stab scratches Brawlo.
-Brawlo's slash misses the vagabond.
+Brawlo's slash scratches the vagabond.
 
 <<363>>
 ```
@@ -37327,7 +37356,7 @@ Brawlo's slash misses the vagabond.
 ### Step 1262: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 166, port 166.
+RNG calls stock 191, port 191.
 
 #### Harnessimp
 
@@ -37349,14 +37378,12 @@ Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-Brawlo's slash grazes the vagabond.
-Brawlo's slash scratches the vagabond.
 Brawlo's slash scratches the vagabond.
 
 <<20>>
@@ -37366,33 +37393,29 @@ Brawlo's slash scratches the vagabond.
 
 #### Brawlo
 
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-
-You dodge the vagabond's attack.
-Your slash grazes the vagabond.
-Your slash scratches the vagabond.
-Your slash scratches the vagabond.
-The vagabond has some small wounds and bruises.
-
-<<301>>
-```
-
-</details>
-
-#### Pardner
-
 Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-Brawlo's slash grazes the vagabond.
-Brawlo's slash scratches the vagabond.
+You parry the vagabond's attack.
+Your slash scratches the vagabond.
+The vagabond has quite a few wounds.
+
+<<314>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
 Brawlo's slash scratches the vagabond.
 
 <<363>>
@@ -37403,7 +37426,7 @@ Brawlo's slash scratches the vagabond.
 ### Step 1264: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 332, port 332.
+RNG calls stock 329, port 329.
 
 #### Harnessimp
 
@@ -37425,14 +37448,13 @@ Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The vagabond's stab misses Brawlo.
-Brawlo's slash grazes the vagabond.
+Brawlo's slash scratches the vagabond.
 
 <<20>>
 ```
@@ -37447,25 +37469,24 @@ Same on both (6 lines).
 
 ```text
 
-The vagabond's stab misses you.
-Your slash grazes the vagabond.
+You parry the vagabond's attack.
+Your slash scratches the vagabond.
 The vagabond has quite a few wounds.
 
-<<301>>
+<<314>>
 ```
 
 </details>
 
 #### Pardner
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The vagabond's stab misses Brawlo.
-Brawlo's slash grazes the vagabond.
+Brawlo's slash scratches the vagabond.
 
 <<363>>
 ```
@@ -37475,7 +37496,7 @@ Brawlo's slash grazes the vagabond.
 ### Step 1266: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 475, port 475.
+RNG calls stock 472, port 472.
 
 #### Harnessimp
 
@@ -37497,15 +37518,13 @@ Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The vagabond's stab misses Brawlo.
-Brawlo's slash grazes the vagabond.
-Brawlo's slash grazes the vagabond.
+Brawlo's slash scratches the vagabond.
 
 <<20>>
 ```
@@ -37514,34 +37533,30 @@ Brawlo's slash grazes the vagabond.
 
 #### Brawlo
 
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The vagabond's stab misses you.
-Your slash grazes the vagabond.
-You have become better at sword!
-Your slash grazes the vagabond.
-The vagabond has quite a few wounds.
-
-<<301>>
-```
-
-</details>
-
-#### Pardner
-
 Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The vagabond's stab misses Brawlo.
-Brawlo's slash grazes the vagabond.
-Brawlo's slash grazes the vagabond.
+You parry the vagabond's attack.
+Your slash scratches the vagabond.
+The vagabond has quite a few wounds.
+
+<<314>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo's slash scratches the vagabond.
 
 <<363>>
 ```
@@ -37551,7 +37566,7 @@ Brawlo's slash grazes the vagabond.
 ### Step 1268: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 506, port 506.
+RNG calls stock 491, port 491.
 
 #### Harnessimp
 
@@ -37573,13 +37588,12 @@ Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The vagabond tries to disarm Brawlo, but fails.
 Brawlo's slash scratches the vagabond.
 
 <<20>>
@@ -37589,31 +37603,29 @@ Brawlo's slash scratches the vagabond.
 
 #### Brawlo
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 You parry the vagabond's attack.
-The vagabond tries to disarm you, but fails.
 Your slash scratches the vagabond.
 The vagabond has quite a few wounds.
 
-<<301>>
+<<314>>
 ```
 
 </details>
 
 #### Pardner
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The vagabond tries to disarm Brawlo, but fails.
 Brawlo's slash scratches the vagabond.
 
 <<363>>
@@ -37624,7 +37636,7 @@ Brawlo's slash scratches the vagabond.
 ### Step 1270: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 649, port 649.
+RNG calls stock 631, port 631.
 
 #### Harnessimp
 
@@ -37646,13 +37658,14 @@ Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-Brawlo's slash scratches the vagabond.
+The vagabond's punch grazes Brawlo.
+Brawlo's slash grazes the vagabond.
 Brawlo's slash scratches the vagabond.
 
 <<20>>
@@ -37668,25 +37681,26 @@ Same on both (7 lines).
 
 ```text
 
-You parry the vagabond's attack.
+The vagabond's punch grazes you.
+Your slash grazes the vagabond.
 Your slash scratches the vagabond.
-Your slash scratches the vagabond.
-The vagabond has some big nasty wounds and scratches.
+The vagabond has quite a few wounds.
 
-<<301>>
+<<309>>
 ```
 
 </details>
 
 #### Pardner
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-Brawlo's slash scratches the vagabond.
+The vagabond's punch grazes Brawlo.
+Brawlo's slash grazes the vagabond.
 Brawlo's slash scratches the vagabond.
 
 <<363>>
@@ -37697,7 +37711,7 @@ Brawlo's slash scratches the vagabond.
 ### Step 1272: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 803, port 803.
+RNG calls stock 800, port 800.
 
 #### Harnessimp
 
@@ -37741,12 +37755,12 @@ Same on both (7 lines).
 
 ```text
 
-You parry the vagabond's attack.
+You block the vagabond's attack with your shield.
 Your slash scratches the vagabond.
 Your slash scratches the vagabond.
 The vagabond has some big nasty wounds and scratches.
 
-<<301>>
+<<309>>
 ```
 
 </details>
@@ -37817,7 +37831,7 @@ You dodge the vagabond's attack.
 Your slash grazes the vagabond.
 The vagabond has some big nasty wounds and scratches.
 
-<<301>>
+<<309>>
 ```
 
 </details>
@@ -37889,9 +37903,9 @@ You dodge the vagabond's attack.
 Your slash grazes the vagabond.
 Your slash grazes the vagabond.
 Your slash scratches the vagabond.
-The vagabond is in awful condition.
+The vagabond looks pretty hurt.
 
-<<301>>
+<<309>>
 ```
 
 </details>
@@ -37965,7 +37979,7 @@ Your slash misses the vagabond.
 Your slash grazes the vagabond.
 The vagabond is in awful condition.
 
-<<301>>
+<<309>>
 ```
 
 </details>
@@ -38011,15 +38025,13 @@ Passes: stock 11, port 11 (ran 11).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Brawlo's slash grazes the vagabond.
-The vagabond is DEAD!!
-You hear the vagabond's death cry.
 
 <<20>>
 ```
@@ -38028,7 +38040,7 @@ You hear the vagabond's death cry.
 
 #### Brawlo
 
-Same on both (9 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -38037,26 +38049,22 @@ Same on both (9 lines).
 You dodge the vagabond's attack.
 You parry the vagabond's attack.
 Your slash grazes the vagabond.
-The vagabond is DEAD!!
-You receive 0 experience points.
-You hear the vagabond's death cry.
+The vagabond is in awful condition.
 
-<<301>>
+<<309>>
 ```
 
 </details>
 
 #### Pardner
 
-Same on both (6 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Brawlo's slash grazes the vagabond.
-The vagabond is DEAD!!
-You hear the vagabond's death cry.
 
 <<363>>
 ```
@@ -38066,7 +38074,7 @@ You hear the vagabond's death cry.
 ### Step 1282: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1467, port 1467.
+RNG calls stock 1469, port 1469.
 
 #### Harnessimp
 
@@ -38082,7 +38090,83 @@ RNG calls: N
 
 </details>
 
-### Step 1283: `Harnessimp: peace`
+### Step 1283: `step 11`
+
+Passes: stock 11, port 11 (ran 11).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo's slash scratches the vagabond.
+The vagabond is DEAD!!
+You hear the vagabond's death cry.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+You parry the vagabond's attack.
+Your slash scratches the vagabond.
+The vagabond is DEAD!!
+You receive 0 experience points.
+You hear the vagabond's death cry.
+
+<<309>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Brawlo's slash scratches the vagabond.
+The vagabond is DEAD!!
+You hear the vagabond's death cry.
+
+<<363>>
+```
+
+</details>
+
+### Step 1284: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1487, port 1487.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1285: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -38100,7 +38184,7 @@ Ok.
 
 </details>
 
-### Step 1284: `Harnessimp: look`
+### Step 1286: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -38125,31 +38209,6 @@ Pardner the Master Thief is here.
 
 </details>
 
-### Step 1285: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1286: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1588, port 1588.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1287: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -38159,7 +38218,7 @@ No output.
 ### Step 1288: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1779, port 1779.
+RNG calls stock 1740, port 1740.
 
 #### Harnessimp
 
@@ -38184,7 +38243,7 @@ No output.
 ### Step 1290: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1808, port 1808.
+RNG calls stock 1845, port 1845.
 
 #### Harnessimp
 
@@ -38209,7 +38268,7 @@ No output.
 ### Step 1292: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1859, port 1859.
+RNG calls stock 1871, port 1871.
 
 #### Harnessimp
 
@@ -38234,7 +38293,7 @@ No output.
 ### Step 1294: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1887, port 1887.
+RNG calls stock 1923, port 1923.
 
 #### Harnessimp
 
@@ -38259,7 +38318,7 @@ No output.
 ### Step 1296: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1939, port 1939.
+RNG calls stock 1952, port 1952.
 
 #### Harnessimp
 
@@ -38284,7 +38343,7 @@ No output.
 ### Step 1298: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1966, port 1966.
+RNG calls stock 2006, port 2006.
 
 #### Harnessimp
 
@@ -38309,7 +38368,7 @@ No output.
 ### Step 1300: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2023, port 2023.
+RNG calls stock 2035, port 2035.
 
 #### Harnessimp
 
@@ -38334,7 +38393,7 @@ No output.
 ### Step 1302: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2049, port 2049.
+RNG calls stock 2085, port 2085.
 
 #### Harnessimp
 
@@ -38359,7 +38418,7 @@ No output.
 ### Step 1304: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2100, port 2100.
+RNG calls stock 2112, port 2112.
 
 #### Harnessimp
 
@@ -38375,7 +38434,32 @@ RNG calls: N
 
 </details>
 
-### Step 1305: `Brawlo: wait_out`
+### Step 1305: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1306: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2170, port 2170.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1307: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -38387,12 +38471,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1306: `Pardner: wait_out`
+### Step 1308: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -38409,31 +38493,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1307: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1308: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2127, port 2127.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1309: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -38443,7 +38502,7 @@ No output.
 ### Step 1310: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2194, port 2194.
+RNG calls stock 2197, port 2197.
 
 #### Harnessimp
 
@@ -38468,7 +38527,7 @@ No output.
 ### Step 1312: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2218, port 2218.
+RNG calls stock 2259, port 2259.
 
 #### Harnessimp
 
@@ -38493,7 +38552,7 @@ No output.
 ### Step 1314: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2267, port 2267.
+RNG calls stock 2285, port 2285.
 
 #### Harnessimp
 
@@ -38518,7 +38577,7 @@ No output.
 ### Step 1316: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2295, port 2295.
+RNG calls stock 2341, port 2341.
 
 #### Harnessimp
 
@@ -38543,7 +38602,7 @@ No output.
 ### Step 1318: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2350, port 2350.
+RNG calls stock 2369, port 2369.
 
 #### Harnessimp
 
@@ -38568,7 +38627,7 @@ No output.
 ### Step 1320: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2377, port 2377.
+RNG calls stock 2423, port 2423.
 
 #### Harnessimp
 
@@ -38593,7 +38652,7 @@ No output.
 ### Step 1322: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2432, port 2432.
+RNG calls stock 2449, port 2449.
 
 #### Harnessimp
 
@@ -38618,7 +38677,7 @@ No output.
 ### Step 1324: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2458, port 2458.
+RNG calls stock 2502, port 2502.
 
 #### Harnessimp
 
@@ -38643,7 +38702,7 @@ No output.
 ### Step 1326: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2511, port 2511.
+RNG calls stock 2529, port 2529.
 
 #### Harnessimp
 
@@ -38659,7 +38718,32 @@ RNG calls: N
 
 </details>
 
-### Step 1327: `Brawlo: wait_out`
+### Step 1327: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1328: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2581, port 2581.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1329: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -38671,12 +38755,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1328: `Pardner: wait_out`
+### Step 1330: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -38693,31 +38777,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1329: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1330: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2565, port 2565.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1331: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -38727,7 +38786,7 @@ No output.
 ### Step 1332: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2607, port 2607.
+RNG calls stock 2609, port 2609.
 
 #### Harnessimp
 
@@ -38747,12 +38806,56 @@ RNG calls: N
 
 Passes: stock 23, port 23 (ran 23).
 
-No output.
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The corpse of the vagabond decays into dust.
+
+<<20>>
+```
+
+</details>
+
+#### Brawlo
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The corpse of the vagabond decays into dust.
+The heart of Brawlo decomposes.
+
+<<314>>
+```
+
+</details>
+
+#### Pardner
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The corpse of the vagabond decays into dust.
+
+<<363>>
+```
+
+</details>
 
 ### Step 1334: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2664, port 2664.
+RNG calls stock 2676, port 2676.
 
 #### Harnessimp
 
@@ -38777,7 +38880,7 @@ No output.
 ### Step 1336: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2693, port 2693.
+RNG calls stock 2703, port 2703.
 
 #### Harnessimp
 
@@ -38802,7 +38905,7 @@ No output.
 ### Step 1338: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2745, port 2745.
+RNG calls stock 2755, port 2755.
 
 #### Harnessimp
 
@@ -38827,7 +38930,7 @@ No output.
 ### Step 1340: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2769, port 2769.
+RNG calls stock 2783, port 2783.
 
 #### Harnessimp
 
@@ -38852,7 +38955,7 @@ No output.
 ### Step 1342: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2828, port 2828.
+RNG calls stock 2837, port 2837.
 
 #### Harnessimp
 
@@ -38877,7 +38980,7 @@ No output.
 ### Step 1344: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2855, port 2855.
+RNG calls stock 2864, port 2864.
 
 #### Harnessimp
 
@@ -38902,7 +39005,7 @@ No output.
 ### Step 1346: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2906, port 2906.
+RNG calls stock 2916, port 2916.
 
 #### Harnessimp
 
@@ -38927,7 +39030,7 @@ No output.
 ### Step 1348: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2932, port 2932.
+RNG calls stock 2943, port 2943.
 
 #### Harnessimp
 
@@ -38943,7 +39046,32 @@ RNG calls: N
 
 </details>
 
-### Step 1349: `Brawlo: wait_out`
+### Step 1349: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1350: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2995, port 2995.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1351: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -38955,12 +39083,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1350: `Pardner: wait_out`
+### Step 1352: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -38977,54 +39105,16 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1351: `step 23`
+### Step 1353: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
 
 No output.
 
-### Step 1352: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2983, port 2983.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 1353: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The heart of Brawlo decomposes.
-
-<<303>>
-```
-
-</details>
-
 ### Step 1354: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3022, port 3022.
+RNG calls stock 3021, port 3021.
 
 #### Harnessimp
 
@@ -39049,7 +39139,7 @@ No output.
 ### Step 1356: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3080, port 3080.
+RNG calls stock 3089, port 3089.
 
 #### Harnessimp
 
@@ -39074,7 +39164,7 @@ No output.
 ### Step 1358: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3107, port 3107.
+RNG calls stock 3114, port 3114.
 
 #### Harnessimp
 
@@ -39099,7 +39189,7 @@ No output.
 ### Step 1360: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3159, port 3159.
+RNG calls stock 3167, port 3167.
 
 #### Harnessimp
 
@@ -39124,7 +39214,7 @@ No output.
 ### Step 1362: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3185, port 3185.
+RNG calls stock 3192, port 3192.
 
 #### Harnessimp
 
@@ -39149,7 +39239,7 @@ No output.
 ### Step 1364: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3235, port 3235.
+RNG calls stock 3242, port 3242.
 
 #### Harnessimp
 
@@ -39174,7 +39264,7 @@ No output.
 ### Step 1366: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3262, port 3262.
+RNG calls stock 3270, port 3270.
 
 #### Harnessimp
 
@@ -39199,7 +39289,7 @@ No output.
 ### Step 1368: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3316, port 3316.
+RNG calls stock 3324, port 3324.
 
 #### Harnessimp
 
@@ -39224,7 +39314,7 @@ No output.
 ### Step 1370: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3343, port 3343.
+RNG calls stock 3352, port 3352.
 
 #### Harnessimp
 
@@ -39240,7 +39330,32 @@ RNG calls: N
 
 </details>
 
-### Step 1371: `Brawlo: wait_out`
+### Step 1371: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1372: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 3405, port 3405.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1373: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -39252,12 +39367,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1372: `Pardner: wait_out`
+### Step 1374: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -39274,31 +39389,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1373: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1374: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3396, port 3396.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1375: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -39308,7 +39398,7 @@ No output.
 ### Step 1376: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3435, port 3435.
+RNG calls stock 3470, port 3470.
 
 #### Harnessimp
 
@@ -39333,7 +39423,7 @@ No output.
 ### Step 1378: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3488, port 3488.
+RNG calls stock 3495, port 3495.
 
 #### Harnessimp
 
@@ -39358,7 +39448,7 @@ No output.
 ### Step 1380: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3514, port 3514.
+RNG calls stock 3547, port 3547.
 
 #### Harnessimp
 
@@ -39383,7 +39473,7 @@ No output.
 ### Step 1382: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3566, port 3566.
+RNG calls stock 3573, port 3573.
 
 #### Harnessimp
 
@@ -39408,7 +39498,7 @@ No output.
 ### Step 1384: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3592, port 3592.
+RNG calls stock 3627, port 3627.
 
 #### Harnessimp
 
@@ -39433,7 +39523,7 @@ No output.
 ### Step 1386: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3646, port 3646.
+RNG calls stock 3655, port 3655.
 
 #### Harnessimp
 
@@ -39458,7 +39548,7 @@ No output.
 ### Step 1388: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3677, port 3677.
+RNG calls stock 3711, port 3711.
 
 #### Harnessimp
 
@@ -39483,7 +39573,7 @@ No output.
 ### Step 1390: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3731, port 3731.
+RNG calls stock 3738, port 3738.
 
 #### Harnessimp
 
@@ -39508,7 +39598,7 @@ No output.
 ### Step 1392: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3758, port 3758.
+RNG calls stock 3793, port 3793.
 
 #### Harnessimp
 
@@ -39524,7 +39614,32 @@ RNG calls: N
 
 </details>
 
-### Step 1393: `Brawlo: wait_out`
+### Step 1393: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1394: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 3819, port 3819.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1395: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -39536,12 +39651,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1394: `Pardner: wait_out`
+### Step 1396: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -39554,31 +39669,6 @@ Same on both (2 lines).
 ```text
 
 <<363>>
-```
-
-</details>
-
-### Step 1395: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1396: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3811, port 3811.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
 ```
 
 </details>
@@ -39587,55 +39677,12 @@ RNG calls: N
 
 Passes: stock 23, port 23 (ran 23).
 
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The corpse of the vagabond decays into dust.
-
-<<20>>
-```
-
-</details>
-
-#### Brawlo
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The corpse of the vagabond decays into dust.
-
-<<303>>
-```
-
-</details>
-
-#### Pardner
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The corpse of the vagabond decays into dust.
-
-<<363>>
-```
-
-</details>
+No output.
 
 ### Step 1398: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3848, port 3848.
+RNG calls stock 3886, port 3886.
 
 #### Harnessimp
 
@@ -39660,7 +39707,7 @@ No output.
 ### Step 1400: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3903, port 3903.
+RNG calls stock 3915, port 3915.
 
 #### Harnessimp
 
@@ -39685,7 +39732,7 @@ No output.
 ### Step 1402: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3931, port 3931.
+RNG calls stock 3968, port 3968.
 
 #### Harnessimp
 
@@ -39710,7 +39757,7 @@ No output.
 ### Step 1404: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3983, port 3983.
+RNG calls stock 3995, port 3995.
 
 #### Harnessimp
 
@@ -39735,7 +39782,7 @@ No output.
 ### Step 1406: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4009, port 4009.
+RNG calls stock 4048, port 4048.
 
 #### Harnessimp
 
@@ -39760,7 +39807,7 @@ No output.
 ### Step 1408: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4061, port 4061.
+RNG calls stock 4072, port 4072.
 
 #### Harnessimp
 
@@ -39785,7 +39832,7 @@ No output.
 ### Step 1410: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4086, port 4086.
+RNG calls stock 4122, port 4122.
 
 #### Harnessimp
 
@@ -39810,7 +39857,7 @@ No output.
 ### Step 1412: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4136, port 4136.
+RNG calls stock 4148, port 4148.
 
 #### Harnessimp
 
@@ -39835,7 +39882,7 @@ No output.
 ### Step 1414: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4164, port 4164.
+RNG calls stock 4204, port 4204.
 
 #### Harnessimp
 
@@ -39851,7 +39898,32 @@ RNG calls: N
 
 </details>
 
-### Step 1415: `Brawlo: wait_out`
+### Step 1415: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1416: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4232, port 4232.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1417: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -39863,12 +39935,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1416: `Pardner: wait_out`
+### Step 1418: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -39885,31 +39957,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1417: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1418: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4220, port 4220.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1419: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -39919,7 +39966,7 @@ No output.
 ### Step 1420: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4290, port 4290.
+RNG calls stock 4299, port 4299.
 
 #### Harnessimp
 
@@ -39944,7 +39991,7 @@ No output.
 ### Step 1422: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4315, port 4315.
+RNG calls stock 4325, port 4325.
 
 #### Harnessimp
 
@@ -39969,7 +40016,7 @@ No output.
 ### Step 1424: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4368, port 4368.
+RNG calls stock 4378, port 4378.
 
 #### Harnessimp
 
@@ -39994,7 +40041,7 @@ No output.
 ### Step 1426: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4393, port 4393.
+RNG calls stock 4404, port 4404.
 
 #### Harnessimp
 
@@ -40019,7 +40066,7 @@ No output.
 ### Step 1428: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4449, port 4449.
+RNG calls stock 4459, port 4459.
 
 #### Harnessimp
 
@@ -40044,7 +40091,7 @@ No output.
 ### Step 1430: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4476, port 4476.
+RNG calls stock 4487, port 4487.
 
 #### Harnessimp
 
@@ -40069,7 +40116,7 @@ No output.
 ### Step 1432: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4529, port 4529.
+RNG calls stock 4539, port 4539.
 
 #### Harnessimp
 
@@ -40094,7 +40141,7 @@ No output.
 ### Step 1434: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4556, port 4556.
+RNG calls stock 4567, port 4567.
 
 #### Harnessimp
 
@@ -40119,7 +40166,7 @@ No output.
 ### Step 1436: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4609, port 4609.
+RNG calls stock 4621, port 4621.
 
 #### Harnessimp
 
@@ -40135,7 +40182,32 @@ RNG calls: N
 
 </details>
 
-### Step 1437: `Brawlo: wait_out`
+### Step 1437: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1438: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4648, port 4648.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1439: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40147,12 +40219,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1438: `Pardner: wait_out`
+### Step 1440: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40169,31 +40241,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1439: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1440: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4635, port 4635.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1441: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -40203,7 +40250,7 @@ No output.
 ### Step 1442: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4702, port 4702.
+RNG calls stock 4715, port 4715.
 
 #### Harnessimp
 
@@ -40228,7 +40275,7 @@ No output.
 ### Step 1444: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4731, port 4731.
+RNG calls stock 4744, port 4744.
 
 #### Harnessimp
 
@@ -40253,7 +40300,7 @@ No output.
 ### Step 1446: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4786, port 4786.
+RNG calls stock 4800, port 4800.
 
 #### Harnessimp
 
@@ -40278,7 +40325,7 @@ No output.
 ### Step 1448: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4811, port 4811.
+RNG calls stock 4827, port 4827.
 
 #### Harnessimp
 
@@ -40303,7 +40350,7 @@ No output.
 ### Step 1450: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4868, port 4868.
+RNG calls stock 4884, port 4884.
 
 #### Harnessimp
 
@@ -40328,7 +40375,7 @@ No output.
 ### Step 1452: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4895, port 4895.
+RNG calls stock 4912, port 4912.
 
 #### Harnessimp
 
@@ -40353,7 +40400,7 @@ No output.
 ### Step 1454: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4952, port 4952.
+RNG calls stock 4969, port 4969.
 
 #### Harnessimp
 
@@ -40378,7 +40425,7 @@ No output.
 ### Step 1456: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4979, port 4979.
+RNG calls stock 4995, port 4995.
 
 #### Harnessimp
 
@@ -40403,7 +40450,7 @@ No output.
 ### Step 1458: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5035, port 5035.
+RNG calls stock 5054, port 5054.
 
 #### Harnessimp
 
@@ -40419,7 +40466,32 @@ RNG calls: N
 
 </details>
 
-### Step 1459: `Brawlo: wait_out`
+### Step 1459: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1460: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 5080, port 5080.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1461: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40431,12 +40503,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1460: `Pardner: wait_out`
+### Step 1462: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40453,7 +40525,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1461: `Harnessimp: look`
+### Step 1463: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40477,7 +40549,7 @@ Pardner the Master Thief is here.
 
 </details>
 
-### Step 1462: `Harnessimp: purge`
+### Step 1464: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40505,7 +40577,7 @@ Same on both (4 lines).
 
 Harnessimp purges the room!
 
-<<303>>
+<<314>>
 ```
 
 </details>
@@ -40525,7 +40597,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 1463: `Harnessimp: rngseed 141026`
+### Step 1465: `Harnessimp: rngseed 141026`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 141026.
@@ -40543,7 +40615,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1464: `Harnessimp: goto 1`
+### Step 1466: `Harnessimp: goto 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40572,7 +40644,7 @@ Same on both (4 lines).
 
 Harnessimp leaves in a swirling mist.
 
-<<303>>
+<<314>>
 ```
 
 </details>
@@ -40592,7 +40664,7 @@ Harnessimp leaves in a swirling mist.
 
 </details>
 
-### Step 1465: `Harnessimp: transfer drunk 1`
+### Step 1467: `Harnessimp: transfer drunk 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40611,7 +40683,7 @@ Ok.
 
 </details>
 
-### Step 1466: `Harnessimp: transfer beggar 1`
+### Step 1468: `Harnessimp: transfer beggar 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40630,7 +40702,7 @@ Ok.
 
 </details>
 
-### Step 1467: `Harnessimp: transfer cat 1`
+### Step 1469: `Harnessimp: transfer cat 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40649,7 +40721,7 @@ Ok.
 
 </details>
 
-### Step 1468: `Harnessimp: transfer crier 1`
+### Step 1470: `Harnessimp: transfer crier 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40668,7 +40740,7 @@ Ok.
 
 </details>
 
-### Step 1469: `Harnessimp: transfer sparrow 1`
+### Step 1471: `Harnessimp: transfer sparrow 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40687,7 +40759,7 @@ Ok.
 
 </details>
 
-### Step 1470: `Harnessimp: transfer duck 1`
+### Step 1472: `Harnessimp: transfer duck 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40706,7 +40778,7 @@ Ok.
 
 </details>
 
-### Step 1471: `Harnessimp: transfer swan 1`
+### Step 1473: `Harnessimp: transfer swan 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40725,7 +40797,7 @@ Ok.
 
 </details>
 
-### Step 1472: `Harnessimp: transfer secretary 1`
+### Step 1474: `Harnessimp: transfer secretary 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40744,7 +40816,7 @@ Ok.
 
 </details>
 
-### Step 1473: `Harnessimp: look`
+### Step 1475: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -40771,31 +40843,6 @@ A singing, happy drunk wanders around, singing about Moria.
 
 </details>
 
-### Step 1474: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1475: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1350, port 1350.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1476: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -40805,7 +40852,7 @@ No output.
 ### Step 1477: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1414, port 1414.
+RNG calls stock 1359, port 1359.
 
 #### Harnessimp
 
@@ -40830,7 +40877,7 @@ No output.
 ### Step 1479: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1446, port 1446.
+RNG calls stock 1389, port 1389.
 
 #### Harnessimp
 
@@ -40855,7 +40902,7 @@ No output.
 ### Step 1481: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1514, port 1514.
+RNG calls stock 1454, port 1454.
 
 #### Harnessimp
 
@@ -40880,7 +40927,7 @@ No output.
 ### Step 1483: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1546, port 1546.
+RNG calls stock 1486, port 1486.
 
 #### Harnessimp
 
@@ -40905,7 +40952,7 @@ No output.
 ### Step 1485: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1613, port 1613.
+RNG calls stock 1553, port 1553.
 
 #### Harnessimp
 
@@ -40930,7 +40977,7 @@ No output.
 ### Step 1487: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1645, port 1645.
+RNG calls stock 1587, port 1587.
 
 #### Harnessimp
 
@@ -40955,7 +41002,7 @@ No output.
 ### Step 1489: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1708, port 1708.
+RNG calls stock 1652, port 1652.
 
 #### Harnessimp
 
@@ -40980,7 +41027,7 @@ No output.
 ### Step 1491: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1741, port 1741.
+RNG calls stock 1683, port 1683.
 
 #### Harnessimp
 
@@ -41005,7 +41052,7 @@ No output.
 ### Step 1493: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1807, port 1807.
+RNG calls stock 1750, port 1750.
 
 #### Harnessimp
 
@@ -41021,43 +41068,34 @@ RNG calls: N
 
 </details>
 
-### Step 1494: `Brawlo: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Brawlo
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<303>>
-```
-
-</details>
-
-### Step 1495: `Pardner: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Pardner
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<363>>
-```
-
-</details>
-
-### Step 1496: `step 23`
+### Step 1494: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1495: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1783, port 1783.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1496: `Brawlo: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
@@ -41074,21 +41112,32 @@ The sparrow wanders on home.
 
 </details>
 
-### Step 1497: `Harnessimp: rngstat`
+#### Brawlo
 
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1863, port 1863.
-
-#### Harnessimp
-
-Same on both (3 lines).
+Same on both (2 lines).
 
 <details><summary>output</summary>
 
 ```text
-RNG calls: N
 
-<<20>>
+<<314>>
+```
+
+</details>
+
+### Step 1497: `Pardner: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Pardner
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<363>>
 ```
 
 </details>
@@ -41102,7 +41151,7 @@ No output.
 ### Step 1499: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1928, port 1928.
+RNG calls stock 1872, port 1872.
 
 #### Harnessimp
 
@@ -41127,7 +41176,7 @@ No output.
 ### Step 1501: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1962, port 1962.
+RNG calls stock 1936, port 1936.
 
 #### Harnessimp
 
@@ -41152,7 +41201,7 @@ No output.
 ### Step 1503: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2027, port 2027.
+RNG calls stock 1968, port 1968.
 
 #### Harnessimp
 
@@ -41177,7 +41226,7 @@ No output.
 ### Step 1505: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2058, port 2058.
+RNG calls stock 2034, port 2034.
 
 #### Harnessimp
 
@@ -41202,7 +41251,7 @@ No output.
 ### Step 1507: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2120, port 2120.
+RNG calls stock 2066, port 2066.
 
 #### Harnessimp
 
@@ -41227,7 +41276,7 @@ No output.
 ### Step 1509: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2149, port 2149.
+RNG calls stock 2126, port 2126.
 
 #### Harnessimp
 
@@ -41252,7 +41301,7 @@ No output.
 ### Step 1511: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2212, port 2212.
+RNG calls stock 2155, port 2155.
 
 #### Harnessimp
 
@@ -41277,7 +41326,7 @@ No output.
 ### Step 1513: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2243, port 2243.
+RNG calls stock 2219, port 2219.
 
 #### Harnessimp
 
@@ -41302,7 +41351,7 @@ No output.
 ### Step 1515: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2305, port 2305.
+RNG calls stock 2249, port 2249.
 
 #### Harnessimp
 
@@ -41318,7 +41367,32 @@ RNG calls: N
 
 </details>
 
-### Step 1516: `Brawlo: wait_out`
+### Step 1516: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1517: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2334, port 2334.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1518: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -41330,12 +41404,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1517: `Pardner: wait_out`
+### Step 1519: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -41352,31 +41426,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1518: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1519: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2360, port 2360.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1520: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -41386,7 +41435,7 @@ No output.
 ### Step 1521: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2421, port 2421.
+RNG calls stock 2364, port 2364.
 
 #### Harnessimp
 
@@ -41411,7 +41460,7 @@ No output.
 ### Step 1523: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2452, port 2452.
+RNG calls stock 2424, port 2424.
 
 #### Harnessimp
 
@@ -41436,7 +41485,7 @@ No output.
 ### Step 1525: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2514, port 2514.
+RNG calls stock 2455, port 2455.
 
 #### Harnessimp
 
@@ -41461,7 +41510,7 @@ No output.
 ### Step 1527: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2545, port 2545.
+RNG calls stock 2519, port 2519.
 
 #### Harnessimp
 
@@ -41486,7 +41535,7 @@ No output.
 ### Step 1529: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2606, port 2606.
+RNG calls stock 2550, port 2550.
 
 #### Harnessimp
 
@@ -41511,7 +41560,7 @@ No output.
 ### Step 1531: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2640, port 2640.
+RNG calls stock 2609, port 2609.
 
 #### Harnessimp
 
@@ -41536,7 +41585,7 @@ No output.
 ### Step 1533: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2705, port 2705.
+RNG calls stock 2642, port 2642.
 
 #### Harnessimp
 
@@ -41561,7 +41610,7 @@ No output.
 ### Step 1535: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2744, port 2744.
+RNG calls stock 2708, port 2708.
 
 #### Harnessimp
 
@@ -41586,7 +41635,7 @@ No output.
 ### Step 1537: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2809, port 2809.
+RNG calls stock 2745, port 2745.
 
 #### Harnessimp
 
@@ -41602,7 +41651,32 @@ RNG calls: N
 
 </details>
 
-### Step 1538: `Brawlo: wait_out`
+### Step 1538: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1539: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2832, port 2832.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1540: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -41614,12 +41688,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1539: `Pardner: wait_out`
+### Step 1541: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -41636,31 +41710,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1540: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1541: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2891, port 2891.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1542: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -41670,7 +41719,7 @@ No output.
 ### Step 1543: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2924, port 2924.
+RNG calls stock 2867, port 2867.
 
 #### Harnessimp
 
@@ -41695,7 +41744,7 @@ No output.
 ### Step 1545: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2993, port 2993.
+RNG calls stock 2929, port 2929.
 
 #### Harnessimp
 
@@ -41720,7 +41769,7 @@ No output.
 ### Step 1547: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3024, port 3024.
+RNG calls stock 2968, port 2968.
 
 #### Harnessimp
 
@@ -41745,7 +41794,7 @@ No output.
 ### Step 1549: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3090, port 3090.
+RNG calls stock 3030, port 3030.
 
 #### Harnessimp
 
@@ -41770,7 +41819,7 @@ No output.
 ### Step 1551: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3123, port 3123.
+RNG calls stock 3062, port 3062.
 
 #### Harnessimp
 
@@ -41795,7 +41844,7 @@ No output.
 ### Step 1553: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3185, port 3185.
+RNG calls stock 3130, port 3130.
 
 #### Harnessimp
 
@@ -41820,7 +41869,7 @@ No output.
 ### Step 1555: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3215, port 3215.
+RNG calls stock 3161, port 3161.
 
 #### Harnessimp
 
@@ -41845,7 +41894,7 @@ No output.
 ### Step 1557: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3274, port 3274.
+RNG calls stock 3221, port 3221.
 
 #### Harnessimp
 
@@ -41870,7 +41919,7 @@ No output.
 ### Step 1559: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3304, port 3304.
+RNG calls stock 3249, port 3249.
 
 #### Harnessimp
 
@@ -41886,7 +41935,32 @@ RNG calls: N
 
 </details>
 
-### Step 1560: `Brawlo: wait_out`
+### Step 1560: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1561: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 3331, port 3331.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1562: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -41898,12 +41972,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1561: `Pardner: wait_out`
+### Step 1563: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -41920,31 +41994,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1562: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1563: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3389, port 3389.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1564: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -41954,7 +42003,7 @@ No output.
 ### Step 1565: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3420, port 3420.
+RNG calls stock 3360, port 3360.
 
 #### Harnessimp
 
@@ -41979,7 +42028,7 @@ No output.
 ### Step 1567: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3480, port 3480.
+RNG calls stock 3422, port 3422.
 
 #### Harnessimp
 
@@ -42004,7 +42053,7 @@ No output.
 ### Step 1569: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3515, port 3515.
+RNG calls stock 3451, port 3451.
 
 #### Harnessimp
 
@@ -42029,7 +42078,7 @@ No output.
 ### Step 1571: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3578, port 3578.
+RNG calls stock 3517, port 3517.
 
 #### Harnessimp
 
@@ -42054,7 +42103,7 @@ No output.
 ### Step 1573: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3609, port 3609.
+RNG calls stock 3550, port 3550.
 
 #### Harnessimp
 
@@ -42079,7 +42128,7 @@ No output.
 ### Step 1575: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3667, port 3667.
+RNG calls stock 3611, port 3611.
 
 #### Harnessimp
 
@@ -42104,7 +42153,7 @@ No output.
 ### Step 1577: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3699, port 3699.
+RNG calls stock 3639, port 3639.
 
 #### Harnessimp
 
@@ -42129,7 +42178,7 @@ No output.
 ### Step 1579: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3760, port 3760.
+RNG calls stock 3701, port 3701.
 
 #### Harnessimp
 
@@ -42154,7 +42203,7 @@ No output.
 ### Step 1581: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3789, port 3789.
+RNG calls stock 3731, port 3731.
 
 #### Harnessimp
 
@@ -42170,7 +42219,45 @@ RNG calls: N
 
 </details>
 
-### Step 1582: `Brawlo: wait_out`
+### Step 1582: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Azreal wanders on home.
+
+<<20>>
+```
+
+</details>
+
+### Step 1583: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 3808, port 3808.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1584: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -42182,12 +42269,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1583: `Pardner: wait_out`
+### Step 1585: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -42204,31 +42291,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1584: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1585: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3872, port 3872.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1586: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -42238,7 +42300,7 @@ No output.
 ### Step 1587: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3900, port 3900.
+RNG calls stock 3873, port 3873.
 
 #### Harnessimp
 
@@ -42263,7 +42325,7 @@ No output.
 ### Step 1589: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3963, port 3963.
+RNG calls stock 3901, port 3901.
 
 #### Harnessimp
 
@@ -42288,7 +42350,7 @@ No output.
 ### Step 1591: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3996, port 3996.
+RNG calls stock 3964, port 3964.
 
 #### Harnessimp
 
@@ -42313,7 +42375,7 @@ No output.
 ### Step 1593: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4057, port 4057.
+RNG calls stock 3997, port 3997.
 
 #### Harnessimp
 
@@ -42338,7 +42400,7 @@ No output.
 ### Step 1595: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4087, port 4087.
+RNG calls stock 4058, port 4058.
 
 #### Harnessimp
 
@@ -42363,7 +42425,7 @@ No output.
 ### Step 1597: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4152, port 4152.
+RNG calls stock 4089, port 4089.
 
 #### Harnessimp
 
@@ -42388,7 +42450,7 @@ No output.
 ### Step 1599: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4184, port 4184.
+RNG calls stock 4154, port 4154.
 
 #### Harnessimp
 
@@ -42413,7 +42475,7 @@ No output.
 ### Step 1601: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4244, port 4244.
+RNG calls stock 4186, port 4186.
 
 #### Harnessimp
 
@@ -42438,7 +42500,7 @@ No output.
 ### Step 1603: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4276, port 4276.
+RNG calls stock 4247, port 4247.
 
 #### Harnessimp
 
@@ -42454,7 +42516,32 @@ RNG calls: N
 
 </details>
 
-### Step 1604: `Brawlo: wait_out`
+### Step 1604: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1605: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4296, port 4296.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1606: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -42466,12 +42553,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1605: `Pardner: wait_out`
+### Step 1607: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -42488,44 +42575,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1606: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The town crier wanders on home.
-
-<<20>>
-```
-
-</details>
-
-### Step 1607: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4361, port 4361.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1608: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -42535,7 +42584,7 @@ No output.
 ### Step 1609: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4389, port 4389.
+RNG calls stock 4360, port 4360.
 
 #### Harnessimp
 
@@ -42560,7 +42609,7 @@ No output.
 ### Step 1611: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4449, port 4449.
+RNG calls stock 4389, port 4389.
 
 #### Harnessimp
 
@@ -42585,7 +42634,7 @@ No output.
 ### Step 1613: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4477, port 4477.
+RNG calls stock 4451, port 4451.
 
 #### Harnessimp
 
@@ -42610,7 +42659,7 @@ No output.
 ### Step 1615: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4538, port 4538.
+RNG calls stock 4480, port 4480.
 
 #### Harnessimp
 
@@ -42635,7 +42684,7 @@ No output.
 ### Step 1617: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4569, port 4569.
+RNG calls stock 4543, port 4543.
 
 #### Harnessimp
 
@@ -42660,7 +42709,7 @@ No output.
 ### Step 1619: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4627, port 4627.
+RNG calls stock 4575, port 4575.
 
 #### Harnessimp
 
@@ -42685,7 +42734,7 @@ No output.
 ### Step 1621: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4655, port 4655.
+RNG calls stock 4635, port 4635.
 
 #### Harnessimp
 
@@ -42710,7 +42759,7 @@ No output.
 ### Step 1623: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4712, port 4712.
+RNG calls stock 4664, port 4664.
 
 #### Harnessimp
 
@@ -42735,7 +42784,7 @@ No output.
 ### Step 1625: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4742, port 4742.
+RNG calls stock 4723, port 4723.
 
 #### Harnessimp
 
@@ -42751,7 +42800,32 @@ RNG calls: N
 
 </details>
 
-### Step 1626: `Brawlo: wait_out`
+### Step 1626: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1627: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 4772, port 4772.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1628: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -42763,12 +42837,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1627: `Pardner: wait_out`
+### Step 1629: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -42785,31 +42859,6 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1628: `step 23`
-
-Passes: stock 23, port 23 (ran 23).
-
-No output.
-
-### Step 1629: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4816, port 4816.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
 ### Step 1630: `step 23`
 
 Passes: stock 23, port 23 (ran 23).
@@ -42819,7 +42868,7 @@ No output.
 ### Step 1631: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4875, port 4875.
+RNG calls stock 4834, port 4834.
 
 #### Harnessimp
 
@@ -42844,7 +42893,7 @@ No output.
 ### Step 1633: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4906, port 4906.
+RNG calls stock 4865, port 4865.
 
 #### Harnessimp
 
@@ -42869,7 +42918,7 @@ No output.
 ### Step 1635: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4968, port 4968.
+RNG calls stock 4930, port 4930.
 
 #### Harnessimp
 
@@ -42894,7 +42943,7 @@ No output.
 ### Step 1637: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4999, port 4999.
+RNG calls stock 4961, port 4961.
 
 #### Harnessimp
 
@@ -42919,7 +42968,7 @@ No output.
 ### Step 1639: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5059, port 5059.
+RNG calls stock 5025, port 5025.
 
 #### Harnessimp
 
@@ -42944,7 +42993,7 @@ No output.
 ### Step 1641: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5089, port 5089.
+RNG calls stock 5056, port 5056.
 
 #### Harnessimp
 
@@ -42969,7 +43018,7 @@ No output.
 ### Step 1643: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5152, port 5152.
+RNG calls stock 5123, port 5123.
 
 #### Harnessimp
 
@@ -42994,7 +43043,7 @@ No output.
 ### Step 1645: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5181, port 5181.
+RNG calls stock 5154, port 5154.
 
 #### Harnessimp
 
@@ -43019,7 +43068,7 @@ No output.
 ### Step 1647: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5260, port 5260.
+RNG calls stock 5215, port 5215.
 
 #### Harnessimp
 
@@ -43035,7 +43084,32 @@ RNG calls: N
 
 </details>
 
-### Step 1648: `Brawlo: wait_out`
+### Step 1648: `step 23`
+
+Passes: stock 23, port 23 (ran 23).
+
+No output.
+
+### Step 1649: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 5265, port 5265.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 1650: `Brawlo: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -43047,12 +43121,12 @@ Same on both (2 lines).
 
 ```text
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1649: `Pardner: wait_out`
+### Step 1651: `Pardner: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -43069,7 +43143,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1650: `Harnessimp: look`
+### Step 1652: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -43085,7 +43159,7 @@ The Void
 The Secretary of Hell sits here, watching the phones ring.
 A swan is swimming around in the pond.
 A duck is here, quacking happily.
-Azreal is here, licking himself.
+The town crier is here, weeping quietly.
 A grubby beggar sits here in the filth.
 A singing, happy drunk wanders around, singing about Moria.
 
@@ -43094,7 +43168,7 @@ A singing, happy drunk wanders around, singing about Moria.
 
 </details>
 
-### Step 1651: `Harnessimp: purge`
+### Step 1653: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -43112,7 +43186,7 @@ Ok.
 
 </details>
 
-### Step 1652: `Harnessimp: goto 2`
+### Step 1654: `Harnessimp: goto 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -43146,7 +43220,7 @@ Same on both (4 lines).
 
 Harnessimp appears in a swirling mist.
 
-<<303>>
+<<314>>
 ```
 
 </details>
@@ -43166,7 +43240,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 1653: `Brawlo: score`
+### Step 1655: `Brawlo: score`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -43179,12 +43253,12 @@ Same on both (18 lines).
 ```text
 You are Brawlo the Knight, level 20, 17 years old (0 hours).
 Race: human  Sex: male  Class: warrior
-You have 303/303 hit, 140/140 mana, 220/220 movement.
+You have 314/314 hit, 140/140 mana, 220/220 movement.
 You have 33 practices and 32 training sessions.
 You are carrying 5/65 items with weight 17/215 pounds.
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-You have scored 20004 exp, and have 57 gold and 113 silver coins.
-You need 996 exp to level.
+You have scored 20000 exp, and have 57 gold and 113 silver coins.
+You need 1000 exp to level.
 Wimpy set to 0 hit points.
 You are standing.
 You are barely protected from piercing.
@@ -43194,12 +43268,12 @@ You are barely protected from magic.
 Hitroll: 7  Damroll: 2.
 Alignment: 0.  You are neutral.
 
-<<303>>
+<<314>>
 ```
 
 </details>
 
-### Step 1654: `Pardner: score`
+### Step 1656: `Pardner: score`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -43233,7 +43307,7 @@ Alignment: 0.  You are neutral.
 
 </details>
 
-### Step 1655: `final drain`
+### Step 1657: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
@@ -43258,10 +43332,11 @@ None.
 
 ### Fixed before this run (Task 14)
 
-An earlier run of this sweep (at 5a126ff) found this hunk. It is a port bug, fixed test-first; the final run above has none.
+Earlier runs of this sweep found these hunks.
 
 | Hunk then | Step | Stock | Port | Class | Fix |
 |---|---|---|---|---|---|
-| 832.1 | Harnessimp: stat char Pardner (after Pardner's link dropped in the knight's fight) | Age: 17  Played: 0  Last Level: 0  Timer: 0 | Age: 17  Played: 0  Last Level: 0  Timer: 1 | DIVERGENCE | Stock game_loop_unix resets the idle timer for every descriptor in in_set (comm.c 736-738); a socket at end of file is readable, so the reset runs before read_from_descriptor fails and the link closes (739-746). The port closed a client its poll had found dead with no reset. Commit b74fed3, tests/gameplay/test_diff_fight_events.py. |
+| 832.1 (run at 5a126ff) | Harnessimp: stat char Pardner (after Pardner's link dropped in the knight's fight) | Age: 17  Played: 0  Last Level: 0  Timer: 0 | Age: 17  Played: 0  Last Level: 0  Timer: 1 | DIVERGENCE | Stock resets the idle timer for a readable socket (comm.c 736-738) before the read fails (739-746). Commit b74fed3; fix round 1 (506a426) moves the reset to close_lost_socket for a client whose read raised ConnectionLost, so it holds in real time too, and not after a failed write. tests/gameplay/test_diff_fight_events.py. |
+| 1334.1, 1356.1, 1356.2 (fix round 1 run) | step 23 | The heart of Brawlo decomposes. an hour later | The heart of Brawlo decomposes. an hour earlier | stock bug, for a ruling | The vagabond's corpse held its dagger. Stock obj_update keeps obj->next from before an object decays (update.c 855-858); extract_obj frees the contents with it (handler.c 1882-1886), and free_obj points a freed object's next at the free list (recycle.c 290-291). So stock walked the free list for the rest of that hour and skipped the carried heart's timer; the port walks on. The decaying corpse now holds nothing. Reported for a ruling (Task 14 report, fix round 1). |
 
-The Task 14 report (.superpowers/sdd/2026-10-12-parity-wave-4/task-14-report.md) lists each claimed branch's own text with its count in this report, and the planted divergences the sweeps caught.
+tests/tools/test_task14_reports.py checks that each claimed branch's own text is in this report, and the Task 14 report lists the counts and the planted divergences the sweeps caught.
