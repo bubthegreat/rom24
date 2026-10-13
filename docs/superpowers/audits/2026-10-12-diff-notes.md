@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 64886c6 |
+| Port | git a5b0f73 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 4 allowed |
 | Lagged steps | none |
-| Telnet differs | 1, 4, 6, 9, 12, 15, 18, 262, 270, 273, 276, 279, 282, 285, 325, 328, 331, 359, 362 |
-| Steps | 377, 562 passes |
+| Telnet differs | 1, 4, 6, 9, 12, 15, 18, 267, 275, 278, 281, 284, 287, 290, 330, 333, 336, 364, 367 |
+| Steps | 382, 567 passes |
 
 ## Summary
 
@@ -128,273 +128,278 @@
 | 108 | Perusa: note read 1 | 1 (prompt) / 1 (prompt) |  | same |
 | 109 | Perusa: note read 7 | 1 (prompt) / 1 (prompt) |  | same |
 | 110 | Perusa: note read abc | 1 (prompt) / 1 (prompt) |  | same |
-| 111 | Perusa: note read all | 1 (prompt) / 1 (prompt) |  | same |
-| 112 | Perusa: note read n | 1 (prompt) / 1 (prompt) |  | same |
-| 113 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 114 | Clansa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 115 | Clansa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 116 | Clansa: note read | 1 (prompt) / 1 (prompt) |  | same |
-| 117 | Clansa: note read | 1 (prompt) / 1 (prompt) |  | same |
-| 118 | Clansa: note read 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 119 | Witnessa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 120 | Witnessa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 121 | Harnessimp: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 122 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 123 | Harnessimp: note read 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 124 | Heraldo: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 125 | Heraldo: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 126 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 18 / 18 | same |
-| 127 | Harnessimp: rngseed 170004 | 1 (prompt) / 1 (prompt) |  | same |
-| 128 | Harnessimp: note delete | 1 (prompt) / 1 (prompt) |  | same |
-| 129 | Harnessimp: note delete 9 | 1 (prompt) / 1 (prompt) |  | same |
-| 130 | Harnessimp: note delete 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 131 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 132 | Quillon: note delete 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 133 | Quillon: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 134 | Perusa: note remove | 1 (prompt) / 1 (prompt) |  | same |
-| 135 | Perusa: note remove 9 | 1 (prompt) / 1 (prompt) |  | same |
-| 136 | Perusa: note remove 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 137 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 138 | Witnessa: note read 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 139 | Quillon: note read 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 140 | Witnessa: note remove 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 141 | Witnessa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 142 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 18 / 18 | same |
-| 143 | Harnessimp: rngseed 170005 | 1 (prompt) / 1 (prompt) |  | same |
-| 144 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
-| 145 | Quillon: idea subject An idea | 1 (prompt) / 1 (prompt) |  | same |
-| 146 | Quillon: idea + Let us build a tower. | 1 (prompt) / 1 (prompt) |  | same |
-| 147 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
-| 148 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 111 | Perusa: note read - | 1 (prompt) / 1 (prompt) |  | same |
+| 112 | Perusa: note read + | 1 (prompt) / 1 (prompt) |  | same |
+| 113 | Perusa: note read ~ | 1 (prompt) / 1 (prompt) |  | same |
+| 114 | Perusa: note read 0␠ | 1 (prompt) / 1 (prompt) |  | same |
+| 115 | Perusa: note read all | 1 (prompt) / 1 (prompt) |  | same |
+| 116 | Perusa: note read n | 1 (prompt) / 1 (prompt) |  | same |
+| 117 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 118 | Clansa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 119 | Clansa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 120 | Clansa: note read | 1 (prompt) / 1 (prompt) |  | same |
+| 121 | Clansa: note read | 1 (prompt) / 1 (prompt) |  | same |
+| 122 | Clansa: note read 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 123 | Witnessa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 124 | Witnessa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 125 | Harnessimp: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 126 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 127 | Harnessimp: note read 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 128 | Heraldo: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 129 | Heraldo: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 130 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 18 / 18 | same |
+| 131 | Harnessimp: rngseed 170004 | 1 (prompt) / 1 (prompt) |  | same |
+| 132 | Harnessimp: note remove - | 1 (prompt) / 1 (prompt) |  | same |
+| 133 | Harnessimp: note delete | 1 (prompt) / 1 (prompt) |  | same |
+| 134 | Harnessimp: note delete 9 | 1 (prompt) / 1 (prompt) |  | same |
+| 135 | Harnessimp: note delete 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 136 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 137 | Quillon: note delete 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 138 | Quillon: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 139 | Perusa: note remove | 1 (prompt) / 1 (prompt) |  | same |
+| 140 | Perusa: note remove 9 | 1 (prompt) / 1 (prompt) |  | same |
+| 141 | Perusa: note remove 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 142 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 143 | Witnessa: note read 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 144 | Quillon: note read 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 145 | Witnessa: note remove 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 146 | Witnessa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 147 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 18 / 18 | same |
+| 148 | Harnessimp: rngseed 170005 | 1 (prompt) / 1 (prompt) |  | same |
 | 149 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
-| 150 | Quillon: idea subject A second idea | 1 (prompt) / 1 (prompt) |  | same |
-| 151 | Quillon: idea + And a moat. | 1 (prompt) / 1 (prompt) |  | same |
+| 150 | Quillon: idea subject An idea | 1 (prompt) / 1 (prompt) |  | same |
+| 151 | Quillon: idea + Let us build a tower. | 1 (prompt) / 1 (prompt) |  | same |
 | 152 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
-| 153 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
-| 154 | Quillon: idea subject A third idea | 1 (prompt) / 1 (prompt) |  | same |
-| 155 | Quillon: idea + Take this one back. | 1 (prompt) / 1 (prompt) |  | same |
-| 156 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
-| 157 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 158 | Quillon: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 159 | Quillon: idea remove 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 160 | Perusa: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 161 | Perusa: idea read | 1 (prompt) / 1 (prompt) |  | same |
-| 162 | Perusa: idea | 1 (prompt) / 1 (prompt) |  | same |
-| 163 | Perusa: idea read 5 | 1 (prompt) / 1 (prompt) |  | same |
-| 164 | Quillon: news + A mortal's news. | 1 (prompt) / 1 (prompt) |  | same |
-| 165 | Quillon: news to all | 1 (prompt) / 1 (prompt) |  | same |
-| 166 | Heraldo: news to all | 1 (prompt) / 1 (prompt) |  | same |
-| 167 | Heraldo: news subject Big news | 1 (prompt) / 1 (prompt) |  | same |
-| 168 | Heraldo: news + The tower is built. | 1 (prompt) / 1 (prompt) |  | same |
-| 169 | Heraldo: news post | 1 (prompt) / 1 (prompt) |  | same |
-| 170 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 153 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 154 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
+| 155 | Quillon: idea subject A second idea | 1 (prompt) / 1 (prompt) |  | same |
+| 156 | Quillon: idea + And a moat. | 1 (prompt) / 1 (prompt) |  | same |
+| 157 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
+| 158 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
+| 159 | Quillon: idea subject A third idea | 1 (prompt) / 1 (prompt) |  | same |
+| 160 | Quillon: idea + Take this one back. | 1 (prompt) / 1 (prompt) |  | same |
+| 161 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
+| 162 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 163 | Quillon: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 164 | Quillon: idea remove 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 165 | Perusa: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 166 | Perusa: idea read | 1 (prompt) / 1 (prompt) |  | same |
+| 167 | Perusa: idea | 1 (prompt) / 1 (prompt) |  | same |
+| 168 | Perusa: idea read 5 | 1 (prompt) / 1 (prompt) |  | same |
+| 169 | Quillon: news + A mortal's news. | 1 (prompt) / 1 (prompt) |  | same |
+| 170 | Quillon: news to all | 1 (prompt) / 1 (prompt) |  | same |
 | 171 | Heraldo: news to all | 1 (prompt) / 1 (prompt) |  | same |
-| 172 | Heraldo: news subject More news | 1 (prompt) / 1 (prompt) |  | same |
-| 173 | Heraldo: news + The moat is dug. | 1 (prompt) / 1 (prompt) |  | same |
+| 172 | Heraldo: news subject Big news | 1 (prompt) / 1 (prompt) |  | same |
+| 173 | Heraldo: news + The tower is built. | 1 (prompt) / 1 (prompt) |  | same |
 | 174 | Heraldo: news post | 1 (prompt) / 1 (prompt) |  | same |
 | 175 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 176 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 177 | Perusa: news read | 1 (prompt) / 1 (prompt) |  | same |
-| 178 | Perusa: news | 1 (prompt) / 1 (prompt) |  | same |
-| 179 | Perusa: news | 1 (prompt) / 1 (prompt) |  | same |
-| 180 | Heraldo: changes + A change. | 1 (prompt) / 1 (prompt) |  | same |
-| 181 | Heraldo: changes subject x | 1 (prompt) / 1 (prompt) |  | same |
-| 182 | Harnessimp: changes to all | 1 (prompt) / 1 (prompt) |  | same |
-| 183 | Harnessimp: changes subject A change | 1 (prompt) / 1 (prompt) |  | same |
-| 184 | Harnessimp: changes + Fixed a bug. | 1 (prompt) / 1 (prompt) |  | same |
-| 185 | Harnessimp: changes post | 1 (prompt) / 1 (prompt) |  | same |
-| 186 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 176 | Heraldo: news to all | 1 (prompt) / 1 (prompt) |  | same |
+| 177 | Heraldo: news subject More news | 1 (prompt) / 1 (prompt) |  | same |
+| 178 | Heraldo: news + The moat is dug. | 1 (prompt) / 1 (prompt) |  | same |
+| 179 | Heraldo: news post | 1 (prompt) / 1 (prompt) |  | same |
+| 180 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 181 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 182 | Perusa: news read | 1 (prompt) / 1 (prompt) |  | same |
+| 183 | Perusa: news | 1 (prompt) / 1 (prompt) |  | same |
+| 184 | Perusa: news | 1 (prompt) / 1 (prompt) |  | same |
+| 185 | Heraldo: changes + A change. | 1 (prompt) / 1 (prompt) |  | same |
+| 186 | Heraldo: changes subject x | 1 (prompt) / 1 (prompt) |  | same |
 | 187 | Harnessimp: changes to all | 1 (prompt) / 1 (prompt) |  | same |
-| 188 | Harnessimp: changes subject Another change | 1 (prompt) / 1 (prompt) |  | same |
-| 189 | Harnessimp: changes + Fixed two bugs. | 1 (prompt) / 1 (prompt) |  | same |
+| 188 | Harnessimp: changes subject A change | 1 (prompt) / 1 (prompt) |  | same |
+| 189 | Harnessimp: changes + Fixed a bug. | 1 (prompt) / 1 (prompt) |  | same |
 | 190 | Harnessimp: changes post | 1 (prompt) / 1 (prompt) |  | same |
 | 191 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 192 | Perusa: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 193 | Perusa: changes read | 1 (prompt) / 1 (prompt) |  | same |
-| 194 | Heraldo: penalty to immortal | 1 (prompt) / 1 (prompt) |  | same |
-| 195 | Heraldo: penalty subject Quillon | 1 (prompt) / 1 (prompt) |  | same |
-| 196 | Heraldo: penalty + Warned for spam. | 1 (prompt) / 1 (prompt) |  | same |
-| 197 | Heraldo: penalty post | 1 (prompt) / 1 (prompt) |  | same |
-| 198 | Harnessimp: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 192 | Harnessimp: changes to all | 1 (prompt) / 1 (prompt) |  | same |
+| 193 | Harnessimp: changes subject Another change | 1 (prompt) / 1 (prompt) |  | same |
+| 194 | Harnessimp: changes + Fixed two bugs. | 1 (prompt) / 1 (prompt) |  | same |
+| 195 | Harnessimp: changes post | 1 (prompt) / 1 (prompt) |  | same |
+| 196 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 197 | Perusa: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 198 | Perusa: changes read | 1 (prompt) / 1 (prompt) |  | same |
 | 199 | Heraldo: penalty to immortal | 1 (prompt) / 1 (prompt) |  | same |
-| 200 | Heraldo: penalty subject Perusa | 1 (prompt) / 1 (prompt) |  | same |
-| 201 | Heraldo: penalty + Warned for noise. | 1 (prompt) / 1 (prompt) |  | same |
+| 200 | Heraldo: penalty subject Quillon | 1 (prompt) / 1 (prompt) |  | same |
+| 201 | Heraldo: penalty + Warned for spam. | 1 (prompt) / 1 (prompt) |  | same |
 | 202 | Heraldo: penalty post | 1 (prompt) / 1 (prompt) |  | same |
 | 203 | Harnessimp: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 204 | Heraldo: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 205 | Harnessimp: penalty list | 1 (prompt) / 1 (prompt) |  | same |
-| 206 | Harnessimp: penalty read | 1 (prompt) / 1 (prompt) |  | same |
-| 207 | Harnessimp: penalty read 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 208 | Perusa: penalty | 1 (prompt) / 1 (prompt) |  | same |
-| 209 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 210 | Perusa: news catchup | 1 (prompt) / 1 (prompt) |  | same |
-| 211 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 212 | Perusa: idea catchup | 1 (prompt) / 1 (prompt) |  | same |
-| 213 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 214 | Perusa: note catchup | 1 (prompt) / 1 (prompt) |  | same |
-| 215 | Perusa: changes catchup | 1 (prompt) / 1 (prompt) |  | same |
+| 204 | Heraldo: penalty to immortal | 1 (prompt) / 1 (prompt) |  | same |
+| 205 | Heraldo: penalty subject Perusa | 1 (prompt) / 1 (prompt) |  | same |
+| 206 | Heraldo: penalty + Warned for noise. | 1 (prompt) / 1 (prompt) |  | same |
+| 207 | Heraldo: penalty post | 1 (prompt) / 1 (prompt) |  | same |
+| 208 | Harnessimp: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 209 | Heraldo: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 210 | Harnessimp: penalty list | 1 (prompt) / 1 (prompt) |  | same |
+| 211 | Harnessimp: penalty read | 1 (prompt) / 1 (prompt) |  | same |
+| 212 | Harnessimp: penalty read 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 213 | Perusa: penalty | 1 (prompt) / 1 (prompt) |  | same |
+| 214 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 215 | Perusa: news catchup | 1 (prompt) / 1 (prompt) |  | same |
 | 216 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 217 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 218 | Witnessa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 219 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 99 / 99 | same |
-| 220 | Harnessimp: rngseed 170006 | 1 (prompt) / 1 (prompt) |  | same |
-| 221 | Quillon: note to Perusa | 1 (prompt) / 1 (prompt) |  | same |
-| 222 | Quillon: note subject A long note | 1 (prompt) / 1 (prompt) |  | same |
-| 223 | Quillon: note + Line 01 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 224 | Quillon: note + Line 02 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 225 | Quillon: note + Line 03 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 226 | Quillon: note + Line 04 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 227 | Quillon: note + Line 05 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 228 | Quillon: note + Line 06 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 229 | Quillon: note + Line 07 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 230 | Quillon: note + Line 08 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 231 | Quillon: note + Line 09 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 232 | Quillon: note + Line 10 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 233 | Quillon: note + Line 11 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 234 | Quillon: note + Line 12 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 235 | Quillon: note + Line 13 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 236 | Quillon: note + Line 14 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 237 | Quillon: note + Line 15 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 238 | Quillon: note + Line 16 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 239 | Quillon: note + Line 17 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 240 | Quillon: note + Line 18 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 241 | Quillon: note + Line 19 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 242 | Quillon: note + Line 20 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 243 | Quillon: note + Line 21 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 244 | Quillon: note + Line 22 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 245 | Quillon: note + Line 23 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 246 | Quillon: note + Line 24 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 247 | Quillon: note + Line 25 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 248 | Quillon: note + Line 26 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 249 | Quillon: note + Line 27 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
-| 250 | Quillon: note clear | 1 (prompt) / 1 (prompt) |  | same |
-| 251 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 36 / 36 | same |
-| 252 | Harnessimp: rngseed 170007 | 1 (prompt) / 1 (prompt) |  | same |
-| 253 | Perusa: quit | 1 (closed) / 1 (closed) |  | same |
-| 254 | Quillon: note to Perusa | 1 (prompt) / 1 (prompt) |  | same |
-| 255 | Quillon: note subject While you were away | 1 (prompt) / 1 (prompt) |  | same |
-| 256 | Quillon: note + Welcome back. | 1 (prompt) / 1 (prompt) |  | same |
-| 257 | Quillon: note post | 1 (prompt) / 1 (prompt) |  | same |
-| 258 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
-| 259 | Quillon: idea subject An idea for later | 1 (prompt) / 1 (prompt) |  | same |
-| 260 | Quillon: idea + A bridge. | 1 (prompt) / 1 (prompt) |  | same |
-| 261 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
-| 262 | login Perusa | 5 / 5 |  | telnet |
-| 263 | Perusa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 264 | Perusa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 265 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 266 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 267 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 19 / 19 | same |
-| 268 | Harnessimp: reboot | 1 (closed) / 1 (closed) |  | same |
-| 269 | restart | 0 / 0 |  | same |
-| 270 | login Harnessimp | 6 / 6 |  | telnet |
-| 271 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 272 | Harnessimp: rngseed 170008 | 1 (prompt) / 1 (prompt) |  | same |
-| 273 | login Quillon | 5 / 5 |  | telnet |
-| 274 | Quillon: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 275 | Quillon: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 276 | login Perusa | 5 / 5 |  | telnet |
-| 277 | Perusa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 278 | Perusa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 279 | login Witnessa | 5 / 5 |  | telnet |
-| 280 | Witnessa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 281 | Witnessa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 282 | login Clansa | 5 / 5 |  | telnet |
-| 283 | Clansa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 284 | Clansa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 285 | login Heraldo | 6 / 6 |  | telnet |
-| 286 | Heraldo: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 287 | Heraldo: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 288 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 289 | Harnessimp: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 290 | Harnessimp: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 291 | Harnessimp: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 292 | Quillon: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 293 | Quillon: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 294 | Quillon: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 295 | Quillon: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 296 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | 1 allowed |
-| 297 | Perusa: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 298 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 299 | Perusa: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 300 | Witnessa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 301 | Witnessa: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 302 | Witnessa: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 303 | Witnessa: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 304 | Clansa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 305 | Clansa: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 306 | Clansa: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 307 | Clansa: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 308 | Heraldo: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 309 | Heraldo: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 310 | Heraldo: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 311 | Heraldo: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 312 | Harnessimp: penalty list | 1 (prompt) / 1 (prompt) |  | same |
-| 313 | Heraldo: penalty list | 1 (prompt) / 1 (prompt) |  | same |
-| 314 | Witnessa: note read 0 | 1 (prompt) / 1 (prompt) |  | 1 allowed |
-| 315 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 316 | Perusa: idea read | 1 (prompt) / 1 (prompt) |  | same |
-| 317 | Quillon: note to all | 1 (prompt) / 1 (prompt) |  | same |
-| 318 | Quillon: note subject After the reboot | 1 (prompt) / 1 (prompt) |  | same |
-| 319 | Quillon: note + Still posting. | 1 (prompt) / 1 (prompt) |  | same |
-| 320 | Quillon: note post | 1 (prompt) / 1 (prompt) |  | same |
-| 321 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 322 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 69 / 69 | same |
-| 323 | Harnessimp: reboot | 1 (closed) / 1 (closed) |  | same |
-| 324 | restart | 0 / 0 |  | same |
-| 325 | login Harnessimp | 6 / 6 |  | telnet |
-| 326 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 327 | Harnessimp: rngseed 170009 | 1 (prompt) / 1 (prompt) |  | same |
-| 328 | login Quillon | 5 / 5 |  | telnet |
-| 329 | Quillon: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 330 | Quillon: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 331 | login Perusa | 5 / 5 |  | telnet |
-| 332 | Perusa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 333 | Perusa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 334 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 335 | Harnessimp: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 336 | Harnessimp: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 337 | Harnessimp: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 338 | Quillon: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 339 | Quillon: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 340 | Quillon: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 341 | Quillon: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 342 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 343 | Perusa: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 344 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 345 | Perusa: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 346 | Harnessimp: penalty list | 1 (prompt) / 1 (prompt) |  | same |
-| 347 | Quillon: note to all | 1 (prompt) / 1 (prompt) |  | same |
-| 348 | Quillon: note subject Day fifteen | 1 (prompt) / 1 (prompt) |  | same |
-| 349 | Quillon: note + A fresh note. | 1 (prompt) / 1 (prompt) |  | same |
-| 350 | Quillon: note post | 1 (prompt) / 1 (prompt) |  | same |
-| 351 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
-| 352 | Quillon: idea subject A fresh idea | 1 (prompt) / 1 (prompt) |  | same |
-| 353 | Quillon: idea + A tower of ivory. | 1 (prompt) / 1 (prompt) |  | same |
-| 354 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
-| 355 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
-| 356 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 37 / 37 | same |
-| 357 | Harnessimp: reboot | 1 (closed) / 1 (closed) |  | same |
-| 358 | restart | 0 / 0 |  | same |
-| 359 | login Harnessimp | 6 / 6 |  | telnet |
-| 360 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 361 | Harnessimp: rngseed 170010 | 1 (prompt) / 1 (prompt) |  | same |
-| 362 | login Perusa | 5 / 5 |  | telnet |
-| 363 | Perusa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 364 | Perusa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 365 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 366 | Harnessimp: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 367 | Harnessimp: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 368 | Harnessimp: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 369 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | same |
-| 370 | Perusa: idea list | 1 (prompt) / 1 (prompt) |  | same |
-| 371 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
-| 372 | Perusa: changes list | 1 (prompt) / 1 (prompt) |  | same |
-| 373 | Harnessimp: penalty list | 1 (prompt) / 1 (prompt) |  | same |
-| 374 | Perusa: note read | 1 (prompt) / 1 (prompt) |  | same |
-| 375 | Perusa: idea read | 1 (prompt) / 1 (prompt) |  | same |
-| 376 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 19 / 19 | same |
-| 377 | final drain | 60 / 60 |  | same |
+| 217 | Perusa: idea catchup | 1 (prompt) / 1 (prompt) |  | same |
+| 218 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 219 | Perusa: note catchup | 1 (prompt) / 1 (prompt) |  | same |
+| 220 | Perusa: changes catchup | 1 (prompt) / 1 (prompt) |  | same |
+| 221 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 222 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 223 | Witnessa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 224 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 99 / 99 | same |
+| 225 | Harnessimp: rngseed 170006 | 1 (prompt) / 1 (prompt) |  | same |
+| 226 | Quillon: note to Perusa | 1 (prompt) / 1 (prompt) |  | same |
+| 227 | Quillon: note subject A long note | 1 (prompt) / 1 (prompt) |  | same |
+| 228 | Quillon: note + Line 01 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 229 | Quillon: note + Line 02 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 230 | Quillon: note + Line 03 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 231 | Quillon: note + Line 04 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 232 | Quillon: note + Line 05 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 233 | Quillon: note + Line 06 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 234 | Quillon: note + Line 07 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 235 | Quillon: note + Line 08 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 236 | Quillon: note + Line 09 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 237 | Quillon: note + Line 10 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 238 | Quillon: note + Line 11 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 239 | Quillon: note + Line 12 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 240 | Quillon: note + Line 13 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 241 | Quillon: note + Line 14 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 242 | Quillon: note + Line 15 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 243 | Quillon: note + Line 16 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 244 | Quillon: note + Line 17 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 245 | Quillon: note + Line 18 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 246 | Quillon: note + Line 19 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 247 | Quillon: note + Line 20 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 248 | Quillon: note + Line 21 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 249 | Quillon: note + Line 22 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 250 | Quillon: note + Line 23 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 251 | Quillon: note + Line 24 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 252 | Quillon: note + Line 25 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 253 | Quillon: note + Line 26 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 254 | Quillon: note + Line 27 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabc… | 1 (prompt) / 1 (prompt) |  | same |
+| 255 | Quillon: note clear | 1 (prompt) / 1 (prompt) |  | same |
+| 256 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 36 / 36 | same |
+| 257 | Harnessimp: rngseed 170007 | 1 (prompt) / 1 (prompt) |  | same |
+| 258 | Perusa: quit | 1 (closed) / 1 (closed) |  | same |
+| 259 | Quillon: note to Perusa | 1 (prompt) / 1 (prompt) |  | same |
+| 260 | Quillon: note subject While you were away | 1 (prompt) / 1 (prompt) |  | same |
+| 261 | Quillon: note + Welcome back. | 1 (prompt) / 1 (prompt) |  | same |
+| 262 | Quillon: note post | 1 (prompt) / 1 (prompt) |  | same |
+| 263 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
+| 264 | Quillon: idea subject An idea for later | 1 (prompt) / 1 (prompt) |  | same |
+| 265 | Quillon: idea + A bridge. | 1 (prompt) / 1 (prompt) |  | same |
+| 266 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
+| 267 | login Perusa | 5 / 5 |  | telnet |
+| 268 | Perusa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 269 | Perusa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 270 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 271 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 272 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 19 / 19 | same |
+| 273 | Harnessimp: reboot | 1 (closed) / 1 (closed) |  | same |
+| 274 | restart | 0 / 0 |  | same |
+| 275 | login Harnessimp | 6 / 6 |  | telnet |
+| 276 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 277 | Harnessimp: rngseed 170008 | 1 (prompt) / 1 (prompt) |  | same |
+| 278 | login Quillon | 5 / 5 |  | telnet |
+| 279 | Quillon: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 280 | Quillon: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 281 | login Perusa | 5 / 5 |  | telnet |
+| 282 | Perusa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 283 | Perusa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 284 | login Witnessa | 5 / 5 |  | telnet |
+| 285 | Witnessa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 286 | Witnessa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 287 | login Clansa | 5 / 5 |  | telnet |
+| 288 | Clansa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 289 | Clansa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 290 | login Heraldo | 6 / 6 |  | telnet |
+| 291 | Heraldo: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 292 | Heraldo: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 293 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 294 | Harnessimp: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 295 | Harnessimp: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 296 | Harnessimp: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 297 | Quillon: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 298 | Quillon: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 299 | Quillon: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 300 | Quillon: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 301 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 302 | Perusa: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 303 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 304 | Perusa: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 305 | Witnessa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 306 | Witnessa: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 307 | Witnessa: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 308 | Witnessa: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 309 | Clansa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 310 | Clansa: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 311 | Clansa: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 312 | Clansa: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 313 | Heraldo: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 314 | Heraldo: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 315 | Heraldo: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 316 | Heraldo: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 317 | Harnessimp: penalty list | 1 (prompt) / 1 (prompt) |  | same |
+| 318 | Heraldo: penalty list | 1 (prompt) / 1 (prompt) |  | same |
+| 319 | Witnessa: note read 0 | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 320 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 321 | Perusa: idea read | 1 (prompt) / 1 (prompt) |  | same |
+| 322 | Quillon: note to all | 1 (prompt) / 1 (prompt) |  | same |
+| 323 | Quillon: note subject After the reboot | 1 (prompt) / 1 (prompt) |  | same |
+| 324 | Quillon: note + Still posting. | 1 (prompt) / 1 (prompt) |  | same |
+| 325 | Quillon: note post | 1 (prompt) / 1 (prompt) |  | same |
+| 326 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 327 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 69 / 69 | same |
+| 328 | Harnessimp: reboot | 1 (closed) / 1 (closed) |  | same |
+| 329 | restart | 0 / 0 |  | same |
+| 330 | login Harnessimp | 6 / 6 |  | telnet |
+| 331 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 332 | Harnessimp: rngseed 170009 | 1 (prompt) / 1 (prompt) |  | same |
+| 333 | login Quillon | 5 / 5 |  | telnet |
+| 334 | Quillon: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 335 | Quillon: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 336 | login Perusa | 5 / 5 |  | telnet |
+| 337 | Perusa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 338 | Perusa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 339 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 340 | Harnessimp: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 341 | Harnessimp: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 342 | Harnessimp: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 343 | Quillon: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 344 | Quillon: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 345 | Quillon: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 346 | Quillon: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 347 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 348 | Perusa: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 349 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 350 | Perusa: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 351 | Harnessimp: penalty list | 1 (prompt) / 1 (prompt) |  | same |
+| 352 | Quillon: note to all | 1 (prompt) / 1 (prompt) |  | same |
+| 353 | Quillon: note subject Day fifteen | 1 (prompt) / 1 (prompt) |  | same |
+| 354 | Quillon: note + A fresh note. | 1 (prompt) / 1 (prompt) |  | same |
+| 355 | Quillon: note post | 1 (prompt) / 1 (prompt) |  | same |
+| 356 | Quillon: idea to all | 1 (prompt) / 1 (prompt) |  | same |
+| 357 | Quillon: idea subject A fresh idea | 1 (prompt) / 1 (prompt) |  | same |
+| 358 | Quillon: idea + A tower of ivory. | 1 (prompt) / 1 (prompt) |  | same |
+| 359 | Quillon: idea post | 1 (prompt) / 1 (prompt) |  | same |
+| 360 | Perusa: unread | 1 (prompt) / 1 (prompt) |  | same |
+| 361 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 37 / 37 | same |
+| 362 | Harnessimp: reboot | 1 (closed) / 1 (closed) |  | same |
+| 363 | restart | 0 / 0 |  | same |
+| 364 | login Harnessimp | 6 / 6 |  | telnet |
+| 365 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 366 | Harnessimp: rngseed 170010 | 1 (prompt) / 1 (prompt) |  | same |
+| 367 | login Perusa | 5 / 5 |  | telnet |
+| 368 | Perusa: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 369 | Perusa: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 370 | Harnessimp: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 371 | Harnessimp: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 372 | Harnessimp: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 373 | Harnessimp: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 374 | Perusa: note list | 1 (prompt) / 1 (prompt) |  | same |
+| 375 | Perusa: idea list | 1 (prompt) / 1 (prompt) |  | same |
+| 376 | Perusa: news list | 1 (prompt) / 1 (prompt) |  | same |
+| 377 | Perusa: changes list | 1 (prompt) / 1 (prompt) |  | same |
+| 378 | Harnessimp: penalty list | 1 (prompt) / 1 (prompt) |  | same |
+| 379 | Perusa: note read | 1 (prompt) / 1 (prompt) |  | same |
+| 380 | Perusa: idea read | 1 (prompt) / 1 (prompt) |  | same |
+| 381 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 19 / 19 | same |
+| 382 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -2953,7 +2958,7 @@ Read which number?
 
 </details>
 
-### Step 111: `Perusa: note read all`
+### Step 111: `Perusa: note read -`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2975,7 +2980,91 @@ Second line, with a tilde-here.
 
 </details>
 
-### Step 112: `Perusa: note read n`
+### Step 112: `Perusa: note read +`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+[  0] Quillon: Plans for the-weekend
+Tue Nov 14 22:13:58 2023
+To: Perusa Witnessa
+First line of the note.
+Second line, with a tilde-here.
+
+<<20>>
+```
+
+</details>
+
+### Step 113: `Perusa: note read ~`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+[  0] Quillon: Plans for the-weekend
+Tue Nov 14 22:13:58 2023
+To: Perusa Witnessa
+First line of the note.
+Second line, with a tilde-here.
+
+<<20>>
+```
+
+</details>
+
+### Step 114: `Perusa: note read 0 `
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Read which number?
+
+<<20>>
+```
+
+</details>
+
+### Step 115: `Perusa: note read all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+[  0] Quillon: Plans for the-weekend
+Tue Nov 14 22:13:58 2023
+To: Perusa Witnessa
+First line of the note.
+Second line, with a tilde-here.
+
+<<20>>
+```
+
+</details>
+
+### Step 116: `Perusa: note read n`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2993,7 +3082,7 @@ You have no unread notes.
 
 </details>
 
-### Step 113: `Perusa: unread`
+### Step 117: `Perusa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3011,7 +3100,7 @@ You have no unread notes.
 
 </details>
 
-### Step 114: `Clansa: unread`
+### Step 118: `Clansa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3029,7 +3118,7 @@ You have 2 new notes waiting.
 
 </details>
 
-### Step 115: `Clansa: note list`
+### Step 119: `Clansa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3048,7 +3137,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 116: `Clansa: note read`
+### Step 120: `Clansa: note read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3069,7 +3158,7 @@ Hello, all.
 
 </details>
 
-### Step 117: `Clansa: note read`
+### Step 121: `Clansa: note read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3090,7 +3179,7 @@ Rom only.
 
 </details>
 
-### Step 118: `Clansa: note read 1`
+### Step 122: `Clansa: note read 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3111,7 +3200,7 @@ Rom only.
 
 </details>
 
-### Step 119: `Witnessa: unread`
+### Step 123: `Witnessa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3129,7 +3218,7 @@ You have 2 new notes waiting.
 
 </details>
 
-### Step 120: `Witnessa: note list`
+### Step 124: `Witnessa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3148,7 +3237,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 121: `Harnessimp: unread`
+### Step 125: `Harnessimp: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3166,7 +3255,7 @@ You have 2 new notes waiting.
 
 </details>
 
-### Step 122: `Harnessimp: note list`
+### Step 126: `Harnessimp: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3185,7 +3274,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 123: `Harnessimp: note read 1`
+### Step 127: `Harnessimp: note read 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3206,7 +3295,7 @@ Immortals only.
 
 </details>
 
-### Step 124: `Heraldo: unread`
+### Step 128: `Heraldo: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3224,7 +3313,7 @@ You have 2 new notes waiting.
 
 </details>
 
-### Step 125: `Heraldo: note list`
+### Step 129: `Heraldo: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3243,7 +3332,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 126: `Harnessimp: rngstat`
+### Step 130: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 18, port 18.
@@ -3262,7 +3351,7 @@ RNG calls: N
 
 </details>
 
-### Step 127: `Harnessimp: rngseed 170004`
+### Step 131: `Harnessimp: rngseed 170004`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 170004.
@@ -3280,42 +3369,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 128: `Harnessimp: note delete`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Note delete which number?
-
-<<20>>
-```
-
-</details>
-
-### Step 129: `Harnessimp: note delete 9`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-There aren't that many notes.
-<<20>>
-```
-
-</details>
-
-### Step 130: `Harnessimp: note delete 1`
+### Step 132: `Harnessimp: note remove -`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3333,7 +3387,60 @@ Ok.
 
 </details>
 
-### Step 131: `Harnessimp: note list`
+### Step 133: `Harnessimp: note delete`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Note delete which number?
+
+<<20>>
+```
+
+</details>
+
+### Step 134: `Harnessimp: note delete 9`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+There aren't that many notes.
+<<20>>
+```
+
+</details>
+
+### Step 135: `Harnessimp: note delete 1`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 136: `Harnessimp: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3351,7 +3458,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 132: `Quillon: note delete 0`
+### Step 137: `Quillon: note delete 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3369,7 +3476,7 @@ You can't do that.
 
 </details>
 
-### Step 133: `Quillon: note list`
+### Step 138: `Quillon: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3389,7 +3496,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 134: `Perusa: note remove`
+### Step 139: `Perusa: note remove`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3407,7 +3514,7 @@ Note remove which number?
 
 </details>
 
-### Step 135: `Perusa: note remove 9`
+### Step 140: `Perusa: note remove 9`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3424,7 +3531,7 @@ There aren't that many notes.
 
 </details>
 
-### Step 136: `Perusa: note remove 0`
+### Step 141: `Perusa: note remove 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3442,7 +3549,7 @@ Ok.
 
 </details>
 
-### Step 137: `Perusa: note list`
+### Step 142: `Perusa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3460,7 +3567,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 138: `Witnessa: note read 0`
+### Step 143: `Witnessa: note read 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3482,7 +3589,7 @@ Second line, with a tilde-here.
 
 </details>
 
-### Step 139: `Quillon: note read 0`
+### Step 144: `Quillon: note read 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3504,7 +3611,7 @@ Second line, with a tilde-here.
 
 </details>
 
-### Step 140: `Witnessa: note remove 1`
+### Step 145: `Witnessa: note remove 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3522,7 +3629,7 @@ Ok.
 
 </details>
 
-### Step 141: `Witnessa: note list`
+### Step 146: `Witnessa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3541,7 +3648,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 142: `Harnessimp: rngstat`
+### Step 147: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 18, port 18.
@@ -3560,7 +3667,7 @@ RNG calls: N
 
 </details>
 
-### Step 143: `Harnessimp: rngseed 170005`
+### Step 148: `Harnessimp: rngseed 170005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 170005.
@@ -3572,95 +3679,6 @@ Same on both (2 lines).
 <details><summary>output</summary>
 
 ```text
-
-<<20>>
-```
-
-</details>
-
-### Step 144: `Quillon: idea to all`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Quillon
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 145: `Quillon: idea subject An idea`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Quillon
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 146: `Quillon: idea + Let us build a tower.`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Quillon
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 147: `Quillon: idea post`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Quillon
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 148: `Perusa: unread`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Perusa
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You have 1 unread idea to peruse.
 
 <<20>>
 ```
@@ -3685,7 +3703,7 @@ Ok.
 
 </details>
 
-### Step 150: `Quillon: idea subject A second idea`
+### Step 150: `Quillon: idea subject An idea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3703,7 +3721,7 @@ Ok.
 
 </details>
 
-### Step 151: `Quillon: idea + And a moat.`
+### Step 151: `Quillon: idea + Let us build a tower.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3738,7 +3756,25 @@ Same on both (2 lines).
 
 </details>
 
-### Step 153: `Quillon: idea to all`
+### Step 153: `Perusa: unread`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You have 1 unread idea to peruse.
+
+<<20>>
+```
+
+</details>
+
+### Step 154: `Quillon: idea to all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3756,7 +3792,7 @@ Ok.
 
 </details>
 
-### Step 154: `Quillon: idea subject A third idea`
+### Step 155: `Quillon: idea subject A second idea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3774,7 +3810,7 @@ Ok.
 
 </details>
 
-### Step 155: `Quillon: idea + Take this one back.`
+### Step 156: `Quillon: idea + And a moat.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3792,7 +3828,7 @@ Ok.
 
 </details>
 
-### Step 156: `Quillon: idea post`
+### Step 157: `Quillon: idea post`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3809,7 +3845,78 @@ Same on both (2 lines).
 
 </details>
 
-### Step 157: `Perusa: unread`
+### Step 158: `Quillon: idea to all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Quillon
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 159: `Quillon: idea subject A third idea`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Quillon
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 160: `Quillon: idea + Take this one back.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Quillon
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 161: `Quillon: idea post`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Quillon
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 162: `Perusa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3827,7 +3934,7 @@ You have 3 unread ideas to peruse.
 
 </details>
 
-### Step 158: `Quillon: idea list`
+### Step 163: `Quillon: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3847,7 +3954,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 159: `Quillon: idea remove 2`
+### Step 164: `Quillon: idea remove 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3865,7 +3972,7 @@ Ok.
 
 </details>
 
-### Step 160: `Perusa: idea list`
+### Step 165: `Perusa: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3884,7 +3991,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 161: `Perusa: idea read`
+### Step 166: `Perusa: idea read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3896,7 +4003,7 @@ Same on both (6 lines).
 
 ```text
 [  0] Quillon: An idea
-Tue Nov 14 22:14:15 2023
+Tue Nov 14 22:14:17 2023
 To: all
 Let us build a tower.
 
@@ -3905,7 +4012,7 @@ Let us build a tower.
 
 </details>
 
-### Step 162: `Perusa: idea`
+### Step 167: `Perusa: idea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3917,7 +4024,7 @@ Same on both (6 lines).
 
 ```text
 [  1] Quillon: A second idea
-Tue Nov 14 22:14:17 2023
+Tue Nov 14 22:14:18 2023
 To: all
 And a moat.
 
@@ -3926,7 +4033,7 @@ And a moat.
 
 </details>
 
-### Step 163: `Perusa: idea read 5`
+### Step 168: `Perusa: idea read 5`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3944,7 +4051,7 @@ There aren't that many ideas.
 
 </details>
 
-### Step 164: `Quillon: news + A mortal's news.`
+### Step 169: `Quillon: news + A mortal's news.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3961,7 +4068,7 @@ You aren't high enough level to write news.
 
 </details>
 
-### Step 165: `Quillon: news to all`
+### Step 170: `Quillon: news to all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3973,95 +4080,6 @@ Same on both (2 lines).
 
 ```text
 You aren't high enough level to write news.
-<<20>>
-```
-
-</details>
-
-### Step 166: `Heraldo: news to all`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Heraldo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<30>>
-```
-
-</details>
-
-### Step 167: `Heraldo: news subject Big news`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Heraldo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<30>>
-```
-
-</details>
-
-### Step 168: `Heraldo: news + The tower is built.`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Heraldo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<30>>
-```
-
-</details>
-
-### Step 169: `Heraldo: news post`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Heraldo
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<30>>
-```
-
-</details>
-
-### Step 170: `Perusa: unread`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Perusa
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-There is 1 new news article waiting.
-
 <<20>>
 ```
 
@@ -4085,7 +4103,7 @@ Ok.
 
 </details>
 
-### Step 172: `Heraldo: news subject More news`
+### Step 172: `Heraldo: news subject Big news`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4103,7 +4121,7 @@ Ok.
 
 </details>
 
-### Step 173: `Heraldo: news + The moat is dug.`
+### Step 173: `Heraldo: news + The tower is built.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4149,6 +4167,95 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
+There is 1 new news article waiting.
+
+<<20>>
+```
+
+</details>
+
+### Step 176: `Heraldo: news to all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Heraldo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<30>>
+```
+
+</details>
+
+### Step 177: `Heraldo: news subject More news`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Heraldo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<30>>
+```
+
+</details>
+
+### Step 178: `Heraldo: news + The moat is dug.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Heraldo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<30>>
+```
+
+</details>
+
+### Step 179: `Heraldo: news post`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Heraldo
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<30>>
+```
+
+</details>
+
+### Step 180: `Perusa: unread`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
 There are 2 new news articles waiting.
 
 <<20>>
@@ -4156,7 +4263,7 @@ There are 2 new news articles waiting.
 
 </details>
 
-### Step 176: `Perusa: news list`
+### Step 181: `Perusa: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4175,7 +4282,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 177: `Perusa: news read`
+### Step 182: `Perusa: news read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4187,7 +4294,7 @@ Same on both (6 lines).
 
 ```text
 [  0] Heraldo: Big news
-Tue Nov 14 22:14:21 2023
+Tue Nov 14 22:14:22 2023
 To: all
 The tower is built.
 
@@ -4196,7 +4303,7 @@ The tower is built.
 
 </details>
 
-### Step 178: `Perusa: news`
+### Step 183: `Perusa: news`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4208,7 +4315,7 @@ Same on both (6 lines).
 
 ```text
 [  1] Heraldo: More news
-Tue Nov 14 22:14:22 2023
+Tue Nov 14 22:14:23 2023
 To: all
 The moat is dug.
 
@@ -4217,7 +4324,7 @@ The moat is dug.
 
 </details>
 
-### Step 179: `Perusa: news`
+### Step 184: `Perusa: news`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4235,7 +4342,7 @@ You have no unread news.
 
 </details>
 
-### Step 180: `Heraldo: changes + A change.`
+### Step 185: `Heraldo: changes + A change.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4252,7 +4359,7 @@ You aren't high enough level to write changes.
 
 </details>
 
-### Step 181: `Heraldo: changes subject x`
+### Step 186: `Heraldo: changes subject x`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4265,95 +4372,6 @@ Same on both (2 lines).
 ```text
 You aren't high enough level to write changes.
 <<30>>
-```
-
-</details>
-
-### Step 182: `Harnessimp: changes to all`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 183: `Harnessimp: changes subject A change`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 184: `Harnessimp: changes + Fixed a bug.`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-### Step 185: `Harnessimp: changes post`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 186: `Perusa: unread`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Perusa
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-There is 1 change waiting to be read.
-
-<<20>>
 ```
 
 </details>
@@ -4376,7 +4394,7 @@ Ok.
 
 </details>
 
-### Step 188: `Harnessimp: changes subject Another change`
+### Step 188: `Harnessimp: changes subject A change`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4394,7 +4412,7 @@ Ok.
 
 </details>
 
-### Step 189: `Harnessimp: changes + Fixed two bugs.`
+### Step 189: `Harnessimp: changes + Fixed a bug.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4440,6 +4458,95 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
+There is 1 change waiting to be read.
+
+<<20>>
+```
+
+</details>
+
+### Step 192: `Harnessimp: changes to all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 193: `Harnessimp: changes subject Another change`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 194: `Harnessimp: changes + Fixed two bugs.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 195: `Harnessimp: changes post`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 196: `Perusa: unread`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
 There are 2 changes waiting to be read.
 
 <<20>>
@@ -4447,7 +4554,7 @@ There are 2 changes waiting to be read.
 
 </details>
 
-### Step 192: `Perusa: changes list`
+### Step 197: `Perusa: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4466,7 +4573,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 193: `Perusa: changes read`
+### Step 198: `Perusa: changes read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4478,100 +4585,9 @@ Same on both (6 lines).
 
 ```text
 [  0] Harnessimp: A change
-Tue Nov 14 22:14:25 2023
+Tue Nov 14 22:14:26 2023
 To: all
 Fixed a bug.
-
-<<20>>
-```
-
-</details>
-
-### Step 194: `Heraldo: penalty to immortal`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Heraldo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<30>>
-```
-
-</details>
-
-### Step 195: `Heraldo: penalty subject Quillon`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Heraldo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<30>>
-```
-
-</details>
-
-### Step 196: `Heraldo: penalty + Warned for spam.`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Heraldo
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<30>>
-```
-
-</details>
-
-### Step 197: `Heraldo: penalty post`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Heraldo
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<30>>
-```
-
-</details>
-
-### Step 198: `Harnessimp: unread`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-There are 2 new news articles waiting.
-You have 2 unread ideas to peruse.
-1 penalty has been added.
 
 <<20>>
 ```
@@ -4596,7 +4612,7 @@ Ok.
 
 </details>
 
-### Step 200: `Heraldo: penalty subject Perusa`
+### Step 200: `Heraldo: penalty subject Quillon`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4614,7 +4630,7 @@ Ok.
 
 </details>
 
-### Step 201: `Heraldo: penalty + Warned for noise.`
+### Step 201: `Heraldo: penalty + Warned for spam.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4662,6 +4678,97 @@ Same on both (5 lines).
 ```text
 There are 2 new news articles waiting.
 You have 2 unread ideas to peruse.
+1 penalty has been added.
+
+<<20>>
+```
+
+</details>
+
+### Step 204: `Heraldo: penalty to immortal`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Heraldo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<30>>
+```
+
+</details>
+
+### Step 205: `Heraldo: penalty subject Perusa`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Heraldo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<30>>
+```
+
+</details>
+
+### Step 206: `Heraldo: penalty + Warned for noise.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Heraldo
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<30>>
+```
+
+</details>
+
+### Step 207: `Heraldo: penalty post`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Heraldo
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<30>>
+```
+
+</details>
+
+### Step 208: `Harnessimp: unread`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+There are 2 new news articles waiting.
+You have 2 unread ideas to peruse.
 2 penalties have been added.
 
 <<20>>
@@ -4669,7 +4776,7 @@ You have 2 unread ideas to peruse.
 
 </details>
 
-### Step 204: `Heraldo: unread`
+### Step 209: `Heraldo: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4689,7 +4796,7 @@ You have 2 unread ideas to peruse.
 
 </details>
 
-### Step 205: `Harnessimp: penalty list`
+### Step 210: `Harnessimp: penalty list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4708,7 +4815,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 206: `Harnessimp: penalty read`
+### Step 211: `Harnessimp: penalty read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4720,7 +4827,7 @@ Same on both (6 lines).
 
 ```text
 [  0] Heraldo: Quillon
-Tue Nov 14 22:14:28 2023
+Tue Nov 14 22:14:29 2023
 To: immortal
 Warned for spam.
 
@@ -4729,7 +4836,7 @@ Warned for spam.
 
 </details>
 
-### Step 207: `Harnessimp: penalty read 1`
+### Step 212: `Harnessimp: penalty read 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4741,7 +4848,7 @@ Same on both (6 lines).
 
 ```text
 [  1] Heraldo: Perusa
-Tue Nov 14 22:14:29 2023
+Tue Nov 14 22:14:30 2023
 To: immortal
 Warned for noise.
 
@@ -4750,7 +4857,7 @@ Warned for noise.
 
 </details>
 
-### Step 208: `Perusa: penalty`
+### Step 213: `Perusa: penalty`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4768,7 +4875,7 @@ Huh?
 
 </details>
 
-### Step 209: `Perusa: unread`
+### Step 214: `Perusa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4786,94 +4893,7 @@ There is 1 change waiting to be read.
 
 </details>
 
-### Step 210: `Perusa: news catchup`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Perusa
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 211: `Perusa: unread`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Perusa
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-There is 1 change waiting to be read.
-
-<<20>>
-```
-
-</details>
-
-### Step 212: `Perusa: idea catchup`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Perusa
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 213: `Perusa: unread`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Perusa
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-There is 1 change waiting to be read.
-
-<<20>>
-```
-
-</details>
-
-### Step 214: `Perusa: note catchup`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Perusa
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 215: `Perusa: changes catchup`
+### Step 215: `Perusa: news catchup`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4901,6 +4921,93 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
+There is 1 change waiting to be read.
+
+<<20>>
+```
+
+</details>
+
+### Step 217: `Perusa: idea catchup`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 218: `Perusa: unread`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+There is 1 change waiting to be read.
+
+<<20>>
+```
+
+</details>
+
+### Step 219: `Perusa: note catchup`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 220: `Perusa: changes catchup`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 221: `Perusa: unread`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Perusa
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
 You have no unread notes.
 
 <<20>>
@@ -4908,7 +5015,7 @@ You have no unread notes.
 
 </details>
 
-### Step 217: `Perusa: news list`
+### Step 222: `Perusa: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4927,7 +5034,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 218: `Witnessa: unread`
+### Step 223: `Witnessa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4948,7 +5055,7 @@ You have 2 unread ideas to peruse.
 
 </details>
 
-### Step 219: `Harnessimp: rngstat`
+### Step 224: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 99, port 99.
@@ -4967,7 +5074,7 @@ RNG calls: N
 
 </details>
 
-### Step 220: `Harnessimp: rngseed 170006`
+### Step 225: `Harnessimp: rngseed 170006`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 170006.
@@ -4985,7 +5092,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 221: `Quillon: note to Perusa`
+### Step 226: `Quillon: note to Perusa`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5003,7 +5110,7 @@ Ok.
 
 </details>
 
-### Step 222: `Quillon: note subject A long note`
+### Step 227: `Quillon: note subject A long note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5021,7 +5128,7 @@ Ok.
 
 </details>
 
-### Step 223: `Quillon: note + Line 01 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 228: `Quillon: note + Line 01 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5039,7 +5146,7 @@ Ok.
 
 </details>
 
-### Step 224: `Quillon: note + Line 02 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 229: `Quillon: note + Line 02 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5057,7 +5164,7 @@ Ok.
 
 </details>
 
-### Step 225: `Quillon: note + Line 03 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 230: `Quillon: note + Line 03 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5075,7 +5182,7 @@ Ok.
 
 </details>
 
-### Step 226: `Quillon: note + Line 04 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 231: `Quillon: note + Line 04 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5093,7 +5200,7 @@ Ok.
 
 </details>
 
-### Step 227: `Quillon: note + Line 05 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 232: `Quillon: note + Line 05 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5111,7 +5218,7 @@ Ok.
 
 </details>
 
-### Step 228: `Quillon: note + Line 06 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 233: `Quillon: note + Line 06 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5129,7 +5236,7 @@ Ok.
 
 </details>
 
-### Step 229: `Quillon: note + Line 07 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 234: `Quillon: note + Line 07 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5147,7 +5254,7 @@ Ok.
 
 </details>
 
-### Step 230: `Quillon: note + Line 08 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 235: `Quillon: note + Line 08 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5165,7 +5272,7 @@ Ok.
 
 </details>
 
-### Step 231: `Quillon: note + Line 09 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 236: `Quillon: note + Line 09 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5183,7 +5290,7 @@ Ok.
 
 </details>
 
-### Step 232: `Quillon: note + Line 10 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 237: `Quillon: note + Line 10 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5201,7 +5308,7 @@ Ok.
 
 </details>
 
-### Step 233: `Quillon: note + Line 11 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 238: `Quillon: note + Line 11 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5219,7 +5326,7 @@ Ok.
 
 </details>
 
-### Step 234: `Quillon: note + Line 12 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 239: `Quillon: note + Line 12 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5237,7 +5344,7 @@ Ok.
 
 </details>
 
-### Step 235: `Quillon: note + Line 13 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 240: `Quillon: note + Line 13 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5255,7 +5362,7 @@ Ok.
 
 </details>
 
-### Step 236: `Quillon: note + Line 14 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 241: `Quillon: note + Line 14 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5273,7 +5380,7 @@ Ok.
 
 </details>
 
-### Step 237: `Quillon: note + Line 15 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 242: `Quillon: note + Line 15 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5291,7 +5398,7 @@ Ok.
 
 </details>
 
-### Step 238: `Quillon: note + Line 16 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 243: `Quillon: note + Line 16 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5309,7 +5416,7 @@ Ok.
 
 </details>
 
-### Step 239: `Quillon: note + Line 17 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 244: `Quillon: note + Line 17 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5327,7 +5434,7 @@ Ok.
 
 </details>
 
-### Step 240: `Quillon: note + Line 18 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 245: `Quillon: note + Line 18 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5345,7 +5452,7 @@ Ok.
 
 </details>
 
-### Step 241: `Quillon: note + Line 19 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 246: `Quillon: note + Line 19 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5363,7 +5470,7 @@ Ok.
 
 </details>
 
-### Step 242: `Quillon: note + Line 20 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 247: `Quillon: note + Line 20 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5381,7 +5488,7 @@ Ok.
 
 </details>
 
-### Step 243: `Quillon: note + Line 21 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 248: `Quillon: note + Line 21 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5399,7 +5506,7 @@ Ok.
 
 </details>
 
-### Step 244: `Quillon: note + Line 22 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 249: `Quillon: note + Line 22 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5417,7 +5524,7 @@ Ok.
 
 </details>
 
-### Step 245: `Quillon: note + Line 23 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 250: `Quillon: note + Line 23 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5435,7 +5542,7 @@ Ok.
 
 </details>
 
-### Step 246: `Quillon: note + Line 24 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 251: `Quillon: note + Line 24 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5453,7 +5560,7 @@ Ok.
 
 </details>
 
-### Step 247: `Quillon: note + Line 25 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 252: `Quillon: note + Line 25 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5471,7 +5578,7 @@ Ok.
 
 </details>
 
-### Step 248: `Quillon: note + Line 26 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 253: `Quillon: note + Line 26 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5489,7 +5596,7 @@ Ok.
 
 </details>
 
-### Step 249: `Quillon: note + Line 27 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
+### Step 254: `Quillon: note + Line 27 abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5507,7 +5614,7 @@ Note too long.
 
 </details>
 
-### Step 250: `Quillon: note clear`
+### Step 255: `Quillon: note clear`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5525,7 +5632,7 @@ Ok.
 
 </details>
 
-### Step 251: `Harnessimp: rngstat`
+### Step 256: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 36, port 36.
@@ -5544,7 +5651,7 @@ RNG calls: N
 
 </details>
 
-### Step 252: `Harnessimp: rngseed 170007`
+### Step 257: `Harnessimp: rngseed 170007`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 170007.
@@ -5562,7 +5669,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 253: `Perusa: quit`
+### Step 258: `Perusa: quit`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
@@ -5654,7 +5761,7 @@ Perusa has left the game.
 
 </details>
 
-### Step 254: `Quillon: note to Perusa`
+### Step 259: `Quillon: note to Perusa`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5672,7 +5779,7 @@ Ok.
 
 </details>
 
-### Step 255: `Quillon: note subject While you were away`
+### Step 260: `Quillon: note subject While you were away`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5690,7 +5797,7 @@ Ok.
 
 </details>
 
-### Step 256: `Quillon: note + Welcome back.`
+### Step 261: `Quillon: note + Welcome back.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5708,7 +5815,7 @@ Ok.
 
 </details>
 
-### Step 257: `Quillon: note post`
+### Step 262: `Quillon: note post`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5725,7 +5832,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 258: `Quillon: idea to all`
+### Step 263: `Quillon: idea to all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5743,7 +5850,7 @@ Ok.
 
 </details>
 
-### Step 259: `Quillon: idea subject An idea for later`
+### Step 264: `Quillon: idea subject An idea for later`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5761,7 +5868,7 @@ Ok.
 
 </details>
 
-### Step 260: `Quillon: idea + A bridge.`
+### Step 265: `Quillon: idea + A bridge.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5779,7 +5886,7 @@ Ok.
 
 </details>
 
-### Step 261: `Quillon: idea post`
+### Step 266: `Quillon: idea post`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5796,7 +5903,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 262: `login Perusa`
+### Step 267: `login Perusa`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -5912,7 +6019,7 @@ You have 1 unread idea to peruse.
 
 </details>
 
-### Step 263: `Perusa: prompt <<%h>>`
+### Step 268: `Perusa: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5930,7 +6037,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 264: `Perusa: scroll 0`
+### Step 269: `Perusa: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5948,7 +6055,7 @@ Paging disabled.
 
 </details>
 
-### Step 265: `Perusa: note list`
+### Step 270: `Perusa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5967,7 +6074,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 266: `Perusa: unread`
+### Step 271: `Perusa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5986,7 +6093,7 @@ You have 1 unread idea to peruse.
 
 </details>
 
-### Step 267: `Harnessimp: rngstat`
+### Step 272: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 19, port 19.
@@ -6005,7 +6112,7 @@ RNG calls: N
 
 </details>
 
-### Step 268: `Harnessimp: reboot`
+### Step 273: `Harnessimp: reboot`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
 Each server exited by itself: stock 0, port 0.
@@ -6099,14 +6206,14 @@ Reboot by Harnessimp.
 
 </details>
 
-### Step 269: `restart`
+### Step 274: `restart`
 
 Passes: stock 0, port 0 (ran 0).
-Both servers booted again on the data the last run left, with epoch 1700000088 and seed 7.
+Both servers booted again on the data the last run left, with epoch 1700000089 and seed 7.
 
 No output.
 
-### Step 270: `login Harnessimp`
+### Step 275: `login Harnessimp`
 
 Passes: stock 6, port 6 (ran 6).
 
@@ -6155,7 +6262,7 @@ You have 3 unread ideas to peruse.
 
 </details>
 
-### Step 271: `Harnessimp: prompt <<%h>>`
+### Step 276: `Harnessimp: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6173,7 +6280,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 272: `Harnessimp: rngseed 170008`
+### Step 277: `Harnessimp: rngseed 170008`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 170008.
@@ -6191,7 +6298,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 273: `login Quillon`
+### Step 278: `login Quillon`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -6243,7 +6350,7 @@ There are 2 changes waiting to be read.
 
 </details>
 
-### Step 274: `Quillon: prompt <<%h>>`
+### Step 279: `Quillon: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6261,7 +6368,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 275: `Quillon: scroll 0`
+### Step 280: `Quillon: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6279,7 +6386,7 @@ Paging disabled.
 
 </details>
 
-### Step 276: `login Perusa`
+### Step 281: `login Perusa`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -6347,7 +6454,7 @@ You have 1 unread idea to peruse.
 
 </details>
 
-### Step 277: `Perusa: prompt <<%h>>`
+### Step 282: `Perusa: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6365,7 +6472,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 278: `Perusa: scroll 0`
+### Step 283: `Perusa: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6383,7 +6490,7 @@ Paging disabled.
 
 </details>
 
-### Step 279: `login Witnessa`
+### Step 284: `login Witnessa`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -6469,7 +6576,7 @@ You have 3 unread ideas to peruse.
 
 </details>
 
-### Step 280: `Witnessa: prompt <<%h>>`
+### Step 285: `Witnessa: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6487,7 +6594,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 281: `Witnessa: scroll 0`
+### Step 286: `Witnessa: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6505,7 +6612,7 @@ Paging disabled.
 
 </details>
 
-### Step 282: `login Clansa`
+### Step 287: `login Clansa`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -6606,7 +6713,7 @@ You have 3 unread ideas to peruse.
 
 </details>
 
-### Step 283: `Clansa: prompt <<%h>>`
+### Step 288: `Clansa: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6624,7 +6731,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 284: `Clansa: scroll 0`
+### Step 289: `Clansa: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6642,7 +6749,7 @@ Paging disabled.
 
 </details>
 
-### Step 285: `login Heraldo`
+### Step 290: `login Heraldo`
 
 Passes: stock 6, port 6 (ran 6).
 
@@ -6772,7 +6879,7 @@ You have 3 unread ideas to peruse.
 
 </details>
 
-### Step 286: `Heraldo: prompt <<%h>>`
+### Step 291: `Heraldo: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6790,7 +6897,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 287: `Heraldo: scroll 0`
+### Step 292: `Heraldo: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6808,7 +6915,7 @@ Paging disabled.
 
 </details>
 
-### Step 288: `Harnessimp: note list`
+### Step 293: `Harnessimp: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6826,7 +6933,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 289: `Harnessimp: idea list`
+### Step 294: `Harnessimp: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6846,7 +6953,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 290: `Harnessimp: news list`
+### Step 295: `Harnessimp: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6865,7 +6972,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 291: `Harnessimp: changes list`
+### Step 296: `Harnessimp: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6884,7 +6991,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 292: `Quillon: note list`
+### Step 297: `Quillon: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6905,7 +7012,7 @@ Same on both (6 lines).
 
 </details>
 
-### Step 293: `Quillon: idea list`
+### Step 298: `Quillon: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6925,7 +7032,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 294: `Quillon: news list`
+### Step 299: `Quillon: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6944,7 +7051,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 295: `Quillon: changes list`
+### Step 300: `Quillon: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6963,7 +7070,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 296: `Perusa: note list`
+### Step 301: `Perusa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6980,7 +7087,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 296.1 (changed) allowed: PORT-DESIGN. Owner-approved deliberate differences: "A recipient's `note remove` persists." Stock note.c note_remove 395-416 changes the recipient list in memory only, and load_thread reads the old list back at the next boot, so Perusa sees the note again. @@
+@@ hunk 301.1 (changed) allowed: PORT-DESIGN. Owner-approved deliberate differences: "A recipient's `note remove` persists." Stock note.c note_remove 395-416 changes the recipient list in memory only, and load_thread reads the old list back at the next boot, so Perusa sees the note again. @@
 -[  0 ] Quillon: Plans for the-weekend
 -[  1 ] Quillon: For everyone
 -[  2N] Quillon: While you were away
@@ -6988,7 +7095,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 +[  1N] Quillon: While you were away
 ```
 
-### Step 297: `Perusa: idea list`
+### Step 302: `Perusa: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7008,7 +7115,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 298: `Perusa: news list`
+### Step 303: `Perusa: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7027,7 +7134,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 299: `Perusa: changes list`
+### Step 304: `Perusa: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7046,7 +7153,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 300: `Witnessa: note list`
+### Step 305: `Witnessa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7065,7 +7172,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 301: `Witnessa: idea list`
+### Step 306: `Witnessa: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7085,7 +7192,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 302: `Witnessa: news list`
+### Step 307: `Witnessa: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7104,7 +7211,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 303: `Witnessa: changes list`
+### Step 308: `Witnessa: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7123,7 +7230,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 304: `Clansa: note list`
+### Step 309: `Clansa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7142,7 +7249,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 305: `Clansa: idea list`
+### Step 310: `Clansa: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7162,7 +7269,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 306: `Clansa: news list`
+### Step 311: `Clansa: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7181,7 +7288,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 307: `Clansa: changes list`
+### Step 312: `Clansa: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7200,7 +7307,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 308: `Heraldo: note list`
+### Step 313: `Heraldo: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7218,7 +7325,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 309: `Heraldo: idea list`
+### Step 314: `Heraldo: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7238,7 +7345,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 310: `Heraldo: news list`
+### Step 315: `Heraldo: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7257,7 +7364,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 311: `Heraldo: changes list`
+### Step 316: `Heraldo: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7276,7 +7383,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 312: `Harnessimp: penalty list`
+### Step 317: `Harnessimp: penalty list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7295,7 +7402,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 313: `Heraldo: penalty list`
+### Step 318: `Heraldo: penalty list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7314,7 +7421,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 314: `Witnessa: note read 0`
+### Step 319: `Witnessa: note read 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7336,12 +7443,12 @@ Second line, with a tilde-here.
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 314.1 (changed) allowed: PORT-DESIGN. Owner-approved deliberate differences: "A recipient's `note remove` persists." Stock note.c note_remove 395-416 changes the recipient list in memory only, and load_thread reads the old list back at the next boot, so Perusa sees the note again. @@
+@@ hunk 319.1 (changed) allowed: PORT-DESIGN. Owner-approved deliberate differences: "A recipient's `note remove` persists." Stock note.c note_remove 395-416 changes the recipient list in memory only, and load_thread reads the old list back at the next boot, so Perusa sees the note again. @@
 -To: Perusa Witnessa
 +To: witnessa
 ```
 
-### Step 315: `Perusa: unread`
+### Step 320: `Perusa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7360,7 +7467,7 @@ You have 1 unread idea to peruse.
 
 </details>
 
-### Step 316: `Perusa: idea read`
+### Step 321: `Perusa: idea read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7372,7 +7479,7 @@ Same on both (6 lines).
 
 ```text
 [  2] Quillon: An idea for later
-Tue Nov 14 22:14:44 2023
+Tue Nov 14 22:14:45 2023
 To: all
 A bridge.
 
@@ -7381,7 +7488,7 @@ A bridge.
 
 </details>
 
-### Step 317: `Quillon: note to all`
+### Step 322: `Quillon: note to all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7399,7 +7506,7 @@ Ok.
 
 </details>
 
-### Step 318: `Quillon: note subject After the reboot`
+### Step 323: `Quillon: note subject After the reboot`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7417,7 +7524,7 @@ Ok.
 
 </details>
 
-### Step 319: `Quillon: note + Still posting.`
+### Step 324: `Quillon: note + Still posting.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7435,7 +7542,7 @@ Ok.
 
 </details>
 
-### Step 320: `Quillon: note post`
+### Step 325: `Quillon: note post`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7452,7 +7559,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 321: `Perusa: unread`
+### Step 326: `Perusa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7470,7 +7577,7 @@ You have 2 new notes waiting.
 
 </details>
 
-### Step 322: `Harnessimp: rngstat`
+### Step 327: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 69, port 69.
@@ -7489,7 +7596,7 @@ RNG calls: N
 
 </details>
 
-### Step 323: `Harnessimp: reboot`
+### Step 328: `Harnessimp: reboot`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
 Each server exited by itself: stock 0, port 0.
@@ -7583,14 +7690,14 @@ Reboot by Harnessimp.
 
 </details>
 
-### Step 324: `restart`
+### Step 329: `restart`
 
 Passes: stock 0, port 0 (ran 0).
 Both servers booted again on the data the last run left, with epoch 1701296000 and seed 7.
 
 No output.
 
-### Step 325: `login Harnessimp`
+### Step 330: `login Harnessimp`
 
 Passes: stock 6, port 6 (ran 6).
 
@@ -7639,7 +7746,7 @@ You have 3 unread ideas to peruse.
 
 </details>
 
-### Step 326: `Harnessimp: prompt <<%h>>`
+### Step 331: `Harnessimp: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7657,7 +7764,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 327: `Harnessimp: rngseed 170009`
+### Step 332: `Harnessimp: rngseed 170009`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 170009.
@@ -7675,7 +7782,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 328: `login Quillon`
+### Step 333: `login Quillon`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -7727,7 +7834,7 @@ There are 2 changes waiting to be read.
 
 </details>
 
-### Step 329: `Quillon: prompt <<%h>>`
+### Step 334: `Quillon: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7745,7 +7852,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 330: `Quillon: scroll 0`
+### Step 335: `Quillon: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7763,7 +7870,7 @@ Paging disabled.
 
 </details>
 
-### Step 331: `login Perusa`
+### Step 336: `login Perusa`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -7830,7 +7937,7 @@ You have no unread notes.
 
 </details>
 
-### Step 332: `Perusa: prompt <<%h>>`
+### Step 337: `Perusa: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7848,7 +7955,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 333: `Perusa: scroll 0`
+### Step 338: `Perusa: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7866,7 +7973,7 @@ Paging disabled.
 
 </details>
 
-### Step 334: `Harnessimp: note list`
+### Step 339: `Harnessimp: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7884,7 +7991,7 @@ There are no notes for you.
 
 </details>
 
-### Step 335: `Harnessimp: idea list`
+### Step 340: `Harnessimp: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7904,7 +8011,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 336: `Harnessimp: news list`
+### Step 341: `Harnessimp: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7923,7 +8030,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 337: `Harnessimp: changes list`
+### Step 342: `Harnessimp: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7942,7 +8049,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 338: `Quillon: note list`
+### Step 343: `Quillon: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7960,7 +8067,7 @@ There are no notes for you.
 
 </details>
 
-### Step 339: `Quillon: idea list`
+### Step 344: `Quillon: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7980,7 +8087,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 340: `Quillon: news list`
+### Step 345: `Quillon: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7999,7 +8106,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 341: `Quillon: changes list`
+### Step 346: `Quillon: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8018,7 +8125,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 342: `Perusa: note list`
+### Step 347: `Perusa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8036,7 +8143,7 @@ There are no notes for you.
 
 </details>
 
-### Step 343: `Perusa: idea list`
+### Step 348: `Perusa: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8056,7 +8163,7 @@ Same on both (5 lines).
 
 </details>
 
-### Step 344: `Perusa: news list`
+### Step 349: `Perusa: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8075,7 +8182,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 345: `Perusa: changes list`
+### Step 350: `Perusa: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8094,7 +8201,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 346: `Harnessimp: penalty list`
+### Step 351: `Harnessimp: penalty list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8113,7 +8220,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 347: `Quillon: note to all`
+### Step 352: `Quillon: note to all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8131,7 +8238,7 @@ Ok.
 
 </details>
 
-### Step 348: `Quillon: note subject Day fifteen`
+### Step 353: `Quillon: note subject Day fifteen`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8149,7 +8256,7 @@ Ok.
 
 </details>
 
-### Step 349: `Quillon: note + A fresh note.`
+### Step 354: `Quillon: note + A fresh note.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8167,7 +8274,7 @@ Ok.
 
 </details>
 
-### Step 350: `Quillon: note post`
+### Step 355: `Quillon: note post`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8184,7 +8291,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 351: `Quillon: idea to all`
+### Step 356: `Quillon: idea to all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8202,7 +8309,7 @@ Ok.
 
 </details>
 
-### Step 352: `Quillon: idea subject A fresh idea`
+### Step 357: `Quillon: idea subject A fresh idea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8220,7 +8327,7 @@ Ok.
 
 </details>
 
-### Step 353: `Quillon: idea + A tower of ivory.`
+### Step 358: `Quillon: idea + A tower of ivory.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8238,7 +8345,7 @@ Ok.
 
 </details>
 
-### Step 354: `Quillon: idea post`
+### Step 359: `Quillon: idea post`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8255,7 +8362,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 355: `Perusa: unread`
+### Step 360: `Perusa: unread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8274,7 +8381,7 @@ You have 1 unread idea to peruse.
 
 </details>
 
-### Step 356: `Harnessimp: rngstat`
+### Step 361: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 37, port 37.
@@ -8293,7 +8400,7 @@ RNG calls: N
 
 </details>
 
-### Step 357: `Harnessimp: reboot`
+### Step 362: `Harnessimp: reboot`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
 Each server exited by itself: stock 0, port 0.
@@ -8342,14 +8449,14 @@ Reboot by Harnessimp.
 
 </details>
 
-### Step 358: `restart`
+### Step 363: `restart`
 
 Passes: stock 0, port 0 (ran 0).
 Both servers booted again on the data the last run left, with epoch 1702505600 and seed 7.
 
 No output.
 
-### Step 359: `login Harnessimp`
+### Step 364: `login Harnessimp`
 
 Passes: stock 6, port 6 (ran 6).
 
@@ -8399,7 +8506,7 @@ You have 1 unread idea to peruse.
 
 </details>
 
-### Step 360: `Harnessimp: prompt <<%h>>`
+### Step 365: `Harnessimp: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8417,7 +8524,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 361: `Harnessimp: rngseed 170010`
+### Step 366: `Harnessimp: rngseed 170010`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 170010.
@@ -8435,7 +8542,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 362: `login Perusa`
+### Step 367: `login Perusa`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -8487,7 +8594,7 @@ You have 1 unread idea to peruse.
 
 </details>
 
-### Step 363: `Perusa: prompt <<%h>>`
+### Step 368: `Perusa: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8505,7 +8612,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 364: `Perusa: scroll 0`
+### Step 369: `Perusa: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8523,7 +8630,7 @@ Paging disabled.
 
 </details>
 
-### Step 365: `Harnessimp: note list`
+### Step 370: `Harnessimp: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8541,7 +8648,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 366: `Harnessimp: idea list`
+### Step 371: `Harnessimp: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8559,7 +8666,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 367: `Harnessimp: news list`
+### Step 372: `Harnessimp: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8578,7 +8685,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 368: `Harnessimp: changes list`
+### Step 373: `Harnessimp: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8597,7 +8704,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 369: `Perusa: note list`
+### Step 374: `Perusa: note list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8615,7 +8722,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 370: `Perusa: idea list`
+### Step 375: `Perusa: idea list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8633,7 +8740,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 371: `Perusa: news list`
+### Step 376: `Perusa: news list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8652,7 +8759,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 372: `Perusa: changes list`
+### Step 377: `Perusa: changes list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8671,7 +8778,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 373: `Harnessimp: penalty list`
+### Step 378: `Harnessimp: penalty list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8690,7 +8797,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 374: `Perusa: note read`
+### Step 379: `Perusa: note read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8711,7 +8818,7 @@ A fresh note.
 
 </details>
 
-### Step 375: `Perusa: idea read`
+### Step 380: `Perusa: idea read`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8732,7 +8839,7 @@ A tower of ivory.
 
 </details>
 
-### Step 376: `Harnessimp: rngstat`
+### Step 381: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 19, port 19.
@@ -8751,7 +8858,7 @@ RNG calls: N
 
 </details>
 
-### Step 377: `final drain`
+### Step 382: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
