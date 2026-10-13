@@ -124,7 +124,8 @@ PROXY_PROTOCOL = _env_on("PYROM_PROXY_PROTOCOL")
 # The differential harness (parity wave 4 Task 7; tools/stock_c/README.md).
 # PYROM_HARNESS=1 turns on the harness-only features, as ROM_HARNESS does
 # for the stock C build: the rngseed and rngstat commands, PYROM_RNG_SEED at
-# boot, the PYROM_EPOCH virtual clock and PYROM_LOCKSTEP_PORT lockstep mode.
+# boot, the PYROM_EPOCH virtual clock, PYROM_LOCKSTEP_PORT lockstep mode and
+# the PYROM_RNG_TRACE draw trace (rom24.rng_trace).
 # Unset, the command table and the game loop are exactly as before.
 HARNESS_ENV = "PYROM_HARNESS"
 

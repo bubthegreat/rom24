@@ -12,6 +12,7 @@ from rom24 import settings
 from rom24 import merc
 from rom24 import instance
 from rom24 import stock_rng
+from rom24 import rng_trace
 
 
 # def find_instance_file(
@@ -581,7 +582,7 @@ def c_umax(a, b):
     return _macro_arg(a) if _macro_arg(a) > _macro_arg(b) else _macro_arg(b)
 
 
-def number_mm():
+def _number_mm():
     """Stock db.c number_mm (3053-3077): `return random() >> 6;`, glibc's
     random() (OLD_RAND is not defined). Every stock roll draws through
     here. stock_rng.calls counts the calls, like the harness patch's
@@ -600,7 +601,7 @@ def _not_ints(name, *values):
     return TypeError("%s arguments must be int: %r" % (name, values))
 
 
-def number_range(a, b):
+def _number_range(a, b):
     """Stock db.c number_range (2954-2971): uniform over [a, b] inclusive.
 
     - ``a == 0 and b == 0`` returns 0, and ``b <= a`` returns ``a``, with
@@ -625,7 +626,7 @@ def number_range(a, b):
             return a + number
 
 
-def number_percent():
+def _number_percent():
     """Stock db.c number_percent (2979-2986): 1..100. It draws exactly as
     number_range(1, 100) does."""
     while True:
@@ -634,7 +635,7 @@ def number_percent():
             return 1 + percent
 
 
-def number_door():
+def _number_door():
     """Stock db.c number_door (2994-3001): a door, 0..5. It draws exactly
     as number_range(0, 5) does."""
     while True:
@@ -643,7 +644,7 @@ def number_door():
             return door
 
 
-def number_bits(width):
+def _number_bits(width):
     """Stock db.c number_bits (3004-3007): the low `width` bits of one
     number_mm(). number_bits(0) still draws, and is always 0."""
     if not isinstance(width, int):
@@ -651,7 +652,7 @@ def number_bits(width):
     return number_mm() & ((1 << width) - 1)
 
 
-def dice(number, size):
+def _dice(number, size):
     # Stock db.c dice (3083-3098): size 0 is always 0, size 1 is always
     # `number`, with no draw either way. Otherwise `number` rolls of
     # number_range(1, size); zero dice draw nothing.
@@ -667,7 +668,7 @@ def dice(number, size):
     return total
 
 
-def number_fuzzy(number):
+def _number_fuzzy(number):
     # Stock db.c number_fuzzy (2938-2947): number_bits(2) is 0 -> one
     # less, 3 -> one more, else unchanged; never below 1.
     if not isinstance(number, int):
@@ -678,6 +679,100 @@ def number_fuzzy(number):
     elif bits == 3:
         number += 1
     return max(1, number)
+
+
+# The seven RNG functions below are the stock helpers (db.c 2938-3098).
+# Each public name runs its body (``_<name>``) and, only while the
+# harness's RNG trace is on (rom24.rng_trace, PYROM_RNG_TRACE), writes the
+# outer draw's trace line; with the trace off, a draw costs one attribute
+# check. The bodies call the public names (number_mm, number_range,
+# number_bits), as stock's do, so a draw made inside another RNG function
+# counts into the outer line's n, and a test that pins a public name pins
+# the functions that draw through it too.
+
+
+def number_mm():
+    if rng_trace.out is None:
+        return _number_mm()
+    outer = rng_trace.enter()
+    result = None
+    try:
+        result = _number_mm()
+    finally:
+        rng_trace.leave(outer, "mm", "-", "-", result)
+    return result
+
+
+def number_range(a, b):
+    if rng_trace.out is None:
+        return _number_range(a, b)
+    outer = rng_trace.enter()
+    result = None
+    try:
+        result = _number_range(a, b)
+    finally:
+        rng_trace.leave(outer, "range", a, b, result)
+    return result
+
+
+def number_percent():
+    if rng_trace.out is None:
+        return _number_percent()
+    outer = rng_trace.enter()
+    result = None
+    try:
+        result = _number_percent()
+    finally:
+        rng_trace.leave(outer, "percent", "-", "-", result)
+    return result
+
+
+def number_door():
+    if rng_trace.out is None:
+        return _number_door()
+    outer = rng_trace.enter()
+    result = None
+    try:
+        result = _number_door()
+    finally:
+        rng_trace.leave(outer, "door", "-", "-", result)
+    return result
+
+
+def number_bits(width):
+    if rng_trace.out is None:
+        return _number_bits(width)
+    outer = rng_trace.enter()
+    result = None
+    try:
+        result = _number_bits(width)
+    finally:
+        rng_trace.leave(outer, "bits", width, "-", result)
+    return result
+
+
+def dice(number, size):
+    if rng_trace.out is None:
+        return _dice(number, size)
+    outer = rng_trace.enter()
+    result = None
+    try:
+        result = _dice(number, size)
+    finally:
+        rng_trace.leave(outer, "dice", number, size, result)
+    return result
+
+
+def number_fuzzy(number):
+    if rng_trace.out is None:
+        return _number_fuzzy(number)
+    outer = rng_trace.enter()
+    result = None
+    try:
+        result = _number_fuzzy(number)
+    finally:
+        rng_trace.leave(outer, "fuzzy", number, "-", result)
+    return result
 
 
 def number_argument(argument):

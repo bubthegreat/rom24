@@ -21,6 +21,7 @@ from rom24 import instance
 from rom24 import boundary
 from rom24 import lifecycle
 from rom24 import settings
+from rom24 import rng_trace
 from rom24.miniboa.telnet import GA, IAC, INPUT_CAP
 
 
@@ -1087,7 +1088,12 @@ def harness_init():
     non-empty PYROM_EPOCH turns on the virtual clock (C atol). The
     rngseed and rngstat commands register themselves at load
     (do_rngseed.py, do_rngstat.py); PYROM_RNG_SEED is read at boot
-    (db.init_mm)."""
+    (db.init_mm).
+
+    A non-empty PYROM_RNG_TRACE opens the RNG draw trace there
+    (rom24.rng_trace; tools/stock_c 0003-rngtrace.patch opens ROM_RNGTRACE
+    in init_mm). It runs before boot_db, so the trace holds every draw from
+    the seed on."""
     global harness_epoch, harness_passes
     harness_epoch = None
     harness_passes = 0
@@ -1096,6 +1102,9 @@ def harness_init():
     epoch = os.environ.get(EPOCH_ENV, "")
     if epoch:
         harness_epoch = game_utils.atoi(epoch)
+    trace_path = os.environ.get(rng_trace.ENV)
+    if trace_path:
+        rng_trace.open_trace(trace_path)
     logger.info("Harness: PYROM_HARNESS is set.")
 
 
