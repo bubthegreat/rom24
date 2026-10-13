@@ -24,10 +24,12 @@ Sections (note.c unless named):
   subcommands ("format", "forward": `note forward` is omitted by
   ruling, and stock has none), post and send, clear;
 - reading (583-691): unread, list with the N mark, read next, read N,
-  read all, read past the end, read a word; is_note_to's branches (the
-  recipient by name, all, immortal, the clan);
-- removing (693-741): remove and delete with no number and too big a
-  number, delete by a mortal (not L1: "You can't do that."), a delete
+  read all, read past the end, read a word, read a lone sign (is_number,
+  interp.c 640-656, takes it, and atoi reads 0), read a number with a
+  trailing space (no number); is_note_to's branches (the recipient by
+  name, all, immortal, the clan);
+- removing (693-741): remove "-" (note 0), remove and delete with no
+  number and too big a number, delete by a mortal (not L1: "You can't do that."), a delete
   by the imp, a recipient's remove (note_remove 395-416: the new list
   is built with one_argument), a sender's remove;
 - the other boards: idea, news (ANGEL to write), changes (CREATOR to
@@ -154,6 +156,10 @@ def section_read(s):
         "note read 1",
         "note read 7",
         "note read abc",
+        "note read -",  # is_number takes a lone sign; atoi reads it as 0
+        "note read +",
+        "note read ~",  # smashed to "-" first
+        "note read 0 ",  # a trailing space: no number
         "note read all",
         "note read n",
         "unread",
@@ -172,6 +178,7 @@ def section_read(s):
 
 def section_remove(s):
     s.seed(SEED + 4)
+    s.cmd(IMP, "note remove -")  # note 0, For everyone: "all" stays, as the imp is not named
     s.cmd(IMP, "note delete")
     s.cmd(IMP, "note delete 9")
     s.cmd(IMP, "note delete 1")  # the imp's list: [0] For everyone, [1] To the gods

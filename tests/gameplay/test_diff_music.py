@@ -37,7 +37,7 @@ def test_the_newest_jukebox_in_a_room_plays_first(booted_world, discord):
 
 def test_the_global_song_reaches_a_sleeper_but_not_a_stunned_player(booted_world, discord, monkeypatch):
     """song_update sends each global line with act_new("$t", d->character,
-    buf, NULL, TO_CHAR, POS_SLEEPING) (music.c 85-88): act_new skips a
+    buf, NULL, TO_CHAR, POS_SLEEPING) (music.c 94): act_new skips a
     character below its min_pos (comm.c act_new), so a stunned player
     hears nothing, and a sleeping one hears the song. (Found by reading
     music.c; the sweep has no stunned listener.)"""
