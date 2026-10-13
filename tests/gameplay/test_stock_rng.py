@@ -252,29 +252,94 @@ def test_helpers_match_a_c_oracle(c_oracle, seed):
 
 
 # --- No game roll bypasses the stock generator ------------------------------
+#
+# No module under src/rom24 or src/packs may import Python's random, with
+# two exceptions:
+# - auth.py makes TOTP secrets with random.SystemRandom, which must stay a
+#   real secret source;
+# - comm.py's init_descriptor picks the connection greeting art with
+#   random.choice(merc.greeting_list). That is port design: stock has one
+#   greeting and draws nothing.
+# In those two files, every other use of the module is flagged. The scan
+# matches the enclosing function and the call, not just the name.
 
-_BANNED = {"randint", "getrandbits", "choice", "random"}
-# auth.py makes TOTP secrets with random.SystemRandom, which must stay a
-# real secret source. comm.py's greeting choice is port design (the
-# connection greeting art); stock has one greeting and draws nothing.
-_ALLOWED = {("rom24/auth.py", None), ("rom24/comm.py", "choice")}
+_EXEMPT = {
+    # rel path: {(attribute, enclosing function or None, call argument or None)}
+    "rom24/auth.py": {("SystemRandom", None, None)},
+    "rom24/comm.py": {("choice", "init_descriptor", "merc.greeting_list")},
+}
 
 
-def _module_draws(path):
-    """Each `random.<name>(...)` call and each `from random import <name>`
-    in the file at path, as (line, name)."""
-    tree = ast.parse(path.read_text(), filename=str(path))
-    found = []
+def _is_random_module(name):
+    return name == "random" or name.startswith("random.")
+
+
+def _random_uses(source, rel):
+    """Every way the source of the file at rel (relative to src/) reaches
+    Python's random module: each import of it, each dynamic import, and,
+    in the two exempt files, each use of the module name that is not the
+    one allowed there. Returns "line: what" strings."""
+    tree = ast.parse(source)
+    parents = {}
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-            owner = node.func.value
-            owner_name = owner.id if isinstance(owner, ast.Name) else getattr(owner, "attr", None)
-            if owner_name == "random" and node.func.attr in _BANNED:
-                found.append((node.lineno, node.func.attr))
-        elif isinstance(node, ast.ImportFrom) and node.module == "random":
+        for child in ast.iter_child_nodes(node):
+            parents[child] = node
+
+    def enclosing_function(node):
+        while node in parents:
+            node = parents[node]
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                return node.name
+        return None
+
+    allowed = _EXEMPT.get(rel)
+    found = []
+    bound = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
             for alias in node.names:
-                if alias.name in _BANNED:
-                    found.append((node.lineno, alias.name))
+                if not _is_random_module(alias.name):
+                    continue
+                bound.add(alias.asname or alias.name.split(".")[0])
+                if allowed is None or alias.name != "random" or alias.asname not in (None, "random"):
+                    found.append("%d: import %s" % (node.lineno, ast.unparse(alias)))
+        elif isinstance(node, ast.ImportFrom):
+            if node.module and _is_random_module(node.module):
+                found.append("%d: %s" % (node.lineno, ast.unparse(node)))
+        elif isinstance(node, ast.Call):
+            func = node.func
+            name = func.id if isinstance(func, ast.Name) else getattr(func, "attr", None)
+            first = node.args[0] if node.args else None
+            if (
+                name in ("__import__", "import_module")
+                and isinstance(first, ast.Constant)
+                and isinstance(first.value, str)
+                and _is_random_module(first.value)
+            ):
+                found.append("%d: %s" % (node.lineno, ast.unparse(node)))
+    if allowed is None:
+        return found
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Name) and node.id in bound and isinstance(node.ctx, ast.Load)):
+            continue
+        attr = parents.get(node)
+        if not (isinstance(attr, ast.Attribute) and attr.value is node):
+            found.append("%d: %s used bare" % (node.lineno, node.id))
+            continue
+        call = parents.get(attr)
+        argument = None
+        if isinstance(call, ast.Call) and call.func is attr and len(call.args) == 1 and not call.keywords:
+            argument = ast.unparse(call.args[0])
+        function = enclosing_function(node)
+        ok = any(
+            attr.attr == want_attr
+            and want_function in (None, function)
+            and want_argument in (None, argument)
+            and (want_argument is None or isinstance(call, ast.Call))
+            for want_attr, want_function, want_argument in allowed
+        )
+        if not ok:
+            found.append("%d: %s" % (node.lineno, ast.unparse(attr)))
     return found
 
 
@@ -284,11 +349,100 @@ def test_no_direct_random_module_draws_in_game_code():
     for tree in ("rom24", "packs"):
         for path in sorted((src / tree).rglob("*.py")):
             rel = path.relative_to(src).as_posix()
-            for line, name in _module_draws(path):
-                if (rel, None) in _ALLOWED or (rel, name) in _ALLOWED:
-                    continue
-                offenders.append("%s:%d random.%s" % (rel, line, name))
+            for use in _random_uses(path.read_text(), rel):
+                offenders.append("%s:%s" % (rel, use))
     assert offenders == []
+
+
+_GREETING = "def init_descriptor(d):\n    greeting = random.choice(merc.greeting_list)\n"
+
+
+@pytest.mark.parametrize(
+    "rel, source",
+    [
+        ("rom24/fight.py", "import random\nrandom.randint(1, 2)\n"),
+        ("rom24/fight.py", "import random\nrandom.randrange(6)\n"),
+        ("rom24/fight.py", "import random\nrandom.shuffle([1, 2])\n"),
+        ("rom24/fight.py", "import random\nrandom.sample([1, 2], 1)\n"),
+        ("rom24/fight.py", "import random\nrandom.choices([1, 2])\n"),
+        ("rom24/fight.py", "import random\nrandom.uniform(0, 1)\n"),
+        ("rom24/fight.py", "import random as rnd\nrnd.randint(1, 2)\n"),
+        ("rom24/fight.py", "from random import *\nrandint(1, 2)\n"),
+        ("rom24/fight.py", "from random import randrange\nrandrange(3)\n"),
+        ("rom24/fight.py", "import random\nrandom.Random().randint(1, 2)\n"),
+        ("rom24/fight.py", "rng = __import__('random')\n"),
+        ("packs/core/commands/do_x.py", "import importlib\nrng = importlib.import_module('random')\n"),
+        ("packs/core/commands/do_x.py", "def do_x(ctx):\n    import random\n    random.random()\n"),
+        ("rom24/comm.py", "import random\nrandom.randint(1, 2)\n"),
+        ("rom24/comm.py", "import random\ndef other():\n    return random.choice(merc.greeting_list)\n"),
+        ("rom24/comm.py", "import random\ndef init_descriptor(d):\n    return random.choice(d.options)\n"),
+        ("rom24/comm.py", "import random\ndef init_descriptor(d):\n    pick = random.choice\n"),
+        ("rom24/comm.py", "import random\ndef init_descriptor(d):\n    random.shuffle(merc.greeting_list)\n"),
+        ("rom24/comm.py", "import random as rnd\n" + _GREETING.replace("random.", "rnd.")),
+        ("rom24/comm.py", "import random\nrng = random\n"),
+        ("rom24/comm.py", "import random\nrandom.SystemRandom().random()\n"),
+        ("rom24/auth.py", "import random\nrandom.random()\n"),
+        ("rom24/auth.py", "import random\nrandom.Random(7)\n"),
+        ("rom24/auth.py", "from random import SystemRandom\n"),
+    ],
+)
+def test_the_scan_flags_every_way_to_draw_from_random(rel, source):
+    assert _random_uses(source, rel) != []
+
+
+@pytest.mark.parametrize(
+    "rel, source",
+    [
+        ("rom24/comm.py", "import random\n" + _GREETING),
+        ("rom24/auth.py", "import random\ndef make(rng=random.SystemRandom()):\n    pass\n"),
+        ("rom24/fight.py", "from rom24 import stock_rng\nstock_rng.random()\n"),
+    ],
+)
+def test_the_scan_allows_only_the_two_exempt_uses(rel, source):
+    assert _random_uses(source, rel) == []
+
+
+# --- Odd arguments raise before they draw ----------------------------------
+#
+# Stock's helpers take C ints, so a float cannot reach them. Python's
+# random.randint raised TypeError on a float bound, and boundary reported
+# it. The stock-shaped helpers must keep raising, before any draw, or a
+# float would quietly give a float roll (or a wrong one). bool is an int in
+# Python, and C's bool is an int too, so a bool is allowed.
+
+
+@pytest.mark.parametrize("a, b", [(1, 2.5), (1.0, 5), (0.0, 0), (2.0, 1), (1, None), ("1", 5)])
+def test_number_range_rejects_a_bound_that_is_not_an_int(a, b):
+    before = stock_rng.calls
+    with pytest.raises(TypeError):
+        game_utils.number_range(a, b)
+    assert stock_rng.calls == before
+
+
+@pytest.mark.parametrize(
+    "name, args",
+    [
+        ("dice", (2, 6.0)),
+        ("dice", (1.5, 1)),
+        ("dice", (2.0, 0)),
+        ("dice", (0.0, 6)),
+        ("number_fuzzy", (2.0,)),
+        ("number_bits", (2.0,)),
+    ],
+)
+def test_the_helpers_reject_an_argument_that_is_not_an_int(name, args):
+    before = stock_rng.calls
+    with pytest.raises(TypeError):
+        getattr(game_utils, name)(*args)
+    assert stock_rng.calls == before
+
+
+def test_a_bool_is_an_int_to_the_helpers():
+    stock_rng.srandom(3)
+    assert game_utils.number_range(False, True) in (0, 1)
+    assert game_utils.dice(True, 6) in range(1, 7)
+    assert game_utils.number_fuzzy(True) in (1, 2)
+    assert game_utils.number_bits(True) in (0, 1)
 
 
 # --- Boot seeds the generator, as stock init_mm does ------------------------

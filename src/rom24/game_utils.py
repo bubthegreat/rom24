@@ -570,6 +570,16 @@ def number_mm():
     return stock_rng.random() >> 6
 
 
+def _not_ints(name, *values):
+    """The error for a helper given an argument that is not an int.
+
+    Stock's helpers take C ints. Python's random.randint raised TypeError
+    on a float bound, so a float that reached a roll was reported
+    (boundary) instead of rolling quietly. The helpers keep that: they
+    raise before any draw. A bool is an int here, as C's bool is."""
+    return TypeError("%s arguments must be int: %r" % (name, values))
+
+
 def number_range(a, b):
     """Stock db.c number_range (2954-2971): uniform over [a, b] inclusive.
 
@@ -577,7 +587,10 @@ def number_range(a, b):
       no draw at all. A reversed range never raises.
     - Otherwise it masks number_mm() with the smallest power of two that
       covers the range, and draws again until the value fits.
+    - A bound that is not an int raises TypeError, before any draw.
     """
+    if not (isinstance(a, int) and isinstance(b, int)):
+        raise _not_ints("number_range", a, b)
     if a == 0 and b == 0:
         return 0
     to = b - a + 1
@@ -613,6 +626,8 @@ def number_door():
 def number_bits(width):
     """Stock db.c number_bits (3004-3007): the low `width` bits of one
     number_mm(). number_bits(0) still draws, and is always 0."""
+    if not isinstance(width, int):
+        raise _not_ints("number_bits", width)
     return number_mm() & ((1 << width) - 1)
 
 
@@ -620,6 +635,8 @@ def dice(number, size):
     # Stock db.c dice (3083-3098): size 0 is always 0, size 1 is always
     # `number`, with no draw either way. Otherwise `number` rolls of
     # number_range(1, size); zero dice draw nothing.
+    if not (isinstance(number, int) and isinstance(size, int)):
+        raise _not_ints("dice", number, size)
     if size == 0:
         return 0
     if size == 1:
@@ -633,6 +650,8 @@ def dice(number, size):
 def number_fuzzy(number):
     # Stock db.c number_fuzzy (2938-2947): number_bits(2) is 0 -> one
     # less, 3 -> one more, else unchanged; never below 1.
+    if not isinstance(number, int):
+        raise _not_ints("number_fuzzy", number)
     bits = number_bits(2)
     if bits == 0:
         number -= 1
