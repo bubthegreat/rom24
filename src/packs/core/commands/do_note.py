@@ -136,6 +136,9 @@ def _parse_note(ch, argument, type):
 
     name = notes.list_name(type)
     remainder, arg = game_utils.read_word(argument)
+    # Stock note.c 503-504: smash_tilde(argument) on all that follows the
+    # subcommand word, so a subject, a list or a line never holds a "~".
+    remainder = game_utils.smash_tilde(remainder)
 
     if _prefix(arg, "read"):
         _do_read(ch, type, name, remainder)
@@ -173,7 +176,10 @@ def _parse_note(ch, argument, type):
         if ch.pnote.type != type:
             ch.send("You already have a different note in progress.\n")
             return
-        if len(ch.pnote.text) + len(remainder) >= 4096:
+        # Stock note.c 687: strlen(text) + strlen(argument) >= 4096, where
+        # the text ends each line with "\n\r": two characters, the port's
+        # "\n" one. Count each line end as stock holds it.
+        if len(ch.pnote.text) + ch.pnote.text.count("\n") + len(remainder) >= 4096:
             ch.send("Note too long.\n")
             return
         ch.pnote.text = ch.pnote.text + remainder + "\n"

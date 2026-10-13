@@ -212,16 +212,16 @@ def test_recipient_remove_strips_only_own_name_and_persists(booted_world):
 
     out = run(bob, "note remove 0")
     assert "Ok." in out
-    assert "Bobremove" not in note.to_list
-    assert "Carolremove" in note.to_list
+    # Stock note.c 344-357 rebuilds the list from one_argument's words,
+    # which it lowercases (Task 17, tests/gameplay/test_diff_notes.py).
+    assert note.to_list == "carolremove"
     # The note itself is not deleted; Carol can still see it.
     assert notes.is_note_to(carol, note)
 
     # Persisted (a fix over stock): reload from disk and the name stays gone.
     notes.load_board(notes.NOTE_NOTE)
     reloaded = notes.boards[notes.NOTE_NOTE][0]
-    assert "Bobremove" not in reloaded.to_list
-    assert "Carolremove" in reloaded.to_list
+    assert reloaded.to_list == "carolremove"
 
 
 def test_sender_remove_deletes_the_whole_note(booted_world):

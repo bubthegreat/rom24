@@ -210,7 +210,15 @@ def note_remove(ch, note, delete):
     stock forgets to save it (the name silently reappears after a reboot).
     """
     if not delete:
-        words = [w for w in note.to_list.split() if w.lower() != ch.name.lower()]
+        # Stock note.c 344-357 builds the new list from one_argument's
+        # words, which it lowercases (and a quoted group is one word),
+        # leaving out each word that is ch's name.
+        words = []
+        rest = note.to_list
+        while rest:
+            rest, word = game_utils.read_word(rest)
+            if word and word != ch.name.lower():
+                words.append(word)
         if ch.name.lower() != note.sender.lower() and words:
             note.to_list = " ".join(words)
             save_board(note.type)
