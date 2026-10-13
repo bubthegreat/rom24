@@ -125,6 +125,10 @@ def test_idle_runs_4000_passes_with_an_rngcheck_every_4(monkeypatch):
     assert loop == [("step", 3), ("rng",)] * 1000
     passes = sum(call[1] if call[0] == "step" else 1 for call in loop)
     assert passes == 4000
+    # The whole scenario, with no mob rooms to visit: the goto, the seed
+    # and the first rngcheck take a pass each, then the 4,000-pass loop.
+    # Nothing else runs (wave 4 parked minor 7: Recorder.passes is checked).
+    assert recorder.passes == 3 + 4000
 
 
 def test_idle_census_reseeds_per_area_and_visits_each_mob_room(monkeypatch):
