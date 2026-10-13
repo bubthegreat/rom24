@@ -6,10 +6,10 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4d7e1ac |
+| Port | git 3d1cb7f |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 2 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 2 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10, 12, 14 |
 | Steps | 121, 342 passes |
@@ -58,10 +58,10 @@
 | 38 | Harnessimp: score | 1 (prompt) / 1 (prompt) |  | same |
 | 39 | Harnessimp: who | 1 (prompt) / 1 (prompt) |  | same |
 | 40 | Harnessimp: mwhere | 1 (prompt) / 1 (prompt) |  | same |
-| 41 | Harnessimp: sockets | 1 (prompt) / 1 (prompt) |  | 1 hunk |
+| 41 | Harnessimp: sockets | 1 (prompt) / 1 (prompt) |  | 1 allowed |
 | 42 | Talker: who | 1 (prompt) / 1 (prompt) |  | same |
 | 43 | Lowgod: mwhere | 1 (prompt) / 1 (prompt) |  | same |
-| 44 | Lowgod: sockets | 1 (prompt) / 1 (prompt) |  | 1 hunk |
+| 44 | Lowgod: sockets | 1 (prompt) / 1 (prompt) |  | 1 allowed |
 | 45 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 332 / 332 | same |
 | 46 | Harnessimp: rngseed 1902 | 1 (prompt) / 1 (prompt) |  | same |
 | 47 | Harnessimp: say The monster speaks. | 1 (prompt) / 1 (prompt) |  | same |
@@ -1532,7 +1532,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 &lt;&lt;8&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 41.1 (changed) NOT ALLOWED @@
+@@ hunk 41.1 (changed) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. PORT-DESIGN. Hosts are IP addresses: "the port shows a connection's host as the client's IP address and does no reverse DNS lookup". @@
 -[ 10  0] Farer@localhost
 -[  9  0] Hearer@localhost
 -[  8  0] Talker@localhost
@@ -1615,7 +1615,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 &lt;&lt;8&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 44.1 (changed) NOT ALLOWED @@
+@@ hunk 44.1 (changed) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. PORT-DESIGN. Hosts are IP addresses: "the port shows a connection's host as the client's IP address and does no reverse DNS lookup". @@
 -[ 10  0] Farer@localhost
 -[  9  0] Hearer@localhost
 -[  8  0] Talker@localhost
@@ -4035,10 +4035,12 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 41.1 | Harnessimp: sockets | changed | [ 10  0] Farer@localhost / [  9  0] Hearer@localhost / [  8… | [ 12  0] Farer@127.0.0.1 / [ 11  0] Hearer@127.0.0.1 / [ 10… | NEEDS RULING (proposed PORT-DESIGN) | owner ruling | Two parts. The host (localhost against 127.0.0.1) is PORT-DESIGN under "Hosts are IP addresses". The number is each server's own OS socket number (stock act_wiz.c do_sockets 4064-4070 prints d->descriptor; the port prints d.fileno, the same thing). It depends on the other files each process has open, here 2 more in the Python port, so no code can make them equal. No ruling covers it yet; proposed ruling "Descriptor numbers" in the Task 16 report. Not allowed until the owner rules. Each name, its order, the connected state (0) and the count match; with the imp switched, sockets names the player (d->original), as stock does. |
-| 44.1 | Lowgod: sockets | changed | [ 10  0] Farer@localhost / [  9  0] Hearer@localhost / [  8… | [ 12  0] Farer@127.0.0.1 / [ 11  0] Hearer@127.0.0.1 / [ 10… | NEEDS RULING (proposed PORT-DESIGN) | owner ruling | The same as 41.1, as Lowgod (switched into the wimpy monster) sees it. |
+| - | - | - | - | - | none | | |
+
+### Allowed in this run
+
+- 41.1 and 44.1 (`sockets`, seen by the switched imp and by switched Lowgod): PORT-DESIGN under "Environment numbers" (ruled 2026-10-13 for Task 16) and "Hosts are IP addresses". The lines differ only in each server's own descriptor number and the host; the names (the switched imp is listed by its own name, d->original), the order, the state and the count match.
 
 ### Notes
 
-- No DIVERGENCE. Switch, return, the switched body's look, score, who, mwhere, channels (the listener test reads d->original's flags: act_comm.c do_gossip 365), yell, shout (waited out), immtalk, casts (magic.c do_cast 311: an NPC with a link casts, at get_skill's NPC value), tells to and from a linked NPC (do_tell 846-850: an NPC only in the same room), and the tell kept for the imp's linkless body all matched stock, with the RNG in step.
-- The two `sockets` hunks need an owner ruling, as in the imm_info report.
+- No DIVERGENCE. Switch, return, the switched body's look, score, who, mwhere, channels (the listener test reads d->original's flags: act_comm.c do_gossip 365), yell, shout (waited out), immtalk, casts (magic.c do_cast 311: an NPC with a link casts, at get_skill's NPC value), tells to and from a linked NPC (do_tell 846-850: an NPC only in the same room), and the tell kept for the imp's linkless body (853-861) all matched stock, with the RNG in step.

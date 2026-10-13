@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4d7e1ac |
+| Port | git 3d1cb7f |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 3 hunks not allowed (0 timing), 6 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 9 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10, 80 |
-| Steps | 189, 300 passes |
+| Steps | 191, 302 passes |
 
 ## Summary
 
@@ -79,9 +79,9 @@
 | 59 | Harnessimp: mwhere fido | 1 (prompt) / 1 (prompt) |  | same |
 | 60 | Harnessimp: owhere sword | 1 (prompt) / 1 (prompt) |  | same |
 | 61 | Harnessimp: owhere key | 1 (prompt) / 1 (prompt) |  | same |
-| 62 | Harnessimp: memory | 1 (prompt) / 1 (prompt) |  | 1 hunk, 1 allowed |
-| 63 | Harnessimp: sockets | 1 (prompt) / 1 (prompt) |  | 1 hunk |
-| 64 | Harnessimp: sockets viewer | 1 (prompt) / 1 (prompt) |  | 1 hunk |
+| 62 | Harnessimp: memory | 1 (prompt) / 1 (prompt) |  | 2 allowed |
+| 63 | Harnessimp: sockets | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 64 | Harnessimp: sockets viewer | 1 (prompt) / 1 (prompt) |  | 1 allowed |
 | 65 | Harnessimp: sockets nobody | 1 (prompt) / 1 (prompt) |  | same |
 | 66 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 121 / 121 | same |
 | 67 | Harnessimp: rngseed 1603 | 1 (prompt) / 1 (prompt) |  | same |
@@ -178,35 +178,37 @@
 | 158 | Harnessimp: at viewer say At the viewer. | 1 (prompt) / 1 (prompt) |  | same |
 | 159 | Harnessimp: at rabbit look | 1 (prompt) / 1 (prompt) |  | same |
 | 160 | Harnessimp: at mace look | 1 (prompt) / 1 (prompt) |  | same |
-| 161 | Harnessimp: at 3001 north | 1 (prompt) / 1 (prompt) |  | same |
-| 162 | Harnessimp: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 163 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 164 | Harnessimp: transfer viewer 3161 | 1 (prompt) / 1 (prompt) |  | same |
-| 165 | Harnessimp: transfer otherone 3161 | 1 (prompt) / 1 (prompt) |  | same |
-| 166 | Harnessimp: at 3161 look | 1 (prompt) / 1 (prompt) |  | same |
-| 167 | Harnessimp: transfer viewer | 1 (prompt) / 1 (prompt) |  | same |
-| 168 | Harnessimp: transfer otherone | 1 (prompt) / 1 (prompt) |  | same |
-| 169 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 170 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 584 / 584 | same |
-| 171 | Harnessimp: rngseed 1607 | 1 (prompt) / 1 (prompt) |  | same |
-| 172 | Harnessimp: return | 1 (prompt) / 1 (prompt) |  | same |
-| 173 | Harnessimp: prefi | 1 (prompt) / 1 (prompt) |  | same |
-| 174 | Harnessimp: prefix | 1 (prompt) / 1 (prompt) |  | same |
-| 175 | Harnessimp: prefix say | 2 / 2 |  | 1 allowed |
-| 176 | Harnessimp: Hello with a prefix. | 2 / 2 |  | same |
-| 177 | Harnessimp: prefix emote | 2 / 2 |  | 1 allowed |
-| 178 | Harnessimp: waves with a prefix. | 2 / 2 |  | same |
-| 179 | Harnessimp: prefix | 1 (prompt) / 1 (prompt) |  | same |
-| 180 | Harnessimp: prefix | 1 (prompt) / 1 (prompt) |  | same |
-| 181 | Harnessimp: smote | 1 (prompt) / 1 (prompt) |  | same |
-| 182 | Harnessimp: smote waves. | 1 (prompt) / 1 (prompt) |  | same |
-| 183 | Harnessimp: smote Harnessimp waves at Viewer. | 1 (prompt) / 1 (prompt) |  | same |
-| 184 | Harnessimp: smote Harnessimp takes Viewer's hat and Otherone's coat. | 1 (prompt) / 1 (prompt) |  | same |
-| 185 | Harnessimp: smote Harnessimp sees Viewer and Otherone near Oth | 1 (prompt) / 1 (prompt) |  | 1 allowed |
-| 186 | Harnessimp: smote Harnessimp sees Viewer and Otherone near Vie | 1 (prompt) / 1 (prompt) |  | same |
-| 187 | Viewer: smote Viewer cannot. | 1 (prompt) / 1 (prompt) |  | same |
-| 188 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 97 / 97 | same |
-| 189 | final drain | 60 / 60 |  | same |
+| 161 | Harnessimp: at pit look | 1 (prompt) / 1 (prompt) |  | same |
+| 162 | Harnessimp: at 3.pit look | 1 (prompt) / 1 (prompt) |  | same |
+| 163 | Harnessimp: at 3001 north | 1 (prompt) / 1 (prompt) |  | same |
+| 164 | Harnessimp: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 165 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 166 | Harnessimp: transfer viewer 3161 | 1 (prompt) / 1 (prompt) |  | same |
+| 167 | Harnessimp: transfer otherone 3161 | 1 (prompt) / 1 (prompt) |  | same |
+| 168 | Harnessimp: at 3161 look | 1 (prompt) / 1 (prompt) |  | same |
+| 169 | Harnessimp: transfer viewer | 1 (prompt) / 1 (prompt) |  | same |
+| 170 | Harnessimp: transfer otherone | 1 (prompt) / 1 (prompt) |  | same |
+| 171 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 172 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1102 / 1102 | same |
+| 173 | Harnessimp: rngseed 1607 | 1 (prompt) / 1 (prompt) |  | same |
+| 174 | Harnessimp: return | 1 (prompt) / 1 (prompt) |  | same |
+| 175 | Harnessimp: prefi | 1 (prompt) / 1 (prompt) |  | same |
+| 176 | Harnessimp: prefix | 1 (prompt) / 1 (prompt) |  | same |
+| 177 | Harnessimp: prefix say | 2 / 2 |  | 1 allowed |
+| 178 | Harnessimp: Hello with a prefix. | 2 / 2 |  | same |
+| 179 | Harnessimp: prefix emote | 2 / 2 |  | 1 allowed |
+| 180 | Harnessimp: waves with a prefix. | 2 / 2 |  | same |
+| 181 | Harnessimp: prefix | 1 (prompt) / 1 (prompt) |  | same |
+| 182 | Harnessimp: prefix | 1 (prompt) / 1 (prompt) |  | same |
+| 183 | Harnessimp: smote | 1 (prompt) / 1 (prompt) |  | same |
+| 184 | Harnessimp: smote waves. | 1 (prompt) / 1 (prompt) |  | same |
+| 185 | Harnessimp: smote Harnessimp waves at Viewer. | 1 (prompt) / 1 (prompt) |  | same |
+| 186 | Harnessimp: smote Harnessimp takes Viewer's hat and Otherone's coat. | 1 (prompt) / 1 (prompt) |  | same |
+| 187 | Harnessimp: smote Harnessimp sees Viewer and Otherone near Oth | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 188 | Harnessimp: smote Harnessimp sees Viewer and Otherone near Vie | 1 (prompt) / 1 (prompt) |  | same |
+| 189 | Viewer: smote Viewer cannot. | 1 (prompt) / 1 (prompt) |  | same |
+| 190 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 196 / 196 | same |
+| 191 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -2333,7 +2335,7 @@ Shops      62
 @@ hunk 62.1 (changed) allowed: PORT-DESIGN. The "Port-only helps" ruling: "help entries the port adds for its own or stock immortal commands (for example DEBUG, SSET, OWHERE) are kept as port design". Stock has no such help. @@
 -Helps     248
 +Helps     251
-@@ hunk 62.2 (stock only) NOT ALLOWED @@
+@@ hunk 62.2 (stock only) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. @@
 -Strings 17058 strings of 1382899 bytes (max 1413120).
 -Perms   28628 blocks  of 2981192 bytes.
 ```
@@ -2358,7 +2360,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 63.1 (changed) NOT ALLOWED @@
+@@ hunk 63.1 (changed) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. PORT-DESIGN. Hosts are IP addresses: "the port shows a connection's host as the client's IP address and does no reverse DNS lookup". @@
 -[  8  0] Otherone@localhost
 -[  7  0] Viewer@localhost
 -[  5  0] Harnessimp@localhost
@@ -2383,7 +2385,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 64.1 (changed) NOT ALLOWED @@
+@@ hunk 64.1 (changed) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. PORT-DESIGN. Hosts are IP addresses: "the port shows a connection's host as the client's IP address and does no reverse DNS lookup". @@
 -[  7  0] Viewer@localhost
 +[  9  0] Viewer@127.0.0.1
 ```
@@ -5194,7 +5196,25 @@ No such location.
 
 </details>
 
-### Step 161: `Harnessimp: at 3001 north`
+### Step 161: `Harnessimp: at pit look`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+No such location.
+
+<<20>>
+```
+
+</details>
+
+### Step 162: `Harnessimp: at 3.pit look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5219,7 +5239,32 @@ seen a rainbow.
 
 </details>
 
-### Step 162: `Harnessimp: wait_out`
+### Step 163: `Harnessimp: at 3001 north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (10 lines).
+
+<details><summary>output</summary>
+
+```text
+By the Temple Altar
+  You are by the temple altar in the northern end of the Temple of Mota.
+A huge altar made from white polished marble is standing in front of you and
+behind it is a ten foot tall sitting statue of Odin, the King of the Gods.
+The back of the altar opens into a a beautiful atrium, above which can be
+seen a rainbow.
+     A pit for sacrifices is in front of the altar.
+(White Aura) A healer is here, selling spells.
+
+<<20>>
+```
+
+</details>
+
+### Step 164: `Harnessimp: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -5236,7 +5281,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 163: `Harnessimp: look`
+### Step 165: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5262,7 +5307,7 @@ A rabbit is bouncing around here.
 
 </details>
 
-### Step 164: `Harnessimp: transfer viewer 3161`
+### Step 166: `Harnessimp: transfer viewer 3161`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5318,7 +5363,7 @@ Viewer disappears in a mushroom cloud.
 
 </details>
 
-### Step 165: `Harnessimp: transfer otherone 3161`
+### Step 167: `Harnessimp: transfer otherone 3161`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5375,7 +5420,7 @@ Viewer the Swordpupil is here.
 
 </details>
 
-### Step 166: `Harnessimp: at 3161 look`
+### Step 168: `Harnessimp: at 3161 look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5401,7 +5446,7 @@ Viewer the Swordpupil is here.
 
 </details>
 
-### Step 167: `Harnessimp: transfer viewer`
+### Step 169: `Harnessimp: transfer viewer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5458,7 +5503,7 @@ Viewer disappears in a mushroom cloud.
 
 </details>
 
-### Step 168: `Harnessimp: transfer otherone`
+### Step 170: `Harnessimp: transfer otherone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5516,7 +5561,7 @@ A rabbit is bouncing around here.
 
 </details>
 
-### Step 169: `Harnessimp: look`
+### Step 171: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5542,10 +5587,10 @@ A rabbit is bouncing around here.
 
 </details>
 
-### Step 170: `Harnessimp: rngstat`
+### Step 172: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 584, port 584.
+RNG calls stock 1102, port 1102.
 
 #### Harnessimp
 
@@ -5561,7 +5606,7 @@ RNG calls: N
 
 </details>
 
-### Step 171: `Harnessimp: rngseed 1607`
+### Step 173: `Harnessimp: rngseed 1607`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1607.
@@ -5579,7 +5624,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 172: `Harnessimp: return`
+### Step 174: `Harnessimp: return`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5597,7 +5642,7 @@ You aren't switched.
 
 </details>
 
-### Step 173: `Harnessimp: prefi`
+### Step 175: `Harnessimp: prefi`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5615,7 +5660,7 @@ You cannot abbreviate the prefix command.
 
 </details>
 
-### Step 174: `Harnessimp: prefix`
+### Step 176: `Harnessimp: prefix`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5633,7 +5678,7 @@ You have no prefix to clear.
 
 </details>
 
-### Step 175: `Harnessimp: prefix say`
+### Step 177: `Harnessimp: prefix say`
 
 Passes: stock 2, port 2 (ran 2).
 
@@ -5646,11 +5691,11 @@ Passes: stock 2, port 2 (ran 2).
 &lt;&lt;20&gt;&gt; say</pre></td></tr></table>
 
 ```diff
-@@ hunk 175.1 (port only) allowed: PORT-DESIGN. Stock bugs the port fixes: "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix 4367-4377 builds the 'Prefix set to' or 'Prefix changed to' line and never sends it. @@
+@@ hunk 177.1 (port only) allowed: PORT-DESIGN. Stock bugs the port fixes: "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix 4367-4377 builds the 'Prefix set to' or 'Prefix changed to' line and never sends it. @@
 +Prefix set to say.
 ```
 
-### Step 176: `Harnessimp: Hello with a prefix.`
+### Step 178: `Harnessimp: Hello with a prefix.`
 
 Passes: stock 2, port 2 (ran 2).
 
@@ -5698,7 +5743,7 @@ Harnessimp says 'Hello with a prefix.'
 
 </details>
 
-### Step 177: `Harnessimp: prefix emote`
+### Step 179: `Harnessimp: prefix emote`
 
 Passes: stock 2, port 2 (ran 2).
 
@@ -5711,11 +5756,11 @@ Passes: stock 2, port 2 (ran 2).
 &lt;&lt;20&gt;&gt; emote</pre></td></tr></table>
 
 ```diff
-@@ hunk 177.1 (port only) allowed: PORT-DESIGN. Stock bugs the port fixes: "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix 4367-4377 builds the 'Prefix set to' or 'Prefix changed to' line and never sends it. @@
+@@ hunk 179.1 (port only) allowed: PORT-DESIGN. Stock bugs the port fixes: "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix 4367-4377 builds the 'Prefix set to' or 'Prefix changed to' line and never sends it. @@
 +Prefix changed to emote.
 ```
 
-### Step 178: `Harnessimp: waves with a prefix.`
+### Step 180: `Harnessimp: waves with a prefix.`
 
 Passes: stock 2, port 2 (ran 2).
 
@@ -5763,7 +5808,7 @@ Harnessimp waves with a prefix.
 
 </details>
 
-### Step 179: `Harnessimp: prefix`
+### Step 181: `Harnessimp: prefix`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5781,7 +5826,7 @@ Prefix removed.
 
 </details>
 
-### Step 180: `Harnessimp: prefix`
+### Step 182: `Harnessimp: prefix`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5799,7 +5844,7 @@ You have no prefix to clear.
 
 </details>
 
-### Step 181: `Harnessimp: smote`
+### Step 183: `Harnessimp: smote`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5817,7 +5862,7 @@ Emote what?
 
 </details>
 
-### Step 182: `Harnessimp: smote waves.`
+### Step 184: `Harnessimp: smote waves.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5835,7 +5880,7 @@ You must include your name in an smote.
 
 </details>
 
-### Step 183: `Harnessimp: smote Harnessimp waves at Viewer.`
+### Step 185: `Harnessimp: smote Harnessimp waves at Viewer.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5883,7 +5928,7 @@ Harnessimp waves at Viewer.
 
 </details>
 
-### Step 184: `Harnessimp: smote Harnessimp takes Viewer's hat and Otherone's coat.`
+### Step 186: `Harnessimp: smote Harnessimp takes Viewer's hat and Otherone's coat.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5931,7 +5976,7 @@ Harnessimp takes Viewer's hat and your coat.
 
 </details>
 
-### Step 185: `Harnessimp: smote Harnessimp sees Viewer and Otherone near Oth`
+### Step 187: `Harnessimp: smote Harnessimp sees Viewer and Otherone near Oth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5961,7 +6006,7 @@ Harnessimp sees you and Otherone near Oth
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 185.1 (changed) allowed: PORT-DESIGN. Stock bugs the port fixes: "`smote` resets its match count for each listener". Stock act_wiz.c do_smote declares matches once (348), so a name cut short at the end of the text for one listener starts the next listener's match part way: Viewer became youwer. @@
+@@ hunk 187.1 (changed) allowed: PORT-DESIGN. Stock bugs the port fixes: "`smote` resets its match count for each listener". Stock act_wiz.c do_smote declares matches once (348), so a name cut short at the end of the text for one listener starts the next listener's match part way: Viewer became youwer. @@
 -Harnessimp sees youwer and Otherone near Oth
 +Harnessimp sees you and Otherone near Oth
 ```
@@ -5981,7 +6026,7 @@ Harnessimp sees Viewer and you near
 
 </details>
 
-### Step 186: `Harnessimp: smote Harnessimp sees Viewer and Otherone near Vie`
+### Step 188: `Harnessimp: smote Harnessimp sees Viewer and Otherone near Vie`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6029,7 +6074,7 @@ Harnessimp sees Viewer and you near Vie
 
 </details>
 
-### Step 187: `Viewer: smote Viewer cannot.`
+### Step 189: `Viewer: smote Viewer cannot.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6047,10 +6092,10 @@ Huh?
 
 </details>
 
-### Step 188: `Harnessimp: rngstat`
+### Step 190: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 97, port 97.
+RNG calls stock 196, port 196.
 
 #### Harnessimp
 
@@ -6066,7 +6111,7 @@ RNG calls: N
 
 </details>
 
-### Step 189: `final drain`
+### Step 191: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
@@ -6079,19 +6124,19 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 62.2 | Harnessimp: memory | stock only | Strings 17058 strings of 1382899 bytes (max 1413120). / Per… | (none) | NEEDS RULING (proposed PORT-DESIGN) | owner ruling | Stock db.c do_memory 2779-2785 prints its C string space (nAllocString, sAllocString, MAX_STRING) and its alloc_perm blocks. The port has no such allocators: commit 2d2ac2b (wave 3) left these two lines out on purpose. No ruling covers it yet; proposed ruling "Allocator counts" in the Task 16 report. Not allowed until the owner rules. |
-| 63.1 | Harnessimp: sockets | changed | [  8  0] Otherone@localhost / [  7  0] Viewer@localhost / [… | [ 10  0] Otherone@127.0.0.1 / [  9  0] Viewer@127.0.0.1 / [… | NEEDS RULING (proposed PORT-DESIGN) | owner ruling | Two parts. The host (localhost against 127.0.0.1) is PORT-DESIGN under "Hosts are IP addresses". The number is each server's own OS socket number (stock act_wiz.c do_sockets 4064-4070 prints d->descriptor; the port prints d.fileno, the same thing). It depends on the other files each process has open, here 2 more in the Python port, so no code can make them equal. No ruling covers it yet; proposed ruling "Descriptor numbers" in the Task 16 report. Not allowed until the owner rules. |
-| 64.1 | Harnessimp: sockets viewer | changed | [  7  0] Viewer@localhost | [  9  0] Viewer@127.0.0.1 | NEEDS RULING (proposed PORT-DESIGN) | owner ruling | The same as 63.1, for `sockets viewer`. |
+| - | - | - | - | - | none | | |
 
 ### Allowed in this run
 
-- 17.1 (`wizhelp`): PORT-DESIGN under the "Port extras kept" ruling for the port's immortal tools. Stock interp.c do_wizhelp 772-794 lists cmd_table in order, six to a line; every stock line matches, and the port's tools (apickle ... tableload) join the last line, where stock has only the harness commands rngseed and rngstat. The Allow names the step "Harnessimp: wizhelp".
-- 62.1 (`memory`, "Helps 251" against "Helps 248"): PORT-DESIGN under "Port-only helps". The three extra helps are DEBUG, OWHERE and SSET (Task 12). Step "Harnessimp: memory".
-- 80.1 (Otherone's second login, the wiznet sites line): PORT-DESIGN under "Hosts are IP addresses". Step "login Otherone".
-- 175.1 and 177.1 (`prefix say`, `prefix emote`): PORT-DESIGN under "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix 4367-4377 builds the line and never sends it. Steps "Harnessimp: prefix say" and "Harnessimp: prefix emote".
-- 185.1 (`smote ... near Oth`): PORT-DESIGN under "`smote` resets its match count for each listener". Stock do_smote declares `matches` once (348); Otherone hears the smote first, and its name cut short at the end ("Oth") leaves the count at 3, so Viewer's name matches after "Vie" and becomes "youwer". The port starts each listener at 0. Step "Harnessimp: smote Harnessimp sees Viewer and Otherone near Oth".
+- 17.1 (`wizhelp`): PORT-DESIGN under "Port extras kept" (the port's immortal tools). Stock interp.c do_wizhelp 772-794 lists cmd_table in order; every stock line matches, and the port's tools join the last line, where stock has only the harness commands rngseed and rngstat.
+- 62.1 (`memory`, "Helps 251" against "Helps 248"): PORT-DESIGN under "Port-only helps" (DEBUG, OWHERE and SSET).
+- 62.2 (`memory`, stock's "Strings" and "Perms" lines): PORT-DESIGN under "Environment numbers" (ruled 2026-10-13 for Task 16). Stock db.c do_memory 2779-2785 counts its C string space and alloc_perm blocks; the port has no such allocators. Every other memory count matches.
+- 63.1 and 64.1 (`sockets`, `sockets viewer`): PORT-DESIGN under "Environment numbers" (ruled 2026-10-13 for Task 16) and "Hosts are IP addresses". Each line differs only in the descriptor number (stock act_wiz.c do_sockets 4064-4070 prints d->descriptor; the port, d.fileno) and the host. The connected state, the names, their order and the count match; a SocketsAllow checks each of those.
+- 80.1 (Otherone's second login, the wiznet sites line): PORT-DESIGN under "Hosts are IP addresses".
+- 177.1 and 179.1 (`prefix say`, `prefix emote`): PORT-DESIGN under "`prefix` confirms the new prefix". Stock do_prefix 4367-4377 builds the line and never sends it.
+- 187.1 (`smote ... near Oth`): PORT-DESIGN under "`smote` resets its match count for each listener". Stock do_smote declares `matches` once (348); Otherone hears it first, and "Oth" at the end leaves the count at 3, so Viewer's name matches after "Vie" ("youwer").
 
 ### Notes
 
-- No DIVERGENCE. Every stock immortal command in this part matched stock on every argument form, with the RNG in step at each rngcheck and no lagged step.
-- The two `sockets` hunks and the `memory` allocator lines are the only hunks left. They need an owner ruling (see the Task 16 report); no port code can match them.
+- No DIVERGENCE. tests/tools/test_task16_reports.py checks that the claimed branches print their own text here.
+- Fix round 1 added `at pit look` and `at 3.pit look`. "pit" is a prefix of the carried pitchforks and a pitch black cloak (handler.c is_name), so the first finds a carried object ("No such location."); the third match is the donation pit in a room (3054).

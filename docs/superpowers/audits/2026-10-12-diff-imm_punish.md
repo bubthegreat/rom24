@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4d7e1ac |
+| Port | git 3d1cb7f |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
-| Telnet differs | 1, 4, 8, 10, 12, 14, 242 |
-| Steps | 246, 397 passes |
+| Telnet differs | 1, 4, 8, 10, 12, 14, 258 |
+| Steps | 262, 413 passes |
 
 ## Summary
 
@@ -54,216 +54,232 @@
 | 34 | Harnessimp: trust victim -1 | 1 (prompt) / 1 (prompt) |  | same |
 | 35 | Harnessimp: trust victim 61 | 1 (prompt) / 1 (prompt) |  | same |
 | 36 | Harnessimp: trust victim 10 | 1 (prompt) / 1 (prompt) |  | same |
-| 37 | Harnessimp: trust victim 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 38 | Lowgod: advance victim 10 | 1 (prompt) / 1 (prompt) |  | same |
-| 39 | Lowgod: advance victim 56 | 1 (prompt) / 1 (prompt) |  | same |
-| 40 | Lowgod: trust victim 56 | 1 (prompt) / 1 (prompt) |  | same |
-| 41 | Victim: score | 1 (prompt) / 1 (prompt) |  | same |
-| 42 | Lowgod: score | 1 (prompt) / 1 (prompt) |  | same |
-| 43 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 760 / 760 | same |
-| 44 | Harnessimp: rngseed 1702 | 1 (prompt) / 1 (prompt) |  | same |
-| 45 | Harnessimp: restore | 1 (prompt) / 1 (prompt) |  | same |
-| 46 | Harnessimp: restore room | 1 (prompt) / 1 (prompt) |  | same |
-| 47 | Harnessimp: restore all | 1 (prompt) / 1 (prompt) |  | same |
-| 48 | Harnessimp: restore victim | 1 (prompt) / 1 (prompt) |  | same |
-| 49 | Harnessimp: restore monster | 1 (prompt) / 1 (prompt) |  | same |
-| 50 | Harnessimp: restore nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 51 | Lowgod: restore all | 1 (prompt) / 1 (prompt) |  | same |
-| 52 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 260 / 260 | same |
-| 53 | Harnessimp: rngseed 1703 | 1 (prompt) / 1 (prompt) |  | same |
-| 54 | Harnessimp: freeze | 1 (prompt) / 1 (prompt) |  | same |
-| 55 | Harnessimp: freeze nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 56 | Harnessimp: freeze monster | 1 (prompt) / 1 (prompt) |  | same |
-| 57 | Harnessimp: freeze harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 58 | Harnessimp: freeze victim | 1 (prompt) / 1 (prompt) |  | same |
-| 59 | Victim: look | 1 (prompt) / 1 (prompt) |  | same |
-| 60 | Victim: say I am frozen. | 1 (prompt) / 1 (prompt) |  | same |
-| 61 | Harnessimp: freeze victim | 1 (prompt) / 1 (prompt) |  | same |
-| 62 | Victim: say I am thawed. | 1 (prompt) / 1 (prompt) |  | same |
-| 63 | Lowgod: freeze harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 64 | Harnessimp: log | 1 (prompt) / 1 (prompt) |  | same |
-| 65 | Harnessimp: log nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 66 | Harnessimp: log monster | 1 (prompt) / 1 (prompt) |  | same |
-| 67 | Harnessimp: log victim | 1 (prompt) / 1 (prompt) |  | same |
-| 68 | Harnessimp: log victim | 1 (prompt) / 1 (prompt) |  | same |
-| 69 | Harnessimp: log all | 1 (prompt) / 1 (prompt) |  | same |
-| 70 | Harnessimp: log all | 1 (prompt) / 1 (prompt) |  | same |
-| 71 | Harnessimp: noemote | 1 (prompt) / 1 (prompt) |  | same |
-| 72 | Harnessimp: noemote nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 73 | Harnessimp: noemote monster | 1 (prompt) / 1 (prompt) |  | same |
-| 74 | Harnessimp: noemote harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 75 | Lowgod: noemote harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 76 | Harnessimp: noemote victim | 1 (prompt) / 1 (prompt) |  | same |
-| 77 | Harnessimp: noshout | 1 (prompt) / 1 (prompt) |  | same |
-| 78 | Harnessimp: noshout nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 79 | Harnessimp: noshout monster | 1 (prompt) / 1 (prompt) |  | same |
-| 80 | Harnessimp: noshout harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 81 | Lowgod: noshout harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 82 | Harnessimp: noshout victim | 1 (prompt) / 1 (prompt) |  | same |
-| 83 | Harnessimp: notell | 1 (prompt) / 1 (prompt) |  | same |
-| 84 | Harnessimp: notell nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 85 | Harnessimp: notell monster | 1 (prompt) / 1 (prompt) |  | same |
-| 86 | Harnessimp: notell harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 87 | Lowgod: notell harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 88 | Harnessimp: notell victim | 1 (prompt) / 1 (prompt) |  | same |
-| 89 | Harnessimp: nochannels | 1 (prompt) / 1 (prompt) |  | same |
-| 90 | Harnessimp: nochannels nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 91 | Harnessimp: nochannels monster | 1 (prompt) / 1 (prompt) |  | same |
-| 92 | Harnessimp: nochannels harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 93 | Lowgod: nochannels harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 94 | Harnessimp: nochannels victim | 1 (prompt) / 1 (prompt) |  | same |
-| 95 | Victim: emote tries to emote. | 1 (prompt) / 1 (prompt) |  | same |
-| 96 | Victim: tell bystander Muted? | 1 (prompt) / 1 (prompt) |  | same |
-| 97 | Victim: gossip Muted? | 1 (prompt) / 1 (prompt) |  | same |
-| 98 | Victim: channels | 1 (prompt) / 1 (prompt) |  | same |
-| 99 | Harnessimp: noemote victim | 1 (prompt) / 1 (prompt) |  | same |
-| 100 | Harnessimp: noshout victim | 1 (prompt) / 1 (prompt) |  | same |
-| 101 | Harnessimp: notell victim | 1 (prompt) / 1 (prompt) |  | same |
+| 37 | Victim: score | 1 (prompt) / 1 (prompt) |  | same |
+| 38 | Harnessimp: trust victim 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 39 | Lowgod: advance victim 10 | 1 (prompt) / 1 (prompt) |  | same |
+| 40 | Lowgod: advance victim 56 | 1 (prompt) / 1 (prompt) |  | same |
+| 41 | Lowgod: trust victim 56 | 1 (prompt) / 1 (prompt) |  | same |
+| 42 | Victim: score | 1 (prompt) / 1 (prompt) |  | same |
+| 43 | Lowgod: score | 1 (prompt) / 1 (prompt) |  | same |
+| 44 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 760 / 760 | same |
+| 45 | Harnessimp: rngseed 1702 | 1 (prompt) / 1 (prompt) |  | same |
+| 46 | Harnessimp: restore | 1 (prompt) / 1 (prompt) |  | same |
+| 47 | Harnessimp: restore room | 1 (prompt) / 1 (prompt) |  | same |
+| 48 | Harnessimp: restore all | 1 (prompt) / 1 (prompt) |  | same |
+| 49 | Harnessimp: restore victim | 1 (prompt) / 1 (prompt) |  | same |
+| 50 | Harnessimp: restore monster | 1 (prompt) / 1 (prompt) |  | same |
+| 51 | Harnessimp: restore nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 52 | Lowgod: restore all | 1 (prompt) / 1 (prompt) |  | same |
+| 53 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 260 / 260 | same |
+| 54 | Harnessimp: rngseed 1703 | 1 (prompt) / 1 (prompt) |  | same |
+| 55 | Harnessimp: freeze | 1 (prompt) / 1 (prompt) |  | same |
+| 56 | Harnessimp: freeze nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 57 | Harnessimp: freeze monster | 1 (prompt) / 1 (prompt) |  | same |
+| 58 | Harnessimp: freeze harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 59 | Harnessimp: freeze victim | 1 (prompt) / 1 (prompt) |  | same |
+| 60 | Victim: look | 1 (prompt) / 1 (prompt) |  | same |
+| 61 | Victim: say I am frozen. | 1 (prompt) / 1 (prompt) |  | same |
+| 62 | Harnessimp: freeze victim | 1 (prompt) / 1 (prompt) |  | same |
+| 63 | Victim: say I am thawed. | 1 (prompt) / 1 (prompt) |  | same |
+| 64 | Lowgod: freeze harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 65 | Harnessimp: wiznet on | 1 (prompt) / 1 (prompt) |  | same |
+| 66 | Harnessimp: wiznet secure | 1 (prompt) / 1 (prompt) |  | same |
+| 67 | Harnessimp: log | 1 (prompt) / 1 (prompt) |  | same |
+| 68 | Harnessimp: log nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 69 | Harnessimp: log monster | 1 (prompt) / 1 (prompt) |  | same |
+| 70 | Harnessimp: log victim | 1 (prompt) / 1 (prompt) |  | same |
+| 71 | Victim: say A logged line. | 1 (prompt) / 1 (prompt) |  | same |
+| 72 | Harnessimp: log victim | 1 (prompt) / 1 (prompt) |  | same |
+| 73 | Victim: say An unlogged line. | 1 (prompt) / 1 (prompt) |  | same |
+| 74 | Harnessimp: log all | 1 (prompt) / 1 (prompt) |  | same |
+| 75 | Bystander: say Everyone is logged. | 1 (prompt) / 1 (prompt) |  | same |
+| 76 | Harnessimp: log all | 1 (prompt) / 1 (prompt) |  | same |
+| 77 | Bystander: say Nobody is logged. | 1 (prompt) / 1 (prompt) |  | same |
+| 78 | Harnessimp: wiznet off | 1 (prompt) / 1 (prompt) |  | same |
+| 79 | Harnessimp: noemote | 1 (prompt) / 1 (prompt) |  | same |
+| 80 | Harnessimp: noemote nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 81 | Harnessimp: noemote monster | 1 (prompt) / 1 (prompt) |  | same |
+| 82 | Harnessimp: noemote harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 83 | Lowgod: noemote harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 84 | Harnessimp: noemote victim | 1 (prompt) / 1 (prompt) |  | same |
+| 85 | Harnessimp: noshout | 1 (prompt) / 1 (prompt) |  | same |
+| 86 | Harnessimp: noshout nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 87 | Harnessimp: noshout monster | 1 (prompt) / 1 (prompt) |  | same |
+| 88 | Harnessimp: noshout harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 89 | Lowgod: noshout harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 90 | Harnessimp: noshout victim | 1 (prompt) / 1 (prompt) |  | same |
+| 91 | Harnessimp: notell | 1 (prompt) / 1 (prompt) |  | same |
+| 92 | Harnessimp: notell nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 93 | Harnessimp: notell monster | 1 (prompt) / 1 (prompt) |  | same |
+| 94 | Harnessimp: notell harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 95 | Lowgod: notell harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 96 | Harnessimp: notell victim | 1 (prompt) / 1 (prompt) |  | same |
+| 97 | Harnessimp: nochannels | 1 (prompt) / 1 (prompt) |  | same |
+| 98 | Harnessimp: nochannels nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 99 | Harnessimp: nochannels monster | 1 (prompt) / 1 (prompt) |  | same |
+| 100 | Harnessimp: nochannels harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 101 | Lowgod: nochannels harnessimp | 1 (prompt) / 1 (prompt) |  | same |
 | 102 | Harnessimp: nochannels victim | 1 (prompt) / 1 (prompt) |  | same |
-| 103 | Victim: emote emotes again. | 1 (prompt) / 1 (prompt) |  | same |
-| 104 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1572 / 1572 | same |
-| 105 | Harnessimp: rngseed 1704 | 1 (prompt) / 1 (prompt) |  | same |
-| 106 | Harnessimp: flag char victim plr killer thief | 1 (prompt) / 1 (prompt) |  | same |
-| 107 | Victim: who | 1 (prompt) / 1 (prompt) |  | same |
-| 108 | Harnessimp: pardon | 1 (prompt) / 1 (prompt) |  | same |
-| 109 | Harnessimp: pardon victim | 1 (prompt) / 1 (prompt) |  | same |
-| 110 | Harnessimp: pardon nosuchone killer | 1 (prompt) / 1 (prompt) |  | same |
-| 111 | Harnessimp: pardon monster killer | 1 (prompt) / 1 (prompt) |  | same |
-| 112 | Harnessimp: pardon victim bogus | 1 (prompt) / 1 (prompt) |  | same |
-| 113 | Harnessimp: pardon victim killer | 1 (prompt) / 1 (prompt) |  | same |
-| 114 | Harnessimp: pardon victim killer | 1 (prompt) / 1 (prompt) |  | same |
-| 115 | Harnessimp: pardon victim thief | 1 (prompt) / 1 (prompt) |  | same |
-| 116 | Harnessimp: pardon victim thief | 1 (prompt) / 1 (prompt) |  | same |
-| 117 | Victim: who | 1 (prompt) / 1 (prompt) |  | same |
-| 118 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 282 / 282 | same |
-| 119 | Harnessimp: rngseed 1705 | 1 (prompt) / 1 (prompt) |  | same |
-| 120 | Harnessimp: snoop | 1 (prompt) / 1 (prompt) |  | same |
-| 121 | Harnessimp: snoop nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 122 | Harnessimp: snoop monster | 1 (prompt) / 1 (prompt) |  | same |
-| 123 | Harnessimp: snoop harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 124 | Harnessimp: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
-| 125 | Victim: look | 1 (prompt) / 1 (prompt) |  | same |
-| 126 | Victim: say I am being watched. | 1 (prompt) / 1 (prompt) |  | same |
-| 127 | Bystander: say Hello, Victim. | 1 (prompt) / 1 (prompt) |  | same |
-| 128 | Lowgod: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
-| 129 | Lowgod: snoop harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 130 | Lowgod: snoop bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 131 | Bystander: say Watched too. | 1 (prompt) / 1 (prompt) |  | same |
-| 132 | Harnessimp: snoop lowgod | 1 (prompt) / 1 (prompt) |  | same |
-| 133 | Lowgod: snoop lowgod | 1 (prompt) / 1 (prompt) |  | same |
-| 134 | Harnessimp: snoop harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 135 | Victim: say Nobody watches now. | 1 (prompt) / 1 (prompt) |  | same |
-| 136 | Harnessimp: protect | 1 (prompt) / 1 (prompt) |  | same |
-| 137 | Harnessimp: protect nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 138 | Harnessimp: protect victim | 1 (prompt) / 1 (prompt) |  | same |
-| 139 | Harnessimp: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
-| 140 | Harnessimp: protect victim | 1 (prompt) / 1 (prompt) |  | same |
-| 141 | Harnessimp: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
+| 103 | Victim: emote tries to emote. | 1 (prompt) / 1 (prompt) |  | same |
+| 104 | Victim: tell bystander Muted? | 1 (prompt) / 1 (prompt) |  | same |
+| 105 | Victim: gossip Muted? | 1 (prompt) / 1 (prompt) |  | same |
+| 106 | Victim: channels | 1 (prompt) / 1 (prompt) |  | same |
+| 107 | Harnessimp: noemote victim | 1 (prompt) / 1 (prompt) |  | same |
+| 108 | Harnessimp: noshout victim | 1 (prompt) / 1 (prompt) |  | same |
+| 109 | Harnessimp: notell victim | 1 (prompt) / 1 (prompt) |  | same |
+| 110 | Harnessimp: nochannels victim | 1 (prompt) / 1 (prompt) |  | same |
+| 111 | Victim: emote emotes again. | 1 (prompt) / 1 (prompt) |  | same |
+| 112 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1572 / 1572 | same |
+| 113 | Harnessimp: rngseed 1704 | 1 (prompt) / 1 (prompt) |  | same |
+| 114 | Harnessimp: flag char victim plr killer thief | 1 (prompt) / 1 (prompt) |  | same |
+| 115 | Victim: who | 1 (prompt) / 1 (prompt) |  | same |
+| 116 | Harnessimp: pardon | 1 (prompt) / 1 (prompt) |  | same |
+| 117 | Harnessimp: pardon victim | 1 (prompt) / 1 (prompt) |  | same |
+| 118 | Harnessimp: pardon nosuchone killer | 1 (prompt) / 1 (prompt) |  | same |
+| 119 | Harnessimp: pardon monster killer | 1 (prompt) / 1 (prompt) |  | same |
+| 120 | Harnessimp: pardon victim bogus | 1 (prompt) / 1 (prompt) |  | same |
+| 121 | Harnessimp: pardon victim killer | 1 (prompt) / 1 (prompt) |  | same |
+| 122 | Harnessimp: pardon victim killer | 1 (prompt) / 1 (prompt) |  | same |
+| 123 | Harnessimp: pardon victim thief | 1 (prompt) / 1 (prompt) |  | same |
+| 124 | Harnessimp: pardon victim thief | 1 (prompt) / 1 (prompt) |  | same |
+| 125 | Victim: who | 1 (prompt) / 1 (prompt) |  | same |
+| 126 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 266 / 266 | same |
+| 127 | Harnessimp: rngseed 1705 | 1 (prompt) / 1 (prompt) |  | same |
+| 128 | Harnessimp: snoop | 1 (prompt) / 1 (prompt) |  | same |
+| 129 | Harnessimp: snoop nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 130 | Harnessimp: snoop monster | 1 (prompt) / 1 (prompt) |  | same |
+| 131 | Harnessimp: snoop harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 132 | Harnessimp: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
+| 133 | Victim: look | 1 (prompt) / 1 (prompt) |  | same |
+| 134 | Victim: say I am being watched. | 1 (prompt) / 1 (prompt) |  | same |
+| 135 | Bystander: say Hello, Victim. | 1 (prompt) / 1 (prompt) |  | same |
+| 136 | Lowgod: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
+| 137 | Lowgod: snoop harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 138 | Lowgod: snoop bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 139 | Bystander: say Watched too. | 1 (prompt) / 1 (prompt) |  | same |
+| 140 | Harnessimp: snoop lowgod | 1 (prompt) / 1 (prompt) |  | same |
+| 141 | Lowgod: snoop lowgod | 1 (prompt) / 1 (prompt) |  | same |
 | 142 | Harnessimp: snoop harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 143 | Harnessimp: advance bystander 55 | 1 (prompt) / 1 (prompt) |  | same |
-| 144 | Harnessimp: trust lowgod 57 | 1 (prompt) / 1 (prompt) |  | same |
-| 145 | Lowgod: snoop bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 146 | Harnessimp: trust lowgod 50 | 1 (prompt) / 1 (prompt) |  | same |
-| 147 | Bystander: snoop lowgod | 1 (prompt) / 1 (prompt) |  | same |
-| 148 | Harnessimp: trust lowgod 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 149 | Lowgod: snoop lowgod | 1 (prompt) / 1 (prompt) |  | same |
-| 150 | Harnessimp: advance bystander 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 151 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 780 / 780 | same |
-| 152 | Harnessimp: rngseed 1706 | 1 (prompt) / 1 (prompt) |  | same |
-| 153 | Harnessimp: force | 1 (prompt) / 1 (prompt) |  | same |
-| 154 | Harnessimp: force victim | 1 (prompt) / 1 (prompt) |  | same |
-| 155 | Harnessimp: force victim delete | 1 (prompt) / 1 (prompt) |  | same |
-| 156 | Harnessimp: force nosuchone look | 1 (prompt) / 1 (prompt) |  | same |
-| 157 | Harnessimp: force harnessimp look | 1 (prompt) / 1 (prompt) |  | same |
-| 158 | Harnessimp: force victim say Forced to say this. | 1 (prompt) / 1 (prompt) |  | same |
-| 159 | Harnessimp: force monster say A forced monster. | 1 (prompt) / 1 (prompt) |  | same |
-| 160 | Harnessimp: force all say Everyone says this. | 1 (prompt) / 1 (prompt) |  | same |
-| 161 | Harnessimp: force players say Players say this. | 1 (prompt) / 1 (prompt) |  | same |
-| 162 | Harnessimp: force gods say Gods say this. | 1 (prompt) / 1 (prompt) |  | same |
-| 163 | Harnessimp: force lowgod say A forced god. | 1 (prompt) / 1 (prompt) |  | same |
-| 164 | Lowgod: force harnessimp look | 1 (prompt) / 1 (prompt) |  | same |
-| 165 | Lowgod: force victim look | 1 (prompt) / 1 (prompt) |  | same |
-| 166 | Lowgod: force monster say Forced by a lower god. | 1 (prompt) / 1 (prompt) |  | same |
-| 167 | Lowgod: force all look | 1 (prompt) / 1 (prompt) |  | same |
-| 168 | Lowgod: force players look | 1 (prompt) / 1 (prompt) |  | same |
-| 169 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 279 / 279 | same |
-| 170 | Harnessimp: rngseed 1707 | 1 (prompt) / 1 (prompt) |  | same |
-| 171 | Harnessimp: transfer | 1 (prompt) / 1 (prompt) |  | same |
-| 172 | Harnessimp: transfer nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 173 | Harnessimp: transfer victim 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 174 | Harnessimp: transfer victim | 1 (prompt) / 1 (prompt) |  | same |
-| 175 | Harnessimp: transfer victim 99999 | 1 (prompt) / 1 (prompt) |  | same |
-| 176 | Harnessimp: transfer victim nosuchplace | 1 (prompt) / 1 (prompt) |  | same |
-| 177 | Harnessimp: transfer monster 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 178 | Harnessimp: at 3001 transfer monster | 1 (prompt) / 1 (prompt) |  | same |
-| 179 | Harnessimp: transfer monster | 1 (prompt) / 1 (prompt) |  | same |
-| 180 | Harnessimp: teleport bystander 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 181 | Harnessimp: transfer all 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 182 | Harnessimp: transfer all | 1 (prompt) / 1 (prompt) |  | same |
-| 183 | Harnessimp: transfer harnessimp 3700 | 1 (prompt) / 1 (prompt) |  | same |
-| 184 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 601 / 601 | same |
-| 185 | Harnessimp: rngseed 1708 | 1 (prompt) / 1 (prompt) |  | same |
-| 186 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 187 | Victim: kill monster | 1 (prompt) / 1 (prompt) |  | same |
-| 188 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 189 | Victim: wait_out | 12 (prompt) / 12 (prompt) |  | same |
-| 190 | Victim: look | 1 (prompt) / 1 (prompt) |  | same |
-| 191 | Harnessimp: restore room | 1 (prompt) / 1 (prompt) |  | same |
-| 192 | Harnessimp: load mob 3704 | 1 (prompt) / 1 (prompt) |  | same |
-| 193 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 194 | Harnessimp: stat mob aggressive | 1 (prompt) / 1 (prompt) |  | same |
-| 195 | Victim: kill monster | 1 (prompt) / 1 (prompt) |  | same |
-| 196 | Harnessimp: transfer victim 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 197 | Victim: wait_out | 12 (prompt) / 12 (prompt) |  | same |
-| 198 | Victim: look | 1 (prompt) / 1 (prompt) |  | same |
-| 199 | Harnessimp: transfer victim | 1 (prompt) / 1 (prompt) |  | same |
-| 200 | Harnessimp: purge aggressive | 1 (prompt) / 1 (prompt) |  | same |
-| 201 | Harnessimp: restore room | 1 (prompt) / 1 (prompt) |  | same |
-| 202 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 203 / 203 | same |
-| 203 | Harnessimp: rngseed 1709 | 1 (prompt) / 1 (prompt) |  | same |
-| 204 | Harnessimp: sla monster | 1 (prompt) / 1 (prompt) |  | same |
-| 205 | Harnessimp: slay | 1 (prompt) / 1 (prompt) |  | same |
-| 206 | Harnessimp: slay nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 207 | Harnessimp: slay harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 208 | Harnessimp: slay monster | 1 (prompt) / 1 (prompt) |  | same |
-| 209 | Harnessimp: load mob 3702 | 1 (prompt) / 1 (prompt) |  | same |
-| 210 | Lowgod: slay harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 211 | Harnessimp: slay bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 212 | Bystander: look | 1 (prompt) / 1 (prompt) |  | same |
-| 213 | Harnessimp: slay lowgod | 1 (prompt) / 1 (prompt) |  | same |
-| 214 | Lowgod: look | 1 (prompt) / 1 (prompt) |  | same |
-| 215 | Harnessimp: restore all | 1 (prompt) / 1 (prompt) |  | same |
-| 216 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 9 / 9 | same |
-| 217 | Harnessimp: rngseed 1710 | 1 (prompt) / 1 (prompt) |  | same |
-| 218 | Harnessimp: deny | 1 (prompt) / 1 (prompt) |  | same |
-| 219 | Harnessimp: deny nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 220 | Harnessimp: deny monster | 1 (prompt) / 1 (prompt) |  | same |
-| 221 | Harnessimp: deny harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 222 | Harnessimp: deny denied | 1 (prompt) / 1 (prompt) |  | same |
-| 223 | step 2 | 2 / 2 |  | same |
-| 224 | Lowgod: deny harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 225 | Harnessimp: disconnect | 1 (prompt) / 1 (prompt) |  | same |
-| 226 | Harnessimp: disconnect nosuchone | 1 (prompt) / 1 (prompt) |  | same |
-| 227 | Harnessimp: disconnect 9999 | 1 (prompt) / 1 (prompt) |  | same |
-| 228 | Harnessimp: disconnect monster | 1 (prompt) / 1 (prompt) |  | same |
-| 229 | Harnessimp: disconnect bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 230 | step 2 | 2 / 2 |  | same |
-| 231 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 232 | Harnessimp: snoop bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 233 | Harnessimp: disconnect bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 234 | Harnessimp: sockets bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 235 | Harnessimp: force bystander say Said with no link. | 1 (prompt) / 1 (prompt) |  | same |
-| 236 | Harnessimp: pecho bystander Anyone there? | 1 (prompt) / 1 (prompt) |  | same |
-| 237 | Harnessimp: transfer bystander 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 238 | Harnessimp: transfer bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 239 | Harnessimp: freeze bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 240 | Harnessimp: freeze bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 241 | Harnessimp: restore bystander | 1 (prompt) / 1 (prompt) |  | same |
-| 242 | login Bystander | 4 / 4 |  | telnet |
-| 243 | Bystander: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 244 | Bystander: look | 1 (prompt) / 1 (prompt) |  | same |
-| 245 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 946 / 946 | same |
-| 246 | final drain | 60 / 60 |  | same |
+| 143 | Victim: say Nobody watches now. | 1 (prompt) / 1 (prompt) |  | same |
+| 144 | Harnessimp: protect | 1 (prompt) / 1 (prompt) |  | same |
+| 145 | Harnessimp: protect nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 146 | Harnessimp: protect victim | 1 (prompt) / 1 (prompt) |  | same |
+| 147 | Harnessimp: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
+| 148 | Harnessimp: protect victim | 1 (prompt) / 1 (prompt) |  | same |
+| 149 | Harnessimp: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
+| 150 | Harnessimp: snoop harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 151 | Harnessimp: advance bystander 55 | 1 (prompt) / 1 (prompt) |  | same |
+| 152 | Harnessimp: trust lowgod 57 | 1 (prompt) / 1 (prompt) |  | same |
+| 153 | Lowgod: snoop bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 154 | Harnessimp: trust lowgod 50 | 1 (prompt) / 1 (prompt) |  | same |
+| 155 | Bystander: snoop lowgod | 1 (prompt) / 1 (prompt) |  | same |
+| 156 | Harnessimp: trust lowgod 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 157 | Lowgod: snoop lowgod | 1 (prompt) / 1 (prompt) |  | same |
+| 158 | Harnessimp: advance bystander 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 159 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 768 / 768 | same |
+| 160 | Harnessimp: rngseed 1706 | 1 (prompt) / 1 (prompt) |  | same |
+| 161 | Harnessimp: force | 1 (prompt) / 1 (prompt) |  | same |
+| 162 | Harnessimp: force victim | 1 (prompt) / 1 (prompt) |  | same |
+| 163 | Harnessimp: force victim delete | 1 (prompt) / 1 (prompt) |  | same |
+| 164 | Harnessimp: force nosuchone look | 1 (prompt) / 1 (prompt) |  | same |
+| 165 | Harnessimp: force harnessimp look | 1 (prompt) / 1 (prompt) |  | same |
+| 166 | Harnessimp: force victim say Forced to say this. | 1 (prompt) / 1 (prompt) |  | same |
+| 167 | Harnessimp: force monster say A forced monster. | 1 (prompt) / 1 (prompt) |  | same |
+| 168 | Harnessimp: force all say Everyone says this. | 1 (prompt) / 1 (prompt) |  | same |
+| 169 | Harnessimp: force players say Players say this. | 1 (prompt) / 1 (prompt) |  | same |
+| 170 | Harnessimp: force gods say Gods say this. | 1 (prompt) / 1 (prompt) |  | same |
+| 171 | Harnessimp: force lowgod say A forced god. | 1 (prompt) / 1 (prompt) |  | same |
+| 172 | Lowgod: force harnessimp look | 1 (prompt) / 1 (prompt) |  | same |
+| 173 | Lowgod: force victim look | 1 (prompt) / 1 (prompt) |  | same |
+| 174 | Lowgod: force monster say Forced by a lower god. | 1 (prompt) / 1 (prompt) |  | same |
+| 175 | Lowgod: force all look | 1 (prompt) / 1 (prompt) |  | same |
+| 176 | Lowgod: force players look | 1 (prompt) / 1 (prompt) |  | same |
+| 177 | Harnessimp: transfer victim 3161 | 1 (prompt) / 1 (prompt) |  | same |
+| 178 | Harnessimp: transfer bystander 3161 | 1 (prompt) / 1 (prompt) |  | same |
+| 179 | Lowgod: snoop victim | 1 (prompt) / 1 (prompt) |  | same |
+| 180 | Lowgod: force victim look | 1 (prompt) / 1 (prompt) |  | same |
+| 181 | Lowgod: force monster look | 1 (prompt) / 1 (prompt) |  | same |
+| 182 | Harnessimp: force victim say The imp reaches in. | 1 (prompt) / 1 (prompt) |  | same |
+| 183 | Harnessimp: transfer victim | 1 (prompt) / 1 (prompt) |  | same |
+| 184 | Harnessimp: transfer bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 185 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 308 / 308 | same |
+| 186 | Harnessimp: rngseed 1707 | 1 (prompt) / 1 (prompt) |  | same |
+| 187 | Harnessimp: transfer | 1 (prompt) / 1 (prompt) |  | same |
+| 188 | Harnessimp: transfer nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 189 | Harnessimp: transfer victim 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 190 | Harnessimp: transfer victim | 1 (prompt) / 1 (prompt) |  | same |
+| 191 | Harnessimp: transfer victim 99999 | 1 (prompt) / 1 (prompt) |  | same |
+| 192 | Harnessimp: transfer victim nosuchplace | 1 (prompt) / 1 (prompt) |  | same |
+| 193 | Harnessimp: transfer monster 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 194 | Harnessimp: at 3001 transfer monster | 1 (prompt) / 1 (prompt) |  | same |
+| 195 | Harnessimp: transfer monster | 1 (prompt) / 1 (prompt) |  | same |
+| 196 | Harnessimp: teleport bystander 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 197 | Harnessimp: transfer all 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 198 | Harnessimp: transfer all | 1 (prompt) / 1 (prompt) |  | same |
+| 199 | Harnessimp: transfer harnessimp 3700 | 1 (prompt) / 1 (prompt) |  | same |
+| 200 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 592 / 592 | same |
+| 201 | Harnessimp: rngseed 1708 | 1 (prompt) / 1 (prompt) |  | same |
+| 202 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 203 | Victim: kill monster | 1 (prompt) / 1 (prompt) |  | same |
+| 204 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 205 | Victim: wait_out | 12 (prompt) / 12 (prompt) |  | same |
+| 206 | Victim: look | 1 (prompt) / 1 (prompt) |  | same |
+| 207 | Harnessimp: restore room | 1 (prompt) / 1 (prompt) |  | same |
+| 208 | Harnessimp: load mob 3704 | 1 (prompt) / 1 (prompt) |  | same |
+| 209 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 210 | Harnessimp: stat mob aggressive | 1 (prompt) / 1 (prompt) |  | same |
+| 211 | Victim: kill monster | 1 (prompt) / 1 (prompt) |  | same |
+| 212 | Harnessimp: transfer victim 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 213 | Victim: wait_out | 12 (prompt) / 12 (prompt) |  | same |
+| 214 | Victim: look | 1 (prompt) / 1 (prompt) |  | same |
+| 215 | Harnessimp: transfer victim | 1 (prompt) / 1 (prompt) |  | same |
+| 216 | Harnessimp: purge aggressive | 1 (prompt) / 1 (prompt) |  | same |
+| 217 | Harnessimp: restore room | 1 (prompt) / 1 (prompt) |  | same |
+| 218 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 203 / 203 | same |
+| 219 | Harnessimp: rngseed 1709 | 1 (prompt) / 1 (prompt) |  | same |
+| 220 | Harnessimp: sla monster | 1 (prompt) / 1 (prompt) |  | same |
+| 221 | Harnessimp: slay | 1 (prompt) / 1 (prompt) |  | same |
+| 222 | Harnessimp: slay nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 223 | Harnessimp: slay harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 224 | Harnessimp: slay monster | 1 (prompt) / 1 (prompt) |  | same |
+| 225 | Harnessimp: load mob 3702 | 1 (prompt) / 1 (prompt) |  | same |
+| 226 | Lowgod: slay harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 227 | Harnessimp: slay bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 228 | Bystander: look | 1 (prompt) / 1 (prompt) |  | same |
+| 229 | Harnessimp: slay lowgod | 1 (prompt) / 1 (prompt) |  | same |
+| 230 | Lowgod: look | 1 (prompt) / 1 (prompt) |  | same |
+| 231 | Harnessimp: restore all | 1 (prompt) / 1 (prompt) |  | same |
+| 232 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 9 / 9 | same |
+| 233 | Harnessimp: rngseed 1710 | 1 (prompt) / 1 (prompt) |  | same |
+| 234 | Harnessimp: deny | 1 (prompt) / 1 (prompt) |  | same |
+| 235 | Harnessimp: deny nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 236 | Harnessimp: deny monster | 1 (prompt) / 1 (prompt) |  | same |
+| 237 | Harnessimp: deny harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 238 | Harnessimp: deny denied | 1 (prompt) / 1 (prompt) |  | same |
+| 239 | step 2 | 2 / 2 |  | same |
+| 240 | Lowgod: deny harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 241 | Harnessimp: disconnect | 1 (prompt) / 1 (prompt) |  | same |
+| 242 | Harnessimp: disconnect nosuchone | 1 (prompt) / 1 (prompt) |  | same |
+| 243 | Harnessimp: disconnect 9999 | 1 (prompt) / 1 (prompt) |  | same |
+| 244 | Harnessimp: disconnect monster | 1 (prompt) / 1 (prompt) |  | same |
+| 245 | Harnessimp: disconnect bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 246 | step 2 | 2 / 2 |  | same |
+| 247 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 248 | Harnessimp: snoop bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 249 | Harnessimp: disconnect bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 250 | Harnessimp: sockets bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 251 | Harnessimp: force bystander say Said with no link. | 1 (prompt) / 1 (prompt) |  | same |
+| 252 | Harnessimp: pecho bystander Anyone there? | 1 (prompt) / 1 (prompt) |  | same |
+| 253 | Harnessimp: transfer bystander 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 254 | Harnessimp: transfer bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 255 | Harnessimp: freeze bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 256 | Harnessimp: freeze bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 257 | Harnessimp: restore bystander | 1 (prompt) / 1 (prompt) |  | same |
+| 258 | login Bystander | 4 / 4 |  | telnet |
+| 259 | Bystander: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 260 | Bystander: look | 1 (prompt) / 1 (prompt) |  | same |
+| 261 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 946 / 946 | same |
+| 262 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -1445,7 +1461,40 @@ Same on both (2 lines).
 
 </details>
 
-### Step 37: `Harnessimp: trust victim 0`
+### Step 37: `Victim: score`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Victim
+
+Same on both (18 lines).
+
+<details><summary>output</summary>
+
+```text
+You are Victim the Sentry, level 3, 17 years old (0 hours).
+You are trusted at level 10.
+Race: human  Sex: male  Class: warrior
+You have 10/38 hit, 100/106 mana, 100/118 movement.
+You have 13 practices and 13 training sessions.
+You are carrying 5/48 items with weight 14/172 pounds.
+Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
+You have scored 3000 exp, and have 0 gold and 0 silver coins.
+You need 1000 exp to level.
+Wimpy set to 0 hit points.
+You are standing.
+You are defenseless against piercing.
+You are defenseless against bashing.
+You are defenseless against slashing.
+You are defenseless against magic.
+You are neutral.
+
+<<10>>
+```
+
+</details>
+
+### Step 38: `Harnessimp: trust victim 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1462,7 +1511,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 38: `Lowgod: advance victim 10`
+### Step 39: `Lowgod: advance victim 10`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1480,7 +1529,7 @@ Huh?
 
 </details>
 
-### Step 39: `Lowgod: advance victim 56`
+### Step 40: `Lowgod: advance victim 56`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1498,7 +1547,7 @@ Huh?
 
 </details>
 
-### Step 40: `Lowgod: trust victim 56`
+### Step 41: `Lowgod: trust victim 56`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1516,7 +1565,7 @@ Huh?
 
 </details>
 
-### Step 41: `Victim: score`
+### Step 42: `Victim: score`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1548,7 +1597,7 @@ You are neutral.
 
 </details>
 
-### Step 42: `Lowgod: score`
+### Step 43: `Lowgod: score`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1582,7 +1631,7 @@ Alignment: 0.  You are neutral.
 
 </details>
 
-### Step 43: `Harnessimp: rngstat`
+### Step 44: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 760, port 760.
@@ -1601,7 +1650,7 @@ RNG calls: N
 
 </details>
 
-### Step 44: `Harnessimp: rngseed 1702`
+### Step 45: `Harnessimp: rngseed 1702`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1702.
@@ -1619,7 +1668,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 45: `Harnessimp: restore`
+### Step 46: `Harnessimp: restore`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1697,7 +1746,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 46: `Harnessimp: restore room`
+### Step 47: `Harnessimp: restore room`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1775,7 +1824,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 47: `Harnessimp: restore all`
+### Step 48: `Harnessimp: restore all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1853,7 +1902,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 48: `Harnessimp: restore victim`
+### Step 49: `Harnessimp: restore victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1886,7 +1935,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 49: `Harnessimp: restore monster`
+### Step 50: `Harnessimp: restore monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1904,7 +1953,7 @@ Ok.
 
 </details>
 
-### Step 50: `Harnessimp: restore nosuchone`
+### Step 51: `Harnessimp: restore nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1922,7 +1971,7 @@ They aren't here.
 
 </details>
 
-### Step 51: `Lowgod: restore all`
+### Step 52: `Lowgod: restore all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1940,7 +1989,7 @@ Huh?
 
 </details>
 
-### Step 52: `Harnessimp: rngstat`
+### Step 53: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 260, port 260.
@@ -1959,7 +2008,7 @@ RNG calls: N
 
 </details>
 
-### Step 53: `Harnessimp: rngseed 1703`
+### Step 54: `Harnessimp: rngseed 1703`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1703.
@@ -1977,7 +2026,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 54: `Harnessimp: freeze`
+### Step 55: `Harnessimp: freeze`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1995,7 +2044,7 @@ Freeze whom?
 
 </details>
 
-### Step 55: `Harnessimp: freeze nosuchone`
+### Step 56: `Harnessimp: freeze nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2013,7 +2062,7 @@ They aren't here.
 
 </details>
 
-### Step 56: `Harnessimp: freeze monster`
+### Step 57: `Harnessimp: freeze monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2031,7 +2080,7 @@ Not on NPC's.
 
 </details>
 
-### Step 57: `Harnessimp: freeze harnessimp`
+### Step 58: `Harnessimp: freeze harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2049,7 +2098,7 @@ You failed.
 
 </details>
 
-### Step 58: `Harnessimp: freeze victim`
+### Step 59: `Harnessimp: freeze victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2082,7 +2131,7 @@ You can't do ANYthing!
 
 </details>
 
-### Step 59: `Victim: look`
+### Step 60: `Victim: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2100,7 +2149,7 @@ You're totally frozen!
 
 </details>
 
-### Step 60: `Victim: say I am frozen.`
+### Step 61: `Victim: say I am frozen.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2118,7 +2167,7 @@ You're totally frozen!
 
 </details>
 
-### Step 61: `Harnessimp: freeze victim`
+### Step 62: `Harnessimp: freeze victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2151,7 +2200,7 @@ You can play again.
 
 </details>
 
-### Step 62: `Victim: say I am thawed.`
+### Step 63: `Victim: say I am thawed.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2228,7 +2277,7 @@ Victim says 'I am thawed.'
 
 </details>
 
-### Step 63: `Lowgod: freeze harnessimp`
+### Step 64: `Lowgod: freeze harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2246,7 +2295,43 @@ Huh?
 
 </details>
 
-### Step 64: `Harnessimp: log`
+### Step 65: `Harnessimp: wiznet on`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Welcome to Wiznet!
+
+<<20>>
+```
+
+</details>
+
+### Step 66: `Harnessimp: wiznet secure`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You will now see secure on wiznet.
+
+<<20>>
+```
+
+</details>
+
+### Step 67: `Harnessimp: log`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2264,7 +2349,7 @@ Log whom?
 
 </details>
 
-### Step 65: `Harnessimp: log nosuchone`
+### Step 68: `Harnessimp: log nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2282,7 +2367,7 @@ They aren't here.
 
 </details>
 
-### Step 66: `Harnessimp: log monster`
+### Step 69: `Harnessimp: log monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2300,7 +2385,7 @@ Not on NPC's.
 
 </details>
 
-### Step 67: `Harnessimp: log victim`
+### Step 70: `Harnessimp: log victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2318,7 +2403,85 @@ LOG set.
 
 </details>
 
-### Step 68: `Harnessimp: log victim`
+### Step 71: `Victim: say A logged line.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Log Victim: say A logged line.
+Victim says 'A logged line.'
+
+<<20>>
+```
+
+</details>
+
+#### Lowgod
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim says 'A logged line.'
+
+<<624>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'A logged line.'
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim says 'A logged line.'
+
+<<20>>
+```
+
+</details>
+
+#### Denied
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim says 'A logged line.'
+
+<<20>>
+```
+
+</details>
+
+### Step 72: `Harnessimp: log victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2336,7 +2499,84 @@ LOG removed.
 
 </details>
 
-### Step 69: `Harnessimp: log all`
+### Step 73: `Victim: say An unlogged line.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Victim says 'An unlogged line.'
+
+<<20>>
+```
+
+</details>
+
+#### Lowgod
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim says 'An unlogged line.'
+
+<<624>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'An unlogged line.'
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim says 'An unlogged line.'
+
+<<20>>
+```
+
+</details>
+
+#### Denied
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim says 'An unlogged line.'
+
+<<20>>
+```
+
+</details>
+
+### Step 74: `Harnessimp: log all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2354,7 +2594,85 @@ Log ALL on.
 
 </details>
 
-### Step 70: `Harnessimp: log all`
+### Step 75: `Bystander: say Everyone is logged.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Log Bystander: say Everyone is logged.
+Bystander says 'Everyone is logged.'
+
+<<20>>
+```
+
+</details>
+
+#### Lowgod
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander says 'Everyone is logged.'
+
+<<624>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander says 'Everyone is logged.'
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'Everyone is logged.'
+
+<<20>>
+```
+
+</details>
+
+#### Denied
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander says 'Everyone is logged.'
+
+<<20>>
+```
+
+</details>
+
+### Step 76: `Harnessimp: log all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2372,7 +2690,102 @@ Log ALL off.
 
 </details>
 
-### Step 71: `Harnessimp: noemote`
+### Step 77: `Bystander: say Nobody is logged.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Bystander says 'Nobody is logged.'
+
+<<20>>
+```
+
+</details>
+
+#### Lowgod
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander says 'Nobody is logged.'
+
+<<624>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander says 'Nobody is logged.'
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'Nobody is logged.'
+
+<<20>>
+```
+
+</details>
+
+#### Denied
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander says 'Nobody is logged.'
+
+<<20>>
+```
+
+</details>
+
+### Step 78: `Harnessimp: wiznet off`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Signing off of Wiznet.
+
+<<20>>
+```
+
+</details>
+
+### Step 79: `Harnessimp: noemote`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2390,7 +2803,7 @@ Noemote whom?
 
 </details>
 
-### Step 72: `Harnessimp: noemote nosuchone`
+### Step 80: `Harnessimp: noemote nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2408,7 +2821,7 @@ They aren't here.
 
 </details>
 
-### Step 73: `Harnessimp: noemote monster`
+### Step 81: `Harnessimp: noemote monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2426,7 +2839,7 @@ NOEMOTE set.
 
 </details>
 
-### Step 74: `Harnessimp: noemote harnessimp`
+### Step 82: `Harnessimp: noemote harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2444,7 +2857,7 @@ You failed.
 
 </details>
 
-### Step 75: `Lowgod: noemote harnessimp`
+### Step 83: `Lowgod: noemote harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2462,7 +2875,7 @@ You failed.
 
 </details>
 
-### Step 76: `Harnessimp: noemote victim`
+### Step 84: `Harnessimp: noemote victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2495,7 +2908,7 @@ You can't emote!
 
 </details>
 
-### Step 77: `Harnessimp: noshout`
+### Step 85: `Harnessimp: noshout`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2513,7 +2926,7 @@ Noshout whom?
 
 </details>
 
-### Step 78: `Harnessimp: noshout nosuchone`
+### Step 86: `Harnessimp: noshout nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2531,7 +2944,7 @@ They aren't here.
 
 </details>
 
-### Step 79: `Harnessimp: noshout monster`
+### Step 87: `Harnessimp: noshout monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2549,7 +2962,7 @@ Not on NPC's.
 
 </details>
 
-### Step 80: `Harnessimp: noshout harnessimp`
+### Step 88: `Harnessimp: noshout harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2567,7 +2980,7 @@ You failed.
 
 </details>
 
-### Step 81: `Lowgod: noshout harnessimp`
+### Step 89: `Lowgod: noshout harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2585,7 +2998,7 @@ You failed.
 
 </details>
 
-### Step 82: `Harnessimp: noshout victim`
+### Step 90: `Harnessimp: noshout victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2618,7 +3031,7 @@ You can't shout!
 
 </details>
 
-### Step 83: `Harnessimp: notell`
+### Step 91: `Harnessimp: notell`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2635,7 +3048,7 @@ Notell whom?
 
 </details>
 
-### Step 84: `Harnessimp: notell nosuchone`
+### Step 92: `Harnessimp: notell nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2653,7 +3066,7 @@ They aren't here.
 
 </details>
 
-### Step 85: `Harnessimp: notell monster`
+### Step 93: `Harnessimp: notell monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2671,7 +3084,7 @@ NOTELL removed.
 
 </details>
 
-### Step 86: `Harnessimp: notell harnessimp`
+### Step 94: `Harnessimp: notell harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2689,7 +3102,7 @@ You failed.
 
 </details>
 
-### Step 87: `Lowgod: notell harnessimp`
+### Step 95: `Lowgod: notell harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2707,7 +3120,7 @@ You failed.
 
 </details>
 
-### Step 88: `Harnessimp: notell victim`
+### Step 96: `Harnessimp: notell victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2740,7 +3153,7 @@ You can't tell!
 
 </details>
 
-### Step 89: `Harnessimp: nochannels`
+### Step 97: `Harnessimp: nochannels`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2757,7 +3170,7 @@ Nochannel whom?
 
 </details>
 
-### Step 90: `Harnessimp: nochannels nosuchone`
+### Step 98: `Harnessimp: nochannels nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2775,7 +3188,7 @@ They aren't here.
 
 </details>
 
-### Step 91: `Harnessimp: nochannels monster`
+### Step 99: `Harnessimp: nochannels monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2793,7 +3206,7 @@ NOCHANNELS removed.
 
 </details>
 
-### Step 92: `Harnessimp: nochannels harnessimp`
+### Step 100: `Harnessimp: nochannels harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2811,7 +3224,7 @@ You failed.
 
 </details>
 
-### Step 93: `Lowgod: nochannels harnessimp`
+### Step 101: `Lowgod: nochannels harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2829,7 +3242,7 @@ You failed.
 
 </details>
 
-### Step 94: `Harnessimp: nochannels victim`
+### Step 102: `Harnessimp: nochannels victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2862,7 +3275,7 @@ The gods have revoked your channel priviliges.
 
 </details>
 
-### Step 95: `Victim: emote tries to emote.`
+### Step 103: `Victim: emote tries to emote.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2880,7 +3293,7 @@ You can't show your emotions.
 
 </details>
 
-### Step 96: `Victim: tell bystander Muted?`
+### Step 104: `Victim: tell bystander Muted?`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2898,7 +3311,7 @@ Your message didn't get through.
 
 </details>
 
-### Step 97: `Victim: gossip Muted?`
+### Step 105: `Victim: gossip Muted?`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2916,7 +3329,7 @@ The gods have revoked your channel priviliges.
 
 </details>
 
-### Step 98: `Victim: channels`
+### Step 106: `Victim: channels`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2949,7 +3362,7 @@ You cannot show emotions.
 
 </details>
 
-### Step 99: `Harnessimp: noemote victim`
+### Step 107: `Harnessimp: noemote victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2982,7 +3395,7 @@ You can emote again.
 
 </details>
 
-### Step 100: `Harnessimp: noshout victim`
+### Step 108: `Harnessimp: noshout victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3015,7 +3428,7 @@ You can shout again.
 
 </details>
 
-### Step 101: `Harnessimp: notell victim`
+### Step 109: `Harnessimp: notell victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3048,7 +3461,7 @@ You can tell again.
 
 </details>
 
-### Step 102: `Harnessimp: nochannels victim`
+### Step 110: `Harnessimp: nochannels victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3081,7 +3494,7 @@ The gods have restored your channel priviliges.
 
 </details>
 
-### Step 103: `Victim: emote emotes again.`
+### Step 111: `Victim: emote emotes again.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3158,7 +3571,7 @@ Victim emotes again.
 
 </details>
 
-### Step 104: `Harnessimp: rngstat`
+### Step 112: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1572, port 1572.
@@ -3177,7 +3590,7 @@ RNG calls: N
 
 </details>
 
-### Step 105: `Harnessimp: rngseed 1704`
+### Step 113: `Harnessimp: rngseed 1704`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1704.
@@ -3195,7 +3608,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 106: `Harnessimp: flag char victim plr killer thief`
+### Step 114: `Harnessimp: flag char victim plr killer thief`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3212,7 +3625,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 107: `Victim: who`
+### Step 115: `Victim: who`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3236,7 +3649,7 @@ Players found: 5
 
 </details>
 
-### Step 108: `Harnessimp: pardon`
+### Step 116: `Harnessimp: pardon`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3254,7 +3667,7 @@ Syntax: pardon <character> <killer|thief>.
 
 </details>
 
-### Step 109: `Harnessimp: pardon victim`
+### Step 117: `Harnessimp: pardon victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3272,7 +3685,7 @@ Syntax: pardon <character> <killer|thief>.
 
 </details>
 
-### Step 110: `Harnessimp: pardon nosuchone killer`
+### Step 118: `Harnessimp: pardon nosuchone killer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3290,7 +3703,7 @@ They aren't here.
 
 </details>
 
-### Step 111: `Harnessimp: pardon monster killer`
+### Step 119: `Harnessimp: pardon monster killer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3308,7 +3721,7 @@ Not on NPC's.
 
 </details>
 
-### Step 112: `Harnessimp: pardon victim bogus`
+### Step 120: `Harnessimp: pardon victim bogus`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3326,7 +3739,7 @@ Syntax: pardon <character> <killer|thief>.
 
 </details>
 
-### Step 113: `Harnessimp: pardon victim killer`
+### Step 121: `Harnessimp: pardon victim killer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3359,7 +3772,7 @@ You are no longer a KILLER.
 
 </details>
 
-### Step 114: `Harnessimp: pardon victim killer`
+### Step 122: `Harnessimp: pardon victim killer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3376,7 +3789,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 115: `Harnessimp: pardon victim thief`
+### Step 123: `Harnessimp: pardon victim thief`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3409,7 +3822,7 @@ You are no longer a THIEF.
 
 </details>
 
-### Step 116: `Harnessimp: pardon victim thief`
+### Step 124: `Harnessimp: pardon victim thief`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3426,7 +3839,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 117: `Victim: who`
+### Step 125: `Victim: who`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3450,10 +3863,10 @@ Players found: 5
 
 </details>
 
-### Step 118: `Harnessimp: rngstat`
+### Step 126: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 282, port 282.
+RNG calls stock 266, port 266.
 
 #### Harnessimp
 
@@ -3469,7 +3882,7 @@ RNG calls: N
 
 </details>
 
-### Step 119: `Harnessimp: rngseed 1705`
+### Step 127: `Harnessimp: rngseed 1705`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1705.
@@ -3487,7 +3900,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 120: `Harnessimp: snoop`
+### Step 128: `Harnessimp: snoop`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3505,7 +3918,7 @@ Snoop whom?
 
 </details>
 
-### Step 121: `Harnessimp: snoop nosuchone`
+### Step 129: `Harnessimp: snoop nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3523,7 +3936,7 @@ They aren't here.
 
 </details>
 
-### Step 122: `Harnessimp: snoop monster`
+### Step 130: `Harnessimp: snoop monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3541,7 +3954,7 @@ No descriptor to snoop.
 
 </details>
 
-### Step 123: `Harnessimp: snoop harnessimp`
+### Step 131: `Harnessimp: snoop harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3559,7 +3972,7 @@ Cancelling all snoops.
 
 </details>
 
-### Step 124: `Harnessimp: snoop victim`
+### Step 132: `Harnessimp: snoop victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3577,7 +3990,7 @@ Ok.
 
 </details>
 
-### Step 125: `Victim: look`
+### Step 133: `Victim: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3631,7 +4044,7 @@ Harnessimp the Swordpupil is here.
 
 </details>
 
-### Step 126: `Victim: say I am being watched.`
+### Step 134: `Victim: say I am being watched.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3712,7 +4125,7 @@ Victim says 'I am being watched.'
 
 </details>
 
-### Step 127: `Bystander: say Hello, Victim.`
+### Step 135: `Bystander: say Hello, Victim.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3791,7 +4204,7 @@ Bystander says 'Hello, Victim.'
 
 </details>
 
-### Step 128: `Lowgod: snoop victim`
+### Step 136: `Lowgod: snoop victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3809,7 +4222,7 @@ Busy already.
 
 </details>
 
-### Step 129: `Lowgod: snoop harnessimp`
+### Step 137: `Lowgod: snoop harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3827,7 +4240,7 @@ You failed.
 
 </details>
 
-### Step 130: `Lowgod: snoop bystander`
+### Step 138: `Lowgod: snoop bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3845,7 +4258,7 @@ Ok.
 
 </details>
 
-### Step 131: `Bystander: say Watched too.`
+### Step 139: `Bystander: say Watched too.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3928,7 +4341,7 @@ Bystander says 'Watched too.'
 
 </details>
 
-### Step 132: `Harnessimp: snoop lowgod`
+### Step 140: `Harnessimp: snoop lowgod`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3946,7 +4359,7 @@ Ok.
 
 </details>
 
-### Step 133: `Lowgod: snoop lowgod`
+### Step 141: `Lowgod: snoop lowgod`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3980,7 +4393,7 @@ Cancelling all snoops.
 
 </details>
 
-### Step 134: `Harnessimp: snoop harnessimp`
+### Step 142: `Harnessimp: snoop harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3998,7 +4411,7 @@ Cancelling all snoops.
 
 </details>
 
-### Step 135: `Victim: say Nobody watches now.`
+### Step 143: `Victim: say Nobody watches now.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4075,7 +4488,7 @@ Victim says 'Nobody watches now.'
 
 </details>
 
-### Step 136: `Harnessimp: protect`
+### Step 144: `Harnessimp: protect`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4093,7 +4506,7 @@ Protect whom from snooping?
 
 </details>
 
-### Step 137: `Harnessimp: protect nosuchone`
+### Step 145: `Harnessimp: protect nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4111,7 +4524,7 @@ You can't find them.
 
 </details>
 
-### Step 138: `Harnessimp: protect victim`
+### Step 146: `Harnessimp: protect victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4144,7 +4557,7 @@ You are now immune to snooping.
 
 </details>
 
-### Step 139: `Harnessimp: snoop victim`
+### Step 147: `Harnessimp: snoop victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4162,7 +4575,7 @@ You failed.
 
 </details>
 
-### Step 140: `Harnessimp: protect victim`
+### Step 148: `Harnessimp: protect victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4195,7 +4608,7 @@ Your snoop-proofing was just removed.
 
 </details>
 
-### Step 141: `Harnessimp: snoop victim`
+### Step 149: `Harnessimp: snoop victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4213,7 +4626,7 @@ Ok.
 
 </details>
 
-### Step 142: `Harnessimp: snoop harnessimp`
+### Step 150: `Harnessimp: snoop harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4231,7 +4644,7 @@ Cancelling all snoops.
 
 </details>
 
-### Step 143: `Harnessimp: advance bystander 55`
+### Step 151: `Harnessimp: advance bystander 55`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4265,7 +4678,7 @@ You are now level 55.
 
 </details>
 
-### Step 144: `Harnessimp: trust lowgod 57`
+### Step 152: `Harnessimp: trust lowgod 57`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4282,7 +4695,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 145: `Lowgod: snoop bystander`
+### Step 153: `Lowgod: snoop bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4300,7 +4713,7 @@ Ok.
 
 </details>
 
-### Step 146: `Harnessimp: trust lowgod 50`
+### Step 154: `Harnessimp: trust lowgod 50`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4317,7 +4730,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 147: `Bystander: snoop lowgod`
+### Step 155: `Bystander: snoop lowgod`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4352,7 +4765,7 @@ No snoop loops.
 
 </details>
 
-### Step 148: `Harnessimp: trust lowgod 0`
+### Step 156: `Harnessimp: trust lowgod 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4369,7 +4782,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 149: `Lowgod: snoop lowgod`
+### Step 157: `Lowgod: snoop lowgod`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4387,7 +4800,7 @@ Cancelling all snoops.
 
 </details>
 
-### Step 150: `Harnessimp: advance bystander 1`
+### Step 158: `Harnessimp: advance bystander 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4421,10 +4834,10 @@ You are now level 1.
 
 </details>
 
-### Step 151: `Harnessimp: rngstat`
+### Step 159: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 780, port 780.
+RNG calls stock 768, port 768.
 
 #### Harnessimp
 
@@ -4440,7 +4853,7 @@ RNG calls: N
 
 </details>
 
-### Step 152: `Harnessimp: rngseed 1706`
+### Step 160: `Harnessimp: rngseed 1706`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1706.
@@ -4458,7 +4871,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 153: `Harnessimp: force`
+### Step 161: `Harnessimp: force`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4476,7 +4889,7 @@ Force whom to do what?
 
 </details>
 
-### Step 154: `Harnessimp: force victim`
+### Step 162: `Harnessimp: force victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4494,7 +4907,7 @@ Force whom to do what?
 
 </details>
 
-### Step 155: `Harnessimp: force victim delete`
+### Step 163: `Harnessimp: force victim delete`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4512,7 +4925,7 @@ That will NOT be done.
 
 </details>
 
-### Step 156: `Harnessimp: force nosuchone look`
+### Step 164: `Harnessimp: force nosuchone look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4530,7 +4943,7 @@ They aren't here.
 
 </details>
 
-### Step 157: `Harnessimp: force harnessimp look`
+### Step 165: `Harnessimp: force harnessimp look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4548,7 +4961,7 @@ Aye aye, right away!
 
 </details>
 
-### Step 158: `Harnessimp: force victim say Forced to say this.`
+### Step 166: `Harnessimp: force victim say Forced to say this.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4628,7 +5041,7 @@ Victim says 'Forced to say this.'
 
 </details>
 
-### Step 159: `Harnessimp: force monster say A forced monster.`
+### Step 167: `Harnessimp: force monster say A forced monster.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4707,7 +5120,7 @@ The monster says 'A forced monster.'
 
 </details>
 
-### Step 160: `Harnessimp: force all say Everyone says this.`
+### Step 168: `Harnessimp: force all say Everyone says this.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4805,7 +5218,7 @@ Lowgod says 'Everyone says this.'
 
 </details>
 
-### Step 161: `Harnessimp: force players say Players say this.`
+### Step 169: `Harnessimp: force players say Players say this.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4897,7 +5310,7 @@ Victim says 'Players say this.'
 
 </details>
 
-### Step 162: `Harnessimp: force gods say Gods say this.`
+### Step 170: `Harnessimp: force gods say Gods say this.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4977,7 +5390,7 @@ Lowgod says 'Gods say this.'
 
 </details>
 
-### Step 163: `Harnessimp: force lowgod say A forced god.`
+### Step 171: `Harnessimp: force lowgod say A forced god.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5057,7 +5470,7 @@ Lowgod says 'A forced god.'
 
 </details>
 
-### Step 164: `Lowgod: force harnessimp look`
+### Step 172: `Lowgod: force harnessimp look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5075,7 +5488,7 @@ Do it yourself!
 
 </details>
 
-### Step 165: `Lowgod: force victim look`
+### Step 173: `Lowgod: force victim look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5093,7 +5506,7 @@ Not at your level!
 
 </details>
 
-### Step 166: `Lowgod: force monster say Forced by a lower god.`
+### Step 174: `Lowgod: force monster say Forced by a lower god.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5172,7 +5585,7 @@ The monster says 'Forced by a lower god.'
 
 </details>
 
-### Step 167: `Lowgod: force all look`
+### Step 175: `Lowgod: force all look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5190,7 +5603,7 @@ Not at your level!
 
 </details>
 
-### Step 168: `Lowgod: force players look`
+### Step 176: `Lowgod: force players look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5208,10 +5621,465 @@ Not at your level!
 
 </details>
 
-### Step 169: `Harnessimp: rngstat`
+### Step 177: `Harnessimp: transfer victim 3161`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 279, port 279.
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Victim disappears in a mushroom cloud.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Lowgod
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim disappears in a mushroom cloud.
+
+<<624>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (11 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Melancholy's Room
+  A faint smell of incense teases your nose as you enter this room.  You
+step onto a soft bearskin rug and look around.  A simple bed lies against
+the far wall.  At the foot of it is a sturdy, ironbound chest, most likely
+full of Melancholy's trappings from her adventuring days.  On a small table
+under a window to the east is a vase with a single white rose.  Other than
+that, the room is quite bare.
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim disappears in a mushroom cloud.
+
+<<13>>
+```
+
+</details>
+
+#### Denied
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim disappears in a mushroom cloud.
+
+<<20>>
+```
+
+</details>
+
+### Step 178: `Harnessimp: transfer bystander 3161`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Bystander disappears in a mushroom cloud.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Lowgod
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander disappears in a mushroom cloud.
+
+<<624>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander arrives from a puff of smoke.
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (12 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Melancholy's Room
+  A faint smell of incense teases your nose as you enter this room.  You
+step onto a soft bearskin rug and look around.  A simple bed lies against
+the far wall.  At the foot of it is a sturdy, ironbound chest, most likely
+full of Melancholy's trappings from her adventuring days.  On a small table
+under a window to the east is a vase with a single white rose.  Other than
+that, the room is quite bare.
+Victim the Sentry is here.
+
+<<13>>
+```
+
+</details>
+
+#### Denied
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander disappears in a mushroom cloud.
+
+<<20>>
+```
+
+</details>
+
+### Step 179: `Lowgod: snoop victim`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Lowgod
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+That character is in a private room.
+
+<<624>>
+```
+
+</details>
+
+### Step 180: `Lowgod: force victim look`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Lowgod
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+That character is in a private room.
+
+<<624>>
+```
+
+</details>
+
+### Step 181: `Lowgod: force monster look`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Lowgod
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<624>>
+```
+
+</details>
+
+### Step 182: `Harnessimp: force victim say The imp reaches in.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp forces you to 'say The imp reaches in.'.
+You say 'The imp reaches in.'
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim says 'The imp reaches in.'
+
+<<13>>
+```
+
+</details>
+
+### Step 183: `Harnessimp: transfer victim`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Victim arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Lowgod
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim arrives from a puff of smoke.
+
+<<624>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (14 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Entrance to Mud School
+  This is the entrance to the Merc Mud School.  Go north to go through mud
+school.  If you have been here before and want to go directly to the arena,
+go south.
+
+A sign warns 'You may not pass these doors once you have passed level 5.'
+There is a monster leashed here.
+Denied the Swordpupil is here.
+Lowgod the Immortal Warlord is here.
+Harnessimp the Swordpupil is here.
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim disappears in a mushroom cloud.
+
+<<13>>
+```
+
+</details>
+
+#### Denied
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Victim arrives from a puff of smoke.
+
+<<20>>
+```
+
+</details>
+
+### Step 184: `Harnessimp: transfer bystander`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Bystander arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Lowgod
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander arrives from a puff of smoke.
+
+<<624>>
+```
+
+</details>
+
+#### Victim
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander arrives from a puff of smoke.
+
+<<38>>
+```
+
+</details>
+
+#### Bystander
+
+Same on both (15 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Entrance to Mud School
+  This is the entrance to the Merc Mud School.  Go north to go through mud
+school.  If you have been here before and want to go directly to the arena,
+go south.
+
+A sign warns 'You may not pass these doors once you have passed level 5.'
+Victim the Sentry is here.
+There is a monster leashed here.
+Denied the Swordpupil is here.
+Lowgod the Immortal Warlord is here.
+Harnessimp the Swordpupil is here.
+
+<<13>>
+```
+
+</details>
+
+#### Denied
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Bystander arrives from a puff of smoke.
+
+<<20>>
+```
+
+</details>
+
+### Step 185: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 308, port 308.
 
 #### Harnessimp
 
@@ -5227,7 +6095,7 @@ RNG calls: N
 
 </details>
 
-### Step 170: `Harnessimp: rngseed 1707`
+### Step 186: `Harnessimp: rngseed 1707`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1707.
@@ -5245,7 +6113,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 171: `Harnessimp: transfer`
+### Step 187: `Harnessimp: transfer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5263,7 +6131,7 @@ Transfer whom (and where)?
 
 </details>
 
-### Step 172: `Harnessimp: transfer nosuchone`
+### Step 188: `Harnessimp: transfer nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5281,7 +6149,7 @@ They aren't here.
 
 </details>
 
-### Step 173: `Harnessimp: transfer victim 3001`
+### Step 189: `Harnessimp: transfer victim 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5350,7 +6218,7 @@ Same on both (4 lines).
 
 Victim disappears in a mushroom cloud.
 
-<<10>>
+<<13>>
 ```
 
 </details>
@@ -5370,7 +6238,7 @@ Victim disappears in a mushroom cloud.
 
 </details>
 
-### Step 174: `Harnessimp: transfer victim`
+### Step 190: `Harnessimp: transfer victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5419,9 +6287,9 @@ school.  If you have been here before and want to go directly to the arena,
 go south.
 
 A sign warns 'You may not pass these doors once you have passed level 5.'
+Bystander the Swordpupil is here.
 There is a monster leashed here.
 Denied the Swordpupil is here.
-Bystander the Swordpupil is here.
 Lowgod the Immortal Warlord is here.
 Harnessimp the Swordpupil is here.
 
@@ -5440,7 +6308,7 @@ Same on both (4 lines).
 
 Victim arrives from a puff of smoke.
 
-<<10>>
+<<13>>
 ```
 
 </details>
@@ -5460,7 +6328,7 @@ Victim arrives from a puff of smoke.
 
 </details>
 
-### Step 175: `Harnessimp: transfer victim 99999`
+### Step 191: `Harnessimp: transfer victim 99999`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5478,7 +6346,7 @@ No such location.
 
 </details>
 
-### Step 176: `Harnessimp: transfer victim nosuchplace`
+### Step 192: `Harnessimp: transfer victim nosuchplace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5496,7 +6364,7 @@ No such location.
 
 </details>
 
-### Step 177: `Harnessimp: transfer monster 3001`
+### Step 193: `Harnessimp: transfer monster 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5575,7 +6443,7 @@ The monster disappears in a mushroom cloud.
 
 </details>
 
-### Step 178: `Harnessimp: at 3001 transfer monster`
+### Step 194: `Harnessimp: at 3001 transfer monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5595,7 +6463,7 @@ Ok.
 
 </details>
 
-### Step 179: `Harnessimp: transfer monster`
+### Step 195: `Harnessimp: transfer monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5674,7 +6542,7 @@ The monster arrives from a puff of smoke.
 
 </details>
 
-### Step 180: `Harnessimp: teleport bystander 3001`
+### Step 196: `Harnessimp: teleport bystander 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5763,7 +6631,7 @@ Bystander disappears in a mushroom cloud.
 
 </details>
 
-### Step 181: `Harnessimp: transfer all 3001`
+### Step 197: `Harnessimp: transfer all 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5905,7 +6773,7 @@ Lowgod arrives from a puff of smoke.
 
 </details>
 
-### Step 182: `Harnessimp: transfer all`
+### Step 198: `Harnessimp: transfer all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6040,7 +6908,7 @@ Lowgod arrives from a puff of smoke.
 
 </details>
 
-### Step 183: `Harnessimp: transfer harnessimp 3700`
+### Step 199: `Harnessimp: transfer harnessimp 3700`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6133,10 +7001,10 @@ Harnessimp arrives from a puff of smoke.
 
 </details>
 
-### Step 184: `Harnessimp: rngstat`
+### Step 200: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 601, port 601.
+RNG calls stock 592, port 592.
 
 #### Harnessimp
 
@@ -6152,7 +7020,7 @@ RNG calls: N
 
 </details>
 
-### Step 185: `Harnessimp: rngseed 1708`
+### Step 201: `Harnessimp: rngseed 1708`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1708.
@@ -6170,7 +7038,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 186: `Harnessimp: peace`
+### Step 202: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6188,7 +7056,7 @@ Ok.
 
 </details>
 
-### Step 187: `Victim: kill monster`
+### Step 203: `Victim: kill monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6266,7 +7134,7 @@ Victim's slash misses the monster.
 
 </details>
 
-### Step 188: `Harnessimp: peace`
+### Step 204: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6284,7 +7152,7 @@ Ok.
 
 </details>
 
-### Step 189: `Victim: wait_out`
+### Step 205: `Victim: wait_out`
 
 Passes: stock 12 (prompt), port 12 (prompt) (ran 12).
 
@@ -6301,7 +7169,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 190: `Victim: look`
+### Step 206: `Victim: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6329,7 +7197,7 @@ There is a monster leashed here.
 
 </details>
 
-### Step 191: `Harnessimp: restore room`
+### Step 207: `Harnessimp: restore room`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6387,7 +7255,7 @@ Same on both (4 lines).
 
 Harnessimp has restored you.
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -6407,7 +7275,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 192: `Harnessimp: load mob 3704`
+### Step 208: `Harnessimp: load mob 3704`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6465,7 +7333,7 @@ Same on both (4 lines).
 
 Harnessimp has created the aggressive monster!
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -6487,7 +7355,7 @@ The aggressive monster is in excellent condition.
 
 </details>
 
-### Step 193: `Harnessimp: peace`
+### Step 209: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6505,7 +7373,7 @@ Ok.
 
 </details>
 
-### Step 194: `Harnessimp: stat mob aggressive`
+### Step 210: `Harnessimp: stat mob aggressive`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6543,7 +7411,7 @@ Long  description: There is an aggressive monster leashed here.
 
 </details>
 
-### Step 195: `Victim: kill monster`
+### Step 211: `Victim: kill monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6601,7 +7469,7 @@ Same on both (4 lines).
 
 Victim's slash scratches the aggressive monster.
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -6621,7 +7489,7 @@ Victim's slash scratches the aggressive monster.
 
 </details>
 
-### Step 196: `Harnessimp: transfer victim 3001`
+### Step 212: `Harnessimp: transfer victim 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6690,7 +7558,7 @@ Same on both (4 lines).
 
 Victim disappears in a mushroom cloud.
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -6710,7 +7578,7 @@ Victim disappears in a mushroom cloud.
 
 </details>
 
-### Step 197: `Victim: wait_out`
+### Step 213: `Victim: wait_out`
 
 Passes: stock 12 (prompt), port 12 (prompt) (ran 12).
 
@@ -6727,7 +7595,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 198: `Victim: look`
+### Step 214: `Victim: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6754,7 +7622,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 199: `Harnessimp: transfer victim`
+### Step 215: `Harnessimp: transfer victim`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6825,7 +7693,7 @@ Same on both (4 lines).
 
 Victim arrives from a puff of smoke.
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -6845,7 +7713,7 @@ Victim arrives from a puff of smoke.
 
 </details>
 
-### Step 200: `Harnessimp: purge aggressive`
+### Step 216: `Harnessimp: purge aggressive`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6902,7 +7770,7 @@ Same on both (4 lines).
 
 Harnessimp purges the aggressive monster.
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -6922,7 +7790,7 @@ Harnessimp purges the aggressive monster.
 
 </details>
 
-### Step 201: `Harnessimp: restore room`
+### Step 217: `Harnessimp: restore room`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6980,7 +7848,7 @@ Same on both (4 lines).
 
 Harnessimp has restored you.
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -7000,7 +7868,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 202: `Harnessimp: rngstat`
+### Step 218: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 203, port 203.
@@ -7019,7 +7887,7 @@ RNG calls: N
 
 </details>
 
-### Step 203: `Harnessimp: rngseed 1709`
+### Step 219: `Harnessimp: rngseed 1709`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1709.
@@ -7037,7 +7905,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 204: `Harnessimp: sla monster`
+### Step 220: `Harnessimp: sla monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7055,7 +7923,7 @@ If you want to SLAY, spell it out.
 
 </details>
 
-### Step 205: `Harnessimp: slay`
+### Step 221: `Harnessimp: slay`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7073,7 +7941,7 @@ Slay whom?
 
 </details>
 
-### Step 206: `Harnessimp: slay nosuchone`
+### Step 222: `Harnessimp: slay nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7091,7 +7959,7 @@ They aren't here.
 
 </details>
 
-### Step 207: `Harnessimp: slay harnessimp`
+### Step 223: `Harnessimp: slay harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7109,7 +7977,7 @@ Suicide is a mortal sin.
 
 </details>
 
-### Step 208: `Harnessimp: slay monster`
+### Step 224: `Harnessimp: slay monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7171,7 +8039,7 @@ Same on both (5 lines).
 Harnessimp slays the monster in cold blood!
 The monster's arm is sliced from its dead body.
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -7192,7 +8060,7 @@ The monster's arm is sliced from its dead body.
 
 </details>
 
-### Step 209: `Harnessimp: load mob 3702`
+### Step 225: `Harnessimp: load mob 3702`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7250,7 +8118,7 @@ Same on both (4 lines).
 
 Harnessimp has created the monster!
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -7270,7 +8138,7 @@ Harnessimp has created the monster!
 
 </details>
 
-### Step 210: `Lowgod: slay harnessimp`
+### Step 226: `Lowgod: slay harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7288,7 +8156,7 @@ Huh?
 
 </details>
 
-### Step 211: `Harnessimp: slay bystander`
+### Step 227: `Harnessimp: slay bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7349,7 +8217,7 @@ Same on both (4 lines).
 
 Harnessimp slays you in cold blood!
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -7370,7 +8238,7 @@ Bystander's head is shattered, and his brains splash all over you.
 
 </details>
 
-### Step 212: `Bystander: look`
+### Step 228: `Bystander: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7390,12 +8258,12 @@ seen a rainbow.
      A pit for sacrifices is in front of the altar.
 (White Aura) A healer is here, selling spells.
 
-<<23>>
+<<19>>
 ```
 
 </details>
 
-### Step 213: `Harnessimp: slay lowgod`
+### Step 229: `Harnessimp: slay lowgod`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7461,7 +8329,7 @@ You hear Lowgod's death cry.
 
 </details>
 
-### Step 214: `Lowgod: look`
+### Step 230: `Lowgod: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7487,7 +8355,7 @@ Bystander is resting here.
 
 </details>
 
-### Step 215: `Harnessimp: restore all`
+### Step 231: `Harnessimp: restore all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7545,7 +8413,7 @@ Same on both (4 lines).
 
 Harnessimp has restored you.
 
-<<23>>
+<<19>>
 ```
 
 </details>
@@ -7565,7 +8433,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 216: `Harnessimp: rngstat`
+### Step 232: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 9, port 9.
@@ -7584,7 +8452,7 @@ RNG calls: N
 
 </details>
 
-### Step 217: `Harnessimp: rngseed 1710`
+### Step 233: `Harnessimp: rngseed 1710`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1710.
@@ -7602,7 +8470,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 218: `Harnessimp: deny`
+### Step 234: `Harnessimp: deny`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7620,7 +8488,7 @@ Deny whom?
 
 </details>
 
-### Step 219: `Harnessimp: deny nosuchone`
+### Step 235: `Harnessimp: deny nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7638,7 +8506,7 @@ They aren't here.
 
 </details>
 
-### Step 220: `Harnessimp: deny monster`
+### Step 236: `Harnessimp: deny monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7656,7 +8524,7 @@ Not on NPC's.
 
 </details>
 
-### Step 221: `Harnessimp: deny harnessimp`
+### Step 237: `Harnessimp: deny harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7674,7 +8542,7 @@ You failed.
 
 </details>
 
-### Step 222: `Harnessimp: deny denied`
+### Step 238: `Harnessimp: deny denied`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7724,13 +8592,13 @@ Alas, all good things must come to an end.
 
 </details>
 
-### Step 223: `step 2`
+### Step 239: `step 2`
 
 Passes: stock 2, port 2 (ran 2).
 
 No output.
 
-### Step 224: `Lowgod: deny harnessimp`
+### Step 240: `Lowgod: deny harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7748,7 +8616,7 @@ Huh?
 
 </details>
 
-### Step 225: `Harnessimp: disconnect`
+### Step 241: `Harnessimp: disconnect`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7766,7 +8634,7 @@ Disconnect whom?
 
 </details>
 
-### Step 226: `Harnessimp: disconnect nosuchone`
+### Step 242: `Harnessimp: disconnect nosuchone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7784,7 +8652,7 @@ They aren't here.
 
 </details>
 
-### Step 227: `Harnessimp: disconnect 9999`
+### Step 243: `Harnessimp: disconnect 9999`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7802,7 +8670,7 @@ They aren't here.
 
 </details>
 
-### Step 228: `Harnessimp: disconnect monster`
+### Step 244: `Harnessimp: disconnect monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7820,7 +8688,7 @@ The monster doesn't have a descriptor.
 
 </details>
 
-### Step 229: `Harnessimp: disconnect bystander`
+### Step 245: `Harnessimp: disconnect bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7866,13 +8734,13 @@ Same on both (2 lines).
 
 </details>
 
-### Step 230: `step 2`
+### Step 246: `step 2`
 
 Passes: stock 2, port 2 (ran 2).
 
 No output.
 
-### Step 231: `Harnessimp: look`
+### Step 247: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7902,7 +8770,7 @@ Victim the Sentry is here.
 
 </details>
 
-### Step 232: `Harnessimp: snoop bystander`
+### Step 248: `Harnessimp: snoop bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7935,7 +8803,7 @@ The healer utters the word 'candusima'.
 
 </details>
 
-### Step 233: `Harnessimp: disconnect bystander`
+### Step 249: `Harnessimp: disconnect bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7953,7 +8821,7 @@ Bystander doesn't have a descriptor.
 
 </details>
 
-### Step 234: `Harnessimp: sockets bystander`
+### Step 250: `Harnessimp: sockets bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7971,7 +8839,7 @@ No one by that name is connected.
 
 </details>
 
-### Step 235: `Harnessimp: force bystander say Said with no link.`
+### Step 251: `Harnessimp: force bystander say Said with no link.`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8004,7 +8872,7 @@ Bystander says 'Said with no link.'
 
 </details>
 
-### Step 236: `Harnessimp: pecho bystander Anyone there?`
+### Step 252: `Harnessimp: pecho bystander Anyone there?`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8022,7 +8890,7 @@ personal> Anyone there?
 
 </details>
 
-### Step 237: `Harnessimp: transfer bystander 3001`
+### Step 253: `Harnessimp: transfer bystander 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8055,7 +8923,7 @@ Bystander disappears in a mushroom cloud.
 
 </details>
 
-### Step 238: `Harnessimp: transfer bystander`
+### Step 254: `Harnessimp: transfer bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8089,7 +8957,7 @@ Bystander arrives from a puff of smoke.
 
 </details>
 
-### Step 239: `Harnessimp: freeze bystander`
+### Step 255: `Harnessimp: freeze bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8107,7 +8975,7 @@ FREEZE set.
 
 </details>
 
-### Step 240: `Harnessimp: freeze bystander`
+### Step 256: `Harnessimp: freeze bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8125,7 +8993,7 @@ FREEZE removed.
 
 </details>
 
-### Step 241: `Harnessimp: restore bystander`
+### Step 257: `Harnessimp: restore bystander`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8143,7 +9011,7 @@ Ok.
 
 </details>
 
-### Step 242: `login Bystander`
+### Step 258: `login Bystander`
 
 Passes: stock 4, port 4 (ran 4).
 
@@ -8189,12 +9057,12 @@ Same on both (4 lines).
 By what name do you wish to be known? Password:
 Reconnecting. Type replay to see missed tells.
 
-<<23>>
+<<19>>
 ```
 
 </details>
 
-### Step 243: `Bystander: prompt <<%h>>`
+### Step 259: `Bystander: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8207,12 +9075,12 @@ Same on both (3 lines).
 ```text
 Prompt set to <<%h>>
 
-<<23>>
+<<19>>
 ```
 
 </details>
 
-### Step 244: `Bystander: look`
+### Step 260: `Bystander: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8238,12 +9106,12 @@ There is a monster leashed here.
 Victim the Sentry is here.
 Harnessimp the Swordpupil is here.
 
-<<23>>
+<<19>>
 ```
 
 </details>
 
-### Step 245: `Harnessimp: rngstat`
+### Step 261: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 946, port 946.
@@ -8262,7 +9130,7 @@ RNG calls: N
 
 </details>
 
-### Step 246: `final drain`
+### Step 262: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
@@ -8279,4 +9147,6 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 ### Notes
 
-- No hunk. advance and trust, restore, freeze, log, noemote, noshout, notell, nochannels, pardon after `flag`, snoop (with the snooper's lines, "No snoop loops." after a lowered trust, and protect), force (all, players, gods, a player, a mob, delete), transfer and teleport, peace on a real fight and on an aggressive mob, a transfer out of a fight, sla and slay, deny, disconnect, and the commands on a link-dead player all matched stock, with the RNG in step and no lagged step.
+- No hunk and no DIVERGENCE.
+- Fix round 1 (review M7): Victim's `score` after `trust victim 10` ("You are trusted at level 10."); the imp on wiznet secure sees "Log Victim: say A logged line." while Victim is logged and nothing after it, and Bystander's line while `log all` is on; Lowgod (below IMPLEMENTOR) is refused `snoop victim` and `force victim look` at the private room 3161 ("That character is in a private room."), while the imp's force goes through.
+- Planted divergences (Diff Protocol step 7; a wrapper port process, no tracked file changed), each reported by its sweep: sla's text and peace's effect (the review's wrapper), score's trust line, the logged wiznet line, and snoop's private-room refusal.

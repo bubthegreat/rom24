@@ -6,7 +6,7 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4d7e1ac |
+| Port | git 3d1cb7f |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
@@ -2148,6 +2148,7 @@ RNG calls: N
 ### Step 78: `Harnessimp: shutdown`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
+Each server exited by itself: stock 0, port 0.
 
 #### Harnessimp
 
@@ -2226,4 +2227,4 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 ### Notes
 
-- No hunk. wizlock and newlock with their wiznet lines, every ban and permban form, allow (with a higher power's ban), log all and log by name (the wiznet secure "Log <name>: <line>" lines), reboo and shutdow, and the final `shutdown` (s.final): the echo with its trust prefix, the snooper's "Your victim has left the game.", every connection closed in the same pass on both servers, and both exiting with status 0.
+- No hunk. wizlock and newlock with their wiznet lines, every ban and permban form, allow (with a higher power's ban), log all and log by name (the imp's wiznet secure "Log <name>: <line>" lines; Lowgod's own `wiznet secure` is refused, const.c 114: L1), reboo and shutdow, and the final `shutdown` (s.final): the echo with its trust prefix, the snooper's "Your victim has left the game.", every connection closed in the same pass on both servers, and each server exiting by itself with status 0 (the step's note).
