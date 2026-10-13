@@ -27,17 +27,19 @@ second step for the prompt, ``make_imp`` adds several):
   state, before that player's next command (Global Constraints: "Sweep
   scenarios wait out lag").
 - ``s.step(n)`` runs n passes and records any output.
-
-Every step records, for each player and each server, every pass that
-brought output (text or telnet). Output that came at different passes
-gives a timing hunk, in every kind of step. In a timed step (cmd, wait,
-seed, rng) and a login, the step's own player is left out: its end pass
-or its nanny rounds are compared already.
 - ``s.seed(n)`` sends ``rngseed n`` as the imp on both servers. If the
   two servers run it at different passes, the generators are not seeded
   in step, and that is a harness failure.
 - ``s.rngcheck()`` runs ``rngstat`` as the imp on both and records both
   counts. Counts that differ are a diff.
+
+Every step records, for each player and each server, every pass that
+brought output (text or telnet), and the pass at which the server closed
+the connection (a close sends no bytes, so it is its own event). Output
+or a close that came at different passes gives a timing hunk, in every
+kind of step. The step's own player is left out only when its step
+already has a timing hunk of its own (a different end pass, or different
+nanny rounds), so one difference is not reported twice.
 
 After ``steps(s)`` returns, the runner calls ``s.drain()``: the "final
 drain" step runs passes until ``DRAIN_QUIET`` passes in a row bring no
@@ -239,10 +241,12 @@ class Session:
         step.total_passes += 1
         for name, pair in self.players.items():
             for side, client in pair.items():
-                before = _size(client)
+                before, was_closed = _size(client), client.closed
                 client.pump(0)
                 if _size(client) != before:
                     self._arrived(step, name, side)
+                if client.closed and not was_closed:
+                    step.closes.setdefault(name, {})[side] = step.total_passes
 
     def _arrived(self, step, name, side):
         """Output for ``name`` came from ``side`` in the step's latest pass."""
@@ -272,10 +276,12 @@ class Session:
         greeting_for = self._greeting_for
         for name, pair in self.players.items():
             for side, client in pair.items():
-                before = _size(client)
+                before, was_closed = _size(client), client.closed
                 client.pump(grace)
                 if _size(client) != before and step.total_passes:
                     self._arrived(step, name, side)  # late bytes of the last pass
+                if client.closed and not was_closed and step.total_passes:
+                    step.closes.setdefault(name, {})[side] = step.total_passes  # a late close of the last pass
         for name, pair in list(self.players.items()):
             out = {}
             iac = {}

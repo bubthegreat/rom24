@@ -11,17 +11,26 @@ covers one diff hunk when all of these match:
   side of the hunk. The counts must be equal, and each regex must
   ``re.fullmatch`` its own line (no DOTALL). So no regex can reach into a
   neighbouring line, and ``[]`` (no lines) differs from ``[""]`` (one
-  blank line). A line holding a lone CR matches only a regex that names
-  the CR (``\\r``);
+  blank line). A line holding a lone CR matches only a regex that matches
+  each CR as a CR, at its place (``\\r`` or a raw CR there), not with a
+  wildcard (see ``_line_match``);
 - ``stock_lines`` matches stock's side the same way.
 
 The per-line match matters: difflib merges neighbouring changed lines
 into one hunk, and an Allow written for one line must not cover a real
 diff merged next to it.
 
-An RNG count difference is a hunk too: its lines are "RNG calls: <n>". A
-timing difference is a hunk whose lines are "ended at pass <n>" (or, for
-a login, "prompts at passes <n> <n> ...").
+An RNG count difference is a hunk too: its lines are "RNG calls: <n>".
+A timing difference is a hunk of kind "timing" with one line per side,
+in one of these forms:
+
+- "ended at pass <n>": a cmd, seed, rng or wait step's end;
+- "prompts at passes <n> <n> ...": a login's nanny prompts, round by
+  round;
+- "output at passes 1-3 5 7-8" (runs of passes) or "no output": the
+  passes that brought a player output;
+- "closed at pass <n>" or "not closed": the pass at which the server
+  closed a player's connection.
 
 ``reason`` must quote, in double quotes, at least 20 characters that
 appear word for word in a ruling: the plan's Global Constraints section
@@ -72,13 +81,27 @@ def quotes(reason):
 HUNK_KINDS = ("changed", "port only", "stock only", "rng", "timing")
 
 
+CR_STAND_INS = ("x", " ", "\n")  # what a wildcard would match in place of a CR
+
+
 def _line_match(regex, line):
-    """``regex`` matches all of ``line``. A line holding a lone CR (which
-    moves a real terminal's cursor back) matches only a regex that names
-    the CR, so a trailing ".*" cannot quietly cover text after it."""
-    if "\r" in line and "\\r" not in regex and "\r" not in regex:
+    """``regex`` matches all of ``line``.
+
+    A lone CR moves a real terminal's cursor back, so the text after it
+    overwrites the text before it. A line holding one matches only when
+    the regex matches each CR as a CR, at its place: put a letter, a
+    space or a LF there instead, and the regex must stop matching. So
+    ".*", "." and "\\s" cannot cover a CR, and naming "\\r" in another
+    branch ("Hello.*|\\r") does not count. This is a fail-closed check:
+    a regex it turns down only leaves the hunk not allowed."""
+    if re.fullmatch(regex, line) is None:
         return False
-    return re.fullmatch(regex, line) is not None
+    for at, char in enumerate(line):
+        if char == "\r" and any(
+            re.fullmatch(regex, line[:at] + stand_in + line[at + 1 :]) is not None for stand_in in CR_STAND_INS
+        ):
+            return False
+    return True
 
 
 def _lines_match(regexes, lines):

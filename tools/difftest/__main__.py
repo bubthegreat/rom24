@@ -41,9 +41,10 @@ def _port_version():
     if head is None or head.returncode != 0:
         return "unknown"
     text = "git %s" % head.stdout.strip()
-    # Everything the port runs from: code, packs and area data.
-    dirty = _git("diff", "--quiet", "HEAD", "--", *PORT_SOURCES)
-    if dirty is not None and dirty.returncode == 1:
+    # Everything the port runs from: code, packs and area data. Untracked
+    # files count too (git diff leaves them out): a new area changes the world.
+    dirty = _git("status", "--porcelain", "--", *PORT_SOURCES)
+    if dirty is not None and dirty.returncode == 0 and dirty.stdout.strip():
         text += " + uncommitted changes in %s" % ", ".join(PORT_SOURCES)
     return text
 

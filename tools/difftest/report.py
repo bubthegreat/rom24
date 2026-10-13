@@ -9,9 +9,15 @@ allowlist. The first RNG divergence after a seed (or after the counts
 agreed again) is a DRIFT START: the same seed and the same count mean
 the same generator state, so equal counts are back in step.
 
-Timing is compared too. A cmd, seed or rng step whose prompt came at a
-different pass on each server gives a "timing" hunk; so does a login
-whose nanny prompts came at different passes. A cmd, seed or rng step
+Timing is compared too. A cmd, seed, rng or wait step whose prompt came
+at a different pass on each server gives a "timing" hunk ("ended at pass
+N"); so does a login whose nanny prompts came at different passes
+("prompts at passes ..."). In every step, each player's arrivals (the
+passes that brought output) and close (the pass at which the server
+closed the connection) are compared as well: "output at passes 1-3 5"
+or "no output", and "closed at pass N" or "not closed". The step's own
+player is left out of those two only when its step already has an
+"ended at pass" or "prompts at passes" hunk. A cmd, seed or rng step
 whose prompt came after pass 1 is flagged "lagged": the command waited on
 a wait state or behind an earlier line, so its step may hold other
 output, and its own reply may land in a later step. Telnet sequences
@@ -31,9 +37,10 @@ SIDES = ("stock", "port")
 TIMED = ("cmd", "seed", "rng", "wait")  # steps that end at a prompt the step's own line asked for
 LAG_KINDS = ("cmd", "seed", "rng")  # a late prompt is a lag; for "wait" (wait_out) waiting is the point
 # Every step compares, for each player, the passes that brought output on
-# each server. In a timed step and a login, the step's own player is left
-# out: its end pass ("ended at pass N") or its nanny rounds are compared
-# already.
+# each server, and the pass at which the server closed the connection. In
+# a timed step and a login that already has a timing hunk ("ended at pass
+# N" or the nanny rounds), the step's own player is left out, so the same
+# difference is not reported twice.
 OWN_TIMING_KINDS = TIMED + ("login",)
 RNG_RE = re.compile(r"RNG calls: \d+")
 TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
@@ -53,6 +60,7 @@ class StepRecord:
     rounds: dict = None  # login: side -> passes to each nanny prompt, round by round
     ends: dict = field(default_factory=dict)  # side -> how the step ended: "prompt", "pager" or "closed"
     arrivals: dict = field(default_factory=dict)  # player -> side -> every pass that brought output
+    closes: dict = field(default_factory=dict)  # player -> side -> the pass at which the connection closed
     iac: dict = field(default_factory=dict)  # player -> side -> telnet sequences, by name
     note: str = ""
 
@@ -162,12 +170,16 @@ def analyze(run, allows=None):
         timing = _timing_hunk(step)
         if timing is not None:
             add(step.who, timing)
-        for player, sides in step.arrivals.items():
-            if player == step.who and step.kind in OWN_TIMING_KINDS:
-                continue
+        for player in dict.fromkeys([*step.arrivals, *step.closes]):
+            if player == step.who and step.kind in OWN_TIMING_KINDS and timing is not None:
+                continue  # the step's own timing hunk covers it
+            sides = step.arrivals.get(player, {})
             stock, port = list(sides.get("stock") or []), list(sides.get("port") or [])
             if stock != port:
                 add(player, normalize.Hunk("timing", [_arrival(port)], [_arrival(stock)]))
+            sides = step.closes.get(player, {})
+            if sides.get("stock") != sides.get("port"):
+                add(player, normalize.Hunk("timing", [_closed(sides.get("port"))], [_closed(sides.get("stock"))]))
 
         for player, out in step.outputs.items():
             port, stock = out.get("port", ""), out.get("stock", "")
@@ -206,6 +218,11 @@ def _arrival(passes):
         prev = cur
     runs.append((start, prev))
     return "output at passes " + " ".join(str(a) if a == b else "%d-%d" % (a, b) for a, b in runs)
+
+
+def _closed(at):
+    """ "closed at pass N", or "not closed" in this step."""
+    return "not closed" if at is None else "closed at pass %d" % at
 
 
 def _timing_hunk(step):

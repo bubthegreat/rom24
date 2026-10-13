@@ -172,6 +172,27 @@ def test_a_line_regex_covers_a_lone_cr_only_when_it_names_it():
     assert allowlist.find("smoke", hunk, [named]) is named
 
 
+def test_a_lone_cr_must_be_matched_as_a_cr_at_its_place():
+    """Naming the CR somewhere in the regex is not enough: the CR in the
+    line must be matched as a CR, at its place, not by a wildcard."""
+    hunk = normalize.Hunk("changed", ["Hello\rWorld"], ["Hello"])
+    for regex in (r"Hello.*|\r", r"Hello(\r|.)World", r"Hello.World", r"Hello\sWorld"):
+        allow = allowlist.Allow("*", [regex], [r"Hello"], RULING)
+        assert allowlist.find("smoke", hunk, [allow]) is None, regex
+    for regex in (r"Hello\r.*", r"Hello[\r]World"):
+        allow = allowlist.Allow("*", [regex], [r"Hello"], RULING)
+        assert allowlist.find("smoke", hunk, [allow]) is allow, regex
+
+
+def test_a_lone_cr_can_be_named_with_a_raw_cr_too():
+    hunk = normalize.Hunk("changed", ["Hello\rWorld"], ["Hello"])
+    raw = allowlist.Allow("*", ["Hello\rWorld"], [r"Hello"], RULING)  # a real CR, not backslash-r
+    assert allowlist.find("smoke", hunk, [raw]) is raw
+    two = normalize.Hunk("changed", ["a\rb\rc"], ["Hello"])
+    first_only = allowlist.Allow("*", ["a\rb.c"], [r"Hello"], RULING)
+    assert allowlist.find("smoke", two, [first_only]) is None, "each CR must be matched as a CR"
+
+
 def test_an_allow_matches_by_scenario_glob_kind_and_each_line_in_full():
     allow = allowlist.Allow("smoke*", [r"Port says \w+"], [r"Stock says \w+"], RULING)
     hunk = _hunk("Port says hi", "Stock says hi")
@@ -455,6 +476,16 @@ def test_a_seed_step_at_different_passes_is_a_timing_hunk_in_the_report():
     assert [h.hunk.kind for h in report.analyze(_run(step), allows=[]).hunks] == ["timing"]
 
 
+@pytest.mark.parametrize("kind", ["seed", "rng"])
+def test_a_seed_or_rng_step_with_a_timing_hunk_does_not_compare_its_own_players_arrivals_again(kind):
+    step = _step(1, "Imp: x", kind=kind, who="Imp", rng=(5, 5) if kind == "rng" else None, passes=(1, 3))
+    step.arrivals = {"Imp": {"stock": [1], "port": [3]}}
+    hunks = report.analyze(_run(step), allows=[]).hunks
+    assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", ["ended at pass 3"], ["ended at pass 1"])
+    ]
+
+
 def test_a_seed_step_whose_prompt_came_at_pass_two_is_a_lag():
     analysis = report.analyze(_run(_step(1, "Imp: rngseed 5", kind="seed", who="Imp", passes=(2, 2))), allows=[])
     assert analysis.steps[0].lagged is True
@@ -590,10 +621,13 @@ class _FakeClient:
 
     closed_at = None
     late = None  # pass -> text that only a waiting read (the end-of-step grace) picks up
+    late_close = None  # pass from which only a waiting read sees the close
 
     def pump(self, wait=0.0):
         if wait and self.late and self.server.passes in self.late:
             self.text += self.late.pop(self.server.passes)
+        if wait and self.late_close is not None and self.server.passes >= self.late_close:
+            self.closed = True
         parts = self.script.pop(self.server.passes, "")
         for part in [parts] if isinstance(parts, str) else parts:
             if isinstance(part, str):
@@ -781,6 +815,116 @@ def test_the_step_players_own_arrivals_are_not_compared_twice_in_a_timed_step():
     ]
 
 
+def test_output_in_the_last_pass_and_in_its_late_bytes_counts_that_pass_once():
+    s, run = _session({2: "a\n\r"}, {2: "a\r\nb\r\n"})
+    s.players["Mort"]["stock"].late = {2: "b\n\r"}
+    s.step(2)
+    assert run.steps[-1].arrivals == {"Mort": {"stock": [2], "port": [2]}}
+    assert report.analyze(run, allows=[]).hunks == []
+
+
+def test_the_step_players_own_arrivals_are_compared_when_both_servers_end_at_the_same_pass():
+    """No "ended at pass" hunk covers them then: same end, same text, but
+    the port sent part of the reply two passes early."""
+    s, run = _session({3: "X\n\r\n\r<<20>> "}, {1: "X\r\n", 3: "\r\n<<20>> "})
+    s.cmd("Mort", "look")
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", "Mort", ["output at passes 1 3"], ["output at passes 3"])
+    ]
+
+
+def test_a_bystanders_output_at_different_passes_inside_a_login_is_a_timing_hunk(monkeypatch):
+    """The nanny rounds are the same on both servers; only the bystander
+    differs."""
+    s, run = _players_session({"Imp": ({1: "Boo\n\r<<20>> "}, {2: "Boo\r\n<<20>> "})})
+    replies = ["Welcome.\n<20hp 100m 100mv> ", "Prompt set to <<%h>>\n<<20>> "]
+    monkeypatch.setattr(scenario, "Client", lambda side, port, timeout: _NannyClient(s.servers[side], 2, replies))
+    s.login("Mort")
+    assert run.steps[0].rounds == {"stock": [2, 1], "port": [2, 1]}
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.step.index, h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        (1, "timing", "Imp", ["output at passes 2"], ["output at passes 1"])
+    ]
+
+
+@pytest.mark.parametrize("kind", ["seed", "rng"])
+def test_a_bystanders_output_at_different_passes_inside_seed_and_rng_steps_is_a_timing_hunk(kind):
+    reply = "RNG calls: 4\n\r<<20>> " if kind == "rng" else "<<20>> "
+    s, run = _players_session(
+        {"Imp": ({3: reply}, {3: reply.replace("\n\r", "\r\n")}), "Mort": ({1: "Boo\n\r"}, {2: "Boo\r\n"})}
+    )
+    s.imp = "Imp"
+    if kind == "seed":
+        s.seed(5)
+    else:
+        s.rngcheck()
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", "Mort", ["output at passes 2"], ["output at passes 1"])
+    ]
+
+
+def test_a_bystanders_close_at_different_passes_inside_a_step_is_a_timing_hunk():
+    """A close sends no bytes, and the "[connection closed]" mark looks the
+    same on both sides. The pass of the close is compared."""
+    s, run = _players_session({"Mort": ({}, {}), "Imp": ({}, {})})
+    s.players["Imp"]["stock"].closed_at = 3
+    s.players["Imp"]["port"].closed_at = 5
+    s.step(10)
+    step = run.steps[-1]
+    assert step.closes == {"Imp": {"stock": 3, "port": 5}}
+    assert step.outputs["Imp"]["stock"] == step.outputs["Imp"]["port"]
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", "Imp", ["closed at pass 5"], ["closed at pass 3"])
+    ]
+
+
+def test_a_bystanders_close_at_different_passes_inside_a_cmd_is_a_timing_hunk():
+    s, run = _players_session({"Mort": ({6: "Ok.\n\r<<20>> "}, {6: "Ok.\r\n<<20>> "}), "Imp": ({}, {})})
+    s.players["Imp"]["stock"].closed_at = 2
+    s.players["Imp"]["port"].closed_at = 5
+    s.cmd("Mort", "disconnect imp")
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", "Imp", ["closed at pass 5"], ["closed at pass 2"])
+    ]
+
+
+@pytest.mark.parametrize("kind", ["step", "drain"])
+def test_a_players_close_at_different_passes_in_a_step_or_drain_is_a_timing_hunk(kind):
+    s, run = _session({}, {})
+    s.players["Mort"]["stock"].closed_at = 3
+    s.players["Mort"]["port"].closed_at = 5
+    if kind == "step":
+        s.step(10)
+    else:
+        s.drain()
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", "Mort", ["closed at pass 5"], ["closed at pass 3"])
+    ]
+    s, run = _session({}, {})
+    s.players["Mort"]["stock"].closed_at = 3
+    if kind == "step":
+        s.step(10)
+    else:
+        s.drain()
+    assert [(h.hunk.port, h.hunk.stock) for h in report.analyze(run, allows=[]).hunks if h.hunk.kind == "timing"] == [
+        (["not closed"], ["closed at pass 3"])
+    ]
+
+
+def test_a_close_seen_only_by_the_end_of_step_read_counts_for_the_last_pass():
+    s, run = _session({}, {})
+    s.players["Mort"]["stock"].late_close = 2
+    s.players["Mort"]["port"].closed_at = 2
+    s.step(2)
+    assert run.steps[-1].closes == {"Mort": {"stock": 2, "port": 2}}
+    assert report.analyze(run, allows=[]).hunks == []
+
+
 def test_a_pass_that_brings_only_a_telnet_sequence_counts_as_output():
     s, run = _session({2: [["GA"]]}, {})
     s.step(3)
@@ -820,6 +964,43 @@ def test_the_default_report_path_is_outside_the_working_dir(tmp_path, monkeypatc
         assert path.name.startswith("difftest-smoke-") and path.suffix == ".md"
     finally:
         path.unlink()
+
+
+def test_port_sources_name_every_dir_the_port_runs_from():
+    """Code, packs, area JSON (settings.AREAS_DIR) and the legacy area dir
+    (settings.AREA_DIR: area.lst, helps, socials)."""
+    from tools.difftest import __main__ as cli
+
+    assert set(cli.PORT_SOURCES) == {"src/rom24", "src/packs", "src/areas", "src/area"}
+    for source in cli.PORT_SOURCES:
+        assert (REPO / source).is_dir(), source
+
+
+def test_the_port_label_flags_untracked_and_changed_files_in_the_port_sources(tmp_path, monkeypatch):
+    from tools.difftest import __main__ as cli
+
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    (tmp_path / "src" / "rom24").mkdir(parents=True)
+    (tmp_path / "src" / "rom24" / "a.py").write_text("x = 1\n")
+    (tmp_path / "notes.txt").write_text("n\n")
+    git("add", "-A")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "base")
+    monkeypatch.setattr(cli, "REPO", tmp_path)
+    assert "uncommitted" not in cli._port_version()
+    (tmp_path / "notes.txt").write_text("changed outside the port\n")
+    (tmp_path / "scratch.md").write_text("untracked outside the port\n")
+    assert "uncommitted" not in cli._port_version()
+    new_area = tmp_path / "src" / "areas" / "newarea"
+    new_area.mkdir(parents=True)
+    (new_area / "area.json").write_text("{}\n")
+    assert "uncommitted changes" in cli._port_version(), "an untracked new area changes the port's world"
+    new_area.joinpath("area.json").unlink()
+    assert "uncommitted" not in cli._port_version()
+    (tmp_path / "src" / "rom24" / "a.py").write_text("x = 2\n")
+    assert "uncommitted changes" in cli._port_version()
 
 
 # --- end to end: both real servers --------------------------------------------
