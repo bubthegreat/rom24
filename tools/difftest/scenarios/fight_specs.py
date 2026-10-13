@@ -8,7 +8,7 @@ dragon), then a spell by its level. Each fight is seeded, with an
 rngcheck every round (see _fights.py), and runs until stock shows the
 warrior a cast (CAST_MARKS), for at most 60 rounds; the mob gets 6000
 hit points so that it lives long enough to cast. A save makes most
-affect spells silent (magic.c saves_spell 216-240: 50 + (victim level -
+affect spells silent (magic.c saves_spell 216-235: 50 + (victim level -
 caster level) * 5), so the warrior is level 10, below most casters. The mob starts
 each fight (`force foe kill`): the sorcerer and the powerful mage are
 invisible, and the imp sees them with holylight but the warrior does

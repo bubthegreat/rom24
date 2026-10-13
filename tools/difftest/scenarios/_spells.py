@@ -50,7 +50,7 @@ A cast at the mob first gets a fresh one: `purge` (the room's NPCs and
 objects, act_wiz.c do_purge 2555-2577), `load mob 3065` (Midgaard's
 beggar: a human sentinel with no spec_fun and no immunities), then its
 hit points and its level. Its level is the caster's, so saves_spell
-(magic.c 216-240) gives both outcomes over the sweep. The gate, summon,
+(magic.c 216-235) gives both outcomes over the sweep. The gate, summon,
 portal and nexus target is a kitten in The Void. A short section casts
 at mud school's monster too, whose race is immune to charm and summon
 and vulnerable to magic.
@@ -690,7 +690,7 @@ def tick_section(sweep):
     - HALF_SAVERS kittens stand at that save level (the cleric's plague
       is level * 3/4, the carrier's spread one less, the save two less
       again: 19 at level 30, 35 at level 51), so each saves half the time
-      (magic.c saves_spell 216-240). A change of the save level moves
+      (magic.c saves_spell 216-235). A change of the save level moves
       that roll: a save skips the number_bits(4) draw, so the rngcheck
       sees it (review round 2, I2).
 
