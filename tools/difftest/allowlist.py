@@ -217,6 +217,115 @@ class LineEndAllow:
         )
 
 
+@functools.lru_cache(maxsize=None)
+def named_ruling(name):
+    """The text of the Global Constraints ruling written "*<name>:*",
+    white space squashed (from the SDD copy, or the plan's)."""
+    pattern = re.compile(r"\*%s:\*(.*?)(?=\n\s*- |\Z)" % re.escape(name), re.S)
+    for path in (SDD_CONSTRAINTS, PLAN):
+        if path.is_file():
+            found = pattern.search(path.read_text())
+            if found:
+                return _squash(found.group(1))
+    return ""
+
+
+def _quotes_ruling(reason, name):
+    ruling = named_ruling(name)
+    return bool(ruling) and any(len(_squash(q)) >= MIN_QUOTE and _squash(q) in ruling for q in quotes(reason))
+
+
+def _needs_step(kind_name, step):
+    if not isinstance(step, str) or not step or step == "*":
+        raise ValueError("a %s must name its step (a step-label glob other than \"*\"): %r" % (kind_name, step))
+
+
+# Stock act_wiz.c do_sockets 4064-4070: "[%3d %2d] %s@%s".
+SOCKETS_LINE_RE = re.compile(r"\[(?P<number>[ \d]{2}\d) (?P<state>[ \d]\d)\] (?P<name>\S+)@(?P<host>\S+)")
+PORT_HOST = "127.0.0.1"  # the port's host: the client's IP address
+STOCK_HOST = "localhost"  # stock's: its reverse-DNS name for 127.0.0.1
+
+
+@dataclass(frozen=True)
+class SocketsAllow:
+    """A "changed" `sockets` hunk whose lines differ only in the
+    descriptor number and the host (the "Environment numbers" and "Hosts
+    are IP addresses" rulings; see tests/tools/test_allowlist_environment.py).
+    The connected state, the name, the order and the line count must
+    match, and the hosts must be the port's 127.0.0.1 and stock's
+    localhost. Its reason quotes both rulings, and it names its step."""
+
+    scenario_glob: str
+    reason: str
+    step: str = "*"
+    kind = "changed"
+
+    def __post_init__(self):
+        _needs_step("SocketsAllow", self.step)
+        for name in ("Environment numbers", "Hosts are IP addresses"):
+            if not _quotes_ruling(self.reason, name):
+                raise ValueError(
+                    "a SocketsAllow reason must quote, word for word, %d or more characters of the %r ruling: %r"
+                    % (MIN_QUOTE, name, self.reason)
+                )
+
+    def covers(self, scenario, hunk, step=None):
+        if step is None or not fnmatch.fnmatchcase(step, self.step):
+            return False
+        if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
+            return False
+        if not hunk.port or len(hunk.port) != len(hunk.stock):
+            return False
+        for port, stock in zip(hunk.port, hunk.stock):
+            p, s = SOCKETS_LINE_RE.fullmatch(port), SOCKETS_LINE_RE.fullmatch(stock)
+            if p is None or s is None:
+                return False
+            if (p["state"], p["name"]) != (s["state"], s["name"]):
+                return False
+            if (p["host"], s["host"]) != (PORT_HOST, STOCK_HOST):
+                return False
+        return True
+
+
+# Stock db.c do_dump 2814-2891: a count, then "(%8d bytes)", and for some
+# lines ", %2d free (%d bytes)". The port writes the name and the count.
+DUMP_SIZES_RE = re.compile(r" \( *\d+ bytes\)(, +\d+ free \(\d+ bytes\))?$")
+
+
+@dataclass(frozen=True)
+class DumpSizesAllow:
+    """A "changed" mem.dmp hunk whose stock lines equal the port's once
+    the byte sizes and free counts are taken off (the "Environment
+    numbers" ruling). Every stock line must carry them, and the counts
+    must match. Its reason quotes the ruling, and it names its step."""
+
+    scenario_glob: str
+    reason: str
+    step: str = "*"
+    kind = "changed"
+
+    def __post_init__(self):
+        _needs_step("DumpSizesAllow", self.step)
+        if not _quotes_ruling(self.reason, "Environment numbers"):
+            raise ValueError(
+                "a DumpSizesAllow reason must quote, word for word, %d or more characters of the "
+                '"Environment numbers" ruling: %r' % (MIN_QUOTE, self.reason)
+            )
+
+    def covers(self, scenario, hunk, step=None):
+        if step is None or not fnmatch.fnmatchcase(step, self.step):
+            return False
+        if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
+            return False
+        if not hunk.port or len(hunk.port) != len(hunk.stock):
+            return False
+        for port, stock in zip(hunk.port, hunk.stock):
+            bare, taken = DUMP_SIZES_RE.subn("", stock)
+            if not taken or bare != port:
+                return False
+        return True
+
+
 def find(scenario, hunk, allows=None, step=None):
     """The first Allow that covers ``hunk`` (in the step labelled
     ``step``), or None."""
@@ -446,10 +555,11 @@ ALLOWS += [
         kind="changed",
         step="Harnessimp: wizhelp",
     ),
-    # memory (step 62): the help count holds the port's DEBUG, OWHERE and
-    # SSET helps (db.c do_memory 2768, top_help).
+    # memory (imm_info step 62, imm_world's memory steps): the help count
+    # holds the port's DEBUG, OWHERE and SSET helps (db.c do_memory 2768,
+    # top_help).
     Allow(
-        "imm_info",
+        "imm_*",
         _exact("Helps     251"),
         _exact("Helps     248"),
         _PORT_HELPS,
@@ -480,4 +590,34 @@ ALLOWS += [
         kind="changed",
         step="Harnessimp: smote Harnessimp sees Viewer and Otherone near Oth",
     ),
+]
+
+# Task 16 fix round 1: the "Environment numbers" ruling (sockets numbers,
+# memory's allocator lines, mem.dmp sizes).
+_ENVIRONMENT = (
+    'PORT-DESIGN. Environment numbers: "shows each server\'s own OS socket descriptor numbers" and '
+    '"have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, '
+    "and db.c do_memory 2779-2785 its C string space and alloc_perm blocks."
+)
+_DUMP_SIZES = (
+    'PORT-DESIGN. Environment numbers: "neither are the byte sizes and free counts in `dump`\'s mem.dmp". '
+    "Stock db.c do_dump 2815-2893 writes each count with its C byte size, and some with a free count."
+)
+
+ALLOWS += [
+    # memory (imm_info step 62, imm_world's memory steps): stock's C
+    # allocator lines.
+    Allow(
+        "imm_*",
+        [],
+        [r"Strings +\d+ strings of +\d+ bytes \(max \d+\)\.", r"Perms +\d+ blocks  of +\d+ bytes\."],
+        _ENVIRONMENT,
+        kind="stock only",
+        step="Harnessimp: memory",
+    ),
+    # sockets: each server's own descriptor numbers, and the host.
+    SocketsAllow("imm_info", _ENVIRONMENT + " " + _HOSTS, step="Harnessimp: sockets*"),
+    SocketsAllow("imm_switch", _ENVIRONMENT + " " + _HOSTS, step="*: sockets"),
+    # dump's mem.dmp (imm_world): the byte sizes and free counts.
+    DumpSizesAllow("imm_world", _DUMP_SIZES, step="files: mem.dmp*"),
 ]
