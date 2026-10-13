@@ -40,6 +40,42 @@ from rom24 import settings
 from rom24.miniboa.telnet import TelnetClient
 from rom24.miniboa.telnet import ConnectionLost
 
+# select.select raises ValueError for any file descriptor of 1024 or above
+# (FD_SETSIZE). Stock comm.c uses select too, with the same 1024 limit, but
+# has no MAX_CONNECTIONS-style cap, so stock never reaches it. The port's
+# MAX_CONNECTIONS is 1000, so it can (parity wave 5 Task 4, backlog
+# Robustness 1).
+_SELECT_LIMIT = 1024
+
+
+def _fd(item):
+    return item if isinstance(item, int) else item.fileno()
+
+
+def wait_fds(rlist, wlist, timeout):
+    """select.select for the read and write lists, or select.poll once any
+    descriptor reaches FD_SETSIZE (1024). Below the limit this is exactly
+    select.select, so every test double that patches select.select keeps
+    working. rlist and wlist hold file descriptor numbers or objects with
+    fileno(), as select.select takes; the ready lists it returns hold the
+    same objects it was given, in the same two forms select.select uses."""
+    if all(_fd(i) < _SELECT_LIMIT for i in (*rlist, *wlist)):
+        readable, writable, _ = select.select(rlist, wlist, [], timeout)
+        return readable, writable
+    poller = select.poll()
+    rmap = {_fd(item): item for item in rlist}
+    wmap = {_fd(item): item for item in wlist}
+    for fd in rmap.keys() | wmap.keys():
+        mask = (select.POLLIN if fd in rmap else 0) | (select.POLLOUT if fd in wmap else 0)
+        poller.register(fd, mask)
+    readable, writable = [], []
+    for fd, event in poller.poll(None if timeout is None else timeout * 1000):
+        if fd in rmap and event & (select.POLLIN | select.POLLHUP | select.POLLERR):
+            readable.append(rmap[fd])
+        if fd in wmap and event & (select.POLLOUT | select.POLLERR):
+            writable.append(wmap[fd])
+    return readable, writable
+
 
 ## Cap sockets to 512 on Windows because winsock can only process 512 at time
 if sys.platform == "win32":
@@ -343,9 +379,10 @@ class TelnetServer(object):
                 if client.send_pending:
                     send_list.append(client.fileno)
 
-        ## Get active socket file descriptors from select.select()
+        ## Get active socket file descriptors from select.select() (or
+        ## select.poll once a descriptor reaches 1024; wait_fds).
         try:
-            rlist, slist, elist = select.select(recv_list, send_list, [], self.timeout)
+            rlist, slist = wait_fds(recv_list, send_list, self.timeout)
         except select.error as err:
             ## If we can't even use select(), game over man, game over
             logger.critical("SELECT socket error '{}'".format(str(err)))
@@ -425,7 +462,7 @@ class TelnetServer(object):
                 socks[sock] = client
         if not socks:
             return set()
-        _, out, _ = select.select([], list(socks), [], 0)
+        _, out = wait_fds([], list(socks), 0)
         return {socks[sock] for sock in out}
 
     def _add_client(self, sock, addr_tup):

@@ -4,13 +4,6 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
 
 ## Robustness
 
-1. **`select()` fails once a file descriptor reaches 1024** (wave 4 Task 4 re-review; `src/rom24/miniboa/asyncio.py:329-333`).
-   - `select.select` raises ValueError for any fd of 1024 or above. ValueError is not an OSError, so `except select.error` does not catch it. Every poll would then raise, and the boundary breaker would halt the server.
-   - MAX_CONNECTIONS is 1000. That leaves about 23 fds for everything else: log files, pfile writes and the listener.
-   - Stock ROM uses select too, but its FD_SETSIZE has the same 1024 limit, and it has no 1000-connection setting.
-   - Fix: switch miniboa's poll to `selectors.DefaultSelector` (epoll on Linux). Or lower MAX_CONNECTIONS to leave headroom.
-   - Size: about 40 lines in asyncio.py, plus a test that opens a socket on an fd above 1024 (raise RLIMIT_NOFILE in the test).
-
 3. **In real time, a lost link closes between passes** (wave 4 whole-branch review, Minor 2; `src/rom24/pyom.py` `on_disconnect`, called from miniboa's `TelnetServer.poll`).
    - What happens. miniboa polls several times a pulse. When a client hangs up, the next poll calls `on_disconnect`, and that closes the link at once, between two passes. `fcommand` is still set from the last pass, so write_to_buffer adds no leading line break. So anyone who typed a command in the last pulse sees the line on the prompt line: "<20hp 100m 100mv> Revb has lost his link."
    - Repro (the review's, on a real-time server with real sockets): two players in one room. One types a command, then the other hangs up within the same pulse. The first player sees "Revb has lost his link." after the prompt, on the same line. The review saw it 6 times out of 6.

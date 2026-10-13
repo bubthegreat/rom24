@@ -2,7 +2,6 @@ from collections import OrderedDict
 from types import MethodType
 import os
 import random
-import select
 import socket
 import time
 import logging
@@ -22,6 +21,7 @@ from rom24 import boundary
 from rom24 import lifecycle
 from rom24 import settings
 from rom24 import rng_trace
+from rom24.miniboa.asyncio import wait_fds
 from rom24.miniboa.telnet import GA, IAC, INPUT_CAP
 
 
@@ -192,7 +192,7 @@ def _writable(ds):
             socks.append(sock)
     ready = set()
     if socks:
-        _, out, _ = select.select([], socks, [], 0)
+        _, out = wait_fds([], socks, 0)
         ready = set(out)
     writable = []
     for d in ds:
@@ -1141,7 +1141,7 @@ def _lockstep_ready(sock):
     """Wait until sock can be read. False if the game is shutting down
     first (a signal sets done), so SIGTERM still stops a waiting server."""
     while not done:
-        ready, _, _ = select.select([sock], [], [], 0.25)
+        ready, _ = wait_fds([sock], [], 0.25)
         if ready:
             return True
     return False
