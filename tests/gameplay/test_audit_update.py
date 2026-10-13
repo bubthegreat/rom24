@@ -8,8 +8,9 @@ table is docs/superpowers/audits/2026-10-09-update_effects_special-audit.md.
 These files have no commands. tests/gameplay/test_audit_update_fuzz.py ticks
 update_handler instead of running commands.
 
-The RNG is pinned by monkeypatching game_utils.number_range (stock
-number_range / number_percent) and game_utils.number_bits (helpers.pin_bits).
+The RNG is pinned by monkeypatching game_utils.number_range,
+number_percent and number_bits (helpers.pin_bits): the stock functions of
+the same names.
 Tests that tick limit char_list to their own characters with
 helpers.tick_only (instance.characters is in insertion order, oldest
 first; stock's char_list is that order reversed, newest first). Every test that ticks
@@ -231,7 +232,8 @@ def test_char_update_sends_a_mob_out_of_its_zone_home(booted_world, monkeypatch,
     gains = []
     monkeypatch.setattr(update, "hit_gain", lambda ch: gains.append(ch) or 0)
     mob.hit = 1
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)  # number_percent() is 1
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: a)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     monkeypatch.setattr(update, "save_number", 5)
     _only(monkeypatch, mob)
     try:
@@ -614,7 +616,8 @@ def test_aggr_update_walks_char_list_newest_first(booted_world, monkeypatch, dis
         mob.act.rem_bit(merc.ACT_WIMPY)
     attacks = []
     monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: attacks.append((ch, victim)))
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: b)  # number_bits(1) != 0
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: b)
+    pin_bits(monkeypatch, lambda width: 1)  # number_bits(1) != 0 (update.c 1037)
     _awake_area(monkeypatch, _room(VOID))
     _only(monkeypatch, older, mob_old, newer, mob_new)
     try:
@@ -706,7 +709,7 @@ def test_spec_cast_undead_with_no_victim_picked_does_nothing(booted_world, monke
     mob = spawn_mob(CITYGUARD, room, level=20)
     mob.fighting, pc.fighting = pc, mob
     mob.position = pc.position = merc.POS_FIGHTING
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: b)  # never 0
+    pin_bits(monkeypatch, lambda width: (1 << width) - 1)  # number_bits(2) is never 0
     try:
         assert special.spec_cast_undead(mob) is False
         assert discord.drain() == []
@@ -725,8 +728,8 @@ def test_spec_thief_rolls_twice_when_the_first_roll_is_smaller(booted_world, mon
     victim.gold, victim.silver = 1000, 2000
     thief = spawn_mob(CITYGUARD, room, level=20)
     thief.gold = thief.silver = 0
+    pin_bits(monkeypatch, lambda width: 0)  # number_bits(5) == 0: try this victim (special.c 1014)
     rolls = {
-        (0, 31): [0],  # number_bits(5) == 0: try this victim
         (0, 20): [5],  # not caught
         (1, 20): [3, 15, 4, 12],  # gold: 3 < 10, so roll again: 15; silver: 4, 12
     }

@@ -319,7 +319,7 @@ def spec_cast_adept(ch):
         if (
             vch != ch
             and ch.can_see(vch)
-            and game_utils.number_range(0, 1) == 0
+            and game_utils.number_bits(1) == 0  # special.c 486
             and not vch.is_npc()
             and vch.level < 11
         ):
@@ -329,7 +329,7 @@ def spec_cast_adept(ch):
     if victim is None:
         return False
 
-    num = game_utils.number_range(0, 15)  # number_bits(4): 0-15, so case 0 (armor) can fire
+    num = game_utils.number_bits(4)  # special.c 494: switch (number_bits(4)), 0-15
     if num == 0:
         handler_game.act("$n utters the word 'abrazak'.", ch, None, None, merc.TO_ROOM)
         const.skill_table["armor"].spell_fun(
@@ -390,7 +390,8 @@ def spec_cast_cleric(ch):
     victim = None
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
-        if vch.fighting == ch and game_utils.number_range(0, 3) == 0:
+        # special.c 553, 604, 633, 685: number_bits(2) == 0
+        if vch.fighting == ch and game_utils.number_bits(2) == 0:
             victim = vch
             break
 
@@ -450,7 +451,8 @@ def spec_cast_judge(ch):
     victim = None
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
-        if vch.fighting == ch and game_utils.number_range(0, 3) == 0:
+        # special.c 553, 604, 633, 685: number_bits(2) == 0
+        if vch.fighting == ch and game_utils.number_bits(2) == 0:
             victim = vch
             break
 
@@ -470,8 +472,8 @@ def spec_cast_mage(ch):
     victim = None
     for vch_id in ch.in_room.people[:]:
         vch = instance.characters[vch_id]
-        # Stock: number_bits(2) == 0 (1/4 chance), not number_bits(1).
-        if vch.fighting == ch and game_utils.number_range(0, 3) == 0:
+        # special.c 553, 604, 633, 685: number_bits(2) == 0
+        if vch.fighting == ch and game_utils.number_bits(2) == 0:
             victim = vch
             break
 
@@ -531,7 +533,8 @@ def spec_cast_undead(ch):
     for vch_id in ch.in_room.people[:]:
 
         vch = instance.characters[vch_id]
-        if vch.fighting == ch and game_utils.number_range(0, 3) == 0:
+        # special.c 553, 604, 633, 685: number_bits(2) == 0
+        if vch.fighting == ch and game_utils.number_bits(2) == 0:
             victim = vch
             break
     if victim is None:
@@ -779,7 +782,7 @@ def spec_poison(ch):
     if (
         ch.position != merc.POS_FIGHTING
         or not ch.fighting
-        or game_utils.number_range(1, 100) > 2 * ch.level
+        or game_utils.number_percent() > 2 * ch.level  # special.c 987
     ):
         return False
     victim = ch.fighting
@@ -812,7 +815,7 @@ def spec_thief(ch):
         if (
             victim.is_npc()
             or victim.level >= merc.LEVEL_IMMORTAL
-            or game_utils.number_range(0, 31) != 0
+            or game_utils.number_bits(5) != 0  # special.c 1014
             or not ch.can_see(victim)
         ):
             continue

@@ -121,6 +121,7 @@ def test_troll_member_without_an_ogre_does_nothing(limbo):
 def test_adept_casts_on_a_low_level_player(limbo, monkeypatch):
     # number_bits(1) == 0 picks the player, and number_bits(4) == 0 is armor.
     pin_range(monkeypatch, lambda a, b: a)
+    pin_bits(monkeypatch, lambda width: 0)
     adept = spawn_mob(MOB_VNUM, limbo, level=30)
     newbie = make_pc(name="Newbie", room_vnum=merc.ROOM_VNUM_LIMBO, level=5)
 
