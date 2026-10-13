@@ -67,6 +67,11 @@ def process_input():
             # deactivated the client; close it now, so the room hears "$n
             # has lost $s link." in this pass's output, as in stock. The
             # next poll's on_disconnect then finds nothing left to close.
+            # A socket at end of file is readable, so stock resets the
+            # idle timer first (comm.c 736-738), then the read fails: the
+            # link-dead body starts its idle count from 0.
+            if d.character is not None and hasattr(d.character, "timer"):
+                d.character.timer = 0
             with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
                 close_lost_socket(d)
             continue
