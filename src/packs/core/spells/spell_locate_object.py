@@ -50,20 +50,21 @@ def spell_locate_object(ctx):
         while in_item.in_item:
             in_item = in_item.in_item
 
+        # Stock in_obj->in_room is set only by obj_to_room (handler.c
+        # 1773-1781), so it is NULL for an object a character carries; the
+        # port's in_room walks up through the carrier to its room.
+        holder = in_item.environment
+        room = holder if holder is not None and holder.is_room else None
         if in_item.in_living and ch.can_see(in_item.in_living):
             buf = "one is carried by %s\n" % state_checks.PERS(in_item.in_living, ch)
         else:
             # Stock prints in_room->vnum ("[[" / "]]" are the port's colour
             # escapes for "[" / "]").
-            if ch.is_immortal() and in_item.in_room is not None:
-                buf = "one is in %s [[Room %d]]\n" % (
-                    in_item.in_room.name,
-                    in_item.in_room.vnum,
-                )
+            if ch.is_immortal() and room is not None:
+                buf = "one is in %s [[Room %d]]\n" % (room.name, room.vnum)
             else:
-                buf = "one is in %s\n" % (
-                    "somewhere" if not in_item.in_room else in_item.in_room.name
-                )
+                # magic.c 3622-3625
+                buf = "one is in %s\n" % ("somewhere" if room is None else room.name)
         # Stock: buf[0] = UPPER(buf[0]).
         output += buf[:1].upper() + buf[1:]
 
