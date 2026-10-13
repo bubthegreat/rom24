@@ -1,0 +1,44 @@
+"""settings.py makes its data dirs at import. Two servers that boot at
+once on a fresh checkout (the differential harness starts several) both
+see a dir missing, and the second makedirs used to raise FileExistsError
+and kill that boot (parity wave 4, Task 9 fix round 1, finding M2).
+
+The test runs settings.py's module code with its dirs pointed into a temp
+dir that already exists, and with os.path.exists saying they do not: the
+other boot made them between the check and the makedirs.
+"""
+
+import os
+import runpy
+
+from rom24 import settings
+
+
+def test_a_dir_made_by_another_boot_after_the_check_does_not_raise(tmp_path, monkeypatch):
+    tmp_path = tmp_path / "race"  # the root conftest uses tmp_path/players itself
+    home = tmp_path / "home"
+    dirs = {
+        "PYROM_WORLD_DIR": tmp_path / "world",
+        "PYROM_PLAYER_DIR": tmp_path / "players",
+        "PYROM_SYSTEM_DIR": tmp_path / "system",
+    }
+    for name, path in dirs.items():
+        monkeypatch.setenv(name, str(path))
+    monkeypatch.setenv("HOME", str(home))
+    raced = [home / "rom24", *dirs.values(), tmp_path / "world" / "instances"]
+    for path in raced:
+        path.mkdir(parents=True)
+
+    real_exists = os.path.exists
+    inside = str(tmp_path)
+
+    def exists(path):
+        # The other boot made every temp dir after this boot looked.
+        if str(path).startswith(inside) and os.path.isdir(path):
+            return False
+        return real_exists(path)
+
+    monkeypatch.setattr(os.path, "exists", exists)
+    runpy.run_path(settings.__file__, run_name="settings_race_check")
+    for path in raced:
+        assert path.is_dir()

@@ -69,7 +69,10 @@ for mydir in (
     INSTANCE_DIR,
 ):
     if not os.path.exists(mydir):
-        os.makedirs(mydir)
+        # exist_ok: another server booting at the same time may make the
+        # dir between the check and this call (the differential harness
+        # boots several at once).
+        os.makedirs(mydir, exist_ok=True)
 
 for rom24_file in (INSTANCE_NUM_FILE, AREA_LIST_FILE):
     if not os.path.exists(rom24_file):
