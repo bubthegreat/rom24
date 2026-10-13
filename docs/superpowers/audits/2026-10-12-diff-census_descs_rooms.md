@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 686e7ab |
+| Port | git 516dd9e |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 1: 8 hunks not allowed (1 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
-| Steps | 1290, 1367 passes |
+| Steps | 1778, 1855 passes |
 
 ## Summary
 
@@ -26,1288 +26,1776 @@
 | 6 | Harnessimp: rngseed 301 | 1 (prompt) / 1 (prompt) |  | same |
 | 7 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
 | 8 | Harnessimp: holylight | 1 (prompt) / 1 (prompt) |  | same |
-| 9 | Harnessimp: rngseed 9000 | 1 (prompt) / 1 (prompt) |  | same |
-| 10 | Harnessimp: goto 1206 | 1 (prompt) / 1 (prompt) |  | same |
-| 11 | Harnessimp: look crater | 1 (prompt) / 1 (prompt) |  | same |
-| 12 | Harnessimp: goto 1207 | 1 (prompt) / 1 (prompt) |  | same |
-| 13 | Harnessimp: look rose-brambled | 1 (prompt) / 1 (prompt) |  | same |
-| 14 | Harnessimp: look rosewood | 1 (prompt) / 1 (prompt) |  | same |
-| 15 | Harnessimp: look stark | 1 (prompt) / 1 (prompt) |  | same |
-| 16 | Harnessimp: look print | 1 (prompt) / 1 (prompt) |  | same |
-| 17 | Harnessimp: look yeats | 1 (prompt) / 1 (prompt) |  | same |
-| 18 | Harnessimp: look chandler | 1 (prompt) / 1 (prompt) |  | same |
-| 19 | Harnessimp: look barrie | 1 (prompt) / 1 (prompt) |  | same |
-| 20 | Harnessimp: look tennyson | 1 (prompt) / 1 (prompt) |  | same |
-| 21 | Harnessimp: look battered | 1 (prompt) / 1 (prompt) |  | same |
-| 22 | Harnessimp: look dusty | 1 (prompt) / 1 (prompt) |  | same |
-| 23 | Harnessimp: goto 1209 | 1 (prompt) / 1 (prompt) |  | same |
-| 24 | Harnessimp: look tools | 1 (prompt) / 1 (prompt) |  | same |
-| 25 | Harnessimp: look clutter | 1 (prompt) / 1 (prompt) |  | same |
-| 26 | Harnessimp: goto 1210 | 1 (prompt) / 1 (prompt) |  | same |
-| 27 | Harnessimp: look desk | 1 (prompt) / 1 (prompt) |  | same |
-| 28 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 29 | Harnessimp: look bookshelf | 1 (prompt) / 1 (prompt) |  | same |
-| 30 | Harnessimp: goto 1211 | 1 (prompt) / 1 (prompt) |  | same |
-| 31 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 32 | Harnessimp: goto 1212 | 1 (prompt) / 1 (prompt) |  | same |
-| 33 | Harnessimp: look sky | 1 (prompt) / 1 (prompt) |  | same |
-| 34 | Harnessimp: look floor | 1 (prompt) / 1 (prompt) |  | same |
-| 35 | Harnessimp: goto 1218 | 1 (prompt) / 1 (prompt) |  | same |
-| 36 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 37 | Harnessimp: goto 1220 | 1 (prompt) / 1 (prompt) |  | same |
-| 38 | Harnessimp: look clouds | 1 (prompt) / 1 (prompt) |  | same |
-| 39 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 40 / 40 | same |
-| 40 | Harnessimp: rngseed 9003 | 1 (prompt) / 1 (prompt) |  | same |
-| 41 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 42 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 43 | Harnessimp: goto 3003 | 1 (prompt) / 1 (prompt) |  | same |
-| 44 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 45 | Harnessimp: goto 3007 | 1 (prompt) / 1 (prompt) |  | same |
-| 46 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
-| 47 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 48 | Harnessimp: goto 3009 | 1 (prompt) / 1 (prompt) |  | same |
-| 49 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 50 | Harnessimp: look danish | 1 (prompt) / 1 (prompt) |  | same |
-| 51 | Harnessimp: goto 3010 | 1 (prompt) / 1 (prompt) |  | same |
-| 52 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 53 | Harnessimp: goto 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 54 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 55 | Harnessimp: goto 3014 | 1 (prompt) / 1 (prompt) |  | same |
-| 56 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 57 | Harnessimp: goto 3020 | 1 (prompt) / 1 (prompt) |  | same |
-| 58 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 59 | Harnessimp: goto 3026 | 1 (prompt) / 1 (prompt) |  | same |
-| 60 | Harnessimp: look guild | 1 (prompt) / 1 (prompt) |  | same |
-| 61 | Harnessimp: goto 3028 | 1 (prompt) / 1 (prompt) |  | same |
-| 62 | Harnessimp: look furniture | 1 (prompt) / 1 (prompt) |  | same |
-| 63 | Harnessimp: goto 3031 | 1 (prompt) / 1 (prompt) |  | same |
-| 64 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 65 | Harnessimp: goto 3033 | 1 (prompt) / 1 (prompt) |  | same |
-| 66 | Harnessimp: look scrolls | 1 (prompt) / 1 (prompt) |  | same |
-| 67 | Harnessimp: look books | 1 (prompt) / 1 (prompt) |  | same |
-| 68 | Harnessimp: look jars | 1 (prompt) / 1 (prompt) |  | same |
-| 69 | Harnessimp: goto 3034 | 1 (prompt) / 1 (prompt) |  | same |
-| 70 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 71 | Harnessimp: look desk | 1 (prompt) / 1 (prompt) |  | same |
-| 72 | Harnessimp: look oil | 1 (prompt) / 1 (prompt) |  | same |
-| 73 | Harnessimp: goto 3035 | 1 (prompt) / 1 (prompt) |  | same |
-| 74 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 75 | Harnessimp: look pot | 1 (prompt) / 1 (prompt) |  | same |
-| 76 | Harnessimp: look table | 1 (prompt) / 1 (prompt) |  | same |
-| 77 | Harnessimp: look fireplace | 1 (prompt) / 1 (prompt) |  | same |
-| 78 | Harnessimp: goto 3040 | 1 (prompt) / 1 (prompt) |  | same |
-| 79 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 80 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
-| 81 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 82 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 83 | Harnessimp: goto 3041 | 1 (prompt) / 1 (prompt) |  | same |
-| 84 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 85 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
-| 86 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 87 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 88 | Harnessimp: goto 3042 | 1 (prompt) / 1 (prompt) |  | same |
-| 89 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 90 | Harnessimp: goto 3043 | 1 (prompt) / 1 (prompt) |  | same |
-| 91 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 92 | Harnessimp: look letters | 1 (prompt) / 1 (prompt) |  | same |
-| 93 | Harnessimp: goto 3047 | 1 (prompt) / 1 (prompt) |  | same |
-| 94 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 95 | Harnessimp: goto 3051 | 1 (prompt) / 1 (prompt) |  | same |
-| 96 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 97 | Harnessimp: look opening | 1 (prompt) / 1 (prompt) |  | same |
-| 98 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 99 | Harnessimp: goto 3052 | 1 (prompt) / 1 (prompt) |  | same |
-| 100 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 101 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
-| 102 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 103 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 104 | Harnessimp: goto 3053 | 1 (prompt) / 1 (prompt) |  | same |
-| 105 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 106 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
-| 107 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 108 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 109 | Harnessimp: goto 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 110 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 111 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
-| 112 | Harnessimp: goto 3104 | 1 (prompt) / 1 (prompt) |  | same |
-| 113 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 114 | Harnessimp: goto 3111 | 1 (prompt) / 1 (prompt) |  | same |
-| 115 | Harnessimp: look building | 1 (prompt) / 1 (prompt) |  | same |
-| 116 | Harnessimp: goto 3120 | 1 (prompt) / 1 (prompt) |  | same |
-| 117 | Harnessimp: look chain | 1 (prompt) / 1 (prompt) |  | same |
-| 118 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 119 | Harnessimp: goto 3124 | 1 (prompt) / 1 (prompt) |  | same |
-| 120 | Harnessimp: look elm | 1 (prompt) / 1 (prompt) |  | same |
-| 121 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 122 | Harnessimp: look grate | 1 (prompt) / 1 (prompt) |  | same |
-| 123 | Harnessimp: goto 3138 | 1 (prompt) / 1 (prompt) |  | same |
-| 124 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
-| 125 | Harnessimp: goto 3142 | 1 (prompt) / 1 (prompt) |  | same |
-| 126 | Harnessimp: look arms | 1 (prompt) / 1 (prompt) |  | same |
-| 127 | Harnessimp: goto 3143 | 1 (prompt) / 1 (prompt) |  | same |
+| 9 | Harnessimp: goto 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 10 | Harnessimp: remove banner | 1 (prompt) / 1 (prompt) |  | same |
+| 11 | Harnessimp: remove vest | 1 (prompt) / 1 (prompt) |  | same |
+| 12 | Harnessimp: remove sword | 1 (prompt) / 1 (prompt) |  | same |
+| 13 | Harnessimp: remove shield | 1 (prompt) / 1 (prompt) |  | same |
+| 14 | Harnessimp: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 15 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 16 | Harnessimp: rngseed 9000 | 1 (prompt) / 1 (prompt) |  | same |
+| 17 | Harnessimp: goto 1206 | 1 (prompt) / 1 (prompt) |  | same |
+| 18 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 19 | Harnessimp: look crater | 1 (prompt) / 1 (prompt) |  | same |
+| 20 | Harnessimp: goto 1207 | 1 (prompt) / 1 (prompt) |  | same |
+| 21 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 22 | Harnessimp: look rose-brambled | 1 (prompt) / 1 (prompt) |  | same |
+| 23 | Harnessimp: look rosewood | 1 (prompt) / 1 (prompt) |  | same |
+| 24 | Harnessimp: look stark | 1 (prompt) / 1 (prompt) |  | same |
+| 25 | Harnessimp: look print | 1 (prompt) / 1 (prompt) |  | same |
+| 26 | Harnessimp: look yeats | 1 (prompt) / 1 (prompt) |  | same |
+| 27 | Harnessimp: look chandler | 1 (prompt) / 1 (prompt) |  | same |
+| 28 | Harnessimp: look barrie | 1 (prompt) / 1 (prompt) |  | same |
+| 29 | Harnessimp: look tennyson | 1 (prompt) / 1 (prompt) |  | same |
+| 30 | Harnessimp: look battered | 1 (prompt) / 1 (prompt) |  | same |
+| 31 | Harnessimp: look dusty | 1 (prompt) / 1 (prompt) |  | same |
+| 32 | Harnessimp: goto 1209 | 1 (prompt) / 1 (prompt) |  | same |
+| 33 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 34 | Harnessimp: look tools | 1 (prompt) / 1 (prompt) |  | same |
+| 35 | Harnessimp: look clutter | 1 (prompt) / 1 (prompt) |  | same |
+| 36 | Harnessimp: goto 1210 | 1 (prompt) / 1 (prompt) |  | same |
+| 37 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 38 | Harnessimp: look desk | 1 (prompt) / 1 (prompt) |  | same |
+| 39 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 40 | Harnessimp: look bookshelf | 1 (prompt) / 1 (prompt) |  | same |
+| 41 | Harnessimp: goto 1211 | 1 (prompt) / 1 (prompt) |  | same |
+| 42 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 43 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 44 | Harnessimp: goto 1212 | 1 (prompt) / 1 (prompt) |  | same |
+| 45 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 46 | Harnessimp: look sky | 1 (prompt) / 1 (prompt) |  | same |
+| 47 | Harnessimp: look floor | 1 (prompt) / 1 (prompt) |  | same |
+| 48 | Harnessimp: goto 1218 | 1 (prompt) / 1 (prompt) |  | same |
+| 49 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 50 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 51 | Harnessimp: goto 1220 | 1 (prompt) / 1 (prompt) |  | same |
+| 52 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 53 | Harnessimp: look clouds | 1 (prompt) / 1 (prompt) |  | same |
+| 54 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 40 / 40 | same |
+| 55 | Harnessimp: rngseed 9003 | 1 (prompt) / 1 (prompt) |  | same |
+| 56 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 57 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 58 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 59 | Harnessimp: goto 3003 | 1 (prompt) / 1 (prompt) |  | same |
+| 60 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 61 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 62 | Harnessimp: goto 3007 | 1 (prompt) / 1 (prompt) |  | same |
+| 63 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 64 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
+| 65 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 66 | Harnessimp: goto 3009 | 1 (prompt) / 1 (prompt) |  | same |
+| 67 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 68 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 69 | Harnessimp: look danish | 1 (prompt) / 1 (prompt) |  | same |
+| 70 | Harnessimp: goto 3010 | 1 (prompt) / 1 (prompt) |  | same |
+| 71 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 72 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 73 | Harnessimp: goto 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 74 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 75 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 76 | Harnessimp: goto 3014 | 1 (prompt) / 1 (prompt) |  | same |
+| 77 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 78 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 79 | Harnessimp: goto 3020 | 1 (prompt) / 1 (prompt) |  | same |
+| 80 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 81 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 82 | Harnessimp: goto 3026 | 1 (prompt) / 1 (prompt) |  | same |
+| 83 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 84 | Harnessimp: look guild | 1 (prompt) / 1 (prompt) |  | same |
+| 85 | Harnessimp: goto 3028 | 1 (prompt) / 1 (prompt) |  | same |
+| 86 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 87 | Harnessimp: look furniture | 1 (prompt) / 1 (prompt) |  | same |
+| 88 | Harnessimp: goto 3031 | 1 (prompt) / 1 (prompt) |  | same |
+| 89 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 90 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 91 | Harnessimp: goto 3033 | 1 (prompt) / 1 (prompt) |  | same |
+| 92 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 93 | Harnessimp: look scrolls | 1 (prompt) / 1 (prompt) |  | same |
+| 94 | Harnessimp: look books | 1 (prompt) / 1 (prompt) |  | same |
+| 95 | Harnessimp: look jars | 1 (prompt) / 1 (prompt) |  | same |
+| 96 | Harnessimp: goto 3034 | 1 (prompt) / 1 (prompt) |  | same |
+| 97 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 98 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 99 | Harnessimp: look desk | 1 (prompt) / 1 (prompt) |  | same |
+| 100 | Harnessimp: look oil | 1 (prompt) / 1 (prompt) |  | same |
+| 101 | Harnessimp: goto 3035 | 1 (prompt) / 1 (prompt) |  | same |
+| 102 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 103 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 104 | Harnessimp: look pot | 1 (prompt) / 1 (prompt) |  | same |
+| 105 | Harnessimp: look table | 1 (prompt) / 1 (prompt) |  | same |
+| 106 | Harnessimp: look fireplace | 1 (prompt) / 1 (prompt) |  | same |
+| 107 | Harnessimp: goto 3040 | 1 (prompt) / 1 (prompt) |  | same |
+| 108 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 109 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 110 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
+| 111 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 112 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 113 | Harnessimp: goto 3041 | 1 (prompt) / 1 (prompt) |  | same |
+| 114 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 115 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 116 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
+| 117 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 118 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 119 | Harnessimp: goto 3042 | 1 (prompt) / 1 (prompt) |  | same |
+| 120 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 121 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 122 | Harnessimp: goto 3043 | 1 (prompt) / 1 (prompt) |  | same |
+| 123 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 124 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 125 | Harnessimp: look letters | 1 (prompt) / 1 (prompt) |  | same |
+| 126 | Harnessimp: goto 3047 | 1 (prompt) / 1 (prompt) |  | same |
+| 127 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 128 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 129 | Harnessimp: goto 3150 | 1 (prompt) / 1 (prompt) |  | same |
-| 130 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
-| 131 | Harnessimp: goto 3160 | 1 (prompt) / 1 (prompt) |  | same |
-| 132 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
-| 133 | Harnessimp: look bookcase | 1 (prompt) / 1 (prompt) |  | same |
-| 134 | Harnessimp: goto 3161 | 1 (prompt) / 1 (prompt) |  | same |
-| 135 | Harnessimp: look chest | 1 (prompt) / 1 (prompt) |  | same |
-| 136 | Harnessimp: goto 3170 | 1 (prompt) / 1 (prompt) |  | same |
-| 137 | Harnessimp: look puddle | 1 (prompt) / 1 (prompt) |  | same |
-| 138 | Harnessimp: goto 3200 | 1 (prompt) / 1 (prompt) |  | same |
-| 139 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 140 | Harnessimp: goto 3253 | 1 (prompt) / 1 (prompt) |  | same |
-| 141 | Harnessimp: look opening | 1 (prompt) / 1 (prompt) |  | same |
-| 142 | Harnessimp: goto 3334 | 1 (prompt) / 1 (prompt) |  | same |
-| 143 | Harnessimp: look tapestries | 1 (prompt) / 1 (prompt) |  | same |
-| 144 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 145 | Harnessimp: goto 3352 | 1 (prompt) / 1 (prompt) |  | same |
-| 146 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 147 | Harnessimp: look table | 1 (prompt) / 1 (prompt) |  | same |
-| 148 | Harnessimp: goto 3357 | 1 (prompt) / 1 (prompt) |  | same |
-| 149 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 150 | Harnessimp: goto 3358 | 1 (prompt) / 1 (prompt) |  | same |
-| 151 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 152 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 653 / 653 | same |
-| 153 | Harnessimp: rngseed 9004 | 1 (prompt) / 1 (prompt) |  | same |
-| 154 | Harnessimp: goto 315 | 1 (prompt) / 1 (prompt) |  | same |
-| 155 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 156 | Harnessimp: goto 324 | 1 (prompt) / 1 (prompt) |  | same |
-| 157 | Harnessimp: look pine | 1 (prompt) / 1 (prompt) |  | same |
-| 158 | Harnessimp: look mountains | 1 (prompt) / 1 (prompt) |  | same |
-| 159 | Harnessimp: goto 326 | 1 (prompt) / 1 (prompt) |  | same |
-| 160 | Harnessimp: look pool | 1 (prompt) / 1 (prompt) |  | same |
-| 161 | Harnessimp: goto 331 | 1 (prompt) / 1 (prompt) |  | same |
-| 162 | Harnessimp: look fireplace | 1 (prompt) / 1 (prompt) |  | same |
-| 163 | Harnessimp: goto 335 | 1 (prompt) / 1 (prompt) |  | same |
-| 164 | Harnessimp: look markers | 1 (prompt) / 1 (prompt) |  | same |
-| 165 | Harnessimp: goto 336 | 1 (prompt) / 1 (prompt) |  | same |
-| 166 | Harnessimp: look rock | 1 (prompt) / 1 (prompt) |  | same |
-| 167 | Harnessimp: goto 337 | 1 (prompt) / 1 (prompt) |  | same |
-| 168 | Harnessimp: look rock | 1 (prompt) / 1 (prompt) |  | same |
-| 169 | Harnessimp: goto 339 | 1 (prompt) / 1 (prompt) |  | same |
-| 170 | Harnessimp: look death | 1 (prompt) / 1 (prompt) |  | same |
-| 171 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
-| 172 | Harnessimp: look stones | 1 (prompt) / 1 (prompt) |  | same |
-| 173 | Harnessimp: goto 340 | 1 (prompt) / 1 (prompt) |  | same |
-| 174 | Harnessimp: look meat | 1 (prompt) / 1 (prompt) |  | same |
-| 175 | Harnessimp: goto 342 | 1 (prompt) / 1 (prompt) |  | same |
-| 176 | Harnessimp: look meat | 1 (prompt) / 1 (prompt) |  | same |
-| 177 | Harnessimp: goto 343 | 1 (prompt) / 1 (prompt) |  | same |
-| 178 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 179 | Harnessimp: goto 344 | 1 (prompt) / 1 (prompt) |  | same |
-| 180 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 181 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 182 / 182 | same |
-| 182 | Harnessimp: rngseed 9005 | 1 (prompt) / 1 (prompt) |  | same |
-| 183 | Harnessimp: goto 6000 | 1 (prompt) / 1 (prompt) |  | same |
-| 184 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 185 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 186 | Harnessimp: goto 6001 | 1 (prompt) / 1 (prompt) |  | same |
-| 187 | Harnessimp: look birds | 1 (prompt) / 1 (prompt) |  | same |
-| 188 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 189 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 190 | Harnessimp: goto 6002 | 1 (prompt) / 1 (prompt) |  | same |
-| 191 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 192 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 193 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 194 | Harnessimp: goto 6003 | 1 (prompt) / 1 (prompt) |  | same |
-| 195 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 196 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 197 | Harnessimp: goto 6004 | 1 (prompt) / 1 (prompt) |  | same |
-| 198 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 199 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 200 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 201 | Harnessimp: goto 6005 | 1 (prompt) / 1 (prompt) |  | same |
-| 202 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 203 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 204 | Harnessimp: goto 6006 | 1 (prompt) / 1 (prompt) |  | same |
-| 205 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 206 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 207 | Harnessimp: goto 6007 | 1 (prompt) / 1 (prompt) |  | same |
-| 208 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 209 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 210 | Harnessimp: goto 6008 | 1 (prompt) / 1 (prompt) |  | same |
-| 211 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 212 | Harnessimp: look stump | 1 (prompt) / 1 (prompt) |  | same |
-| 213 | Harnessimp: look stake | 1 (prompt) / 1 (prompt) |  | same |
-| 214 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 215 | Harnessimp: look log | 1 (prompt) / 1 (prompt) |  | same |
-| 216 | Harnessimp: goto 6009 | 1 (prompt) / 1 (prompt) |  | same |
-| 217 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 218 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 219 | Harnessimp: look cabin | 1 (prompt) / 1 (prompt) |  | same |
-| 220 | Harnessimp: goto 6010 | 1 (prompt) / 1 (prompt) |  | same |
-| 221 | Harnessimp: look table | 1 (prompt) / 1 (prompt) |  | same |
-| 222 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
-| 223 | Harnessimp: look bed | 1 (prompt) / 1 (prompt) |  | same |
-| 224 | Harnessimp: goto 6011 | 1 (prompt) / 1 (prompt) |  | same |
-| 225 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 226 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 227 | Harnessimp: goto 6012 | 1 (prompt) / 1 (prompt) |  | same |
-| 228 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 229 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 230 | Harnessimp: goto 6013 | 1 (prompt) / 1 (prompt) |  | same |
-| 231 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 232 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 233 | Harnessimp: goto 6014 | 1 (prompt) / 1 (prompt) |  | same |
-| 234 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 235 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 236 | Harnessimp: goto 6015 | 1 (prompt) / 1 (prompt) |  | same |
-| 237 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 238 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 239 | Harnessimp: goto 6016 | 1 (prompt) / 1 (prompt) |  | same |
-| 240 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 241 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 242 | Harnessimp: goto 6017 | 1 (prompt) / 1 (prompt) |  | same |
-| 243 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 244 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 245 | Harnessimp: goto 6018 | 1 (prompt) / 1 (prompt) |  | same |
-| 246 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 247 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 248 | Harnessimp: goto 6019 | 1 (prompt) / 1 (prompt) |  | same |
-| 249 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 250 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 251 | Harnessimp: goto 6020 | 1 (prompt) / 1 (prompt) |  | same |
+| 129 | Harnessimp: goto 3051 | 1 (prompt) / 1 (prompt) |  | same |
+| 130 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 131 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 132 | Harnessimp: look opening | 1 (prompt) / 1 (prompt) |  | same |
+| 133 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 134 | Harnessimp: goto 3052 | 1 (prompt) / 1 (prompt) |  | same |
+| 135 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 136 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 137 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
+| 138 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 139 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 140 | Harnessimp: goto 3053 | 1 (prompt) / 1 (prompt) |  | same |
+| 141 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 142 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 143 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
+| 144 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 145 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 146 | Harnessimp: goto 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 147 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 148 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 149 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
+| 150 | Harnessimp: goto 3104 | 1 (prompt) / 1 (prompt) |  | same |
+| 151 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 152 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 153 | Harnessimp: goto 3111 | 1 (prompt) / 1 (prompt) |  | same |
+| 154 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 155 | Harnessimp: look building | 1 (prompt) / 1 (prompt) |  | same |
+| 156 | Harnessimp: goto 3120 | 1 (prompt) / 1 (prompt) |  | same |
+| 157 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 158 | Harnessimp: look chain | 1 (prompt) / 1 (prompt) |  | same |
+| 159 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 160 | Harnessimp: goto 3124 | 1 (prompt) / 1 (prompt) |  | same |
+| 161 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 162 | Harnessimp: look elm | 1 (prompt) / 1 (prompt) |  | same |
+| 163 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 164 | Harnessimp: look grate | 1 (prompt) / 1 (prompt) |  | same |
+| 165 | Harnessimp: goto 3138 | 1 (prompt) / 1 (prompt) |  | same |
+| 166 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 167 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
+| 168 | Harnessimp: goto 3142 | 1 (prompt) / 1 (prompt) |  | same |
+| 169 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 170 | Harnessimp: look arms | 1 (prompt) / 1 (prompt) |  | same |
+| 171 | Harnessimp: goto 3143 | 1 (prompt) / 1 (prompt) |  | same |
+| 172 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 173 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 174 | Harnessimp: goto 3150 | 1 (prompt) / 1 (prompt) |  | same |
+| 175 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 176 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
+| 177 | Harnessimp: goto 3160 | 1 (prompt) / 1 (prompt) |  | same |
+| 178 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 179 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
+| 180 | Harnessimp: look bookcase | 1 (prompt) / 1 (prompt) |  | same |
+| 181 | Harnessimp: goto 3161 | 1 (prompt) / 1 (prompt) |  | same |
+| 182 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 183 | Harnessimp: look chest | 1 (prompt) / 1 (prompt) |  | same |
+| 184 | Harnessimp: goto 3170 | 1 (prompt) / 1 (prompt) |  | same |
+| 185 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 186 | Harnessimp: look puddle | 1 (prompt) / 1 (prompt) |  | same |
+| 187 | Harnessimp: goto 3200 | 1 (prompt) / 1 (prompt) |  | same |
+| 188 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 189 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 190 | Harnessimp: goto 3253 | 1 (prompt) / 1 (prompt) |  | same |
+| 191 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 192 | Harnessimp: look opening | 1 (prompt) / 1 (prompt) |  | same |
+| 193 | Harnessimp: goto 3334 | 1 (prompt) / 1 (prompt) |  | same |
+| 194 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 195 | Harnessimp: look tapestries | 1 (prompt) / 1 (prompt) |  | same |
+| 196 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 197 | Harnessimp: goto 3352 | 1 (prompt) / 1 (prompt) |  | same |
+| 198 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 199 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 200 | Harnessimp: look table | 1 (prompt) / 1 (prompt) |  | same |
+| 201 | Harnessimp: goto 3357 | 1 (prompt) / 1 (prompt) |  | same |
+| 202 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 203 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 204 | Harnessimp: goto 3358 | 1 (prompt) / 1 (prompt) |  | same |
+| 205 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 206 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 207 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 781 / 781 | same |
+| 208 | Harnessimp: rngseed 9004 | 1 (prompt) / 1 (prompt) |  | same |
+| 209 | Harnessimp: goto 315 | 1 (prompt) / 1 (prompt) |  | same |
+| 210 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 211 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 212 | Harnessimp: goto 324 | 1 (prompt) / 1 (prompt) |  | same |
+| 213 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 214 | Harnessimp: look pine | 1 (prompt) / 1 (prompt) |  | same |
+| 215 | Harnessimp: look mountains | 1 (prompt) / 1 (prompt) |  | same |
+| 216 | Harnessimp: goto 326 | 1 (prompt) / 1 (prompt) |  | same |
+| 217 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 218 | Harnessimp: look pool | 1 (prompt) / 1 (prompt) |  | same |
+| 219 | Harnessimp: goto 331 | 1 (prompt) / 1 (prompt) |  | same |
+| 220 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 221 | Harnessimp: look fireplace | 1 (prompt) / 1 (prompt) |  | same |
+| 222 | Harnessimp: goto 335 | 1 (prompt) / 1 (prompt) |  | same |
+| 223 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 224 | Harnessimp: look markers | 1 (prompt) / 1 (prompt) |  | same |
+| 225 | Harnessimp: goto 336 | 1 (prompt) / 1 (prompt) |  | same |
+| 226 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 227 | Harnessimp: look rock | 1 (prompt) / 1 (prompt) |  | same |
+| 228 | Harnessimp: goto 337 | 1 (prompt) / 1 (prompt) |  | same |
+| 229 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 230 | Harnessimp: look rock | 1 (prompt) / 1 (prompt) |  | same |
+| 231 | Harnessimp: goto 339 | 1 (prompt) / 1 (prompt) |  | same |
+| 232 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 233 | Harnessimp: look death | 1 (prompt) / 1 (prompt) |  | same |
+| 234 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
+| 235 | Harnessimp: look stones | 1 (prompt) / 1 (prompt) |  | same |
+| 236 | Harnessimp: goto 340 | 1 (prompt) / 1 (prompt) |  | same |
+| 237 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 238 | Harnessimp: look meat | 1 (prompt) / 1 (prompt) |  | same |
+| 239 | Harnessimp: goto 342 | 1 (prompt) / 1 (prompt) |  | same |
+| 240 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 241 | Harnessimp: look meat | 1 (prompt) / 1 (prompt) |  | same |
+| 242 | Harnessimp: goto 343 | 1 (prompt) / 1 (prompt) |  | same |
+| 243 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 244 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 245 | Harnessimp: goto 344 | 1 (prompt) / 1 (prompt) |  | same |
+| 246 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 247 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 248 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 154 / 154 | same |
+| 249 | Harnessimp: rngseed 9005 | 1 (prompt) / 1 (prompt) |  | same |
+| 250 | Harnessimp: goto 6000 | 1 (prompt) / 1 (prompt) |  | same |
+| 251 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 252 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 253 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 254 | Harnessimp: goto 6021 | 1 (prompt) / 1 (prompt) |  | same |
-| 255 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
-| 256 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 257 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 258 | Harnessimp: goto 6022 | 1 (prompt) / 1 (prompt) |  | same |
-| 259 | Harnessimp: look air | 1 (prompt) / 1 (prompt) |  | same |
-| 260 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
-| 261 | Harnessimp: look debris | 1 (prompt) / 1 (prompt) |  | same |
-| 262 | Harnessimp: goto 6023 | 1 (prompt) / 1 (prompt) |  | same |
-| 263 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 264 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 265 | Harnessimp: look grass | 1 (prompt) / 1 (prompt) |  | same |
-| 266 | Harnessimp: goto 6100 | 1 (prompt) / 1 (prompt) |  | same |
-| 267 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 268 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 269 | Harnessimp: goto 6101 | 1 (prompt) / 1 (prompt) |  | same |
+| 253 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 254 | Harnessimp: goto 6001 | 1 (prompt) / 1 (prompt) |  | same |
+| 255 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 256 | Harnessimp: look birds | 1 (prompt) / 1 (prompt) |  | same |
+| 257 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 258 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 259 | Harnessimp: goto 6002 | 1 (prompt) / 1 (prompt) |  | same |
+| 260 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 261 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 262 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 263 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 264 | Harnessimp: goto 6003 | 1 (prompt) / 1 (prompt) |  | same |
+| 265 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 266 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 267 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 268 | Harnessimp: goto 6004 | 1 (prompt) / 1 (prompt) |  | same |
+| 269 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 270 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 271 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 272 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 273 | Harnessimp: goto 6102 | 1 (prompt) / 1 (prompt) |  | same |
-| 274 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 275 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 276 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 277 | Harnessimp: goto 6103 | 1 (prompt) / 1 (prompt) |  | same |
-| 278 | Harnessimp: look trees | 1 (prompt) / 1 (prompt) |  | same |
-| 279 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 280 | Harnessimp: goto 6104 | 1 (prompt) / 1 (prompt) |  | same |
-| 281 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 282 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 283 | Harnessimp: goto 6105 | 1 (prompt) / 1 (prompt) |  | same |
+| 271 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 272 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 273 | Harnessimp: goto 6005 | 1 (prompt) / 1 (prompt) |  | same |
+| 274 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 275 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 276 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 277 | Harnessimp: goto 6006 | 1 (prompt) / 1 (prompt) |  | same |
+| 278 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 279 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 280 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 281 | Harnessimp: goto 6007 | 1 (prompt) / 1 (prompt) |  | same |
+| 282 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 283 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
 | 284 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 285 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 286 | Harnessimp: goto 6106 | 1 (prompt) / 1 (prompt) |  | same |
-| 287 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 288 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 289 | Harnessimp: goto 6107 | 1 (prompt) / 1 (prompt) |  | same |
+| 285 | Harnessimp: goto 6008 | 1 (prompt) / 1 (prompt) |  | same |
+| 286 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 287 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 288 | Harnessimp: look stump | 1 (prompt) / 1 (prompt) |  | same |
+| 289 | Harnessimp: look stake | 1 (prompt) / 1 (prompt) |  | same |
 | 290 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 291 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 292 | Harnessimp: goto 6108 | 1 (prompt) / 1 (prompt) |  | same |
-| 293 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 294 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 295 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 296 | Harnessimp: goto 6109 | 1 (prompt) / 1 (prompt) |  | same |
-| 297 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 298 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 299 | Harnessimp: goto 6110 | 1 (prompt) / 1 (prompt) |  | same |
-| 300 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 301 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 302 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 303 | Harnessimp: goto 6111 | 1 (prompt) / 1 (prompt) |  | same |
+| 291 | Harnessimp: look log | 1 (prompt) / 1 (prompt) |  | same |
+| 292 | Harnessimp: goto 6009 | 1 (prompt) / 1 (prompt) |  | same |
+| 293 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 294 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 295 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 296 | Harnessimp: look cabin | 1 (prompt) / 1 (prompt) |  | same |
+| 297 | Harnessimp: goto 6010 | 1 (prompt) / 1 (prompt) |  | same |
+| 298 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 299 | Harnessimp: look table | 1 (prompt) / 1 (prompt) |  | same |
+| 300 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
+| 301 | Harnessimp: look bed | 1 (prompt) / 1 (prompt) |  | same |
+| 302 | Harnessimp: goto 6011 | 1 (prompt) / 1 (prompt) |  | same |
+| 303 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 304 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 305 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 306 | Harnessimp: goto 6112 | 1 (prompt) / 1 (prompt) |  | same |
-| 307 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 308 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 309 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 310 | Harnessimp: goto 6113 | 1 (prompt) / 1 (prompt) |  | same |
-| 311 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 305 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 306 | Harnessimp: goto 6012 | 1 (prompt) / 1 (prompt) |  | same |
+| 307 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 308 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 309 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 310 | Harnessimp: goto 6013 | 1 (prompt) / 1 (prompt) |  | same |
+| 311 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 312 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 313 | Harnessimp: goto 6114 | 1 (prompt) / 1 (prompt) |  | same |
-| 314 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 315 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 316 | Harnessimp: goto 6115 | 1 (prompt) / 1 (prompt) |  | same |
+| 313 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 314 | Harnessimp: goto 6014 | 1 (prompt) / 1 (prompt) |  | same |
+| 315 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 316 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
 | 317 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 318 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 319 | Harnessimp: goto 6116 | 1 (prompt) / 1 (prompt) |  | same |
-| 320 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 321 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 322 | Harnessimp: goto 6117 | 1 (prompt) / 1 (prompt) |  | same |
-| 323 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 318 | Harnessimp: goto 6015 | 1 (prompt) / 1 (prompt) |  | same |
+| 319 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 320 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 321 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 322 | Harnessimp: goto 6016 | 1 (prompt) / 1 (prompt) |  | same |
+| 323 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 324 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 325 | Harnessimp: goto 6118 | 1 (prompt) / 1 (prompt) |  | same |
-| 326 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 327 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 328 | Harnessimp: goto 6119 | 1 (prompt) / 1 (prompt) |  | same |
+| 325 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 326 | Harnessimp: goto 6017 | 1 (prompt) / 1 (prompt) |  | same |
+| 327 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 328 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
 | 329 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 330 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 331 | Harnessimp: goto 6120 | 1 (prompt) / 1 (prompt) |  | same |
-| 332 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 333 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
-| 334 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
-| 335 | Harnessimp: goto 6121 | 1 (prompt) / 1 (prompt) |  | same |
-| 336 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 337 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
-| 338 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
-| 339 | Harnessimp: goto 6122 | 1 (prompt) / 1 (prompt) |  | same |
-| 340 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 341 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 342 | Harnessimp: goto 6123 | 1 (prompt) / 1 (prompt) |  | same |
-| 343 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 344 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
-| 345 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
-| 346 | Harnessimp: goto 6124 | 1 (prompt) / 1 (prompt) |  | same |
-| 347 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 348 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
-| 349 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
-| 350 | Harnessimp: goto 6125 | 1 (prompt) / 1 (prompt) |  | same |
-| 351 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 352 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
-| 353 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
-| 354 | Harnessimp: goto 6126 | 1 (prompt) / 1 (prompt) |  | same |
-| 355 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 356 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 357 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 358 | Harnessimp: goto 6127 | 1 (prompt) / 1 (prompt) |  | same |
+| 330 | Harnessimp: goto 6018 | 1 (prompt) / 1 (prompt) |  | same |
+| 331 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 332 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 333 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 334 | Harnessimp: goto 6019 | 1 (prompt) / 1 (prompt) |  | same |
+| 335 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 336 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 337 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 338 | Harnessimp: goto 6020 | 1 (prompt) / 1 (prompt) |  | same |
+| 339 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 340 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 341 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 342 | Harnessimp: goto 6021 | 1 (prompt) / 1 (prompt) |  | same |
+| 343 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 344 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
+| 345 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 346 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 347 | Harnessimp: goto 6022 | 1 (prompt) / 1 (prompt) |  | same |
+| 348 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 349 | Harnessimp: look air | 1 (prompt) / 1 (prompt) |  | same |
+| 350 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
+| 351 | Harnessimp: look debris | 1 (prompt) / 1 (prompt) |  | same |
+| 352 | Harnessimp: goto 6023 | 1 (prompt) / 1 (prompt) |  | same |
+| 353 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 354 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 355 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 356 | Harnessimp: look grass | 1 (prompt) / 1 (prompt) |  | same |
+| 357 | Harnessimp: goto 6100 | 1 (prompt) / 1 (prompt) |  | same |
+| 358 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 359 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
 | 360 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 361 | Harnessimp: goto 6128 | 1 (prompt) / 1 (prompt) |  | same |
-| 362 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 363 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 364 | Harnessimp: goto 6129 | 1 (prompt) / 1 (prompt) |  | same |
-| 365 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 366 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 367 | Harnessimp: goto 6130 | 1 (prompt) / 1 (prompt) |  | same |
-| 368 | Harnessimp: look substance | 1 (prompt) / 1 (prompt) |  | same |
-| 369 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 370 | Harnessimp: goto 6132 | 1 (prompt) / 1 (prompt) |  | same |
-| 371 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
-| 372 | Harnessimp: goto 6133 | 1 (prompt) / 1 (prompt) |  | same |
-| 373 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
-| 374 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
-| 375 | Harnessimp: goto 6134 | 1 (prompt) / 1 (prompt) |  | same |
-| 376 | Harnessimp: look cocoon | 1 (prompt) / 1 (prompt) |  | same |
-| 377 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
-| 378 | Harnessimp: goto 6135 | 1 (prompt) / 1 (prompt) |  | same |
-| 379 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 380 | Harnessimp: goto 6136 | 1 (prompt) / 1 (prompt) |  | same |
-| 381 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
-| 382 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
-| 383 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 384 | Harnessimp: goto 6137 | 1 (prompt) / 1 (prompt) |  | same |
-| 385 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 386 | Harnessimp: goto 6142 | 1 (prompt) / 1 (prompt) |  | same |
-| 387 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
-| 388 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 389 | Harnessimp: goto 6143 | 1 (prompt) / 1 (prompt) |  | same |
-| 390 | Harnessimp: look bone | 1 (prompt) / 1 (prompt) |  | same |
-| 391 | Harnessimp: goto 6144 | 1 (prompt) / 1 (prompt) |  | same |
-| 392 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 361 | Harnessimp: goto 6101 | 1 (prompt) / 1 (prompt) |  | same |
+| 362 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 363 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 364 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 365 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 366 | Harnessimp: goto 6102 | 1 (prompt) / 1 (prompt) |  | same |
+| 367 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 368 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 369 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 370 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 371 | Harnessimp: goto 6103 | 1 (prompt) / 1 (prompt) |  | same |
+| 372 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 373 | Harnessimp: look trees | 1 (prompt) / 1 (prompt) |  | same |
+| 374 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 375 | Harnessimp: goto 6104 | 1 (prompt) / 1 (prompt) |  | same |
+| 376 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 377 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 378 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 379 | Harnessimp: goto 6105 | 1 (prompt) / 1 (prompt) |  | same |
+| 380 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 381 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 382 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 383 | Harnessimp: goto 6106 | 1 (prompt) / 1 (prompt) |  | same |
+| 384 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 385 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 386 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 387 | Harnessimp: goto 6107 | 1 (prompt) / 1 (prompt) |  | same |
+| 388 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 389 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 390 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 391 | Harnessimp: goto 6108 | 1 (prompt) / 1 (prompt) |  | same |
+| 392 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 393 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 394 | Harnessimp: look substance | 1 (prompt) / 1 (prompt) |  | same |
-| 395 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1527 / 1527 | same |
-| 396 | Harnessimp: rngseed 9007 | 1 (prompt) / 1 (prompt) |  | same |
-| 397 | Harnessimp: goto 6200 | 1 (prompt) / 1 (prompt) |  | same |
-| 398 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
-| 399 | Harnessimp: goto 6201 | 1 (prompt) / 1 (prompt) |  | same |
-| 400 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
-| 401 | Harnessimp: goto 6202 | 1 (prompt) / 1 (prompt) |  | same |
-| 402 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
-| 403 | Harnessimp: goto 6203 | 1 (prompt) / 1 (prompt) |  | same |
-| 404 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
-| 405 | Harnessimp: goto 6367 | 1 (prompt) / 1 (prompt) |  | same |
-| 406 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
-| 407 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 136 / 136 | same |
-| 408 | Harnessimp: rngseed 9008 | 1 (prompt) / 1 (prompt) |  | same |
-| 409 | Harnessimp: goto 7700 | 1 (prompt) / 1 (prompt) |  | same |
-| 410 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
-| 411 | Harnessimp: goto 7701 | 1 (prompt) / 1 (prompt) |  | same |
-| 412 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
-| 413 | Harnessimp: goto 7702 | 1 (prompt) / 1 (prompt) |  | same |
-| 414 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
-| 415 | Harnessimp: goto 7703 | 1 (prompt) / 1 (prompt) |  | same |
-| 416 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
-| 417 | Harnessimp: goto 7704 | 1 (prompt) / 1 (prompt) |  | same |
-| 418 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 419 | Harnessimp: look motes | 1 (prompt) / 1 (prompt) |  | same |
-| 420 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
-| 421 | Harnessimp: goto 7705 | 1 (prompt) / 1 (prompt) |  | same |
-| 422 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 423 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 424 | Harnessimp: look motes | 1 (prompt) / 1 (prompt) |  | same |
-| 425 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
-| 426 | Harnessimp: goto 7706 | 1 (prompt) / 1 (prompt) |  | same |
-| 427 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 428 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 429 | Harnessimp: goto 7707 | 1 (prompt) / 1 (prompt) |  | same |
-| 430 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 431 | Harnessimp: goto 7750 | 1 (prompt) / 1 (prompt) |  | same |
-| 432 | Harnessimp: look steel | 1 (prompt) / 1 (prompt) |  | same |
-| 433 | Harnessimp: goto 7751 | 1 (prompt) / 1 (prompt) |  | same |
-| 434 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 435 | Harnessimp: look steel | 1 (prompt) / 1 (prompt) |  | same |
-| 436 | Harnessimp: goto 7752 | 1 (prompt) / 1 (prompt) |  | same |
-| 437 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 438 | Harnessimp: goto 7753 | 1 (prompt) / 1 (prompt) |  | same |
-| 439 | Harnessimp: look iron | 1 (prompt) / 1 (prompt) |  | same |
-| 440 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 441 | Harnessimp: goto 7755 | 1 (prompt) / 1 (prompt) |  | same |
-| 442 | Harnessimp: look doors | 1 (prompt) / 1 (prompt) |  | same |
-| 443 | Harnessimp: goto 7756 | 1 (prompt) / 1 (prompt) |  | same |
-| 444 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 445 | Harnessimp: goto 7757 | 1 (prompt) / 1 (prompt) |  | same |
-| 446 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 447 | Harnessimp: goto 7758 | 1 (prompt) / 1 (prompt) |  | same |
-| 448 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 449 | Harnessimp: goto 7760 | 1 (prompt) / 1 (prompt) |  | same |
-| 450 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 451 | Harnessimp: goto 7761 | 1 (prompt) / 1 (prompt) |  | same |
-| 452 | Harnessimp: look iron | 1 (prompt) / 1 (prompt) |  | same |
-| 453 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 454 | Harnessimp: goto 7762 | 1 (prompt) / 1 (prompt) |  | same |
-| 455 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 456 | Harnessimp: goto 7763 | 1 (prompt) / 1 (prompt) |  | same |
-| 457 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 458 | Harnessimp: goto 7764 | 1 (prompt) / 1 (prompt) |  | same |
-| 459 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 460 | Harnessimp: goto 7765 | 1 (prompt) / 1 (prompt) |  | same |
-| 461 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 462 | Harnessimp: goto 7766 | 1 (prompt) / 1 (prompt) |  | same |
-| 463 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 464 | Harnessimp: goto 7767 | 1 (prompt) / 1 (prompt) |  | same |
-| 465 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 466 | Harnessimp: goto 7769 | 1 (prompt) / 1 (prompt) |  | same |
-| 467 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 468 | Harnessimp: goto 7770 | 1 (prompt) / 1 (prompt) |  | same |
-| 469 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 470 | Harnessimp: goto 7771 | 1 (prompt) / 1 (prompt) |  | same |
-| 471 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 472 | Harnessimp: goto 7772 | 1 (prompt) / 1 (prompt) |  | same |
-| 473 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 474 | Harnessimp: goto 7773 | 1 (prompt) / 1 (prompt) |  | same |
-| 475 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 476 | Harnessimp: goto 7774 | 1 (prompt) / 1 (prompt) |  | same |
-| 477 | Harnessimp: look doors | 1 (prompt) / 1 (prompt) |  | same |
-| 478 | Harnessimp: look weapons | 1 (prompt) / 1 (prompt) |  | same |
-| 479 | Harnessimp: look armor | 1 (prompt) / 1 (prompt) |  | same |
-| 480 | Harnessimp: goto 7775 | 1 (prompt) / 1 (prompt) |  | same |
-| 481 | Harnessimp: look arch | 1 (prompt) / 1 (prompt) |  | same |
-| 482 | Harnessimp: look weapons | 1 (prompt) / 1 (prompt) |  | same |
-| 483 | Harnessimp: look armor | 1 (prompt) / 1 (prompt) |  | same |
-| 484 | Harnessimp: goto 7776 | 1 (prompt) / 1 (prompt) |  | same |
-| 485 | Harnessimp: look arch | 1 (prompt) / 1 (prompt) |  | same |
-| 486 | Harnessimp: goto 7777 | 1 (prompt) / 1 (prompt) |  | same |
-| 487 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
-| 488 | Harnessimp: look blood | 1 (prompt) / 1 (prompt) |  | same |
-| 489 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
-| 490 | Harnessimp: goto 7778 | 1 (prompt) / 1 (prompt) |  | same |
-| 491 | Harnessimp: look field | 1 (prompt) / 1 (prompt) |  | same |
-| 492 | Harnessimp: look blood | 1 (prompt) / 1 (prompt) |  | same |
-| 493 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 925 / 925 | same |
-| 494 | Harnessimp: rngseed 9009 | 1 (prompt) / 1 (prompt) |  | same |
-| 495 | Harnessimp: goto 9203 | 1 (prompt) / 1 (prompt) |  | same |
-| 496 | Harnessimp: look bodies | 1 (prompt) / 1 (prompt) |  | same |
-| 497 | Harnessimp: look heaps | 1 (prompt) / 1 (prompt) |  | same |
-| 498 | Harnessimp: goto 9227 | 1 (prompt) / 1 (prompt) |  | same |
-| 499 | Harnessimp: look marble | 1 (prompt) / 1 (prompt) |  | same |
-| 500 | Harnessimp: goto 9258 | 1 (prompt) / 1 (prompt) |  | same |
-| 501 | Harnessimp: look portal | 1 (prompt) / 1 (prompt) |  | same |
-| 502 | Harnessimp: goto 9259 | 1 (prompt) / 1 (prompt) |  | same |
-| 503 | Harnessimp: look portal | 1 (prompt) / 1 (prompt) |  | same |
-| 504 | Harnessimp: goto 9260 | 1 (prompt) / 1 (prompt) |  | same |
-| 505 | Harnessimp: look throne | 1 (prompt) / 1 (prompt) |  | same |
-| 506 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 292 / 292 | same |
-| 507 | Harnessimp: rngseed 9010 | 1 (prompt) / 1 (prompt) |  | same |
-| 508 | Harnessimp: goto 2002 | 1 (prompt) / 1 (prompt) |  | same |
-| 509 | Harnessimp: look cross | 1 (prompt) / 1 (prompt) |  | same |
-| 510 | Harnessimp: goto 2013 | 1 (prompt) / 1 (prompt) |  | same |
-| 511 | Harnessimp: look papers | 1 (prompt) / 1 (prompt) |  | same |
-| 512 | Harnessimp: goto 2018 | 1 (prompt) / 1 (prompt) |  | same |
-| 513 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
-| 514 | Harnessimp: goto 2043 | 1 (prompt) / 1 (prompt) |  | same |
-| 515 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
-| 516 | Harnessimp: goto 2046 | 1 (prompt) / 1 (prompt) |  | same |
-| 517 | Harnessimp: look stairs | 1 (prompt) / 1 (prompt) |  | same |
-| 518 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 354 / 354 | same |
-| 519 | Harnessimp: rngseed 9011 | 1 (prompt) / 1 (prompt) |  | same |
-| 520 | Harnessimp: goto 3405 | 1 (prompt) / 1 (prompt) |  | same |
-| 521 | Harnessimp: look benches | 1 (prompt) / 1 (prompt) |  | same |
-| 522 | Harnessimp: look glass | 1 (prompt) / 1 (prompt) |  | same |
-| 523 | Harnessimp: goto 3409 | 1 (prompt) / 1 (prompt) |  | same |
-| 524 | Harnessimp: look corpse | 1 (prompt) / 1 (prompt) |  | same |
-| 525 | Harnessimp: goto 3412 | 1 (prompt) / 1 (prompt) |  | same |
-| 526 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 527 | Harnessimp: look stain | 1 (prompt) / 1 (prompt) |  | same |
-| 528 | Harnessimp: goto 3414 | 1 (prompt) / 1 (prompt) |  | same |
-| 529 | Harnessimp: look coffin | 1 (prompt) / 1 (prompt) |  | same |
-| 530 | Harnessimp: goto 3416 | 1 (prompt) / 1 (prompt) |  | same |
-| 531 | Harnessimp: look walls | 1 (prompt) / 1 (prompt) |  | same |
-| 532 | Harnessimp: goto 3418 | 1 (prompt) / 1 (prompt) |  | same |
-| 533 | Harnessimp: look ghost | 1 (prompt) / 1 (prompt) |  | same |
-| 534 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
-| 535 | Harnessimp: goto 3421 | 1 (prompt) / 1 (prompt) |  | same |
-| 536 | Harnessimp: look letters | 1 (prompt) / 1 (prompt) |  | same |
-| 537 | Harnessimp: look oak | 1 (prompt) / 1 (prompt) |  | same |
-| 538 | Harnessimp: look staircase | 1 (prompt) / 1 (prompt) |  | same |
-| 539 | Harnessimp: look tapestry | 1 (prompt) / 1 (prompt) |  | same |
-| 540 | Harnessimp: look stone | 1 (prompt) / 1 (prompt) |  | same |
-| 541 | Harnessimp: goto 3448 | 1 (prompt) / 1 (prompt) |  | same |
-| 542 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
-| 543 | Harnessimp: goto 3465 | 1 (prompt) / 1 (prompt) |  | same |
-| 544 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
-| 545 | Harnessimp: goto 3466 | 1 (prompt) / 1 (prompt) |  | same |
-| 546 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
-| 547 | Harnessimp: goto 3467 | 1 (prompt) / 1 (prompt) |  | same |
-| 548 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
-| 549 | Harnessimp: goto 3468 | 1 (prompt) / 1 (prompt) |  | same |
-| 550 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
-| 551 | Harnessimp: goto 3469 | 1 (prompt) / 1 (prompt) |  | same |
-| 552 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
-| 553 | Harnessimp: goto 3470 | 1 (prompt) / 1 (prompt) |  | same |
-| 554 | Harnessimp: look east | 1 (prompt) / 1 (prompt) |  | same |
-| 555 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 769 / 769 | same |
-| 556 | Harnessimp: rngseed 9012 | 1 (prompt) / 1 (prompt) |  | same |
-| 557 | Harnessimp: goto 6601 | 1 (prompt) / 1 (prompt) |  | same |
-| 558 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 559 | Harnessimp: goto 6624 | 1 (prompt) / 1 (prompt) |  | same |
-| 560 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 561 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 395 / 395 | same |
-| 562 | Harnessimp: rngseed 9013 | 1 (prompt) / 1 (prompt) |  | same |
-| 563 | Harnessimp: goto 2201 | 1 (prompt) / 1 (prompt) |  | same |
+| 394 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 395 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 396 | Harnessimp: goto 6109 | 1 (prompt) / 1 (prompt) |  | same |
+| 397 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 398 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 399 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 400 | Harnessimp: goto 6110 | 1 (prompt) / 1 (prompt) |  | same |
+| 401 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 402 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 403 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 404 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 405 | Harnessimp: goto 6111 | 1 (prompt) / 1 (prompt) |  | same |
+| 406 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 407 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 408 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 409 | Harnessimp: goto 6112 | 1 (prompt) / 1 (prompt) |  | same |
+| 410 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 411 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 412 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 413 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 414 | Harnessimp: goto 6113 | 1 (prompt) / 1 (prompt) |  | same |
+| 415 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 416 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 417 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 418 | Harnessimp: goto 6114 | 1 (prompt) / 1 (prompt) |  | same |
+| 419 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 420 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 421 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 422 | Harnessimp: goto 6115 | 1 (prompt) / 1 (prompt) |  | same |
+| 423 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 424 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 425 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 426 | Harnessimp: goto 6116 | 1 (prompt) / 1 (prompt) |  | same |
+| 427 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 428 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 429 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 430 | Harnessimp: goto 6117 | 1 (prompt) / 1 (prompt) |  | same |
+| 431 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 432 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 433 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 434 | Harnessimp: goto 6118 | 1 (prompt) / 1 (prompt) |  | same |
+| 435 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 436 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 437 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 438 | Harnessimp: goto 6119 | 1 (prompt) / 1 (prompt) |  | same |
+| 439 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 440 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 441 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 442 | Harnessimp: goto 6120 | 1 (prompt) / 1 (prompt) |  | same |
+| 443 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 444 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 445 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
+| 446 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
+| 447 | Harnessimp: goto 6121 | 1 (prompt) / 1 (prompt) |  | same |
+| 448 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 449 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 450 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
+| 451 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
+| 452 | Harnessimp: goto 6122 | 1 (prompt) / 1 (prompt) |  | same |
+| 453 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 454 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 455 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 456 | Harnessimp: goto 6123 | 1 (prompt) / 1 (prompt) |  | same |
+| 457 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 458 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 459 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
+| 460 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
+| 461 | Harnessimp: goto 6124 | 1 (prompt) / 1 (prompt) |  | same |
+| 462 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 463 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 464 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
+| 465 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
+| 466 | Harnessimp: goto 6125 | 1 (prompt) / 1 (prompt) |  | same |
+| 467 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 468 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 469 | Harnessimp: look bank | 1 (prompt) / 1 (prompt) |  | same |
+| 470 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
+| 471 | Harnessimp: goto 6126 | 1 (prompt) / 1 (prompt) |  | same |
+| 472 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 473 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 474 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 475 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 476 | Harnessimp: goto 6127 | 1 (prompt) / 1 (prompt) |  | same |
+| 477 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 478 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 479 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 480 | Harnessimp: goto 6128 | 1 (prompt) / 1 (prompt) |  | same |
+| 481 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 482 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 483 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 484 | Harnessimp: goto 6129 | 1 (prompt) / 1 (prompt) |  | same |
+| 485 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 486 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 487 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 488 | Harnessimp: goto 6130 | 1 (prompt) / 1 (prompt) |  | same |
+| 489 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 490 | Harnessimp: look substance | 1 (prompt) / 1 (prompt) |  | same |
+| 491 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 492 | Harnessimp: goto 6132 | 1 (prompt) / 1 (prompt) |  | same |
+| 493 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 494 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
+| 495 | Harnessimp: goto 6133 | 1 (prompt) / 1 (prompt) |  | same |
+| 496 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 497 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
+| 498 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
+| 499 | Harnessimp: goto 6134 | 1 (prompt) / 1 (prompt) |  | same |
+| 500 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 501 | Harnessimp: look cocoon | 1 (prompt) / 1 (prompt) |  | same |
+| 502 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
+| 503 | Harnessimp: goto 6135 | 1 (prompt) / 1 (prompt) |  | same |
+| 504 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 505 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 506 | Harnessimp: goto 6136 | 1 (prompt) / 1 (prompt) |  | same |
+| 507 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 508 | Harnessimp: look trail | 1 (prompt) / 1 (prompt) |  | same |
+| 509 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 510 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 511 | Harnessimp: goto 6137 | 1 (prompt) / 1 (prompt) |  | same |
+| 512 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 513 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 514 | Harnessimp: goto 6142 | 1 (prompt) / 1 (prompt) |  | same |
+| 515 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 516 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
+| 517 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 518 | Harnessimp: goto 6143 | 1 (prompt) / 1 (prompt) |  | same |
+| 519 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 520 | Harnessimp: look bone | 1 (prompt) / 1 (prompt) |  | same |
+| 521 | Harnessimp: goto 6144 | 1 (prompt) / 1 (prompt) |  | same |
+| 522 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 523 | Harnessimp: look path | 1 (prompt) / 1 (prompt) |  | same |
+| 524 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 525 | Harnessimp: look substance | 1 (prompt) / 1 (prompt) |  | same |
+| 526 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1610 / 1610 | same |
+| 527 | Harnessimp: rngseed 9007 | 1 (prompt) / 1 (prompt) |  | same |
+| 528 | Harnessimp: goto 6200 | 1 (prompt) / 1 (prompt) |  | same |
+| 529 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 530 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
+| 531 | Harnessimp: goto 6201 | 1 (prompt) / 1 (prompt) |  | same |
+| 532 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 533 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
+| 534 | Harnessimp: goto 6202 | 1 (prompt) / 1 (prompt) |  | same |
+| 535 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 536 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
+| 537 | Harnessimp: goto 6203 | 1 (prompt) / 1 (prompt) |  | same |
+| 538 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 539 | Harnessimp: look web | 1 (prompt) / 1 (prompt) |  | same |
+| 540 | Harnessimp: goto 6367 | 1 (prompt) / 1 (prompt) |  | same |
+| 541 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 542 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
+| 543 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 95 / 95 | same |
+| 544 | Harnessimp: rngseed 9008 | 1 (prompt) / 1 (prompt) |  | same |
+| 545 | Harnessimp: goto 7700 | 1 (prompt) / 1 (prompt) |  | same |
+| 546 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 547 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
+| 548 | Harnessimp: goto 7701 | 1 (prompt) / 1 (prompt) |  | same |
+| 549 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 550 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
+| 551 | Harnessimp: goto 7702 | 1 (prompt) / 1 (prompt) |  | same |
+| 552 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 553 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
+| 554 | Harnessimp: goto 7703 | 1 (prompt) / 1 (prompt) |  | same |
+| 555 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 556 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
+| 557 | Harnessimp: goto 7704 | 1 (prompt) / 1 (prompt) |  | same |
+| 558 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 559 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 560 | Harnessimp: look motes | 1 (prompt) / 1 (prompt) |  | same |
+| 561 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
+| 562 | Harnessimp: goto 7705 | 1 (prompt) / 1 (prompt) |  | same |
+| 563 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 564 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 565 | Harnessimp: goto 2202 | 1 (prompt) / 1 (prompt) |  | same |
-| 566 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
-| 567 | Harnessimp: goto 2204 | 1 (prompt) / 1 (prompt) |  | same |
-| 568 | Harnessimp: look inscription | 1 (prompt) / 1 (prompt) |  | same |
-| 569 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 570 | Harnessimp: goto 2206 | 1 (prompt) / 1 (prompt) |  | same |
-| 571 | Harnessimp: look dust | 1 (prompt) / 1 (prompt) |  | same |
-| 572 | Harnessimp: goto 2207 | 1 (prompt) / 1 (prompt) |  | same |
-| 573 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 574 | Harnessimp: goto 2222 | 1 (prompt) / 1 (prompt) |  | same |
-| 575 | Harnessimp: look coffin | 1 (prompt) / 1 (prompt) |  | same |
-| 576 | Harnessimp: goto 2229 | 1 (prompt) / 1 (prompt) |  | same |
-| 577 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 578 | Harnessimp: goto 2239 | 1 (prompt) / 1 (prompt) |  | same |
-| 579 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 580 | Harnessimp: look well | 1 (prompt) / 1 (prompt) |  | same |
-| 581 | Harnessimp: goto 2243 | 1 (prompt) / 1 (prompt) |  | same |
-| 582 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 583 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 405 / 405 | same |
-| 584 | Harnessimp: rngseed 9014 | 1 (prompt) / 1 (prompt) |  | same |
-| 585 | Harnessimp: goto 8632 | 1 (prompt) / 1 (prompt) |  | same |
-| 586 | Harnessimp: look dancer | 1 (prompt) / 1 (prompt) |  | same |
-| 587 | Harnessimp: goto 8636 | 1 (prompt) / 1 (prompt) |  | same |
-| 588 | Harnessimp: look shack | 1 (prompt) / 1 (prompt) |  | same |
-| 589 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 590 | Harnessimp: rngseed 9015 | 1 (prompt) / 1 (prompt) |  | same |
-| 591 | Harnessimp: goto 5100 | 1 (prompt) / 1 (prompt) |  | same |
-| 592 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
-| 593 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 594 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 404 / 404 | same |
-| 595 | Harnessimp: rngseed 9016 | 1 (prompt) / 1 (prompt) |  | same |
-| 596 | Harnessimp: goto 5254 | 1 (prompt) / 1 (prompt) |  | same |
-| 597 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 598 | Harnessimp: goto 5268 | 1 (prompt) / 1 (prompt) |  | same |
-| 599 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
-| 600 | Harnessimp: goto 5269 | 1 (prompt) / 1 (prompt) |  | same |
-| 601 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
-| 602 | Harnessimp: look writings | 1 (prompt) / 1 (prompt) |  | same |
-| 603 | Harnessimp: goto 5270 | 1 (prompt) / 1 (prompt) |  | same |
-| 604 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
-| 605 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 606 | Harnessimp: rngseed 9017 | 1 (prompt) / 1 (prompt) |  | same |
-| 607 | Harnessimp: goto 6506 | 1 (prompt) / 1 (prompt) |  | same |
-| 608 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
-| 609 | Harnessimp: goto 6522 | 1 (prompt) / 1 (prompt) |  | same |
-| 610 | Harnessimp: look poster | 1 (prompt) / 1 (prompt) |  | same |
-| 611 | Harnessimp: goto 6526 | 1 (prompt) / 1 (prompt) |  | same |
-| 612 | Harnessimp: look floor | 1 (prompt) / 1 (prompt) |  | same |
-| 613 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 427 / 427 | same |
-| 614 | Harnessimp: rngseed 9018 | 1 (prompt) / 1 (prompt) |  | same |
-| 615 | Harnessimp: goto 9141 | 1 (prompt) / 1 (prompt) |  | same |
-| 616 | Harnessimp: look picture | 1 (prompt) / 1 (prompt) |  | same |
-| 617 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 618 | Harnessimp: rngseed 9021 | 1 (prompt) / 1 (prompt) |  | same |
-| 619 | Harnessimp: goto 1504 | 1 (prompt) / 1 (prompt) |  | same |
-| 620 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 621 | Harnessimp: goto 1517 | 1 (prompt) / 1 (prompt) |  | same |
-| 622 | Harnessimp: look stream | 1 (prompt) / 1 (prompt) |  | same |
-| 623 | Harnessimp: goto 1518 | 1 (prompt) / 1 (prompt) |  | same |
-| 624 | Harnessimp: look hut | 1 (prompt) / 1 (prompt) |  | same |
-| 625 | Harnessimp: look stream | 1 (prompt) / 1 (prompt) |  | same |
-| 626 | Harnessimp: goto 1519 | 1 (prompt) / 1 (prompt) |  | same |
-| 627 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
-| 628 | Harnessimp: goto 1526 | 1 (prompt) / 1 (prompt) |  | same |
-| 629 | Harnessimp: look fortress | 1 (prompt) / 1 (prompt) |  | same |
-| 630 | Harnessimp: goto 1538 | 1 (prompt) / 1 (prompt) |  | same |
-| 631 | Harnessimp: look machine | 1 (prompt) / 1 (prompt) |  | same |
-| 632 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 519 / 519 | same |
-| 633 | Harnessimp: rngseed 9022 | 1 (prompt) / 1 (prompt) |  | same |
-| 634 | Harnessimp: goto 3606 | 1 (prompt) / 1 (prompt) |  | same |
-| 635 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 636 | Harnessimp: goto 3608 | 1 (prompt) / 1 (prompt) |  | same |
-| 637 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 638 | Harnessimp: goto 3610 | 1 (prompt) / 1 (prompt) |  | same |
-| 639 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 640 | Harnessimp: goto 3614 | 1 (prompt) / 1 (prompt) |  | same |
-| 641 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 642 | Harnessimp: goto 3616 | 1 (prompt) / 1 (prompt) |  | same |
-| 643 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 644 | Harnessimp: goto 3618 | 1 (prompt) / 1 (prompt) |  | same |
-| 645 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 646 | Harnessimp: goto 3638 | 1 (prompt) / 1 (prompt) |  | same |
-| 647 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 648 | Harnessimp: goto 3640 | 1 (prompt) / 1 (prompt) |  | same |
-| 649 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 650 | Harnessimp: goto 3642 | 1 (prompt) / 1 (prompt) |  | same |
-| 651 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 652 | Harnessimp: goto 3644 | 1 (prompt) / 1 (prompt) |  | same |
-| 653 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 654 | Harnessimp: goto 3646 | 1 (prompt) / 1 (prompt) |  | same |
-| 655 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 656 | Harnessimp: goto 3648 | 1 (prompt) / 1 (prompt) |  | same |
-| 657 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 658 | Harnessimp: goto 3650 | 1 (prompt) / 1 (prompt) |  | same |
-| 659 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 660 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1029 / 1029 | same |
-| 661 | Harnessimp: rngseed 9023 | 1 (prompt) / 1 (prompt) |  | same |
-| 662 | Harnessimp: goto 8903 | 1 (prompt) / 1 (prompt) |  | same |
-| 663 | Harnessimp: look tablet | 1 (prompt) / 1 (prompt) |  | same |
-| 664 | Harnessimp: goto 8906 | 1 (prompt) / 1 (prompt) |  | same |
-| 665 | Harnessimp: look mansion | 1 (prompt) / 1 (prompt) |  | same |
-| 666 | Harnessimp: goto 8907 | 1 (prompt) / 1 (prompt) |  | same |
-| 667 | Harnessimp: look mansion | 1 (prompt) / 1 (prompt) |  | same |
-| 668 | Harnessimp: goto 8908 | 1 (prompt) / 1 (prompt) |  | same |
-| 669 | Harnessimp: look mansion | 1 (prompt) / 1 (prompt) |  | same |
-| 670 | Harnessimp: goto 8909 | 1 (prompt) / 1 (prompt) |  | same |
-| 671 | Harnessimp: look mansion | 1 (prompt) / 1 (prompt) |  | same |
-| 672 | Harnessimp: goto 8910 | 1 (prompt) / 1 (prompt) |  | same |
-| 673 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
-| 674 | Harnessimp: goto 8918 | 1 (prompt) / 1 (prompt) |  | same |
-| 675 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
-| 676 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 540 / 540 | same |
-| 677 | Harnessimp: rngseed 9025 | 1 (prompt) / 1 (prompt) |  | same |
-| 678 | Harnessimp: goto 1334 | 1 (prompt) / 1 (prompt) |  | same |
-| 679 | Harnessimp: look walls | 1 (prompt) / 1 (prompt) |  | same |
-| 680 | Harnessimp: goto 1336 | 1 (prompt) / 1 (prompt) |  | same |
-| 681 | Harnessimp: look mirror | 1 (prompt) / 1 (prompt) |  | same |
-| 682 | Harnessimp: goto 1341 | 1 (prompt) / 1 (prompt) |  | same |
-| 683 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
-| 684 | Harnessimp: goto 1477 | 1 (prompt) / 1 (prompt) |  | same |
-| 685 | Harnessimp: look throne | 1 (prompt) / 1 (prompt) |  | same |
-| 686 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 687 | Harnessimp: rngseed 9026 | 1 (prompt) / 1 (prompt) |  | same |
-| 688 | Harnessimp: goto 2129 | 1 (prompt) / 1 (prompt) |  | same |
-| 689 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
-| 690 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 556 / 556 | same |
-| 691 | Harnessimp: rngseed 9028 | 1 (prompt) / 1 (prompt) |  | same |
-| 692 | Harnessimp: goto 2300 | 1 (prompt) / 1 (prompt) |  | same |
-| 693 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 694 | Harnessimp: goto 2302 | 1 (prompt) / 1 (prompt) |  | same |
-| 695 | Harnessimp: look blood | 1 (prompt) / 1 (prompt) |  | same |
-| 696 | Harnessimp: goto 2316 | 1 (prompt) / 1 (prompt) |  | same |
-| 697 | Harnessimp: look pile | 1 (prompt) / 1 (prompt) |  | same |
-| 698 | Harnessimp: goto 2324 | 1 (prompt) / 1 (prompt) |  | same |
-| 699 | Harnessimp: look portal | 1 (prompt) / 1 (prompt) |  | same |
-| 700 | Harnessimp: look small | 1 (prompt) / 1 (prompt) |  | same |
-| 701 | Harnessimp: goto 2362 | 1 (prompt) / 1 (prompt) |  | same |
-| 702 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 703 | Harnessimp: goto 2366 | 1 (prompt) / 1 (prompt) |  | same |
-| 704 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 705 | Harnessimp: goto 2367 | 1 (prompt) / 1 (prompt) |  | same |
-| 706 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 707 | Harnessimp: goto 2372 | 1 (prompt) / 1 (prompt) |  | same |
-| 708 | Harnessimp: look red | 1 (prompt) / 1 (prompt) |  | same |
-| 709 | Harnessimp: goto 2373 | 1 (prompt) / 1 (prompt) |  | same |
-| 710 | Harnessimp: look black | 1 (prompt) / 1 (prompt) |  | same |
-| 711 | Harnessimp: goto 2374 | 1 (prompt) / 1 (prompt) |  | same |
-| 712 | Harnessimp: look white | 1 (prompt) / 1 (prompt) |  | same |
-| 713 | Harnessimp: goto 2383 | 1 (prompt) / 1 (prompt) |  | same |
-| 714 | Harnessimp: look throne | 1 (prompt) / 1 (prompt) |  | same |
-| 715 | Harnessimp: goto 2385 | 1 (prompt) / 1 (prompt) |  | same |
-| 716 | Harnessimp: look huge | 1 (prompt) / 1 (prompt) |  | same |
-| 717 | Harnessimp: look gold | 1 (prompt) / 1 (prompt) |  | same |
-| 718 | Harnessimp: goto 2386 | 1 (prompt) / 1 (prompt) |  | same |
-| 719 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 720 | Harnessimp: goto 2388 | 1 (prompt) / 1 (prompt) |  | same |
-| 721 | Harnessimp: look yellow | 1 (prompt) / 1 (prompt) |  | same |
-| 722 | Harnessimp: look red | 1 (prompt) / 1 (prompt) |  | same |
-| 723 | Harnessimp: goto 2389 | 1 (prompt) / 1 (prompt) |  | same |
-| 724 | Harnessimp: look maroon | 1 (prompt) / 1 (prompt) |  | same |
-| 725 | Harnessimp: look black | 1 (prompt) / 1 (prompt) |  | same |
-| 726 | Harnessimp: goto 2390 | 1 (prompt) / 1 (prompt) |  | same |
-| 727 | Harnessimp: look yellow | 1 (prompt) / 1 (prompt) |  | same |
-| 728 | Harnessimp: goto 2391 | 1 (prompt) / 1 (prompt) |  | same |
-| 729 | Harnessimp: look maroon | 1 (prompt) / 1 (prompt) |  | same |
-| 730 | Harnessimp: goto 2392 | 1 (prompt) / 1 (prompt) |  | same |
-| 731 | Harnessimp: look green | 1 (prompt) / 1 (prompt) |  | same |
-| 732 | Harnessimp: look white | 1 (prompt) / 1 (prompt) |  | same |
-| 733 | Harnessimp: goto 2394 | 1 (prompt) / 1 (prompt) |  | same |
-| 734 | Harnessimp: look green | 1 (prompt) / 1 (prompt) |  | same |
-| 735 | Harnessimp: goto 2397 | 1 (prompt) / 1 (prompt) |  | same |
-| 736 | Harnessimp: look grey | 1 (prompt) / 1 (prompt) |  | same |
-| 737 | Harnessimp: look brown | 1 (prompt) / 1 (prompt) |  | same |
-| 738 | Harnessimp: goto 2398 | 1 (prompt) / 1 (prompt) |  | same |
-| 739 | Harnessimp: look grey | 1 (prompt) / 1 (prompt) |  | same |
-| 740 | Harnessimp: goto 2399 | 1 (prompt) / 1 (prompt) |  | same |
-| 741 | Harnessimp: look brown | 1 (prompt) / 1 (prompt) |  | same |
-| 742 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2047 / 2047 | same |
-| 743 | Harnessimp: rngseed 9029 | 1 (prompt) / 1 (prompt) |  | same |
-| 744 | Harnessimp: goto 8301 | 1 (prompt) / 1 (prompt) |  | same |
-| 745 | Harnessimp: look swamp | 1 (prompt) / 1 (prompt) |  | same |
-| 746 | Harnessimp: goto 8303 | 1 (prompt) / 1 (prompt) |  | same |
-| 747 | Harnessimp: look pieces | 1 (prompt) / 1 (prompt) |  | same |
-| 748 | Harnessimp: look humanoid | 1 (prompt) / 1 (prompt) |  | same |
-| 749 | Harnessimp: goto 8305 | 1 (prompt) / 1 (prompt) |  | same |
-| 750 | Harnessimp: look beasts | 1 (prompt) / 1 (prompt) |  | same |
-| 751 | Harnessimp: goto 8306 | 1 (prompt) / 1 (prompt) |  | same |
-| 752 | Harnessimp: look limb | 1 (prompt) / 1 (prompt) |  | same |
-| 753 | Harnessimp: goto 8307 | 1 (prompt) / 1 (prompt) |  | same |
-| 754 | Harnessimp: look corpses | 1 (prompt) / 1 (prompt) |  | same |
-| 755 | Harnessimp: goto 8308 | 1 (prompt) / 1 (prompt) |  | same |
-| 756 | Harnessimp: look quicksand | 1 (prompt) / 1 (prompt) |  | same |
-| 757 | Harnessimp: look lights | 1 (prompt) / 1 (prompt) |  | same |
-| 758 | Harnessimp: goto 8309 | 1 (prompt) / 1 (prompt) |  | same |
-| 759 | Harnessimp: look pond | 1 (prompt) / 1 (prompt) |  | same |
-| 760 | Harnessimp: goto 8310 | 1 (prompt) / 1 (prompt) |  | same |
-| 761 | Harnessimp: look vegetation | 1 (prompt) / 1 (prompt) |  | same |
-| 762 | Harnessimp: look fortress | 1 (prompt) / 1 (prompt) |  | same |
-| 763 | Harnessimp: look beast | 1 (prompt) / 1 (prompt) |  | same |
-| 764 | Harnessimp: look clouds | 1 (prompt) / 1 (prompt) |  | same |
-| 765 | Harnessimp: goto 8312 | 1 (prompt) / 1 (prompt) |  | same |
-| 766 | Harnessimp: look plant | 1 (prompt) / 1 (prompt) |  | same |
-| 767 | Harnessimp: goto 8313 | 1 (prompt) / 1 (prompt) |  | same |
-| 768 | Harnessimp: look monolith | 1 (prompt) / 1 (prompt) |  | same |
-| 769 | Harnessimp: goto 8314 | 1 (prompt) / 1 (prompt) |  | same |
-| 770 | Harnessimp: look monolith | 1 (prompt) / 1 (prompt) |  | same |
-| 771 | Harnessimp: goto 8316 | 1 (prompt) / 1 (prompt) |  | same |
-| 772 | Harnessimp: look north | 1 (prompt) / 1 (prompt) |  | same |
-| 773 | Harnessimp: goto 8317 | 1 (prompt) / 1 (prompt) |  | same |
-| 774 | Harnessimp: look fortress | 1 (prompt) / 1 (prompt) |  | same |
-| 775 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1409 / 1409 | same |
-| 776 | Harnessimp: rngseed 9030 | 1 (prompt) / 1 (prompt) |  | same |
-| 777 | Harnessimp: goto 8016 | 1 (prompt) / 1 (prompt) |  | same |
-| 778 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 779 | Harnessimp: goto 8026 | 1 (prompt) / 1 (prompt) |  | same |
+| 565 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 566 | Harnessimp: look motes | 1 (prompt) / 1 (prompt) |  | same |
+| 567 | Harnessimp: look rainbow | 1 (prompt) / 1 (prompt) |  | same |
+| 568 | Harnessimp: goto 7706 | 1 (prompt) / 1 (prompt) |  | same |
+| 569 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 570 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 571 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 572 | Harnessimp: goto 7707 | 1 (prompt) / 1 (prompt) |  | same |
+| 573 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 574 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 575 | Harnessimp: goto 7750 | 1 (prompt) / 1 (prompt) |  | same |
+| 576 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 577 | Harnessimp: look steel | 1 (prompt) / 1 (prompt) |  | same |
+| 578 | Harnessimp: goto 7751 | 1 (prompt) / 1 (prompt) |  | same |
+| 579 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 580 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 581 | Harnessimp: look steel | 1 (prompt) / 1 (prompt) |  | same |
+| 582 | Harnessimp: goto 7752 | 1 (prompt) / 1 (prompt) |  | same |
+| 583 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 584 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 585 | Harnessimp: goto 7753 | 1 (prompt) / 1 (prompt) |  | same |
+| 586 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 587 | Harnessimp: look iron | 1 (prompt) / 1 (prompt) |  | same |
+| 588 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 589 | Harnessimp: goto 7755 | 1 (prompt) / 1 (prompt) |  | same |
+| 590 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 591 | Harnessimp: look doors | 1 (prompt) / 1 (prompt) |  | same |
+| 592 | Harnessimp: goto 7756 | 1 (prompt) / 1 (prompt) |  | same |
+| 593 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 594 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 595 | Harnessimp: goto 7757 | 1 (prompt) / 1 (prompt) |  | same |
+| 596 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 597 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 598 | Harnessimp: goto 7758 | 1 (prompt) / 1 (prompt) |  | same |
+| 599 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 600 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 601 | Harnessimp: goto 7760 | 1 (prompt) / 1 (prompt) |  | same |
+| 602 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 603 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 604 | Harnessimp: goto 7761 | 1 (prompt) / 1 (prompt) |  | same |
+| 605 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 606 | Harnessimp: look iron | 1 (prompt) / 1 (prompt) |  | same |
+| 607 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 608 | Harnessimp: goto 7762 | 1 (prompt) / 1 (prompt) |  | same |
+| 609 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 610 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 611 | Harnessimp: goto 7763 | 1 (prompt) / 1 (prompt) |  | same |
+| 612 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 613 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 614 | Harnessimp: goto 7764 | 1 (prompt) / 1 (prompt) |  | same |
+| 615 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 616 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 617 | Harnessimp: goto 7765 | 1 (prompt) / 1 (prompt) |  | same |
+| 618 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 619 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 620 | Harnessimp: goto 7766 | 1 (prompt) / 1 (prompt) |  | same |
+| 621 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 622 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 623 | Harnessimp: goto 7767 | 1 (prompt) / 1 (prompt) |  | same |
+| 624 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 625 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 626 | Harnessimp: goto 7769 | 1 (prompt) / 1 (prompt) |  | same |
+| 627 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 628 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 629 | Harnessimp: goto 7770 | 1 (prompt) / 1 (prompt) |  | same |
+| 630 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 631 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 632 | Harnessimp: goto 7771 | 1 (prompt) / 1 (prompt) |  | same |
+| 633 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 634 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 635 | Harnessimp: goto 7772 | 1 (prompt) / 1 (prompt) |  | same |
+| 636 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 637 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 638 | Harnessimp: goto 7773 | 1 (prompt) / 1 (prompt) |  | same |
+| 639 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 640 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 641 | Harnessimp: goto 7774 | 1 (prompt) / 1 (prompt) |  | same |
+| 642 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 643 | Harnessimp: look doors | 1 (prompt) / 1 (prompt) |  | same |
+| 644 | Harnessimp: look weapons | 1 (prompt) / 1 (prompt) |  | same |
+| 645 | Harnessimp: look armor | 1 (prompt) / 1 (prompt) |  | same |
+| 646 | Harnessimp: goto 7775 | 1 (prompt) / 1 (prompt) |  | same |
+| 647 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 648 | Harnessimp: look arch | 1 (prompt) / 1 (prompt) |  | same |
+| 649 | Harnessimp: look weapons | 1 (prompt) / 1 (prompt) |  | same |
+| 650 | Harnessimp: look armor | 1 (prompt) / 1 (prompt) |  | same |
+| 651 | Harnessimp: goto 7776 | 1 (prompt) / 1 (prompt) |  | same |
+| 652 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 653 | Harnessimp: look arch | 1 (prompt) / 1 (prompt) |  | same |
+| 654 | Harnessimp: goto 7777 | 1 (prompt) / 1 (prompt) |  | same |
+| 655 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 656 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
+| 657 | Harnessimp: look blood | 1 (prompt) / 1 (prompt) |  | same |
+| 658 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
+| 659 | Harnessimp: goto 7778 | 1 (prompt) / 1 (prompt) |  | same |
+| 660 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 661 | Harnessimp: look field | 1 (prompt) / 1 (prompt) |  | same |
+| 662 | Harnessimp: look blood | 1 (prompt) / 1 (prompt) |  | same |
+| 663 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 991 / 991 | same |
+| 664 | Harnessimp: rngseed 9009 | 1 (prompt) / 1 (prompt) |  | same |
+| 665 | Harnessimp: goto 9203 | 1 (prompt) / 1 (prompt) |  | same |
+| 666 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 667 | Harnessimp: look bodies | 1 (prompt) / 1 (prompt) |  | same |
+| 668 | Harnessimp: look heaps | 1 (prompt) / 1 (prompt) |  | same |
+| 669 | Harnessimp: goto 9227 | 1 (prompt) / 1 (prompt) |  | same |
+| 670 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 671 | Harnessimp: look marble | 1 (prompt) / 1 (prompt) |  | same |
+| 672 | Harnessimp: goto 9258 | 1 (prompt) / 1 (prompt) |  | same |
+| 673 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 674 | Harnessimp: look portal | 1 (prompt) / 1 (prompt) |  | same |
+| 675 | Harnessimp: goto 9259 | 1 (prompt) / 1 (prompt) |  | same |
+| 676 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 677 | Harnessimp: look portal | 1 (prompt) / 1 (prompt) |  | same |
+| 678 | Harnessimp: goto 9260 | 1 (prompt) / 1 (prompt) |  | same |
+| 679 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 680 | Harnessimp: look throne | 1 (prompt) / 1 (prompt) |  | same |
+| 681 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 229 / 229 | same |
+| 682 | Harnessimp: rngseed 9010 | 1 (prompt) / 1 (prompt) |  | same |
+| 683 | Harnessimp: goto 2002 | 1 (prompt) / 1 (prompt) |  | same |
+| 684 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 685 | Harnessimp: look cross | 1 (prompt) / 1 (prompt) |  | same |
+| 686 | Harnessimp: goto 2013 | 1 (prompt) / 1 (prompt) |  | same |
+| 687 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 688 | Harnessimp: look papers | 1 (prompt) / 1 (prompt) |  | same |
+| 689 | Harnessimp: goto 2018 | 1 (prompt) / 1 (prompt) |  | same |
+| 690 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 691 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
+| 692 | Harnessimp: goto 2043 | 1 (prompt) / 1 (prompt) |  | same |
+| 693 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 694 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
+| 695 | Harnessimp: goto 2046 | 1 (prompt) / 1 (prompt) |  | same |
+| 696 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 697 | Harnessimp: look stairs | 1 (prompt) / 1 (prompt) |  | same |
+| 698 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 303 / 303 | same |
+| 699 | Harnessimp: rngseed 9011 | 1 (prompt) / 1 (prompt) |  | same |
+| 700 | Harnessimp: goto 3405 | 1 (prompt) / 1 (prompt) |  | same |
+| 701 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 702 | Harnessimp: look benches | 1 (prompt) / 1 (prompt) |  | same |
+| 703 | Harnessimp: look glass | 1 (prompt) / 1 (prompt) |  | same |
+| 704 | Harnessimp: goto 3409 | 1 (prompt) / 1 (prompt) |  | same |
+| 705 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 706 | Harnessimp: look corpse | 1 (prompt) / 1 (prompt) |  | same |
+| 707 | Harnessimp: goto 3412 | 1 (prompt) / 1 (prompt) |  | same |
+| 708 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 709 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 710 | Harnessimp: look stain | 1 (prompt) / 1 (prompt) |  | same |
+| 711 | Harnessimp: goto 3414 | 1 (prompt) / 1 (prompt) |  | same |
+| 712 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 713 | Harnessimp: look coffin | 1 (prompt) / 1 (prompt) |  | same |
+| 714 | Harnessimp: goto 3416 | 1 (prompt) / 1 (prompt) |  | same |
+| 715 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 716 | Harnessimp: look walls | 1 (prompt) / 1 (prompt) |  | same |
+| 717 | Harnessimp: goto 3418 | 1 (prompt) / 1 (prompt) |  | same |
+| 718 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 719 | Harnessimp: look ghost | 1 (prompt) / 1 (prompt) |  | same |
+| 720 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
+| 721 | Harnessimp: goto 3421 | 1 (prompt) / 1 (prompt) |  | same |
+| 722 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 723 | Harnessimp: look letters | 1 (prompt) / 1 (prompt) |  | same |
+| 724 | Harnessimp: look oak | 1 (prompt) / 1 (prompt) |  | same |
+| 725 | Harnessimp: look staircase | 1 (prompt) / 1 (prompt) |  | same |
+| 726 | Harnessimp: look tapestry | 1 (prompt) / 1 (prompt) |  | same |
+| 727 | Harnessimp: look stone | 1 (prompt) / 1 (prompt) |  | same |
+| 728 | Harnessimp: goto 3448 | 1 (prompt) / 1 (prompt) |  | same |
+| 729 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 730 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
+| 731 | Harnessimp: goto 3465 | 1 (prompt) / 1 (prompt) |  | same |
+| 732 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 733 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
+| 734 | Harnessimp: goto 3466 | 1 (prompt) / 1 (prompt) |  | same |
+| 735 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 736 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
+| 737 | Harnessimp: goto 3467 | 1 (prompt) / 1 (prompt) |  | same |
+| 738 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 739 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
+| 740 | Harnessimp: goto 3468 | 1 (prompt) / 1 (prompt) |  | same |
+| 741 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 742 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
+| 743 | Harnessimp: goto 3469 | 1 (prompt) / 1 (prompt) |  | same |
+| 744 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 745 | Harnessimp: look etchings | 1 (prompt) / 1 (prompt) |  | same |
+| 746 | Harnessimp: goto 3470 | 1 (prompt) / 1 (prompt) |  | same |
+| 747 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 748 | Harnessimp: look east | 1 (prompt) / 1 (prompt) |  | same |
+| 749 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 940 / 940 | same |
+| 750 | Harnessimp: rngseed 9012 | 1 (prompt) / 1 (prompt) |  | same |
+| 751 | Harnessimp: goto 6601 | 1 (prompt) / 1 (prompt) |  | same |
+| 752 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 753 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 754 | Harnessimp: goto 6624 | 1 (prompt) / 1 (prompt) |  | same |
+| 755 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 756 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 757 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 332 / 332 | same |
+| 758 | Harnessimp: rngseed 9013 | 1 (prompt) / 1 (prompt) |  | same |
+| 759 | Harnessimp: goto 2201 | 1 (prompt) / 1 (prompt) |  | same |
+| 760 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 761 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 762 | Harnessimp: goto 2202 | 1 (prompt) / 1 (prompt) |  | same |
+| 763 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 764 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
+| 765 | Harnessimp: goto 2204 | 1 (prompt) / 1 (prompt) |  | same |
+| 766 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 767 | Harnessimp: look inscription | 1 (prompt) / 1 (prompt) |  | same |
+| 768 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 769 | Harnessimp: goto 2206 | 1 (prompt) / 1 (prompt) |  | same |
+| 770 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 771 | Harnessimp: look dust | 1 (prompt) / 1 (prompt) |  | same |
+| 772 | Harnessimp: goto 2207 | 1 (prompt) / 1 (prompt) |  | same |
+| 773 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 774 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 775 | Harnessimp: goto 2222 | 1 (prompt) / 1 (prompt) |  | same |
+| 776 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 777 | Harnessimp: look coffin | 1 (prompt) / 1 (prompt) |  | same |
+| 778 | Harnessimp: goto 2229 | 1 (prompt) / 1 (prompt) |  | same |
+| 779 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 780 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 781 | Harnessimp: goto 8027 | 1 (prompt) / 1 (prompt) |  | same |
-| 782 | Harnessimp: look vault | 1 (prompt) / 1 (prompt) |  | same |
-| 783 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 784 | Harnessimp: rngseed 9031 | 1 (prompt) / 1 (prompt) |  | same |
-| 785 | Harnessimp: goto 3505 | 1 (prompt) / 1 (prompt) |  | same |
-| 786 | Harnessimp: look credits | 1 (prompt) / 1 (prompt) |  | same |
-| 787 | Harnessimp: goto 3521 | 1 (prompt) / 1 (prompt) |  | same |
-| 788 | Harnessimp: look carcass | 1 (prompt) / 1 (prompt) |  | same |
-| 789 | Harnessimp: goto 3554 | 1 (prompt) / 1 (prompt) |  | same |
-| 790 | Harnessimp: look twigs | 1 (prompt) / 1 (prompt) |  | same |
-| 791 | Harnessimp: goto 3570 | 1 (prompt) / 1 (prompt) |  | same |
-| 792 | Harnessimp: look credits | 1 (prompt) / 1 (prompt) |  | same |
-| 793 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 794 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 795 | Harnessimp: rngseed 9032 | 1 (prompt) / 1 (prompt) |  | same |
-| 796 | Harnessimp: goto 5300 | 1 (prompt) / 1 (prompt) |  | same |
-| 797 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 798 | Harnessimp: goto 5371 | 1 (prompt) / 1 (prompt) |  | same |
-| 799 | Harnessimp: look foundation | 1 (prompt) / 1 (prompt) |  | same |
-| 800 | Harnessimp: goto 5372 | 1 (prompt) / 1 (prompt) |  | same |
-| 801 | Harnessimp: look foundation | 1 (prompt) / 1 (prompt) |  | same |
-| 802 | Harnessimp: goto 5373 | 1 (prompt) / 1 (prompt) |  | same |
-| 803 | Harnessimp: look dome | 1 (prompt) / 1 (prompt) |  | same |
-| 804 | Harnessimp: goto 5374 | 1 (prompt) / 1 (prompt) |  | same |
-| 805 | Harnessimp: look dome | 1 (prompt) / 1 (prompt) |  | same |
-| 806 | Harnessimp: goto 5379 | 1 (prompt) / 1 (prompt) |  | same |
-| 807 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 808 | Harnessimp: goto 5381 | 1 (prompt) / 1 (prompt) |  | same |
-| 809 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 810 | Harnessimp: goto 5384 | 1 (prompt) / 1 (prompt) |  | same |
-| 811 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 812 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
-| 813 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 814 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 815 | Harnessimp: goto 5385 | 1 (prompt) / 1 (prompt) |  | same |
-| 816 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 817 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
-| 818 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
-| 819 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
-| 820 | Harnessimp: goto 5386 | 1 (prompt) / 1 (prompt) |  | same |
-| 821 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 822 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
-| 823 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1681 / 1681 | same |
-| 824 | Harnessimp: rngseed 9034 | 1 (prompt) / 1 (prompt) |  | same |
-| 825 | Harnessimp: goto 4002 | 1 (prompt) / 1 (prompt) |  | same |
-| 826 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 827 | Harnessimp: look bushes | 1 (prompt) / 1 (prompt) |  | same |
-| 828 | Harnessimp: goto 4010 | 1 (prompt) / 1 (prompt) |  | same |
-| 829 | Harnessimp: look tombstone | 1 (prompt) / 1 (prompt) |  | same |
-| 830 | Harnessimp: goto 4018 | 1 (prompt) / 1 (prompt) |  | same |
-| 831 | Harnessimp: look pile | 1 (prompt) / 1 (prompt) |  | same |
-| 832 | Harnessimp: goto 4031 | 1 (prompt) / 1 (prompt) |  | same |
-| 833 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
-| 834 | Harnessimp: goto 4160 | 1 (prompt) / 1 (prompt) |  | same |
-| 835 | Harnessimp: look inscription | 1 (prompt) / 1 (prompt) |  | same |
-| 836 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 871 / 871 | same |
-| 837 | Harnessimp: rngseed 9035 | 1 (prompt) / 1 (prompt) |  | same |
-| 838 | Harnessimp: goto 9501 | 1 (prompt) / 1 (prompt) |  | same |
-| 839 | Harnessimp: look 4.picture | 1 (prompt) / 1 (prompt) |  | same |
-| 840 | Harnessimp: look 3.picture | 1 (prompt) / 1 (prompt) |  | same |
-| 841 | Harnessimp: look 2.picture | 1 (prompt) / 1 (prompt) |  | same |
-| 842 | Harnessimp: look 1.1picture | 1 (prompt) / 1 (prompt) |  | same |
-| 843 | Harnessimp: goto 9502 | 1 (prompt) / 1 (prompt) |  | same |
-| 844 | Harnessimp: look bar | 1 (prompt) / 1 (prompt) |  | same |
-| 845 | Harnessimp: goto 9506 | 1 (prompt) / 1 (prompt) |  | same |
-| 846 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 847 | Harnessimp: goto 9526 | 1 (prompt) / 1 (prompt) |  | same |
-| 848 | Harnessimp: look poster | 1 (prompt) / 1 (prompt) |  | same |
-| 849 | Harnessimp: goto 9528 | 1 (prompt) / 1 (prompt) |  | same |
-| 850 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 851 | Harnessimp: goto 9542 | 1 (prompt) / 1 (prompt) |  | same |
-| 852 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 853 | Harnessimp: goto 9569 | 1 (prompt) / 1 (prompt) |  | same |
-| 854 | Harnessimp: look footprint | 1 (prompt) / 1 (prompt) |  | same |
-| 855 | Harnessimp: goto 9571 | 1 (prompt) / 1 (prompt) |  | same |
-| 856 | Harnessimp: look pothole | 1 (prompt) / 1 (prompt) |  | same |
-| 857 | Harnessimp: goto 9590 | 1 (prompt) / 1 (prompt) |  | same |
-| 858 | Harnessimp: look boulder | 1 (prompt) / 1 (prompt) |  | same |
-| 859 | Harnessimp: goto 9591 | 1 (prompt) / 1 (prompt) |  | same |
-| 860 | Harnessimp: look fire | 1 (prompt) / 1 (prompt) |  | same |
-| 861 | Harnessimp: goto 9592 | 1 (prompt) / 1 (prompt) |  | same |
-| 862 | Harnessimp: look cloud | 1 (prompt) / 1 (prompt) |  | same |
-| 863 | Harnessimp: goto 9605 | 1 (prompt) / 1 (prompt) |  | same |
-| 864 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
-| 865 | Harnessimp: goto 9614 | 1 (prompt) / 1 (prompt) |  | same |
-| 866 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 867 | Harnessimp: goto 9615 | 1 (prompt) / 1 (prompt) |  | same |
-| 868 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 869 | Harnessimp: goto 9622 | 1 (prompt) / 1 (prompt) |  | same |
-| 870 | Harnessimp: look vat | 1 (prompt) / 1 (prompt) |  | same |
-| 871 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 872 | Harnessimp: goto 9623 | 1 (prompt) / 1 (prompt) |  | same |
-| 873 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 874 | Harnessimp: goto 9624 | 1 (prompt) / 1 (prompt) |  | same |
-| 875 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 876 | Harnessimp: goto 9629 | 1 (prompt) / 1 (prompt) |  | same |
-| 877 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 878 | Harnessimp: goto 9636 | 1 (prompt) / 1 (prompt) |  | same |
-| 879 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 880 | Harnessimp: goto 9637 | 1 (prompt) / 1 (prompt) |  | same |
-| 881 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 882 | Harnessimp: goto 9638 | 1 (prompt) / 1 (prompt) |  | same |
-| 883 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 884 | Harnessimp: goto 9642 | 1 (prompt) / 1 (prompt) |  | same |
-| 885 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
-| 886 | Harnessimp: goto 9644 | 1 (prompt) / 1 (prompt) |  | same |
-| 887 | Harnessimp: look letters | 1 (prompt) / 1 (prompt) |  | same |
-| 888 | Harnessimp: goto 9652 | 1 (prompt) / 1 (prompt) |  | same |
-| 889 | Harnessimp: look banner | 1 (prompt) / 1 (prompt) |  | same |
-| 890 | Harnessimp: goto 9664 | 1 (prompt) / 1 (prompt) |  | same |
-| 891 | Harnessimp: look message | 1 (prompt) / 1 (prompt) |  | same |
-| 892 | Harnessimp: goto 9665 | 1 (prompt) / 1 (prompt) |  | same |
-| 893 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 894 | Harnessimp: goto 9676 | 1 (prompt) / 1 (prompt) |  | same |
-| 895 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
-| 896 | Harnessimp: look mirror | 1 (prompt) / 1 (prompt) |  | same |
-| 897 | Harnessimp: goto 9678 | 1 (prompt) / 1 (prompt) |  | same |
-| 898 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 899 | Harnessimp: goto 9679 | 1 (prompt) / 1 (prompt) |  | same |
-| 900 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 901 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4075 / 4075 | same |
-| 902 | Harnessimp: rngseed 9036 | 1 (prompt) / 1 (prompt) |  | same |
-| 903 | Harnessimp: goto 9012 | 1 (prompt) / 1 (prompt) |  | same |
-| 904 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 905 | Harnessimp: goto 9013 | 1 (prompt) / 1 (prompt) |  | same |
-| 906 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 907 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 908 | Harnessimp: rngseed 9037 | 1 (prompt) / 1 (prompt) |  | same |
-| 909 | Harnessimp: goto 5577 | 1 (prompt) / 1 (prompt) |  | same |
-| 910 | Harnessimp: look friend | 1 (prompt) / 1 (prompt) |  | same |
-| 911 | Harnessimp: look foe | 1 (prompt) / 1 (prompt) |  | same |
-| 912 | Harnessimp: look pictures | 1 (prompt) / 1 (prompt) |  | same |
-| 913 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1028 / 1028 | same |
-| 914 | Harnessimp: rngseed 9038 | 1 (prompt) / 1 (prompt) |  | same |
-| 915 | Harnessimp: goto 910 | 1 (prompt) / 1 (prompt) |  | same |
-| 916 | Harnessimp: look throne | 1 (prompt) / 1 (prompt) |  | same |
-| 917 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 918 | Harnessimp: rngseed 9039 | 1 (prompt) / 1 (prompt) |  | same |
-| 919 | Harnessimp: goto 8700 | 1 (prompt) / 1 (prompt) |  | same |
-| 920 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
-| 921 | Harnessimp: goto 8701 | 1 (prompt) / 1 (prompt) |  | same |
-| 922 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
-| 923 | Harnessimp: goto 8702 | 1 (prompt) / 1 (prompt) |  | same |
-| 924 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
-| 925 | Harnessimp: goto 8703 | 1 (prompt) / 1 (prompt) |  | same |
-| 926 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
-| 927 | Harnessimp: goto 8704 | 1 (prompt) / 1 (prompt) |  | same |
-| 928 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
-| 929 | Harnessimp: goto 8705 | 1 (prompt) / 1 (prompt) |  | same |
-| 930 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
-| 931 | Harnessimp: goto 8706 | 1 (prompt) / 1 (prompt) |  | same |
-| 932 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 933 | Harnessimp: look stones | 1 (prompt) / 1 (prompt) |  | same |
-| 934 | Harnessimp: goto 8708 | 1 (prompt) / 1 (prompt) |  | same |
-| 935 | Harnessimp: look stones | 1 (prompt) / 1 (prompt) |  | same |
-| 936 | Harnessimp: goto 8709 | 1 (prompt) / 1 (prompt) |  | same |
-| 937 | Harnessimp: look sigils | 1 (prompt) / 1 (prompt) |  | same |
-| 938 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 939 | Harnessimp: goto 8717 | 1 (prompt) / 1 (prompt) |  | same |
-| 940 | Harnessimp: look bones | 1 (prompt) / 1 (prompt) |  | same |
-| 941 | Harnessimp: look u | 1 (prompt) / 1 (prompt) |  | same |
-| 942 | Harnessimp: goto 8718 | 1 (prompt) / 1 (prompt) |  | same |
-| 943 | Harnessimp: look bones | 1 (prompt) / 1 (prompt) |  | same |
-| 944 | Harnessimp: look u | 1 (prompt) / 1 (prompt) |  | same |
-| 945 | Harnessimp: goto 8719 | 1 (prompt) / 1 (prompt) |  | same |
-| 946 | Harnessimp: look rough | 1 (prompt) / 1 (prompt) |  | same |
-| 947 | Harnessimp: goto 8720 | 1 (prompt) / 1 (prompt) |  | same |
-| 948 | Harnessimp: look man | 1 (prompt) / 1 (prompt) |  | same |
-| 949 | Harnessimp: goto 8722 | 1 (prompt) / 1 (prompt) |  | same |
-| 950 | Harnessimp: look tiger | 1 (prompt) / 1 (prompt) |  | same |
-| 951 | Harnessimp: look black | 1 (prompt) / 1 (prompt) |  | same |
-| 952 | Harnessimp: goto 8723 | 1 (prompt) / 1 (prompt) |  | same |
-| 953 | Harnessimp: look treasure | 1 (prompt) / 1 (prompt) |  | same |
-| 954 | Harnessimp: goto 8726 | 1 (prompt) / 1 (prompt) |  | same |
-| 955 | Harnessimp: look man | 1 (prompt) / 1 (prompt) |  | same |
-| 956 | Harnessimp: look coffin | 1 (prompt) / 1 (prompt) |  | same |
-| 957 | Harnessimp: goto 8727 | 1 (prompt) / 1 (prompt) |  | same |
-| 958 | Harnessimp: look coffin | 1 (prompt) / 1 (prompt) |  | same |
-| 959 | Harnessimp: look inscriptions | 1 (prompt) / 1 (prompt) |  | same |
-| 960 | Harnessimp: goto 8729 | 1 (prompt) / 1 (prompt) |  | same |
-| 961 | Harnessimp: look walls | 1 (prompt) / 1 (prompt) |  | same |
-| 962 | Harnessimp: goto 8730 | 1 (prompt) / 1 (prompt) |  | same |
-| 963 | Harnessimp: look writings | 1 (prompt) / 1 (prompt) |  | same |
-| 964 | Harnessimp: goto 8731 | 1 (prompt) / 1 (prompt) |  | same |
-| 965 | Harnessimp: look pedestal | 1 (prompt) / 1 (prompt) |  | same |
-| 966 | Harnessimp: goto 8735 | 1 (prompt) / 1 (prompt) |  | same |
-| 967 | Harnessimp: look s | 1 (prompt) / 1 (prompt) |  | same |
-| 968 | Harnessimp: goto 8743 | 1 (prompt) / 1 (prompt) |  | same |
-| 969 | Harnessimp: look cracks | 1 (prompt) / 1 (prompt) |  | same |
-| 970 | Harnessimp: goto 8744 | 1 (prompt) / 1 (prompt) |  | same |
-| 971 | Harnessimp: look hieroglyphics | 1 (prompt) / 1 (prompt) |  | same |
-| 972 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
-| 973 | Harnessimp: goto 8745 | 1 (prompt) / 1 (prompt) |  | same |
-| 974 | Harnessimp: look treasures | 1 (prompt) / 1 (prompt) |  | same |
-| 975 | Harnessimp: goto 8750 | 1 (prompt) / 1 (prompt) |  | same |
-| 976 | Harnessimp: look bricks | 1 (prompt) / 1 (prompt) |  | same |
-| 977 | Harnessimp: look rug | 1 (prompt) / 1 (prompt) |  | same |
-| 978 | Harnessimp: goto 8752 | 1 (prompt) / 1 (prompt) |  | same |
-| 979 | Harnessimp: look particles | 1 (prompt) / 1 (prompt) |  | same |
-| 980 | Harnessimp: goto 8753 | 1 (prompt) / 1 (prompt) |  | same |
-| 981 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
-| 982 | Harnessimp: goto 8754 | 1 (prompt) / 1 (prompt) |  | same |
-| 983 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
-| 984 | Harnessimp: goto 8755 | 1 (prompt) / 1 (prompt) |  | same |
-| 985 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
-| 986 | Harnessimp: goto 8756 | 1 (prompt) / 1 (prompt) |  | same |
-| 987 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
-| 988 | Harnessimp: goto 8757 | 1 (prompt) / 1 (prompt) |  | same |
-| 989 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
-| 990 | Harnessimp: goto 8758 | 1 (prompt) / 1 (prompt) |  | same |
-| 991 | Harnessimp: look hieroglyphics | 1 (prompt) / 1 (prompt) |  | same |
-| 992 | Harnessimp: look riddle | 1 (prompt) / 1 (prompt) |  | same |
-| 993 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
-| 994 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5348 / 5348 | same |
-| 995 | Harnessimp: rngseed 9040 | 1 (prompt) / 1 (prompt) |  | same |
-| 996 | Harnessimp: goto 6901 | 1 (prompt) / 1 (prompt) |  | same |
-| 997 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
-| 998 | Harnessimp: look desk | 1 (prompt) / 1 (prompt) |  | same |
-| 999 | Harnessimp: look fireplace | 1 (prompt) / 1 (prompt) |  | same |
-| 1000 | Harnessimp: look bookcase | 1 (prompt) / 1 (prompt) |  | same |
-| 1001 | Harnessimp: goto 6902 | 1 (prompt) / 1 (prompt) |  | same |
-| 1002 | Harnessimp: look desk | 1 (prompt) / 1 (prompt) |  | same |
-| 1003 | Harnessimp: look shelves | 1 (prompt) / 1 (prompt) |  | same |
-| 1004 | Harnessimp: goto 6903 | 1 (prompt) / 1 (prompt) |  | same |
-| 1005 | Harnessimp: look forest | 1 (prompt) / 1 (prompt) |  | same |
-| 1006 | Harnessimp: look plate | 1 (prompt) / 1 (prompt) |  | same |
-| 1007 | Harnessimp: look balcony | 1 (prompt) / 1 (prompt) |  | same |
-| 1008 | Harnessimp: goto 6904 | 1 (prompt) / 1 (prompt) |  | same |
-| 1009 | Harnessimp: look mirror | 1 (prompt) / 1 (prompt) |  | same |
-| 1010 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1063 / 1063 | same |
-| 1011 | Harnessimp: rngseed 9041 | 1 (prompt) / 1 (prompt) |  | same |
-| 1012 | Harnessimp: goto 7001 | 1 (prompt) / 1 (prompt) |  | same |
-| 1013 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1014 | Harnessimp: goto 7002 | 1 (prompt) / 1 (prompt) |  | same |
-| 1015 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1016 | Harnessimp: goto 7003 | 1 (prompt) / 1 (prompt) |  | same |
-| 1017 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1018 | Harnessimp: goto 7005 | 1 (prompt) / 1 (prompt) |  | same |
-| 1019 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1020 | Harnessimp: goto 7006 | 1 (prompt) / 1 (prompt) |  | same |
-| 1021 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1022 | Harnessimp: goto 7007 | 1 (prompt) / 1 (prompt) |  | same |
-| 1023 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1024 | Harnessimp: goto 7008 | 1 (prompt) / 1 (prompt) |  | same |
-| 1025 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1026 | Harnessimp: goto 7009 | 1 (prompt) / 1 (prompt) |  | same |
-| 1027 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1028 | Harnessimp: goto 7011 | 1 (prompt) / 1 (prompt) |  | same |
-| 1029 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1030 | Harnessimp: goto 7012 | 1 (prompt) / 1 (prompt) |  | same |
-| 1031 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1032 | Harnessimp: goto 7013 | 1 (prompt) / 1 (prompt) |  | same |
-| 1033 | Harnessimp: look sediment | 1 (prompt) / 1 (prompt) |  | same |
-| 1034 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1035 | Harnessimp: goto 7014 | 1 (prompt) / 1 (prompt) |  | same |
-| 1036 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1037 | Harnessimp: goto 7015 | 1 (prompt) / 1 (prompt) |  | same |
-| 1038 | Harnessimp: look bars | 1 (prompt) / 1 (prompt) |  | same |
-| 1039 | Harnessimp: goto 7026 | 1 (prompt) / 1 (prompt) |  | same |
-| 1040 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1041 | Harnessimp: goto 7030 | 1 (prompt) / 1 (prompt) |  | same |
-| 1042 | Harnessimp: look ladder | 1 (prompt) / 1 (prompt) |  | same |
-| 1043 | Harnessimp: goto 7041 | 1 (prompt) / 1 (prompt) |  | same |
-| 1044 | Harnessimp: look ladder | 1 (prompt) / 1 (prompt) |  | same |
-| 1045 | Harnessimp: goto 7050 | 1 (prompt) / 1 (prompt) |  | same |
-| 1046 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
-| 1047 | Harnessimp: goto 7055 | 1 (prompt) / 1 (prompt) |  | same |
-| 1048 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1049 | Harnessimp: goto 7060 | 1 (prompt) / 1 (prompt) |  | same |
-| 1050 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1051 | Harnessimp: goto 7061 | 1 (prompt) / 1 (prompt) |  | same |
-| 1052 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1053 | Harnessimp: goto 7062 | 1 (prompt) / 1 (prompt) |  | same |
-| 1054 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1055 | Harnessimp: goto 7063 | 1 (prompt) / 1 (prompt) |  | same |
-| 1056 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1057 | Harnessimp: goto 7064 | 1 (prompt) / 1 (prompt) |  | same |
-| 1058 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1059 | Harnessimp: goto 7065 | 1 (prompt) / 1 (prompt) |  | same |
-| 1060 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1061 | Harnessimp: goto 7066 | 1 (prompt) / 1 (prompt) |  | same |
-| 1062 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1063 | Harnessimp: goto 7067 | 1 (prompt) / 1 (prompt) |  | same |
-| 1064 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1065 | Harnessimp: goto 7068 | 1 (prompt) / 1 (prompt) |  | same |
-| 1066 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1067 | Harnessimp: goto 7069 | 1 (prompt) / 1 (prompt) |  | same |
-| 1068 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1069 | Harnessimp: goto 7070 | 1 (prompt) / 1 (prompt) |  | same |
-| 1070 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1071 | Harnessimp: goto 7101 | 1 (prompt) / 1 (prompt) |  | same |
-| 1072 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1073 | Harnessimp: goto 7102 | 1 (prompt) / 1 (prompt) |  | same |
-| 1074 | Harnessimp: look ladder | 1 (prompt) / 1 (prompt) |  | same |
-| 1075 | Harnessimp: goto 7103 | 1 (prompt) / 1 (prompt) |  | same |
-| 1076 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1077 | Harnessimp: goto 7105 | 1 (prompt) / 1 (prompt) |  | same |
-| 1078 | Harnessimp: look bars | 1 (prompt) / 1 (prompt) |  | same |
-| 1079 | Harnessimp: goto 7111 | 1 (prompt) / 1 (prompt) |  | same |
-| 1080 | Harnessimp: look rock | 1 (prompt) / 1 (prompt) |  | same |
-| 1081 | Harnessimp: look step | 1 (prompt) / 1 (prompt) |  | same |
-| 1082 | Harnessimp: look edge | 1 (prompt) / 1 (prompt) |  | same |
-| 1083 | Harnessimp: goto 7116 | 1 (prompt) / 1 (prompt) |  | same |
-| 1084 | Harnessimp: look soil | 1 (prompt) / 1 (prompt) |  | same |
-| 1085 | Harnessimp: look ground | 1 (prompt) / 1 (prompt) |  | same |
-| 1086 | Harnessimp: goto 7122 | 1 (prompt) / 1 (prompt) |  | same |
-| 1087 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
-| 1088 | Harnessimp: goto 7200 | 1 (prompt) / 1 (prompt) |  | same |
-| 1089 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
-| 1090 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
-| 1091 | Harnessimp: goto 7202 | 1 (prompt) / 1 (prompt) |  | same |
-| 1092 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
-| 1093 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 1094 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
-| 1095 | Harnessimp: goto 7203 | 1 (prompt) / 1 (prompt) |  | same |
-| 1096 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
-| 1097 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 1098 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
-| 1099 | Harnessimp: goto 7204 | 1 (prompt) / 1 (prompt) |  | same |
-| 1100 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
-| 1101 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 1102 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
-| 1103 | Harnessimp: goto 7205 | 1 (prompt) / 1 (prompt) |  | same |
-| 1104 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
-| 1105 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 1106 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
-| 1107 | Harnessimp: goto 7206 | 1 (prompt) / 1 (prompt) |  | same |
-| 1108 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
-| 1109 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 1110 | Harnessimp: look bones | 1 (prompt) / 1 (prompt) |  | same |
-| 1111 | Harnessimp: goto 7207 | 1 (prompt) / 1 (prompt) |  | same |
-| 1112 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
-| 1113 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 1114 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
-| 1115 | Harnessimp: goto 7208 | 1 (prompt) / 1 (prompt) |  | same |
-| 1116 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
-| 1117 | Harnessimp: goto 7215 | 1 (prompt) / 1 (prompt) |  | same |
-| 1118 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1119 | Harnessimp: goto 7217 | 1 (prompt) / 1 (prompt) |  | same |
-| 1120 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
-| 1121 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
-| 1122 | Harnessimp: goto 7222 | 1 (prompt) / 1 (prompt) |  | same |
-| 1123 | Harnessimp: look slimy | 1 (prompt) / 1 (prompt) |  | same |
-| 1124 | Harnessimp: goto 7231 | 1 (prompt) / 1 (prompt) |  | same |
-| 1125 | Harnessimp: look debris | 1 (prompt) / 1 (prompt) |  | same |
-| 1126 | Harnessimp: goto 7280 | 1 (prompt) / 1 (prompt) |  | same |
-| 1127 | Harnessimp: look triangle | 1 (prompt) / 1 (prompt) |  | same |
-| 1128 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
-| 1129 | Harnessimp: goto 7281 | 1 (prompt) / 1 (prompt) |  | same |
-| 1130 | Harnessimp: look walls | 1 (prompt) / 1 (prompt) |  | same |
-| 1131 | Harnessimp: look red | 1 (prompt) / 1 (prompt) |  | same |
-| 1132 | Harnessimp: look small | 1 (prompt) / 1 (prompt) |  | same |
-| 1133 | Harnessimp: goto 7282 | 1 (prompt) / 1 (prompt) |  | same |
-| 1134 | Harnessimp: look shadow | 1 (prompt) / 1 (prompt) |  | same |
-| 1135 | Harnessimp: goto 7283 | 1 (prompt) / 1 (prompt) |  | same |
-| 1136 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
-| 1137 | Harnessimp: goto 7284 | 1 (prompt) / 1 (prompt) |  | same |
-| 1138 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
-| 1139 | Harnessimp: look skeletons | 1 (prompt) / 1 (prompt) |  | same |
-| 1140 | Harnessimp: goto 7285 | 1 (prompt) / 1 (prompt) |  | same |
-| 1141 | Harnessimp: look big | 1 (prompt) / 1 (prompt) |  | same |
-| 1142 | Harnessimp: look skeletons | 1 (prompt) / 1 (prompt) |  | same |
-| 1143 | Harnessimp: goto 7301 | 1 (prompt) / 1 (prompt) |  | same |
-| 1144 | Harnessimp: look stairs | 1 (prompt) / 1 (prompt) |  | same |
-| 1145 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
-| 1146 | Harnessimp: look portcullis | 1 (prompt) / 1 (prompt) |  | same |
-| 1147 | Harnessimp: goto 7400 | 1 (prompt) / 1 (prompt) |  | same |
-| 1148 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
-| 1149 | Harnessimp: goto 7403 | 1 (prompt) / 1 (prompt) |  | same |
-| 1150 | Harnessimp: look worms | 1 (prompt) / 1 (prompt) |  | same |
-| 1151 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
-| 1152 | Harnessimp: goto 7404 | 1 (prompt) / 1 (prompt) |  | same |
-| 1153 | Harnessimp: look flat | 1 (prompt) / 1 (prompt) |  | same |
-| 1154 | Harnessimp: goto 7405 | 1 (prompt) / 1 (prompt) |  | same |
-| 1155 | Harnessimp: look crystal | 1 (prompt) / 1 (prompt) |  | same |
-| 1156 | Harnessimp: look socket | 1 (prompt) / 1 (prompt) |  | same |
-| 1157 | Harnessimp: goto 7410 | 1 (prompt) / 1 (prompt) |  | same |
-| 1158 | Harnessimp: look small | 1 (prompt) / 1 (prompt) |  | same |
-| 1159 | Harnessimp: goto 7411 | 1 (prompt) / 1 (prompt) |  | same |
-| 1160 | Harnessimp: look stalagmite | 1 (prompt) / 1 (prompt) |  | same |
-| 1161 | Harnessimp: goto 7415 | 1 (prompt) / 1 (prompt) |  | same |
-| 1162 | Harnessimp: look primitive | 1 (prompt) / 1 (prompt) |  | same |
-| 1163 | Harnessimp: goto 7417 | 1 (prompt) / 1 (prompt) |  | same |
-| 1164 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
-| 1165 | Harnessimp: goto 7418 | 1 (prompt) / 1 (prompt) |  | same |
-| 1166 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1167 | Harnessimp: goto 7419 | 1 (prompt) / 1 (prompt) |  | same |
-| 1168 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1169 | Harnessimp: goto 7420 | 1 (prompt) / 1 (prompt) |  | same |
-| 1170 | Harnessimp: look dragon | 1 (prompt) / 1 (prompt) |  | same |
-| 1171 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
-| 1172 | Harnessimp: look table | 1 (prompt) / 1 (prompt) |  | same |
-| 1173 | Harnessimp: goto 7424 | 1 (prompt) / 1 (prompt) |  | same |
-| 1174 | Harnessimp: look blue | 1 (prompt) / 1 (prompt) |  | same |
-| 1175 | Harnessimp: look red | 1 (prompt) / 1 (prompt) |  | same |
-| 1176 | Harnessimp: look green | 1 (prompt) / 1 (prompt) |  | same |
-| 1177 | Harnessimp: look head | 1 (prompt) / 1 (prompt) |  | same |
-| 1178 | Harnessimp: goto 7426 | 1 (prompt) / 1 (prompt) |  | same |
-| 1179 | Harnessimp: look footprints | 1 (prompt) / 1 (prompt) |  | same |
-| 1180 | Harnessimp: goto 7427 | 1 (prompt) / 1 (prompt) |  | same |
-| 1181 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1182 | Harnessimp: goto 7429 | 1 (prompt) / 1 (prompt) |  | same |
-| 1183 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
-| 1184 | Harnessimp: goto 7430 | 1 (prompt) / 1 (prompt) |  | same |
-| 1185 | Harnessimp: look breeze | 1 (prompt) / 1 (prompt) |  | same |
-| 1186 | Harnessimp: goto 7431 | 1 (prompt) / 1 (prompt) |  | same |
-| 1187 | Harnessimp: look glitter | 1 (prompt) / 1 (prompt) |  | same |
-| 1188 | Harnessimp: goto 7432 | 1 (prompt) / 1 (prompt) |  | same |
-| 1189 | Harnessimp: look down | 1 (prompt) / 1 (prompt) |  | same |
-| 1190 | Harnessimp: goto 7433 | 1 (prompt) / 1 (prompt) |  | same |
-| 1191 | Harnessimp: look grey | 1 (prompt) / 1 (prompt) |  | same |
-| 1192 | Harnessimp: goto 7435 | 1 (prompt) / 1 (prompt) |  | same |
-| 1193 | Harnessimp: look bones | 1 (prompt) / 1 (prompt) |  | same |
-| 1194 | Harnessimp: goto 7438 | 1 (prompt) / 1 (prompt) |  | same |
-| 1195 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
-| 1196 | Harnessimp: goto 7439 | 1 (prompt) / 1 (prompt) |  | same |
-| 1197 | Harnessimp: look hay | 1 (prompt) / 1 (prompt) |  | same |
-| 1198 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 12377 / 12377 | same |
-| 1199 | Harnessimp: rngseed 9042 | 1 (prompt) / 1 (prompt) |  | same |
-| 1200 | Harnessimp: goto 7901 | 1 (prompt) / 1 (prompt) |  | same |
-| 1201 | Harnessimp: look letters | 1 (prompt) / 1 (prompt) |  | same |
-| 1202 | Harnessimp: look runes | 1 (prompt) / 1 (prompt) |  | same |
-| 1203 | Harnessimp: goto 7902 | 1 (prompt) / 1 (prompt) |  | same |
-| 1204 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
-| 1205 | Harnessimp: look out | 1 (prompt) / 1 (prompt) |  | same |
-| 1206 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
-| 1207 | Harnessimp: look chairs | 1 (prompt) / 1 (prompt) |  | same |
-| 1208 | Harnessimp: look midgaard | 1 (prompt) / 1 (prompt) |  | same |
-| 1209 | Harnessimp: look globe | 1 (prompt) / 1 (prompt) |  | same |
-| 1210 | Harnessimp: goto 7905 | 1 (prompt) / 1 (prompt) |  | same |
-| 1211 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
-| 1212 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1109 / 1109 | same |
-| 1213 | Harnessimp: rngseed 9045 | 1 (prompt) / 1 (prompt) |  | same |
-| 1214 | Harnessimp: goto 3701 | 1 (prompt) / 1 (prompt) |  | same |
-| 1215 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1216 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 1217 | Harnessimp: goto 3702 | 1 (prompt) / 1 (prompt) |  | same |
-| 1218 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1219 | Harnessimp: goto 3703 | 1 (prompt) / 1 (prompt) |  | same |
-| 1220 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1221 | Harnessimp: goto 3704 | 1 (prompt) / 1 (prompt) |  | same |
-| 1222 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1223 | Harnessimp: goto 3705 | 1 (prompt) / 1 (prompt) |  | same |
-| 1224 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1225 | Harnessimp: goto 3707 | 1 (prompt) / 1 (prompt) |  | same |
-| 1226 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1227 | Harnessimp: goto 3708 | 1 (prompt) / 1 (prompt) |  | same |
-| 1228 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1229 | Harnessimp: goto 3709 | 1 (prompt) / 1 (prompt) |  | same |
-| 1230 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1231 | Harnessimp: goto 3710 | 1 (prompt) / 1 (prompt) |  | same |
-| 1232 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1233 | Harnessimp: goto 3711 | 1 (prompt) / 1 (prompt) |  | same |
-| 1234 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1235 | Harnessimp: goto 3712 | 1 (prompt) / 1 (prompt) |  | same |
-| 1236 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1237 | Harnessimp: goto 3713 | 1 (prompt) / 1 (prompt) |  | same |
-| 1238 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1239 | Harnessimp: goto 3714 | 1 (prompt) / 1 (prompt) |  | same |
-| 1240 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1241 | Harnessimp: goto 3715 | 1 (prompt) / 1 (prompt) |  | same |
+| 781 | Harnessimp: goto 2239 | 1 (prompt) / 1 (prompt) |  | same |
+| 782 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 783 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 784 | Harnessimp: look well | 1 (prompt) / 1 (prompt) |  | same |
+| 785 | Harnessimp: goto 2243 | 1 (prompt) / 1 (prompt) |  | same |
+| 786 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 787 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 788 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 664 / 664 | same |
+| 789 | Harnessimp: rngseed 9014 | 1 (prompt) / 1 (prompt) |  | same |
+| 790 | Harnessimp: goto 8632 | 1 (prompt) / 1 (prompt) |  | same |
+| 791 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 792 | Harnessimp: look dancer | 1 (prompt) / 1 (prompt) |  | same |
+| 793 | Harnessimp: goto 8636 | 1 (prompt) / 1 (prompt) |  | same |
+| 794 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 795 | Harnessimp: look shack | 1 (prompt) / 1 (prompt) |  | same |
+| 796 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
+| 797 | Harnessimp: rngseed 9015 | 1 (prompt) / 1 (prompt) |  | same |
+| 798 | Harnessimp: goto 5100 | 1 (prompt) / 1 (prompt) |  | same |
+| 799 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 800 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
+| 801 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 802 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 341 / 341 | same |
+| 803 | Harnessimp: rngseed 9016 | 1 (prompt) / 1 (prompt) |  | same |
+| 804 | Harnessimp: goto 5254 | 1 (prompt) / 1 (prompt) |  | same |
+| 805 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 806 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 807 | Harnessimp: goto 5268 | 1 (prompt) / 1 (prompt) |  | same |
+| 808 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 809 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
+| 810 | Harnessimp: goto 5269 | 1 (prompt) / 1 (prompt) |  | same |
+| 811 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 812 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
+| 813 | Harnessimp: look writings | 1 (prompt) / 1 (prompt) |  | same |
+| 814 | Harnessimp: goto 5270 | 1 (prompt) / 1 (prompt) |  | same |
+| 815 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 816 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
+| 817 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 352 / 352 | same |
+| 818 | Harnessimp: rngseed 9017 | 1 (prompt) / 1 (prompt) |  | same |
+| 819 | Harnessimp: goto 6506 | 1 (prompt) / 1 (prompt) |  | same |
+| 820 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 821 | Harnessimp: look tree | 1 (prompt) / 1 (prompt) |  | same |
+| 822 | Harnessimp: goto 6522 | 1 (prompt) / 1 (prompt) |  | same |
+| 823 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 824 | Harnessimp: look poster | 1 (prompt) / 1 (prompt) |  | same |
+| 825 | Harnessimp: goto 6526 | 1 (prompt) / 1 (prompt) |  | same |
+| 826 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 827 | Harnessimp: look floor | 1 (prompt) / 1 (prompt) |  | same |
+| 828 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
+| 829 | Harnessimp: rngseed 9018 | 1 (prompt) / 1 (prompt) |  | same |
+| 830 | Harnessimp: goto 9141 | 1 (prompt) / 1 (prompt) |  | same |
+| 831 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 832 | Harnessimp: look picture | 1 (prompt) / 1 (prompt) |  | same |
+| 833 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 410 / 410 | same |
+| 834 | Harnessimp: rngseed 9021 | 1 (prompt) / 1 (prompt) |  | same |
+| 835 | Harnessimp: goto 1504 | 1 (prompt) / 1 (prompt) |  | same |
+| 836 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 837 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 838 | Harnessimp: goto 1517 | 1 (prompt) / 1 (prompt) |  | same |
+| 839 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 840 | Harnessimp: look stream | 1 (prompt) / 1 (prompt) |  | same |
+| 841 | Harnessimp: goto 1518 | 1 (prompt) / 1 (prompt) |  | same |
+| 842 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 843 | Harnessimp: look hut | 1 (prompt) / 1 (prompt) |  | same |
+| 844 | Harnessimp: look stream | 1 (prompt) / 1 (prompt) |  | same |
+| 845 | Harnessimp: goto 1519 | 1 (prompt) / 1 (prompt) |  | same |
+| 846 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 847 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
+| 848 | Harnessimp: goto 1526 | 1 (prompt) / 1 (prompt) |  | same |
+| 849 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 850 | Harnessimp: look fortress | 1 (prompt) / 1 (prompt) |  | same |
+| 851 | Harnessimp: goto 1538 | 1 (prompt) / 1 (prompt) |  | same |
+| 852 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 853 | Harnessimp: look machine | 1 (prompt) / 1 (prompt) |  | same |
+| 854 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 440 / 440 | same |
+| 855 | Harnessimp: rngseed 9022 | 1 (prompt) / 1 (prompt) |  | same |
+| 856 | Harnessimp: goto 3606 | 1 (prompt) / 1 (prompt) |  | same |
+| 857 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 858 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 859 | Harnessimp: goto 3608 | 1 (prompt) / 1 (prompt) |  | same |
+| 860 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 861 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 862 | Harnessimp: goto 3610 | 1 (prompt) / 1 (prompt) |  | same |
+| 863 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 864 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 865 | Harnessimp: goto 3614 | 1 (prompt) / 1 (prompt) |  | same |
+| 866 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 867 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 868 | Harnessimp: goto 3616 | 1 (prompt) / 1 (prompt) |  | same |
+| 869 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 870 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 871 | Harnessimp: goto 3618 | 1 (prompt) / 1 (prompt) |  | same |
+| 872 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 873 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 874 | Harnessimp: goto 3638 | 1 (prompt) / 1 (prompt) |  | same |
+| 875 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 876 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 877 | Harnessimp: goto 3640 | 1 (prompt) / 1 (prompt) |  | same |
+| 878 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 879 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 880 | Harnessimp: goto 3642 | 1 (prompt) / 1 (prompt) |  | same |
+| 881 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 882 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 883 | Harnessimp: goto 3644 | 1 (prompt) / 1 (prompt) |  | same |
+| 884 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 885 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 886 | Harnessimp: goto 3646 | 1 (prompt) / 1 (prompt) |  | same |
+| 887 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 888 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 889 | Harnessimp: goto 3648 | 1 (prompt) / 1 (prompt) |  | same |
+| 890 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 891 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 892 | Harnessimp: goto 3650 | 1 (prompt) / 1 (prompt) |  | same |
+| 893 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 894 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 895 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 894 / 894 | same |
+| 896 | Harnessimp: rngseed 9023 | 1 (prompt) / 1 (prompt) |  | same |
+| 897 | Harnessimp: goto 8903 | 1 (prompt) / 1 (prompt) |  | same |
+| 898 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 899 | Harnessimp: look tablet | 1 (prompt) / 1 (prompt) |  | same |
+| 900 | Harnessimp: goto 8906 | 1 (prompt) / 1 (prompt) |  | same |
+| 901 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 902 | Harnessimp: look mansion | 1 (prompt) / 1 (prompt) |  | same |
+| 903 | Harnessimp: goto 8907 | 1 (prompt) / 1 (prompt) |  | same |
+| 904 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 905 | Harnessimp: look mansion | 1 (prompt) / 1 (prompt) |  | same |
+| 906 | Harnessimp: goto 8908 | 1 (prompt) / 1 (prompt) |  | same |
+| 907 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 908 | Harnessimp: look mansion | 1 (prompt) / 1 (prompt) |  | same |
+| 909 | Harnessimp: goto 8909 | 1 (prompt) / 1 (prompt) |  | same |
+| 910 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 911 | Harnessimp: look mansion | 1 (prompt) / 1 (prompt) |  | same |
+| 912 | Harnessimp: goto 8910 | 1 (prompt) / 1 (prompt) |  | same |
+| 913 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 914 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
+| 915 | Harnessimp: goto 8918 | 1 (prompt) / 1 (prompt) |  | same |
+| 916 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 917 | Harnessimp: look painting | 1 (prompt) / 1 (prompt) |  | same |
+| 918 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 455 / 455 | same |
+| 919 | Harnessimp: rngseed 9025 | 1 (prompt) / 1 (prompt) |  | same |
+| 920 | Harnessimp: goto 1334 | 1 (prompt) / 1 (prompt) |  | same |
+| 921 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 922 | Harnessimp: look walls | 1 (prompt) / 1 (prompt) |  | same |
+| 923 | Harnessimp: goto 1336 | 1 (prompt) / 1 (prompt) |  | same |
+| 924 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 925 | Harnessimp: look mirror | 1 (prompt) / 1 (prompt) |  | same |
+| 926 | Harnessimp: goto 1341 | 1 (prompt) / 1 (prompt) |  | same |
+| 927 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 928 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
+| 929 | Harnessimp: goto 1477 | 1 (prompt) / 1 (prompt) |  | same |
+| 930 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 931 | Harnessimp: look throne | 1 (prompt) / 1 (prompt) |  | same |
+| 932 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 502 / 502 | same |
+| 933 | Harnessimp: rngseed 9026 | 1 (prompt) / 1 (prompt) |  | same |
+| 934 | Harnessimp: goto 2129 | 1 (prompt) / 1 (prompt) |  | same |
+| 935 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 936 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
+| 937 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
+| 938 | Harnessimp: rngseed 9028 | 1 (prompt) / 1 (prompt) |  | same |
+| 939 | Harnessimp: goto 2300 | 1 (prompt) / 1 (prompt) |  | same |
+| 940 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 941 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 942 | Harnessimp: goto 2302 | 1 (prompt) / 1 (prompt) |  | same |
+| 943 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 944 | Harnessimp: look blood | 1 (prompt) / 1 (prompt) |  | same |
+| 945 | Harnessimp: goto 2316 | 1 (prompt) / 1 (prompt) |  | same |
+| 946 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 947 | Harnessimp: look pile | 1 (prompt) / 1 (prompt) |  | same |
+| 948 | Harnessimp: goto 2324 | 1 (prompt) / 1 (prompt) |  | same |
+| 949 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 950 | Harnessimp: look portal | 1 (prompt) / 1 (prompt) |  | same |
+| 951 | Harnessimp: look small | 1 (prompt) / 1 (prompt) |  | same |
+| 952 | Harnessimp: goto 2362 | 1 (prompt) / 1 (prompt) |  | same |
+| 953 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 954 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 955 | Harnessimp: goto 2366 | 1 (prompt) / 1 (prompt) |  | same |
+| 956 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 957 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 958 | Harnessimp: goto 2367 | 1 (prompt) / 1 (prompt) |  | same |
+| 959 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 960 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 961 | Harnessimp: goto 2372 | 1 (prompt) / 1 (prompt) |  | same |
+| 962 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 963 | Harnessimp: look red | 1 (prompt) / 1 (prompt) |  | same |
+| 964 | Harnessimp: goto 2373 | 1 (prompt) / 1 (prompt) |  | same |
+| 965 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 966 | Harnessimp: look black | 1 (prompt) / 1 (prompt) |  | same |
+| 967 | Harnessimp: goto 2374 | 1 (prompt) / 1 (prompt) |  | same |
+| 968 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 969 | Harnessimp: look white | 1 (prompt) / 1 (prompt) |  | same |
+| 970 | Harnessimp: goto 2383 | 1 (prompt) / 1 (prompt) |  | same |
+| 971 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 972 | Harnessimp: look throne | 1 (prompt) / 1 (prompt) |  | same |
+| 973 | Harnessimp: goto 2385 | 1 (prompt) / 1 (prompt) |  | same |
+| 974 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 975 | Harnessimp: look huge | 1 (prompt) / 1 (prompt) |  | same |
+| 976 | Harnessimp: look gold | 1 (prompt) / 1 (prompt) |  | same |
+| 977 | Harnessimp: goto 2386 | 1 (prompt) / 1 (prompt) |  | same |
+| 978 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 979 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 980 | Harnessimp: goto 2388 | 1 (prompt) / 1 (prompt) |  | same |
+| 981 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 982 | Harnessimp: look yellow | 1 (prompt) / 1 (prompt) |  | same |
+| 983 | Harnessimp: look red | 1 (prompt) / 1 (prompt) |  | same |
+| 984 | Harnessimp: goto 2389 | 1 (prompt) / 1 (prompt) |  | same |
+| 985 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 986 | Harnessimp: look maroon | 1 (prompt) / 1 (prompt) |  | same |
+| 987 | Harnessimp: look black | 1 (prompt) / 1 (prompt) |  | same |
+| 988 | Harnessimp: goto 2390 | 1 (prompt) / 1 (prompt) |  | same |
+| 989 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 990 | Harnessimp: look yellow | 1 (prompt) / 1 (prompt) |  | same |
+| 991 | Harnessimp: goto 2391 | 1 (prompt) / 1 (prompt) |  | same |
+| 992 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 993 | Harnessimp: look maroon | 1 (prompt) / 1 (prompt) |  | same |
+| 994 | Harnessimp: goto 2392 | 1 (prompt) / 1 (prompt) |  | same |
+| 995 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 996 | Harnessimp: look green | 1 (prompt) / 1 (prompt) |  | same |
+| 997 | Harnessimp: look white | 1 (prompt) / 1 (prompt) |  | same |
+| 998 | Harnessimp: goto 2394 | 1 (prompt) / 1 (prompt) |  | same |
+| 999 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1000 | Harnessimp: look green | 1 (prompt) / 1 (prompt) |  | same |
+| 1001 | Harnessimp: goto 2397 | 1 (prompt) / 1 (prompt) |  | same |
+| 1002 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1003 | Harnessimp: look grey | 1 (prompt) / 1 (prompt) |  | same |
+| 1004 | Harnessimp: look brown | 1 (prompt) / 1 (prompt) |  | same |
+| 1005 | Harnessimp: goto 2398 | 1 (prompt) / 1 (prompt) |  | same |
+| 1006 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1007 | Harnessimp: look grey | 1 (prompt) / 1 (prompt) |  | same |
+| 1008 | Harnessimp: goto 2399 | 1 (prompt) / 1 (prompt) |  | same |
+| 1009 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1010 | Harnessimp: look brown | 1 (prompt) / 1 (prompt) |  | same |
+| 1011 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3011 / 3011 | same |
+| 1012 | Harnessimp: rngseed 9029 | 1 (prompt) / 1 (prompt) |  | same |
+| 1013 | Harnessimp: goto 8301 | 1 (prompt) / 1 (prompt) |  | same |
+| 1014 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1015 | Harnessimp: look swamp | 1 (prompt) / 1 (prompt) |  | same |
+| 1016 | Harnessimp: goto 8303 | 1 (prompt) / 1 (prompt) |  | same |
+| 1017 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1018 | Harnessimp: look pieces | 1 (prompt) / 1 (prompt) |  | same |
+| 1019 | Harnessimp: look humanoid | 1 (prompt) / 1 (prompt) |  | same |
+| 1020 | Harnessimp: goto 8305 | 1 (prompt) / 1 (prompt) |  | same |
+| 1021 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1022 | Harnessimp: look beasts | 1 (prompt) / 1 (prompt) |  | same |
+| 1023 | Harnessimp: goto 8306 | 1 (prompt) / 1 (prompt) |  | same |
+| 1024 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1025 | Harnessimp: look limb | 1 (prompt) / 1 (prompt) |  | same |
+| 1026 | Harnessimp: goto 8307 | 1 (prompt) / 1 (prompt) |  | same |
+| 1027 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1028 | Harnessimp: look corpses | 1 (prompt) / 1 (prompt) |  | same |
+| 1029 | Harnessimp: goto 8308 | 1 (prompt) / 1 (prompt) |  | same |
+| 1030 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1031 | Harnessimp: look quicksand | 1 (prompt) / 1 (prompt) |  | same |
+| 1032 | Harnessimp: look lights | 1 (prompt) / 1 (prompt) |  | same |
+| 1033 | Harnessimp: goto 8309 | 1 (prompt) / 1 (prompt) |  | same |
+| 1034 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1035 | Harnessimp: look pond | 1 (prompt) / 1 (prompt) |  | same |
+| 1036 | Harnessimp: goto 8310 | 1 (prompt) / 1 (prompt) |  | same |
+| 1037 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1038 | Harnessimp: look vegetation | 1 (prompt) / 1 (prompt) |  | same |
+| 1039 | Harnessimp: look fortress | 1 (prompt) / 1 (prompt) |  | same |
+| 1040 | Harnessimp: look beast | 1 (prompt) / 1 (prompt) |  | same |
+| 1041 | Harnessimp: look clouds | 1 (prompt) / 1 (prompt) |  | same |
+| 1042 | Harnessimp: goto 8312 | 1 (prompt) / 1 (prompt) |  | same |
+| 1043 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1044 | Harnessimp: look plant | 1 (prompt) / 1 (prompt) |  | same |
+| 1045 | Harnessimp: goto 8313 | 1 (prompt) / 1 (prompt) |  | same |
+| 1046 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1047 | Harnessimp: look monolith | 1 (prompt) / 1 (prompt) |  | same |
+| 1048 | Harnessimp: goto 8314 | 1 (prompt) / 1 (prompt) |  | same |
+| 1049 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1050 | Harnessimp: look monolith | 1 (prompt) / 1 (prompt) |  | same |
+| 1051 | Harnessimp: goto 8316 | 1 (prompt) / 1 (prompt) |  | same |
+| 1052 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1053 | Harnessimp: look north | 1 (prompt) / 1 (prompt) |  | same |
+| 1054 | Harnessimp: goto 8317 | 1 (prompt) / 1 (prompt) |  | same |
+| 1055 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1056 | Harnessimp: look fortress | 1 (prompt) / 1 (prompt) |  | same |
+| 1057 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1819 / 1819 | same |
+| 1058 | Harnessimp: rngseed 9030 | 1 (prompt) / 1 (prompt) |  | same |
+| 1059 | Harnessimp: goto 8016 | 1 (prompt) / 1 (prompt) |  | same |
+| 1060 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1061 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1062 | Harnessimp: goto 8026 | 1 (prompt) / 1 (prompt) |  | same |
+| 1063 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1064 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1065 | Harnessimp: goto 8027 | 1 (prompt) / 1 (prompt) |  | same |
+| 1066 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1067 | Harnessimp: look vault | 1 (prompt) / 1 (prompt) |  | same |
+| 1068 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
+| 1069 | Harnessimp: rngseed 9031 | 1 (prompt) / 1 (prompt) |  | same |
+| 1070 | Harnessimp: goto 3505 | 1 (prompt) / 1 (prompt) |  | same |
+| 1071 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1072 | Harnessimp: look credits | 1 (prompt) / 1 (prompt) |  | same |
+| 1073 | Harnessimp: goto 3521 | 1 (prompt) / 1 (prompt) |  | same |
+| 1074 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1075 | Harnessimp: look carcass | 1 (prompt) / 1 (prompt) |  | same |
+| 1076 | Harnessimp: goto 3554 | 1 (prompt) / 1 (prompt) |  | same |
+| 1077 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1078 | Harnessimp: look twigs | 1 (prompt) / 1 (prompt) |  | same |
+| 1079 | Harnessimp: goto 3570 | 1 (prompt) / 1 (prompt) |  | same |
+| 1080 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1081 | Harnessimp: look credits | 1 (prompt) / 1 (prompt) |  | same |
+| 1082 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1083 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 640 / 640 | same |
+| 1084 | Harnessimp: rngseed 9032 | 1 (prompt) / 1 (prompt) |  | same |
+| 1085 | Harnessimp: goto 5300 | 1 (prompt) / 1 (prompt) |  | same |
+| 1086 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1087 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 1088 | Harnessimp: goto 5371 | 1 (prompt) / 1 (prompt) |  | same |
+| 1089 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1090 | Harnessimp: look foundation | 1 (prompt) / 1 (prompt) |  | same |
+| 1091 | Harnessimp: goto 5372 | 1 (prompt) / 1 (prompt) |  | same |
+| 1092 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1093 | Harnessimp: look foundation | 1 (prompt) / 1 (prompt) |  | same |
+| 1094 | Harnessimp: goto 5373 | 1 (prompt) / 1 (prompt) |  | same |
+| 1095 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1096 | Harnessimp: look dome | 1 (prompt) / 1 (prompt) |  | same |
+| 1097 | Harnessimp: goto 5374 | 1 (prompt) / 1 (prompt) |  | same |
+| 1098 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1099 | Harnessimp: look dome | 1 (prompt) / 1 (prompt) |  | same |
+| 1100 | Harnessimp: goto 5379 | 1 (prompt) / 1 (prompt) |  | same |
+| 1101 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1102 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 1103 | Harnessimp: goto 5381 | 1 (prompt) / 1 (prompt) |  | same |
+| 1104 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1105 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 1106 | Harnessimp: goto 5384 | 1 (prompt) / 1 (prompt) |  | same |
+| 1107 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1108 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 1109 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
+| 1110 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 1111 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 1112 | Harnessimp: goto 5385 | 1 (prompt) / 1 (prompt) |  | same |
+| 1113 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1114 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 1115 | Harnessimp: look tower | 1 (prompt) / 1 (prompt) |  | same |
+| 1116 | Harnessimp: look gate | 1 (prompt) / 1 (prompt) |  | same |
+| 1117 | Harnessimp: look bridge | 1 (prompt) / 1 (prompt) |  | same |
+| 1118 | Harnessimp: goto 5386 | 1 (prompt) / 1 (prompt) |  | same |
+| 1119 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1120 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 1121 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
+| 1122 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2186 / 2186 | same |
+| 1123 | Harnessimp: rngseed 9034 | 1 (prompt) / 1 (prompt) |  | same |
+| 1124 | Harnessimp: goto 4002 | 1 (prompt) / 1 (prompt) |  | same |
+| 1125 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1126 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1127 | Harnessimp: look bushes | 1 (prompt) / 1 (prompt) |  | same |
+| 1128 | Harnessimp: goto 4010 | 1 (prompt) / 1 (prompt) |  | same |
+| 1129 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1130 | Harnessimp: look tombstone | 1 (prompt) / 1 (prompt) |  | same |
+| 1131 | Harnessimp: goto 4018 | 1 (prompt) / 1 (prompt) |  | same |
+| 1132 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1133 | Harnessimp: look pile | 1 (prompt) / 1 (prompt) |  | same |
+| 1134 | Harnessimp: goto 4031 | 1 (prompt) / 1 (prompt) |  | same |
+| 1135 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1136 | Harnessimp: look cave | 1 (prompt) / 1 (prompt) |  | same |
+| 1137 | Harnessimp: goto 4160 | 1 (prompt) / 1 (prompt) |  | same |
+| 1138 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1139 | Harnessimp: look inscription | 1 (prompt) / 1 (prompt) |  | same |
+| 1140 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 754 / 754 | same |
+| 1141 | Harnessimp: rngseed 9035 | 1 (prompt) / 1 (prompt) |  | same |
+| 1142 | Harnessimp: goto 9501 | 1 (prompt) / 1 (prompt) |  | same |
+| 1143 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1144 | Harnessimp: look 1.4.picture | 1 (prompt) / 1 (prompt) |  | same |
+| 1145 | Harnessimp: look 1.3.picture | 1 (prompt) / 1 (prompt) |  | same |
+| 1146 | Harnessimp: look 1.2.picture | 1 (prompt) / 1 (prompt) |  | same |
+| 1147 | Harnessimp: look 1.1.1picture | 1 (prompt) / 1 (prompt) |  | same |
+| 1148 | Harnessimp: goto 9502 | 1 (prompt) / 1 (prompt) |  | same |
+| 1149 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1150 | Harnessimp: purge bartender | 1 (prompt) / 1 (prompt) |  | same |
+| 1151 | Harnessimp: look bar | 1 (prompt) / 1 (prompt) |  | same |
+| 1152 | Harnessimp: goto 9506 | 1 (prompt) / 1 (prompt) |  | same |
+| 1153 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1154 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 1155 | Harnessimp: goto 9526 | 1 (prompt) / 1 (prompt) |  | same |
+| 1156 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1157 | Harnessimp: look poster | 1 (prompt) / 1 (prompt) |  | same |
+| 1158 | Harnessimp: goto 9528 | 1 (prompt) / 1 (prompt) |  | same |
+| 1159 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1160 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1161 | Harnessimp: goto 9542 | 1 (prompt) / 1 (prompt) |  | same |
+| 1162 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1163 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1164 | Harnessimp: goto 9569 | 1 (prompt) / 1 (prompt) |  | same |
+| 1165 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1166 | Harnessimp: look footprint | 1 (prompt) / 1 (prompt) |  | same |
+| 1167 | Harnessimp: goto 9571 | 1 (prompt) / 1 (prompt) |  | same |
+| 1168 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1169 | Harnessimp: look pothole | 1 (prompt) / 1 (prompt) |  | same |
+| 1170 | Harnessimp: goto 9590 | 1 (prompt) / 1 (prompt) |  | same |
+| 1171 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1172 | Harnessimp: look boulder | 1 (prompt) / 1 (prompt) |  | same |
+| 1173 | Harnessimp: goto 9591 | 1 (prompt) / 1 (prompt) |  | same |
+| 1174 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1175 | Harnessimp: look fire | 1 (prompt) / 1 (prompt) |  | same |
+| 1176 | Harnessimp: goto 9592 | 1 (prompt) / 1 (prompt) |  | same |
+| 1177 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1178 | Harnessimp: look cloud | 1 (prompt) / 1 (prompt) |  | same |
+| 1179 | Harnessimp: goto 9605 | 1 (prompt) / 1 (prompt) |  | same |
+| 1180 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1181 | Harnessimp: look statue | 1 (prompt) / 1 (prompt) |  | same |
+| 1182 | Harnessimp: goto 9614 | 1 (prompt) / 1 (prompt) |  | same |
+| 1183 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1184 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 1185 | Harnessimp: goto 9615 | 1 (prompt) / 1 (prompt) |  | same |
+| 1186 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1187 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 1188 | Harnessimp: goto 9622 | 1 (prompt) / 1 (prompt) |  | same |
+| 1189 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1190 | Harnessimp: look vat | 1 (prompt) / 1 (prompt) |  | same |
+| 1191 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 1192 | Harnessimp: goto 9623 | 1 (prompt) / 1 (prompt) |  | same |
+| 1193 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1194 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 1195 | Harnessimp: goto 9624 | 1 (prompt) / 1 (prompt) |  | same |
+| 1196 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1197 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1198 | Harnessimp: goto 9629 | 1 (prompt) / 1 (prompt) |  | same |
+| 1199 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1200 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 1201 | Harnessimp: goto 9636 | 1 (prompt) / 1 (prompt) |  | same |
+| 1202 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1203 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 1204 | Harnessimp: goto 9637 | 1 (prompt) / 1 (prompt) |  | same |
+| 1205 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1206 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 1207 | Harnessimp: goto 9638 | 1 (prompt) / 1 (prompt) |  | same |
+| 1208 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1209 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1210 | Harnessimp: goto 9642 | 1 (prompt) / 1 (prompt) |  | same |
+| 1211 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1212 | Harnessimp: look note | 1 (prompt) / 1 (prompt) |  | same |
+| 1213 | Harnessimp: goto 9644 | 1 (prompt) / 1 (prompt) |  | same |
+| 1214 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1215 | Harnessimp: look letters | 1 (prompt) / 1 (prompt) |  | same |
+| 1216 | Harnessimp: goto 9652 | 1 (prompt) / 1 (prompt) |  | same |
+| 1217 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1218 | Harnessimp: look banner | 1 (prompt) / 1 (prompt) |  | same |
+| 1219 | Harnessimp: goto 9664 | 1 (prompt) / 1 (prompt) |  | same |
+| 1220 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1221 | Harnessimp: look message | 1 (prompt) / 1 (prompt) |  | same |
+| 1222 | Harnessimp: goto 9665 | 1 (prompt) / 1 (prompt) |  | same |
+| 1223 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1224 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 1225 | Harnessimp: goto 9676 | 1 (prompt) / 1 (prompt) |  | same |
+| 1226 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1227 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
+| 1228 | Harnessimp: look mirror | 1 (prompt) / 1 (prompt) |  | same |
+| 1229 | Harnessimp: goto 9678 | 1 (prompt) / 1 (prompt) |  | same |
+| 1230 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1231 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1232 | Harnessimp: goto 9679 | 1 (prompt) / 1 (prompt) |  | same |
+| 1233 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1234 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 1235 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5319 / 5319 | same |
+| 1236 | Harnessimp: rngseed 9036 | 1 (prompt) / 1 (prompt) |  | same |
+| 1237 | Harnessimp: goto 9012 | 1 (prompt) / 1 (prompt) |  | same |
+| 1238 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1239 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1240 | Harnessimp: goto 9013 | 1 (prompt) / 1 (prompt) |  | same |
+| 1241 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
 | 1242 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1243 | Harnessimp: goto 3716 | 1 (prompt) / 1 (prompt) |  | same |
-| 1244 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1245 | Harnessimp: goto 3717 | 1 (prompt) / 1 (prompt) |  | same |
-| 1246 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1247 | Harnessimp: goto 3718 | 1 (prompt) / 1 (prompt) |  | same |
-| 1248 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1249 | Harnessimp: goto 3719 | 1 (prompt) / 1 (prompt) |  | same |
-| 1250 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1251 | Harnessimp: goto 3721 | 1 (prompt) / 1 (prompt) |  | same |
-| 1252 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1253 | Harnessimp: goto 3734 | 1 (prompt) / 1 (prompt) |  | same |
-| 1254 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1255 | Harnessimp: goto 3757 | 1 (prompt) / 1 (prompt) |  | same |
-| 1256 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1257 | Harnessimp: goto 3758 | 1 (prompt) / 1 (prompt) |  | same |
-| 1258 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1259 | Harnessimp: goto 3759 | 1 (prompt) / 1 (prompt) |  | same |
-| 1260 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1261 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3385 / 3385 | same |
-| 1262 | Harnessimp: rngseed 9046 | 1 (prompt) / 1 (prompt) |  | same |
-| 1263 | Harnessimp: goto 109 | 1 (prompt) / 1 (prompt) |  | same |
-| 1264 | Harnessimp: look smurfy | 1 (prompt) / 1 (prompt) |  | same |
-| 1265 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1159 / 1159 | same |
-| 1266 | Harnessimp: rngseed 9048 | 1 (prompt) / 1 (prompt) |  | same |
-| 1267 | Harnessimp: goto 10401 | 1 (prompt) / 1 (prompt) |  | same |
-| 1268 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 1269 | Harnessimp: goto 10404 | 1 (prompt) / 1 (prompt) |  | same |
-| 1270 | Harnessimp: look gates | 1 (prompt) / 1 (prompt) |  | same |
-| 1271 | Harnessimp: goto 10405 | 1 (prompt) / 1 (prompt) |  | same |
-| 1272 | Harnessimp: look gates | 1 (prompt) / 1 (prompt) |  | same |
-| 1273 | Harnessimp: goto 10423 | 1 (prompt) / 1 (prompt) |  | same |
-| 1274 | Harnessimp: look dispenser | 1 (prompt) / 1 (prompt) |  | same |
-| 1275 | Harnessimp: goto 10424 | 1 (prompt) / 1 (prompt) |  | same |
-| 1276 | Harnessimp: look dispenser | 1 (prompt) / 1 (prompt) |  | same |
-| 1277 | Harnessimp: goto 10495 | 1 (prompt) / 1 (prompt) |  | same |
-| 1278 | Harnessimp: look poster | 1 (prompt) / 1 (prompt) |  | same |
-| 1279 | Harnessimp: goto 10500 | 1 (prompt) / 1 (prompt) |  | same |
-| 1280 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
-| 1281 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1172 / 1172 | same |
-| 1282 | Harnessimp: rngseed 9049 | 1 (prompt) / 1 (prompt) |  | same |
-| 1283 | Harnessimp: goto 2801 | 1 (prompt) / 1 (prompt) |  | same |
-| 1284 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
-| 1285 | Harnessimp: goto 2802 | 1 (prompt) / 1 (prompt) |  | same |
-| 1286 | Harnessimp: look Half-eaten | 1 (prompt) / 1 (prompt) |  | same |
-| 1287 | Harnessimp: goto 2804 | 1 (prompt) / 1 (prompt) |  | same |
-| 1288 | Harnessimp: look arm | 1 (prompt) / 1 (prompt) |  | same |
-| 1289 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 1290 | final drain | 60 / 60 |  | same |
+| 1243 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
+| 1244 | Harnessimp: rngseed 9037 | 1 (prompt) / 1 (prompt) |  | same |
+| 1245 | Harnessimp: goto 5577 | 1 (prompt) / 1 (prompt) |  | same |
+| 1246 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1247 | Harnessimp: look friend | 1 (prompt) / 1 (prompt) |  | same |
+| 1248 | Harnessimp: look foe | 1 (prompt) / 1 (prompt) |  | same |
+| 1249 | Harnessimp: look pictures | 1 (prompt) / 1 (prompt) |  | same |
+| 1250 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 891 / 891 | same |
+| 1251 | Harnessimp: rngseed 9038 | 1 (prompt) / 1 (prompt) |  | same |
+| 1252 | Harnessimp: goto 910 | 1 (prompt) / 1 (prompt) |  | same |
+| 1253 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1254 | Harnessimp: look throne | 1 (prompt) / 1 (prompt) |  | same |
+| 1255 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
+| 1256 | Harnessimp: rngseed 9039 | 1 (prompt) / 1 (prompt) |  | same |
+| 1257 | Harnessimp: goto 8700 | 1 (prompt) / 1 (prompt) |  | same |
+| 1258 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1259 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
+| 1260 | Harnessimp: goto 8701 | 1 (prompt) / 1 (prompt) |  | same |
+| 1261 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1262 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
+| 1263 | Harnessimp: goto 8702 | 1 (prompt) / 1 (prompt) |  | same |
+| 1264 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1265 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
+| 1266 | Harnessimp: goto 8703 | 1 (prompt) / 1 (prompt) |  | same |
+| 1267 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1268 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
+| 1269 | Harnessimp: goto 8704 | 1 (prompt) / 1 (prompt) |  | same |
+| 1270 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1271 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
+| 1272 | Harnessimp: goto 8705 | 1 (prompt) / 1 (prompt) |  | same |
+| 1273 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1274 | Harnessimp: look pyramid | 1 (prompt) / 1 (prompt) |  | same |
+| 1275 | Harnessimp: goto 8706 | 1 (prompt) / 1 (prompt) |  | same |
+| 1276 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1277 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 1278 | Harnessimp: look stones | 1 (prompt) / 1 (prompt) |  | same |
+| 1279 | Harnessimp: goto 8708 | 1 (prompt) / 1 (prompt) |  | same |
+| 1280 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1281 | Harnessimp: look stones | 1 (prompt) / 1 (prompt) |  | same |
+| 1282 | Harnessimp: goto 8709 | 1 (prompt) / 1 (prompt) |  | same |
+| 1283 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1284 | Harnessimp: look sigils | 1 (prompt) / 1 (prompt) |  | same |
+| 1285 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 1286 | Harnessimp: goto 8717 | 1 (prompt) / 1 (prompt) |  | same |
+| 1287 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1288 | Harnessimp: look bones | 1 (prompt) / 1 (prompt) |  | same |
+| 1289 | Harnessimp: look u | 1 (prompt) / 1 (prompt) |  | same |
+| 1290 | Harnessimp: goto 8718 | 1 (prompt) / 1 (prompt) |  | same |
+| 1291 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1292 | Harnessimp: look bones | 1 (prompt) / 1 (prompt) |  | same |
+| 1293 | Harnessimp: look u | 1 (prompt) / 1 (prompt) |  | same |
+| 1294 | Harnessimp: goto 8719 | 1 (prompt) / 1 (prompt) |  | same |
+| 1295 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1296 | Harnessimp: look rough | 1 (prompt) / 1 (prompt) |  | same |
+| 1297 | Harnessimp: goto 8720 | 1 (prompt) / 1 (prompt) |  | same |
+| 1298 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1299 | Harnessimp: look man | 1 (prompt) / 1 (prompt) |  | same |
+| 1300 | Harnessimp: goto 8722 | 1 (prompt) / 1 (prompt) |  | same |
+| 1301 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1302 | Harnessimp: look tiger | 1 (prompt) / 1 (prompt) |  | same |
+| 1303 | Harnessimp: look black | 1 (prompt) / 1 (prompt) |  | same |
+| 1304 | Harnessimp: goto 8723 | 1 (prompt) / 1 (prompt) |  | same |
+| 1305 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1306 | Harnessimp: look treasure | 1 (prompt) / 1 (prompt) |  | same |
+| 1307 | Harnessimp: goto 8726 | 1 (prompt) / 1 (prompt) |  | same |
+| 1308 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1309 | Harnessimp: look man | 1 (prompt) / 1 (prompt) |  | same |
+| 1310 | Harnessimp: look coffin | 1 (prompt) / 1 (prompt) |  | same |
+| 1311 | Harnessimp: goto 8727 | 1 (prompt) / 1 (prompt) |  | same |
+| 1312 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1313 | Harnessimp: look coffin | 1 (prompt) / 1 (prompt) |  | same |
+| 1314 | Harnessimp: look inscriptions | 1 (prompt) / 1 (prompt) |  | same |
+| 1315 | Harnessimp: goto 8729 | 1 (prompt) / 1 (prompt) |  | same |
+| 1316 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1317 | Harnessimp: look walls | 1 (prompt) / 1 (prompt) |  | same |
+| 1318 | Harnessimp: goto 8730 | 1 (prompt) / 1 (prompt) |  | same |
+| 1319 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1320 | Harnessimp: look writings | 1 (prompt) / 1 (prompt) |  | same |
+| 1321 | Harnessimp: goto 8731 | 1 (prompt) / 1 (prompt) |  | same |
+| 1322 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1323 | Harnessimp: look pedestal | 1 (prompt) / 1 (prompt) |  | same |
+| 1324 | Harnessimp: goto 8735 | 1 (prompt) / 1 (prompt) |  | same |
+| 1325 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1326 | Harnessimp: look s | 1 (prompt) / 1 (prompt) |  | same |
+| 1327 | Harnessimp: goto 8743 | 1 (prompt) / 1 (prompt) |  | same |
+| 1328 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1329 | Harnessimp: look cracks | 1 (prompt) / 1 (prompt) |  | same |
+| 1330 | Harnessimp: goto 8744 | 1 (prompt) / 1 (prompt) |  | same |
+| 1331 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1332 | Harnessimp: look hieroglyphics | 1 (prompt) / 1 (prompt) |  | same |
+| 1333 | Harnessimp: look tomb | 1 (prompt) / 1 (prompt) |  | same |
+| 1334 | Harnessimp: goto 8745 | 1 (prompt) / 1 (prompt) |  | same |
+| 1335 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1336 | Harnessimp: look treasures | 1 (prompt) / 1 (prompt) |  | same |
+| 1337 | Harnessimp: goto 8750 | 1 (prompt) / 1 (prompt) |  | same |
+| 1338 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1339 | Harnessimp: look bricks | 1 (prompt) / 1 (prompt) |  | same |
+| 1340 | Harnessimp: look rug | 1 (prompt) / 1 (prompt) |  | same |
+| 1341 | Harnessimp: goto 8752 | 1 (prompt) / 1 (prompt) |  | same |
+| 1342 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1343 | Harnessimp: look particles | 1 (prompt) / 1 (prompt) |  | same |
+| 1344 | Harnessimp: goto 8753 | 1 (prompt) / 1 (prompt) |  | same |
+| 1345 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1346 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
+| 1347 | Harnessimp: goto 8754 | 1 (prompt) / 1 (prompt) |  | same |
+| 1348 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1349 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
+| 1350 | Harnessimp: goto 8755 | 1 (prompt) / 1 (prompt) |  | same |
+| 1351 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1352 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
+| 1353 | Harnessimp: goto 8756 | 1 (prompt) / 1 (prompt) |  | same |
+| 1354 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1355 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
+| 1356 | Harnessimp: goto 8757 | 1 (prompt) / 1 (prompt) |  | same |
+| 1357 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1358 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
+| 1359 | Harnessimp: goto 8758 | 1 (prompt) / 1 (prompt) |  | same |
+| 1360 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1361 | Harnessimp: look hieroglyphics | 1 (prompt) / 1 (prompt) |  | same |
+| 1362 | Harnessimp: look riddle | 1 (prompt) / 1 (prompt) |  | same |
+| 1363 | Harnessimp: look sand | 1 (prompt) / 1 (prompt) |  | same |
+| 1364 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6513 / 6513 | same |
+| 1365 | Harnessimp: rngseed 9040 | 1 (prompt) / 1 (prompt) |  | same |
+| 1366 | Harnessimp: goto 6901 | 1 (prompt) / 1 (prompt) |  | same |
+| 1367 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1368 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
+| 1369 | Harnessimp: look desk | 1 (prompt) / 1 (prompt) |  | same |
+| 1370 | Harnessimp: look fireplace | 1 (prompt) / 1 (prompt) |  | same |
+| 1371 | Harnessimp: look bookcase | 1 (prompt) / 1 (prompt) |  | same |
+| 1372 | Harnessimp: goto 6902 | 1 (prompt) / 1 (prompt) |  | same |
+| 1373 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1374 | Harnessimp: look desk | 1 (prompt) / 1 (prompt) |  | same |
+| 1375 | Harnessimp: look shelves | 1 (prompt) / 1 (prompt) |  | same |
+| 1376 | Harnessimp: goto 6903 | 1 (prompt) / 1 (prompt) |  | same |
+| 1377 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1378 | Harnessimp: look forest | 1 (prompt) / 1 (prompt) |  | same |
+| 1379 | Harnessimp: look plate | 1 (prompt) / 1 (prompt) |  | same |
+| 1380 | Harnessimp: look balcony | 1 (prompt) / 1 (prompt) |  | same |
+| 1381 | Harnessimp: goto 6904 | 1 (prompt) / 1 (prompt) |  | same |
+| 1382 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1383 | Harnessimp: look mirror | 1 (prompt) / 1 (prompt) |  | same |
+| 1384 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 934 / 934 | same |
+| 1385 | Harnessimp: rngseed 9041 | 1 (prompt) / 1 (prompt) |  | same |
+| 1386 | Harnessimp: goto 7001 | 1 (prompt) / 1 (prompt) |  | same |
+| 1387 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1388 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1389 | Harnessimp: goto 7002 | 1 (prompt) / 1 (prompt) |  | same |
+| 1390 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1391 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1392 | Harnessimp: goto 7003 | 1 (prompt) / 1 (prompt) |  | same |
+| 1393 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1394 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1395 | Harnessimp: goto 7005 | 1 (prompt) / 1 (prompt) |  | same |
+| 1396 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1397 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1398 | Harnessimp: goto 7006 | 1 (prompt) / 1 (prompt) |  | same |
+| 1399 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1400 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1401 | Harnessimp: goto 7007 | 1 (prompt) / 1 (prompt) |  | same |
+| 1402 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1403 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1404 | Harnessimp: goto 7008 | 1 (prompt) / 1 (prompt) |  | same |
+| 1405 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1406 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1407 | Harnessimp: goto 7009 | 1 (prompt) / 1 (prompt) |  | same |
+| 1408 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1409 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1410 | Harnessimp: goto 7011 | 1 (prompt) / 1 (prompt) |  | same |
+| 1411 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1412 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1413 | Harnessimp: goto 7012 | 1 (prompt) / 1 (prompt) |  | same |
+| 1414 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1415 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1416 | Harnessimp: goto 7013 | 1 (prompt) / 1 (prompt) |  | same |
+| 1417 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1418 | Harnessimp: look sediment | 1 (prompt) / 1 (prompt) |  | same |
+| 1419 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1420 | Harnessimp: goto 7014 | 1 (prompt) / 1 (prompt) |  | same |
+| 1421 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1422 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1423 | Harnessimp: goto 7015 | 1 (prompt) / 1 (prompt) |  | same |
+| 1424 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1425 | Harnessimp: look bars | 1 (prompt) / 1 (prompt) |  | same |
+| 1426 | Harnessimp: goto 7026 | 1 (prompt) / 1 (prompt) |  | same |
+| 1427 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1428 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1429 | Harnessimp: goto 7030 | 1 (prompt) / 1 (prompt) |  | same |
+| 1430 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1431 | Harnessimp: look ladder | 1 (prompt) / 1 (prompt) |  | same |
+| 1432 | Harnessimp: goto 7041 | 1 (prompt) / 1 (prompt) |  | same |
+| 1433 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1434 | Harnessimp: look ladder | 1 (prompt) / 1 (prompt) |  | same |
+| 1435 | Harnessimp: goto 7050 | 1 (prompt) / 1 (prompt) |  | same |
+| 1436 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1437 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
+| 1438 | Harnessimp: goto 7055 | 1 (prompt) / 1 (prompt) |  | same |
+| 1439 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1440 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1441 | Harnessimp: goto 7060 | 1 (prompt) / 1 (prompt) |  | same |
+| 1442 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1443 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1444 | Harnessimp: goto 7061 | 1 (prompt) / 1 (prompt) |  | same |
+| 1445 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1446 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1447 | Harnessimp: goto 7062 | 1 (prompt) / 1 (prompt) |  | same |
+| 1448 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1449 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1450 | Harnessimp: goto 7063 | 1 (prompt) / 1 (prompt) |  | same |
+| 1451 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1452 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1453 | Harnessimp: goto 7064 | 1 (prompt) / 1 (prompt) |  | same |
+| 1454 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1455 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1456 | Harnessimp: goto 7065 | 1 (prompt) / 1 (prompt) |  | same |
+| 1457 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1458 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1459 | Harnessimp: goto 7066 | 1 (prompt) / 1 (prompt) |  | same |
+| 1460 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1461 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1462 | Harnessimp: goto 7067 | 1 (prompt) / 1 (prompt) |  | same |
+| 1463 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1464 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1465 | Harnessimp: goto 7068 | 1 (prompt) / 1 (prompt) |  | same |
+| 1466 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1467 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1468 | Harnessimp: goto 7069 | 1 (prompt) / 1 (prompt) |  | same |
+| 1469 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1470 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1471 | Harnessimp: goto 7070 | 1 (prompt) / 1 (prompt) |  | same |
+| 1472 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1473 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1474 | Harnessimp: goto 7101 | 1 (prompt) / 1 (prompt) |  | same |
+| 1475 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1476 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1477 | Harnessimp: goto 7102 | 1 (prompt) / 1 (prompt) |  | same |
+| 1478 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1479 | Harnessimp: look ladder | 1 (prompt) / 1 (prompt) |  | same |
+| 1480 | Harnessimp: goto 7103 | 1 (prompt) / 1 (prompt) |  | same |
+| 1481 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1482 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1483 | Harnessimp: goto 7105 | 1 (prompt) / 1 (prompt) |  | same |
+| 1484 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1485 | Harnessimp: look bars | 1 (prompt) / 1 (prompt) |  | same |
+| 1486 | Harnessimp: goto 7111 | 1 (prompt) / 1 (prompt) |  | same |
+| 1487 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1488 | Harnessimp: look rock | 1 (prompt) / 1 (prompt) |  | same |
+| 1489 | Harnessimp: look step | 1 (prompt) / 1 (prompt) |  | same |
+| 1490 | Harnessimp: look edge | 1 (prompt) / 1 (prompt) |  | same |
+| 1491 | Harnessimp: goto 7116 | 1 (prompt) / 1 (prompt) |  | same |
+| 1492 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1493 | Harnessimp: look soil | 1 (prompt) / 1 (prompt) |  | same |
+| 1494 | Harnessimp: look ground | 1 (prompt) / 1 (prompt) |  | same |
+| 1495 | Harnessimp: goto 7122 | 1 (prompt) / 1 (prompt) |  | same |
+| 1496 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1497 | Harnessimp: look wall | 1 (prompt) / 1 (prompt) |  | same |
+| 1498 | Harnessimp: goto 7200 | 1 (prompt) / 1 (prompt) |  | same |
+| 1499 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1500 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
+| 1501 | Harnessimp: look door | 1 (prompt) / 1 (prompt) |  | same |
+| 1502 | Harnessimp: goto 7202 | 1 (prompt) / 1 (prompt) |  | same |
+| 1503 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1504 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
+| 1505 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 1506 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
+| 1507 | Harnessimp: goto 7203 | 1 (prompt) / 1 (prompt) |  | same |
+| 1508 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1509 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
+| 1510 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 1511 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
+| 1512 | Harnessimp: goto 7204 | 1 (prompt) / 1 (prompt) |  | same |
+| 1513 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1514 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
+| 1515 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 1516 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
+| 1517 | Harnessimp: goto 7205 | 1 (prompt) / 1 (prompt) |  | same |
+| 1518 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1519 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
+| 1520 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 1521 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
+| 1522 | Harnessimp: goto 7206 | 1 (prompt) / 1 (prompt) |  | same |
+| 1523 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1524 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
+| 1525 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 1526 | Harnessimp: look bones | 1 (prompt) / 1 (prompt) |  | same |
+| 1527 | Harnessimp: goto 7207 | 1 (prompt) / 1 (prompt) |  | same |
+| 1528 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1529 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
+| 1530 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 1531 | Harnessimp: look skull | 1 (prompt) / 1 (prompt) |  | same |
+| 1532 | Harnessimp: goto 7208 | 1 (prompt) / 1 (prompt) |  | same |
+| 1533 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1534 | Harnessimp: look slime | 1 (prompt) / 1 (prompt) |  | same |
+| 1535 | Harnessimp: goto 7215 | 1 (prompt) / 1 (prompt) |  | same |
+| 1536 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1537 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1538 | Harnessimp: goto 7217 | 1 (prompt) / 1 (prompt) |  | same |
+| 1539 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1540 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
+| 1541 | Harnessimp: look water | 1 (prompt) / 1 (prompt) |  | same |
+| 1542 | Harnessimp: goto 7222 | 1 (prompt) / 1 (prompt) |  | same |
+| 1543 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1544 | Harnessimp: look slimy | 1 (prompt) / 1 (prompt) |  | same |
+| 1545 | Harnessimp: goto 7231 | 1 (prompt) / 1 (prompt) |  | same |
+| 1546 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1547 | Harnessimp: look debris | 1 (prompt) / 1 (prompt) |  | same |
+| 1548 | Harnessimp: goto 7280 | 1 (prompt) / 1 (prompt) |  | same |
+| 1549 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1550 | Harnessimp: look triangle | 1 (prompt) / 1 (prompt) |  | same |
+| 1551 | Harnessimp: look altar | 1 (prompt) / 1 (prompt) |  | same |
+| 1552 | Harnessimp: goto 7281 | 1 (prompt) / 1 (prompt) |  | same |
+| 1553 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1554 | Harnessimp: look walls | 1 (prompt) / 1 (prompt) |  | same |
+| 1555 | Harnessimp: look red | 1 (prompt) / 1 (prompt) |  | same |
+| 1556 | Harnessimp: look small | 1 (prompt) / 1 (prompt) |  | same |
+| 1557 | Harnessimp: goto 7282 | 1 (prompt) / 1 (prompt) |  | same |
+| 1558 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1559 | Harnessimp: look shadow | 1 (prompt) / 1 (prompt) |  | same |
+| 1560 | Harnessimp: goto 7283 | 1 (prompt) / 1 (prompt) |  | same |
+| 1561 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1562 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
+| 1563 | Harnessimp: goto 7284 | 1 (prompt) / 1 (prompt) |  | same |
+| 1564 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1565 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
+| 1566 | Harnessimp: look skeletons | 1 (prompt) / 1 (prompt) |  | same |
+| 1567 | Harnessimp: goto 7285 | 1 (prompt) / 1 (prompt) |  | same |
+| 1568 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1569 | Harnessimp: look big | 1 (prompt) / 1 (prompt) |  | same |
+| 1570 | Harnessimp: look skeletons | 1 (prompt) / 1 (prompt) |  | same |
+| 1571 | Harnessimp: goto 7301 | 1 (prompt) / 1 (prompt) |  | same |
+| 1572 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1573 | Harnessimp: look stairs | 1 (prompt) / 1 (prompt) |  | same |
+| 1574 | Harnessimp: look torch | 1 (prompt) / 1 (prompt) |  | same |
+| 1575 | Harnessimp: look portcullis | 1 (prompt) / 1 (prompt) |  | same |
+| 1576 | Harnessimp: goto 7400 | 1 (prompt) / 1 (prompt) |  | same |
+| 1577 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1578 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
+| 1579 | Harnessimp: goto 7403 | 1 (prompt) / 1 (prompt) |  | same |
+| 1580 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1581 | Harnessimp: look worms | 1 (prompt) / 1 (prompt) |  | same |
+| 1582 | Harnessimp: look mud | 1 (prompt) / 1 (prompt) |  | same |
+| 1583 | Harnessimp: goto 7404 | 1 (prompt) / 1 (prompt) |  | same |
+| 1584 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1585 | Harnessimp: look flat | 1 (prompt) / 1 (prompt) |  | same |
+| 1586 | Harnessimp: goto 7405 | 1 (prompt) / 1 (prompt) |  | same |
+| 1587 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1588 | Harnessimp: look crystal | 1 (prompt) / 1 (prompt) |  | same |
+| 1589 | Harnessimp: look socket | 1 (prompt) / 1 (prompt) |  | same |
+| 1590 | Harnessimp: goto 7410 | 1 (prompt) / 1 (prompt) |  | same |
+| 1591 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1592 | Harnessimp: look small | 1 (prompt) / 1 (prompt) |  | same |
+| 1593 | Harnessimp: goto 7411 | 1 (prompt) / 1 (prompt) |  | same |
+| 1594 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1595 | Harnessimp: look stalagmite | 1 (prompt) / 1 (prompt) |  | same |
+| 1596 | Harnessimp: goto 7415 | 1 (prompt) / 1 (prompt) |  | same |
+| 1597 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1598 | Harnessimp: look primitive | 1 (prompt) / 1 (prompt) |  | same |
+| 1599 | Harnessimp: goto 7417 | 1 (prompt) / 1 (prompt) |  | same |
+| 1600 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1601 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
+| 1602 | Harnessimp: goto 7418 | 1 (prompt) / 1 (prompt) |  | same |
+| 1603 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1604 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1605 | Harnessimp: goto 7419 | 1 (prompt) / 1 (prompt) |  | same |
+| 1606 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1607 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1608 | Harnessimp: goto 7420 | 1 (prompt) / 1 (prompt) |  | same |
+| 1609 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1610 | Harnessimp: look dragon | 1 (prompt) / 1 (prompt) |  | same |
+| 1611 | Harnessimp: look skeleton | 1 (prompt) / 1 (prompt) |  | same |
+| 1612 | Harnessimp: look table | 1 (prompt) / 1 (prompt) |  | same |
+| 1613 | Harnessimp: goto 7424 | 1 (prompt) / 1 (prompt) |  | same |
+| 1614 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1615 | Harnessimp: look blue | 1 (prompt) / 1 (prompt) |  | same |
+| 1616 | Harnessimp: look red | 1 (prompt) / 1 (prompt) |  | same |
+| 1617 | Harnessimp: look green | 1 (prompt) / 1 (prompt) |  | same |
+| 1618 | Harnessimp: look head | 1 (prompt) / 1 (prompt) |  | same |
+| 1619 | Harnessimp: goto 7426 | 1 (prompt) / 1 (prompt) |  | same |
+| 1620 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1621 | Harnessimp: look footprints | 1 (prompt) / 1 (prompt) |  | same |
+| 1622 | Harnessimp: goto 7427 | 1 (prompt) / 1 (prompt) |  | same |
+| 1623 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1624 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1625 | Harnessimp: goto 7429 | 1 (prompt) / 1 (prompt) |  | same |
+| 1626 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1627 | Harnessimp: look writing | 1 (prompt) / 1 (prompt) |  | same |
+| 1628 | Harnessimp: goto 7430 | 1 (prompt) / 1 (prompt) |  | same |
+| 1629 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1630 | Harnessimp: look breeze | 1 (prompt) / 1 (prompt) |  | same |
+| 1631 | Harnessimp: goto 7431 | 1 (prompt) / 1 (prompt) |  | same |
+| 1632 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1633 | Harnessimp: look glitter | 1 (prompt) / 1 (prompt) |  | same |
+| 1634 | Harnessimp: goto 7432 | 1 (prompt) / 1 (prompt) |  | same |
+| 1635 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1636 | Harnessimp: look down | 1 (prompt) / 1 (prompt) |  | same |
+| 1637 | Harnessimp: goto 7433 | 1 (prompt) / 1 (prompt) |  | same |
+| 1638 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1639 | Harnessimp: look grey | 1 (prompt) / 1 (prompt) |  | same |
+| 1640 | Harnessimp: goto 7435 | 1 (prompt) / 1 (prompt) |  | same |
+| 1641 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1642 | Harnessimp: look bones | 1 (prompt) / 1 (prompt) |  | same |
+| 1643 | Harnessimp: goto 7438 | 1 (prompt) / 1 (prompt) |  | same |
+| 1644 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1645 | Harnessimp: look hole | 1 (prompt) / 1 (prompt) |  | same |
+| 1646 | Harnessimp: goto 7439 | 1 (prompt) / 1 (prompt) |  | same |
+| 1647 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1648 | Harnessimp: look hay | 1 (prompt) / 1 (prompt) |  | same |
+| 1649 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 16514 / 16514 | same |
+| 1650 | Harnessimp: rngseed 9042 | 1 (prompt) / 1 (prompt) |  | same |
+| 1651 | Harnessimp: goto 7901 | 1 (prompt) / 1 (prompt) |  | same |
+| 1652 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1653 | Harnessimp: look letters | 1 (prompt) / 1 (prompt) |  | same |
+| 1654 | Harnessimp: look runes | 1 (prompt) / 1 (prompt) |  | same |
+| 1655 | Harnessimp: goto 7902 | 1 (prompt) / 1 (prompt) |  | same |
+| 1656 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1657 | Harnessimp: look river | 1 (prompt) / 1 (prompt) |  | same |
+| 1658 | Harnessimp: look out | 1 (prompt) / 1 (prompt) |  | same |
+| 1659 | Harnessimp: look window | 1 (prompt) / 1 (prompt) |  | same |
+| 1660 | Harnessimp: look chairs | 1 (prompt) / 1 (prompt) |  | same |
+| 1661 | Harnessimp: look midgaard | 1 (prompt) / 1 (prompt) |  | same |
+| 1662 | Harnessimp: look globe | 1 (prompt) / 1 (prompt) |  | same |
+| 1663 | Harnessimp: goto 7905 | 1 (prompt) / 1 (prompt) |  | same |
+| 1664 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1665 | Harnessimp: look chair | 1 (prompt) / 1 (prompt) |  | same |
+| 1666 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 889 / 889 | same |
+| 1667 | Harnessimp: rngseed 9045 | 1 (prompt) / 1 (prompt) |  | same |
+| 1668 | Harnessimp: goto 3701 | 1 (prompt) / 1 (prompt) |  | same |
+| 1669 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1670 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1671 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 1672 | Harnessimp: goto 3702 | 1 (prompt) / 1 (prompt) |  | same |
+| 1673 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1674 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1675 | Harnessimp: goto 3703 | 1 (prompt) / 1 (prompt) |  | same |
+| 1676 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1677 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1678 | Harnessimp: goto 3704 | 1 (prompt) / 1 (prompt) |  | same |
+| 1679 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1680 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1681 | Harnessimp: goto 3705 | 1 (prompt) / 1 (prompt) |  | same |
+| 1682 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1683 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1684 | Harnessimp: goto 3707 | 1 (prompt) / 1 (prompt) |  | same |
+| 1685 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1686 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1687 | Harnessimp: goto 3708 | 1 (prompt) / 1 (prompt) |  | same |
+| 1688 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1689 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1690 | Harnessimp: goto 3709 | 1 (prompt) / 1 (prompt) |  | same |
+| 1691 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1692 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1693 | Harnessimp: goto 3710 | 1 (prompt) / 1 (prompt) |  | same |
+| 1694 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1695 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1696 | Harnessimp: goto 3711 | 1 (prompt) / 1 (prompt) |  | same |
+| 1697 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1698 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1699 | Harnessimp: goto 3712 | 1 (prompt) / 1 (prompt) |  | same |
+| 1700 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1701 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1702 | Harnessimp: goto 3713 | 1 (prompt) / 1 (prompt) |  | same |
+| 1703 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1704 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1705 | Harnessimp: goto 3714 | 1 (prompt) / 1 (prompt) |  | same |
+| 1706 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1707 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1708 | Harnessimp: goto 3715 | 1 (prompt) / 1 (prompt) |  | same |
+| 1709 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1710 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1711 | Harnessimp: goto 3716 | 1 (prompt) / 1 (prompt) |  | same |
+| 1712 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1713 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1714 | Harnessimp: goto 3717 | 1 (prompt) / 1 (prompt) |  | same |
+| 1715 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1716 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1717 | Harnessimp: goto 3718 | 1 (prompt) / 1 (prompt) |  | same |
+| 1718 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1719 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1720 | Harnessimp: goto 3719 | 1 (prompt) / 1 (prompt) |  | same |
+| 1721 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1722 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1723 | Harnessimp: goto 3721 | 1 (prompt) / 1 (prompt) |  | same |
+| 1724 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1725 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1726 | Harnessimp: goto 3734 | 1 (prompt) / 1 (prompt) |  | same |
+| 1727 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1728 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1729 | Harnessimp: goto 3757 | 1 (prompt) / 1 (prompt) |  | same |
+| 1730 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1731 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1732 | Harnessimp: goto 3758 | 1 (prompt) / 1 (prompt) |  | same |
+| 1733 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1734 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1735 | Harnessimp: goto 3759 | 1 (prompt) / 1 (prompt) |  | same |
+| 1736 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1737 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1738 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3604 / 3604 | same |
+| 1739 | Harnessimp: rngseed 9046 | 1 (prompt) / 1 (prompt) |  | same |
+| 1740 | Harnessimp: goto 109 | 1 (prompt) / 1 (prompt) |  | same |
+| 1741 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1742 | Harnessimp: look smurfy | 1 (prompt) / 1 (prompt) |  | same |
+| 1743 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
+| 1744 | Harnessimp: rngseed 9048 | 1 (prompt) / 1 (prompt) |  | same |
+| 1745 | Harnessimp: goto 10401 | 1 (prompt) / 1 (prompt) |  | same |
+| 1746 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1747 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 1748 | Harnessimp: goto 10404 | 1 (prompt) / 1 (prompt) |  | same |
+| 1749 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1750 | Harnessimp: look gates | 1 (prompt) / 1 (prompt) |  | same |
+| 1751 | Harnessimp: goto 10405 | 1 (prompt) / 1 (prompt) |  | same |
+| 1752 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1753 | Harnessimp: look gates | 1 (prompt) / 1 (prompt) |  | same |
+| 1754 | Harnessimp: goto 10423 | 1 (prompt) / 1 (prompt) |  | same |
+| 1755 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1756 | Harnessimp: look dispenser | 1 (prompt) / 1 (prompt) |  | same |
+| 1757 | Harnessimp: goto 10424 | 1 (prompt) / 1 (prompt) |  | same |
+| 1758 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1759 | Harnessimp: look dispenser | 1 (prompt) / 1 (prompt) |  | same |
+| 1760 | Harnessimp: goto 10495 | 1 (prompt) / 1 (prompt) |  | same |
+| 1761 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1762 | Harnessimp: look poster | 1 (prompt) / 1 (prompt) |  | same |
+| 1763 | Harnessimp: goto 10500 | 1 (prompt) / 1 (prompt) |  | same |
+| 1764 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1765 | Harnessimp: look sign | 1 (prompt) / 1 (prompt) |  | same |
+| 1766 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 948 / 948 | same |
+| 1767 | Harnessimp: rngseed 9049 | 1 (prompt) / 1 (prompt) |  | same |
+| 1768 | Harnessimp: goto 2801 | 1 (prompt) / 1 (prompt) |  | same |
+| 1769 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1770 | Harnessimp: look plaque | 1 (prompt) / 1 (prompt) |  | same |
+| 1771 | Harnessimp: goto 2802 | 1 (prompt) / 1 (prompt) |  | same |
+| 1772 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1773 | Harnessimp: look Half-eaten | 1 (prompt) / 1 (prompt) |  | same |
+| 1774 | Harnessimp: goto 2804 | 1 (prompt) / 1 (prompt) |  | same |
+| 1775 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 1776 | Harnessimp: look arm | 1 (prompt) / 1 (prompt) |  | same |
+| 1777 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 933 / 933 | same |
+| 1778 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -1625,7 +2113,141 @@ Holy light mode on.
 
 </details>
 
-### Step 9: `Harnessimp: rngseed 9000`
+### Step 9: `Harnessimp: goto 1`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The Void [Room 1]
+  You are floating in nothing.
+
+<<20>>
+```
+
+</details>
+
+### Step 10: `Harnessimp: remove banner`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stop using a war banner.
+
+<<20>>
+```
+
+</details>
+
+### Step 11: `Harnessimp: remove vest`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stop using a sub issue vest.
+
+<<20>>
+```
+
+</details>
+
+### Step 12: `Harnessimp: remove sword`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stop using a sub issue sword.
+
+<<20>>
+```
+
+</details>
+
+### Step 13: `Harnessimp: remove shield`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stop using a sub issue shield.
+
+<<20>>
+```
+
+</details>
+
+### Step 14: `Harnessimp: drop all`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (10 lines).
+
+<details><summary>output</summary>
+
+```text
+You drop a map of the city of Midgaard.
+You drop a sub issue shield.
+A sub issue shield dissolves into smoke.
+You drop a sub issue sword.
+A sub issue sword dissolves into smoke.
+You drop a sub issue vest.
+A sub issue vest dissolves into smoke.
+You drop a war banner.
+
+<<20>>
+```
+
+</details>
+
+### Step 15: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 16: `Harnessimp: rngseed 9000`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9000.
@@ -1643,7 +2265,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 10: `Harnessimp: goto 1206`
+### Step 17: `Harnessimp: goto 1206`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1667,7 +2289,25 @@ will be.
 
 </details>
 
-### Step 11: `Harnessimp: look crater`
+### Step 18: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 19: `Harnessimp: look crater`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1686,7 +2326,7 @@ Upon it is a dedication to Robert Anson Heinlein, the father of the future.
 
 </details>
 
-### Step 12: `Harnessimp: goto 1207`
+### Step 20: `Harnessimp: goto 1207`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1712,7 +2352,25 @@ from one angle, or the wine-dark sea from another.
 
 </details>
 
-### Step 13: `Harnessimp: look rose-brambled`
+### Step 21: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 22: `Harnessimp: look rose-brambled`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1732,7 +2390,7 @@ but with Satin's sandalwood perfume.
 
 </details>
 
-### Step 14: `Harnessimp: look rosewood`
+### Step 23: `Harnessimp: look rosewood`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1750,7 +2408,7 @@ It looks comfortable, and the cushions are ivory velvet.
 
 </details>
 
-### Step 15: `Harnessimp: look stark`
+### Step 24: `Harnessimp: look stark`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1773,7 +2431,7 @@ sound.
 
 </details>
 
-### Step 16: `Harnessimp: look print`
+### Step 25: `Harnessimp: look print`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1795,7 +2453,7 @@ clear:
 
 </details>
 
-### Step 17: `Harnessimp: look yeats`
+### Step 26: `Harnessimp: look yeats`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1828,7 +2486,7 @@ Before his indifferent beak could let her drop?
 
 </details>
 
-### Step 18: `Harnessimp: look chandler`
+### Step 27: `Harnessimp: look chandler`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1851,7 +2509,7 @@ summer rain.
 
 </details>
 
-### Step 19: `Harnessimp: look barrie`
+### Step 28: `Harnessimp: look barrie`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1882,7 +2540,7 @@ James Hook, thou not wholly unheroic figure, farewell.
 
 </details>
 
-### Step 20: `Harnessimp: look tennyson`
+### Step 29: `Harnessimp: look tennyson`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1911,7 +2569,7 @@ Same on both (14 lines).
 
 </details>
 
-### Step 21: `Harnessimp: look battered`
+### Step 30: `Harnessimp: look battered`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1948,7 +2606,7 @@ Same on both (22 lines).
 
 </details>
 
-### Step 22: `Harnessimp: look dusty`
+### Step 31: `Harnessimp: look dusty`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1974,7 +2632,7 @@ Same on both (11 lines).
 
 </details>
 
-### Step 23: `Harnessimp: goto 1209`
+### Step 32: `Harnessimp: goto 1209`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -1999,7 +2657,25 @@ are east.
 
 </details>
 
-### Step 24: `Harnessimp: look tools`
+### Step 33: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 34: `Harnessimp: look tools`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2018,7 +2694,7 @@ inventory and holds grudges.
 
 </details>
 
-### Step 25: `Harnessimp: look clutter`
+### Step 35: `Harnessimp: look clutter`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2036,7 +2712,7 @@ You notice Jimmy Hoffa's ring.
 
 </details>
 
-### Step 26: `Harnessimp: goto 1210`
+### Step 36: `Harnessimp: goto 1210`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2060,7 +2736,25 @@ corner, you notice a statue.
 
 </details>
 
-### Step 27: `Harnessimp: look desk`
+### Step 37: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 38: `Harnessimp: look desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2081,7 +2775,7 @@ handcrafted ebony and hardwood pieces.
 
 </details>
 
-### Step 28: `Harnessimp: look statue`
+### Step 39: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2101,7 +2795,7 @@ base reads, "I like the moment when I crush a man's ego."
 
 </details>
 
-### Step 29: `Harnessimp: look bookshelf`
+### Step 40: `Harnessimp: look bookshelf`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2121,7 +2815,7 @@ Encyclopedia of Chess Openings, to the latest Imformants are all here.
 
 </details>
 
-### Step 30: `Harnessimp: goto 1211`
+### Step 41: `Harnessimp: goto 1211`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2145,7 +2839,25 @@ of veinous marble.  A bloodstone seat awaits the true paragon of Romanity.
 
 </details>
 
-### Step 31: `Harnessimp: look statue`
+### Step 42: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 43: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2165,7 +2877,7 @@ shield that glimmers like a pool of blood.
 
 </details>
 
-### Step 32: `Harnessimp: goto 1212`
+### Step 44: `Harnessimp: goto 1212`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2186,7 +2898,25 @@ tear savagely at your fragile body.
 
 </details>
 
-### Step 33: `Harnessimp: look sky`
+### Step 45: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 46: `Harnessimp: look sky`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2204,7 +2934,7 @@ Cold winds plunge ceaselessly at you from the dark, cloudless sky.
 
 </details>
 
-### Step 34: `Harnessimp: look floor`
+### Step 47: `Harnessimp: look floor`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2224,7 +2954,7 @@ scratch on it.
 
 </details>
 
-### Step 35: `Harnessimp: goto 1218`
+### Step 48: `Harnessimp: goto 1218`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2246,7 +2976,25 @@ sort of exit above you, but you do not know where it leads...
 
 </details>
 
-### Step 36: `Harnessimp: look statue`
+### Step 49: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 50: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2265,7 +3013,7 @@ with black and gold veins.  It looks to be of magical origin.
 
 </details>
 
-### Step 37: `Harnessimp: goto 1220`
+### Step 51: `Harnessimp: goto 1220`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2286,7 +3034,25 @@ that the heavens were saved for the gods personal pleasures.
 
 </details>
 
-### Step 38: `Harnessimp: look clouds`
+### Step 52: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 53: `Harnessimp: look clouds`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2305,7 +3071,7 @@ into the blue sky.
 
 </details>
 
-### Step 39: `Harnessimp: rngstat`
+### Step 54: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 40, port 40.
@@ -2324,7 +3090,7 @@ RNG calls: N
 
 </details>
 
-### Step 40: `Harnessimp: rngseed 9003`
+### Step 55: `Harnessimp: rngseed 9003`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9003.
@@ -2342,7 +3108,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 41: `Harnessimp: goto 3001`
+### Step 56: `Harnessimp: goto 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2369,7 +3135,25 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 42: `Harnessimp: look plaque`
+### Step 57: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 58: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2390,7 +3174,7 @@ ROM enhancements by Alander.
 
 </details>
 
-### Step 43: `Harnessimp: goto 3003`
+### Step 59: `Harnessimp: goto 3003`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2412,7 +3196,25 @@ A waiter who seems to have reached contact with God.
 
 </details>
 
-### Step 44: `Harnessimp: look sign`
+### Step 60: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 61: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2435,7 +3237,7 @@ Free instructions provided by the waiter:
 
 </details>
 
-### Step 45: `Harnessimp: goto 3007`
+### Step 62: `Harnessimp: goto 3007`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2461,7 +3263,25 @@ A bartender watches you calmly, while he skillfully mixes a drink.
 
 </details>
 
-### Step 46: `Harnessimp: look writing`
+### Step 63: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 64: `Harnessimp: look writing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2480,7 +3300,7 @@ poems about beer, and small beer-mugs.
 
 </details>
 
-### Step 47: `Harnessimp: look sign`
+### Step 65: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2503,7 +3323,7 @@ Free instructions provided by the Grunting Boar Inn.
 
 </details>
 
-### Step 48: `Harnessimp: goto 3009`
+### Step 66: `Harnessimp: goto 3009`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2526,7 +3346,25 @@ The baker looks at you calmly, wiping flour from his face with one hand.
 
 </details>
 
-### Step 49: `Harnessimp: look sign`
+### Step 67: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 68: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2548,7 +3386,7 @@ Free instructions provided by the store:
 
 </details>
 
-### Step 50: `Harnessimp: look danish`
+### Step 69: `Harnessimp: look danish`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2572,7 +3410,7 @@ and your soul sing.
 
 </details>
 
-### Step 51: `Harnessimp: goto 3010`
+### Step 70: `Harnessimp: goto 3010`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2594,7 +3432,25 @@ A grocer stands at the counter, with a slightly impatient look on his face.
 
 </details>
 
-### Step 52: `Harnessimp: look note`
+### Step 71: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 72: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2618,7 +3474,7 @@ The note reads:
 
 </details>
 
-### Step 53: `Harnessimp: goto 3011`
+### Step 73: `Harnessimp: goto 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2638,7 +3494,25 @@ A weaponsmith.
 
 </details>
 
-### Step 54: `Harnessimp: look note`
+### Step 74: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 75: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2662,13 +3536,13 @@ The note reads:
 
 </details>
 
-### Step 55: `Harnessimp: goto 3014`
+### Step 76: `Harnessimp: goto 3014`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -2678,13 +3552,32 @@ Market Square [Room 3014]
 A large, peculiar looking statue is standing in the middle of the square.
 Roads lead in every direction, north to the temple square, south to the
 common square, east and westbound is the main street.
+A cityguard stands here.
 
 <<20>>
 ```
 
 </details>
 
-### Step 56: `Harnessimp: look statue`
+### Step 77: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 78: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2702,7 +3595,7 @@ What you see is the Midgaard Worm, stretching around the Palace of Midgaard.
 
 </details>
 
-### Step 57: `Harnessimp: goto 3020`
+### Step 79: `Harnessimp: goto 3020`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2724,7 +3617,25 @@ An armourer stands here.
 
 </details>
 
-### Step 58: `Harnessimp: look note`
+### Step 80: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 81: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2750,7 +3661,7 @@ You can use these commands for trading:
 
 </details>
 
-### Step 59: `Harnessimp: goto 3026`
+### Step 82: `Harnessimp: goto 3026`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2773,7 +3684,25 @@ A vagabond is here, looking for victims.
 
 </details>
 
-### Step 60: `Harnessimp: look guild`
+### Step 83: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 84: `Harnessimp: look guild`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2791,7 +3720,7 @@ It is the thieves guild, don't enter if you care about your health or money.
 
 </details>
 
-### Step 61: `Harnessimp: goto 3028`
+### Step 85: `Harnessimp: goto 3028`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2815,7 +3744,25 @@ A waiter who knows where all his customers keep their money.
 
 </details>
 
-### Step 62: `Harnessimp: look furniture`
+### Step 86: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 87: `Harnessimp: look furniture`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2833,7 +3780,7 @@ As you look at the furniture, the chair you sit on disappears.
 
 </details>
 
-### Step 63: `Harnessimp: goto 3031`
+### Step 88: `Harnessimp: goto 3031`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2854,7 +3801,25 @@ A pet shop boy is here, humming gently.
 
 </details>
 
-### Step 64: `Harnessimp: look sign`
+### Step 89: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 90: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2883,7 +3848,7 @@ The sign reads:
 
 </details>
 
-### Step 65: `Harnessimp: goto 3033`
+### Step 91: `Harnessimp: goto 3033`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2906,7 +3871,25 @@ A wizard walks around behind the counter, talking to himself.
 
 </details>
 
-### Step 66: `Harnessimp: look scrolls`
+### Step 92: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 93: `Harnessimp: look scrolls`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2924,7 +3907,7 @@ Each scroll is stored in a leather tube that protects it from moist.
 
 </details>
 
-### Step 67: `Harnessimp: look books`
+### Step 94: `Harnessimp: look books`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2942,7 +3925,7 @@ Most of them appear to be very old and dusty.
 
 </details>
 
-### Step 68: `Harnessimp: look jars`
+### Step 95: `Harnessimp: look jars`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2961,7 +3944,7 @@ powders while others contain body parts of various animals.
 
 </details>
 
-### Step 69: `Harnessimp: goto 3034`
+### Step 96: `Harnessimp: goto 3034`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2984,7 +3967,25 @@ The jeweller is standing behind the desk.
 
 </details>
 
-### Step 70: `Harnessimp: look sign`
+### Step 97: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 98: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3007,7 +4008,7 @@ The golden letters say :-
 
 </details>
 
-### Step 71: `Harnessimp: look desk`
+### Step 99: `Harnessimp: look desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3025,7 +4026,7 @@ Your face is reflected in its surface.
 
 </details>
 
-### Step 72: `Harnessimp: look oil`
+### Step 100: `Harnessimp: look oil`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3044,7 +4045,7 @@ to the smooth stone walls.
 
 </details>
 
-### Step 73: `Harnessimp: goto 3035`
+### Step 101: `Harnessimp: goto 3035`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3068,7 +4069,25 @@ The leather worker is sitting by the table, sewing a leather cap.
 
 </details>
 
-### Step 74: `Harnessimp: look sign`
+### Step 102: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 103: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3091,7 +4110,7 @@ The wooden sign says :-
 
 </details>
 
-### Step 75: `Harnessimp: look pot`
+### Step 104: `Harnessimp: look pot`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3109,7 +4128,7 @@ Several large pieces of leather hide are boiling in the iron pot.
 
 </details>
 
-### Step 76: `Harnessimp: look table`
+### Step 105: `Harnessimp: look table`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3129,7 +4148,7 @@ the table surface, tallow flowing down its sides.
 
 </details>
 
-### Step 77: `Harnessimp: look fireplace`
+### Step 106: `Harnessimp: look fireplace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3147,7 +4166,7 @@ It is a rather large fireplace made from heavy granite rocks.
 
 </details>
 
-### Step 78: `Harnessimp: goto 3040`
+### Step 107: `Harnessimp: goto 3040`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3170,7 +4189,25 @@ A cityguard is here, guarding the gate.
 
 </details>
 
-### Step 79: `Harnessimp: look wall`
+### Step 108: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 109: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3189,7 +4226,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 80: `Harnessimp: look tower`
+### Step 110: `Harnessimp: look tower`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3208,7 +4245,7 @@ each other with some kind of mortar, just like the city wall.
 
 </details>
 
-### Step 81: `Harnessimp: look gate`
+### Step 111: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3228,7 +4265,7 @@ doors is equipped with a very big lock.
 
 </details>
 
-### Step 82: `Harnessimp: look bridge`
+### Step 112: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3247,7 +4284,7 @@ from one tower to the other.
 
 </details>
 
-### Step 83: `Harnessimp: goto 3041`
+### Step 113: `Harnessimp: goto 3041`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3272,7 +4309,25 @@ A cityguard is here, guarding the gate.
 
 </details>
 
-### Step 84: `Harnessimp: look wall`
+### Step 114: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 115: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3291,7 +4346,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 85: `Harnessimp: look tower`
+### Step 116: `Harnessimp: look tower`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3310,7 +4365,7 @@ each other with some kind of mortar, just like the city wall.
 
 </details>
 
-### Step 86: `Harnessimp: look gate`
+### Step 117: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3330,7 +4385,7 @@ doors is equipped with a very big lock.
 
 </details>
 
-### Step 87: `Harnessimp: look bridge`
+### Step 118: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3349,7 +4404,7 @@ from one tower to the other.
 
 </details>
 
-### Step 88: `Harnessimp: goto 3042`
+### Step 119: `Harnessimp: goto 3042`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3369,7 +4424,25 @@ south and the city gate is just north of here.
 
 </details>
 
-### Step 89: `Harnessimp: look wall`
+### Step 120: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 121: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3388,7 +4461,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 90: `Harnessimp: goto 3043`
+### Step 122: `Harnessimp: goto 3043`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3409,7 +4482,25 @@ Some letters have been written on the wall here.
 
 </details>
 
-### Step 91: `Harnessimp: look wall`
+### Step 123: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 124: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3428,7 +4519,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 92: `Harnessimp: look letters`
+### Step 125: `Harnessimp: look letters`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3446,7 +4537,7 @@ It says 'Who watches the watchmen?'
 
 </details>
 
-### Step 93: `Harnessimp: goto 3047`
+### Step 126: `Harnessimp: goto 3047`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3468,7 +4559,25 @@ it must be the Mob Factory!
 
 </details>
 
-### Step 94: `Harnessimp: look wall`
+### Step 127: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 128: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3487,7 +4596,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 95: `Harnessimp: goto 3051`
+### Step 129: `Harnessimp: goto 3051`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3508,7 +4617,25 @@ opening in the wall ten feet below the bridge.
 
 </details>
 
-### Step 96: `Harnessimp: look wall`
+### Step 130: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 131: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3527,7 +4654,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 97: `Harnessimp: look opening`
+### Step 132: `Harnessimp: look opening`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3545,7 +4672,7 @@ You cannot really see it from here as it is somewhere beneath your feet.
 
 </details>
 
-### Step 98: `Harnessimp: look bridge`
+### Step 133: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3564,7 +4691,7 @@ some kind of mortar, just like the wall.
 
 </details>
 
-### Step 99: `Harnessimp: goto 3052`
+### Step 134: `Harnessimp: goto 3052`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3586,7 +4713,25 @@ wall.
 
 </details>
 
-### Step 100: `Harnessimp: look wall`
+### Step 135: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 136: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3605,7 +4750,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 101: `Harnessimp: look tower`
+### Step 137: `Harnessimp: look tower`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3624,7 +4769,7 @@ each other with some kind of mortar, just like the city wall.
 
 </details>
 
-### Step 102: `Harnessimp: look gate`
+### Step 138: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3644,7 +4789,7 @@ doors is equipped with a very big lock.
 
 </details>
 
-### Step 103: `Harnessimp: look bridge`
+### Step 139: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3663,7 +4808,7 @@ from one tower to the other.
 
 </details>
 
-### Step 104: `Harnessimp: goto 3053`
+### Step 140: `Harnessimp: goto 3053`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3685,7 +4830,25 @@ the city wall.
 
 </details>
 
-### Step 105: `Harnessimp: look wall`
+### Step 141: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 142: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3704,7 +4867,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 106: `Harnessimp: look tower`
+### Step 143: `Harnessimp: look tower`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3723,7 +4886,7 @@ each other with some kind of mortar, just like the city wall.
 
 </details>
 
-### Step 107: `Harnessimp: look gate`
+### Step 144: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3743,7 +4906,7 @@ doors is equipped with a very big lock.
 
 </details>
 
-### Step 108: `Harnessimp: look bridge`
+### Step 145: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3762,7 +4925,7 @@ from one tower to the other.
 
 </details>
 
-### Step 109: `Harnessimp: goto 3054`
+### Step 146: `Harnessimp: goto 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3787,7 +4950,25 @@ seen a rainbow.
 
 </details>
 
-### Step 110: `Harnessimp: look statue`
+### Step 147: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 148: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3807,7 +4988,7 @@ cube, the 6 faces of which represent the 6 aspects of his power.
 
 </details>
 
-### Step 111: `Harnessimp: look altar`
+### Step 149: `Harnessimp: look altar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3826,7 +5007,7 @@ single block of white virgin marble.
 
 </details>
 
-### Step 112: `Harnessimp: goto 3104`
+### Step 150: `Harnessimp: goto 3104`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3848,7 +5029,25 @@ concourse becomes wall road.  The Concourse continues south along the wall.
 
 </details>
 
-### Step 113: `Harnessimp: look wall`
+### Step 151: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 152: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3867,7 +5066,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 114: `Harnessimp: goto 3111`
+### Step 153: `Harnessimp: goto 3111`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3889,7 +5088,25 @@ A cityguard stands here.
 
 </details>
 
-### Step 115: `Harnessimp: look building`
+### Step 154: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 155: `Harnessimp: look building`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3909,7 +5126,7 @@ The sign on the door says:-
 
 </details>
 
-### Step 116: `Harnessimp: goto 3120`
+### Step 156: `Harnessimp: goto 3120`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3934,7 +5151,25 @@ A cityguard stands here.
 
 </details>
 
-### Step 117: `Harnessimp: look chain`
+### Step 157: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 158: `Harnessimp: look chain`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3953,7 +5188,7 @@ powerful magic to hold such a chain in place.
 
 </details>
 
-### Step 118: `Harnessimp: look sign`
+### Step 159: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3980,7 +5215,7 @@ Someone has added the following with red paint:
 
 </details>
 
-### Step 119: `Harnessimp: goto 3124`
+### Step 160: `Harnessimp: goto 3124`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4002,7 +5237,25 @@ street ends to the north near a run-down neighborhood.
 
 </details>
 
-### Step 120: `Harnessimp: look elm`
+### Step 161: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 162: `Harnessimp: look elm`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4020,7 +5273,7 @@ The fresh young leaves of the elm tree wave gently in the wind.
 
 </details>
 
-### Step 121: `Harnessimp: look sign`
+### Step 163: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4043,7 +5296,7 @@ The sign says :-
 
 </details>
 
-### Step 122: `Harnessimp: look grate`
+### Step 164: `Harnessimp: look grate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4061,7 +5314,7 @@ Looks heavy.  A small sign is hanging on it.
 
 </details>
 
-### Step 123: `Harnessimp: goto 3138`
+### Step 165: `Harnessimp: goto 3138`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4088,7 +5341,25 @@ The mayor is here.  He shakes your hand.
 
 </details>
 
-### Step 124: `Harnessimp: look chair`
+### Step 166: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 167: `Harnessimp: look chair`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4107,7 +5378,7 @@ as in a bed.  All lecture halls should be equipped with these things.
 
 </details>
 
-### Step 125: `Harnessimp: goto 3142`
+### Step 168: `Harnessimp: goto 3142`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4134,7 +5405,25 @@ The captain of the guard is looking very upset.
 
 </details>
 
-### Step 126: `Harnessimp: look arms`
+### Step 169: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 170: `Harnessimp: look arms`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4152,7 +5441,7 @@ Although a bit dusty the Coat of Arms is an excellent piece of work.
 
 </details>
 
-### Step 127: `Harnessimp: goto 3143`
+### Step 171: `Harnessimp: goto 3143`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4172,7 +5461,25 @@ to the touch.  A heavy steel door is to the north.
 
 </details>
 
-### Step 128: `Harnessimp: look wall`
+### Step 172: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 173: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4191,7 +5498,7 @@ like "JAIL IS BETTER THAN SQL" and "BIGFOOTDAMOOSE IS ALIVE".
 
 </details>
 
-### Step 129: `Harnessimp: goto 3150`
+### Step 174: `Harnessimp: goto 3150`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4224,7 +5531,25 @@ Esme the waitress hums to herself and wonders what you'd like to order.
 
 </details>
 
-### Step 130: `Harnessimp: look window`
+### Step 175: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 176: `Harnessimp: look window`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4246,7 +5571,7 @@ of this...
 
 </details>
 
-### Step 131: `Harnessimp: goto 3160`
+### Step 177: `Harnessimp: goto 3160`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4274,7 +5599,25 @@ Melancholy is here, digging through a pile of scrolls, papers, and maps.
 
 </details>
 
-### Step 132: `Harnessimp: look window`
+### Step 178: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 179: `Harnessimp: look window`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4292,7 +5635,7 @@ You peer out the window and see a cityguard beating up an old lady.
 
 </details>
 
-### Step 133: `Harnessimp: look bookcase`
+### Step 180: `Harnessimp: look bookcase`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4311,7 +5654,7 @@ quite a few tomes written by someone named "Anson MacDonald".
 
 </details>
 
-### Step 134: `Harnessimp: goto 3161`
+### Step 181: `Harnessimp: goto 3161`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4335,7 +5678,25 @@ that, the room is quite bare.
 
 </details>
 
-### Step 135: `Harnessimp: look chest`
+### Step 182: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 183: `Harnessimp: look chest`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4354,7 +5715,7 @@ reckoning.
 
 </details>
 
-### Step 136: `Harnessimp: goto 3170`
+### Step 184: `Harnessimp: goto 3170`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4378,7 +5739,25 @@ realize that you've entered the Temple of Stupid.
 
 </details>
 
-### Step 137: `Harnessimp: look puddle`
+### Step 185: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 186: `Harnessimp: look puddle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4396,7 +5775,7 @@ The puddles on the floor are filthy and exude a foul stench.
 
 </details>
 
-### Step 138: `Harnessimp: goto 3200`
+### Step 187: `Harnessimp: goto 3200`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4417,7 +5796,25 @@ part of the city wall.
 
 </details>
 
-### Step 139: `Harnessimp: look wall`
+### Step 188: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 189: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4436,7 +5833,7 @@ some kind of mortar.  Looks pretty solid.
 
 </details>
 
-### Step 140: `Harnessimp: goto 3253`
+### Step 190: `Harnessimp: goto 3253`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4458,7 +5855,25 @@ loops around the inside of the city walls.
 
 </details>
 
-### Step 141: `Harnessimp: look opening`
+### Step 191: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 192: `Harnessimp: look opening`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4478,7 +5893,7 @@ beast had the strength to do this.
 
 </details>
 
-### Step 142: `Harnessimp: goto 3334`
+### Step 193: `Harnessimp: goto 3334`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4503,7 +5918,25 @@ Otho the Money Changer sits behind his desk, waiting for your coins.
 
 </details>
 
-### Step 143: `Harnessimp: look tapestries`
+### Step 194: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 195: `Harnessimp: look tapestries`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4521,7 +5954,7 @@ You think about peeking behind the tapestries, but think better of it.
 
 </details>
 
-### Step 144: `Harnessimp: look sign`
+### Step 196: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4540,7 +5973,7 @@ my fee.  --- Otho the Changer
 
 </details>
 
-### Step 145: `Harnessimp: goto 3352`
+### Step 197: `Harnessimp: goto 3352`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4565,7 +5998,25 @@ you search vainly for a clean table to sit at, and then give up.
 
 </details>
 
-### Step 146: `Harnessimp: look wall`
+### Step 198: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 199: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4583,7 +6034,7 @@ Bare, except for the holes.
 
 </details>
 
-### Step 147: `Harnessimp: look table`
+### Step 200: `Harnessimp: look table`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4601,7 +6052,7 @@ You find a table that's relatively vomit-free.
 
 </details>
 
-### Step 148: `Harnessimp: goto 3357`
+### Step 201: `Harnessimp: goto 3357`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4626,7 +6077,25 @@ A sign is on the wall.
 
 </details>
 
-### Step 149: `Harnessimp: look sign`
+### Step 202: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 203: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4644,7 +6113,7 @@ The sign says: Don't forget our dinner menu.
 
 </details>
 
-### Step 150: `Harnessimp: goto 3358`
+### Step 204: `Harnessimp: goto 3358`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4668,7 +6137,25 @@ inviting glances your way.
 
 </details>
 
-### Step 151: `Harnessimp: look sign`
+### Step 205: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 206: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4686,10 +6173,10 @@ The sign says: Don't forget our dinner menu.
 
 </details>
 
-### Step 152: `Harnessimp: rngstat`
+### Step 207: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 653, port 653.
+RNG calls stock 781, port 781.
 
 #### Harnessimp
 
@@ -4705,7 +6192,7 @@ RNG calls: N
 
 </details>
 
-### Step 153: `Harnessimp: rngseed 9004`
+### Step 208: `Harnessimp: rngseed 9004`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9004.
@@ -4723,7 +6210,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 154: `Harnessimp: goto 315`
+### Step 209: `Harnessimp: goto 315`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4744,7 +6231,25 @@ There is a sign here.
 
 </details>
 
-### Step 155: `Harnessimp: look sign`
+### Step 210: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 211: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4769,7 +6274,7 @@ The sign says:
 
 </details>
 
-### Step 156: `Harnessimp: goto 324`
+### Step 212: `Harnessimp: goto 324`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4791,7 +6296,25 @@ A cute rabbit is here.
 
 </details>
 
-### Step 157: `Harnessimp: look pine`
+### Step 213: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 214: `Harnessimp: look pine`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4809,7 +6332,7 @@ The all too quiet trees suggest that something roams these woods.
 
 </details>
 
-### Step 158: `Harnessimp: look mountains`
+### Step 215: `Harnessimp: look mountains`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4828,7 +6351,7 @@ the sky.
 
 </details>
 
-### Step 159: `Harnessimp: goto 326`
+### Step 216: `Harnessimp: goto 326`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4849,7 +6372,25 @@ the mountains.
 
 </details>
 
-### Step 160: `Harnessimp: look pool`
+### Step 217: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 218: `Harnessimp: look pool`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4868,7 +6409,7 @@ you can't see the bottom of it ... it must be pretty deep.
 
 </details>
 
-### Step 161: `Harnessimp: goto 331`
+### Step 219: `Harnessimp: goto 331`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4891,7 +6432,25 @@ Sorbus the Hermit is sitting here, roasting a rabbit.
 
 </details>
 
-### Step 162: `Harnessimp: look fireplace`
+### Step 220: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 221: `Harnessimp: look fireplace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4909,7 +6468,7 @@ The hermit cooks here.
 
 </details>
 
-### Step 163: `Harnessimp: goto 335`
+### Step 222: `Harnessimp: goto 335`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4929,7 +6488,25 @@ along the side of the path.
 
 </details>
 
-### Step 164: `Harnessimp: look markers`
+### Step 223: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 224: `Harnessimp: look markers`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4948,7 +6525,7 @@ arranged makes you think there is something special about them.
 
 </details>
 
-### Step 165: `Harnessimp: goto 336`
+### Step 225: `Harnessimp: goto 336`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4968,7 +6545,25 @@ It is made of a wood you haven't seen before.
 
 </details>
 
-### Step 166: `Harnessimp: look rock`
+### Step 226: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 227: `Harnessimp: look rock`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4988,7 +6583,7 @@ You notice it's possible to enter the ring.
 
 </details>
 
-### Step 167: `Harnessimp: goto 337`
+### Step 228: `Harnessimp: goto 337`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5010,7 +6605,25 @@ You feel impressed with the awesome sight.
 
 </details>
 
-### Step 168: `Harnessimp: look rock`
+### Step 229: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 230: `Harnessimp: look rock`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5029,7 +6642,7 @@ You notice it's possible to enter the ring.
 
 </details>
 
-### Step 169: `Harnessimp: goto 339`
+### Step 231: `Harnessimp: goto 339`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5051,7 +6664,25 @@ altar shows no sign of such. West of here is the ancient path.
 
 </details>
 
-### Step 170: `Harnessimp: look death`
+### Step 232: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 233: `Harnessimp: look death`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5071,7 +6702,7 @@ There are people calling giant worms into existence with dark spells.
 
 </details>
 
-### Step 171: `Harnessimp: look altar`
+### Step 234: `Harnessimp: look altar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5091,7 +6722,7 @@ It has engraved pictures of death rituals and horrifying worms.
 
 </details>
 
-### Step 172: `Harnessimp: look stones`
+### Step 235: `Harnessimp: look stones`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5111,7 +6742,7 @@ It resembles black marble, but somehow feels different.
 
 </details>
 
-### Step 173: `Harnessimp: goto 340`
+### Step 236: `Harnessimp: goto 340`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5133,7 +6764,25 @@ stench.  You might be able to force your way up into fresh air from here.
 
 </details>
 
-### Step 174: `Harnessimp: look meat`
+### Step 237: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 238: `Harnessimp: look meat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5153,7 +6802,7 @@ You puke.
 
 </details>
 
-### Step 175: `Harnessimp: goto 342`
+### Step 239: `Harnessimp: goto 342`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5174,7 +6823,25 @@ meat like substance, fills the air with an unbearable stench.
 
 </details>
 
-### Step 176: `Harnessimp: look meat`
+### Step 240: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 241: `Harnessimp: look meat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5194,7 +6861,7 @@ You puke.
 
 </details>
 
-### Step 177: `Harnessimp: goto 343`
+### Step 242: `Harnessimp: goto 343`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5215,7 +6882,25 @@ slime and other undeterminable substances ...
 
 </details>
 
-### Step 178: `Harnessimp: look slime`
+### Step 243: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 244: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5233,7 +6918,7 @@ BWADR! ...
 
 </details>
 
-### Step 179: `Harnessimp: goto 344`
+### Step 245: `Harnessimp: goto 344`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5255,7 +6940,25 @@ Shudde-M'ell the Giant worm of G'harne is guarding his treasure.
 
 </details>
 
-### Step 180: `Harnessimp: look slime`
+### Step 246: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 247: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5273,10 +6976,10 @@ You puke.
 
 </details>
 
-### Step 181: `Harnessimp: rngstat`
+### Step 248: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 182, port 182.
+RNG calls stock 154, port 154.
 
 #### Harnessimp
 
@@ -5292,7 +6995,7 @@ RNG calls: N
 
 </details>
 
-### Step 182: `Harnessimp: rngseed 9005`
+### Step 249: `Harnessimp: rngseed 9005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9005.
@@ -5310,7 +7013,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 183: `Harnessimp: goto 6000`
+### Step 250: `Harnessimp: goto 6000`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5331,7 +7034,25 @@ forest.  A dimly lit path leads north.
 
 </details>
 
-### Step 184: `Harnessimp: look tree`
+### Step 251: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 252: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5351,7 +7072,7 @@ carved into the bark.
 
 </details>
 
-### Step 185: `Harnessimp: look trail`
+### Step 253: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5369,7 +7090,7 @@ The forest trail winds westwards through the trees.
 
 </details>
 
-### Step 186: `Harnessimp: goto 6001`
+### Step 254: `Harnessimp: goto 6001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5389,7 +7110,25 @@ and to the west, the trail leads further into the forest.
 
 </details>
 
-### Step 187: `Harnessimp: look birds`
+### Step 255: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 256: `Harnessimp: look birds`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5407,7 +7146,7 @@ Very cute little creatures, they seem to enjoy life.
 
 </details>
 
-### Step 188: `Harnessimp: look tree`
+### Step 257: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5426,7 +7165,7 @@ of birds, insects and other small animals.
 
 </details>
 
-### Step 189: `Harnessimp: look trail`
+### Step 258: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5444,7 +7183,7 @@ The forest trail winds east-west through the trees.
 
 </details>
 
-### Step 190: `Harnessimp: goto 6002`
+### Step 259: `Harnessimp: goto 6002`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5465,7 +7204,25 @@ south.
 
 </details>
 
-### Step 191: `Harnessimp: look tree`
+### Step 260: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 261: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5484,7 +7241,7 @@ lightly in the wind.
 
 </details>
 
-### Step 192: `Harnessimp: look trail`
+### Step 262: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5502,7 +7259,7 @@ The forest trail winds east-west through the trees.
 
 </details>
 
-### Step 193: `Harnessimp: look path`
+### Step 263: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5520,7 +7277,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 194: `Harnessimp: goto 6003`
+### Step 264: `Harnessimp: goto 6003`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5540,7 +7297,25 @@ east, the forest gradually seems to become lighter.
 
 </details>
 
-### Step 195: `Harnessimp: look tree`
+### Step 265: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 266: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5559,7 +7334,7 @@ seen through the leaves.
 
 </details>
 
-### Step 196: `Harnessimp: look trail`
+### Step 267: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5577,7 +7352,7 @@ The forest trail seems almost fragile compared to the massive trunks.
 
 </details>
 
-### Step 197: `Harnessimp: goto 6004`
+### Step 268: `Harnessimp: goto 6004`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5598,7 +7373,25 @@ total darkness.  A small path leads south through the trees.
 
 </details>
 
-### Step 198: `Harnessimp: look tree`
+### Step 269: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 270: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5616,7 +7409,7 @@ The crowns of the old trees almost cut out all light.
 
 </details>
 
-### Step 199: `Harnessimp: look trail`
+### Step 271: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5634,7 +7427,7 @@ The forest trail seems almost fragile compared to the massive trunks.
 
 </details>
 
-### Step 200: `Harnessimp: look path`
+### Step 272: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5652,7 +7445,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 201: `Harnessimp: goto 6005`
+### Step 273: `Harnessimp: goto 6005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5673,7 +7466,25 @@ continues north and south.
 
 </details>
 
-### Step 202: `Harnessimp: look tree`
+### Step 274: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 275: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5691,7 +7502,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 203: `Harnessimp: look path`
+### Step 276: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5709,7 +7520,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 204: `Harnessimp: goto 6006`
+### Step 277: `Harnessimp: goto 6006`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5731,7 +7542,25 @@ continues north and east.
 
 </details>
 
-### Step 205: `Harnessimp: look tree`
+### Step 278: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 279: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5749,7 +7578,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 206: `Harnessimp: look path`
+### Step 280: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5767,7 +7596,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 207: `Harnessimp: goto 6007`
+### Step 281: `Harnessimp: goto 6007`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5788,7 +7617,25 @@ gradually lightens to the east.  Paths lead east, west and south.
 
 </details>
 
-### Step 208: `Harnessimp: look tree`
+### Step 282: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 283: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5806,7 +7653,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 209: `Harnessimp: look path`
+### Step 284: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5824,7 +7671,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 210: `Harnessimp: goto 6008`
+### Step 285: `Harnessimp: goto 6008`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5845,7 +7692,25 @@ supported by stakes set into the ground.  Paths lead north, east and west.
 
 </details>
 
-### Step 211: `Harnessimp: look tree`
+### Step 286: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 287: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5863,7 +7728,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 212: `Harnessimp: look stump`
+### Step 288: `Harnessimp: look stump`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5882,7 +7747,7 @@ moss.
 
 </details>
 
-### Step 213: `Harnessimp: look stake`
+### Step 289: `Harnessimp: look stake`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5900,7 +7765,7 @@ The stakes keep the logs from rolling down.
 
 </details>
 
-### Step 214: `Harnessimp: look path`
+### Step 290: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5918,7 +7783,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 215: `Harnessimp: look log`
+### Step 291: `Harnessimp: look log`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5937,13 +7802,13 @@ as they are fresh and still filled with sap.
 
 </details>
 
-### Step 216: `Harnessimp: goto 6009`
+### Step 292: `Harnessimp: goto 6009`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -5951,7 +7816,6 @@ Same on both (7 lines).
 Outside a small cabin in the forest [Room 6009]
   You are outside a small cabin built entirely from heavy logs.  There is a
 wooden door to the north and small paths lead west and south through the trees.
-A brown fox is here, looking for some rabbits to chew up.
 John the Lumberjack is here, looking for some trees to chop down.
 
 <<20>>
@@ -5959,7 +7823,25 @@ John the Lumberjack is here, looking for some trees to chop down.
 
 </details>
 
-### Step 217: `Harnessimp: look tree`
+### Step 293: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 294: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5977,7 +7859,7 @@ The trees are fairly young, not much more than a hundred years or so.
 
 </details>
 
-### Step 218: `Harnessimp: look path`
+### Step 295: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5995,7 +7877,7 @@ The path is probably used by the cabin's inhabitants.
 
 </details>
 
-### Step 219: `Harnessimp: look cabin`
+### Step 296: `Harnessimp: look cabin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6014,7 +7896,7 @@ pretty idyllic.  It's a cabin built from logs.  Wooden logs, not system logs.
 
 </details>
 
-### Step 220: `Harnessimp: goto 6010`
+### Step 297: `Harnessimp: goto 6010`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6038,7 +7920,25 @@ such as a bed, a chair and a table.
 
 </details>
 
-### Step 221: `Harnessimp: look table`
+### Step 298: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 299: `Harnessimp: look table`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6056,7 +7956,7 @@ A heavy table that doesn't even appear to rock.
 
 </details>
 
-### Step 222: `Harnessimp: look chair`
+### Step 300: `Harnessimp: look chair`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6074,7 +7974,7 @@ It is made from oak and looks strong and sturdy.
 
 </details>
 
-### Step 223: `Harnessimp: look bed`
+### Step 301: `Harnessimp: look bed`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6092,7 +7992,7 @@ It is definitely not the most comfortable bed you have seen in your life.
 
 </details>
 
-### Step 224: `Harnessimp: goto 6011`
+### Step 302: `Harnessimp: goto 6011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6112,7 +8012,25 @@ slender.  Paths lead north and south.
 
 </details>
 
-### Step 225: `Harnessimp: look tree`
+### Step 303: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 304: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6130,7 +8048,7 @@ The trees are fairly young, not much more than a hundred years or so.
 
 </details>
 
-### Step 226: `Harnessimp: look path`
+### Step 305: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6148,7 +8066,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 227: `Harnessimp: goto 6012`
+### Step 306: `Harnessimp: goto 6012`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6170,7 +8088,25 @@ A cute rabbit is here.
 
 </details>
 
-### Step 228: `Harnessimp: look tree`
+### Step 307: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 308: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6188,7 +8124,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 229: `Harnessimp: look path`
+### Step 309: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6206,7 +8142,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 230: `Harnessimp: goto 6013`
+### Step 310: `Harnessimp: goto 6013`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6228,7 +8164,25 @@ continues east and west.
 
 </details>
 
-### Step 231: `Harnessimp: look tree`
+### Step 311: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 312: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6246,7 +8200,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 232: `Harnessimp: look path`
+### Step 313: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6264,13 +8218,13 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 233: `Harnessimp: goto 6014`
+### Step 314: `Harnessimp: goto 6014`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -6278,13 +8232,32 @@ Same on both (5 lines).
 An intersection in the dense forest [Room 6014]
   You are on a small path leading through the dense forest.  The forest gradually
 lightens to the north.  Paths lead north, east and west.
+A brown fox is here, looking for some rabbits to chew up.
 
 <<20>>
 ```
 
 </details>
 
-### Step 234: `Harnessimp: look tree`
+### Step 315: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 316: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6303,7 +8276,7 @@ illumination.
 
 </details>
 
-### Step 235: `Harnessimp: look path`
+### Step 317: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6321,7 +8294,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 236: `Harnessimp: goto 6015`
+### Step 318: `Harnessimp: goto 6015`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6343,7 +8316,25 @@ A cute rabbit is here.
 
 </details>
 
-### Step 237: `Harnessimp: look tree`
+### Step 319: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 320: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6361,7 +8352,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 238: `Harnessimp: look path`
+### Step 321: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6379,7 +8370,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 239: `Harnessimp: goto 6016`
+### Step 322: `Harnessimp: goto 6016`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6401,7 +8392,25 @@ continues north and south.
 
 </details>
 
-### Step 240: `Harnessimp: look tree`
+### Step 323: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 324: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6419,7 +8428,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 241: `Harnessimp: look path`
+### Step 325: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6437,7 +8446,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 242: `Harnessimp: goto 6017`
+### Step 326: `Harnessimp: goto 6017`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6457,7 +8466,25 @@ become lighter to the west.  The path continues north and west.
 
 </details>
 
-### Step 243: `Harnessimp: look tree`
+### Step 327: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 328: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6476,7 +8503,7 @@ illumination.
 
 </details>
 
-### Step 244: `Harnessimp: look path`
+### Step 329: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6494,7 +8521,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 245: `Harnessimp: goto 6018`
+### Step 330: `Harnessimp: goto 6018`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6514,7 +8541,25 @@ small field and other paths lead east and west into the dense forest.
 
 </details>
 
-### Step 246: `Harnessimp: look tree`
+### Step 331: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 332: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6532,7 +8577,7 @@ The tall trees are young and slender, not much more than a hundred years or so.
 
 </details>
 
-### Step 247: `Harnessimp: look path`
+### Step 333: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6550,7 +8595,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 248: `Harnessimp: goto 6019`
+### Step 334: `Harnessimp: goto 6019`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6570,7 +8615,25 @@ become lighter to the east.  The path continues north and east.
 
 </details>
 
-### Step 249: `Harnessimp: look tree`
+### Step 335: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 336: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6589,7 +8652,7 @@ illumination.
 
 </details>
 
-### Step 250: `Harnessimp: look path`
+### Step 337: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6607,7 +8670,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 251: `Harnessimp: goto 6020`
+### Step 338: `Harnessimp: goto 6020`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6628,7 +8691,25 @@ continues south and west.
 
 </details>
 
-### Step 252: `Harnessimp: look tree`
+### Step 339: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 340: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6646,7 +8727,7 @@ The trees are mostly old beeches and oaks.
 
 </details>
 
-### Step 253: `Harnessimp: look path`
+### Step 341: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6664,7 +8745,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 254: `Harnessimp: goto 6021`
+### Step 342: `Harnessimp: goto 6021`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6684,7 +8765,25 @@ a cave entrance.  The path continues north and east.
 
 </details>
 
-### Step 255: `Harnessimp: look cave`
+### Step 343: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 344: `Harnessimp: look cave`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6703,7 +8802,7 @@ emanates from within.
 
 </details>
 
-### Step 256: `Harnessimp: look tree`
+### Step 345: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6722,7 +8821,7 @@ illumination.
 
 </details>
 
-### Step 257: `Harnessimp: look path`
+### Step 346: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6740,7 +8839,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 258: `Harnessimp: goto 6022`
+### Step 347: `Harnessimp: goto 6022`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6762,7 +8861,25 @@ A big, brown, angry-looking bear is here.
 
 </details>
 
-### Step 259: `Harnessimp: look air`
+### Step 348: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 349: `Harnessimp: look air`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6780,7 +8897,7 @@ Kind of transparent, but quite noticeable nevertheless.
 
 </details>
 
-### Step 260: `Harnessimp: look cave`
+### Step 350: `Harnessimp: look cave`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6798,7 +8915,7 @@ Quite uninteresting.
 
 </details>
 
-### Step 261: `Harnessimp: look debris`
+### Step 351: `Harnessimp: look debris`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6816,7 +8933,7 @@ It consists mostly of gnawed bones mixed with small pieces of torn fur.
 
 </details>
 
-### Step 262: `Harnessimp: goto 6023`
+### Step 352: `Harnessimp: goto 6023`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6840,7 +8957,25 @@ A fallow deer is grazing peacefully here.
 
 </details>
 
-### Step 263: `Harnessimp: look tree`
+### Step 353: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 354: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6858,7 +8993,7 @@ The trees form a close thicket.
 
 </details>
 
-### Step 264: `Harnessimp: look path`
+### Step 355: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6876,7 +9011,7 @@ The narrow path is probably used by the animals living in the forest.
 
 </details>
 
-### Step 265: `Harnessimp: look grass`
+### Step 356: `Harnessimp: look grass`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6894,7 +9029,7 @@ The tall grass makes a nice hiding place for animals.
 
 </details>
 
-### Step 266: `Harnessimp: goto 6100`
+### Step 357: `Harnessimp: goto 6100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6916,304 +9051,7 @@ utter darkness.  The trail leads east and west.
 
 </details>
 
-### Step 267: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 268: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 269: `Harnessimp: goto 6101`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6101]
-  You are on a dusty trail winding its way east-west between huge, ancient trees
-whose grey trunks remind you of ancient pillars in a enormous, deserted hall.
-To the south, a frail path leads away from the trail.
-
-<<20>>
-```
-
-</details>
-
-### Step 270: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 271: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-
-<<20>>
-```
-
-</details>
-
-### Step 272: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 273: `Harnessimp: goto 6102`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6102]
-  You are on a dusty trail winding its way east-west between huge, ancient trees
-that stand close on all sides.  Not a sound is to be heard - everything is
-ominously quiet.
-
-<<20>>
-```
-
-</details>
-
-### Step 274: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 275: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-
-<<20>>
-```
-
-</details>
-
-### Step 276: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 277: `Harnessimp: goto 6103`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6103]
-  You are where the dusty trail bends, as to avoid conflict with a colossal
-trunk to the west.  Not a sound is to be heard - everything is ominously quiet.
-The trail leads east and south.
-     A colossal tree blocks the way westwards.
-
-<<20>>
-```
-
-</details>
-
-### Step 278: `Harnessimp: look trees`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 279: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 280: `Harnessimp: goto 6104`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (9 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6104]
-  You are on a narrow path leading through the deep, dark forest.  You feel as if
-the ancient trees observe you in watchful silence.  The path continues north
-and south.
-     A large toadstool grows nearby.
-A large, grey wolf is here, glaring hungrily at you.
-A large, grey wolf is here, glaring hungrily at you.
-
-<<20>>
-```
-
-</details>
-
-### Step 281: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 282: `Harnessimp: look tree`
+### Step 358: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7224,1485 +9062,7 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 283: `Harnessimp: goto 6105`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6105]
-  You are on a narrow path leading through the deep, dark forest.  Ancient grey
-trees loom all around you.  The path continues north and west.
-     A long, grey branch rests heavily on the ground.
-
-<<20>>
-```
-
-</details>
-
-### Step 284: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 285: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 286: `Harnessimp: goto 6106`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-A junction in the deep, dark forest [Room 6106]
-  You are by a junction where three paths meet.  Ancient grey trees tower above
-you on all sides.  Paths lead east, south and west.
-
-<<20>>
-```
-
-</details>
-
-### Step 287: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 288: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 289: `Harnessimp: goto 6107`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6107]
-  You are on a narrow path leading through the deep, dark forest.  Ancient grey
-trees loom all around you.  The path continues north and east.
-
-<<20>>
-```
-
-</details>
-
-### Step 290: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 291: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 292: `Harnessimp: goto 6108`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6108]
-  You are on a dusty trail winding its way between huge, ancient trees
-standing close on all sides.  The trail leads north and west and to the south,
-a frail path leads away from the trail.
-A large, grey wolf is here, glaring hungrily at you.
-A large, grey wolf is here, glaring hungrily at you.
-
-<<20>>
-```
-
-</details>
-
-### Step 293: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 294: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-
-<<20>>
-```
-
-</details>
-
-### Step 295: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 296: `Harnessimp: goto 6109`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6109]
-  You are on a dusty trail winding its way east-west between huge, ancient trees
-that stand close on all sides.  Not a sound is to be heard - everything is
-ominously quiet.
-
-<<20>>
-```
-
-</details>
-
-### Step 297: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 298: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 299: `Harnessimp: goto 6110`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6110]
-  You are on a dusty trail winding its way between huge, ancient trees that stand
-close on all sides.  The trail leads east and south.  To the north, a narrow
-path leads away from the trail.
-
-<<20>>
-```
-
-</details>
-
-### Step 300: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-Some of the trunks to the west are covered in a thin, almost transparent
-substance.  It looks like small threads woven carefully together.
-
-<<20>>
-```
-
-</details>
-
-### Step 301: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-
-<<20>>
-```
-
-</details>
-
-### Step 302: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 303: `Harnessimp: goto 6111`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6111]
-  You are on a dusty trail winding its way north-south between huge, ancient
-trees that loom ominously above you.
-     A large toadstool grows nearby.
-
-<<20>>
-```
-
-</details>
-
-### Step 304: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 305: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 306: `Harnessimp: goto 6112`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6112]
-  You are on a dusty trail winding its way between huge, ancient trees
-standing close on all sides.  The trail leads north and west and to the east,
-a frail path leads away from the trail.
-A large, black wolf is here, glaring hungrily at you.
-A large, black wolf is here, glaring hungrily at you.
-
-<<20>>
-```
-
-</details>
-
-### Step 307: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 308: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-
-<<20>>
-```
-
-</details>
-
-### Step 309: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 310: `Harnessimp: goto 6113`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6113]
-  You are on a narrow path leading through the deep, dark forest.  Ancient grey
-trees loom in all directions.  The path continues south and west.
-     A long, grey branch rests heavily on the ground.
-
-<<20>>
-```
-
-</details>
-
-### Step 311: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 312: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 313: `Harnessimp: goto 6114`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-A junction in the deep, dark forest [Room 6114]
-  You are by a junction where three paths meet.  Ancient grey trees tower above
-you on all sides.  Paths lead north, east and west.
-
-<<20>>
-```
-
-</details>
-
-### Step 314: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 315: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 316: `Harnessimp: goto 6115`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6115]
-  You are on a narrow path leading through the deep, dark forest.  You feel as
-if the ancient trees observe you in watchful silence.  The path continues north
-and west.
-
-<<20>>
-```
-
-</details>
-
-### Step 317: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 318: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 319: `Harnessimp: goto 6116`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6116]
-  You are on a narrow path leading through the deep, dark forest.  Giant, grey
-trees loom ominously on all sides.  The path continues east and south.
-A vicious warg is here, snarling angrily at you.
-A vicious warg is here, snarling angrily at you.
-
-<<20>>
-```
-
-</details>
-
-### Step 320: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 321: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 322: `Harnessimp: goto 6117`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-A junction in the deep, dark forest [Room 6117]
-  You are by a junction where three paths meet.  Ancient, grey trees seem to
-observe you silently you from all sides.  Paths lead north, east and west.
-
-<<20>>
-```
-
-</details>
-
-### Step 323: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 324: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 325: `Harnessimp: goto 6118`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6118]
-  You are on a narrow path leading through the deep, dark forest.  Ancient,
-grey trees loom everywhere.  The path continues south and west.
-A large, black wolf is here, glaring hungrily at you.
-A large, black wolf is here, glaring hungrily at you.
-
-<<20>>
-```
-
-</details>
-
-### Step 326: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 327: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 328: `Harnessimp: goto 6119`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6119]
-  You are on a narrow path leading through the deep, dark forest.  Huge, ancient
-trees are on all sides.  The path continues north and south.
-     A large toadstool grows nearby.
-
-<<20>>
-```
-
-</details>
-
-### Step 329: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 330: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You feel as if they are watching you.
-
-<<20>>
-```
-
-</details>
-
-### Step 331: `Harnessimp: goto 6120`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-On the river bank in the deep, dark forest [Room 6120]
-  You are on a narrow path leading through the deep, dark forest.  To the south a
-fast river is flowing westwards through the forest.  Ancient grey trees loom on
-both banks.  The path continues north and west.
-
-<<20>>
-```
-
-</details>
-
-### Step 332: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 333: `Harnessimp: look bank`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
-
-<<20>>
-```
-
-</details>
-
-### Step 334: `Harnessimp: look river`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The river flows fast and strong.  It is black or looks so in the gloom.
-
-<<20>>
-```
-
-</details>
-
-### Step 335: `Harnessimp: goto 6121`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A dead end path on the river bank in the deep, dark forest [Room 6121]
-  You are on a narrow path leading through the deep, dark forest.  The ancient
-trees stand so close that the path disappears between the dusty roots.  To the
-south a dark river flows from east to west.  The only exit appears to be east.
-
-<<20>>
-```
-
-</details>
-
-### Step 336: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 337: `Harnessimp: look bank`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
-
-<<20>>
-```
-
-</details>
-
-### Step 338: `Harnessimp: look river`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The river flows fast and strong.  It is black or looks so in the gloom.
-
-<<20>>
-```
-
-</details>
-
-### Step 339: `Harnessimp: goto 6122`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path in the deep, dark forest [Room 6122]
-  You are on a narrow path leading through the deep, dark forest.  Giant, grey
-trees loom ominously all around.  The path continues east and south.
-     A large toadstool grows nearby.
-
-<<20>>
-```
-
-</details>
-
-### Step 340: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 341: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient grey giants seem to observe you silently.
-
-<<20>>
-```
-
-</details>
-
-### Step 342: `Harnessimp: goto 6123`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A junction on the river bank in the deep, dark forest [Room 6123]
-  You are by a junction where three paths meet.  Ancient, grey trees seem to
-observe you silently you from all around.  To the south a dark river flows from
-east to west through the forest.  Paths lead north, east and west.
-
-<<20>>
-```
-
-</details>
-
-### Step 343: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 344: `Harnessimp: look bank`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
-
-<<20>>
-```
-
-</details>
-
-### Step 345: `Harnessimp: look river`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The river flows fast and strong.  It is black or looks so in the gloom.
-
-<<20>>
-```
-
-</details>
-
-### Step 346: `Harnessimp: goto 6124`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A dead end path in the deep, dark forest [Room 6124]
-  You are on a narrow path leading through the deep, dark forest.  The ancient
-trees stand so close that the path disappears between the dusty roots.  To the
-south a dark river flows from east to west.  The only exit appears to be west.
-
-<<20>>
-```
-
-</details>
-
-### Step 347: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 348: `Harnessimp: look bank`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
-
-<<20>>
-```
-
-</details>
-
-### Step 349: `Harnessimp: look river`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The river flows fast and strong.  It is black or looks so in the gloom.
-
-<<20>>
-```
-
-</details>
-
-### Step 350: `Harnessimp: goto 6125`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-A small path on the river bank in the deep, dark forest [Room 6125]
-  You are on a narrow path leading through the deep, dark forest.  Ancient grey
-trees loom everywhere.  To the south you smell marsh gas.  The path continues
-north and east.
-     A long, grey branch rests heavily on the ground.
-
-<<20>>
-```
-
-</details>
-
-### Step 351: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-
-<<20>>
-```
-
-</details>
-
-### Step 352: `Harnessimp: look bank`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
-
-<<20>>
-```
-
-</details>
-
-### Step 353: `Harnessimp: look river`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-The river flows fast and strong.  It is black or looks so in the gloom.
-
-<<20>>
-```
-
-</details>
-
-### Step 354: `Harnessimp: goto 6126`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6126]
-  You are on a dusty trail winding its way between huge, ancient trees standing
-close on all sides.  The trail leads north and west, and to the south a frail
-path leads away from the trail.
-
-<<20>>
-```
-
-</details>
-
-### Step 355: `Harnessimp: look tree`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-These ancient trees must have been here for many, many years.  It is impossible
-to catch even a glimpse of anything above the lowest branches.
-
-<<20>>
-```
-
-</details>
-
-### Step 356: `Harnessimp: look path`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-
-<<20>>
-```
-
-</details>
-
-### Step 357: `Harnessimp: look trail`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant grey roots have broken up through its surface.
-
-<<20>>
-```
-
-</details>
-
-### Step 358: `Harnessimp: goto 6127`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-A narrow trail through the deep, dark forest [Room 6127]
-  You are on a dusty trail winding its way between huge, ancient trees
-standing close on all sides.  The trail leads east and south.
-A ferocious warg is here, snarling angrily at you.
-A ferocious warg is here, snarling angrily at you.
+Ok.
 
 <<20>>
 ```
@@ -8747,7 +9107,2286 @@ some places, giant grey roots have broken up through its surface.
 
 </details>
 
-### Step 361: `Harnessimp: goto 6128`
+### Step 361: `Harnessimp: goto 6101`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6101]
+  You are on a dusty trail winding its way east-west between huge, ancient trees
+whose grey trunks remind you of ancient pillars in a enormous, deserted hall.
+To the south, a frail path leads away from the trail.
+
+<<20>>
+```
+
+</details>
+
+### Step 362: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 363: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 364: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems fragile and unsafe compared to the enormous trunks that loom
+around it.
+
+<<20>>
+```
+
+</details>
+
+### Step 365: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 366: `Harnessimp: goto 6102`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6102]
+  You are on a dusty trail winding its way east-west between huge, ancient trees
+that stand close on all sides.  Not a sound is to be heard - everything is
+ominously quiet.
+
+<<20>>
+```
+
+</details>
+
+### Step 367: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 368: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 369: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems fragile and unsafe compared to the enormous trunks that loom
+around it.
+
+<<20>>
+```
+
+</details>
+
+### Step 370: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 371: `Harnessimp: goto 6103`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6103]
+  You are where the dusty trail bends, as to avoid conflict with a colossal
+trunk to the west.  Not a sound is to be heard - everything is ominously quiet.
+The trail leads east and south.
+     A colossal tree blocks the way westwards.
+
+<<20>>
+```
+
+</details>
+
+### Step 372: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 373: `Harnessimp: look trees`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 374: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 375: `Harnessimp: goto 6104`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (9 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6104]
+  You are on a narrow path leading through the deep, dark forest.  You feel as if
+the ancient trees observe you in watchful silence.  The path continues north
+and south.
+     A large toadstool grows nearby.
+A large, grey wolf is here, glaring hungrily at you.
+A large, grey wolf is here, glaring hungrily at you.
+
+<<20>>
+```
+
+</details>
+
+### Step 376: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 377: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 378: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 379: `Harnessimp: goto 6105`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6105]
+  You are on a narrow path leading through the deep, dark forest.  Ancient grey
+trees loom all around you.  The path continues north and west.
+     A long, grey branch rests heavily on the ground.
+
+<<20>>
+```
+
+</details>
+
+### Step 380: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 381: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 382: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 383: `Harnessimp: goto 6106`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+A junction in the deep, dark forest [Room 6106]
+  You are by a junction where three paths meet.  Ancient grey trees tower above
+you on all sides.  Paths lead east, south and west.
+
+<<20>>
+```
+
+</details>
+
+### Step 384: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 385: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 386: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 387: `Harnessimp: goto 6107`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6107]
+  You are on a narrow path leading through the deep, dark forest.  Ancient grey
+trees loom all around you.  The path continues north and east.
+
+<<20>>
+```
+
+</details>
+
+### Step 388: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 389: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 390: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 391: `Harnessimp: goto 6108`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6108]
+  You are on a dusty trail winding its way between huge, ancient trees
+standing close on all sides.  The trail leads north and west and to the south,
+a frail path leads away from the trail.
+A large, grey wolf is here, glaring hungrily at you.
+A large, grey wolf is here, glaring hungrily at you.
+
+<<20>>
+```
+
+</details>
+
+### Step 392: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 393: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 394: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems fragile and unsafe compared to the enormous trunks that loom
+around it.
+
+<<20>>
+```
+
+</details>
+
+### Step 395: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 396: `Harnessimp: goto 6109`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6109]
+  You are on a dusty trail winding its way east-west between huge, ancient trees
+that stand close on all sides.  Not a sound is to be heard - everything is
+ominously quiet.
+
+<<20>>
+```
+
+</details>
+
+### Step 397: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 398: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 399: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 400: `Harnessimp: goto 6110`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6110]
+  You are on a dusty trail winding its way between huge, ancient trees that stand
+close on all sides.  The trail leads east and south.  To the north, a narrow
+path leads away from the trail.
+
+<<20>>
+```
+
+</details>
+
+### Step 401: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 402: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Some of the trunks to the west are covered in a thin, almost transparent
+substance.  It looks like small threads woven carefully together.
+
+<<20>>
+```
+
+</details>
+
+### Step 403: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems fragile and unsafe compared to the enormous trunks that loom
+around it.
+
+<<20>>
+```
+
+</details>
+
+### Step 404: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 405: `Harnessimp: goto 6111`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6111]
+  You are on a dusty trail winding its way north-south between huge, ancient
+trees that loom ominously above you.
+     A large toadstool grows nearby.
+
+<<20>>
+```
+
+</details>
+
+### Step 406: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 407: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 408: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 409: `Harnessimp: goto 6112`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6112]
+  You are on a dusty trail winding its way between huge, ancient trees
+standing close on all sides.  The trail leads north and west and to the east,
+a frail path leads away from the trail.
+A large, black wolf is here, glaring hungrily at you.
+A large, black wolf is here, glaring hungrily at you.
+
+<<20>>
+```
+
+</details>
+
+### Step 410: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 411: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 412: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems fragile and unsafe compared to the enormous trunks that loom
+around it.
+
+<<20>>
+```
+
+</details>
+
+### Step 413: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 414: `Harnessimp: goto 6113`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6113]
+  You are on a narrow path leading through the deep, dark forest.  Ancient grey
+trees loom in all directions.  The path continues south and west.
+     A long, grey branch rests heavily on the ground.
+
+<<20>>
+```
+
+</details>
+
+### Step 415: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 416: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 417: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 418: `Harnessimp: goto 6114`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+A junction in the deep, dark forest [Room 6114]
+  You are by a junction where three paths meet.  Ancient grey trees tower above
+you on all sides.  Paths lead north, east and west.
+
+<<20>>
+```
+
+</details>
+
+### Step 419: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 420: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 421: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 422: `Harnessimp: goto 6115`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6115]
+  You are on a narrow path leading through the deep, dark forest.  You feel as
+if the ancient trees observe you in watchful silence.  The path continues north
+and west.
+
+<<20>>
+```
+
+</details>
+
+### Step 423: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 424: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 425: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 426: `Harnessimp: goto 6116`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6116]
+  You are on a narrow path leading through the deep, dark forest.  Giant, grey
+trees loom ominously on all sides.  The path continues east and south.
+A vicious warg is here, snarling angrily at you.
+A vicious warg is here, snarling angrily at you.
+
+<<20>>
+```
+
+</details>
+
+### Step 427: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 428: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 429: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 430: `Harnessimp: goto 6117`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+A junction in the deep, dark forest [Room 6117]
+  You are by a junction where three paths meet.  Ancient, grey trees seem to
+observe you silently you from all sides.  Paths lead north, east and west.
+
+<<20>>
+```
+
+</details>
+
+### Step 431: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 432: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 433: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 434: `Harnessimp: goto 6118`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6118]
+  You are on a narrow path leading through the deep, dark forest.  Ancient,
+grey trees loom everywhere.  The path continues south and west.
+A large, black wolf is here, glaring hungrily at you.
+
+<<20>>
+```
+
+</details>
+
+### Step 435: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 436: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 437: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 438: `Harnessimp: goto 6119`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6119]
+  You are on a narrow path leading through the deep, dark forest.  Huge, ancient
+trees are on all sides.  The path continues north and south.
+     A large toadstool grows nearby.
+A large, black wolf is here, glaring hungrily at you.
+
+<<20>>
+```
+
+</details>
+
+### Step 439: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 440: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 441: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You feel as if they are watching you.
+
+<<20>>
+```
+
+</details>
+
+### Step 442: `Harnessimp: goto 6120`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+On the river bank in the deep, dark forest [Room 6120]
+  You are on a narrow path leading through the deep, dark forest.  To the south a
+fast river is flowing westwards through the forest.  Ancient grey trees loom on
+both banks.  The path continues north and west.
+
+<<20>>
+```
+
+</details>
+
+### Step 443: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 444: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 445: `Harnessimp: look bank`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient crowns of trees on both banks reach together forming a dense roof
+above the dark river.
+
+<<20>>
+```
+
+</details>
+
+### Step 446: `Harnessimp: look river`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The river flows fast and strong.  It is black or looks so in the gloom.
+
+<<20>>
+```
+
+</details>
+
+### Step 447: `Harnessimp: goto 6121`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A dead end path on the river bank in the deep, dark forest [Room 6121]
+  You are on a narrow path leading through the deep, dark forest.  The ancient
+trees stand so close that the path disappears between the dusty roots.  To the
+south a dark river flows from east to west.  The only exit appears to be east.
+
+<<20>>
+```
+
+</details>
+
+### Step 448: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 449: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 450: `Harnessimp: look bank`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient crowns of trees on both banks reach together forming a dense roof
+above the dark river.
+
+<<20>>
+```
+
+</details>
+
+### Step 451: `Harnessimp: look river`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The river flows fast and strong.  It is black or looks so in the gloom.
+
+<<20>>
+```
+
+</details>
+
+### Step 452: `Harnessimp: goto 6122`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path in the deep, dark forest [Room 6122]
+  You are on a narrow path leading through the deep, dark forest.  Giant, grey
+trees loom ominously all around.  The path continues east and south.
+     A large toadstool grows nearby.
+
+<<20>>
+```
+
+</details>
+
+### Step 453: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 454: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 455: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient grey giants seem to observe you silently.
+
+<<20>>
+```
+
+</details>
+
+### Step 456: `Harnessimp: goto 6123`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A junction on the river bank in the deep, dark forest [Room 6123]
+  You are by a junction where three paths meet.  Ancient, grey trees seem to
+observe you silently you from all around.  To the south a dark river flows from
+east to west through the forest.  Paths lead north, east and west.
+
+<<20>>
+```
+
+</details>
+
+### Step 457: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 458: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 459: `Harnessimp: look bank`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient crowns of trees on both banks reach together forming a dense roof
+above the dark river.
+
+<<20>>
+```
+
+</details>
+
+### Step 460: `Harnessimp: look river`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The river flows fast and strong.  It is black or looks so in the gloom.
+
+<<20>>
+```
+
+</details>
+
+### Step 461: `Harnessimp: goto 6124`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A dead end path in the deep, dark forest [Room 6124]
+  You are on a narrow path leading through the deep, dark forest.  The ancient
+trees stand so close that the path disappears between the dusty roots.  To the
+south a dark river flows from east to west.  The only exit appears to be west.
+
+<<20>>
+```
+
+</details>
+
+### Step 462: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 463: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 464: `Harnessimp: look bank`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient crowns of trees on both banks reach together forming a dense roof
+above the dark river.
+
+<<20>>
+```
+
+</details>
+
+### Step 465: `Harnessimp: look river`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The river flows fast and strong.  It is black or looks so in the gloom.
+
+<<20>>
+```
+
+</details>
+
+### Step 466: `Harnessimp: goto 6125`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+A small path on the river bank in the deep, dark forest [Room 6125]
+  You are on a narrow path leading through the deep, dark forest.  Ancient grey
+trees loom everywhere.  To the south you smell marsh gas.  The path continues
+north and east.
+     A long, grey branch rests heavily on the ground.
+A ferocious warg is here, snarling angrily at you.
+
+<<20>>
+```
+
+</details>
+
+### Step 467: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 468: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems all too frail.  One of the giant roots could probably crush it
+in a single blow.
+
+<<20>>
+```
+
+</details>
+
+### Step 469: `Harnessimp: look bank`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The ancient crowns of trees on both banks reach together forming a dense roof
+above the dark river.
+
+<<20>>
+```
+
+</details>
+
+### Step 470: `Harnessimp: look river`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The river flows fast and strong.  It is black or looks so in the gloom.
+
+<<20>>
+```
+
+</details>
+
+### Step 471: `Harnessimp: goto 6126`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6126]
+  You are on a dusty trail winding its way between huge, ancient trees standing
+close on all sides.  The trail leads north and west, and to the south a frail
+path leads away from the trail.
+
+<<20>>
+```
+
+</details>
+
+### Step 472: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 473: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 474: `Harnessimp: look path`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The path seems fragile and unsafe compared to the enormous trunks that loom
+around it.
+
+<<20>>
+```
+
+</details>
+
+### Step 475: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 476: `Harnessimp: goto 6127`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A narrow trail through the deep, dark forest [Room 6127]
+  You are on a dusty trail winding its way between huge, ancient trees
+standing close on all sides.  The trail leads east and south.
+A ferocious warg is here, snarling angrily at you.
+
+<<20>>
+```
+
+</details>
+
+### Step 477: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 478: `Harnessimp: look tree`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+These ancient trees must have been here for many, many years.  It is impossible
+to catch even a glimpse of anything above the lowest branches.
+
+<<20>>
+```
+
+</details>
+
+### Step 479: `Harnessimp: look trail`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+The dark and dusty trail seems fragile compared to the massive trunks, and in
+some places, giant grey roots have broken up through its surface.
+
+<<20>>
+```
+
+</details>
+
+### Step 480: `Harnessimp: goto 6128`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8768,7 +11407,25 @@ ominously quiet.
 
 </details>
 
-### Step 362: `Harnessimp: look tree`
+### Step 481: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 482: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8787,7 +11444,7 @@ to catch even a glimpse of anything above the lowest branches.
 
 </details>
 
-### Step 363: `Harnessimp: look trail`
+### Step 483: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8806,7 +11463,7 @@ some places, giant grey roots have broken up through its surface.
 
 </details>
 
-### Step 364: `Harnessimp: goto 6129`
+### Step 484: `Harnessimp: goto 6129`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8827,7 +11484,25 @@ ominously quiet.
 
 </details>
 
-### Step 365: `Harnessimp: look tree`
+### Step 485: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 486: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8846,7 +11521,7 @@ to catch even a glimpse of anything above the lowest branches.
 
 </details>
 
-### Step 366: `Harnessimp: look trail`
+### Step 487: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8865,7 +11540,7 @@ some places, giant grey roots have broken up through its surface.
 
 </details>
 
-### Step 367: `Harnessimp: goto 6130`
+### Step 488: `Harnessimp: goto 6130`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8887,7 +11562,25 @@ This place gives you the creeps.
 
 </details>
 
-### Step 368: `Harnessimp: look substance`
+### Step 489: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 490: `Harnessimp: look substance`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8907,7 +11600,7 @@ trunks.
 
 </details>
 
-### Step 369: `Harnessimp: look trail`
+### Step 491: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8926,7 +11619,7 @@ some places, giant grey roots have broken up through its surface.
 
 </details>
 
-### Step 370: `Harnessimp: goto 6132`
+### Step 492: `Harnessimp: goto 6132`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8947,7 +11640,25 @@ numerous of the giant trees including the one you are hanging on.
 
 </details>
 
-### Step 371: `Harnessimp: look web`
+### Step 493: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 494: `Harnessimp: look web`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8966,7 +11677,7 @@ walk on it.
 
 </details>
 
-### Step 372: `Harnessimp: goto 6133`
+### Step 495: `Harnessimp: goto 6133`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8987,7 +11698,25 @@ to a cave-like structure made from many layers of spider web.
 
 </details>
 
-### Step 373: `Harnessimp: look cave`
+### Step 496: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 497: `Harnessimp: look cave`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9006,7 +11735,7 @@ about 20 feet and is nearly 10 feet tall.  It looks very old.
 
 </details>
 
-### Step 374: `Harnessimp: look web`
+### Step 498: `Harnessimp: look web`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9024,7 +11753,7 @@ The immense spider web moves softly.
 
 </details>
 
-### Step 375: `Harnessimp: goto 6134`
+### Step 499: `Harnessimp: goto 6134`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9050,7 +11779,25 @@ The huge, bulky Queen Spider is here.
 
 </details>
 
-### Step 376: `Harnessimp: look cocoon`
+### Step 500: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 501: `Harnessimp: look cocoon`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9069,7 +11816,7 @@ They are at the size of a human head.
 
 </details>
 
-### Step 377: `Harnessimp: look web`
+### Step 502: `Harnessimp: look web`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9087,7 +11834,7 @@ The sticky walls are covered with open cocoons.
 
 </details>
 
-### Step 378: `Harnessimp: goto 6135`
+### Step 503: `Harnessimp: goto 6135`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9107,7 +11854,25 @@ trees loom all around you.  The trail continues north and east.
 
 </details>
 
-### Step 379: `Harnessimp: look tree`
+### Step 504: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 505: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9125,7 +11890,7 @@ The ancient grey giants seem to observe you silently.
 
 </details>
 
-### Step 380: `Harnessimp: goto 6136`
+### Step 506: `Harnessimp: goto 6136`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9146,7 +11911,25 @@ irregular path leads eastwards away from the trail.
 
 </details>
 
-### Step 381: `Harnessimp: look trail`
+### Step 507: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 508: `Harnessimp: look trail`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9165,7 +11948,7 @@ some places, giant grey roots have broken up through its surface.
 
 </details>
 
-### Step 382: `Harnessimp: look path`
+### Step 509: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9183,7 +11966,7 @@ The trees standing on the sides of the path have scratch marks on them.
 
 </details>
 
-### Step 383: `Harnessimp: look tree`
+### Step 510: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9202,7 +11985,7 @@ claws has been tearing at them in rage.
 
 </details>
 
-### Step 384: `Harnessimp: goto 6137`
+### Step 511: `Harnessimp: goto 6137`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9223,7 +12006,25 @@ The only other exit is east.
 
 </details>
 
-### Step 385: `Harnessimp: look tree`
+### Step 512: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 513: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9241,7 +12042,7 @@ The ancient grey giants seem to observe you silently.
 
 </details>
 
-### Step 386: `Harnessimp: goto 6142`
+### Step 514: `Harnessimp: goto 6142`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9262,7 +12063,25 @@ with huge claws has been tearing at them in rage.
 
 </details>
 
-### Step 387: `Harnessimp: look cave`
+### Step 515: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 516: `Harnessimp: look cave`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9280,7 +12099,7 @@ The disgusting smell of a large reptile emanates from the cave opening.
 
 </details>
 
-### Step 388: `Harnessimp: look tree`
+### Step 517: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9299,7 +12118,7 @@ been tearing at them in rage.
 
 </details>
 
-### Step 389: `Harnessimp: goto 6143`
+### Step 518: `Harnessimp: goto 6143`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9321,7 +12140,25 @@ A huge green dragon is here, its narrow yellow eyes glowing with rage.
 
 </details>
 
-### Step 390: `Harnessimp: look bone`
+### Step 519: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 520: `Harnessimp: look bone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9339,7 +12176,7 @@ Most of the bones on the floor appear to be of human origin.
 
 </details>
 
-### Step 391: `Harnessimp: goto 6144`
+### Step 521: `Harnessimp: goto 6144`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9360,7 +12197,25 @@ sticky substance.  The path continues south and west.
 
 </details>
 
-### Step 392: `Harnessimp: look path`
+### Step 522: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 523: `Harnessimp: look path`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9379,7 +12234,7 @@ in a single blow.
 
 </details>
 
-### Step 393: `Harnessimp: look tree`
+### Step 524: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9397,7 +12252,7 @@ The ancient grey giants seem to observe you silently.
 
 </details>
 
-### Step 394: `Harnessimp: look substance`
+### Step 525: `Harnessimp: look substance`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9416,10 +12271,10 @@ been for the size you could have sworn it was part of a spider web.
 
 </details>
 
-### Step 395: `Harnessimp: rngstat`
+### Step 526: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1527, port 1527.
+RNG calls stock 1610, port 1610.
 
 #### Harnessimp
 
@@ -9435,7 +12290,7 @@ RNG calls: N
 
 </details>
 
-### Step 396: `Harnessimp: rngseed 9007`
+### Step 527: `Harnessimp: rngseed 9007`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9007.
@@ -9453,7 +12308,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 397: `Harnessimp: goto 6200`
+### Step 528: `Harnessimp: goto 6200`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9474,7 +12329,25 @@ many layers of a spider web.  Another silky strand continues to the north.
 
 </details>
 
-### Step 398: `Harnessimp: look web`
+### Step 529: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 530: `Harnessimp: look web`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9492,7 +12365,7 @@ The immense spider web moves softly.
 
 </details>
 
-### Step 399: `Harnessimp: goto 6201`
+### Step 531: `Harnessimp: goto 6201`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9513,7 +12386,25 @@ many layers of a spider web.
 
 </details>
 
-### Step 400: `Harnessimp: look web`
+### Step 532: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 533: `Harnessimp: look web`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9531,7 +12422,7 @@ The immense spider web moves softly.
 
 </details>
 
-### Step 401: `Harnessimp: goto 6202`
+### Step 534: `Harnessimp: goto 6202`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9552,7 +12443,25 @@ many layers of a spider web.
 
 </details>
 
-### Step 402: `Harnessimp: look web`
+### Step 535: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 536: `Harnessimp: look web`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9570,7 +12479,7 @@ The immense spider web moves softly.
 
 </details>
 
-### Step 403: `Harnessimp: goto 6203`
+### Step 537: `Harnessimp: goto 6203`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9591,7 +12500,25 @@ off into the northern direction.
 
 </details>
 
-### Step 404: `Harnessimp: look web`
+### Step 538: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 539: `Harnessimp: look web`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9609,7 +12536,7 @@ The immense spider web moves softly.
 
 </details>
 
-### Step 405: `Harnessimp: goto 6367`
+### Step 540: `Harnessimp: goto 6367`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9630,7 +12557,25 @@ The guardian is obviously not doing his job.
 
 </details>
 
-### Step 406: `Harnessimp: look chair`
+### Step 541: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 542: `Harnessimp: look chair`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9648,10 +12593,10 @@ An ordinary chair, well used, glued to the ground by spiderweb.
 
 </details>
 
-### Step 407: `Harnessimp: rngstat`
+### Step 543: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 136, port 136.
+RNG calls stock 95, port 95.
 
 #### Harnessimp
 
@@ -9667,7 +12612,7 @@ RNG calls: N
 
 </details>
 
-### Step 408: `Harnessimp: rngseed 9008`
+### Step 544: `Harnessimp: rngseed 9008`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9008.
@@ -9685,7 +12630,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 409: `Harnessimp: goto 7700`
+### Step 545: `Harnessimp: goto 7700`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9706,7 +12651,25 @@ temple spire is only a few meters below you.
 
 </details>
 
-### Step 410: `Harnessimp: look rainbow`
+### Step 546: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 547: `Harnessimp: look rainbow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9725,7 +12688,7 @@ description.
 
 </details>
 
-### Step 411: `Harnessimp: goto 7701`
+### Step 548: `Harnessimp: goto 7701`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9746,7 +12709,25 @@ of Midgaard, which is now quite far away.
 
 </details>
 
-### Step 412: `Harnessimp: look rainbow`
+### Step 549: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 550: `Harnessimp: look rainbow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9765,7 +12746,7 @@ description.
 
 </details>
 
-### Step 413: `Harnessimp: goto 7702`
+### Step 551: `Harnessimp: goto 7702`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9786,7 +12767,25 @@ land surrounding it.  It seems to be miles below you.
 
 </details>
 
-### Step 414: `Harnessimp: look rainbow`
+### Step 552: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 553: `Harnessimp: look rainbow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9805,7 +12804,7 @@ defie description.
 
 </details>
 
-### Step 415: `Harnessimp: goto 7703`
+### Step 554: `Harnessimp: goto 7703`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9825,7 +12824,25 @@ light.  The rainbow extends above and below you as far as you can see.
 
 </details>
 
-### Step 416: `Harnessimp: look rainbow`
+### Step 555: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 556: `Harnessimp: look rainbow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9844,7 +12861,7 @@ description.
 
 </details>
 
-### Step 417: `Harnessimp: goto 7704`
+### Step 557: `Harnessimp: goto 7704`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9865,7 +12882,25 @@ starlike motes of dust.  Ahead of you is a bridge.
 
 </details>
 
-### Step 418: `Harnessimp: look bridge`
+### Step 558: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 559: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9884,7 +12919,7 @@ to a massive white gate.
 
 </details>
 
-### Step 419: `Harnessimp: look motes`
+### Step 560: `Harnessimp: look motes`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9903,7 +12938,7 @@ intangible -- your hand passes right through them.
 
 </details>
 
-### Step 420: `Harnessimp: look rainbow`
+### Step 561: `Harnessimp: look rainbow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9922,7 +12957,7 @@ sweep together and merge before your eyes.
 
 </details>
 
-### Step 421: `Harnessimp: goto 7705`
+### Step 562: `Harnessimp: goto 7705`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9944,7 +12979,25 @@ glow interrupted only by the passing of starlike dust motes before your eyes.
 
 </details>
 
-### Step 422: `Harnessimp: look gate`
+### Step 563: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 564: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9963,7 +13016,7 @@ blackness, from which the motes of light seem to issue forth.
 
 </details>
 
-### Step 423: `Harnessimp: look bridge`
+### Step 565: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9981,7 +13034,7 @@ The bridge glows with an unearthly light.
 
 </details>
 
-### Step 424: `Harnessimp: look motes`
+### Step 566: `Harnessimp: look motes`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10000,7 +13053,7 @@ intangible -- your hand passes right through them.
 
 </details>
 
-### Step 425: `Harnessimp: look rainbow`
+### Step 567: `Harnessimp: look rainbow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10019,7 +13072,7 @@ drops out of sight below you.
 
 </details>
 
-### Step 426: `Harnessimp: goto 7706`
+### Step 568: `Harnessimp: goto 7706`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10041,7 +13094,25 @@ stars, and occasional flashes of of light.
 
 </details>
 
-### Step 427: `Harnessimp: look plaque`
+### Step 569: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 570: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10064,7 +13135,7 @@ the outer planes of existence and the creatures fair and foul that dwell within.
 
 </details>
 
-### Step 428: `Harnessimp: look gate`
+### Step 571: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10085,7 +13156,7 @@ A plaque is inset into the wall next to one side of the gate.
 
 </details>
 
-### Step 429: `Harnessimp: goto 7707`
+### Step 572: `Harnessimp: goto 7707`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10109,7 +13180,25 @@ through the gate to the south.
 
 </details>
 
-### Step 430: `Harnessimp: look gate`
+### Step 573: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 574: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10129,7 +13218,7 @@ of this plane of existence.
 
 </details>
 
-### Step 431: `Harnessimp: goto 7750`
+### Step 575: `Harnessimp: goto 7750`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10151,7 +13240,25 @@ leading into the keep hewn from stone.
 
 </details>
 
-### Step 432: `Harnessimp: look steel`
+### Step 576: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 577: `Harnessimp: look steel`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10169,7 +13276,7 @@ The door is made from a set of rusting steel plates set deep into the stone.
 
 </details>
 
-### Step 433: `Harnessimp: goto 7751`
+### Step 578: `Harnessimp: goto 7751`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10192,7 +13299,25 @@ A humanoid figure clad in splinted armor blocks your way.
 
 </details>
 
-### Step 434: `Harnessimp: look door`
+### Step 579: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 580: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10210,7 +13335,7 @@ The door is made from a set of iron plates set deep into the stone.
 
 </details>
 
-### Step 435: `Harnessimp: look steel`
+### Step 581: `Harnessimp: look steel`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10228,7 +13353,7 @@ The door is made from a set of rusting steel plates set deep into the stone.
 
 </details>
 
-### Step 436: `Harnessimp: goto 7752`
+### Step 582: `Harnessimp: goto 7752`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10250,7 +13375,25 @@ would commonly associate with a normal city.
 
 </details>
 
-### Step 437: `Harnessimp: look door`
+### Step 583: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 584: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10268,7 +13411,7 @@ The door is made from a set of iron plates set deep into the stone.
 
 </details>
 
-### Step 438: `Harnessimp: goto 7753`
+### Step 585: `Harnessimp: goto 7753`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10292,7 +13435,25 @@ A gish laughs as flame leaps from his hands towards your face.
 
 </details>
 
-### Step 439: `Harnessimp: look iron`
+### Step 586: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 587: `Harnessimp: look iron`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10310,7 +13471,7 @@ The door is fashioned from many iron plates and set deep into the stone wall.
 
 </details>
 
-### Step 440: `Harnessimp: look door`
+### Step 588: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10328,7 +13489,7 @@ The door is thick, made from a knotted and twisted greyish wood.
 
 </details>
 
-### Step 441: `Harnessimp: goto 7755`
+### Step 589: `Harnessimp: goto 7755`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10352,7 +13513,25 @@ A tall figure armored in black observes you quietly.
 
 </details>
 
-### Step 442: `Harnessimp: look doors`
+### Step 590: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 591: `Harnessimp: look doors`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10372,7 +13551,7 @@ scenes of combat between humans and strange tentacle-mouthed humanoids.
 
 </details>
 
-### Step 443: `Harnessimp: goto 7756`
+### Step 592: `Harnessimp: goto 7756`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10395,7 +13574,25 @@ leads into a tall stone building.
 
 </details>
 
-### Step 444: `Harnessimp: look door`
+### Step 593: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 594: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10413,7 +13610,7 @@ The door is thick, made from a knotted and twisted greyish wood.
 
 </details>
 
-### Step 445: `Harnessimp: goto 7757`
+### Step 595: `Harnessimp: goto 7757`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10436,7 +13633,25 @@ to the north leads into a tall stone building.
 
 </details>
 
-### Step 446: `Harnessimp: look door`
+### Step 596: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 597: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10454,7 +13669,7 @@ The door is thick, made from a knotted and twisted greyish wood.
 
 </details>
 
-### Step 447: `Harnessimp: goto 7758`
+### Step 598: `Harnessimp: goto 7758`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10477,7 +13692,25 @@ door in a large stone building.
 
 </details>
 
-### Step 448: `Harnessimp: look door`
+### Step 599: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 600: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10495,7 +13728,7 @@ The door is made from many hammered iron plates, set deep into the stone wall.
 
 </details>
 
-### Step 449: `Harnessimp: goto 7760`
+### Step 601: `Harnessimp: goto 7760`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10518,7 +13751,25 @@ the east is a door in a large stone building.
 
 </details>
 
-### Step 450: `Harnessimp: look door`
+### Step 602: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 603: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10536,7 +13787,7 @@ The door is made from many hammered iron plates, set deep into the stone wall.
 
 </details>
 
-### Step 451: `Harnessimp: goto 7761`
+### Step 604: `Harnessimp: goto 7761`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10559,7 +13810,25 @@ A door to the north leads into a small stone building.
 
 </details>
 
-### Step 452: `Harnessimp: look iron`
+### Step 605: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 606: `Harnessimp: look iron`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10577,7 +13846,7 @@ The door is made from a set of iron plates set deep into the stone.
 
 </details>
 
-### Step 453: `Harnessimp: look door`
+### Step 607: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10595,7 +13864,7 @@ The door is thick, made from a knotted and twisted greyish wood.
 
 </details>
 
-### Step 454: `Harnessimp: goto 7762`
+### Step 608: `Harnessimp: goto 7762`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10619,7 +13888,25 @@ A gish laughs as flame leaps from his hands towards your face.
 
 </details>
 
-### Step 455: `Harnessimp: look door`
+### Step 609: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 610: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10637,7 +13924,7 @@ The door is thick, made from a knotted and twisted greyish wood.
 
 </details>
 
-### Step 456: `Harnessimp: goto 7763`
+### Step 611: `Harnessimp: goto 7763`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10661,7 +13948,25 @@ A gish laughs as flame leaps from his hands towards your face.
 
 </details>
 
-### Step 457: `Harnessimp: look door`
+### Step 612: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 613: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10679,7 +13984,7 @@ The door is thick, made from a knotted and twisted greyish wood.
 
 </details>
 
-### Step 458: `Harnessimp: goto 7764`
+### Step 614: `Harnessimp: goto 7764`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10702,7 +14007,25 @@ A humanoid figure stands here, holding a silvery sword.
 
 </details>
 
-### Step 459: `Harnessimp: look door`
+### Step 615: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 616: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10720,7 +14043,7 @@ The door is thick, made from a knotted and twisted greyish wood.
 
 </details>
 
-### Step 460: `Harnessimp: goto 7765`
+### Step 617: `Harnessimp: goto 7765`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10744,7 +14067,25 @@ A humanoid figure clad in splinted armor blocks your way.
 
 </details>
 
-### Step 461: `Harnessimp: look door`
+### Step 618: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 619: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10762,7 +14103,7 @@ The door is made from many hammered iron plates, set deep into the stone wall.
 
 </details>
 
-### Step 462: `Harnessimp: goto 7766`
+### Step 620: `Harnessimp: goto 7766`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10785,7 +14126,25 @@ quenching hot metal.
 
 </details>
 
-### Step 463: `Harnessimp: look door`
+### Step 621: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 622: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10804,7 +14163,7 @@ The furnace door looks too hot to even attempt to open.
 
 </details>
 
-### Step 464: `Harnessimp: goto 7767`
+### Step 623: `Harnessimp: goto 7767`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10828,7 +14187,25 @@ A humanoid figure clad in splinted armor blocks your way.
 
 </details>
 
-### Step 465: `Harnessimp: look door`
+### Step 624: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 625: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10846,7 +14223,7 @@ The door is made from many hammered iron plates, set deep into the stone wall.
 
 </details>
 
-### Step 466: `Harnessimp: goto 7769`
+### Step 626: `Harnessimp: goto 7769`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10869,7 +14246,25 @@ A humanoid figure clad in splinted armor blocks your way.
 
 </details>
 
-### Step 467: `Harnessimp: look door`
+### Step 627: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 628: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10887,7 +14282,7 @@ The door is fashioned from many iron plates and set deep into the stone wall.
 
 </details>
 
-### Step 468: `Harnessimp: goto 7770`
+### Step 629: `Harnessimp: goto 7770`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10909,7 +14304,25 @@ to have been used recently.
 
 </details>
 
-### Step 469: `Harnessimp: look door`
+### Step 630: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 631: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10928,7 +14341,7 @@ food underneath to the prisoner.
 
 </details>
 
-### Step 470: `Harnessimp: goto 7771`
+### Step 632: `Harnessimp: goto 7771`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10949,7 +14362,25 @@ A mindflayer lies here, scarred from the torture inflicted by the Gith.
 
 </details>
 
-### Step 471: `Harnessimp: look door`
+### Step 633: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 634: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10968,7 +14399,7 @@ food underneath to the prisoner.
 
 </details>
 
-### Step 472: `Harnessimp: goto 7772`
+### Step 635: `Harnessimp: goto 7772`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10989,7 +14420,25 @@ A githzerai plots his escape plan.
 
 </details>
 
-### Step 473: `Harnessimp: look door`
+### Step 636: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 637: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11008,7 +14457,7 @@ food underneath to the prisoner.
 
 </details>
 
-### Step 474: `Harnessimp: goto 7773`
+### Step 638: `Harnessimp: goto 7773`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11031,7 +14480,25 @@ A humanoid figure stands here, holding a silvery sword.
 
 </details>
 
-### Step 475: `Harnessimp: look door`
+### Step 639: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 640: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11049,7 +14516,7 @@ The door is thick, made from a knotted and twisted greyish wood.
 
 </details>
 
-### Step 476: `Harnessimp: goto 7774`
+### Step 641: `Harnessimp: goto 7774`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11074,7 +14541,25 @@ A humanoid figure stands here, holding a silvery sword.
 
 </details>
 
-### Step 477: `Harnessimp: look doors`
+### Step 642: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 643: `Harnessimp: look doors`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11094,7 +14579,7 @@ scenes of combat between humans and strange tentacle-mouthed humanoids.
 
 </details>
 
-### Step 478: `Harnessimp: look weapons`
+### Step 644: `Harnessimp: look weapons`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11112,7 +14597,7 @@ Massive pole arms, spears, mighty swords, all kinds of death-dealing devices.
 
 </details>
 
-### Step 479: `Harnessimp: look armor`
+### Step 645: `Harnessimp: look armor`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11130,7 +14615,7 @@ The suits of armor are very intricately and ornately fashioned splint mail.
 
 </details>
 
-### Step 480: `Harnessimp: goto 7775`
+### Step 646: `Harnessimp: goto 7775`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11153,7 +14638,25 @@ room to the north.
 
 </details>
 
-### Step 481: `Harnessimp: look arch`
+### Step 647: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 648: `Harnessimp: look arch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11171,7 +14674,7 @@ The archway is shrouded in a strange black mist that obscures your vision.
 
 </details>
 
-### Step 482: `Harnessimp: look weapons`
+### Step 649: `Harnessimp: look weapons`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11189,7 +14692,7 @@ Massive pole arms, spears, mighty swords, all kinds of death-dealing devices.
 
 </details>
 
-### Step 483: `Harnessimp: look armor`
+### Step 650: `Harnessimp: look armor`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11207,7 +14710,7 @@ The suits of armor are very intricately and ornately fashioned splint mail.
 
 </details>
 
-### Step 484: `Harnessimp: goto 7776`
+### Step 651: `Harnessimp: goto 7776`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11230,7 +14733,25 @@ A black knight of the githyanki protects his queen.
 
 </details>
 
-### Step 485: `Harnessimp: look arch`
+### Step 652: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 653: `Harnessimp: look arch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11248,7 +14769,7 @@ The archway is shrouded in a strange black mist that obscures your vision.
 
 </details>
 
-### Step 486: `Harnessimp: goto 7777`
+### Step 654: `Harnessimp: goto 7777`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11271,7 +14792,25 @@ by the horrible presence which stands before you.
 
 </details>
 
-### Step 487: `Harnessimp: look hole`
+### Step 655: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 656: `Harnessimp: look hole`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11289,7 +14828,7 @@ The holes have passed countless amounts of blood down below the altar.
 
 </details>
 
-### Step 488: `Harnessimp: look blood`
+### Step 657: `Harnessimp: look blood`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11307,7 +14846,7 @@ The stains of blood run down off the altar towards your feet, oozing quietly.
 
 </details>
 
-### Step 489: `Harnessimp: look altar`
+### Step 658: `Harnessimp: look altar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11325,7 +14864,7 @@ The altar is a huge sacrificial altar covered in bloodstains.
 
 </details>
 
-### Step 490: `Harnessimp: goto 7778`
+### Step 659: `Harnessimp: goto 7778`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11346,7 +14885,25 @@ and long-dead beings.
 
 </details>
 
-### Step 491: `Harnessimp: look field`
+### Step 660: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 661: `Harnessimp: look field`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11366,7 +14923,7 @@ A tangible wave of hatred washes over you, striking fear into your very soul.
 
 </details>
 
-### Step 492: `Harnessimp: look blood`
+### Step 662: `Harnessimp: look blood`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11384,10 +14941,10 @@ The blood drips from above your head and falls through the field...
 
 </details>
 
-### Step 493: `Harnessimp: rngstat`
+### Step 663: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 925, port 925.
+RNG calls stock 991, port 991.
 
 #### Harnessimp
 
@@ -11403,7 +14960,7 @@ RNG calls: N
 
 </details>
 
-### Step 494: `Harnessimp: rngseed 9009`
+### Step 664: `Harnessimp: rngseed 9009`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9009.
@@ -11421,7 +14978,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 495: `Harnessimp: goto 9203`
+### Step 665: `Harnessimp: goto 9203`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11445,7 +15002,25 @@ A mountain climber is making the same trek that you are.
 
 </details>
 
-### Step 496: `Harnessimp: look bodies`
+### Step 666: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 667: `Harnessimp: look bodies`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11463,7 +15038,7 @@ They look as if their necks have been broken and their flesh, chewed.
 
 </details>
 
-### Step 497: `Harnessimp: look heaps`
+### Step 668: `Harnessimp: look heaps`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11483,7 +15058,7 @@ here a lot.
 
 </details>
 
-### Step 498: `Harnessimp: goto 9227`
+### Step 669: `Harnessimp: goto 9227`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11508,7 +15083,25 @@ A small rock.
 
 </details>
 
-### Step 499: `Harnessimp: look marble`
+### Step 670: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 671: `Harnessimp: look marble`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11527,7 +15120,7 @@ earth seems to shake with his emotion.
 
 </details>
 
-### Step 500: `Harnessimp: goto 9258`
+### Step 672: `Harnessimp: goto 9258`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11550,7 +15143,25 @@ A small eddie current swirls junk around here.
 
 </details>
 
-### Step 501: `Harnessimp: look portal`
+### Step 673: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 674: `Harnessimp: look portal`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11568,7 +15179,7 @@ Through the portal you see a tunnel.
 
 </details>
 
-### Step 502: `Harnessimp: goto 9259`
+### Step 675: `Harnessimp: goto 9259`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11590,7 +15201,25 @@ A small eddie current swirls junk around here.
 
 </details>
 
-### Step 503: `Harnessimp: look portal`
+### Step 676: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 677: `Harnessimp: look portal`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11608,7 +15237,7 @@ Through the portal you see nothing but sky.
 
 </details>
 
-### Step 504: `Harnessimp: goto 9260`
+### Step 678: `Harnessimp: goto 9260`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11633,7 +15262,25 @@ A large elemental.
 
 </details>
 
-### Step 505: `Harnessimp: look throne`
+### Step 679: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 680: `Harnessimp: look throne`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11652,10 +15299,10 @@ it if I were you!
 
 </details>
 
-### Step 506: `Harnessimp: rngstat`
+### Step 681: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 292, port 292.
+RNG calls stock 229, port 229.
 
 #### Harnessimp
 
@@ -11671,7 +15318,7 @@ RNG calls: N
 
 </details>
 
-### Step 507: `Harnessimp: rngseed 9010`
+### Step 682: `Harnessimp: rngseed 9010`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9010.
@@ -11689,7 +15336,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 508: `Harnessimp: goto 2002`
+### Step 683: `Harnessimp: goto 2002`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11712,7 +15359,25 @@ A spelunker knows his way around these tunnels.
 
 </details>
 
-### Step 509: `Harnessimp: look cross`
+### Step 684: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 685: `Harnessimp: look cross`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11730,7 +15395,7 @@ paint recently.
 
 </details>
 
-### Step 510: `Harnessimp: goto 2013`
+### Step 686: `Harnessimp: goto 2013`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11751,7 +15416,25 @@ lying around. An escape passage leads west.
 
 </details>
 
-### Step 511: `Harnessimp: look papers`
+### Step 687: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 688: `Harnessimp: look papers`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11771,7 +15454,7 @@ trainees are kidnapped from the villages too!
 
 </details>
 
-### Step 512: `Harnessimp: goto 2018`
+### Step 689: `Harnessimp: goto 2018`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11793,7 +15476,25 @@ A templar officer keeps an eye on things here.
 
 </details>
 
-### Step 513: `Harnessimp: look painting`
+### Step 690: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 691: `Harnessimp: look painting`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11812,7 +15513,7 @@ with a silvery blade.
 
 </details>
 
-### Step 514: `Harnessimp: goto 2043`
+### Step 692: `Harnessimp: goto 2043`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11836,7 +15537,25 @@ beautiful swirls.  It causes a hot wind to flow west.
 
 </details>
 
-### Step 515: `Harnessimp: look hole`
+### Step 693: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 694: `Harnessimp: look hole`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11854,7 +15573,7 @@ The hole is much too high up for you to reach.
 
 </details>
 
-### Step 516: `Harnessimp: goto 2046`
+### Step 695: `Harnessimp: goto 2046`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11876,7 +15595,25 @@ sort of basement.
 
 </details>
 
-### Step 517: `Harnessimp: look stairs`
+### Step 696: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 697: `Harnessimp: look stairs`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11894,10 +15631,10 @@ Surprisingly the stairs look sturdy enough.
 
 </details>
 
-### Step 518: `Harnessimp: rngstat`
+### Step 698: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 354, port 354.
+RNG calls stock 303, port 303.
 
 #### Harnessimp
 
@@ -11913,7 +15650,7 @@ RNG calls: N
 
 </details>
 
-### Step 519: `Harnessimp: rngseed 9011`
+### Step 699: `Harnessimp: rngseed 9011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9011.
@@ -11931,7 +15668,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 520: `Harnessimp: goto 3405`
+### Step 700: `Harnessimp: goto 3405`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11953,7 +15690,25 @@ do not let much light through.  A few rows of worn wooden benches stand here.
 
 </details>
 
-### Step 521: `Harnessimp: look benches`
+### Step 701: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 702: `Harnessimp: look benches`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11971,7 +15726,7 @@ The benches are not of the comfortable kind.
 
 </details>
 
-### Step 522: `Harnessimp: look glass`
+### Step 703: `Harnessimp: look glass`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11989,7 +15744,7 @@ The windows must be meant to be dark.  At least they are completely clean.
 
 </details>
 
-### Step 523: `Harnessimp: goto 3409`
+### Step 704: `Harnessimp: goto 3409`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12017,7 +15772,25 @@ An undead zombie sits here munching on something ...
 
 </details>
 
-### Step 524: `Harnessimp: look corpse`
+### Step 705: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 706: `Harnessimp: look corpse`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12037,7 +15810,7 @@ and splattering yourself with offal.
 
 </details>
 
-### Step 525: `Harnessimp: goto 3412`
+### Step 707: `Harnessimp: goto 3412`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12058,7 +15831,25 @@ blood stains, but their color seems a little wrong.
 
 </details>
 
-### Step 526: `Harnessimp: look door`
+### Step 708: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 709: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12077,7 +15868,7 @@ to an ancient ruler named 'Shohan'.
 
 </details>
 
-### Step 527: `Harnessimp: look stain`
+### Step 710: `Harnessimp: look stain`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12095,7 +15886,7 @@ That's odd ... they seem a little GREEN.
 
 </details>
 
-### Step 528: `Harnessimp: goto 3414`
+### Step 711: `Harnessimp: goto 3414`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12122,7 +15913,25 @@ An undead zombie sits here munching on something ...
 
 </details>
 
-### Step 529: `Harnessimp: look coffin`
+### Step 712: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 713: `Harnessimp: look coffin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12142,7 +15951,7 @@ slaughtered!'
 
 </details>
 
-### Step 530: `Harnessimp: goto 3416`
+### Step 714: `Harnessimp: goto 3416`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12163,7 +15972,25 @@ The passage slopes upward here and also continues to the north.
 
 </details>
 
-### Step 531: `Harnessimp: look walls`
+### Step 715: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 716: `Harnessimp: look walls`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12182,7 +16009,7 @@ claw marks.
 
 </details>
 
-### Step 532: `Harnessimp: goto 3418`
+### Step 717: `Harnessimp: goto 3418`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12205,7 +16032,25 @@ A rock slug is slowly creeping along, leaving a slime trail behind it.
 
 </details>
 
-### Step 533: `Harnessimp: look ghost`
+### Step 718: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 719: `Harnessimp: look ghost`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12234,7 +16079,7 @@ and grave.  He holds up a parchment for you to read:
 
 </details>
 
-### Step 534: `Harnessimp: look altar`
+### Step 720: `Harnessimp: look altar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12255,7 +16100,7 @@ peace.  May the Gods remember him forever ...'
 
 </details>
 
-### Step 535: `Harnessimp: goto 3421`
+### Step 721: `Harnessimp: goto 3421`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12279,7 +16124,25 @@ doors lead off to the south and a large stone staircase leads up.
 
 </details>
 
-### Step 536: `Harnessimp: look letters`
+### Step 722: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 723: `Harnessimp: look letters`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12302,7 +16165,7 @@ look like someone (or something) raked their claws across the wood.
 
 </details>
 
-### Step 537: `Harnessimp: look oak`
+### Step 724: `Harnessimp: look oak`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12322,7 +16185,7 @@ to be some letters crudely scratched into the wood.
 
 </details>
 
-### Step 538: `Harnessimp: look staircase`
+### Step 725: `Harnessimp: look staircase`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12340,7 +16203,7 @@ Though quite cracked they do look very stable.
 
 </details>
 
-### Step 539: `Harnessimp: look tapestry`
+### Step 726: `Harnessimp: look tapestry`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12361,7 +16224,7 @@ course).
 
 </details>
 
-### Step 540: `Harnessimp: look stone`
+### Step 727: `Harnessimp: look stone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12381,7 +16244,7 @@ for an equally queerly shaped pole to fit inside.  If only you had it!
 
 </details>
 
-### Step 541: `Harnessimp: goto 3448`
+### Step 728: `Harnessimp: goto 3448`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12404,7 +16267,25 @@ A half-decomposed body is lying in the corner here.
 
 </details>
 
-### Step 542: `Harnessimp: look painting`
+### Step 729: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 730: `Harnessimp: look painting`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12423,7 +16304,7 @@ reflected picture of the vault ... the word in tiny print is 'rathcor'.
 
 </details>
 
-### Step 543: `Harnessimp: goto 3465`
+### Step 731: `Harnessimp: goto 3465`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12447,7 +16328,25 @@ north into the catacombs and further south as long as you can see.
 
 </details>
 
-### Step 544: `Harnessimp: look etchings`
+### Step 732: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 733: `Harnessimp: look etchings`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12465,7 +16364,7 @@ Beautiful yet disturbing, they urge you to move onward.
 
 </details>
 
-### Step 545: `Harnessimp: goto 3466`
+### Step 734: `Harnessimp: goto 3466`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12487,7 +16386,25 @@ A Mi-Go is crawling here.
 
 </details>
 
-### Step 546: `Harnessimp: look etchings`
+### Step 735: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 736: `Harnessimp: look etchings`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12505,7 +16422,7 @@ Beautiful yet disturbing, they urge you to move onward.
 
 </details>
 
-### Step 547: `Harnessimp: goto 3467`
+### Step 737: `Harnessimp: goto 3467`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12526,7 +16443,25 @@ flickers off the walls showing you exits north and south.
 
 </details>
 
-### Step 548: `Harnessimp: look etchings`
+### Step 738: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 739: `Harnessimp: look etchings`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12544,7 +16479,7 @@ Beautiful yet disturbing, they urge you to move onward.
 
 </details>
 
-### Step 549: `Harnessimp: goto 3468`
+### Step 740: `Harnessimp: goto 3468`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12567,7 +16502,25 @@ The mad etcher is sitting here babbling to himself and working on the wall.
 
 </details>
 
-### Step 550: `Harnessimp: look etchings`
+### Step 741: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 742: `Harnessimp: look etchings`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12585,7 +16538,7 @@ Beautiful yet disturbing, they urge you to move onward.
 
 </details>
 
-### Step 551: `Harnessimp: goto 3469`
+### Step 743: `Harnessimp: goto 3469`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12606,7 +16559,25 @@ flickers off the walls showing you exits north.
 
 </details>
 
-### Step 552: `Harnessimp: look etchings`
+### Step 744: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 745: `Harnessimp: look etchings`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12624,7 +16595,7 @@ Beautiful yet disturbing, they urge you to move onward.
 
 </details>
 
-### Step 553: `Harnessimp: goto 3470`
+### Step 746: `Harnessimp: goto 3470`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12643,7 +16614,25 @@ A Secret Passageway [Room 3470]
 
 </details>
 
-### Step 554: `Harnessimp: look east`
+### Step 747: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 748: `Harnessimp: look east`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12661,10 +16650,10 @@ The door closed on you so softly that you didn't even notice!
 
 </details>
 
-### Step 555: `Harnessimp: rngstat`
+### Step 749: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 769, port 769.
+RNG calls stock 940, port 940.
 
 #### Harnessimp
 
@@ -12680,7 +16669,7 @@ RNG calls: N
 
 </details>
 
-### Step 556: `Harnessimp: rngseed 9012`
+### Step 750: `Harnessimp: rngseed 9012`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9012.
@@ -12698,7 +16687,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 557: `Harnessimp: goto 6601`
+### Step 751: `Harnessimp: goto 6601`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12718,7 +16707,25 @@ annoying little brats.  You have the urge to leave.  There is a sign here.
 
 </details>
 
-### Step 558: `Harnessimp: look sign`
+### Step 752: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 753: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12736,7 +16743,7 @@ This is an area for newbies, so have fun.  -- Sandman
 
 </details>
 
-### Step 559: `Harnessimp: goto 6624`
+### Step 754: `Harnessimp: goto 6624`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12757,7 +16764,25 @@ An armed guard stands here looking lost.
 
 </details>
 
-### Step 560: `Harnessimp: look sign`
+### Step 755: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 756: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12776,10 +16801,10 @@ area, but congrats for getting this far - Sandman
 
 </details>
 
-### Step 561: `Harnessimp: rngstat`
+### Step 757: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 395, port 395.
+RNG calls stock 332, port 332.
 
 #### Harnessimp
 
@@ -12795,7 +16820,7 @@ RNG calls: N
 
 </details>
 
-### Step 562: `Harnessimp: rngseed 9013`
+### Step 758: `Harnessimp: rngseed 9013`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9013.
@@ -12813,7 +16838,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 563: `Harnessimp: goto 2201`
+### Step 759: `Harnessimp: goto 2201`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12834,7 +16859,25 @@ A dragon hatchling is here, chewing on a bone.
 
 </details>
 
-### Step 564: `Harnessimp: look gate`
+### Step 760: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 761: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12852,7 +16895,7 @@ The gate is tall and secure.  Whoever built it values privacy.
 
 </details>
 
-### Step 565: `Harnessimp: goto 2202`
+### Step 762: `Harnessimp: goto 2202`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12874,7 +16917,25 @@ A dragon hatchling is here, chewing on a bone.
 
 </details>
 
-### Step 566: `Harnessimp: look painting`
+### Step 763: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 764: `Harnessimp: look painting`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12893,7 +16954,7 @@ not share his fate.
 
 </details>
 
-### Step 567: `Harnessimp: goto 2204`
+### Step 765: `Harnessimp: goto 2204`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12915,7 +16976,25 @@ The Draconian is standing here.
 
 </details>
 
-### Step 568: `Harnessimp: look inscription`
+### Step 766: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 767: `Harnessimp: look inscription`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12933,7 +17012,7 @@ It says "STORAGE"
 
 </details>
 
-### Step 569: `Harnessimp: look sign`
+### Step 768: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12951,7 +17030,7 @@ The sign says "NURSERY" in bold letters.
 
 </details>
 
-### Step 570: `Harnessimp: goto 2206`
+### Step 769: `Harnessimp: goto 2206`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12971,7 +17050,25 @@ A dragon hatchling is here, chewing on a bone.
 
 </details>
 
-### Step 571: `Harnessimp: look dust`
+### Step 770: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 771: `Harnessimp: look dust`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12989,7 +17086,7 @@ As you look closely at the dust, you notice the outline of a trapdoor!
 
 </details>
 
-### Step 572: `Harnessimp: goto 2207`
+### Step 772: `Harnessimp: goto 2207`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13011,7 +17108,25 @@ A dragon hatchling is here, chewing on a bone.
 
 </details>
 
-### Step 573: `Harnessimp: look sign`
+### Step 773: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 774: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13032,7 +17147,7 @@ The sign reads:
 
 </details>
 
-### Step 574: `Harnessimp: goto 2222`
+### Step 775: `Harnessimp: goto 2222`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13053,7 +17168,25 @@ The lord of this crypt is here.
 
 </details>
 
-### Step 575: `Harnessimp: look coffin`
+### Step 776: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 777: `Harnessimp: look coffin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13071,7 +17204,7 @@ A coffin lies a against the east wall.  It is closed.
 
 </details>
 
-### Step 576: `Harnessimp: goto 2229`
+### Step 778: `Harnessimp: goto 2229`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13092,7 +17225,25 @@ of dragons.  You see a sign on the door.
 
 </details>
 
-### Step 577: `Harnessimp: look sign`
+### Step 779: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 780: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13111,7 +17262,7 @@ Congratulations on making it this far!  Watch out, it gets a little
 
 </details>
 
-### Step 578: `Harnessimp: goto 2239`
+### Step 781: `Harnessimp: goto 2239`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13133,7 +17284,25 @@ A dragon hatchling is here, chewing on a bone.
 
 </details>
 
-### Step 579: `Harnessimp: look sign`
+### Step 782: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 783: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13155,7 +17324,7 @@ down there.
 
 </details>
 
-### Step 580: `Harnessimp: look well`
+### Step 784: `Harnessimp: look well`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13174,7 +17343,7 @@ to be ENDLESS.
 
 </details>
 
-### Step 581: `Harnessimp: goto 2243`
+### Step 785: `Harnessimp: goto 2243`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13199,7 +17368,25 @@ fairy tales.  Well, if you're scared, you can always go down the mountain.
 
 </details>
 
-### Step 582: `Harnessimp: look door`
+### Step 786: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 787: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13216,10 +17403,10 @@ A huge platinum door separates you from harm
 
 </details>
 
-### Step 583: `Harnessimp: rngstat`
+### Step 788: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 405, port 405.
+RNG calls stock 664, port 664.
 
 #### Harnessimp
 
@@ -13235,7 +17422,7 @@ RNG calls: N
 
 </details>
 
-### Step 584: `Harnessimp: rngseed 9014`
+### Step 789: `Harnessimp: rngseed 9014`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9014.
@@ -13253,7 +17440,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 585: `Harnessimp: goto 8632`
+### Step 790: `Harnessimp: goto 8632`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13278,7 +17465,25 @@ You may recall now if you like.
 
 </details>
 
-### Step 586: `Harnessimp: look dancer`
+### Step 791: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 792: `Harnessimp: look dancer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13296,7 +17501,7 @@ The dancers have been here all night and intend to dance until dawn.
 
 </details>
 
-### Step 587: `Harnessimp: goto 8636`
+### Step 793: `Harnessimp: goto 8636`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13317,7 +17522,25 @@ You may recall now if you like.
 
 </details>
 
-### Step 588: `Harnessimp: look shack`
+### Step 794: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 795: `Harnessimp: look shack`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13335,7 +17558,7 @@ The shack looks hand-made by an amateur.
 
 </details>
 
-### Step 589: `Harnessimp: rngstat`
+### Step 796: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
@@ -13354,7 +17577,7 @@ RNG calls: N
 
 </details>
 
-### Step 590: `Harnessimp: rngseed 9015`
+### Step 797: `Harnessimp: rngseed 9015`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9015.
@@ -13372,7 +17595,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 591: `Harnessimp: goto 5100`
+### Step 798: `Harnessimp: goto 5100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13392,7 +17615,25 @@ gate lies open to the west allowing entrance into the city.
 
 </details>
 
-### Step 592: `Harnessimp: look hole`
+### Step 799: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 800: `Harnessimp: look hole`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13410,7 +17651,7 @@ A small hole that looks to have been sealed at one time.
 
 </details>
 
-### Step 593: `Harnessimp: look gate`
+### Step 801: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13428,10 +17669,10 @@ A large adamantite gate with giant spider shaped emblems stands here.
 
 </details>
 
-### Step 594: `Harnessimp: rngstat`
+### Step 802: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 404, port 404.
+RNG calls stock 341, port 341.
 
 #### Harnessimp
 
@@ -13447,7 +17688,7 @@ RNG calls: N
 
 </details>
 
-### Step 595: `Harnessimp: rngseed 9016`
+### Step 803: `Harnessimp: rngseed 9016`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9016.
@@ -13465,7 +17706,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 596: `Harnessimp: goto 5254`
+### Step 804: `Harnessimp: goto 5254`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13488,7 +17729,25 @@ In the corner you see a large, stone golem faithfully standing watch.
 
 </details>
 
-### Step 597: `Harnessimp: look sign`
+### Step 805: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 806: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13508,7 +17767,7 @@ copyright 1992
 
 </details>
 
-### Step 598: `Harnessimp: goto 5268`
+### Step 807: `Harnessimp: goto 5268`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13529,7 +17788,25 @@ vomit.
 
 </details>
 
-### Step 599: `Harnessimp: look skeleton`
+### Step 808: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 809: `Harnessimp: look skeleton`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13548,7 +17825,7 @@ skeletons appear illusionary.
 
 </details>
 
-### Step 600: `Harnessimp: goto 5269`
+### Step 810: `Harnessimp: goto 5269`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13569,7 +17846,25 @@ Some writings are on this wall.
 
 </details>
 
-### Step 601: `Harnessimp: look skeleton`
+### Step 811: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 812: `Harnessimp: look skeleton`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13588,7 +17883,7 @@ skeletons appear illusionary.
 
 </details>
 
-### Step 602: `Harnessimp: look writings`
+### Step 813: `Harnessimp: look writings`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13608,7 +17903,7 @@ copyright 1992
 
 </details>
 
-### Step 603: `Harnessimp: goto 5270`
+### Step 814: `Harnessimp: goto 5270`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13630,7 +17925,25 @@ one back up north.  All around you, you see skeletons.
 
 </details>
 
-### Step 604: `Harnessimp: look skeleton`
+### Step 815: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 816: `Harnessimp: look skeleton`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13650,10 +17963,10 @@ secret door!!
 
 </details>
 
-### Step 605: `Harnessimp: rngstat`
+### Step 817: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 0, port 0.
+RNG calls stock 352, port 352.
 
 #### Harnessimp
 
@@ -13669,7 +17982,7 @@ RNG calls: N
 
 </details>
 
-### Step 606: `Harnessimp: rngseed 9017`
+### Step 818: `Harnessimp: rngseed 9017`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9017.
@@ -13687,7 +18000,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 607: `Harnessimp: goto 6506`
+### Step 819: `Harnessimp: goto 6506`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13708,7 +18021,25 @@ south and to the east.
 
 </details>
 
-### Step 608: `Harnessimp: look tree`
+### Step 820: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 821: `Harnessimp: look tree`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13726,7 +18057,7 @@ They hang over the road in the most ominous of ways.
 
 </details>
 
-### Step 609: `Harnessimp: goto 6522`
+### Step 822: `Harnessimp: goto 6522`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13746,7 +18077,25 @@ to the castle.  There are nude posters covering the walls.
 
 </details>
 
-### Step 610: `Harnessimp: look poster`
+### Step 823: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 824: `Harnessimp: look poster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13764,7 +18113,7 @@ There is a wall poster of a nude Minne Pearl.
 
 </details>
 
-### Step 611: `Harnessimp: goto 6526`
+### Step 825: `Harnessimp: goto 6526`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13784,7 +18133,25 @@ probable that not many people have been in here for many months.
 
 </details>
 
-### Step 612: `Harnessimp: look floor`
+### Step 826: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 827: `Harnessimp: look floor`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13802,10 +18169,10 @@ After blowing all the dust off the floor, you notice a trapdoor!
 
 </details>
 
-### Step 613: `Harnessimp: rngstat`
+### Step 828: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 427, port 427.
+RNG calls stock 0, port 0.
 
 #### Harnessimp
 
@@ -13821,7 +18188,7 @@ RNG calls: N
 
 </details>
 
-### Step 614: `Harnessimp: rngseed 9018`
+### Step 829: `Harnessimp: rngseed 9018`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9018.
@@ -13839,7 +18206,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 615: `Harnessimp: goto 9141`
+### Step 830: `Harnessimp: goto 9141`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13862,7 +18229,25 @@ hope to again.  A picture of a familiar temple hangs on the east wall.
 
 </details>
 
-### Step 616: `Harnessimp: look picture`
+### Step 831: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 832: `Harnessimp: look picture`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13881,10 +18266,10 @@ almost see people walking around the temple in the picture.
 
 </details>
 
-### Step 617: `Harnessimp: rngstat`
+### Step 833: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 0, port 0.
+RNG calls stock 410, port 410.
 
 #### Harnessimp
 
@@ -13900,7 +18285,7 @@ RNG calls: N
 
 </details>
 
-### Step 618: `Harnessimp: rngseed 9021`
+### Step 834: `Harnessimp: rngseed 9021`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9021.
@@ -13918,7 +18303,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 619: `Harnessimp: goto 1504`
+### Step 835: `Harnessimp: goto 1504`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13938,7 +18323,25 @@ north and south, while the path continues east.  There is a sign here.
 
 </details>
 
-### Step 620: `Harnessimp: look sign`
+### Step 836: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 837: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13957,7 +18360,7 @@ Warning:  The area to the east was written mostly by Vougon
 
 </details>
 
-### Step 621: `Harnessimp: goto 1517`
+### Step 838: `Harnessimp: goto 1517`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13977,7 +18380,25 @@ other two sides by a small stream.  The water looks mighty cold.
 
 </details>
 
-### Step 622: `Harnessimp: look stream`
+### Step 839: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 840: `Harnessimp: look stream`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13995,7 +18416,7 @@ The stream is pretty small, but it looks too cold to swim.
 
 </details>
 
-### Step 623: `Harnessimp: goto 1518`
+### Step 841: `Harnessimp: goto 1518`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14016,7 +18437,25 @@ and a small hut is to the west.
 
 </details>
 
-### Step 624: `Harnessimp: look hut`
+### Step 842: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 843: `Harnessimp: look hut`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14034,7 +18473,7 @@ The hut looks well built, but it seems to have taken some damage.
 
 </details>
 
-### Step 625: `Harnessimp: look stream`
+### Step 844: `Harnessimp: look stream`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14052,7 +18491,7 @@ The stream is pretty small, but it looks too cold to swim.
 
 </details>
 
-### Step 626: `Harnessimp: goto 1519`
+### Step 845: `Harnessimp: goto 1519`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14074,7 +18513,25 @@ A gnome guard stands here guarding something.
 
 </details>
 
-### Step 627: `Harnessimp: look skeleton`
+### Step 846: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 847: `Harnessimp: look skeleton`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14094,7 +18551,7 @@ except by time.
 
 </details>
 
-### Step 628: `Harnessimp: goto 1526`
+### Step 848: `Harnessimp: goto 1526`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14114,7 +18571,25 @@ is a large house, and to the west is a fortress.
 
 </details>
 
-### Step 629: `Harnessimp: look fortress`
+### Step 849: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 850: `Harnessimp: look fortress`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14132,7 +18607,7 @@ The fortress is a large gnome stronghold to defend the city.
 
 </details>
 
-### Step 630: `Harnessimp: goto 1538`
+### Step 851: `Harnessimp: goto 1538`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14152,7 +18627,25 @@ The machines look unused, but could still work.
 
 </details>
 
-### Step 631: `Harnessimp: look machine`
+### Step 852: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 853: `Harnessimp: look machine`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14171,10 +18664,10 @@ almost feel them pulling your arms out of their sockets.
 
 </details>
 
-### Step 632: `Harnessimp: rngstat`
+### Step 854: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 519, port 519.
+RNG calls stock 440, port 440.
 
 #### Harnessimp
 
@@ -14190,7 +18683,7 @@ RNG calls: N
 
 </details>
 
-### Step 633: `Harnessimp: rngseed 9022`
+### Step 855: `Harnessimp: rngseed 9022`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9022.
@@ -14208,7 +18701,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 634: `Harnessimp: goto 3606`
+### Step 856: `Harnessimp: goto 3606`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14229,7 +18722,25 @@ A dusty skeleton lies here.
 
 </details>
 
-### Step 635: `Harnessimp: look tomb`
+### Step 857: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 858: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14248,7 +18759,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 636: `Harnessimp: goto 3608`
+### Step 859: `Harnessimp: goto 3608`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14268,7 +18779,25 @@ the graveyard.  The path leads north and west.  An old tomb is here.
 
 </details>
 
-### Step 637: `Harnessimp: look tomb`
+### Step 860: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 861: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14287,7 +18816,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 638: `Harnessimp: goto 3610`
+### Step 862: `Harnessimp: goto 3610`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14307,7 +18836,25 @@ the graveyard.  The path leads east and south.  An old tomb is here.
 
 </details>
 
-### Step 639: `Harnessimp: look tomb`
+### Step 863: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 864: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14326,7 +18873,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 640: `Harnessimp: goto 3614`
+### Step 865: `Harnessimp: goto 3614`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14346,7 +18893,25 @@ the graveyard.  The path leads south and west.  An old tomb is here.
 
 </details>
 
-### Step 641: `Harnessimp: look tomb`
+### Step 866: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 867: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14365,7 +18930,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 642: `Harnessimp: goto 3616`
+### Step 868: `Harnessimp: goto 3616`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14385,7 +18950,25 @@ the graveyard.  The path leads north and south.  An old tomb is here.
 
 </details>
 
-### Step 643: `Harnessimp: look tomb`
+### Step 869: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 870: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14404,7 +18987,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 644: `Harnessimp: goto 3618`
+### Step 871: `Harnessimp: goto 3618`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14424,7 +19007,25 @@ the graveyard.  The path leads north and east.  An old tomb is here.
 
 </details>
 
-### Step 645: `Harnessimp: look tomb`
+### Step 872: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 873: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14443,7 +19044,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 646: `Harnessimp: goto 3638`
+### Step 874: `Harnessimp: goto 3638`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14464,7 +19065,25 @@ A rotting zombie is staggering towards you with outstretched hands.
 
 </details>
 
-### Step 647: `Harnessimp: look tomb`
+### Step 875: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 876: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14483,7 +19102,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 648: `Harnessimp: goto 3640`
+### Step 877: `Harnessimp: goto 3640`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14504,7 +19123,25 @@ A dusty skeleton lies here.
 
 </details>
 
-### Step 649: `Harnessimp: look tomb`
+### Step 878: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 879: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14523,7 +19160,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 650: `Harnessimp: goto 3642`
+### Step 880: `Harnessimp: goto 3642`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14543,7 +19180,25 @@ the graveyard.  The path leads east and south.  An old tomb is here.
 
 </details>
 
-### Step 651: `Harnessimp: look tomb`
+### Step 881: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 882: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14562,7 +19217,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 652: `Harnessimp: goto 3644`
+### Step 883: `Harnessimp: goto 3644`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14583,7 +19238,25 @@ A rotting zombie is staggering towards you with outstretched hands.
 
 </details>
 
-### Step 653: `Harnessimp: look tomb`
+### Step 884: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 885: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14602,7 +19275,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 654: `Harnessimp: goto 3646`
+### Step 886: `Harnessimp: goto 3646`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14622,7 +19295,25 @@ the graveyard.  The path leads south and west.  An old tomb is here.
 
 </details>
 
-### Step 655: `Harnessimp: look tomb`
+### Step 887: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 888: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14641,7 +19332,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 656: `Harnessimp: goto 3648`
+### Step 889: `Harnessimp: goto 3648`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14661,7 +19352,25 @@ the graveyard.  The path leads north and east.  An old tomb is here.
 
 </details>
 
-### Step 657: `Harnessimp: look tomb`
+### Step 890: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 891: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14680,7 +19389,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 658: `Harnessimp: goto 3650`
+### Step 892: `Harnessimp: goto 3650`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14700,7 +19409,25 @@ the graveyard.  The path leads south and west.  An old tomb is here.
 
 </details>
 
-### Step 659: `Harnessimp: look tomb`
+### Step 893: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 894: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14719,10 +19446,10 @@ up in the ground.  The name has been erased by the ravages of time.
 
 </details>
 
-### Step 660: `Harnessimp: rngstat`
+### Step 895: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1029, port 1029.
+RNG calls stock 894, port 894.
 
 #### Harnessimp
 
@@ -14738,7 +19465,7 @@ RNG calls: N
 
 </details>
 
-### Step 661: `Harnessimp: rngseed 9023`
+### Step 896: `Harnessimp: rngseed 9023`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9023.
@@ -14756,7 +19483,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 662: `Harnessimp: goto 8903`
+### Step 897: `Harnessimp: goto 8903`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14780,7 +19507,25 @@ A small bunny is here, poking from bush to bush.
 
 </details>
 
-### Step 663: `Harnessimp: look tablet`
+### Step 898: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 899: `Harnessimp: look tablet`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14798,7 +19543,7 @@ This zone has been populated by Merc.  1993
 
 </details>
 
-### Step 664: `Harnessimp: goto 8906`
+### Step 900: `Harnessimp: goto 8906`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14822,7 +19567,25 @@ A deer is here, staring back at you.
 
 </details>
 
-### Step 665: `Harnessimp: look mansion`
+### Step 901: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 902: `Harnessimp: look mansion`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14843,7 +19606,7 @@ large windows all over the house.
 
 </details>
 
-### Step 666: `Harnessimp: goto 8907`
+### Step 903: `Harnessimp: goto 8907`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14866,7 +19629,25 @@ really matter to you.
 
 </details>
 
-### Step 667: `Harnessimp: look mansion`
+### Step 904: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 905: `Harnessimp: look mansion`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14887,7 +19668,7 @@ large windows all over the house.
 
 </details>
 
-### Step 668: `Harnessimp: goto 8908`
+### Step 906: `Harnessimp: goto 8908`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14912,7 +19693,25 @@ patterns of the clouds as they gently drift across the sky.
 
 </details>
 
-### Step 669: `Harnessimp: look mansion`
+### Step 907: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 908: `Harnessimp: look mansion`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14934,7 +19733,7 @@ next to the low wing, which is almost completely windows.
 
 </details>
 
-### Step 670: `Harnessimp: goto 8909`
+### Step 909: `Harnessimp: goto 8909`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14957,7 +19756,25 @@ noon.
 
 </details>
 
-### Step 671: `Harnessimp: look mansion`
+### Step 910: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 911: `Harnessimp: look mansion`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14978,7 +19795,7 @@ large windows all over the house.
 
 </details>
 
-### Step 672: `Harnessimp: goto 8910`
+### Step 912: `Harnessimp: goto 8910`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15000,7 +19817,25 @@ wall.
 
 </details>
 
-### Step 673: `Harnessimp: look painting`
+### Step 913: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 914: `Harnessimp: look painting`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15022,7 +19857,7 @@ sky with a dove-shaped hole of bright day sky in the middle.
 
 </details>
 
-### Step 674: `Harnessimp: goto 8918`
+### Step 915: `Harnessimp: goto 8918`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15045,7 +19880,25 @@ A druid is here in meditation.
 
 </details>
 
-### Step 675: `Harnessimp: look painting`
+### Step 916: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 917: `Harnessimp: look painting`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15073,10 +19926,10 @@ portrait of a silver Dragon, sparkling with blue lightening, looking amused.
 
 </details>
 
-### Step 676: `Harnessimp: rngstat`
+### Step 918: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 540, port 540.
+RNG calls stock 455, port 455.
 
 #### Harnessimp
 
@@ -15092,7 +19945,7 @@ RNG calls: N
 
 </details>
 
-### Step 677: `Harnessimp: rngseed 9025`
+### Step 919: `Harnessimp: rngseed 9025`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9025.
@@ -15110,7 +19963,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 678: `Harnessimp: goto 1334`
+### Step 920: `Harnessimp: goto 1334`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15130,7 +19983,25 @@ faint magical glow which provides enough light to see by.
 
 </details>
 
-### Step 679: `Harnessimp: look walls`
+### Step 921: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 922: `Harnessimp: look walls`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15148,7 +20019,7 @@ The walls shed a warm light
 
 </details>
 
-### Step 680: `Harnessimp: goto 1336`
+### Step 923: `Harnessimp: goto 1336`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15170,7 +20041,25 @@ unused.
 
 </details>
 
-### Step 681: `Harnessimp: look mirror`
+### Step 924: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 925: `Harnessimp: look mirror`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15188,7 +20077,7 @@ Why, someone seems to be looking back at you from the other side!
 
 </details>
 
-### Step 682: `Harnessimp: goto 1341`
+### Step 926: `Harnessimp: goto 1341`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15209,7 +20098,25 @@ and a pleasant breeze. Through it, the surrounding country side can be seen.
 
 </details>
 
-### Step 683: `Harnessimp: look window`
+### Step 927: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 928: `Harnessimp: look window`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15229,7 +20136,7 @@ to the northeast marks what is probably the city of midgaard.
 
 </details>
 
-### Step 684: `Harnessimp: goto 1477`
+### Step 929: `Harnessimp: goto 1477`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15255,7 +20162,25 @@ A large calico cat is here
 
 </details>
 
-### Step 685: `Harnessimp: look throne`
+### Step 930: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 931: `Harnessimp: look throne`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15273,10 +20198,10 @@ The giant emerald is flawless, and must be incredibly valuable.
 
 </details>
 
-### Step 686: `Harnessimp: rngstat`
+### Step 932: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 0, port 0.
+RNG calls stock 502, port 502.
 
 #### Harnessimp
 
@@ -15292,7 +20217,7 @@ RNG calls: N
 
 </details>
 
-### Step 687: `Harnessimp: rngseed 9026`
+### Step 933: `Harnessimp: rngseed 9026`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9026.
@@ -15310,7 +20235,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 688: `Harnessimp: goto 2129`
+### Step 934: `Harnessimp: goto 2129`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15331,7 +20256,25 @@ from here.  Or you can enter "no man's land" south from here.
 
 </details>
 
-### Step 689: `Harnessimp: look window`
+### Step 935: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 936: `Harnessimp: look window`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15350,10 +20293,10 @@ the ogres.
 
 </details>
 
-### Step 690: `Harnessimp: rngstat`
+### Step 937: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 556, port 556.
+RNG calls stock 0, port 0.
 
 #### Harnessimp
 
@@ -15369,7 +20312,7 @@ RNG calls: N
 
 </details>
 
-### Step 691: `Harnessimp: rngseed 9028`
+### Step 938: `Harnessimp: rngseed 9028`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9028.
@@ -15387,7 +20330,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 692: `Harnessimp: goto 2300`
+### Step 939: `Harnessimp: goto 2300`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15411,7 +20354,25 @@ A small sign is posted here.
 
 </details>
 
-### Step 693: `Harnessimp: look sign`
+### Step 940: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 941: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15435,7 +20396,7 @@ Same on both (9 lines).
 
 </details>
 
-### Step 694: `Harnessimp: goto 2302`
+### Step 942: `Harnessimp: goto 2302`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15458,7 +20419,25 @@ Something has been scrawled in the dirt in blood here.
 
 </details>
 
-### Step 695: `Harnessimp: look blood`
+### Step 943: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 944: `Harnessimp: look blood`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15476,7 +20455,7 @@ BeWAre tHe SwAmP oGreS......
 
 </details>
 
-### Step 696: `Harnessimp: goto 2316`
+### Step 945: `Harnessimp: goto 2316`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15501,7 +20480,25 @@ A slimy, gross creature is here munching on a corpse.
 
 </details>
 
-### Step 697: `Harnessimp: look pile`
+### Step 946: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 947: `Harnessimp: look pile`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15519,7 +20516,7 @@ It appears to be some sort of nest......
 
 </details>
 
-### Step 698: `Harnessimp: goto 2324`
+### Step 948: `Harnessimp: goto 2324`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15543,7 +20540,25 @@ There are small inscriptions on the rock at the base of the portal.
 
 </details>
 
-### Step 699: `Harnessimp: look portal`
+### Step 949: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 950: `Harnessimp: look portal`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15562,7 +20577,7 @@ something moving on the "other side".
 
 </details>
 
-### Step 700: `Harnessimp: look small`
+### Step 951: `Harnessimp: look small`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15580,7 +20595,7 @@ Same on both (3 lines).
 
 </details>
 
-### Step 701: `Harnessimp: goto 2362`
+### Step 952: `Harnessimp: goto 2362`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15604,7 +20619,25 @@ A minotaur guard catches you trespassing and attacks!
 
 </details>
 
-### Step 702: `Harnessimp: look gate`
+### Step 953: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 954: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15624,13 +20657,13 @@ are half man and half bull.
 
 </details>
 
-### Step 703: `Harnessimp: goto 2366`
+### Step 955: `Harnessimp: goto 2366`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (10 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -15642,14 +20675,31 @@ appears to be a small tavern. Bright lights shine through the windows. Small
 streets also lead north and east.
 A small sign hangs outside the tavern.
 A minotaur guard catches you trespassing and attacks!
-The lightning has stopped.
 
 <<20>>
 ```
 
 </details>
 
-### Step 704: `Harnessimp: look sign`
+### Step 956: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 957: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15672,7 +20722,7 @@ Same on both (8 lines).
 
 </details>
 
-### Step 705: `Harnessimp: goto 2367`
+### Step 958: `Harnessimp: goto 2367`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15698,7 +20748,25 @@ A minotaur citizen is here, hurrying through the icy streets.
 
 </details>
 
-### Step 706: `Harnessimp: look sign`
+### Step 959: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 960: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15719,7 +20787,7 @@ Same on both (6 lines).
 
 </details>
 
-### Step 707: `Harnessimp: goto 2372`
+### Step 961: `Harnessimp: goto 2372`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15742,7 +20810,25 @@ east.
 
 </details>
 
-### Step 708: `Harnessimp: look red`
+### Step 962: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 963: `Harnessimp: look red`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15760,7 +20846,7 @@ It looks like it leads back to the hall.
 
 </details>
 
-### Step 709: `Harnessimp: goto 2373`
+### Step 964: `Harnessimp: goto 2373`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15782,7 +20868,25 @@ is used for unholy purposes. A black door leads east.
 
 </details>
 
-### Step 710: `Harnessimp: look black`
+### Step 965: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 966: `Harnessimp: look black`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15800,7 +20904,7 @@ It looks like it leads back to the hall.
 
 </details>
 
-### Step 711: `Harnessimp: goto 2374`
+### Step 967: `Harnessimp: goto 2374`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15822,7 +20926,25 @@ lives here. A white door leads east.
 
 </details>
 
-### Step 712: `Harnessimp: look white`
+### Step 968: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 969: `Harnessimp: look white`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15840,7 +20962,7 @@ It looks like it leads out to the hall.
 
 </details>
 
-### Step 713: `Harnessimp: goto 2383`
+### Step 970: `Harnessimp: goto 2383`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15864,7 +20986,25 @@ The royal minotaur guard considers you an intruder and attacks!
 
 </details>
 
-### Step 714: `Harnessimp: look throne`
+### Step 971: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 972: `Harnessimp: look throne`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15882,7 +21022,7 @@ The golden throne is huge. It takes up the whole wall.........
 
 </details>
 
-### Step 715: `Harnessimp: goto 2385`
+### Step 973: `Harnessimp: goto 2385`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15904,7 +21044,25 @@ The elite minotaur guard sees you and attacks!
 
 </details>
 
-### Step 716: `Harnessimp: look huge`
+### Step 974: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 975: `Harnessimp: look huge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15922,7 +21080,7 @@ A very formidable looking door.
 
 </details>
 
-### Step 717: `Harnessimp: look gold`
+### Step 976: `Harnessimp: look gold`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15940,7 +21098,7 @@ Looks like the back of a secret door of sorts.
 
 </details>
 
-### Step 718: `Harnessimp: goto 2386`
+### Step 977: `Harnessimp: goto 2386`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15962,7 +21120,25 @@ huge stone door stands in the west wall.
 
 </details>
 
-### Step 719: `Harnessimp: look door`
+### Step 978: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 979: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15980,7 +21156,7 @@ A huge stone door.......
 
 </details>
 
-### Step 720: `Harnessimp: goto 2388`
+### Step 980: `Harnessimp: goto 2388`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16002,7 +21178,25 @@ itself leads south and north.
 
 </details>
 
-### Step 721: `Harnessimp: look yellow`
+### Step 981: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 982: `Harnessimp: look yellow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16020,7 +21214,7 @@ You see a yellow door. It has the name "Sumaron" written on it.
 
 </details>
 
-### Step 722: `Harnessimp: look red`
+### Step 983: `Harnessimp: look red`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16038,7 +21232,7 @@ You see a red door. It has the name "Gorak" written on it.
 
 </details>
 
-### Step 723: `Harnessimp: goto 2389`
+### Step 984: `Harnessimp: goto 2389`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16059,7 +21253,25 @@ black door. The hall itself leads north and south.
 
 </details>
 
-### Step 724: `Harnessimp: look maroon`
+### Step 985: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 986: `Harnessimp: look maroon`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16077,7 +21289,7 @@ You see a maroon door here. It has the name "Amyrok" written on it.
 
 </details>
 
-### Step 725: `Harnessimp: look black`
+### Step 987: `Harnessimp: look black`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16095,7 +21307,7 @@ You see a black door. It has the name "Darkoth" inscribed on it.
 
 </details>
 
-### Step 726: `Harnessimp: goto 2390`
+### Step 988: `Harnessimp: goto 2390`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16117,7 +21329,25 @@ A yellow door leads west.
 
 </details>
 
-### Step 727: `Harnessimp: look yellow`
+### Step 989: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 990: `Harnessimp: look yellow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16135,7 +21365,7 @@ It looks like it leads back to the hall.
 
 </details>
 
-### Step 728: `Harnessimp: goto 2391`
+### Step 991: `Harnessimp: goto 2391`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16158,7 +21388,25 @@ maroon door leads west.
 
 </details>
 
-### Step 729: `Harnessimp: look maroon`
+### Step 992: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 993: `Harnessimp: look maroon`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16176,7 +21424,7 @@ It looks like it leads back to the hall.
 
 </details>
 
-### Step 730: `Harnessimp: goto 2392`
+### Step 994: `Harnessimp: goto 2392`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16198,7 +21446,25 @@ south.
 
 </details>
 
-### Step 731: `Harnessimp: look green`
+### Step 995: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 996: `Harnessimp: look green`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16216,7 +21482,7 @@ You see a green door here. It has the name "Nasturn" written on it.
 
 </details>
 
-### Step 732: `Harnessimp: look white`
+### Step 997: `Harnessimp: look white`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16234,7 +21500,7 @@ You see a white door here. It has the name "Tyrgoth" inscribed on it.
 
 </details>
 
-### Step 733: `Harnessimp: goto 2394`
+### Step 998: `Harnessimp: goto 2394`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16256,7 +21522,25 @@ indoor garden. A green door leads west.
 
 </details>
 
-### Step 734: `Harnessimp: look green`
+### Step 999: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1000: `Harnessimp: look green`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16274,7 +21558,7 @@ It looks like it leads back to the hall.
 
 </details>
 
-### Step 735: `Harnessimp: goto 2397`
+### Step 1001: `Harnessimp: goto 2397`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16295,7 +21579,25 @@ itself leads north back along the rows of doors.
 
 </details>
 
-### Step 736: `Harnessimp: look grey`
+### Step 1002: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1003: `Harnessimp: look grey`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16313,7 +21615,7 @@ You see a grey door here. It has the name "Dorgar" written on it.
 
 </details>
 
-### Step 737: `Harnessimp: look brown`
+### Step 1004: `Harnessimp: look brown`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16331,7 +21633,7 @@ You see a brown door here. It has the name "Belrak" written on it.
 
 </details>
 
-### Step 738: `Harnessimp: goto 2398`
+### Step 1005: `Harnessimp: goto 2398`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16353,7 +21655,25 @@ nothing has ever entered this room and ever left again. A grey door leads west.
 
 </details>
 
-### Step 739: `Harnessimp: look grey`
+### Step 1006: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1007: `Harnessimp: look grey`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16371,7 +21691,7 @@ It looks like it leads back to the hall.
 
 </details>
 
-### Step 740: `Harnessimp: goto 2399`
+### Step 1008: `Harnessimp: goto 2399`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16393,7 +21713,25 @@ appears as though a woodsman of some sorts lives here. A brown door leads east.
 
 </details>
 
-### Step 741: `Harnessimp: look brown`
+### Step 1009: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1010: `Harnessimp: look brown`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16411,10 +21749,10 @@ It looks like it leads to the hall.
 
 </details>
 
-### Step 742: `Harnessimp: rngstat`
+### Step 1011: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2047, port 2047.
+RNG calls stock 3011, port 3011.
 
 #### Harnessimp
 
@@ -16430,7 +21768,7 @@ RNG calls: N
 
 </details>
 
-### Step 743: `Harnessimp: rngseed 9029`
+### Step 1012: `Harnessimp: rngseed 9029`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9029.
@@ -16448,7 +21786,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 744: `Harnessimp: goto 8301`
+### Step 1013: `Harnessimp: goto 8301`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16469,7 +21807,25 @@ here, torn apart both by battle and the elements.
 
 </details>
 
-### Step 745: `Harnessimp: look swamp`
+### Step 1014: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1015: `Harnessimp: look swamp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16488,7 +21844,7 @@ ground and air about you moist and fetid.
 
 </details>
 
-### Step 746: `Harnessimp: goto 8303`
+### Step 1016: `Harnessimp: goto 8303`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16513,7 +21869,25 @@ A swamp troll charges towards you.
 
 </details>
 
-### Step 747: `Harnessimp: look pieces`
+### Step 1017: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1018: `Harnessimp: look pieces`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16531,7 +21905,7 @@ You see severed limbs and spongy intestines.
 
 </details>
 
-### Step 748: `Harnessimp: look humanoid`
+### Step 1019: `Harnessimp: look humanoid`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16550,7 +21924,7 @@ like it came from the claw of some huge beast.
 
 </details>
 
-### Step 749: `Harnessimp: goto 8305`
+### Step 1020: `Harnessimp: goto 8305`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16577,7 +21951,25 @@ A rather small beast cringes in terror as it notices you.
 
 </details>
 
-### Step 750: `Harnessimp: look beasts`
+### Step 1021: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1022: `Harnessimp: look beasts`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16595,7 +21987,7 @@ You see a large creature, possibly a demon, flapping heavily above you.
 
 </details>
 
-### Step 751: `Harnessimp: goto 8306`
+### Step 1023: `Harnessimp: goto 8306`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16618,7 +22010,25 @@ A green troll attempts to get a hold on you.
 
 </details>
 
-### Step 752: `Harnessimp: look limb`
+### Step 1024: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1025: `Harnessimp: look limb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16636,7 +22046,7 @@ The limb looks like it is attached to a trap door in the ground.
 
 </details>
 
-### Step 753: `Harnessimp: goto 8307`
+### Step 1026: `Harnessimp: goto 8307`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16660,7 +22070,25 @@ An ogre stands here getting ready to beat in your face.
 
 </details>
 
-### Step 754: `Harnessimp: look corpses`
+### Step 1027: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1028: `Harnessimp: look corpses`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16679,7 +22107,7 @@ it is not for the likes of you...'
 
 </details>
 
-### Step 755: `Harnessimp: goto 8308`
+### Step 1029: `Harnessimp: goto 8308`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16703,7 +22131,25 @@ A swamp troll charges towards you.
 
 </details>
 
-### Step 756: `Harnessimp: look quicksand`
+### Step 1030: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1031: `Harnessimp: look quicksand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16721,7 +22167,7 @@ It looks deadly to the foolish.
 
 </details>
 
-### Step 757: `Harnessimp: look lights`
+### Step 1032: `Harnessimp: look lights`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16739,7 +22185,7 @@ From the stories you have heard, you recognize them as will-o-wisps.
 
 </details>
 
-### Step 758: `Harnessimp: goto 8309`
+### Step 1033: `Harnessimp: goto 8309`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16763,7 +22209,25 @@ A Marsh Hag is here.
 
 </details>
 
-### Step 759: `Harnessimp: look pond`
+### Step 1034: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1035: `Harnessimp: look pond`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16781,7 +22245,7 @@ It looks ALIVE ...
 
 </details>
 
-### Step 760: `Harnessimp: goto 8310`
+### Step 1036: `Harnessimp: goto 8310`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16806,7 +22270,25 @@ A huge hairy beast shambles towards you with death in his eyes.
 
 </details>
 
-### Step 761: `Harnessimp: look vegetation`
+### Step 1037: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1038: `Harnessimp: look vegetation`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16824,7 +22306,7 @@ It looks sentient.
 
 </details>
 
-### Step 762: `Harnessimp: look fortress`
+### Step 1039: `Harnessimp: look fortress`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16843,27 +22325,25 @@ northeast side, a window glows blue with magical energy.
 
 </details>
 
-### Step 763: `Harnessimp: look beast`
+### Step 1040: `Harnessimp: look beast`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-This huge beast stands about 20 feet in height and has huge green clawed
-appendages.
-A huge hairy beast is in excellent condition.
+It looks to be a demon of some foul breed.
 
 <<20>>
 ```
 
 </details>
 
-### Step 764: `Harnessimp: look clouds`
+### Step 1041: `Harnessimp: look clouds`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16881,7 +22361,7 @@ The clouds look dark and foreboding.
 
 </details>
 
-### Step 765: `Harnessimp: goto 8312`
+### Step 1042: `Harnessimp: goto 8312`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16903,7 +22383,25 @@ of tumescent vegetables, evil-smelling fruit trees, and malignant ferns.
 
 </details>
 
-### Step 766: `Harnessimp: look plant`
+### Step 1043: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1044: `Harnessimp: look plant`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16921,7 +22419,7 @@ They look rather violent, and snap at you when you come near.
 
 </details>
 
-### Step 767: `Harnessimp: goto 8313`
+### Step 1045: `Harnessimp: goto 8313`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16945,7 +22443,25 @@ An ogre stands here getting ready to beat in your face.
 
 </details>
 
-### Step 768: `Harnessimp: look monolith`
+### Step 1046: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1047: `Harnessimp: look monolith`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16964,7 +22480,7 @@ You have a strong feeling not to go within.
 
 </details>
 
-### Step 769: `Harnessimp: goto 8314`
+### Step 1048: `Harnessimp: goto 8314`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16985,7 +22501,25 @@ echoing as if from a great distance.
 
 </details>
 
-### Step 770: `Harnessimp: look monolith`
+### Step 1049: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1050: `Harnessimp: look monolith`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17003,7 +22537,7 @@ This is a huge obsidian stone block stuck in the marsh.
 
 </details>
 
-### Step 771: `Harnessimp: goto 8316`
+### Step 1051: `Harnessimp: goto 8316`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17024,7 +22558,25 @@ you.  You are not alone.
 
 </details>
 
-### Step 772: `Harnessimp: look north`
+### Step 1052: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1053: `Harnessimp: look north`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17043,7 +22595,7 @@ strange wild life.
 
 </details>
 
-### Step 773: `Harnessimp: goto 8317`
+### Step 1054: `Harnessimp: goto 8317`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17063,7 +22615,25 @@ lies an evil fortress.  You see figures walking along the battlements.
 
 </details>
 
-### Step 774: `Harnessimp: look fortress`
+### Step 1055: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1056: `Harnessimp: look fortress`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17081,10 +22651,10 @@ It is hewn of black stone and heavily fortified.
 
 </details>
 
-### Step 775: `Harnessimp: rngstat`
+### Step 1057: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1409, port 1409.
+RNG calls stock 1819, port 1819.
 
 #### Harnessimp
 
@@ -17100,7 +22670,7 @@ RNG calls: N
 
 </details>
 
-### Step 776: `Harnessimp: rngseed 9030`
+### Step 1058: `Harnessimp: rngseed 9030`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9030.
@@ -17118,7 +22688,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 777: `Harnessimp: goto 8016`
+### Step 1059: `Harnessimp: goto 8016`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17138,7 +22708,25 @@ with a sign next to the door.
 
 </details>
 
-### Step 778: `Harnessimp: look sign`
+### Step 1060: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1061: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17156,7 +22744,7 @@ Throt and Gleep's Megger Store est. 2107
 
 </details>
 
-### Step 779: `Harnessimp: goto 8026`
+### Step 1062: `Harnessimp: goto 8026`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17178,7 +22766,25 @@ There is also a sign next to the slot.
 
 </details>
 
-### Step 780: `Harnessimp: look sign`
+### Step 1063: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1064: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17196,7 +22802,7 @@ To open insert card.
 
 </details>
 
-### Step 781: `Harnessimp: goto 8027`
+### Step 1065: `Harnessimp: goto 8027`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17217,7 +22823,25 @@ Mr. Gleep is here wanting to know what you want.
 
 </details>
 
-### Step 782: `Harnessimp: look vault`
+### Step 1066: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1067: `Harnessimp: look vault`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17236,7 +22860,7 @@ however.
 
 </details>
 
-### Step 783: `Harnessimp: rngstat`
+### Step 1068: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
@@ -17255,7 +22879,7 @@ RNG calls: N
 
 </details>
 
-### Step 784: `Harnessimp: rngseed 9031`
+### Step 1069: `Harnessimp: rngseed 9031`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9031.
@@ -17273,7 +22897,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 785: `Harnessimp: goto 3505`
+### Step 1070: `Harnessimp: goto 3505`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17294,7 +22918,25 @@ treetops. The sprawl of Midgaard lies north of here.
 
 </details>
 
-### Step 786: `Harnessimp: look credits`
+### Step 1071: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1072: `Harnessimp: look credits`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17317,7 +22959,7 @@ Same on both (8 lines).
 
 </details>
 
-### Step 787: `Harnessimp: goto 3521`
+### Step 1073: `Harnessimp: goto 3521`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17341,7 +22983,25 @@ A monstrous wyvern slowly circles just above your head.
 
 </details>
 
-### Step 788: `Harnessimp: look carcass`
+### Step 1074: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1075: `Harnessimp: look carcass`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17362,7 +23022,7 @@ their systems.
 
 </details>
 
-### Step 789: `Harnessimp: goto 3554`
+### Step 1076: `Harnessimp: goto 3554`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17382,7 +23042,25 @@ and leaves thrown into a pile here, probably serving as a bed.
 
 </details>
 
-### Step 790: `Harnessimp: look twigs`
+### Step 1077: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1078: `Harnessimp: look twigs`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17401,7 +23079,7 @@ some small humanoid.
 
 </details>
 
-### Step 791: `Harnessimp: goto 3570`
+### Step 1079: `Harnessimp: goto 3570`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17424,7 +23102,25 @@ return to the forest.
 
 </details>
 
-### Step 792: `Harnessimp: look credits`
+### Step 1080: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1081: `Harnessimp: look credits`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17447,7 +23143,7 @@ Same on both (8 lines).
 
 </details>
 
-### Step 793: `Harnessimp: look sign`
+### Step 1082: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17466,10 +23162,10 @@ The sign reads:
 
 </details>
 
-### Step 794: `Harnessimp: rngstat`
+### Step 1083: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 0, port 0.
+RNG calls stock 640, port 640.
 
 #### Harnessimp
 
@@ -17485,7 +23181,7 @@ RNG calls: N
 
 </details>
 
-### Step 795: `Harnessimp: rngseed 9032`
+### Step 1084: `Harnessimp: rngseed 9032`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9032.
@@ -17503,7 +23199,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 796: `Harnessimp: goto 5300`
+### Step 1085: `Harnessimp: goto 5300`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17531,7 +23227,25 @@ A pet lamia stands here waiting for her next command.
 
 </details>
 
-### Step 797: `Harnessimp: look plaque`
+### Step 1086: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1087: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17551,7 +23265,7 @@ copyright 1993
 
 </details>
 
-### Step 798: `Harnessimp: goto 5371`
+### Step 1088: `Harnessimp: goto 5371`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17574,7 +23288,25 @@ A druid is here in meditation.
 
 </details>
 
-### Step 799: `Harnessimp: look foundation`
+### Step 1089: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1090: `Harnessimp: look foundation`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17596,7 +23328,7 @@ foundation.
 
 </details>
 
-### Step 800: `Harnessimp: goto 5372`
+### Step 1091: `Harnessimp: goto 5372`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17621,7 +23353,25 @@ A druidess peers at you.
 
 </details>
 
-### Step 801: `Harnessimp: look foundation`
+### Step 1092: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1093: `Harnessimp: look foundation`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17643,7 +23393,7 @@ foundation.
 
 </details>
 
-### Step 802: `Harnessimp: goto 5373`
+### Step 1094: `Harnessimp: goto 5373`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17669,7 +23419,25 @@ A small bunny pokes from bush to bush.
 
 </details>
 
-### Step 803: `Harnessimp: look dome`
+### Step 1095: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1096: `Harnessimp: look dome`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17691,7 +23459,7 @@ foundation.
 
 </details>
 
-### Step 804: `Harnessimp: goto 5374`
+### Step 1097: `Harnessimp: goto 5374`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17715,7 +23483,25 @@ A druidess peers at you.
 
 </details>
 
-### Step 805: `Harnessimp: look dome`
+### Step 1098: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1099: `Harnessimp: look dome`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17737,7 +23523,7 @@ foundation.
 
 </details>
 
-### Step 806: `Harnessimp: goto 5379`
+### Step 1100: `Harnessimp: goto 5379`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17762,7 +23548,25 @@ mound upon which the temple is built and ends on the temple square below.
 
 </details>
 
-### Step 807: `Harnessimp: look plaque`
+### Step 1101: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1102: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17782,7 +23586,7 @@ Hatchet, Kahn, and Furey of MERC Industries to be run by any MERC Mud.
 
 </details>
 
-### Step 808: `Harnessimp: goto 5381`
+### Step 1103: `Harnessimp: goto 5381`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17805,7 +23609,25 @@ A cityguard stands here.
 
 </details>
 
-### Step 809: `Harnessimp: look statue`
+### Step 1104: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1105: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17824,7 +23646,7 @@ mascot.
 
 </details>
 
-### Step 810: `Harnessimp: goto 5384`
+### Step 1106: `Harnessimp: goto 5384`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17846,7 +23668,25 @@ A cityguard is here, guarding the gate.
 
 </details>
 
-### Step 811: `Harnessimp: look wall`
+### Step 1107: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1108: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17865,7 +23705,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 812: `Harnessimp: look tower`
+### Step 1109: `Harnessimp: look tower`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17884,7 +23724,7 @@ each other with some kind of mortar, just like the city wall.
 
 </details>
 
-### Step 813: `Harnessimp: look gate`
+### Step 1110: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17904,7 +23744,7 @@ doors is equipped with a very big lock.
 
 </details>
 
-### Step 814: `Harnessimp: look bridge`
+### Step 1111: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17923,7 +23763,7 @@ from one tower to the other.
 
 </details>
 
-### Step 815: `Harnessimp: goto 5385`
+### Step 1112: `Harnessimp: goto 5385`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17944,7 +23784,25 @@ plains stretch out in the distance.
 
 </details>
 
-### Step 816: `Harnessimp: look wall`
+### Step 1113: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1114: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17963,7 +23821,7 @@ some kind of mortar.  It is far too high to climb.
 
 </details>
 
-### Step 817: `Harnessimp: look tower`
+### Step 1115: `Harnessimp: look tower`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17982,7 +23840,7 @@ each other with some kind of mortar, just like the city wall.
 
 </details>
 
-### Step 818: `Harnessimp: look gate`
+### Step 1116: `Harnessimp: look gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18002,7 +23860,7 @@ doors is equipped with a very big lock.
 
 </details>
 
-### Step 819: `Harnessimp: look bridge`
+### Step 1117: `Harnessimp: look bridge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18021,7 +23879,7 @@ from one tower to the other.
 
 </details>
 
-### Step 820: `Harnessimp: goto 5386`
+### Step 1118: `Harnessimp: goto 5386`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18042,7 +23900,25 @@ behind it is a ten foot tall sitting statue of Odin, the King of the Gods.
 
 </details>
 
-### Step 821: `Harnessimp: look statue`
+### Step 1119: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1120: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18063,7 +23939,7 @@ and at his feet are his wolves Gere and Freke.
 
 </details>
 
-### Step 822: `Harnessimp: look altar`
+### Step 1121: `Harnessimp: look altar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18082,10 +23958,10 @@ single block of white virgin marble.
 
 </details>
 
-### Step 823: `Harnessimp: rngstat`
+### Step 1122: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1681, port 1681.
+RNG calls stock 2186, port 2186.
 
 #### Harnessimp
 
@@ -18101,7 +23977,7 @@ RNG calls: N
 
 </details>
 
-### Step 824: `Harnessimp: rngseed 9034`
+### Step 1123: `Harnessimp: rngseed 9034`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9034.
@@ -18119,7 +23995,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 825: `Harnessimp: goto 4002`
+### Step 1124: `Harnessimp: goto 4002`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18143,7 +24019,25 @@ the north marking the entrance to a cave (or a grave :-).
 
 </details>
 
-### Step 826: `Harnessimp: look sign`
+### Step 1125: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1126: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18175,7 +24069,7 @@ The sign says:
 
 </details>
 
-### Step 827: `Harnessimp: look bushes`
+### Step 1127: `Harnessimp: look bushes`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18193,7 +24087,7 @@ Small crippled bushes desperately trying to grow south.
 
 </details>
 
-### Step 828: `Harnessimp: goto 4010`
+### Step 1128: `Harnessimp: goto 4010`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18219,7 +24113,25 @@ To the north a small tunnel continues into the mountain.
 
 </details>
 
-### Step 829: `Harnessimp: look tombstone`
+### Step 1129: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1130: `Harnessimp: look tombstone`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18239,7 +24151,7 @@ The stone is inscribed with the unfortunate player's famous last words:
 
 </details>
 
-### Step 830: `Harnessimp: goto 4018`
+### Step 1131: `Harnessimp: goto 4018`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18259,7 +24171,25 @@ notice a large pile of bones in the corner.
 
 </details>
 
-### Step 831: `Harnessimp: look pile`
+### Step 1132: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1133: `Harnessimp: look pile`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18277,7 +24207,7 @@ Some of the bones are human!
 
 </details>
 
-### Step 832: `Harnessimp: goto 4031`
+### Step 1134: `Harnessimp: goto 4031`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18297,7 +24227,25 @@ the south. In the mountain there is a cave.
 
 </details>
 
-### Step 833: `Harnessimp: look cave`
+### Step 1135: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1136: `Harnessimp: look cave`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18315,7 +24263,7 @@ Well it doesn't look nice, but it's the only way out.
 
 </details>
 
-### Step 834: `Harnessimp: goto 4160`
+### Step 1137: `Harnessimp: goto 4160`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18336,7 +24284,25 @@ A large orc growls in your face.
 
 </details>
 
-### Step 835: `Harnessimp: look inscription`
+### Step 1138: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1139: `Harnessimp: look inscription`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18362,10 +24328,10 @@ dragon breathed poison gas; we are also going to die soon.
 
 </details>
 
-### Step 836: `Harnessimp: rngstat`
+### Step 1140: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 871, port 871.
+RNG calls stock 754, port 754.
 
 #### Harnessimp
 
@@ -18381,7 +24347,7 @@ RNG calls: N
 
 </details>
 
-### Step 837: `Harnessimp: rngseed 9035`
+### Step 1141: `Harnessimp: rngseed 9035`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9035.
@@ -18399,7 +24365,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 838: `Harnessimp: goto 9501`
+### Step 1142: `Harnessimp: goto 9501`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18423,7 +24389,7 @@ A dark skinned, veiled woman greets you from behind the desk.
 
 </details>
 
-### Step 839: `Harnessimp: look 4.picture`
+### Step 1143: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18434,68 +24400,91 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+Ok.
 
 <<20>>
 ```
 
 </details>
 
-### Step 840: `Harnessimp: look 3.picture`
+### Step 1144: `Harnessimp: look 1.4.picture`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+You see a picture of Loki... at least you think it's Loki.
+He seems to be hiding from the camera.
 
 <<20>>
 ```
 
 </details>
 
-### Step 841: `Harnessimp: look 2.picture`
+### Step 1145: `Harnessimp: look 1.3.picture`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+You see a picture of Hammor on the front porch of the Danjerhaus,
+drinking a guinness stout and petting Big Guy the Cat.
 
 <<20>>
 ```
 
 </details>
 
-### Step 842: `Harnessimp: look 1.1picture`
+### Step 1146: `Harnessimp: look 1.2.picture`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+You see a picture of Shark standing behind his desk screaming at a newbie.
+Through a window in the back you see a large aquarium. The newbie seems to
+be cowering in fear.
 
 <<20>>
 ```
 
 </details>
 
-### Step 843: `Harnessimp: goto 9502`
+### Step 1147: `Harnessimp: look 1.1.1picture`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+You see a picture of Felix here, standing before the arena.
+He seems to be doing a body count.
+
+<<20>>
+```
+
+</details>
+
+### Step 1148: `Harnessimp: goto 9502`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18523,7 +24512,42 @@ An old withered mage/bartender leans against the bar.
 
 </details>
 
-### Step 844: `Harnessimp: look bar`
+### Step 1149: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1150: `Harnessimp: purge bartender`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 1151: `Harnessimp: look bar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18534,15 +24558,15 @@ Same on both (4 lines).
 <details><summary>output</summary>
 
 ```text
-He looks distracted as he pours five drinks at once without error.
-The withered mage/bartender is in excellent condition.
+The bar looks slightly out of place and you can only assume the powerful
+magic of the bartender allows it to revolve.
 
 <<20>>
 ```
 
 </details>
 
-### Step 845: `Harnessimp: goto 9506`
+### Step 1152: `Harnessimp: goto 9506`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18566,7 +24590,25 @@ A small man walks around scribbling in a notebook.
 
 </details>
 
-### Step 846: `Harnessimp: look statue`
+### Step 1153: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1154: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18586,7 +24628,7 @@ The Mighty Beholder is in Excellent condition.
 
 </details>
 
-### Step 847: `Harnessimp: goto 9526`
+### Step 1155: `Harnessimp: goto 9526`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18608,7 +24650,25 @@ On the wall of the store is a poster.
 
 </details>
 
-### Step 848: `Harnessimp: look poster`
+### Step 1156: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1157: `Harnessimp: look poster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18629,7 +24689,7 @@ THE SULTAN REMINDS YOU TO PAY YOUR TAXES!
 
 </details>
 
-### Step 849: `Harnessimp: goto 9528`
+### Step 1158: `Harnessimp: goto 9528`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18652,7 +24712,25 @@ A tourist stands here looking lost.
 
 </details>
 
-### Step 850: `Harnessimp: look sign`
+### Step 1159: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1160: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18672,7 +24750,7 @@ NO LOITERING!
 
 </details>
 
-### Step 851: `Harnessimp: goto 9542`
+### Step 1161: `Harnessimp: goto 9542`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18694,7 +24772,25 @@ notice a small sign hanging over the dump.
 
 </details>
 
-### Step 852: `Harnessimp: look sign`
+### Step 1162: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1163: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18721,7 +24817,7 @@ Same on both (12 lines).
 
 </details>
 
-### Step 853: `Harnessimp: goto 9569`
+### Step 1164: `Harnessimp: goto 9569`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18742,7 +24838,25 @@ A small harmless feline searches for food.
 
 </details>
 
-### Step 854: `Harnessimp: look footprint`
+### Step 1165: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1166: `Harnessimp: look footprint`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18760,7 +24874,7 @@ Kind of looks like a yeti has been here....  Hmmmm.
 
 </details>
 
-### Step 855: `Harnessimp: goto 9571`
+### Step 1167: `Harnessimp: goto 9571`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18781,7 +24895,25 @@ in need of repair.  In the road is a small pothole.
 
 </details>
 
-### Step 856: `Harnessimp: look pothole`
+### Step 1168: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1169: `Harnessimp: look pothole`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18800,7 +24932,7 @@ You poor or something?
 
 </details>
 
-### Step 857: `Harnessimp: goto 9590`
+### Step 1170: `Harnessimp: goto 9590`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18819,7 +24951,25 @@ Dark Passage [Room 9590]
 
 </details>
 
-### Step 858: `Harnessimp: look boulder`
+### Step 1171: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1172: `Harnessimp: look boulder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18838,7 +24988,7 @@ perfect round hole.
 
 </details>
 
-### Step 859: `Harnessimp: goto 9591`
+### Step 1173: `Harnessimp: goto 9591`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18859,7 +25009,25 @@ trap door in the ceiling. The passage continues west from here.
 
 </details>
 
-### Step 860: `Harnessimp: look fire`
+### Step 1174: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1175: `Harnessimp: look fire`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18880,7 +25048,7 @@ at the base of the flames.
 
 </details>
 
-### Step 861: `Harnessimp: goto 9592`
+### Step 1176: `Harnessimp: goto 9592`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18899,7 +25067,25 @@ Underground [Room 9592]
 
 </details>
 
-### Step 862: `Harnessimp: look cloud`
+### Step 1177: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1178: `Harnessimp: look cloud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18918,7 +25104,7 @@ in and out. Perhaps this is somehow the entrance to the next challenge
 
 </details>
 
-### Step 863: `Harnessimp: goto 9605`
+### Step 1179: `Harnessimp: goto 9605`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18940,7 +25126,25 @@ Loki, the highest god in all the lands.
 
 </details>
 
-### Step 864: `Harnessimp: look statue`
+### Step 1180: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1181: `Harnessimp: look statue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18959,7 +25163,7 @@ lands.  He seems pleased.
 
 </details>
 
-### Step 865: `Harnessimp: goto 9614`
+### Step 1182: `Harnessimp: goto 9614`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18983,7 +25187,25 @@ A small harmless feline searches for food.
 
 </details>
 
-### Step 866: `Harnessimp: look note`
+### Step 1183: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1184: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19005,7 +25227,7 @@ BUY : Akheem's FAVORITE command lets you have an item for his low low price.
 
 </details>
 
-### Step 867: `Harnessimp: goto 9615`
+### Step 1185: `Harnessimp: goto 9615`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19030,7 +25252,25 @@ A bodyguard stands here.
 
 </details>
 
-### Step 868: `Harnessimp: look note`
+### Step 1186: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1187: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19053,7 +25293,7 @@ BUY : Vera's FAVORITE command lets you have an item for her low low price.
 
 </details>
 
-### Step 869: `Harnessimp: goto 9622`
+### Step 1188: `Harnessimp: goto 9622`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19078,7 +25318,25 @@ A vulture circles above you.
 
 </details>
 
-### Step 870: `Harnessimp: look vat`
+### Step 1189: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1190: `Harnessimp: look vat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19096,7 +25354,7 @@ You think you hear noises from the vat....nah.
 
 </details>
 
-### Step 871: `Harnessimp: look note`
+### Step 1191: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19119,7 +25377,7 @@ BUY : Butch's FAVORITE command lets you have an item for his low low price.
 
 </details>
 
-### Step 872: `Harnessimp: goto 9623`
+### Step 1192: `Harnessimp: goto 9623`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19144,7 +25402,25 @@ A vulture circles above you.
 
 </details>
 
-### Step 873: `Harnessimp: look note`
+### Step 1193: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1194: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19167,7 +25443,7 @@ BUY : Elvira's FAVORITE command lets you have an item for her low low price.
 
 </details>
 
-### Step 874: `Harnessimp: goto 9624`
+### Step 1195: `Harnessimp: goto 9624`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19191,7 +25467,25 @@ A vulture circles above you.
 
 </details>
 
-### Step 875: `Harnessimp: look sign`
+### Step 1196: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1197: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19213,7 +25507,7 @@ BUY  -Allows you to rid youself of excessive cash.
 
 </details>
 
-### Step 876: `Harnessimp: goto 9629`
+### Step 1198: `Harnessimp: goto 9629`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19239,7 +25533,25 @@ Abdul stands here, waiting to help you.
 
 </details>
 
-### Step 877: `Harnessimp: look note`
+### Step 1199: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1200: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19262,7 +25574,7 @@ BUY : Abdul's FAVORITE command lets you have an item for his low low price.
 
 </details>
 
-### Step 878: `Harnessimp: goto 9636`
+### Step 1201: `Harnessimp: goto 9636`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19287,7 +25599,25 @@ A nomad merchant looks you over.
 
 </details>
 
-### Step 879: `Harnessimp: look note`
+### Step 1202: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1203: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19310,13 +25640,13 @@ BUY : Igor's FAVORITE command lets you have an item for his low low price.
 
 </details>
 
-### Step 880: `Harnessimp: goto 9637`
+### Step 1204: `Harnessimp: goto 9637`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -19325,6 +25655,7 @@ Ye Old Leather Shoppe [Room 9637]
   You are standing on a thick oriental rug surrounded on all sides by racks
 of numerous leather goods. A few women sit on leather cushions sewing in
 some detail work on custom ordered jackets.  There is a note on the counter.
+Kareem the Dwarven Mercenary stands here.
 Stitch, the leather dude reclines in his chair.
 
 <<20>>
@@ -19332,7 +25663,25 @@ Stitch, the leather dude reclines in his chair.
 
 </details>
 
-### Step 881: `Harnessimp: look note`
+### Step 1205: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1206: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19355,7 +25704,7 @@ BUY :  buy an item for an outrageous price.
 
 </details>
 
-### Step 882: `Harnessimp: goto 9638`
+### Step 1207: `Harnessimp: goto 9638`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19380,7 +25729,25 @@ A large half-orc with a patch over one eye pours beer behind the counter
 
 </details>
 
-### Step 883: `Harnessimp: look sign`
+### Step 1208: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1209: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19401,7 +25768,7 @@ BUY :  buy something drinkable.
 
 </details>
 
-### Step 884: `Harnessimp: goto 9642`
+### Step 1210: `Harnessimp: goto 9642`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19424,7 +25791,25 @@ An old captain rests here carving on a stick.
 
 </details>
 
-### Step 885: `Harnessimp: look note`
+### Step 1211: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1212: `Harnessimp: look note`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19448,7 +25833,7 @@ ice.
 
 </details>
 
-### Step 886: `Harnessimp: goto 9644`
+### Step 1213: `Harnessimp: goto 9644`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19472,7 +25857,25 @@ The blacksmith stands here pumping air into his fire.
 
 </details>
 
-### Step 887: `Harnessimp: look letters`
+### Step 1214: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1215: `Harnessimp: look letters`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19495,7 +25898,7 @@ BUY : buy an item from the blacksmith for a fair price
 
 </details>
 
-### Step 888: `Harnessimp: goto 9652`
+### Step 1216: `Harnessimp: goto 9652`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19517,7 +25920,7 @@ drink.  There is still a banner on the wall.
 
 </details>
 
-### Step 889: `Harnessimp: look banner`
+### Step 1217: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19528,14 +25931,36 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
-This is the official Merc war banner to see you through the darkest realm!
+Ok.
 
 <<20>>
 ```
 
 </details>
 
-### Step 890: `Harnessimp: goto 9664`
+### Step 1218: `Harnessimp: look banner`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+========================================================================
+
+		H A P P Y   B I R T H D A Y   T O   U S
+
+========================================================================
+
+<<20>>
+```
+
+</details>
+
+### Step 1219: `Harnessimp: goto 9664`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19558,7 +25983,25 @@ the shapes they need.  You notice a small message on a wall.
 
 </details>
 
-### Step 891: `Harnessimp: look message`
+### Step 1220: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1221: `Harnessimp: look message`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19576,7 +26019,7 @@ I hate being a Tanner
 
 </details>
 
-### Step 892: `Harnessimp: goto 9665`
+### Step 1222: `Harnessimp: goto 9665`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19597,7 +26040,25 @@ golden plaque above the door.
 
 </details>
 
-### Step 893: `Harnessimp: look plaque`
+### Step 1223: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1224: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19618,7 +26079,7 @@ The Holy Shrine of Allah
 
 </details>
 
-### Step 894: `Harnessimp: goto 9676`
+### Step 1225: `Harnessimp: goto 9676`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19641,7 +26102,25 @@ hallway.
 
 </details>
 
-### Step 895: `Harnessimp: look window`
+### Step 1226: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1227: `Harnessimp: look window`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19660,7 +26139,7 @@ seperate the walls of the palace from the building itself.
 
 </details>
 
-### Step 896: `Harnessimp: look mirror`
+### Step 1228: `Harnessimp: look mirror`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19678,7 +26157,7 @@ You see a the fighting image of some armor clad humanoid wielding a weapon.
 
 </details>
 
-### Step 897: `Harnessimp: goto 9678`
+### Step 1229: `Harnessimp: goto 9678`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19703,7 +26182,25 @@ A small elf stands here tending the garden.
 
 </details>
 
-### Step 898: `Harnessimp: look sign`
+### Step 1230: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1231: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19738,7 +26235,7 @@ Same on both (20 lines).
 
 </details>
 
-### Step 899: `Harnessimp: goto 9679`
+### Step 1232: `Harnessimp: goto 9679`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19760,7 +26257,25 @@ with a plaque mounted over it.
 
 </details>
 
-### Step 900: `Harnessimp: look plaque`
+### Step 1233: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1234: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19783,10 +26298,10 @@ ART EXHIBIT
 
 </details>
 
-### Step 901: `Harnessimp: rngstat`
+### Step 1235: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 4075, port 4075.
+RNG calls stock 5319, port 5319.
 
 #### Harnessimp
 
@@ -19802,7 +26317,7 @@ RNG calls: N
 
 </details>
 
-### Step 902: `Harnessimp: rngseed 9036`
+### Step 1236: `Harnessimp: rngseed 9036`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9036.
@@ -19820,7 +26335,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 903: `Harnessimp: goto 9012`
+### Step 1237: `Harnessimp: goto 9012`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19842,7 +26357,25 @@ A quadrone is here watching for trespassers.
 
 </details>
 
-### Step 904: `Harnessimp: look sign`
+### Step 1238: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1239: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19863,7 +26396,7 @@ enter the Tower of Nirvana.
 
 </details>
 
-### Step 905: `Harnessimp: goto 9013`
+### Step 1240: `Harnessimp: goto 9013`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19884,7 +26417,25 @@ A tridrone is here doing a menial task.
 
 </details>
 
-### Step 906: `Harnessimp: look sign`
+### Step 1241: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1242: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19905,7 +26456,7 @@ should attempt to enter the Tower of Nirvana.
 
 </details>
 
-### Step 907: `Harnessimp: rngstat`
+### Step 1243: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
@@ -19924,7 +26475,7 @@ RNG calls: N
 
 </details>
 
-### Step 908: `Harnessimp: rngseed 9037`
+### Step 1244: `Harnessimp: rngseed 9037`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9037.
@@ -19942,7 +26493,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 909: `Harnessimp: goto 5577`
+### Step 1245: `Harnessimp: goto 5577`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19965,7 +26516,25 @@ You notice that there are no exits from this room.
 
 </details>
 
-### Step 910: `Harnessimp: look friend`
+### Step 1246: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1247: `Harnessimp: look friend`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19984,7 +26553,7 @@ Ezzard, Mike, Sprocket and Stormbringer.
 
 </details>
 
-### Step 911: `Harnessimp: look foe`
+### Step 1248: `Harnessimp: look foe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20004,7 +26573,7 @@ It has the letters R.I.P. inscripted underneath.
 
 </details>
 
-### Step 912: `Harnessimp: look pictures`
+### Step 1249: `Harnessimp: look pictures`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20024,10 +26593,10 @@ R.I.P. inscripted underneath them.
 
 </details>
 
-### Step 913: `Harnessimp: rngstat`
+### Step 1250: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1028, port 1028.
+RNG calls stock 891, port 891.
 
 #### Harnessimp
 
@@ -20043,7 +26612,7 @@ RNG calls: N
 
 </details>
 
-### Step 914: `Harnessimp: rngseed 9038`
+### Step 1251: `Harnessimp: rngseed 9038`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9038.
@@ -20061,7 +26630,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 915: `Harnessimp: goto 910`
+### Step 1252: `Harnessimp: goto 910`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20083,7 +26652,25 @@ just a myth, but here he is ... you wonder who else lives in this castle.
 
 </details>
 
-### Step 916: `Harnessimp: look throne`
+### Step 1253: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1254: `Harnessimp: look throne`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20103,7 +26690,7 @@ you could slide it?
 
 </details>
 
-### Step 917: `Harnessimp: rngstat`
+### Step 1255: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
@@ -20122,7 +26709,7 @@ RNG calls: N
 
 </details>
 
-### Step 918: `Harnessimp: rngseed 9039`
+### Step 1256: `Harnessimp: rngseed 9039`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9039.
@@ -20140,7 +26727,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 919: `Harnessimp: goto 8700`
+### Step 1257: `Harnessimp: goto 8700`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20160,7 +26747,25 @@ Rising out of the sand to the east you see a mighty pyramid.
 
 </details>
 
-### Step 920: `Harnessimp: look pyramid`
+### Step 1258: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1259: `Harnessimp: look pyramid`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20178,7 +26783,7 @@ The massive pyramid rises out of the sand, a monument to long-dead pharoahs.
 
 </details>
 
-### Step 921: `Harnessimp: goto 8701`
+### Step 1260: `Harnessimp: goto 8701`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20200,7 +26805,25 @@ to climb it.
 
 </details>
 
-### Step 922: `Harnessimp: look pyramid`
+### Step 1261: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1262: `Harnessimp: look pyramid`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20218,7 +26841,7 @@ You wonder how anyone could have built such a massive thing out in this heat.
 
 </details>
 
-### Step 923: `Harnessimp: goto 8702`
+### Step 1263: `Harnessimp: goto 8702`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20240,7 +26863,25 @@ A small, poisonous asp slithers over your feet.
 
 </details>
 
-### Step 924: `Harnessimp: look pyramid`
+### Step 1264: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1265: `Harnessimp: look pyramid`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20258,7 +26899,7 @@ You wonder how anyone could have built such a massive thing out in this heat.
 
 </details>
 
-### Step 925: `Harnessimp: goto 8703`
+### Step 1266: `Harnessimp: goto 8703`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20280,7 +26921,25 @@ A cobra snake rears up and opens its fearsome hood.
 
 </details>
 
-### Step 926: `Harnessimp: look pyramid`
+### Step 1267: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1268: `Harnessimp: look pyramid`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20298,7 +26957,7 @@ You wonder how anyone could have built such a massive thing out in this heat.
 
 </details>
 
-### Step 927: `Harnessimp: goto 8704`
+### Step 1269: `Harnessimp: goto 8704`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20319,7 +26978,25 @@ are having trouble keeping from sliding down into the sands below.
 
 </details>
 
-### Step 928: `Harnessimp: look pyramid`
+### Step 1270: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1271: `Harnessimp: look pyramid`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20337,7 +27014,7 @@ You wonder how anyone could have built such a massive thing out in this heat.
 
 </details>
 
-### Step 929: `Harnessimp: goto 8705`
+### Step 1272: `Harnessimp: goto 8705`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20360,7 +27037,25 @@ A small, poisonous asp slithers over your feet.
 
 </details>
 
-### Step 930: `Harnessimp: look pyramid`
+### Step 1273: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1274: `Harnessimp: look pyramid`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20378,7 +27073,7 @@ You wonder how anyone could have built such a massive thing out in this heat.
 
 </details>
 
-### Step 931: `Harnessimp: goto 8706`
+### Step 1275: `Harnessimp: goto 8706`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20401,7 +27096,25 @@ A small mongoose slinks along the ground, hunting snakes.
 
 </details>
 
-### Step 932: `Harnessimp: look plaque`
+### Step 1276: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1277: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20420,7 +27133,7 @@ This area (Great Pyramid) written by Andersen.
 
 </details>
 
-### Step 933: `Harnessimp: look stones`
+### Step 1278: `Harnessimp: look stones`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20440,7 +27153,7 @@ section up and get inside!
 
 </details>
 
-### Step 934: `Harnessimp: goto 8708`
+### Step 1279: `Harnessimp: goto 8708`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20462,7 +27175,25 @@ stones of the ceiling.
 
 </details>
 
-### Step 935: `Harnessimp: look stones`
+### Step 1280: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1281: `Harnessimp: look stones`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20482,7 +27213,7 @@ section up and get outside!
 
 </details>
 
-### Step 936: `Harnessimp: goto 8709`
+### Step 1282: `Harnessimp: goto 8709`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20507,7 +27238,25 @@ The pyramid watcher protects the tombs from intruders.
 
 </details>
 
-### Step 937: `Harnessimp: look sigils`
+### Step 1283: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1284: `Harnessimp: look sigils`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20528,7 +27277,7 @@ warning.
 
 </details>
 
-### Step 938: `Harnessimp: look door`
+### Step 1285: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20547,7 +27296,7 @@ you not to proceed any further.
 
 </details>
 
-### Step 939: `Harnessimp: goto 8717`
+### Step 1286: `Harnessimp: goto 8717`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20574,7 +27323,25 @@ small rocky crevasse.
 
 </details>
 
-### Step 940: `Harnessimp: look bones`
+### Step 1287: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1288: `Harnessimp: look bones`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20593,7 +27360,7 @@ of adventurers, thieves, and creatures that did not survive the fall.
 
 </details>
 
-### Step 941: `Harnessimp: look u`
+### Step 1289: `Harnessimp: look u`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20611,7 +27378,7 @@ The hole looks far too slippery to climb back up.
 
 </details>
 
-### Step 942: `Harnessimp: goto 8718`
+### Step 1290: `Harnessimp: goto 8718`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20632,7 +27399,25 @@ small rocky crevasse.
 
 </details>
 
-### Step 943: `Harnessimp: look bones`
+### Step 1291: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1292: `Harnessimp: look bones`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20651,7 +27436,7 @@ of adventurers, thieves, and creatures that did not survive the fall.
 
 </details>
 
-### Step 944: `Harnessimp: look u`
+### Step 1293: `Harnessimp: look u`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20669,7 +27454,7 @@ The hole looks far too slippery to climb back up.
 
 </details>
 
-### Step 945: `Harnessimp: goto 8719`
+### Step 1294: `Harnessimp: goto 8719`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20690,7 +27475,25 @@ see the flickering light of a fire, and the crevasse proceeds downward.
 
 </details>
 
-### Step 946: `Harnessimp: look rough`
+### Step 1295: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1296: `Harnessimp: look rough`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20708,7 +27511,7 @@ As you look through the rough terrain, your eyes catch a small glint of light!
 
 </details>
 
-### Step 947: `Harnessimp: goto 8720`
+### Step 1297: `Harnessimp: goto 8720`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20730,7 +27533,25 @@ Standing here is a strange-looking old man, who stares at you balefully.
 
 </details>
 
-### Step 948: `Harnessimp: look man`
+### Step 1298: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1299: `Harnessimp: look man`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20754,7 +27575,7 @@ back and stares into the fire.
 
 </details>
 
-### Step 949: `Harnessimp: goto 8722`
+### Step 1300: `Harnessimp: goto 8722`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20775,7 +27596,25 @@ source is too dim to see exactly what it is.
 
 </details>
 
-### Step 950: `Harnessimp: look tiger`
+### Step 1301: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1302: `Harnessimp: look tiger`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20800,7 +27639,7 @@ A cold voice echoes: 'SEEK YE THE DIAMOND... IN THE ROUGH...'
 
 </details>
 
-### Step 951: `Harnessimp: look black`
+### Step 1303: `Harnessimp: look black`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20820,7 +27659,7 @@ form of a massive animal head.
 
 </details>
 
-### Step 952: `Harnessimp: goto 8723`
+### Step 1304: `Harnessimp: goto 8723`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20846,7 +27685,25 @@ A small woven carpet lies under your feet.
 
 </details>
 
-### Step 953: `Harnessimp: look treasure`
+### Step 1305: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1306: `Harnessimp: look treasure`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20869,7 +27726,7 @@ Then the words: 'TAKE ONLY THE LAMP... TOUCH NOTHING ELSE.'
 
 </details>
 
-### Step 954: `Harnessimp: goto 8726`
+### Step 1307: `Harnessimp: goto 8726`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20892,7 +27749,25 @@ A small mongoose slinks along the ground, hunting snakes.
 
 </details>
 
-### Step 955: `Harnessimp: look man`
+### Step 1308: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1309: `Harnessimp: look man`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20914,7 +27789,7 @@ Hmm.
 
 </details>
 
-### Step 956: `Harnessimp: look coffin`
+### Step 1310: `Harnessimp: look coffin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20937,7 +27812,7 @@ You can't see any way to open it.
 
 </details>
 
-### Step 957: `Harnessimp: goto 8727`
+### Step 1311: `Harnessimp: goto 8727`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20958,7 +27833,25 @@ of dust.  Some inscriptions are carved into the wall here.
 
 </details>
 
-### Step 958: `Harnessimp: look coffin`
+### Step 1312: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1313: `Harnessimp: look coffin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20976,7 +27869,7 @@ On this side the coffin lid is smooth featureless stone.
 
 </details>
 
-### Step 959: `Harnessimp: look inscriptions`
+### Step 1314: `Harnessimp: look inscriptions`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20995,7 +27888,7 @@ You blow dust away from the inscriptions to read:
 
 </details>
 
-### Step 960: `Harnessimp: goto 8729`
+### Step 1315: `Harnessimp: goto 8729`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21015,7 +27908,25 @@ and ceiling of this small landing are covered with strange hieroglyphics.
 
 </details>
 
-### Step 961: `Harnessimp: look walls`
+### Step 1316: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1317: `Harnessimp: look walls`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21034,7 +27945,7 @@ dust away with your hand, and find that you cannot comprehend them.
 
 </details>
 
-### Step 962: `Harnessimp: goto 8730`
+### Step 1318: `Harnessimp: goto 8730`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21057,7 +27968,25 @@ peculiar pictorial form of written language that you don't understand.
 
 </details>
 
-### Step 963: `Harnessimp: look writings`
+### Step 1319: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1320: `Harnessimp: look writings`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21075,7 +28004,7 @@ You don't understand the meaning of these symbols.
 
 </details>
 
-### Step 964: `Harnessimp: goto 8731`
+### Step 1321: `Harnessimp: goto 8731`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21096,7 +28025,25 @@ A low pedestal rests here.  You see something written into the face of it.
 
 </details>
 
-### Step 965: `Harnessimp: look pedestal`
+### Step 1322: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1323: `Harnessimp: look pedestal`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21117,7 +28064,7 @@ walked the earth.  Disturb my rest at your peril.'
 
 </details>
 
-### Step 966: `Harnessimp: goto 8735`
+### Step 1324: `Harnessimp: goto 8735`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21138,26 +28085,43 @@ A sneaky tomb thief moves about in search of treasure.
 
 </details>
 
-### Step 967: `Harnessimp: look s`
+### Step 1325: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-You see a shield of great but cheap craftsmanship.  Imprinted on the side is:
-Merc Industries
+Ok.
 
 <<20>>
 ```
 
 </details>
 
-### Step 968: `Harnessimp: goto 8743`
+### Step 1326: `Harnessimp: look s`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The hole is low, at the floor of the southern wall.
+
+<<20>>
+```
+
+</details>
+
+### Step 1327: `Harnessimp: goto 8743`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21179,7 +28143,25 @@ Ali Baba is here, hunting for the pharoah's tomb.
 
 </details>
 
-### Step 969: `Harnessimp: look cracks`
+### Step 1328: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1329: `Harnessimp: look cracks`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21198,7 +28180,7 @@ the floor, perhaps even fit your body through the space you make.
 
 </details>
 
-### Step 970: `Harnessimp: goto 8744`
+### Step 1330: `Harnessimp: goto 8744`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21220,7 +28202,25 @@ final resting place of the mighty pharoahs of this land.
 
 </details>
 
-### Step 971: `Harnessimp: look hieroglyphics`
+### Step 1331: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1332: `Harnessimp: look hieroglyphics`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21239,7 +28239,7 @@ pharoahs of the ancient civilization that built this massive pyramid.
 
 </details>
 
-### Step 972: `Harnessimp: look tomb`
+### Step 1333: `Harnessimp: look tomb`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21258,7 +28258,7 @@ which encloses it.  It is covered in small hieroglyphics.
 
 </details>
 
-### Step 973: `Harnessimp: goto 8745`
+### Step 1334: `Harnessimp: goto 8745`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21282,7 +28282,25 @@ A sandstone column stands here, carved into a feminine figure.
 
 </details>
 
-### Step 974: `Harnessimp: look treasures`
+### Step 1335: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1336: `Harnessimp: look treasures`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21301,7 +28319,7 @@ You decide not to take them out of respect for the ancient dead.
 
 </details>
 
-### Step 975: `Harnessimp: goto 8750`
+### Step 1337: `Harnessimp: goto 8750`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21325,7 +28343,25 @@ A gynosphinx sits here, befuddled by a riddle.
 
 </details>
 
-### Step 976: `Harnessimp: look bricks`
+### Step 1338: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1339: `Harnessimp: look bricks`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21343,7 +28379,7 @@ The small golden bricks are very smooth and also quite soft.
 
 </details>
 
-### Step 977: `Harnessimp: look rug`
+### Step 1340: `Harnessimp: look rug`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21362,7 +28398,7 @@ now faded.  They depict scenes of life in an ancient desert city.
 
 </details>
 
-### Step 978: `Harnessimp: goto 8752`
+### Step 1341: `Harnessimp: goto 8752`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21386,7 +28422,25 @@ A criosphinx calmly watches you.
 
 </details>
 
-### Step 979: `Harnessimp: look particles`
+### Step 1342: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1343: `Harnessimp: look particles`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21405,7 +28459,7 @@ of dazzling colours that dance across your eyes and make you giggle.
 
 </details>
 
-### Step 980: `Harnessimp: goto 8753`
+### Step 1344: `Harnessimp: goto 8753`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21428,7 +28482,25 @@ storm howls and bites at your face even here.
 
 </details>
 
-### Step 981: `Harnessimp: look sand`
+### Step 1345: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1346: `Harnessimp: look sand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21446,7 +28518,7 @@ The sand is very white, and very sandy.  There sure is a lot of it.
 
 </details>
 
-### Step 982: `Harnessimp: goto 8754`
+### Step 1347: `Harnessimp: goto 8754`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21468,34 +28540,50 @@ A sandman rises up from the desert floor.
 
 </details>
 
-### Step 983: `Harnessimp: look sand`
+### Step 1348: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-The sandman is exactly that -- some sort of strange being formed from the sands
-of the desert floor.  It seems quite large and strong and at home in the heat
-and sandy winds.
-A sandman is in excellent condition.
+Ok.
 
 <<20>>
 ```
 
 </details>
 
-### Step 984: `Harnessimp: goto 8755`
+### Step 1349: `Harnessimp: look sand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Sand is about all you CAN see right now.  Unfortunately, it isn't very
+interesting sand, only white, dry, and blowing all over the place.
+
+<<20>>
+```
+
+</details>
+
+### Step 1350: `Harnessimp: goto 8755`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -21505,40 +28593,57 @@ A Swirling Sandstorm [Room 8755]
 buffet you from all sides, and the sand tears at your skin, blinding
 you and choking you.  You have lost all sense of direction.
 A sandman rises up from the desert floor.
+A sandman rises up from the desert floor.
 
 <<20>>
 ```
 
 </details>
 
-### Step 985: `Harnessimp: look sand`
+### Step 1351: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1352: `Harnessimp: look sand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Sand is about all you CAN see right now.  Unfortunately, it isn't very
+interesting sand, only white, dry, and blowing all over the place.
+
+<<20>>
+```
+
+</details>
+
+### Step 1353: `Harnessimp: goto 8756`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
 Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-The sandman is exactly that -- some sort of strange being formed from the sands
-of the desert floor.  It seems quite large and strong and at home in the heat
-and sandy winds.
-A sandman is in excellent condition.
-
-<<20>>
-```
-
-</details>
-
-### Step 986: `Harnessimp: goto 8756`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -21547,35 +28652,50 @@ A Swirling Sandstorm [Room 8756]
   You are caught in the midst of a massive sandstorm.  Howling winds
 buffet you from all sides, and the sand tears at your skin, blinding
 you and choking you.  You have lost all sense of direction.
-A sandman rises up from the desert floor.
 
 <<20>>
 ```
 
 </details>
 
-### Step 987: `Harnessimp: look sand`
+### Step 1354: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-The sandman is exactly that -- some sort of strange being formed from the sands
-of the desert floor.  It seems quite large and strong and at home in the heat
-and sandy winds.
-A sandman is in excellent condition.
+Ok.
 
 <<20>>
 ```
 
 </details>
 
-### Step 988: `Harnessimp: goto 8757`
+### Step 1355: `Harnessimp: look sand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Sand is about all you CAN see right now.  Unfortunately, it isn't very
+interesting sand, only white, dry, and blowing all over the place.
+
+<<20>>
+```
+
+</details>
+
+### Step 1356: `Harnessimp: goto 8757`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21597,28 +28717,44 @@ A sandman rises up from the desert floor.
 
 </details>
 
-### Step 989: `Harnessimp: look sand`
+### Step 1357: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-The sandman is exactly that -- some sort of strange being formed from the sands
-of the desert floor.  It seems quite large and strong and at home in the heat
-and sandy winds.
-A sandman is in excellent condition.
+Ok.
 
 <<20>>
 ```
 
 </details>
 
-### Step 990: `Harnessimp: goto 8758`
+### Step 1358: `Harnessimp: look sand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Sand is about all you CAN see right now.  Unfortunately, it isn't very
+interesting sand, only white, dry, and blowing all over the place.
+
+<<20>>
+```
+
+</details>
+
+### Step 1359: `Harnessimp: goto 8758`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21643,7 +28779,25 @@ The great sphinx appears to be indestructible!
 
 </details>
 
-### Step 991: `Harnessimp: look hieroglyphics`
+### Step 1360: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1361: `Harnessimp: look hieroglyphics`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21663,7 +28817,7 @@ to this ancient riddle.
 
 </details>
 
-### Step 992: `Harnessimp: look riddle`
+### Step 1362: `Harnessimp: look riddle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21681,7 +28835,7 @@ A vision forms before your eyes, in glowing hieroglyphic symbols.
 
 </details>
 
-### Step 993: `Harnessimp: look sand`
+### Step 1363: `Harnessimp: look sand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21699,10 +28853,10 @@ The sand is very white, and very sandy.  There sure is a lot of it.
 
 </details>
 
-### Step 994: `Harnessimp: rngstat`
+### Step 1364: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5348, port 5348.
+RNG calls stock 6513, port 6513.
 
 #### Harnessimp
 
@@ -21718,7 +28872,7 @@ RNG calls: N
 
 </details>
 
-### Step 995: `Harnessimp: rngseed 9040`
+### Step 1365: `Harnessimp: rngseed 9040`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9040.
@@ -21736,7 +28890,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 996: `Harnessimp: goto 6901`
+### Step 1366: `Harnessimp: goto 6901`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21758,7 +28912,25 @@ reading desk is a large old-fashioned chair.
 
 </details>
 
-### Step 997: `Harnessimp: look chair`
+### Step 1367: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1368: `Harnessimp: look chair`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21776,7 +28948,7 @@ It is big and old-fashioned, but quite comfortable nevertheless.
 
 </details>
 
-### Step 998: `Harnessimp: look desk`
+### Step 1369: `Harnessimp: look desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21794,7 +28966,7 @@ It is very massive and but seems worn from many years of use.
 
 </details>
 
-### Step 999: `Harnessimp: look fireplace`
+### Step 1370: `Harnessimp: look fireplace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21812,7 +28984,7 @@ The fireplace isn't particularly big, but the fire crackles merrily in it.
 
 </details>
 
-### Step 1000: `Harnessimp: look bookcase`
+### Step 1371: `Harnessimp: look bookcase`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21834,7 +29006,7 @@ and H. P. Lovecraft to Anne Rice and Stephen King.
 
 </details>
 
-### Step 1001: `Harnessimp: goto 6902`
+### Step 1372: `Harnessimp: goto 6902`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21857,7 +29029,25 @@ A magical portal is hovering in the air just in front of the east wall.
 
 </details>
 
-### Step 1002: `Harnessimp: look desk`
+### Step 1373: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1374: `Harnessimp: look desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21877,7 +29067,7 @@ is bubbling steadily.
 
 </details>
 
-### Step 1003: `Harnessimp: look shelves`
+### Step 1375: `Harnessimp: look shelves`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21898,7 +29088,7 @@ different monsters.
 
 </details>
 
-### Step 1004: `Harnessimp: goto 6903`
+### Step 1376: `Harnessimp: goto 6903`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21922,7 +29112,25 @@ A magical portal is hovering in the air to the west.
 
 </details>
 
-### Step 1005: `Harnessimp: look forest`
+### Step 1377: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1378: `Harnessimp: look forest`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21942,7 +29150,7 @@ and generally having a good time.
 
 </details>
 
-### Step 1006: `Harnessimp: look plate`
+### Step 1379: `Harnessimp: look plate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21972,7 +29180,7 @@ quite easy to read, nevertheless :-
 
 </details>
 
-### Step 1007: `Harnessimp: look balcony`
+### Step 1380: `Harnessimp: look balcony`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21991,7 +29199,7 @@ the whole place.
 
 </details>
 
-### Step 1008: `Harnessimp: goto 6904`
+### Step 1381: `Harnessimp: goto 6904`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22012,7 +29220,25 @@ An old mirror hangs on the wall.
 
 </details>
 
-### Step 1009: `Harnessimp: look mirror`
+### Step 1382: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1383: `Harnessimp: look mirror`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22030,10 +29256,10 @@ You see yourself looking back at you.
 
 </details>
 
-### Step 1010: `Harnessimp: rngstat`
+### Step 1384: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1063, port 1063.
+RNG calls stock 934, port 934.
 
 #### Harnessimp
 
@@ -22049,7 +29275,7 @@ RNG calls: N
 
 </details>
 
-### Step 1011: `Harnessimp: rngseed 9041`
+### Step 1385: `Harnessimp: rngseed 9041`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9041.
@@ -22067,7 +29293,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1012: `Harnessimp: goto 7001`
+### Step 1386: `Harnessimp: goto 7001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22087,7 +29313,25 @@ for a picnic. The muddy sewer stretches further into the south.
 
 </details>
 
-### Step 1013: `Harnessimp: look mud`
+### Step 1387: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1388: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22106,7 +29350,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1014: `Harnessimp: goto 7002`
+### Step 1389: `Harnessimp: goto 7002`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22127,7 +29371,25 @@ anyway. The sewer leads north, south and east from here.
 
 </details>
 
-### Step 1015: `Harnessimp: look mud`
+### Step 1390: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1391: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22146,7 +29408,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1016: `Harnessimp: goto 7003`
+### Step 1392: `Harnessimp: goto 7003`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22168,7 +29430,25 @@ out an enormous drainpipe leading down.
 
 </details>
 
-### Step 1017: `Harnessimp: look mud`
+### Step 1393: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1394: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22187,7 +29467,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1018: `Harnessimp: goto 7005`
+### Step 1395: `Harnessimp: goto 7005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22208,7 +29488,25 @@ The pipe leads east and south from here.
 
 </details>
 
-### Step 1019: `Harnessimp: look mud`
+### Step 1396: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1397: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22227,7 +29525,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1020: `Harnessimp: goto 7006`
+### Step 1398: `Harnessimp: goto 7006`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22248,7 +29546,25 @@ bends to the north and east.
 
 </details>
 
-### Step 1021: `Harnessimp: look mud`
+### Step 1399: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1400: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22267,7 +29583,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1022: `Harnessimp: goto 7007`
+### Step 1401: `Harnessimp: goto 7007`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22288,7 +29604,25 @@ bend in which you stand leads west and south.
 
 </details>
 
-### Step 1023: `Harnessimp: look mud`
+### Step 1402: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1403: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22307,7 +29641,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1024: `Harnessimp: goto 7008`
+### Step 1404: `Harnessimp: goto 7008`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22329,7 +29663,25 @@ north, east and south.
 
 </details>
 
-### Step 1025: `Harnessimp: look mud`
+### Step 1405: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1406: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22348,7 +29700,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1026: `Harnessimp: goto 7009`
+### Step 1407: `Harnessimp: goto 7009`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22369,7 +29721,25 @@ south, east and west. It look quite impossible to force your way up.
 
 </details>
 
-### Step 1027: `Harnessimp: look mud`
+### Step 1408: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1409: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22388,7 +29758,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1028: `Harnessimp: goto 7011`
+### Step 1410: `Harnessimp: goto 7011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22408,7 +29778,25 @@ Your legs are covered in mud up to the knees. REAL yucky!
 
 </details>
 
-### Step 1029: `Harnessimp: look mud`
+### Step 1411: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1412: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22427,7 +29815,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1030: `Harnessimp: goto 7012`
+### Step 1413: `Harnessimp: goto 7012`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22448,7 +29836,25 @@ here. The pipe leads to the west and south.
 
 </details>
 
-### Step 1031: `Harnessimp: look mud`
+### Step 1414: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1415: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22467,7 +29873,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1032: `Harnessimp: goto 7013`
+### Step 1416: `Harnessimp: goto 7013`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22489,7 +29895,25 @@ sewer! The pipes leads north, south and east.
 
 </details>
 
-### Step 1033: `Harnessimp: look sediment`
+### Step 1417: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1418: `Harnessimp: look sediment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22509,7 +29933,7 @@ REAL YUCKY!
 
 </details>
 
-### Step 1034: `Harnessimp: look mud`
+### Step 1419: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22528,7 +29952,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1035: `Harnessimp: goto 7014`
+### Step 1420: `Harnessimp: goto 7014`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22551,7 +29975,25 @@ The bend goes from north to west.
 
 </details>
 
-### Step 1036: `Harnessimp: look mud`
+### Step 1421: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1422: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22570,7 +30012,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1037: `Harnessimp: goto 7015`
+### Step 1423: `Harnessimp: goto 7015`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22591,7 +30033,25 @@ bars implanted in the side of the well lead down as a ladder.
 
 </details>
 
-### Step 1038: `Harnessimp: look bars`
+### Step 1424: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1425: `Harnessimp: look bars`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22610,7 +30070,7 @@ enough for you to climb down, WITH both hands on them.
 
 </details>
 
-### Step 1039: `Harnessimp: goto 7026`
+### Step 1426: `Harnessimp: goto 7026`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22632,7 +30092,25 @@ The pipes lead to the south, west and north.
 
 </details>
 
-### Step 1040: `Harnessimp: look mud`
+### Step 1427: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1428: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22651,7 +30129,7 @@ the smell is absolutely OVERWHELMING.
 
 </details>
 
-### Step 1041: `Harnessimp: goto 7030`
+### Step 1429: `Harnessimp: goto 7030`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22673,7 +30151,25 @@ a layer of garbage.
 
 </details>
 
-### Step 1042: `Harnessimp: look ladder`
+### Step 1430: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1431: `Harnessimp: look ladder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22693,7 +30189,7 @@ it's firmly set into the concrete wall.
 
 </details>
 
-### Step 1043: `Harnessimp: goto 7041`
+### Step 1432: `Harnessimp: goto 7041`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22715,7 +30211,25 @@ The small fierce-looking bat is hanging from the ceiling.
 
 </details>
 
-### Step 1044: `Harnessimp: look ladder`
+### Step 1433: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1434: `Harnessimp: look ladder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22734,7 +30248,7 @@ estimate.
 
 </details>
 
-### Step 1045: `Harnessimp: goto 7050`
+### Step 1435: `Harnessimp: goto 7050`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22755,7 +30269,25 @@ The small hairy spider.
 
 </details>
 
-### Step 1046: `Harnessimp: look chair`
+### Step 1436: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1437: `Harnessimp: look chair`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22774,7 +30306,7 @@ floor makes you think twice about taking it along with you.
 
 </details>
 
-### Step 1047: `Harnessimp: goto 7055`
+### Step 1438: `Harnessimp: goto 7055`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22794,7 +30326,25 @@ leads east and a doorway leads west.
 
 </details>
 
-### Step 1048: `Harnessimp: look water`
+### Step 1439: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1440: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22812,7 +30362,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1049: `Harnessimp: goto 7060`
+### Step 1441: `Harnessimp: goto 7060`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22834,7 +30384,25 @@ sewer.
 
 </details>
 
-### Step 1050: `Harnessimp: look water`
+### Step 1442: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1443: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22852,7 +30420,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1051: `Harnessimp: goto 7061`
+### Step 1444: `Harnessimp: goto 7061`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22872,7 +30440,25 @@ seems to bend and lead south and west.
 
 </details>
 
-### Step 1052: `Harnessimp: look water`
+### Step 1445: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1446: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22890,7 +30476,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1053: `Harnessimp: goto 7062`
+### Step 1447: `Harnessimp: goto 7062`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22910,7 +30496,25 @@ seems to lead south and north.
 
 </details>
 
-### Step 1054: `Harnessimp: look water`
+### Step 1448: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1449: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22928,7 +30532,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1055: `Harnessimp: goto 7063`
+### Step 1450: `Harnessimp: goto 7063`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22948,7 +30552,25 @@ seems to lead south and north.
 
 </details>
 
-### Step 1056: `Harnessimp: look water`
+### Step 1451: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1452: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22966,7 +30588,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1057: `Harnessimp: goto 7064`
+### Step 1453: `Harnessimp: goto 7064`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22986,7 +30608,25 @@ seems to lead into a junction going south, north and east.
 
 </details>
 
-### Step 1058: `Harnessimp: look water`
+### Step 1454: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1455: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23004,7 +30644,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1059: `Harnessimp: goto 7065`
+### Step 1456: `Harnessimp: goto 7065`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23024,7 +30664,25 @@ seems to lead south and north.
 
 </details>
 
-### Step 1060: `Harnessimp: look water`
+### Step 1457: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1458: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23042,7 +30700,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1061: `Harnessimp: goto 7066`
+### Step 1459: `Harnessimp: goto 7066`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23062,7 +30720,25 @@ seems to lead into a junction that goes north, south and east.
 
 </details>
 
-### Step 1062: `Harnessimp: look water`
+### Step 1460: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1461: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23080,7 +30756,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1063: `Harnessimp: goto 7067`
+### Step 1462: `Harnessimp: goto 7067`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23100,7 +30776,25 @@ seems to lead south and north.
 
 </details>
 
-### Step 1064: `Harnessimp: look water`
+### Step 1463: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1464: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23118,7 +30812,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1065: `Harnessimp: goto 7068`
+### Step 1465: `Harnessimp: goto 7068`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23138,7 +30832,25 @@ seems to bend and lead west and north.
 
 </details>
 
-### Step 1066: `Harnessimp: look water`
+### Step 1466: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1467: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23156,7 +30868,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1067: `Harnessimp: goto 7069`
+### Step 1468: `Harnessimp: goto 7069`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23179,7 +30891,25 @@ like a waterfall, into the pool far down.
 
 </details>
 
-### Step 1068: `Harnessimp: look water`
+### Step 1469: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1470: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23197,7 +30927,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1069: `Harnessimp: goto 7070`
+### Step 1471: `Harnessimp: goto 7070`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23221,7 +30951,25 @@ in the rock. It seems big enough to contain a few people.
 
 </details>
 
-### Step 1070: `Harnessimp: look water`
+### Step 1472: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1473: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23239,7 +30987,7 @@ It looks dark and murky, and emanates a foul stench.
 
 </details>
 
-### Step 1071: `Harnessimp: goto 7101`
+### Step 1474: `Harnessimp: goto 7101`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23263,7 +31011,25 @@ The snake slithers towards you.
 
 </details>
 
-### Step 1072: `Harnessimp: look mud`
+### Step 1475: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1476: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23281,7 +31047,7 @@ You never saw such disgusting matter before, it nearly makes you puke.
 
 </details>
 
-### Step 1073: `Harnessimp: goto 7102`
+### Step 1477: `Harnessimp: goto 7102`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23296,15 +31062,33 @@ Under the Dark Pit [Room 7102]
   Nice place you found yourself. You stand in the middle of a room with only
 two exits, Up and East. A tall ladder is left here so that you can climb
 up through the Pit without the use of a rope.
+The huge hungry-looking sewer rat sits here.
 The snake slithers towards you.
-The giant mean-looking earth beetle crawls towards you.
 
 <<20>>
 ```
 
 </details>
 
-### Step 1074: `Harnessimp: look ladder`
+### Step 1478: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1479: `Harnessimp: look ladder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23324,7 +31108,7 @@ greatest effort, rock it at ALL!
 
 </details>
 
-### Step 1075: `Harnessimp: goto 7103`
+### Step 1480: `Harnessimp: goto 7103`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23347,28 +31131,43 @@ A horrifying mudmonster is slowly evolving from the mud ...
 
 </details>
 
-### Step 1076: `Harnessimp: look mud`
+### Step 1481: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-It sure looks like something out of a horror movie. It strongly resembles
-a huge figure made up from mud alone, and it sure looks like it had human
-flesh for breakfast and is strongly intent on having the same for dinner.
-The horrifying mudmonster is in excellent condition.
+Ok.
 
 <<20>>
 ```
 
 </details>
 
-### Step 1077: `Harnessimp: goto 7105`
+### Step 1482: `Harnessimp: look mud`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You never saw such disgusting matter before, it nearly makes you puke.
+
+<<20>>
+```
+
+</details>
+
+### Step 1483: `Harnessimp: goto 7105`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23390,7 +31189,25 @@ knows how deep this well is?
 
 </details>
 
-### Step 1078: `Harnessimp: look bars`
+### Step 1484: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1485: `Harnessimp: look bars`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23409,7 +31226,7 @@ not go down any further.
 
 </details>
 
-### Step 1079: `Harnessimp: goto 7111`
+### Step 1486: `Harnessimp: goto 7111`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23430,7 +31247,25 @@ darkness. The ledge seems to have an odd-looking edge here.
 
 </details>
 
-### Step 1080: `Harnessimp: look rock`
+### Step 1487: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1488: `Harnessimp: look rock`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23449,7 +31284,7 @@ the way down.
 
 </details>
 
-### Step 1081: `Harnessimp: look step`
+### Step 1489: `Harnessimp: look step`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23468,7 +31303,7 @@ SPLAT!!!
 
 </details>
 
-### Step 1082: `Harnessimp: look edge`
+### Step 1490: `Harnessimp: look edge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23488,7 +31323,7 @@ leading to seemingly total destruction.
 
 </details>
 
-### Step 1083: `Harnessimp: goto 7116`
+### Step 1491: `Harnessimp: goto 7116`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23509,7 +31344,25 @@ from here into darkness.
 
 </details>
 
-### Step 1084: `Harnessimp: look soil`
+### Step 1492: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1493: `Harnessimp: look soil`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23529,7 +31382,7 @@ into the seemingly solid rock face of the ledge.
 
 </details>
 
-### Step 1085: `Harnessimp: look ground`
+### Step 1494: `Harnessimp: look ground`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23549,7 +31402,7 @@ carefully at this. It seems to be of some interest.
 
 </details>
 
-### Step 1086: `Harnessimp: goto 7122`
+### Step 1495: `Harnessimp: goto 7122`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23569,7 +31422,25 @@ The giant maggot crawls toward you.
 
 </details>
 
-### Step 1087: `Harnessimp: look wall`
+### Step 1496: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1497: `Harnessimp: look wall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23587,7 +31458,7 @@ There is a crack here that looks like it has been made recently.
 
 </details>
 
-### Step 1088: `Harnessimp: goto 7200`
+### Step 1498: `Harnessimp: goto 7200`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23609,7 +31480,25 @@ get back into the inner lair through the stone door which is east.
 
 </details>
 
-### Step 1089: `Harnessimp: look writing`
+### Step 1499: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1500: `Harnessimp: look writing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23627,7 +31516,7 @@ You read the number '666'.
 
 </details>
 
-### Step 1090: `Harnessimp: look door`
+### Step 1501: `Harnessimp: look door`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23645,7 +31534,7 @@ This is a heavy black stone door it looks very solid.
 
 </details>
 
-### Step 1091: `Harnessimp: goto 7202`
+### Step 1502: `Harnessimp: goto 7202`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23666,7 +31555,25 @@ are a wooden door.
 
 </details>
 
-### Step 1092: `Harnessimp: look torch`
+### Step 1503: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1504: `Harnessimp: look torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23684,7 +31591,7 @@ The torch is bolted to the sconce and the sconce to the wall.
 
 </details>
 
-### Step 1093: `Harnessimp: look slime`
+### Step 1505: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23702,7 +31609,7 @@ The slime is slimy and uninteresting.
 
 </details>
 
-### Step 1094: `Harnessimp: look skull`
+### Step 1506: `Harnessimp: look skull`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23721,7 +31628,7 @@ forehead. All the bones are broken and old.
 
 </details>
 
-### Step 1095: `Harnessimp: goto 7203`
+### Step 1507: `Harnessimp: goto 7203`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23742,7 +31649,25 @@ The senior mindflayer walks around here, looking for something useful.
 
 </details>
 
-### Step 1096: `Harnessimp: look torch`
+### Step 1508: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1509: `Harnessimp: look torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23760,7 +31685,7 @@ The torch is bolted to the sconce and the sconce to the wall.
 
 </details>
 
-### Step 1097: `Harnessimp: look slime`
+### Step 1510: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23778,7 +31703,7 @@ The slime is slimy and uninteresting.
 
 </details>
 
-### Step 1098: `Harnessimp: look skull`
+### Step 1511: `Harnessimp: look skull`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23797,7 +31722,7 @@ forehead. All the bones are broken and old.
 
 </details>
 
-### Step 1099: `Harnessimp: goto 7204`
+### Step 1512: `Harnessimp: goto 7204`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23817,7 +31742,25 @@ see a lot of slime. On the wall is a torch sitting in its sconce.
 
 </details>
 
-### Step 1100: `Harnessimp: look torch`
+### Step 1513: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1514: `Harnessimp: look torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23835,7 +31778,7 @@ The torch is bolted to the sconce and the sconce to the wall.
 
 </details>
 
-### Step 1101: `Harnessimp: look slime`
+### Step 1515: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23853,7 +31796,7 @@ The slime is slimy and uninteresting.
 
 </details>
 
-### Step 1102: `Harnessimp: look skull`
+### Step 1516: `Harnessimp: look skull`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23872,7 +31815,7 @@ forehead. All the bones are broken and old.
 
 </details>
 
-### Step 1103: `Harnessimp: goto 7205`
+### Step 1517: `Harnessimp: goto 7205`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23893,7 +31836,25 @@ The junior mindflayer is here, watching you carefully from the corner.
 
 </details>
 
-### Step 1104: `Harnessimp: look torch`
+### Step 1518: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1519: `Harnessimp: look torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23911,7 +31872,7 @@ The torch is bolted to the sconce and the sconce to the wall.
 
 </details>
 
-### Step 1105: `Harnessimp: look slime`
+### Step 1520: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23929,7 +31890,7 @@ The slime is slimy and uninteresting.
 
 </details>
 
-### Step 1106: `Harnessimp: look skull`
+### Step 1521: `Harnessimp: look skull`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23948,7 +31909,7 @@ forehead. All the bones are broken and old.
 
 </details>
 
-### Step 1107: `Harnessimp: goto 7206`
+### Step 1522: `Harnessimp: goto 7206`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23969,7 +31930,25 @@ see a lot of slime. On the wall is a torch sitting in its sconce.
 
 </details>
 
-### Step 1108: `Harnessimp: look torch`
+### Step 1523: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1524: `Harnessimp: look torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23987,7 +31966,7 @@ The torch is bolted to the sconce and the sconce to the wall.
 
 </details>
 
-### Step 1109: `Harnessimp: look slime`
+### Step 1525: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24005,7 +31984,7 @@ The slime is slimy and uninteresting.
 
 </details>
 
-### Step 1110: `Harnessimp: look bones`
+### Step 1526: `Harnessimp: look bones`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24023,7 +32002,7 @@ All the bones are broken and old.
 
 </details>
 
-### Step 1111: `Harnessimp: goto 7207`
+### Step 1527: `Harnessimp: goto 7207`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24044,7 +32023,25 @@ The junior mindflayer is here, watching you carefully from the corner.
 
 </details>
 
-### Step 1112: `Harnessimp: look torch`
+### Step 1528: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1529: `Harnessimp: look torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24062,7 +32059,7 @@ The torch is bolted to the sconce and the sconce to the wall.
 
 </details>
 
-### Step 1113: `Harnessimp: look slime`
+### Step 1530: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24080,7 +32077,7 @@ The slime is slimy and uninteresting.
 
 </details>
 
-### Step 1114: `Harnessimp: look skull`
+### Step 1531: `Harnessimp: look skull`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24099,7 +32096,7 @@ forehead. All the bones are broken and old.
 
 </details>
 
-### Step 1115: `Harnessimp: goto 7208`
+### Step 1532: `Harnessimp: goto 7208`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24120,7 +32117,25 @@ and some broken bones.
 
 </details>
 
-### Step 1116: `Harnessimp: look slime`
+### Step 1533: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1534: `Harnessimp: look slime`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24138,7 +32153,7 @@ The slime is slimy and uninteresting.
 
 </details>
 
-### Step 1117: `Harnessimp: goto 7215`
+### Step 1535: `Harnessimp: goto 7215`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24159,7 +32174,25 @@ An ugly wererat is here, looking at you with a strange flick in his eyes.
 
 </details>
 
-### Step 1118: `Harnessimp: look water`
+### Step 1536: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1537: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24177,7 +32210,7 @@ The water is dirty but it looks like you would be able to swim in it.
 
 </details>
 
-### Step 1119: `Harnessimp: goto 7217`
+### Step 1538: `Harnessimp: goto 7217`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24199,7 +32232,25 @@ An ugly wererat is here, looking at you with a strange flick in his eyes.
 
 </details>
 
-### Step 1120: `Harnessimp: look hole`
+### Step 1539: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1540: `Harnessimp: look hole`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24217,7 +32268,7 @@ Through the hole you can just make out a very small room.
 
 </details>
 
-### Step 1121: `Harnessimp: look water`
+### Step 1541: `Harnessimp: look water`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24235,7 +32286,7 @@ The water is dirty but it looks like you would be able to swim in it.
 
 </details>
 
-### Step 1122: `Harnessimp: goto 7222`
+### Step 1542: `Harnessimp: goto 7222`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24254,7 +32305,25 @@ The sewer drain. [Room 7222]
 
 </details>
 
-### Step 1123: `Harnessimp: look slimy`
+### Step 1543: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1544: `Harnessimp: look slimy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24272,7 +32341,7 @@ The water floats to the east from here.
 
 </details>
 
-### Step 1124: `Harnessimp: goto 7231`
+### Step 1545: `Harnessimp: goto 7231`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24292,7 +32361,25 @@ ad a lot of debris on the floor.
 
 </details>
 
-### Step 1125: `Harnessimp: look debris`
+### Step 1546: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1547: `Harnessimp: look debris`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24310,7 +32397,7 @@ You see a lot of organic decay on the floor.
 
 </details>
 
-### Step 1126: `Harnessimp: goto 7280`
+### Step 1548: `Harnessimp: goto 7280`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24333,7 +32420,25 @@ A horrifying mudmonster is slowly evolving from the mud ...
 
 </details>
 
-### Step 1127: `Harnessimp: look triangle`
+### Step 1549: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1550: `Harnessimp: look triangle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24352,7 +32457,7 @@ never seen before.
 
 </details>
 
-### Step 1128: `Harnessimp: look altar`
+### Step 1551: `Harnessimp: look altar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24371,7 +32476,7 @@ is a triangle in top of it.
 
 </details>
 
-### Step 1129: `Harnessimp: goto 7281`
+### Step 1552: `Harnessimp: goto 7281`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24393,7 +32498,25 @@ A horrifying mudmonster is slowly evolving from the mud ...
 
 </details>
 
-### Step 1130: `Harnessimp: look walls`
+### Step 1553: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1554: `Harnessimp: look walls`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24411,7 +32534,7 @@ The walls look alive.
 
 </details>
 
-### Step 1131: `Harnessimp: look red`
+### Step 1555: `Harnessimp: look red`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24429,7 +32552,7 @@ The red light glows from the walls.
 
 </details>
 
-### Step 1132: `Harnessimp: look small`
+### Step 1556: `Harnessimp: look small`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24447,7 +32570,7 @@ The door is completely round without a keyhole.
 
 </details>
 
-### Step 1133: `Harnessimp: goto 7282`
+### Step 1557: `Harnessimp: goto 7282`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24469,7 +32592,25 @@ a small red hole.
 
 </details>
 
-### Step 1134: `Harnessimp: look shadow`
+### Step 1558: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1559: `Harnessimp: look shadow`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24487,7 +32628,7 @@ The shadow looks like a man in great pain.
 
 </details>
 
-### Step 1135: `Harnessimp: goto 7283`
+### Step 1560: `Harnessimp: goto 7283`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24508,7 +32649,25 @@ in the wall. Wails can be heard from the south.
 
 </details>
 
-### Step 1136: `Harnessimp: look writing`
+### Step 1561: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1562: `Harnessimp: look writing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24527,7 +32686,7 @@ To the west you will surely END your quest!'.
 
 </details>
 
-### Step 1137: `Harnessimp: goto 7284`
+### Step 1563: `Harnessimp: goto 7284`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24547,7 +32706,25 @@ see no exits at all!  Skeletons are lying all over the floor.
 
 </details>
 
-### Step 1138: `Harnessimp: look writing`
+### Step 1564: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1565: `Harnessimp: look writing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24566,7 +32743,7 @@ the only exit is death..... Mother, I love you'.
 
 </details>
 
-### Step 1139: `Harnessimp: look skeletons`
+### Step 1566: `Harnessimp: look skeletons`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24585,7 +32762,7 @@ One of them looks like he has written something at the wall.
 
 </details>
 
-### Step 1140: `Harnessimp: goto 7285`
+### Step 1567: `Harnessimp: goto 7285`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24607,7 +32784,25 @@ The huge hungry-looking sewer rat sits here.
 
 </details>
 
-### Step 1141: `Harnessimp: look big`
+### Step 1568: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1569: `Harnessimp: look big`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24626,7 +32821,7 @@ filled with coal, as you see some of them.
 
 </details>
 
-### Step 1142: `Harnessimp: look skeletons`
+### Step 1570: `Harnessimp: look skeletons`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24646,7 +32841,7 @@ with a sharp instrument.
 
 </details>
 
-### Step 1143: `Harnessimp: goto 7301`
+### Step 1571: `Harnessimp: goto 7301`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24670,7 +32865,25 @@ A large portcullis blocks your way to the north.
 
 </details>
 
-### Step 1144: `Harnessimp: look stairs`
+### Step 1572: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1573: `Harnessimp: look stairs`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24690,7 +32903,7 @@ penetrates the rock from which these steps are chiselled.
 
 </details>
 
-### Step 1145: `Harnessimp: look torch`
+### Step 1574: `Harnessimp: look torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24709,7 +32922,7 @@ the searing flame can be seen on it!
 
 </details>
 
-### Step 1146: `Harnessimp: look portcullis`
+### Step 1575: `Harnessimp: look portcullis`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24727,7 +32940,7 @@ This seems like an exceptionally heavy gate, made of thick iron.
 
 </details>
 
-### Step 1147: `Harnessimp: goto 7400`
+### Step 1576: `Harnessimp: goto 7400`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24748,7 +32961,25 @@ to the north. A stairway leads up.
 
 </details>
 
-### Step 1148: `Harnessimp: look writing`
+### Step 1577: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1578: `Harnessimp: look writing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24766,7 +32997,7 @@ The writing says 'BEWARE adventurer!'
 
 </details>
 
-### Step 1149: `Harnessimp: goto 7403`
+### Step 1579: `Harnessimp: goto 7403`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24787,7 +33018,25 @@ A horrifying mudmonster is slowly evolving from the mud ...
 
 </details>
 
-### Step 1150: `Harnessimp: look worms`
+### Step 1580: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1581: `Harnessimp: look worms`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24805,28 +33054,26 @@ The worms are purple. They do not look edible.
 
 </details>
 
-### Step 1151: `Harnessimp: look mud`
+### Step 1582: `Harnessimp: look mud`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
-It sure looks like something out of a horror movie. It strongly resembles
-a huge figure made up from mud alone, and it sure looks like it had human
-flesh for breakfast and is strongly intent on having the same for dinner.
-The horrifying mudmonster is in excellent condition.
+When you examine the mud, you notice small worms crawling
+around.
 
 <<20>>
 ```
 
 </details>
 
-### Step 1152: `Harnessimp: goto 7404`
+### Step 1583: `Harnessimp: goto 7404`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24848,7 +33095,25 @@ way. To the west you can see mud.
 
 </details>
 
-### Step 1153: `Harnessimp: look flat`
+### Step 1584: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1585: `Harnessimp: look flat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24868,7 +33133,7 @@ through a small hole. Conclusion: The stone is movable.
 
 </details>
 
-### Step 1154: `Harnessimp: goto 7405`
+### Step 1586: `Harnessimp: goto 7405`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24891,7 +33156,25 @@ south you see a grey block.
 
 </details>
 
-### Step 1155: `Harnessimp: look crystal`
+### Step 1587: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1588: `Harnessimp: look crystal`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24910,7 +33193,7 @@ looks like there is smoke inside it.
 
 </details>
 
-### Step 1156: `Harnessimp: look socket`
+### Step 1589: `Harnessimp: look socket`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24928,7 +33211,7 @@ The socket looks like the work of a dwarf. It is VERY beautiful.
 
 </details>
 
-### Step 1157: `Harnessimp: goto 7410`
+### Step 1590: `Harnessimp: goto 7410`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24948,7 +33231,25 @@ exits to the west and to the east.
 
 </details>
 
-### Step 1158: `Harnessimp: look small`
+### Step 1591: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1592: `Harnessimp: look small`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24967,7 +33268,7 @@ looks like a man with horns and a tail.
 
 </details>
 
-### Step 1159: `Harnessimp: goto 7411`
+### Step 1593: `Harnessimp: goto 7411`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24987,7 +33288,25 @@ from the walls. It is very cold in here.
 
 </details>
 
-### Step 1160: `Harnessimp: look stalagmite`
+### Step 1594: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1595: `Harnessimp: look stalagmite`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25005,7 +33324,7 @@ The stalagmites are very tall, and looks very beautiful.
 
 </details>
 
-### Step 1161: `Harnessimp: goto 7415`
+### Step 1596: `Harnessimp: goto 7415`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25025,7 +33344,25 @@ a primitive picture.
 
 </details>
 
-### Step 1162: `Harnessimp: look primitive`
+### Step 1597: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1598: `Harnessimp: look primitive`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25045,7 +33382,7 @@ of the picture.
 
 </details>
 
-### Step 1163: `Harnessimp: goto 7417`
+### Step 1599: `Harnessimp: goto 7417`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25065,7 +33402,25 @@ see a skeleton lying at the wall.
 
 </details>
 
-### Step 1164: `Harnessimp: look skeleton`
+### Step 1600: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1601: `Harnessimp: look skeleton`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25084,7 +33439,7 @@ watch out-
 
 </details>
 
-### Step 1165: `Harnessimp: goto 7418`
+### Step 1602: `Harnessimp: goto 7418`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25104,7 +33459,25 @@ a sign at the wall
 
 </details>
 
-### Step 1166: `Harnessimp: look sign`
+### Step 1603: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1604: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25124,7 +33497,7 @@ The sign says 'Gods of War I call you, my sword is by my side,
 
 </details>
 
-### Step 1167: `Harnessimp: goto 7419`
+### Step 1605: `Harnessimp: goto 7419`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25145,7 +33518,25 @@ Jones 'Cruncher' the ettin is standing here glaring at you.
 
 </details>
 
-### Step 1168: `Harnessimp: look sign`
+### Step 1606: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1607: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25165,7 +33556,7 @@ The sign says 'I'm wandering around in a everlasting tale,
 
 </details>
 
-### Step 1169: `Harnessimp: goto 7420`
+### Step 1608: `Harnessimp: goto 7420`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25186,7 +33577,25 @@ north and east.
 
 </details>
 
-### Step 1170: `Harnessimp: look dragon`
+### Step 1609: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1610: `Harnessimp: look dragon`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25207,7 +33616,7 @@ drained.
 
 </details>
 
-### Step 1171: `Harnessimp: look skeleton`
+### Step 1611: `Harnessimp: look skeleton`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25226,7 +33635,7 @@ by sword or club.
 
 </details>
 
-### Step 1172: `Harnessimp: look table`
+### Step 1612: `Harnessimp: look table`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25245,7 +33654,7 @@ Dragon sleeping.
 
 </details>
 
-### Step 1173: `Harnessimp: goto 7424`
+### Step 1613: `Harnessimp: goto 7424`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25266,7 +33675,25 @@ Herald 'Mouse-Killer' the ettin is standing here looking confused at you.
 
 </details>
 
-### Step 1174: `Harnessimp: look blue`
+### Step 1614: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1615: `Harnessimp: look blue`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25284,7 +33711,7 @@ This looks like a good dragon
 
 </details>
 
-### Step 1175: `Harnessimp: look red`
+### Step 1616: `Harnessimp: look red`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25302,7 +33729,7 @@ This looks like a neutral dragon
 
 </details>
 
-### Step 1176: `Harnessimp: look green`
+### Step 1617: `Harnessimp: look green`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25320,7 +33747,7 @@ This looks like a evil dragon
 
 </details>
 
-### Step 1177: `Harnessimp: look head`
+### Step 1618: `Harnessimp: look head`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25341,7 +33768,7 @@ blue.
 
 </details>
 
-### Step 1178: `Harnessimp: goto 7426`
+### Step 1619: `Harnessimp: goto 7426`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25362,7 +33789,25 @@ footprints.
 
 </details>
 
-### Step 1179: `Harnessimp: look footprints`
+### Step 1620: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1621: `Harnessimp: look footprints`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25380,7 +33825,7 @@ You have never seen this kind of footprints before!
 
 </details>
 
-### Step 1180: `Harnessimp: goto 7427`
+### Step 1622: `Harnessimp: goto 7427`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25400,7 +33845,25 @@ tunnel to the east. You can feel fear! A sign is hanging on the wall.
 
 </details>
 
-### Step 1181: `Harnessimp: look sign`
+### Step 1623: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1624: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25418,7 +33881,7 @@ The sign says 'DANGER!!'.
 
 </details>
 
-### Step 1182: `Harnessimp: goto 7429`
+### Step 1625: `Harnessimp: goto 7429`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25439,7 +33902,25 @@ The chreffn are crawling here, looking around with their yellow eyes.
 
 </details>
 
-### Step 1183: `Harnessimp: look writing`
+### Step 1626: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1627: `Harnessimp: look writing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25457,7 +33938,7 @@ The writing says 'DANGER!!!'
 
 </details>
 
-### Step 1184: `Harnessimp: goto 7430`
+### Step 1628: `Harnessimp: goto 7430`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25477,7 +33958,25 @@ a breeze.
 
 </details>
 
-### Step 1185: `Harnessimp: look breeze`
+### Step 1629: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1630: `Harnessimp: look breeze`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25496,7 +33995,7 @@ there.
 
 </details>
 
-### Step 1186: `Harnessimp: goto 7431`
+### Step 1631: `Harnessimp: goto 7431`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25516,7 +34015,25 @@ silver. Exits are: West, east and south.
 
 </details>
 
-### Step 1187: `Harnessimp: look glitter`
+### Step 1632: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1633: `Harnessimp: look glitter`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25534,7 +34051,7 @@ The glittering silver looks like it is INSIDE the walls.
 
 </details>
 
-### Step 1188: `Harnessimp: goto 7432`
+### Step 1634: `Harnessimp: goto 7432`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25554,7 +34071,25 @@ exit to the west.
 
 </details>
 
-### Step 1189: `Harnessimp: look down`
+### Step 1635: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1636: `Harnessimp: look down`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25572,7 +34107,7 @@ A sign is blocking the way. It says 'we have closed an entrance to DEATH'
 
 </details>
 
-### Step 1190: `Harnessimp: goto 7433`
+### Step 1637: `Harnessimp: goto 7433`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25593,7 +34128,25 @@ long tunnel, but you know that, you has just been there.
 
 </details>
 
-### Step 1191: `Harnessimp: look grey`
+### Step 1638: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1639: `Harnessimp: look grey`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25611,7 +34164,7 @@ The mass is nothing but a mass, but it is quite suspicious!
 
 </details>
 
-### Step 1192: `Harnessimp: goto 7435`
+### Step 1640: `Harnessimp: goto 7435`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25632,7 +34185,25 @@ The guardian naga looks kindly at you.
 
 </details>
 
-### Step 1193: `Harnessimp: look bones`
+### Step 1641: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1642: `Harnessimp: look bones`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25650,7 +34221,7 @@ it looks like bones of a human.
 
 </details>
 
-### Step 1194: `Harnessimp: goto 7438`
+### Step 1643: `Harnessimp: goto 7438`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25671,7 +34242,25 @@ and west.
 
 </details>
 
-### Step 1195: `Harnessimp: look hole`
+### Step 1644: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1645: `Harnessimp: look hole`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25689,7 +34278,7 @@ It's a small hole. About 1 feet in diameter.
 
 </details>
 
-### Step 1196: `Harnessimp: goto 7439`
+### Step 1646: `Harnessimp: goto 7439`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25712,7 +34301,25 @@ The scaled basilisk crawls towards you slowly.
 
 </details>
 
-### Step 1197: `Harnessimp: look hay`
+### Step 1647: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1648: `Harnessimp: look hay`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25730,10 +34337,10 @@ The hay is very dirty. The smell of it makes you feel sick.
 
 </details>
 
-### Step 1198: `Harnessimp: rngstat`
+### Step 1649: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 12377, port 12377.
+RNG calls stock 16514, port 16514.
 
 #### Harnessimp
 
@@ -25749,7 +34356,7 @@ RNG calls: N
 
 </details>
 
-### Step 1199: `Harnessimp: rngseed 9042`
+### Step 1650: `Harnessimp: rngseed 9042`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9042.
@@ -25767,7 +34374,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1200: `Harnessimp: goto 7901`
+### Step 1651: `Harnessimp: goto 7901`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25794,7 +34401,25 @@ this magnificent old house. To the west you can see a large ashen door.
 
 </details>
 
-### Step 1201: `Harnessimp: look letters`
+### Step 1652: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1653: `Harnessimp: look letters`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25812,7 +34437,7 @@ They read "LIBRARY".
 
 </details>
 
-### Step 1202: `Harnessimp: look runes`
+### Step 1654: `Harnessimp: look runes`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25832,7 +34457,7 @@ if you treasure your life. That is if you are mortal.".
 
 </details>
 
-### Step 1203: `Harnessimp: goto 7902`
+### Step 1655: `Harnessimp: goto 7902`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25858,7 +34483,25 @@ west wall.
 
 </details>
 
-### Step 1204: `Harnessimp: look river`
+### Step 1656: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1657: `Harnessimp: look river`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25878,7 +34521,7 @@ Grand Sea on the West-coast of the land.
 
 </details>
 
-### Step 1205: `Harnessimp: look out`
+### Step 1658: `Harnessimp: look out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25898,7 +34541,7 @@ it's magnificent activity.
 
 </details>
 
-### Step 1206: `Harnessimp: look window`
+### Step 1659: `Harnessimp: look window`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25918,7 +34561,7 @@ floor to approximately 10 inches under the ceiling. If you try and
 
 </details>
 
-### Step 1207: `Harnessimp: look chairs`
+### Step 1660: `Harnessimp: look chairs`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25938,65 +34581,28 @@ that they can be nothing but a perfect place for a long needed rest.
 
 </details>
 
-### Step 1208: `Harnessimp: look midgaard`
+### Step 1661: `Harnessimp: look midgaard`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (43 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
-.
-                        * * * MIDGAARD * * *
-                         = = ========== = =
-
-                                     Rainbow Bridge (Asgard and Valhalla)
-                                    /
-          North            Temple Altar   Mud School <--- ** NEWBIES **
-            |   /Up        (Healer, Pit)      |           ** GO HERE **
-            | /                  |       /Entrance to
-     West---+---East             |     /  Mud School
-          / |                 Temple of       |
-    Down/   |                   Mota        Arena
-          South               (Recall)
-                                 |
-                                 |   /In the Air   /Defunct Reception
-                  Cleric         | /             /
-       Northern   Guild----Temple Square---Grunting---Bar    Northern
-       Midgaard              (Fountain)    Boar Inn          Midgaard
-     (Clan Road) Magic           |                          (Clan Road)
-           |     Shop   Bakery   |    Grocer    Weaponsmith     |
-           |       |      |      |       |           |          |
-To    <---West---Main-Street---Market----Main-Street-+--------East--->Cross
-Shire,    Gate     |      |    Square    |           |        Gate    Roads
-Forest of  |     Mage  Armoury   |     Jeweler    Warrior       |
-Haon-Dor   |     Guild           |                 Guild     Wall Road
-          Wall                   |                              |
-          Road  Leather  Map     |    Grebe's  Pet   Apothecary |
-           |     Shop    Shop    |    Tavern   Shop  (Potions)  |
-           |      |       |    Common   |       |       |       |
-          Wall---Poor-Alley----Square---Dark-Alley------+----Wall Road
-          Road    |       |      |      |       |       |       |
-           |   Temple   Grubby   |   Thieves  Levee   Warehouse |
-           |  Of Stupid  Inn     |    Guild   (Boats) (Sailor)  |
-           |                    Dump            |               |
-          Wall  Mob      Sewers/ |              |             Wall
-          Road--Factory          |              |             Road
-           |                   South         Midgaard           |         To the
-         Bridge                Bridge         River---------> Bridge <--> Sands
-           |                     |                              |           of
-        Southern              Southern                       Southern     Sorrow
-        Midgaard              Midgaard                       Midgaard
+You see a small speck with woods on the west from it, plains to the east
+from it and mountains to the north from it. To the south from it you can
+see a thin trail lead to a large castle. Finally you notice a rather large
+river pour in from the east and go through Midgaard in the middle.
 
 <<20>>
 ```
 
 </details>
 
-### Step 1209: `Harnessimp: look globe`
+### Step 1662: `Harnessimp: look globe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26017,7 +34623,7 @@ mountains, woods, plains and water.
 
 </details>
 
-### Step 1210: `Harnessimp: goto 7905`
+### Step 1663: `Harnessimp: goto 7905`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26039,7 +34645,25 @@ old arm-chair. The only exit is through the aspenwood door to the east.
 
 </details>
 
-### Step 1211: `Harnessimp: look chair`
+### Step 1664: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1665: `Harnessimp: look chair`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26057,10 +34681,10 @@ This is truly a wonderful relic of the past. In it is a large cushion.
 
 </details>
 
-### Step 1212: `Harnessimp: rngstat`
+### Step 1666: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1109, port 1109.
+RNG calls stock 889, port 889.
 
 #### Harnessimp
 
@@ -26076,7 +34700,7 @@ RNG calls: N
 
 </details>
 
-### Step 1213: `Harnessimp: rngseed 9045`
+### Step 1667: `Harnessimp: rngseed 9045`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9045.
@@ -26094,7 +34718,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1214: `Harnessimp: goto 3701`
+### Step 1668: `Harnessimp: goto 3701`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26117,7 +34741,25 @@ wall.
 
 </details>
 
-### Step 1215: `Harnessimp: look sign`
+### Step 1669: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1670: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26147,7 +34789,7 @@ When you are ready to continue, go west.
 
 </details>
 
-### Step 1216: `Harnessimp: look plaque`
+### Step 1671: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26166,7 +34808,7 @@ Copyright 1992, 1993.
 
 </details>
 
-### Step 1217: `Harnessimp: goto 3702`
+### Step 1672: `Harnessimp: goto 3702`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26187,7 +34829,25 @@ sign on the wall.  Exits lead in ALL directions.
 
 </details>
 
-### Step 1218: `Harnessimp: look sign`
+### Step 1673: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1674: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26215,7 +34875,7 @@ Try going into each direction from here.  When you are done, go NORTH.
 
 </details>
 
-### Step 1219: `Harnessimp: goto 3703`
+### Step 1675: `Harnessimp: goto 3703`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26236,7 +34896,25 @@ sign on the wall.  Exits lead north and south.
 
 </details>
 
-### Step 1220: `Harnessimp: look sign`
+### Step 1676: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1677: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26256,7 +34934,7 @@ gives you more information.
 
 </details>
 
-### Step 1221: `Harnessimp: goto 3704`
+### Step 1678: `Harnessimp: goto 3704`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26277,7 +34955,25 @@ sign on the wall.  The only exit is east.
 
 </details>
 
-### Step 1222: `Harnessimp: look sign`
+### Step 1679: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1680: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26295,7 +34991,7 @@ Just go east to the central room.
 
 </details>
 
-### Step 1223: `Harnessimp: goto 3705`
+### Step 1681: `Harnessimp: goto 3705`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26316,7 +35012,25 @@ sign on the wall.  The only exit is north.
 
 </details>
 
-### Step 1224: `Harnessimp: look sign`
+### Step 1682: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1683: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26334,7 +35048,7 @@ Just go north to the central room.
 
 </details>
 
-### Step 1225: `Harnessimp: goto 3707`
+### Step 1684: `Harnessimp: goto 3707`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26355,7 +35069,25 @@ sign on the wall.  The only exit is up.
 
 </details>
 
-### Step 1226: `Harnessimp: look sign`
+### Step 1685: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1686: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26373,7 +35105,7 @@ Just go up to the central room.
 
 </details>
 
-### Step 1227: `Harnessimp: goto 3708`
+### Step 1687: `Harnessimp: goto 3708`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26394,7 +35126,25 @@ sign on the wall.  The only exit is down.
 
 </details>
 
-### Step 1228: `Harnessimp: look sign`
+### Step 1688: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1689: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26412,7 +35162,7 @@ Just go down to the central room.
 
 </details>
 
-### Step 1229: `Harnessimp: goto 3709`
+### Step 1690: `Harnessimp: goto 3709`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26433,7 +35183,25 @@ sign on the wall.  Exits reach west and down.
 
 </details>
 
-### Step 1230: `Harnessimp: look sign`
+### Step 1691: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1692: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26466,7 +35234,7 @@ to the next station, go 'WEST'.
 
 </details>
 
-### Step 1231: `Harnessimp: goto 3710`
+### Step 1693: `Harnessimp: goto 3710`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26487,7 +35255,25 @@ The blob is here, waiting to eat you up.
 
 </details>
 
-### Step 1232: `Harnessimp: look sign`
+### Step 1694: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1695: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26506,7 +35292,7 @@ when you are fighting, type 'FLEE', until you flee and are out of here.
 
 </details>
 
-### Step 1233: `Harnessimp: goto 3711`
+### Step 1696: `Harnessimp: goto 3711`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26527,7 +35313,25 @@ sign on the wall.
 
 </details>
 
-### Step 1234: `Harnessimp: look sign`
+### Step 1697: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1698: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26547,7 +35351,7 @@ To start, go down.
 
 </details>
 
-### Step 1235: `Harnessimp: goto 3712`
+### Step 1699: `Harnessimp: goto 3712`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26569,7 +35373,25 @@ Exits lead into the cardinal directions plus down.
 
 </details>
 
-### Step 1236: `Harnessimp: look sign`
+### Step 1700: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1701: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26601,7 +35423,7 @@ surroundings.
 
 </details>
 
-### Step 1237: `Harnessimp: goto 3713`
+### Step 1702: `Harnessimp: goto 3713`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26622,7 +35444,25 @@ There is an aggressive monster leashed here.
 
 </details>
 
-### Step 1238: `Harnessimp: look sign`
+### Step 1703: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1704: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26641,7 +35481,7 @@ fast!  Remember to loot and sacrifice the corpse.
 
 </details>
 
-### Step 1239: `Harnessimp: goto 3714`
+### Step 1705: `Harnessimp: goto 3714`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26662,7 +35502,25 @@ There is a wimpy aggressive monster leashed here.
 
 </details>
 
-### Step 1240: `Harnessimp: look sign`
+### Step 1706: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1707: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26681,7 +35539,7 @@ here fast!  Remember to loot and sacrifice the corpse.
 
 </details>
 
-### Step 1241: `Harnessimp: goto 3715`
+### Step 1708: `Harnessimp: goto 3715`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26702,7 +35560,25 @@ There is a wimpy monster leashed here.
 
 </details>
 
-### Step 1242: `Harnessimp: look sign`
+### Step 1709: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1710: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26721,7 +35597,7 @@ Remember to loot and sacrifice the corpse.
 
 </details>
 
-### Step 1243: `Harnessimp: goto 3716`
+### Step 1711: `Harnessimp: goto 3716`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26742,7 +35618,25 @@ There is a monster leashed here.
 
 </details>
 
-### Step 1244: `Harnessimp: look sign`
+### Step 1712: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1713: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26761,7 +35655,7 @@ Remember to loot and sacrifice the corpse.
 
 </details>
 
-### Step 1245: `Harnessimp: goto 3717`
+### Step 1714: `Harnessimp: goto 3717`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26782,7 +35676,25 @@ sign on the wall.  Find your own exit here.
 
 </details>
 
-### Step 1246: `Harnessimp: look sign`
+### Step 1715: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1716: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26808,7 +35720,7 @@ After that, find the next exit yourself.
 
 </details>
 
-### Step 1247: `Harnessimp: goto 3718`
+### Step 1717: `Harnessimp: goto 3718`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26830,7 +35742,25 @@ course, there is a sign on the wall.  The only exit is north.
 
 </details>
 
-### Step 1248: `Harnessimp: look sign`
+### Step 1718: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1719: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26854,7 +35784,7 @@ The sign reads:
 
 </details>
 
-### Step 1249: `Harnessimp: goto 3719`
+### Step 1720: `Harnessimp: goto 3719`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26875,7 +35805,25 @@ sign on the wall.  The exits are north and west, with a door to the east.
 
 </details>
 
-### Step 1250: `Harnessimp: look sign`
+### Step 1721: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1722: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26898,7 +35846,7 @@ and continue east.
 
 </details>
 
-### Step 1251: `Harnessimp: goto 3721`
+### Step 1723: `Harnessimp: goto 3721`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26922,7 +35870,25 @@ The hideous diploma beast is here, holding your graduation present!
 
 </details>
 
-### Step 1252: `Harnessimp: look sign`
+### Step 1724: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1725: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26952,13 +35918,13 @@ May your visit here be ... mercenary.
 
 </details>
 
-### Step 1253: `Harnessimp: goto 3734`
+### Step 1726: `Harnessimp: goto 3734`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -26968,15 +35934,31 @@ Center of Arena [Room 3734]
 go up.  Ceilings can barely be seen in this huge Arena.  You feel as if you are
 being watched by some divine being.  There is a BIG SIGN here.
 A rabbit is bouncing around here.
-A rabbit is bouncing around here.
-A rabbit is bouncing around here.
 
 <<20>>
 ```
 
 </details>
 
-### Step 1254: `Harnessimp: look sign`
+### Step 1727: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1728: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26996,7 +35978,7 @@ and there is no quick escape back out of here when you are in the dungeon.
 
 </details>
 
-### Step 1255: `Harnessimp: goto 3757`
+### Step 1729: `Harnessimp: goto 3757`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27018,7 +36000,25 @@ There is a sign on the wall (type 'LOOK SIGN' to read it).
 
 </details>
 
-### Step 1256: `Harnessimp: look sign`
+### Step 1730: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1731: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27042,7 +36042,7 @@ abilities, and then come back here and go 'NORTH'.
 
 </details>
 
-### Step 1257: `Harnessimp: goto 3758`
+### Step 1732: `Harnessimp: goto 3758`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27064,7 +36064,25 @@ and sweat.  There is a sign on the wall.
 
 </details>
 
-### Step 1258: `Harnessimp: look sign`
+### Step 1733: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1734: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27086,7 +36104,7 @@ the attribute you want increased.  Type 'help train' for more information.
 
 </details>
 
-### Step 1259: `Harnessimp: goto 3759`
+### Step 1735: `Harnessimp: goto 3759`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27108,7 +36126,25 @@ sweat and an aura of magic.  There is a sign on the wall.
 
 </details>
 
-### Step 1260: `Harnessimp: look sign`
+### Step 1736: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1737: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27131,10 +36167,10 @@ certain maximum.  When you have practiced all you wish to practice, go west.
 
 </details>
 
-### Step 1261: `Harnessimp: rngstat`
+### Step 1738: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3385, port 3385.
+RNG calls stock 3604, port 3604.
 
 #### Harnessimp
 
@@ -27150,7 +36186,7 @@ RNG calls: N
 
 </details>
 
-### Step 1262: `Harnessimp: rngseed 9046`
+### Step 1739: `Harnessimp: rngseed 9046`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9046.
@@ -27168,7 +36204,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1263: `Harnessimp: goto 109`
+### Step 1740: `Harnessimp: goto 109`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27191,7 +36227,25 @@ A smurf is singing and walking along.
 
 </details>
 
-### Step 1264: `Harnessimp: look smurfy`
+### Step 1741: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1742: `Harnessimp: look smurfy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27210,10 +36264,10 @@ enough for you to get some water from.  I'm sure the smurfs wont mind.
 
 </details>
 
-### Step 1265: `Harnessimp: rngstat`
+### Step 1743: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1159, port 1159.
+RNG calls stock 0, port 0.
 
 #### Harnessimp
 
@@ -27229,7 +36283,7 @@ RNG calls: N
 
 </details>
 
-### Step 1266: `Harnessimp: rngseed 9048`
+### Step 1744: `Harnessimp: rngseed 9048`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9048.
@@ -27247,7 +36301,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1267: `Harnessimp: goto 10401`
+### Step 1745: `Harnessimp: goto 10401`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27269,7 +36323,25 @@ There is a bronze plaque above the archway.
 
 </details>
 
-### Step 1268: `Harnessimp: look plaque`
+### Step 1746: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1747: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27296,7 +36368,7 @@ Brought to you by Strahd
 
 </details>
 
-### Step 1269: `Harnessimp: goto 10404`
+### Step 1748: `Harnessimp: goto 10404`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27320,7 +36392,25 @@ You see a large gateway to the west.
 
 </details>
 
-### Step 1270: `Harnessimp: look gates`
+### Step 1749: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1750: `Harnessimp: look gates`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27340,7 +36430,7 @@ make your blood run cold...
 
 </details>
 
-### Step 1271: `Harnessimp: goto 10405`
+### Step 1751: `Harnessimp: goto 10405`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27364,7 +36454,25 @@ A Guardian of Hell stands here, keeping you the Hell out.
 
 </details>
 
-### Step 1272: `Harnessimp: look gates`
+### Step 1752: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1753: `Harnessimp: look gates`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27384,7 +36492,7 @@ seem to make your blood run cold...
 
 </details>
 
-### Step 1273: `Harnessimp: goto 10423`
+### Step 1754: `Harnessimp: goto 10423`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27407,7 +36515,25 @@ A lost soul stands here looking lost.
 
 </details>
 
-### Step 1274: `Harnessimp: look dispenser`
+### Step 1755: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1756: `Harnessimp: look dispenser`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27425,7 +36551,7 @@ This is one of those red ticket dispensers that never seem to work right.
 
 </details>
 
-### Step 1275: `Harnessimp: goto 10424`
+### Step 1757: `Harnessimp: goto 10424`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27448,7 +36574,25 @@ A lost soul stands here looking lost.
 
 </details>
 
-### Step 1276: `Harnessimp: look dispenser`
+### Step 1758: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1759: `Harnessimp: look dispenser`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27466,7 +36610,7 @@ This is one of those red ticket dispensers that never seem to work right.
 
 </details>
 
-### Step 1277: `Harnessimp: goto 10495`
+### Step 1760: `Harnessimp: goto 10495`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27489,7 +36633,25 @@ A bowl of blood sits on the altar.
 
 </details>
 
-### Step 1278: `Harnessimp: look poster`
+### Step 1761: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1762: `Harnessimp: look poster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27511,7 +36673,7 @@ You'll be damned if you don't  ;)
 
 </details>
 
-### Step 1279: `Harnessimp: goto 10500`
+### Step 1763: `Harnessimp: goto 10500`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27536,7 +36698,25 @@ The Secretary of Hell sits here, watching the phones ring.
 
 </details>
 
-### Step 1280: `Harnessimp: look sign`
+### Step 1764: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1765: `Harnessimp: look sign`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27561,10 +36741,10 @@ soon....
 
 </details>
 
-### Step 1281: `Harnessimp: rngstat`
+### Step 1766: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1172, port 1172.
+RNG calls stock 948, port 948.
 
 #### Harnessimp
 
@@ -27580,7 +36760,7 @@ RNG calls: N
 
 </details>
 
-### Step 1282: `Harnessimp: rngseed 9049`
+### Step 1767: `Harnessimp: rngseed 9049`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9049.
@@ -27598,7 +36778,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 1283: `Harnessimp: goto 2801`
+### Step 1768: `Harnessimp: goto 2801`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27620,7 +36800,25 @@ very big lives here.  A small plaque is on the wall.
 
 </details>
 
-### Step 1284: `Harnessimp: look plaque`
+### Step 1769: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1770: `Harnessimp: look plaque`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27639,7 +36837,7 @@ copyright 1992
 
 </details>
 
-### Step 1285: `Harnessimp: goto 2802`
+### Step 1771: `Harnessimp: goto 2802`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27666,7 +36864,25 @@ A young troll is sitting down, chewing on a bone.
 
 </details>
 
-### Step 1286: `Harnessimp: look Half-eaten`
+### Step 1772: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1773: `Harnessimp: look Half-eaten`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27684,7 +36900,7 @@ YUCK!  You find worms crawling in and out this poor unfortunate former human.
 
 </details>
 
-### Step 1287: `Harnessimp: goto 2804`
+### Step 1774: `Harnessimp: goto 2804`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27711,7 +36927,25 @@ A baby troll is playing Doctor with a cadaver.
 
 </details>
 
-### Step 1288: `Harnessimp: look arm`
+### Step 1775: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+### Step 1776: `Harnessimp: look arm`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -27730,10 +36964,10 @@ plastering it on the wall.
 
 </details>
 
-### Step 1289: `Harnessimp: rngstat`
+### Step 1777: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 0, port 0.
+RNG calls stock 933, port 933.
 
 #### Harnessimp
 
@@ -27749,7 +36983,7 @@ RNG calls: N
 
 </details>
 
-### Step 1290: `final drain`
+### Step 1778: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
@@ -27774,8 +37008,13 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 ### Triage notes
 
 - **No DRIFT START.** 40 rngcheck steps, and stock and port agree in every one.
-- **Coverage (fix round 1, M1).** All 723 extra descriptions of 480 rooms, in area.lst order, reseeded per area: goto, then `look <keyword>` for each (a keyword word that no later 'E' block of the room shadows; _census.ed_keyword).
-- Four `look` lines give "You do not see that here." on both servers: room 9501's extra descriptions are keyed "1.1picture" to "4.picture". do_look reads "4.picture" as the fourth "picture" (number_argument), and no keyword starts with "picture", so stock cannot show those four texts either.
+- **Coverage (fix rounds 1 and 2, M1).** All 723 extra descriptions of 480 rooms, in area.lst order, reseeded per area. A script checked that each one's stock text appears in its `look` output: 723 of 723.
+  - First the imp drops its own gear in room 1 (remove banner, vest, sword, shield; drop all; purge). do_look checks carried objects before the room's text (act_info.c 1116-1186), so its banner and map answered "look banner" (room 9652) and "look midgaard" (room 7902) before.
+  - Each room is purged before its looks, so a mob or object no longer answers first (rooms 8310, 8735, 8754-8757, 7103, 7403).
+  - A plain purge spares ACT_NOPURGE mobs (act_wiz.c 2560-2564). One such reset mob catches a look word: the bartender in room 9502 ("look bar"). It is purged by name.
+  - A keyword word with a dot is looked up as "1.<word>". number_argument (interp.c 663-683) splits at the first dot, so "look 1.4.picture" reaches room 9501's "4.picture". The round-1 note that stock cannot show those four texts was wrong.
+  - The looks use a word that no later 'E' block of the room shadows (_census.ed_keyword).
+- **Fixed in round 1 (commit 686e7ab).** An empty extra description still matches (stock tests `pdesc != NULL`, act_info.c 1122, 1131, 1154, 1162 and 1180).
 - **The 8 hunks not allowed are smoke's login hunks.** The census makes its imp the same way smoke does (create, quit, Levl 60, log in again), so smoke hunks 1.1-1.4, 3.1 and 4.1-4.3 show up here unchanged. Tasks 11 and 12 own them (smoke report triage). They do not block the census, so no temporary Allow was added.
-- **Timing.** Port and runner at 686e7ab (the round-5 runner, 8860fb0). The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches.
-- 1290 steps, 1367 passes on each server.
+- **Timing.** Port and runner at 516dd9e. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches.
+- 1778 steps, 1855 passes on each server.
