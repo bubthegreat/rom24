@@ -6,39 +6,44 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git ba795eb |
+| Port | git c7d18ef |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped |
-| Result | exit 1: 11 hunks not allowed, 0 allowed |
-| Steps | 17, 47 passes |
+| Result | exit 1: 12 hunks not allowed (1 timing), 0 allowed |
+| Lagged steps | none |
+| Telnet differs | 1, 4, 8 |
+| Steps | 18, 107 passes |
 
 ## Summary
 
 | Step | Command | Passes stock / port | RNG stock / port | Result |
 |---|---|---|---|---|
-| 1 | login Harnessimp | 13 / 13 |  | 4 hunks |
-| 2 | Harnessimp: prompt <<%h>> | 1 / 1 |  | same |
-| 3 | Harnessimp: quit | 1 / 2 |  | same |
-| 4 | login Harnessimp | 6 / 6 |  | 3 hunks |
-| 5 | Harnessimp: prompt <<%h>> | 1 / 1 |  | same |
-| 6 | Harnessimp: rngseed 1001 | 1 / 1 |  | same |
-| 7 | Harnessimp: rngstat | 1 / 1 | 0 / 0 | same |
-| 8 | login Harnessmort | 13 / 13 |  | 4 hunks |
-| 9 | Harnessmort: prompt <<%h>> | 1 / 1 |  | same |
-| 10 | Harnessmort: look | 1 / 1 |  | same |
-| 11 | Harnessmort: score | 1 / 1 |  | same |
-| 12 | Harnessmort: inventory | 1 / 1 |  | same |
-| 13 | Harnessimp: rngstat | 1 / 1 | 22 / 22 | same |
-| 14 | Harnessimp: look | 1 / 1 |  | same |
-| 15 | Harnessimp: score | 1 / 1 |  | same |
-| 16 | Harnessimp: inventory | 1 / 1 |  | same |
-| 17 | Harnessimp: rngstat | 1 / 1 | 22 / 22 | same |
+| 1 | login Harnessimp | 13 / 13 |  | 4 hunks, telnet |
+| 2 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 3 | Harnessimp: quit | 1 (closed) / 2 (closed) |  | 1 hunk, timing |
+| 4 | login Harnessimp | 6 / 6 |  | 3 hunks, telnet |
+| 5 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 6 | Harnessimp: rngseed 1001 | 1 (prompt) / 1 (prompt) |  | same |
+| 7 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
+| 8 | login Harnessmort | 13 / 13 |  | 4 hunks, telnet |
+| 9 | Harnessmort: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 10 | Harnessmort: look | 1 (prompt) / 1 (prompt) |  | same |
+| 11 | Harnessmort: score | 1 (prompt) / 1 (prompt) |  | same |
+| 12 | Harnessmort: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 13 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 22 / 22 | same |
+| 14 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 15 | Harnessimp: score | 1 (prompt) / 1 (prompt) |  | same |
+| 16 | Harnessimp: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 17 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 22 / 22 | same |
+| 18 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
 ### Step 1: `login Harnessimp`
 
 Passes: stock 13, port 13 (ran 13).
+
+Telnet differs for Harnessimp: stock WILL ECHO, WONT ECHO; port DO TTYPE, DO NAWS, WILL ECHO, WILL ECHO, WONT ECHO.
 
 #### Harnessimp
 
@@ -152,7 +157,7 @@ You have no unread notes.
 
 ### Step 2: `Harnessimp: prompt <<%h>>`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
@@ -170,7 +175,9 @@ Prompt set to <<%h>>
 
 ### Step 3: `Harnessimp: quit`
 
-Passes: stock 1, port 2 (ran 2).
+Passes: stock 1 (closed), port 2 (closed) (ran 2).
+
+Timing hunk 3.1: stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
 
 #### Harnessimp
 
@@ -189,6 +196,8 @@ Alas, all good things must come to an end.
 ### Step 4: `login Harnessimp`
 
 Passes: stock 6, port 6 (ran 6).
+
+Telnet differs for Harnessimp: stock WILL ECHO, WONT ECHO; port DO TTYPE, DO NAWS, WILL ECHO, WONT ECHO.
 
 #### Harnessimp
 
@@ -273,7 +282,7 @@ You have no unread notes.
 
 ### Step 5: `Harnessimp: prompt <<%h>>`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
@@ -291,7 +300,7 @@ Prompt set to <<%h>>
 
 ### Step 6: `Harnessimp: rngseed 1001`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 1001.
 
 #### Harnessimp
@@ -309,7 +318,7 @@ Same on both (2 lines).
 
 ### Step 7: `Harnessimp: rngstat`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
 
 #### Harnessimp
@@ -329,6 +338,8 @@ RNG calls: N
 ### Step 8: `login Harnessmort`
 
 Passes: stock 13, port 13 (ran 13).
+
+Telnet differs for Harnessmort: stock WILL ECHO, WONT ECHO; port DO TTYPE, DO NAWS, WILL ECHO, WILL ECHO, WONT ECHO.
 
 #### Harnessimp
 
@@ -459,7 +470,7 @@ You have no unread notes.
 
 ### Step 9: `Harnessmort: prompt <<%h>>`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessmort
 
@@ -477,7 +488,7 @@ Prompt set to <<%h>>
 
 ### Step 10: `Harnessmort: look`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessmort
 
@@ -501,7 +512,7 @@ Harnessimp the Swordpupil is here.
 
 ### Step 11: `Harnessmort: score`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessmort
 
@@ -533,7 +544,7 @@ You are neutral.
 
 ### Step 12: `Harnessmort: inventory`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessmort
 
@@ -552,7 +563,7 @@ You are carrying:
 
 ### Step 13: `Harnessimp: rngstat`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 22, port 22.
 
 #### Harnessimp
@@ -571,7 +582,7 @@ RNG calls: N
 
 ### Step 14: `Harnessimp: look`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
@@ -595,7 +606,7 @@ Harnessmort the Swordpupil is here.
 
 ### Step 15: `Harnessimp: score`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
@@ -629,7 +640,7 @@ Alignment: 0.  You are neutral.
 
 ### Step 16: `Harnessimp: inventory`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
@@ -648,7 +659,7 @@ You are carrying:
 
 ### Step 17: `Harnessimp: rngstat`
 
-Passes: stock 1, port 1 (ran 1).
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 22, port 22.
 
 #### Harnessimp
@@ -665,6 +676,13 @@ RNG calls: N
 
 </details>
 
+### Step 18: `final drain`
+
+Passes: stock 60, port 60 (ran 60).
+The drain ended after 60 passes with no output.
+
+No output.
+
 ## Triage
 
 One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED (Diff Protocol).
@@ -675,6 +693,7 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | 1.2 | login Harnessimp | changed | What is your race (help for more information)? What is your… | What is your race (help for more information)? What is your… | DIVERGENCE | Task 11 | The class list ends "warrior ]:" in the port. Stock joins the names with single spaces and no trailing one (comm.c 1884-1891). Port nanny.py 330-333 sends "%s " per class. |
 | 1.3 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H": the port's color table reads it as a pyom code and sends ESC[H (cursor home, miniboa/colors.py 302). A real client sees the cursor jump. Root cause is help text going through color conversion, so the help sweep owns it; Task 11 sees it at every login. |
 | 1.4 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The port's con_read_motd ends with \n\n and do_term(""). Stock CON_READ_MOTD (comm.c 2062-2130) prints no terminal line. The rulings keep the `term` command, not a line at login; if the owner counts this as part of `term`, it becomes PORT-DESIGN with an Allow. |
+| 3.1 | Harnessimp: quit | timing | ended at pass 1 | ended at pass 2 | DIVERGENCE | Task 11 | `quit` closes the connection in pass 1 on stock and in pass 2 on the port; the text is the same. Stock do_quit calls close_socket in the pass the line runs (act_comm.c 1428). The controller ruled this a real divergence (fix round 1). |
 | 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | Same "[H" color-code bug as 1.3, in the imotd that an immortal reads. |
 | 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same as 1.3: the motd after the imotd. |
 | 4.3 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | Same login terminal line as 1.4, for a returning character. |
@@ -686,8 +705,8 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 ### Triage notes
 
 - **No DRIFT START.** Every `rngcheck` agrees: 0 / 0 right after the seed, then 22 / 22 after the mortal's creation, and 22 / 22 again at the end.
-- **Fixed in the harness, not the port.** The first runs showed the port's first-player promotion (nanny.py 663-676): the first character made in an empty player dir becomes an implementor. Stock has no such promotion, and a live player dir is never empty. The runner now keeps a marker file in the port's temp player dir, so the promotion never fires. The promotion is a port extra that no Global Constraints ruling names; it never fires on a live server.
-- **Timing, not text.** `quit` closes the connection in pass 1 on stock and in pass 2 on the port (step 3). The text is the same. The runner compares text only, as the brief says, and records the pass counts in the summary table.
-- **Telnet.** Stock sends only IAC WILL ECHO and IAC WONT ECHO around the new password. The port also sends IAC DO TTYPE and IAC DO NAWS at connect, and IAC WILL ECHO a second time at the retype prompt. The client answers none of them, so the port keeps its defaults (ANSI, 80 columns, 24 rows). Normalization strips every IAC sequence.
+- **No lagged step.** Every command's prompt came in pass 1 on both servers. The final drain ran 60 quiet passes and caught no late output.
+- **Telnet differs (steps 1, 4 and 8, a note only).** Stock sends only IAC WILL ECHO and IAC WONT ECHO around the passwords. The port also sends IAC DO TTYPE and IAC DO NAWS at connect, and IAC WILL ECHO a second time at the retype prompt. The client answers none of them, so the port keeps its defaults (ANSI, 80 columns, 24 rows). No GA is sent by either server: COMM_TELNET_GA is off for new characters (item 26).
+- **Fixed in the harness, not the port.** The port's first-player promotion (nanny.py 663-676) makes the first character in an empty player dir an implementor. Stock has no such promotion, and a live player dir is never empty, so the runner keeps a marker file in the port's temp player dir. No Global Constraints ruling names this port extra.
 - **Greeting.** Both servers' greetings are stripped up to "By what name", as the brief says.
 - The run is reproducible: a second run with the same seed gave a byte-identical report.
