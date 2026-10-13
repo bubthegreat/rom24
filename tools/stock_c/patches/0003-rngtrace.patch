@@ -1,0 +1,244 @@
+diff -ruN a/src/db.c b/src/db.c
+--- a/src/db.c
++++ b/src/db.c
+@@ -2935,7 +2935,7 @@
+ /*
+  * Stick a little fuzz on a number.
+  */
+-int number_fuzzy( int number )
++static int rng_number_fuzzy( int number )
+ {
+     switch ( number_bits( 2 ) )
+     {
+@@ -2951,7 +2951,7 @@
+ /*
+  * Generate a random number.
+  */
+-int number_range( int from, int to )
++static int rng_number_range( int from, int to )
+ {
+     int power;
+     int number;
+@@ -2976,7 +2976,7 @@
+ /*
+  * Generate a percentile roll.
+  */
+-int number_percent( void )
++static int rng_number_percent( void )
+ {
+     int percent;
+ 
+@@ -2991,7 +2991,7 @@
+ /*
+  * Generate a random door.
+  */
+-int number_door( void )
++static int rng_number_door( void )
+ {
+     int door;
+ 
+@@ -3001,7 +3001,7 @@
+     return door;
+ }
+ 
+-int number_bits( int width )
++static int rng_number_bits( int width )
+ {
+     return number_mm( ) & ( ( 1 << width ) - 1 );
+ }
+@@ -3029,6 +3029,17 @@
+  * last seed.  Only the harness rngstat command reads it.
+  */
+ static	long	rng_calls;
++
++/*
++ * Differential harness (0003-rngtrace.patch): the RNG draw trace.  Under
++ * ROM_HARNESS, init_mm opens ROM_RNGTRACE, line-buffered.  Each outermost
++ * draw writes one line, "<op> <a> <b> <result> <n> <caller>" (see
++ * tools/stock_c/README.md).  Without it rng_trace stays NULL, and each
++ * RNG function runs only its stock body.
++ */
++static	FILE *	rng_trace;
++static	int	rng_depth;	/* RNG functions running now		*/
++static	long	rng_start;	/* rng_calls when the outer draw began	*/
+  
+ void init_mm( )
+ {
+@@ -3049,6 +3060,16 @@
+                         & ((1 << 30) - 1);
+     }
+ #else
++    if ( getenv( "ROM_HARNESS" ) != NULL && getenv( "ROM_RNGTRACE" ) != NULL
++    &&   getenv( "ROM_RNGTRACE" )[0] != '\0' && rng_trace == NULL )
++    {
++	if ( ( rng_trace = fopen( getenv( "ROM_RNGTRACE" ), "w" ) ) == NULL )
++	{
++	    perror( "Init_mm: ROM_RNGTRACE" );
++	    exit( 1 );
++	}
++	setvbuf( rng_trace, NULL, _IOLBF, 0 );
++    }
+     if ( getenv( "ROM_HARNESS" ) != NULL && getenv( "ROM_SEED" ) != NULL )
+     {
+ 	srandom( atoi( getenv( "ROM_SEED" ) ) );
+@@ -3062,7 +3083,7 @@
+  
+  
+  
+-long number_mm( void )
++static long rng_number_mm( void )
+ {
+     rng_calls++;
+ #if defined (OLD_RAND)
+@@ -3093,7 +3114,7 @@
+ /*
+  * Roll some dice.
+  */
+-int dice( int number, int size )
++static int rng_dice( int number, int size )
+ {
+     int idice;
+     int sum;
+@@ -3111,6 +3132,142 @@
+ }
+ 
+ 
++/*
++ * Differential harness (0003-rngtrace.patch): the RNG functions that game
++ * code calls.  Each one runs its stock body above (rng_<name>), with the
++ * same draws and the same result.  While the trace is open, the outermost
++ * one also writes its trace line.  The draws they make inside each other
++ * (dice's number_range, number_fuzzy's number_bits, and every number_mm)
++ * write no line; they count into the outer line's n.  noinline keeps
++ * __builtin_return_address(0) the game caller's own return address.
++ */
++static int rng_enter( void )
++{
++    if ( rng_depth++ == 0 )
++    {
++	rng_start = rng_calls;
++	return TRUE;
++    }
++    return FALSE;
++}
++
++static void rng_leave( int outer, const char *op, int nargs, int a, int b,
++	long result, void *caller )
++{
++    rng_depth--;
++    if ( !outer || rng_trace == NULL )
++	return;
++    if ( nargs == 0 )
++	fprintf( rng_trace, "%s - - %ld %ld %p\n",
++	    op, result, rng_calls - rng_start, caller );
++    else if ( nargs == 1 )
++	fprintf( rng_trace, "%s %d - %ld %ld %p\n",
++	    op, a, result, rng_calls - rng_start, caller );
++    else
++	fprintf( rng_trace, "%s %d %d %ld %ld %p\n",
++	    op, a, b, result, rng_calls - rng_start, caller );
++    return;
++}
++
++__attribute__((noinline)) long number_mm( void )
++{
++    void *caller = __builtin_return_address( 0 );
++    int outer;
++    long result;
++
++    if ( rng_trace == NULL )
++	return rng_number_mm( );
++    outer  = rng_enter( );
++    result = rng_number_mm( );
++    rng_leave( outer, "mm", 0, 0, 0, result, caller );
++    return result;
++}
++
++__attribute__((noinline)) int number_range( int from, int to )
++{
++    void *caller = __builtin_return_address( 0 );
++    int outer;
++    int result;
++
++    if ( rng_trace == NULL )
++	return rng_number_range( from, to );
++    outer  = rng_enter( );
++    result = rng_number_range( from, to );
++    rng_leave( outer, "range", 2, from, to, result, caller );
++    return result;
++}
++
++__attribute__((noinline)) int number_percent( void )
++{
++    void *caller = __builtin_return_address( 0 );
++    int outer;
++    int result;
++
++    if ( rng_trace == NULL )
++	return rng_number_percent( );
++    outer  = rng_enter( );
++    result = rng_number_percent( );
++    rng_leave( outer, "percent", 0, 0, 0, result, caller );
++    return result;
++}
++
++__attribute__((noinline)) int number_door( void )
++{
++    void *caller = __builtin_return_address( 0 );
++    int outer;
++    int result;
++
++    if ( rng_trace == NULL )
++	return rng_number_door( );
++    outer  = rng_enter( );
++    result = rng_number_door( );
++    rng_leave( outer, "door", 0, 0, 0, result, caller );
++    return result;
++}
++
++__attribute__((noinline)) int number_bits( int width )
++{
++    void *caller = __builtin_return_address( 0 );
++    int outer;
++    int result;
++
++    if ( rng_trace == NULL )
++	return rng_number_bits( width );
++    outer  = rng_enter( );
++    result = rng_number_bits( width );
++    rng_leave( outer, "bits", 1, width, 0, result, caller );
++    return result;
++}
++
++__attribute__((noinline)) int dice( int number, int size )
++{
++    void *caller = __builtin_return_address( 0 );
++    int outer;
++    int result;
++
++    if ( rng_trace == NULL )
++	return rng_dice( number, size );
++    outer  = rng_enter( );
++    result = rng_dice( number, size );
++    rng_leave( outer, "dice", 2, number, size, result, caller );
++    return result;
++}
++
++__attribute__((noinline)) int number_fuzzy( int number )
++{
++    void *caller = __builtin_return_address( 0 );
++    int outer;
++    int result;
++
++    if ( rng_trace == NULL )
++	return rng_number_fuzzy( number );
++    outer  = rng_enter( );
++    result = rng_number_fuzzy( number );
++    rng_leave( outer, "fuzzy", 1, number, 0, result, caller );
++    return result;
++}
++
++
+ 
+ /*
+  * Simple linear interpolation.

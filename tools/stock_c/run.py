@@ -15,6 +15,8 @@ The environment turns on the harness hooks of 0002-harness.patch:
 ``ROM_HARNESS=1 ROM_SEED=<seed> ROM_EPOCH=<epoch>
 ROM_LOCKSTEP_PORT=<lockstep_port>``. A ``None`` value leaves that one
 variable out: no ``lockstep_port`` means the server runs in real time.
+With the harness on, ``rng_trace=<path>`` adds ``ROM_RNGTRACE=<path>``
+(made absolute), the RNG draw trace of 0003-rngtrace.patch.
 ``TZ=UTC`` fixes what ``ctime()`` prints. ``harness=False`` sets none of
 the ROM_* variables, which is plain stock behavior.
 
@@ -37,10 +39,10 @@ import sys
 KIT = pathlib.Path(__file__).resolve().parent
 REPO = KIT.parents[1]
 BUILD = REPO / ".superpowers" / "stock_c"
-HARNESS_VARS = ("ROM_HARNESS", "ROM_SEED", "ROM_EPOCH", "ROM_LOCKSTEP_PORT")
+HARNESS_VARS = ("ROM_HARNESS", "ROM_SEED", "ROM_EPOCH", "ROM_LOCKSTEP_PORT", "ROM_RNGTRACE")
 
 
-def start(port, workdir, seed, epoch, lockstep_port, *, build=BUILD, harness=True):
+def start(port, workdir, seed, epoch, lockstep_port, *, build=BUILD, harness=True, rng_trace=None):
     """Lay out ``workdir`` and start ``../src/rom <port>`` in ``workdir/area``."""
     build = pathlib.Path(build)
     binary = build / "src" / "rom"
@@ -61,6 +63,9 @@ def start(port, workdir, seed, epoch, lockstep_port, *, build=BUILD, harness=Tru
         for key, value in (("ROM_SEED", seed), ("ROM_EPOCH", epoch), ("ROM_LOCKSTEP_PORT", lockstep_port)):
             if value is not None:
                 env[key] = str(int(value))
+        if rng_trace is not None:
+            # The server's cwd is workdir/area, so the path is made absolute.
+            env["ROM_RNGTRACE"] = str(pathlib.Path(rng_trace).resolve())
 
     with open(workdir / "rom.log", "ab") as log:
         return subprocess.Popen(
@@ -80,9 +85,18 @@ def main(argv=None):
     parser.add_argument("--seed", type=int)
     parser.add_argument("--epoch", type=int)
     parser.add_argument("--lockstep-port", type=int)
+    parser.add_argument("--rng-trace", help="write the RNG draw trace (0003-rngtrace.patch) to this file")
     parser.add_argument("--no-harness", action="store_true", help="plain stock: set no ROM_* variable")
     args = parser.parse_args(argv)
-    proc = start(args.port, args.workdir, args.seed, args.epoch, args.lockstep_port, harness=not args.no_harness)
+    proc = start(
+        args.port,
+        args.workdir,
+        args.seed,
+        args.epoch,
+        args.lockstep_port,
+        harness=not args.no_harness,
+        rng_trace=args.rng_trace,
+    )
     print("stock C pid %d on port %d; log in %s" % (proc.pid, args.port, pathlib.Path(args.workdir) / "rom.log"))
     try:
         return proc.wait()

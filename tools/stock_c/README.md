@@ -23,7 +23,10 @@ uv run python tools/stock_c/build.py --out DIR  # build somewhere else
 2. It copies `.superpowers/ref/rom24b6/{src,area,player,gods,log,doc}` into
    the output dir. The reference tree is only read.
 3. It applies `patches/*.patch` in name order with `patch -p1`.
-4. It runs `make -j<cpus>` in `src/`.
+4. It runs `make -j<cpus> PROF="-O -g -fno-omit-frame-pointer -no-pie"` in
+   `src/`. Stock's `PROF` is `-O -g`. The frame pointer and the fixed load
+   address (`-no-pie`) let a return address in the RNG trace resolve with
+   `addr2line -f -e src/rom <address>` (see "RNG trace" below).
 
 The binary path is the only line on stdout. Patch and make output go to
 stderr. Each run starts from a fresh copy, so running it twice is safe.
@@ -73,13 +76,38 @@ Files: `comm.c` (main, game_loop_unix, init_descriptor, the lockstep
 socket), `db.c` (init_mm, number_mm, the two commands), `interp.c` and
 `interp.h` (the two command entries).
 
-### No 0003-64bit.patch
+### 0003-rngtrace.patch
+
+This adds the RNG draw trace (parity wave 5 Task 1). It changes no draw
+and no result. Only `db.c` changes:
+
+- The seven RNG functions keep their stock bodies under static names
+  (`rng_number_fuzzy`, `rng_number_range`, `rng_number_percent`,
+  `rng_number_door`, `rng_number_bits`, `rng_number_mm`, `rng_dice`).
+  The bodies still call the public `number_mm`, `number_range` and
+  `number_bits`, as stock's do.
+- The public `number_mm`, `number_range`, `number_percent`,
+  `number_door`, `number_bits`, `dice` and `number_fuzzy` follow `dice`.
+  Each one runs its body. While the trace file is open, it also counts
+  the depth of RNG calls and writes the outer draw's line (below). They
+  are `noinline`, so `__builtin_return_address(0)` is the address in the
+  game function that called them.
+- `init_mm` opens the trace before it seeds, under `ROM_HARNESS`, when
+  `ROM_RNGTRACE` is set and not empty. It opens the file with
+  `fopen(..., "w")` and makes it line-buffered (`setvbuf(..., _IOLBF,
+  0)`), so every line of a pass is in the file before the pass is acked.
+  A file that cannot be opened stops the server (`exit(1)`).
+
+With `ROM_RNGTRACE` unset, each public function checks one pointer and
+runs its stock body.
+
+### No 64-bit patch
 
 The 64-bit sanity session (`test_a_64bit_sanity_session`) found no crash.
 A level-5 mortal can `look`, `kill` a Midgaard mob through 20 lockstep
 passes, `flee`, `recall`, `save` and `quit`, and the server stays up. So
-there is no third patch. If a later session finds a real 64-bit crash in
-normal play, fix only that crash in `0003-64bit.patch`, cite the stock
+there is no 64-bit patch. If a later session finds a real 64-bit crash in
+normal play, fix only that crash in `0004-64bit.patch`, cite the stock
 line, and list it here as a stock-build fix, not a behavior change.
 
 ### Build-dependent behavior (not patched)
@@ -93,21 +121,31 @@ how this build lays out its data, so a sweep hunk on them is
   (act_move.c 168-169) adds `movement_loss[UMIN(SECT_MAX-1, sector)]`
   for both rooms. UMIN does not stop a negative index, so stock reads
   `movement_loss[-1]`. In this build that is the two bytes just before
-  the array in `.rodata` (`objdump -s -j .rodata` at `movement_loss - 2`):
-  the top half of a switch jump-table entry, `0xfffa`, so -6. A move
-  between a city or field room (loss 2) and a sector -1 room then costs
-  (2 - 6) / 2 = -2: the player gains 2 move points. The port follows the
-  Global Constraints ruling "Out-of-range sector": a negative sector counts
-  as SECT_INSIDE (loss 1), so the move costs (2 + 1) / 2 = 1
-  (handler_ch.py `_sector_loss`). A sector above the table keeps stock's
-  UMIN clamp to desert in both. The four `doors_moves` hunks (202 against
-  199 move points) are STOCK-BUILD, covered by an exact Allow in
-  `tools/difftest/allowlist.py`.
+  the array in `.rodata` (`objdump -s -j .rodata` at `movement_loss - 2`).
+  The value depends on the build flags:
+  - Wave 4 built with stock's `PROF` (`-O -g`). There the two bytes were
+    the top half of a switch jump-table entry, `0xfffa`, so -6. A move
+    between a city or field room (loss 2) and a sector -1 room then cost
+    (2 - 6) / 2 = -2: the player gained 2 move points. The four
+    `doors_moves` hunks (202 against 199 move points) were STOCK-BUILD,
+    covered by an exact Allow in `tools/difftest/allowlist.py`.
+  - Since wave 5 Task 1, `build.py` adds `-fno-omit-frame-pointer
+    -no-pie`. In that build the jump table before the array ends 8 bytes
+    before it, and the two bytes are alignment padding, `0x0000`, so 0.
+    A move between a loss-2 room and a sector -1 room now costs
+    (2 + 0) / 2 = 1.
+
+  The port follows the Global Constraints ruling "Out-of-range sector": a
+  negative sector counts as SECT_INSIDE (loss 1), so the move from a
+  loss-2 room costs (2 + 1) / 2 = 1 (handler_ch.py `_sector_loss`). A
+  sector above the table keeps stock's UMIN clamp to desert in both. Any
+  diff hunk on these moves is STOCK-BUILD. Check the value in the current
+  build before you write an Allow for one.
 
 ## Run
 
 ```python
-run.start(port, workdir, seed, epoch, lockstep_port) -> subprocess.Popen
+run.start(port, workdir, seed, epoch, lockstep_port, rng_trace=None) -> subprocess.Popen
 ```
 
 `start()` lays out `workdir` and starts the server. The caller owns the
@@ -135,6 +173,8 @@ ROM_HARNESS=1 ROM_SEED=<seed> ROM_EPOCH=<epoch> ROM_LOCKSTEP_PORT=<lockstep_port
 - A `None` argument leaves that one variable out. With no
   `lockstep_port`, the server runs in real time (four passes a second).
 - `TZ=UTC` fixes what `ctime()` prints (the boot time and the log lines).
+- `start(..., rng_trace=<path>)` adds `ROM_RNGTRACE=<path>` (made
+  absolute: the server's cwd is `workdir/area`).
 - `start(..., harness=False)` sets none of the `ROM_*` variables. That is
   plain stock.
 - Inherited `ROM_*` variables are always dropped first.
@@ -143,7 +183,8 @@ As a script:
 
 ```sh
 uv run python tools/stock_c/run.py --port 4100 --workdir /tmp/stock \
-    [--seed 7] [--epoch 1700000000] [--lockstep-port 4101] [--no-harness]
+    [--seed 7] [--epoch 1700000000] [--lockstep-port 4101] [--no-harness] \
+    [--rng-trace /tmp/stock/rngtrace.txt]
 ```
 
 ## Harness switches
@@ -154,8 +195,59 @@ uv run python tools/stock_c/run.py --port 4100 --workdir /tmp/stock \
 | `ROM_SEED` | `init_mm` (start of `boot_db`) calls `srandom(atoi(ROM_SEED))` in place of `srandom(time(NULL)^getpid())`, and sets the RNG call counter to 0. |
 | `ROM_EPOCH` | Turns on the virtual clock (below). |
 | `ROM_LOCKSTEP_PORT` | Turns on lockstep mode (below). |
+| `ROM_RNGTRACE` | `init_mm` opens this file and writes the RNG draw trace there (below). Unset or empty: no trace. |
 
-Without `ROM_HARNESS`, the other three variables do nothing.
+Without `ROM_HARNESS`, the other four variables do nothing.
+
+## RNG trace
+
+`rngstat` counts draws. The trace shows each one, so a wrong bound or a
+wrong RNG function shows even when the count agrees. Stock writes it under
+`ROM_HARNESS` with `ROM_RNGTRACE=<file>` (0003-rngtrace.patch). The port
+writes the same lines under `PYROM_HARNESS=1` with
+`PYROM_RNG_TRACE=<file>` (`rom24.rng_trace`, opened in
+`comm.harness_init` before `boot_db`). Both files are open before the
+boot's first draw, so a trace holds every draw since `ROM_SEED`.
+
+Each line is one OUTERMOST draw, the one game code made:
+
+```
+<op> <a> <b> <result> <n> <caller>
+```
+
+- `op` is one of `mm`, `range`, `percent`, `door`, `bits`, `dice`,
+  `fuzzy` (`number_mm`, `number_range`, `number_percent`, `number_door`,
+  `number_bits`, `dice`, `number_fuzzy`).
+- `a` and `b` are the arguments as the caller passed them, in decimal, or
+  `-` where the function takes fewer: `range from to`, `dice number
+  size`, `bits width -`, `fuzzy number -`, `percent - -`, `door - -`,
+  `mm - -`.
+- `result` is the return value, in decimal.
+- `n` is how many `number_mm()` calls the draw made. A draw that needs no
+  number_mm (`number_range(5, 5)`, `dice(n, 1)`) still writes a line,
+  with `n` 0. A draw made inside another RNG function (dice's
+  `number_range` calls, number_fuzzy's `number_bits`, and every
+  `number_mm` inside them) writes no line of its own. It adds to the
+  outer line's `n`. So the sum of `n` over a trace is the `rngstat`
+  count for the same draws.
+- `caller` is, on stock, the return address in hex (`0x...`); on the
+  port, the calling Python function's name. Callers are never compared.
+  `addr2line -f -e src/rom <address>` names stock's caller (the build is
+  `-no-pie`, so the address is the address in the file).
+
+`tools/difftest` gives each server a trace file in its workdir
+(`rngtrace.txt`; a restart writes `rngtrace.2.txt`). Each `rngcheck`
+compares the two traces from the last check up to now: op, `a`, `b`,
+`result` and `n`, line by line, and the line count. The first line that
+differs is an `RNG TRACE` hunk, with up to five lines on each side of it,
+the step and pass that wrote it, and stock's callers resolved with one
+`addr2line` call. `--no-trace` turns the traces off.
+
+No Allow covers a trace hunk (wave-5 Global Constraints, "Trace hunks
+are never allowed"). Each one is fixed by making the port call the same
+RNG function, with the same arguments, in the same order, as stock. A
+trace hunk is STOCK-BUILD only when a stock-side fault causes it, and
+then it is written here, under "Build-dependent behavior".
 
 ## Lockstep protocol
 

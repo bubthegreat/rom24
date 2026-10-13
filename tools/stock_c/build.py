@@ -6,9 +6,9 @@ Usage::
 
 It copies ``.superpowers/ref/rom24b6/{src,area,player,gods,log,doc}`` into
 the output dir (default ``.superpowers/stock_c``), applies
-``tools/stock_c/patches/*.patch`` in name order and runs ``make``. The
-binary path is the only thing printed on stdout; patch and make output
-goes to stderr.
+``tools/stock_c/patches/*.patch`` in name order and runs ``make`` with
+``PROF`` (below). The binary path is the only thing printed on stdout;
+patch and make output goes to stderr.
 
 Each run deletes the output dir and starts again from a fresh copy, so
 running it twice is safe. It refuses to delete a dir that it did not
@@ -31,6 +31,10 @@ PATCHES = KIT / "patches"
 SUBDIRS = ("src", "area", "player", "gods", "log", "doc")
 BINARY = OUT / "src" / "rom"
 MARKER = ".stock_c_build"
+# make's PROF (C_FLAGS and L_FLAGS both read it): stock's "-O -g", plus a
+# frame pointer and a fixed load address, so a return address in the RNG
+# trace (0003-rngtrace.patch) resolves with `addr2line -f -e src/rom`.
+PROF = "-O -g -fno-omit-frame-pointer -no-pie"
 
 
 class BuildError(Exception):
@@ -91,7 +95,7 @@ def build(out=OUT, ref=REF):
             ]
         )
 
-    _run(["make", "-C", str(out / "src"), "-j%d" % (os.cpu_count() or 1)])
+    _run(["make", "-C", str(out / "src"), "-j%d" % (os.cpu_count() or 1), "PROF=%s" % PROF])
     binary = out / "src" / "rom"
     if not binary.is_file():
         raise BuildError("make finished but %s is missing" % binary)
