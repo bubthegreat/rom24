@@ -97,10 +97,12 @@ def test_suffix_wildcard_matches_host_starting_with_name():
 
 
 def test_both_wildcards_fixed_bug_matches_name_inside_host():
-    """Stock bug: both-wildcard check_ban tests strstr(name, host) -- is
-    the HOST a substring of the (short) ban NAME -- the reverse of what it
-    should be. This port fixes it: the ban name must be a substring of the
-    host."""
+    """Ban matching (Global Constraints "Ban matching", ruled 2026-10-13):
+    stock check_ban (ban.c 117-128) matches a both-wildcard ban when the
+    host is part of the ban name (strstr(name, host)), or, through its
+    prefix and suffix branches, when the host ends or starts with the name.
+    A host with the name only in its middle, as here, never matches in
+    stock. The port matches any host that contains the name."""
     ban.ban_list.append(ban.Ban("evil", 10, {"prefix", "suffix", ban.BAN_ALL}))
     assert ban.check_ban("dial.evil.com", ban.BAN_ALL) is True
     assert ban.check_ban("fine.com", ban.BAN_ALL) is False

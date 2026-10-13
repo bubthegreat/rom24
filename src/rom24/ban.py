@@ -16,16 +16,24 @@ reverse DNS here -- ``comm.init_descriptor`` sets ``d.host = d.address``,
 the raw dotted IP, and that is what ``check_ban`` matches against. Stock
 matches ``d->host``, a hostname from ``gethostbyaddr``.
 
-Owner decision (a documented fix over stock): stock's ``check_ban`` has two
-matching bugs. First, an exact ban -- no ``*`` at all, so neither
-``BAN_PREFIX`` nor ``BAN_SUFFIX`` is set -- never matches anything: none of
-``check_ban``'s three ``IS_SET`` branches fire for it, so e.g. ``ban
-1.2.3.4`` bans nothing. Second, a ``*foo*`` ban (both flags set) tests
-``strstr(pban->name, host)`` -- whether the *host* is a substring of the
-short ban name, which is almost never true for a real address -- instead
-of whether the ban name is a substring of the host. This port fixes both:
-an exact ban matches the host exactly, and a ``*foo*`` ban matches when the
-host contains the name.
+Ban matching (Global Constraints "Ban matching", ruled 2026-10-13, Task
+16: a stock bug the port fixes, kept as port design). Stock's
+``check_ban`` (ban.c 117-128) tries three branches for each ban:
+
+- both flags (``*foo*``): ``strstr(pban->name, host)``, true when the
+  *host* is part of the ban name;
+- ``BAN_PREFIX`` (``*foo``, and ``*foo*`` too): ``!str_suffix(name,
+  host)``, true when the host ends with the name;
+- ``BAN_SUFFIX`` (``foo*``, and ``*foo*`` too): ``!str_prefix(name,
+  host)``, true when the host starts with the name.
+
+So stock's ``*foo*`` matches a host that starts or ends with foo, or that
+is part of foo, but not one with foo only in its middle. And an exact ban
+-- no ``*`` at all, so neither flag is set -- matches nothing, so e.g.
+``ban 1.2.3.4`` bans nothing, which is useless when bans are by IP. The
+port matches an exact ban against the host exactly, and a ``*foo*`` ban
+against any host that contains the name (not, as stock also does, a host
+that is only part of the name). ``*foo`` and ``foo*`` match as in stock.
 
 Persistence: ``settings.SYSTEM_DIR/bans.json``, a JSON list of ban dicts,
 written atomically (a temp file, then ``os.replace`` over the real file).
