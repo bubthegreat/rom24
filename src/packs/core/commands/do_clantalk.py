@@ -8,6 +8,7 @@ from rom24 import api
 from rom24 import nanny
 from rom24 import state_checks
 from rom24 import handler_game
+from rom24.miniboa import terminal
 
 
 # clan channels
@@ -30,7 +31,7 @@ def do_clantalk(ctx):
         return
     ch.comm = state_checks.REMOVE_BIT(ch.comm, merc.COMM_NOCLAN)
 
-    ch.send("You clan '%s'\n" % argument)
+    ch.send("You clan '%s'\n" % terminal.as_typed(argument))
     for d in merc.descriptor_list:
         if (
             d.is_connected(nanny.con_playing)

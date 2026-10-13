@@ -10,6 +10,7 @@ from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.miniboa import terminal
 
 # RT question channel
 def do_question(ctx):
@@ -31,7 +32,7 @@ def do_question(ctx):
             return
         ch.comm.rem_bit(merc.COMM_NOQUESTION)
 
-        ch.send("You question '%s'\n" % argument)
+        ch.send("You question '%s'\n" % terminal.as_typed(argument))
         for d in merc.descriptor_list:
             victim = handler_ch.CH(d)
             if (

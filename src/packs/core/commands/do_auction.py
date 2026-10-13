@@ -8,6 +8,7 @@ from rom24 import api
 from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import handler_game
+from rom24.miniboa import terminal
 
 
 def do_auction(ctx):
@@ -29,7 +30,7 @@ def do_auction(ctx):
             return
 
         ch.comm.rem_bit(merc.COMM_NOAUCTION)
-        ch.send("You auction '%s'\n" % argument)
+        ch.send("You auction '%s'\n" % terminal.as_typed(argument))
         for d in merc.descriptor_list:
             victim = handler_ch.CH(d)
             if (

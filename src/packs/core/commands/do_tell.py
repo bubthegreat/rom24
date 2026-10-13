@@ -8,6 +8,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.miniboa import terminal
 
 
 def do_tell(ctx):
@@ -42,7 +43,7 @@ def do_tell(ctx):
             victim,
             merc.TO_CHAR,
         )
-        buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), argument)
+        buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), terminal.as_typed(argument))
         # Stock act_comm.c do_tell: buf[0] = UPPER(buf[0]) ("Someone").
         victim.buffer.append(buf[:1].upper() + buf[1:])
         return
@@ -73,7 +74,7 @@ def do_tell(ctx):
             victim,
             merc.TO_CHAR,
         )
-        buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), argument)
+        buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), terminal.as_typed(argument))
         # Stock act_comm.c do_tell: buf[0] = UPPER(buf[0]) ("Someone").
         victim.buffer.append(buf[:1].upper() + buf[1:])
         return

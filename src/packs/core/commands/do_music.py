@@ -9,6 +9,7 @@ from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.miniboa import terminal
 
 
 # RT music channel
@@ -30,7 +31,7 @@ def do_music(ctx):
             ch.send("The gods have revoked your channel priviliges.\n")
             return
         ch.comm.rem_bit(merc.COMM_NOMUSIC)
-        ch.send("You MUSIC: '%s'\n" % argument)
+        ch.send("You MUSIC: '%s'\n" % terminal.as_typed(argument))
         for d in merc.descriptor_list:
             victim = handler_ch.CH(d)
             if (

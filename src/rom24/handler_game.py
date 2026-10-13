@@ -14,6 +14,7 @@ from rom24 import game_utils
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 class SOCIAL_DATA:
@@ -177,7 +178,10 @@ def _act_code(code, ch, arg1, arg2, to):
     if code in ("t", "T"):
         text = arg1 if code == "t" else arg2
         if isinstance(text, str):
-            return text
+            # Stock act_new copies $t / $T as written. The port's colour
+            # pass reads "[[" and "]]" in sent text, so the text goes in
+            # escaped (terminal.as_typed) and prints as written.
+            return terminal.as_typed(text)
     elif code == "n":
         return state_checks.PERS(ch, to)
     elif code in ("e", "m", "s"):

@@ -9,6 +9,7 @@ from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.miniboa import terminal
 
 
 def do_quote(ctx):
@@ -30,7 +31,7 @@ def do_quote(ctx):
             return
         ch.comm.rem_bit(merc.COMM_NOQUOTE)
 
-        ch.send("You quote '%s'\n" % argument)
+        ch.send("You quote '%s'\n" % terminal.as_typed(argument))
         for d in merc.descriptor_list:
             victim = handler_ch.CH(d)
             if (
