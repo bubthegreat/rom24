@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git f839b4d |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 3 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 3 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8 |
 | Steps | 689, 777 passes |
@@ -895,6 +896,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -8097,6 +8099,7 @@ High level mages may learn and cast these spells as well.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 285, port 285.
+RNG trace: 285 draws in 278 lines on both, the same.
 
 #### Harnessimp
 
@@ -9988,6 +9991,7 @@ are no longer shown on score (this can be changed by using 'show' command).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 338, port 338.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -13240,6 +13244,7 @@ Only the first word on the line will be subsituted at this time.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 456, port 456.
+RNG trace: 118 draws in 118 lines on both, the same.
 
 #### Harnessimp
 
@@ -19615,6 +19620,7 @@ Only the first word on the line will be subsituted at this time.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 740, port 740.
+RNG trace: 284 draws in 278 lines on both, the same.
 
 #### Harnessimp
 
@@ -20264,6 +20270,7 @@ Developed at: DIKU -- The Department of Computer Science
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 759, port 759.
+RNG trace: 19 draws in 19 lines on both, the same.
 
 #### Harnessimp
 
@@ -20282,6 +20289,7 @@ RNG calls: N
 ### Step 689: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 77 draws in 75 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -20293,19 +20301,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Allowed in this run
-
-- 668.1 (DEBUG), 670.1 (OWHERE) and 671.1 (SSET): PORT-DESIGN under the "Port-only helps" ruling (2026-10-13): "help entries the port adds for its own or stock immortal commands (for example DEBUG, SSET, OWHERE) are kept as port design". Each Allow covers only its own help's exact lines, in its own step (tools/difftest/allowlist.py).
-
-### Fixed before this run (Task 12 and its fix round 1)
-
-The first run (port 048a42e) had 18 hunks that are gone now:
-
-| Hunk then | Step | Stock | Port | Class | Fix |
-|---|---|---|---|---|---|
-| 1.1, 4.1, 4.2, 8.1 | logins | [Hit Return to continue] | it Return to continue] | DIVERGENCE | The colour pass read "[H" in the MOTD and IMOTD helps (rom.are 259-275) as cursor home. Stock has no colour codes. Commit 9074168: settings.COLOR_CODES (off by default, ruled 2026-10-13) makes the pass read only the port's "[[" and "]]" escapes; the four stock helps with brackets store them escaped, so they print as written with colour codes on too. Test tests/gameplay/test_diff_help_keywords.py. |
-| 12.1, 420.1, 680.1, 687.1 | help DIKU, credits | Hans Henrik Staerfeldt           [God] (...) | ...           od] (...) | DIVERGENCE | "[G" in the DIKU help (help.are) read as bold green. Same fix. |
-| 265.1, 266.1, 570.1, 675.1, 676.1, 682.1 | help MOTD, help IMOTD, motd, imotd | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Same fix. |
-| 668.1, 670.1, 671.1 | help debug, help owhere, help sset | No help on that word. | the DEBUG / OWHERE / SSET help | PORT-DESIGN | Allowed (above). |
-| 669.1 | help doat | No help on that word. | the DOAT help | DIVERGENCE | Removed by the "Port-only helps" ruling (fix round 1, commit 11ce4ac): it described a "doat" command that does not exist. Step 669 is now the same on both. |

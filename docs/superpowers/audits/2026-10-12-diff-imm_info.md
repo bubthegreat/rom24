@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 3d1cb7f |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 9 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 9 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10, 80 |
 | Steps | 191, 302 passes |
@@ -397,6 +398,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -736,6 +738,7 @@ Harnessimp has created a sub issue mace!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 35, port 35.
+RNG trace: 35 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -1288,6 +1291,7 @@ Nothing by that name found anywhere.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1066, port 1066.
+RNG trace: 1066 draws in 811 lines on both, the same.
 
 #### Harnessimp
 
@@ -2347,26 +2351,26 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 #### Harnessimp
 
 <table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>[  8  0] Otherone@localhost
-[  7  0] Viewer@localhost
+<tr><td><pre>[  9  0] Otherone@localhost
+[  8  0] Viewer@localhost
 [  5  0] Harnessimp@localhost
 3 users
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>[ 10  0] Otherone@127.0.0.1
-[  9  0] Viewer@127.0.0.1
-[  7  0] Harnessimp@127.0.0.1
+&lt;&lt;20&gt;&gt;</pre></td><td><pre>[ 11  0] Otherone@127.0.0.1
+[ 10  0] Viewer@127.0.0.1
+[  8  0] Harnessimp@127.0.0.1
 3 users
 
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
 @@ hunk 63.1 (changed) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. PORT-DESIGN. Hosts are IP addresses: "the port shows a connection's host as the client's IP address and does no reverse DNS lookup". @@
--[  8  0] Otherone@localhost
--[  7  0] Viewer@localhost
+-[  9  0] Otherone@localhost
+-[  8  0] Viewer@localhost
 -[  5  0] Harnessimp@localhost
-+[ 10  0] Otherone@127.0.0.1
-+[  9  0] Viewer@127.0.0.1
-+[  7  0] Harnessimp@127.0.0.1
++[ 11  0] Otherone@127.0.0.1
++[ 10  0] Viewer@127.0.0.1
++[  8  0] Harnessimp@127.0.0.1
 ```
 
 ### Step 64: `Harnessimp: sockets viewer`
@@ -2376,18 +2380,18 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 #### Harnessimp
 
 <table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>[  7  0] Viewer@localhost
+<tr><td><pre>[  8  0] Viewer@localhost
 1 user
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>[  9  0] Viewer@127.0.0.1
+&lt;&lt;20&gt;&gt;</pre></td><td><pre>[ 10  0] Viewer@127.0.0.1
 1 user
 
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
 @@ hunk 64.1 (changed) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. PORT-DESIGN. Hosts are IP addresses: "the port shows a connection's host as the client's IP address and does no reverse DNS lookup". @@
--[  7  0] Viewer@localhost
-+[  9  0] Viewer@127.0.0.1
+-[  8  0] Viewer@localhost
++[ 10  0] Viewer@127.0.0.1
 ```
 
 ### Step 65: `Harnessimp: sockets nobody`
@@ -2412,6 +2416,7 @@ No one by that name is connected.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 121, port 121.
+RNG trace: 121 draws in 101 lines on both, the same.
 
 #### Harnessimp
 
@@ -2883,6 +2888,7 @@ Welcome to Wiznet!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 41, port 41.
+RNG trace: 41 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -3810,6 +3816,7 @@ Harnessimp the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 38, port 38.
+RNG trace: 38 draws in 38 lines on both, the same.
 
 #### Harnessimp
 
@@ -4972,6 +4979,7 @@ A rabbit is bouncing around here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 422, port 422.
+RNG trace: 422 draws in 353 lines on both, the same.
 
 #### Harnessimp
 
@@ -5591,6 +5599,7 @@ A rabbit is bouncing around here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1102, port 1102.
+RNG trace: 1102 draws in 871 lines on both, the same.
 
 #### Harnessimp
 
@@ -6096,6 +6105,7 @@ Huh?
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 196, port 196.
+RNG trace: 196 draws in 158 lines on both, the same.
 
 #### Harnessimp
 
@@ -6114,6 +6124,7 @@ RNG calls: N
 ### Step 191: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 291 draws in 235 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -6125,18 +6136,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Allowed in this run
-
-- 17.1 (`wizhelp`): PORT-DESIGN under "Port extras kept" (the port's immortal tools). Stock interp.c do_wizhelp 772-794 lists cmd_table in order; every stock line matches, and the port's tools join the last line, where stock has only the harness commands rngseed and rngstat.
-- 62.1 (`memory`, "Helps 251" against "Helps 248"): PORT-DESIGN under "Port-only helps" (DEBUG, OWHERE and SSET).
-- 62.2 (`memory`, stock's "Strings" and "Perms" lines): PORT-DESIGN under "Environment numbers" (ruled 2026-10-13 for Task 16). Stock db.c do_memory 2779-2785 counts its C string space and alloc_perm blocks; the port has no such allocators. Every other memory count matches.
-- 63.1 and 64.1 (`sockets`, `sockets viewer`): PORT-DESIGN under "Environment numbers" (ruled 2026-10-13 for Task 16) and "Hosts are IP addresses". Each line differs only in the descriptor number (stock act_wiz.c do_sockets 4064-4070 prints d->descriptor; the port, d.fileno) and the host. The connected state, the names, their order and the count match; a SocketsAllow checks each of those.
-- 80.1 (Otherone's second login, the wiznet sites line): PORT-DESIGN under "Hosts are IP addresses".
-- 177.1 and 179.1 (`prefix say`, `prefix emote`): PORT-DESIGN under "`prefix` confirms the new prefix". Stock do_prefix 4367-4377 builds the line and never sends it.
-- 187.1 (`smote ... near Oth`): PORT-DESIGN under "`smote` resets its match count for each listener". Stock do_smote declares `matches` once (348); Otherone hears it first, and "Oth" at the end leaves the count at 3, so Viewer's name matches after "Vie" ("youwer").
-
-### Notes
-
-- No DIVERGENCE. tests/tools/test_task16_reports.py checks that the claimed branches print their own text here.
-- Fix round 1 added `at pit look` and `at 3.pit look`. "pit" is a prefix of the carried pitchforks and a pitch black cloak (handler.c is_name), so the first finds a carried object ("No such location."); the third match is the donation pit in a room (3054).

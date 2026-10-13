@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 3d1cb7f |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 5 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 5 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10, 12, 14, 100 |
 | Steps | 327, 465 passes |
@@ -533,6 +534,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -1268,6 +1270,7 @@ Paging disabled.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 295, port 295.
+RNG trace: 295 draws in 244 lines on both, the same.
 
 #### Harnessimp
 
@@ -1907,6 +1910,7 @@ Shops      62
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 93, port 93.
+RNG trace: 93 draws in 83 lines on both, the same.
 
 #### Harnessimp
 
@@ -3488,6 +3492,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 300, port 300.
+RNG trace: 300 draws in 264 lines on both, the same.
 
 #### Harnessimp
 
@@ -4041,6 +4046,7 @@ Shops      62
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 433, port 433.
+RNG trace: 433 draws in 348 lines on both, the same.
 
 #### Harnessimp
 
@@ -5220,6 +5226,7 @@ You are evil.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 615, port 615.
+RNG trace: 615 draws in 510 lines on both, the same.
 
 #### Harnessimp
 
@@ -6076,6 +6083,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 422, port 422.
+RNG trace: 422 draws in 349 lines on both, the same.
 
 #### Harnessimp
 
@@ -6894,6 +6902,7 @@ Viewer looks at the strung monster.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 526, port 526.
+RNG trace: 526 draws in 422 lines on both, the same.
 
 #### Harnessimp
 
@@ -7821,6 +7830,7 @@ Harnessimp the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 458, port 458.
+RNG trace: 458 draws in 368 lines on both, the same.
 
 #### Harnessimp
 
@@ -8523,6 +8533,7 @@ A lower echo to a mortal.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 334, port 334.
+RNG trace: 425 draws in 349 lines on both, the same.
 
 #### Harnessimp
 
@@ -11279,6 +11290,7 @@ There are no penalties for you.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 339, port 339.
+RNG trace: 339 draws in 274 lines on both, the same.
 
 #### Harnessimp
 
@@ -11297,6 +11309,7 @@ RNG calls: N
 ### Step 327: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 360 draws in 301 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -11308,15 +11321,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Allowed in this run
-
-- 44.1 and 103.1 (`memory`, the help count): PORT-DESIGN under "Port-only helps".
-- 44.2 and 103.2 (`memory`, stock's "Strings" and "Perms" lines): PORT-DESIGN under "Environment numbers" (ruled 2026-10-13 for Task 16). The "(in use)" count, after the loads and after the purges, matches.
-- 308.1 (dump's mem.dmp): PORT-DESIGN under "Environment numbers" (ruled 2026-10-13 for Task 16): "neither are the byte sizes and free counts in `dump`'s mem.dmp". Each stock line, with its "(N bytes)" and ", N free (N bytes)" fields taken off, equals the port's line, so every count matches (a DumpSizesAllow checks it). mob.dmp and obj.dmp are the same on both.
-
-### Notes
-
-- No DIVERGENCE.
-- Fix round 1 (review I1, I2, M4, M7, M8): Viewer's invisible flag comes off while the imp's holylight is on, so the cleanup, both `pecho viewer` forms and every guild form reach their own branch: "No such clan exists.", "They are now a loner.", "They are now clanless." (for `none` and `n`), each followed by `whois viewer`. Lowgod's clone at trust 55 holds the small sword and not the level-30 long sword (obj_check in recursive_clone, act_wiz.c 2294-2309). The wimpy monster wears a helmet before `clone wimpy`, and `look wimpy` shows the clone wearing it (2409-2419). `practice` shows the dagger at 75 before `set spell viewer all 40`. `peace` ends the fight the aggressive flag starts.
-- Planted divergences (Diff Protocol step 7; a wrapper port process, no tracked file changed), each reported by its sweep: guild's "none" text and its effect (the clan left in place: whois shows "[ Loner ]"), guild's "No such clan exists" text, guild's loner text, recursive_clone ignoring obj_check (the clone shows the long sword), mob.dmp's live count for the monster, and memory's "(in use)" count.

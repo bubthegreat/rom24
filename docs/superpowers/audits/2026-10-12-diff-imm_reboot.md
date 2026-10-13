@@ -6,13 +6,14 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 3d1cb7f |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10 |
-| Steps | 19, 60 passes |
+| Steps | 20, 60 passes |
 
 ## Summary
 
@@ -37,6 +38,7 @@
 | 17 | Harnessimp: switch monster | 1 (prompt) / 1 (prompt) |  | same |
 | 18 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 274 / 274 | same |
 | 19 | Rebooter: reboot | 1 (closed) / 1 (closed) |  | same |
+| 20 | final trace check | 0 / 0 |  | same |
 
 ## Steps
 
@@ -225,6 +227,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -634,6 +637,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 274, port 274.
+RNG trace: 274 draws in 211 lines on both, the same.
 
 #### Harnessimp
 
@@ -697,6 +701,14 @@ Reboot by Rebooter.
 
 </details>
 
+### Step 20: `final trace check`
+
+Passes: stock 0, port 0 (ran 0).
+RNG trace: 0 draws in 0 lines on both, the same.
+The servers ended at step 19 (s.final), so no pass runs. The draws since the last rngcheck are compared.
+
+No output.
+
 ## Triage
 
 One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED (Diff Protocol).
@@ -704,7 +716,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Notes
-
-- No hunk. The final `reboot` (s.final) by a level-59 god while the imp is switched and wizinvis: the echo (with the global> prefix the switched body's trust earns), every connection closed in the same pass on both servers, and each server exiting by itself with status 0. Stock ROM 2.4b6 has no copyover.

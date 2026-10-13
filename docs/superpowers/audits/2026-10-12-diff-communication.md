@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git f839b4d |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 23 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 23 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10, 12, 14, 83 |
 | Steps | 244, 420 passes |
@@ -450,6 +451,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -1158,6 +1160,7 @@ Your current prompt is: <<%h>>
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 75, port 75.
+RNG trace: 75 draws in 75 lines on both, the same.
 
 #### Harnessimp
 
@@ -1848,6 +1851,7 @@ Harnessimp the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 83, port 83.
+RNG trace: 83 draws in 73 lines on both, the same.
 
 #### Harnessimp
 
@@ -2340,6 +2344,7 @@ Talker tells you 'Got it.'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 351, port 351.
+RNG trace: 351 draws in 273 lines on both, the same.
 
 #### Harnessimp
 
@@ -3017,6 +3022,7 @@ Talker tells you 'Are you there?'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 187, port 187.
+RNG trace: 187 draws in 154 lines on both, the same.
 
 #### Harnessimp
 
@@ -3852,6 +3858,7 @@ You can shout again.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 479, port 479.
+RNG trace: 479 draws in 399 lines on both, the same.
 
 #### Harnessimp
 
@@ -6539,6 +6546,7 @@ Talker gossips 'Restored.'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 290, port 290.
+RNG trace: 290 draws in 225 lines on both, the same.
 
 #### Harnessimp
 
@@ -6958,6 +6966,7 @@ Huh?
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 191, port 191.
+RNG trace: 191 draws in 147 lines on both, the same.
 
 #### Harnessimp
 
@@ -7507,6 +7516,7 @@ You stop following Talker.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 95, port 95.
+RNG trace: 95 draws in 81 lines on both, the same.
 
 #### Harnessimp
 
@@ -8838,6 +8848,7 @@ Four matched Percherons bring in Harnessimp's chariot.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 220, port 220.
+RNG trace: 220 draws in 186 lines on both, the same.
 
 #### Harnessimp
 
@@ -8856,6 +8867,7 @@ RNG calls: N
 ### Step 244: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 369 draws in 306 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -8867,18 +8879,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Allowed in this run
-
-- 122.1-122.10 and 125.1-125.9 (`auction` with no argument): PORT-DESIGN under "An empty `auction` only toggles the channel". Stock act_comm.c do_auction toggles (276-285), then falls through to 304-317 and sends "You auction ''" to the player and "<name> auctions ''" to every listener; the port only toggles. The Allows name the step "Hearer: auction".
-- 175.1-175.2 and 176.1-176.2 (`guild <name> rom`): PORT-DESIGN under "`guild` tells the new member". Stock act_wiz.c do_guild 224-225 builds "You are now a member of clan Rom." and never sends it. The Allows name the steps "Harnessimp: guild * rom".
-
-### Fixed before this run (Task 12)
-
-| Hunk then | Step | Stock | Port | Class | Fix |
-|---|---|---|---|---|---|
-| 1.1, 4.1, 4.2, 8.1, 10.1, 12.1, 14.1 | logins | [Hit Return to continue] | it Return to continue] | DIVERGENCE | The colour pass read "[H" as cursor home (see the help_keywords report). Commit 9074168. |
-| 25.1-25.3 | say [Hello] {Rred{x ]] [[x [* | Talker says '[Hello] {Rred{x ]] [[x [*' | Talker says 'ello] {Rred{x ] [x ␇' | DIVERGENCE | "[H" became cursor home, "[*" a bell, and "]]" / "[[" one bracket. Stock act_new copies $T as written (do_say 754-755). Commit 9074168 (stock text) fixed "[H" and "[*"; commit acda42e (terminal.as_typed in act $t/$T, the channel echoes and the kept tells) fixed the doubled brackets. Tests tests/gameplay/test_diff_communication.py. |
-| 158.1-158.5 | gossip {R[Gold]{x for sale [Hit me] | ...'{R[Gold]{x for sale [Hit me]' | ...'{Rold]{x for sale it me]' | DIVERGENCE | "[G" and "[H" read as codes. Commit 9074168. This run's gossip also holds "]] [[x [/" and the AFK tell "[[x]] [H"; both match stock. |
-
-With colour codes on (not the default), fix round 1 (commit db7d0fc) keeps the line break, cursor, clear and bell codes out of the active map, so typed text can only colour; tests/gameplay/test_diff_communication.py checks it over the wire. The sweep itself runs with the default (off).

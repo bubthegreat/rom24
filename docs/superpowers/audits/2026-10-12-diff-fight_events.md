@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 6b13bba |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 8, 741 |
 | Steps | 1657, 10641 passes |
@@ -2583,6 +2584,7 @@ The aggressive monster has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 132, port 132.
+RNG trace: 52541 draws in 14073 lines on both, the same.
 
 #### Harnessimp
 
@@ -2659,6 +2661,7 @@ The aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 263, port 263.
+RNG trace: 131 draws in 98 lines on both, the same.
 
 #### Harnessimp
 
@@ -2735,6 +2738,7 @@ The aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 377, port 377.
+RNG trace: 114 draws in 94 lines on both, the same.
 
 #### Harnessimp
 
@@ -2811,6 +2815,7 @@ The aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 405, port 405.
+RNG trace: 28 draws in 18 lines on both, the same.
 
 #### Harnessimp
 
@@ -2887,6 +2892,7 @@ The aggressive monster looks pretty hurt.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 543, port 543.
+RNG trace: 138 draws in 104 lines on both, the same.
 
 #### Harnessimp
 
@@ -2969,6 +2975,7 @@ You hear the aggressive monster's death cry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 664, port 664.
+RNG trace: 121 draws in 101 lines on both, the same.
 
 #### Harnessimp
 
@@ -3054,6 +3061,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 664, port 664.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -3589,6 +3597,7 @@ The aggressive monster has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 149, port 149.
+RNG trace: 242 draws in 198 lines on both, the same.
 
 #### Harnessimp
 
@@ -3665,6 +3674,7 @@ The aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 181, port 181.
+RNG trace: 32 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -3741,6 +3751,7 @@ The aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 297, port 297.
+RNG trace: 116 draws in 100 lines on both, the same.
 
 #### Harnessimp
 
@@ -3817,6 +3828,7 @@ The aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 417, port 417.
+RNG trace: 120 draws in 96 lines on both, the same.
 
 #### Harnessimp
 
@@ -3896,6 +3908,7 @@ The aggressive monster has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 533, port 533.
+RNG trace: 116 draws in 96 lines on both, the same.
 
 #### Harnessimp
 
@@ -3972,6 +3985,7 @@ The aggressive monster has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 554, port 554.
+RNG trace: 21 draws in 20 lines on both, the same.
 
 #### Harnessimp
 
@@ -4054,6 +4068,7 @@ You hear the aggressive monster's death cry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 679, port 679.
+RNG trace: 125 draws in 106 lines on both, the same.
 
 #### Harnessimp
 
@@ -4139,6 +4154,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 679, port 679.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -4660,6 +4676,7 @@ The aggressive monster's claw misses Brawlo.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 100, port 100.
+RNG trace: 201 draws in 174 lines on both, the same.
 
 #### Harnessimp
 
@@ -4736,6 +4753,7 @@ The aggressive monster is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 212, port 212.
+RNG trace: 112 draws in 94 lines on both, the same.
 
 #### Harnessimp
 
@@ -4812,6 +4830,7 @@ The aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 245, port 245.
+RNG trace: 33 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -4888,6 +4907,7 @@ The aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 360, port 360.
+RNG trace: 115 draws in 96 lines on both, the same.
 
 #### Harnessimp
 
@@ -4964,6 +4984,7 @@ The aggressive monster has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 474, port 474.
+RNG trace: 114 draws in 99 lines on both, the same.
 
 #### Harnessimp
 
@@ -5038,6 +5059,7 @@ The aggressive monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 601, port 601.
+RNG trace: 127 draws in 108 lines on both, the same.
 
 #### Harnessimp
 
@@ -5120,6 +5142,7 @@ The aggressive monster spills its guts all over the floor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 623, port 623.
+RNG trace: 22 draws in 20 lines on both, the same.
 
 #### Harnessimp
 
@@ -5205,6 +5228,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 710, port 710.
+RNG trace: 87 draws in 76 lines on both, the same.
 
 #### Harnessimp
 
@@ -5818,6 +5842,7 @@ The wimpy aggressive monster has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 139, port 139.
+RNG trace: 139 draws in 121 lines on both, the same.
 
 #### Harnessimp
 
@@ -5894,6 +5919,7 @@ The wimpy aggressive monster has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 262, port 262.
+RNG trace: 123 draws in 101 lines on both, the same.
 
 #### Harnessimp
 
@@ -5970,6 +5996,7 @@ The wimpy aggressive monster has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 367, port 367.
+RNG trace: 105 draws in 95 lines on both, the same.
 
 #### Harnessimp
 
@@ -6046,6 +6073,7 @@ The wimpy aggressive monster has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 482, port 482.
+RNG trace: 115 draws in 97 lines on both, the same.
 
 #### Harnessimp
 
@@ -6122,6 +6150,7 @@ The wimpy aggressive monster has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 506, port 506.
+RNG trace: 24 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -6198,6 +6227,7 @@ The wimpy aggressive monster looks pretty hurt.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 619, port 619.
+RNG trace: 113 draws in 102 lines on both, the same.
 
 #### Harnessimp
 
@@ -6280,6 +6310,7 @@ You hear the wimpy aggressive monster's death cry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 735, port 735.
+RNG trace: 116 draws in 105 lines on both, the same.
 
 #### Harnessimp
 
@@ -6365,6 +6396,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 735, port 735.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -7353,6 +7385,7 @@ The vagabond has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 245, port 245.
+RNG trace: 405 draws in 343 lines on both, the same.
 
 #### Harnessimp
 
@@ -7429,6 +7462,7 @@ The vagabond has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 273, port 273.
+RNG trace: 28 draws in 23 lines on both, the same.
 
 #### Harnessimp
 
@@ -7503,6 +7537,7 @@ The vagabond has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 398, port 398.
+RNG trace: 125 draws in 104 lines on both, the same.
 
 #### Harnessimp
 
@@ -7577,6 +7612,7 @@ The vagabond has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 526, port 526.
+RNG trace: 128 draws in 105 lines on both, the same.
 
 #### Harnessimp
 
@@ -7654,6 +7690,7 @@ The vagabond has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 652, port 652.
+RNG trace: 126 draws in 108 lines on both, the same.
 
 #### Harnessimp
 
@@ -7733,6 +7770,7 @@ The vagabond has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 696, port 696.
+RNG trace: 44 draws in 35 lines on both, the same.
 
 #### Harnessimp
 
@@ -7810,6 +7848,7 @@ The vagabond has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 824, port 824.
+RNG trace: 128 draws in 110 lines on both, the same.
 
 #### Harnessimp
 
@@ -7886,6 +7925,7 @@ The vagabond looks pretty hurt.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 961, port 961.
+RNG trace: 137 draws in 109 lines on both, the same.
 
 #### Harnessimp
 
@@ -7966,6 +8006,7 @@ The vagabond looks pretty hurt.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1092, port 1092.
+RNG trace: 131 draws in 119 lines on both, the same.
 
 #### Harnessimp
 
@@ -8040,6 +8081,7 @@ The vagabond is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1120, port 1120.
+RNG trace: 28 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -8122,6 +8164,7 @@ The vagabond is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1260, port 1260.
+RNG trace: 140 draws in 111 lines on both, the same.
 
 #### Harnessimp
 
@@ -8197,6 +8240,7 @@ The vagabond is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1377, port 1377.
+RNG trace: 117 draws in 107 lines on both, the same.
 
 #### Harnessimp
 
@@ -8271,6 +8315,7 @@ The vagabond is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1501, port 1501.
+RNG trace: 124 draws in 98 lines on both, the same.
 
 #### Harnessimp
 
@@ -8348,6 +8393,7 @@ The vagabond's leg is sliced from his dead body.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1519, port 1519.
+RNG trace: 18 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -8385,6 +8431,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1519, port 1519.
+RNG trace: 96 draws in 81 lines on both, the same.
 
 #### Harnessimp
 
@@ -8763,6 +8810,7 @@ Long  description: (none)
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1867, port 1867.
+RNG trace: 252 draws in 198 lines on both, the same.
 
 #### Harnessimp
 
@@ -9301,6 +9349,7 @@ The vagabond has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 133, port 133.
+RNG trace: 258 draws in 224 lines on both, the same.
 
 #### Harnessimp
 
@@ -9383,6 +9432,7 @@ The vagabond has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 286, port 286.
+RNG trace: 153 draws in 126 lines on both, the same.
 
 #### Harnessimp
 
@@ -9466,6 +9516,7 @@ The vagabond has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 328, port 328.
+RNG trace: 42 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -9542,6 +9593,7 @@ The vagabond has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 454, port 454.
+RNG trace: 126 draws in 102 lines on both, the same.
 
 #### Harnessimp
 
@@ -9622,6 +9674,7 @@ The vagabond has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 594, port 594.
+RNG trace: 140 draws in 123 lines on both, the same.
 
 #### Harnessimp
 
@@ -9698,6 +9751,7 @@ The vagabond has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 714, port 714.
+RNG trace: 120 draws in 106 lines on both, the same.
 
 #### Harnessimp
 
@@ -9775,6 +9829,7 @@ The vagabond has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 753, port 753.
+RNG trace: 39 draws in 34 lines on both, the same.
 
 #### Harnessimp
 
@@ -9857,6 +9912,7 @@ The vagabond looks pretty hurt.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 892, port 892.
+RNG trace: 139 draws in 112 lines on both, the same.
 
 #### Harnessimp
 
@@ -9931,6 +9987,7 @@ The vagabond looks pretty hurt.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1027, port 1027.
+RNG trace: 135 draws in 107 lines on both, the same.
 
 #### Harnessimp
 
@@ -10010,6 +10067,7 @@ The vagabond looks pretty hurt.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1168, port 1168.
+RNG trace: 141 draws in 109 lines on both, the same.
 
 #### Harnessimp
 
@@ -10090,6 +10148,7 @@ The vagabond is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1204, port 1204.
+RNG trace: 36 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -10185,6 +10244,7 @@ Brawlo sacrifices the corpse of the vagabond to Mota.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1331, port 1331.
+RNG trace: 127 draws in 112 lines on both, the same.
 
 #### Harnessimp
 
@@ -10222,6 +10282,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1331, port 1331.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -10561,6 +10622,7 @@ Long  description: (none)
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1692, port 1692.
+RNG trace: 361 draws in 278 lines on both, the same.
 
 #### Harnessimp
 
@@ -11012,6 +11074,7 @@ The drunk has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 243, port 243.
+RNG trace: 243 draws in 206 lines on both, the same.
 
 #### Harnessimp
 
@@ -11089,6 +11152,7 @@ The drunk has some big nasty wounds and scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 278, port 278.
+RNG trace: 35 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -11168,6 +11232,7 @@ The drunk looks pretty hurt.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 405, port 405.
+RNG trace: 127 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -11247,6 +11312,7 @@ The drunk is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 542, port 542.
+RNG trace: 137 draws in 112 lines on both, the same.
 
 #### Harnessimp
 
@@ -11342,6 +11408,7 @@ Brawlo sacrifices the corpse of the drunk to Mota.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 672, port 672.
+RNG trace: 130 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -11379,6 +11446,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 672, port 672.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -11670,6 +11738,7 @@ Long  description: (none)
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 925, port 925.
+RNG trace: 253 draws in 198 lines on both, the same.
 
 #### Harnessimp
 
@@ -11980,6 +12049,7 @@ The blob is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 131, port 131.
+RNG trace: 227 draws in 203 lines on both, the same.
 
 #### Harnessimp
 
@@ -12060,6 +12130,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 164, port 164.
+RNG trace: 33 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -12138,6 +12209,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 282, port 282.
+RNG trace: 118 draws in 104 lines on both, the same.
 
 #### Harnessimp
 
@@ -12216,6 +12288,7 @@ The blob is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 426, port 426.
+RNG trace: 144 draws in 128 lines on both, the same.
 
 #### Harnessimp
 
@@ -12294,6 +12367,7 @@ The blob is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 554, port 554.
+RNG trace: 128 draws in 111 lines on both, the same.
 
 #### Harnessimp
 
@@ -12377,6 +12451,7 @@ The blob is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 599, port 599.
+RNG trace: 45 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -12454,6 +12529,7 @@ The blob is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 727, port 727.
+RNG trace: 128 draws in 103 lines on both, the same.
 
 #### Harnessimp
 
@@ -12532,6 +12608,7 @@ The blob is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 857, port 857.
+RNG trace: 130 draws in 116 lines on both, the same.
 
 #### Harnessimp
 
@@ -12610,6 +12687,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 995, port 995.
+RNG trace: 138 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -12691,6 +12769,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1039, port 1039.
+RNG trace: 44 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -12769,6 +12848,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1169, port 1169.
+RNG trace: 130 draws in 111 lines on both, the same.
 
 #### Harnessimp
 
@@ -12850,6 +12930,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1315, port 1315.
+RNG trace: 146 draws in 121 lines on both, the same.
 
 #### Harnessimp
 
@@ -12933,6 +13014,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1462, port 1462.
+RNG trace: 147 draws in 121 lines on both, the same.
 
 #### Harnessimp
 
@@ -13011,6 +13093,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1492, port 1492.
+RNG trace: 30 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -13089,6 +13172,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1615, port 1615.
+RNG trace: 123 draws in 110 lines on both, the same.
 
 #### Harnessimp
 
@@ -13170,6 +13254,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1754, port 1754.
+RNG trace: 139 draws in 120 lines on both, the same.
 
 #### Harnessimp
 
@@ -13251,6 +13336,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1900, port 1900.
+RNG trace: 146 draws in 112 lines on both, the same.
 
 #### Harnessimp
 
@@ -13331,6 +13417,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1928, port 1928.
+RNG trace: 28 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -13409,6 +13496,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2052, port 2052.
+RNG trace: 124 draws in 107 lines on both, the same.
 
 #### Harnessimp
 
@@ -13484,6 +13572,7 @@ The blob has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2183, port 2183.
+RNG trace: 131 draws in 115 lines on both, the same.
 
 #### Harnessimp
 
@@ -13521,6 +13610,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2183, port 2183.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -13776,6 +13866,7 @@ Long  description: (none)
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2538, port 2538.
+RNG trace: 355 draws in 281 lines on both, the same.
 
 #### Harnessimp
 
@@ -13983,6 +14074,7 @@ Nabil is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 198, port 198.
+RNG trace: 198 draws in 131 lines on both, the same.
 
 #### Harnessimp
 
@@ -14062,6 +14154,7 @@ Nabil is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 231, port 231.
+RNG trace: 33 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -14138,6 +14231,7 @@ Nabil is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 364, port 364.
+RNG trace: 133 draws in 110 lines on both, the same.
 
 #### Harnessimp
 
@@ -14214,6 +14308,7 @@ Nabil is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 489, port 489.
+RNG trace: 125 draws in 105 lines on both, the same.
 
 #### Harnessimp
 
@@ -14298,6 +14393,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 489, port 489.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -14927,6 +15023,7 @@ An alley cat is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 465, port 465.
+RNG trace: 563 draws in 462 lines on both, the same.
 
 #### Harnessimp
 
@@ -15007,6 +15104,7 @@ An alley cat spills his guts all over the floor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 608, port 608.
+RNG trace: 143 draws in 124 lines on both, the same.
 
 #### Harnessimp
 
@@ -15084,6 +15182,7 @@ An alley cat has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 648, port 648.
+RNG trace: 40 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -15170,6 +15269,7 @@ You hear an alley cat's death cry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 791, port 791.
+RNG trace: 143 draws in 127 lines on both, the same.
 
 #### Harnessimp
 
@@ -15195,6 +15295,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 900, port 900.
+RNG trace: 109 draws in 86 lines on both, the same.
 
 #### Harnessimp
 
@@ -15220,6 +15321,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 993, port 993.
+RNG trace: 93 draws in 85 lines on both, the same.
 
 #### Harnessimp
 
@@ -15245,6 +15347,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 993, port 993.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -15270,6 +15373,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1097, port 1097.
+RNG trace: 104 draws in 87 lines on both, the same.
 
 #### Harnessimp
 
@@ -15295,6 +15399,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1187, port 1187.
+RNG trace: 90 draws in 85 lines on both, the same.
 
 #### Harnessimp
 
@@ -15320,6 +15425,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1280, port 1280.
+RNG trace: 93 draws in 81 lines on both, the same.
 
 #### Harnessimp
 
@@ -15345,6 +15451,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1280, port 1280.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -15370,6 +15477,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1382, port 1382.
+RNG trace: 102 draws in 84 lines on both, the same.
 
 #### Harnessimp
 
@@ -15395,6 +15503,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1480, port 1480.
+RNG trace: 98 draws in 89 lines on both, the same.
 
 #### Harnessimp
 
@@ -15420,6 +15529,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1573, port 1573.
+RNG trace: 93 draws in 81 lines on both, the same.
 
 #### Harnessimp
 
@@ -15445,6 +15555,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1573, port 1573.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -15530,6 +15641,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1573, port 1573.
+RNG trace: 96 draws in 79 lines on both, the same.
 
 #### Harnessimp
 
@@ -16127,6 +16239,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 374, port 374.
+RNG trace: 418 draws in 274 lines on both, the same.
 
 #### Harnessimp
 
@@ -16198,6 +16311,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 445, port 445.
+RNG trace: 67 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -16268,6 +16382,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 511, port 511.
+RNG trace: 62 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -16333,6 +16448,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 547, port 547.
+RNG trace: 89 draws in 79 lines on both, the same.
 
 #### Harnessimp
 
@@ -16411,6 +16527,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 636, port 636.
+RNG trace: 41 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -16477,6 +16594,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 706, port 706.
+RNG trace: 79 draws in 70 lines on both, the same.
 
 #### Harnessimp
 
@@ -16543,6 +16661,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 782, port 782.
+RNG trace: 90 draws in 83 lines on both, the same.
 
 #### Harnessimp
 
@@ -16617,6 +16736,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 846, port 846.
+RNG trace: 47 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -16732,6 +16852,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 893, port 893.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -17613,6 +17734,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 193, port 193.
+RNG trace: 306 draws in 259 lines on both, the same.
 
 #### Harnessimp
 
@@ -17687,6 +17809,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 340, port 340.
+RNG trace: 147 draws in 126 lines on both, the same.
 
 #### Harnessimp
 
@@ -17764,6 +17887,7 @@ The beggar has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 387, port 387.
+RNG trace: 47 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -17841,6 +17965,7 @@ The beggar has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 529, port 529.
+RNG trace: 142 draws in 127 lines on both, the same.
 
 #### Harnessimp
 
@@ -17918,6 +18043,7 @@ The beggar has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 681, port 681.
+RNG trace: 152 draws in 132 lines on both, the same.
 
 #### Harnessimp
 
@@ -17994,6 +18120,7 @@ The beggar has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 830, port 830.
+RNG trace: 149 draws in 125 lines on both, the same.
 
 #### Harnessimp
 
@@ -18079,6 +18206,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 830, port 830.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -18823,6 +18951,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 192, port 192.
+RNG trace: 306 draws in 247 lines on both, the same.
 
 #### Harnessimp
 
@@ -18903,6 +19032,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 244, port 244.
+RNG trace: 52 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -18979,6 +19109,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 392, port 392.
+RNG trace: 148 draws in 128 lines on both, the same.
 
 #### Harnessimp
 
@@ -19051,6 +19182,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 531, port 531.
+RNG trace: 139 draws in 123 lines on both, the same.
 
 #### Harnessimp
 
@@ -19128,6 +19260,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 689, port 689.
+RNG trace: 158 draws in 137 lines on both, the same.
 
 #### Harnessimp
 
@@ -19204,6 +19337,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 721, port 721.
+RNG trace: 32 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -19278,6 +19412,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 865, port 865.
+RNG trace: 144 draws in 121 lines on both, the same.
 
 #### Harnessimp
 
@@ -19354,6 +19489,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1013, port 1013.
+RNG trace: 148 draws in 129 lines on both, the same.
 
 #### Harnessimp
 
@@ -19431,6 +19567,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1159, port 1159.
+RNG trace: 146 draws in 131 lines on both, the same.
 
 #### Harnessimp
 
@@ -19513,6 +19650,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1210, port 1210.
+RNG trace: 51 draws in 40 lines on both, the same.
 
 #### Harnessimp
 
@@ -19591,6 +19729,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1368, port 1368.
+RNG trace: 158 draws in 138 lines on both, the same.
 
 #### Harnessimp
 
@@ -19669,6 +19808,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1518, port 1518.
+RNG trace: 150 draws in 131 lines on both, the same.
 
 #### Harnessimp
 
@@ -19749,6 +19889,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1698, port 1698.
+RNG trace: 180 draws in 147 lines on both, the same.
 
 #### Harnessimp
 
@@ -19837,6 +19978,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1714, port 1714.
+RNG trace: 16 draws in 15 lines on both, the same.
 
 #### Harnessimp
 
@@ -19906,6 +20048,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1821, port 1821.
+RNG trace: 107 draws in 98 lines on both, the same.
 
 #### Harnessimp
 
@@ -20702,6 +20845,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 151, port 151.
+RNG trace: 227 draws in 176 lines on both, the same.
 
 #### Harnessimp
 
@@ -21462,6 +21606,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 44, port 44.
+RNG trace: 284 draws in 230 lines on both, the same.
 
 #### Harnessimp
 
@@ -22221,6 +22366,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 166, port 166.
+RNG trace: 168 draws in 132 lines on both, the same.
 
 #### Harnessimp
 
@@ -22938,6 +23084,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 237, port 237.
+RNG trace: 369 draws in 295 lines on both, the same.
 
 #### Harnessimp
 
@@ -23068,6 +23215,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 243, port 243.
+RNG trace: 6 draws in 4 lines on both, the same.
 
 #### Harnessimp
 
@@ -23728,6 +23876,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 178, port 178.
+RNG trace: 295 draws in 261 lines on both, the same.
 
 #### Harnessimp
 
@@ -23804,6 +23953,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 325, port 325.
+RNG trace: 147 draws in 127 lines on both, the same.
 
 #### Harnessimp
 
@@ -23883,6 +24033,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 368, port 368.
+RNG trace: 156 draws in 140 lines on both, the same.
 
 #### Harnessimp
 
@@ -23965,6 +24116,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 545, port 545.
+RNG trace: 64 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -24045,6 +24197,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 726, port 726.
+RNG trace: 181 draws in 150 lines on both, the same.
 
 #### Harnessimp
 
@@ -24121,6 +24274,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 873, port 873.
+RNG trace: 147 draws in 132 lines on both, the same.
 
 #### Harnessimp
 
@@ -24201,6 +24355,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 923, port 923.
+RNG trace: 156 draws in 146 lines on both, the same.
 
 #### Harnessimp
 
@@ -24280,6 +24435,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1066, port 1066.
+RNG trace: 37 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -24360,6 +24516,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1241, port 1241.
+RNG trace: 175 draws in 154 lines on both, the same.
 
 #### Harnessimp
 
@@ -24445,6 +24602,7 @@ You hear the wimpy monster's death cry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1396, port 1396.
+RNG trace: 155 draws in 142 lines on both, the same.
 
 #### Harnessimp
 
@@ -24548,6 +24706,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1662, port 1662.
+RNG trace: 266 draws in 200 lines on both, the same.
 
 #### Harnessimp
 
@@ -25184,6 +25343,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 156, port 156.
+RNG trace: 274 draws in 231 lines on both, the same.
 
 #### Harnessimp
 
@@ -25241,6 +25401,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 320, port 320.
+RNG trace: 164 draws in 129 lines on both, the same.
 
 #### Harnessimp
 
@@ -25296,6 +25457,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 340, port 340.
+RNG trace: 20 draws in 18 lines on both, the same.
 
 #### Harnessimp
 
@@ -25353,6 +25515,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 473, port 473.
+RNG trace: 133 draws in 120 lines on both, the same.
 
 #### Harnessimp
 
@@ -25409,6 +25572,7 @@ The wimpy monster is in awful condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 613, port 613.
+RNG trace: 140 draws in 119 lines on both, the same.
 
 #### Harnessimp
 
@@ -25468,6 +25632,7 @@ The wimpy monster has fled!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 745, port 745.
+RNG trace: 132 draws in 117 lines on both, the same.
 
 #### Harnessimp
 
@@ -25641,6 +25806,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 745, port 745.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -26251,6 +26417,7 @@ The knight has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 325, port 325.
+RNG trace: 449 draws in 301 lines on both, the same.
 
 #### Harnessimp
 
@@ -26316,6 +26483,7 @@ The knight has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 512, port 512.
+RNG trace: 187 draws in 145 lines on both, the same.
 
 #### Harnessimp
 
@@ -26372,6 +26540,7 @@ You are mortally wounded, and will die soon, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 568, port 568.
+RNG trace: 56 draws in 23 lines on both, the same.
 
 #### Harnessimp
 
@@ -26410,6 +26579,7 @@ Pardner's pierce scratches the knight.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 759, port 759.
+RNG trace: 191 draws in 135 lines on both, the same.
 
 #### Harnessimp
 
@@ -26451,6 +26621,7 @@ Pardner's pierce misses the knight.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 929, port 929.
+RNG trace: 170 draws in 126 lines on both, the same.
 
 #### Harnessimp
 
@@ -26490,6 +26661,7 @@ Pardner's pierce scratches the knight.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1136, port 1136.
+RNG trace: 207 draws in 140 lines on both, the same.
 
 #### Harnessimp
 
@@ -26675,6 +26847,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1136, port 1136.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -27445,6 +27618,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 152, port 152.
+RNG trace: 267 draws in 236 lines on both, the same.
 
 #### Harnessimp
 
@@ -27517,6 +27691,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 283, port 283.
+RNG trace: 131 draws in 110 lines on both, the same.
 
 #### Harnessimp
 
@@ -27590,6 +27765,7 @@ Brawlo grazes the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 413, port 413.
+RNG trace: 130 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -27664,6 +27840,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 542, port 542.
+RNG trace: 129 draws in 116 lines on both, the same.
 
 #### Harnessimp
 
@@ -27735,6 +27912,7 @@ Brawlo is stunned, but will probably recover.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 553, port 553.
+RNG trace: 11 draws in 8 lines on both, the same.
 
 #### Harnessimp
 
@@ -27915,6 +28093,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 794, port 794.
+RNG trace: 241 draws in 207 lines on both, the same.
 
 #### Harnessimp
 
@@ -27983,6 +28162,7 @@ Brawlo is incapacitated and will slowly die, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1019, port 1019.
+RNG trace: 225 draws in 203 lines on both, the same.
 
 #### Harnessimp
 
@@ -28008,6 +28188,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1129, port 1129.
+RNG trace: 110 draws in 100 lines on both, the same.
 
 #### Harnessimp
 
@@ -28033,6 +28214,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1358, port 1358.
+RNG trace: 229 draws in 200 lines on both, the same.
 
 #### Harnessimp
 
@@ -28058,6 +28240,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1478, port 1478.
+RNG trace: 120 draws in 100 lines on both, the same.
 
 #### Harnessimp
 
@@ -28083,6 +28266,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1719, port 1719.
+RNG trace: 241 draws in 207 lines on both, the same.
 
 #### Harnessimp
 
@@ -28108,6 +28292,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1829, port 1829.
+RNG trace: 110 draws in 99 lines on both, the same.
 
 #### Harnessimp
 
@@ -28133,6 +28318,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2053, port 2053.
+RNG trace: 224 draws in 200 lines on both, the same.
 
 #### Harnessimp
 
@@ -28158,6 +28344,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2159, port 2159.
+RNG trace: 106 draws in 98 lines on both, the same.
 
 #### Harnessimp
 
@@ -28183,6 +28370,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2394, port 2394.
+RNG trace: 235 draws in 203 lines on both, the same.
 
 #### Harnessimp
 
@@ -28242,6 +28430,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2505, port 2505.
+RNG trace: 111 draws in 99 lines on both, the same.
 
 #### Harnessimp
 
@@ -28267,6 +28456,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2738, port 2738.
+RNG trace: 233 draws in 206 lines on both, the same.
 
 #### Harnessimp
 
@@ -28292,6 +28482,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2854, port 2854.
+RNG trace: 116 draws in 100 lines on both, the same.
 
 #### Harnessimp
 
@@ -28317,6 +28508,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3085, port 3085.
+RNG trace: 231 draws in 197 lines on both, the same.
 
 #### Harnessimp
 
@@ -28342,6 +28534,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3204, port 3204.
+RNG trace: 119 draws in 105 lines on both, the same.
 
 #### Harnessimp
 
@@ -28367,6 +28560,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3427, port 3427.
+RNG trace: 223 draws in 198 lines on both, the same.
 
 #### Harnessimp
 
@@ -28392,6 +28586,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3540, port 3540.
+RNG trace: 113 draws in 101 lines on both, the same.
 
 #### Harnessimp
 
@@ -28417,6 +28612,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3768, port 3768.
+RNG trace: 228 draws in 198 lines on both, the same.
 
 #### Harnessimp
 
@@ -28442,6 +28638,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3879, port 3879.
+RNG trace: 111 draws in 102 lines on both, the same.
 
 #### Harnessimp
 
@@ -28467,6 +28664,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4112, port 4112.
+RNG trace: 233 draws in 204 lines on both, the same.
 
 #### Harnessimp
 
@@ -29159,6 +29357,7 @@ Brawlo grazes the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 147, port 147.
+RNG trace: 263 draws in 233 lines on both, the same.
 
 #### Harnessimp
 
@@ -29233,6 +29432,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 294, port 294.
+RNG trace: 147 draws in 110 lines on both, the same.
 
 #### Harnessimp
 
@@ -29306,6 +29506,7 @@ Brawlo grazes the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 318, port 318.
+RNG trace: 24 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -29378,6 +29579,7 @@ Brawlo grazes the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 364, port 364.
+RNG trace: 46 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -29448,6 +29650,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 414, port 414.
+RNG trace: 50 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -29519,6 +29722,7 @@ Brawlo is stunned, but will probably recover.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 449, port 449.
+RNG trace: 35 draws in 34 lines on both, the same.
 
 #### Harnessimp
 
@@ -29589,6 +29793,7 @@ Brawlo is incapacitated and will slowly die, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 460, port 460.
+RNG trace: 11 draws in 6 lines on both, the same.
 
 #### Harnessimp
 
@@ -29736,6 +29941,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 515, port 515.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -29761,6 +29967,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 567, port 567.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -29786,6 +29993,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 591, port 591.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -29811,6 +30019,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 646, port 646.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -29836,6 +30045,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 674, port 674.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -29861,6 +30071,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 728, port 728.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -29886,6 +30097,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 756, port 756.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -29911,6 +30123,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 817, port 817.
+RNG trace: 61 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -29936,6 +30149,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 846, port 846.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -29961,6 +30175,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 898, port 898.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -30020,6 +30235,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 924, port 924.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -30045,6 +30261,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 975, port 975.
+RNG trace: 51 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -30070,6 +30287,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1002, port 1002.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -30095,6 +30313,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1053, port 1053.
+RNG trace: 51 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -30120,6 +30339,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1080, port 1080.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -30145,6 +30365,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1133, port 1133.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -30170,6 +30391,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1157, port 1157.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -30238,6 +30460,7 @@ Brawlo is incapacitated and will slowly die, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1214, port 1214.
+RNG trace: 57 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -30263,6 +30486,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1240, port 1240.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -30288,6 +30512,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1298, port 1298.
+RNG trace: 58 draws in 58 lines on both, the same.
 
 #### Harnessimp
 
@@ -30347,6 +30572,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1326, port 1326.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -30372,6 +30598,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1376, port 1376.
+RNG trace: 50 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -30397,6 +30624,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1400, port 1400.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -30422,6 +30650,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1453, port 1453.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -30447,6 +30676,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1481, port 1481.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -30472,6 +30702,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1532, port 1532.
+RNG trace: 51 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -30497,6 +30728,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1559, port 1559.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -30565,6 +30797,7 @@ Brawlo is incapacitated and will slowly die, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1622, port 1622.
+RNG trace: 63 draws in 60 lines on both, the same.
 
 #### Harnessimp
 
@@ -30590,6 +30823,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1649, port 1649.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -30615,6 +30849,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1706, port 1706.
+RNG trace: 57 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -30674,6 +30909,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1763, port 1763.
+RNG trace: 57 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -30699,6 +30935,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1789, port 1789.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -30724,6 +30961,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1842, port 1842.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -30749,6 +30987,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1869, port 1869.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -30774,6 +31013,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1925, port 1925.
+RNG trace: 56 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -30799,6 +31039,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1953, port 1953.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -30824,6 +31065,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2020, port 2020.
+RNG trace: 67 draws in 65 lines on both, the same.
 
 #### Harnessimp
 
@@ -30849,6 +31091,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2049, port 2049.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -30874,6 +31117,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2104, port 2104.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -30899,6 +31143,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2134, port 2134.
+RNG trace: 30 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -30958,6 +31203,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2187, port 2187.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -30983,6 +31229,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2215, port 2215.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -31008,6 +31255,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2273, port 2273.
+RNG trace: 58 draws in 58 lines on both, the same.
 
 #### Harnessimp
 
@@ -31033,6 +31281,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2301, port 2301.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -31058,6 +31307,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2354, port 2354.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -31083,6 +31333,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2381, port 2381.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -31151,6 +31402,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2440, port 2440.
+RNG trace: 59 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -31176,6 +31428,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2466, port 2466.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -31201,6 +31454,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2520, port 2520.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -31226,6 +31480,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2549, port 2549.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -31285,6 +31540,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2599, port 2599.
+RNG trace: 50 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -31310,6 +31566,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2626, port 2626.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -31335,6 +31592,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2679, port 2679.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -31360,6 +31618,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2704, port 2704.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -31385,6 +31644,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2755, port 2755.
+RNG trace: 51 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -31410,6 +31670,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2783, port 2783.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -31478,6 +31739,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2845, port 2845.
+RNG trace: 62 draws in 60 lines on both, the same.
 
 #### Harnessimp
 
@@ -31503,6 +31765,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2870, port 2870.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -31528,6 +31791,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2923, port 2923.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -31553,6 +31817,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2948, port 2948.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -32247,6 +32512,7 @@ Brawlo grazes the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 60, port 60.
+RNG trace: 87 draws in 78 lines on both, the same.
 
 #### Harnessimp
 
@@ -32319,6 +32585,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 107, port 107.
+RNG trace: 47 draws in 40 lines on both, the same.
 
 #### Harnessimp
 
@@ -32392,6 +32659,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 152, port 152.
+RNG trace: 45 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -32464,6 +32732,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 200, port 200.
+RNG trace: 48 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -32534,6 +32803,7 @@ Brawlo misses the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 214, port 214.
+RNG trace: 14 draws in 13 lines on both, the same.
 
 #### Harnessimp
 
@@ -32606,6 +32876,7 @@ Brawlo grazes the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 258, port 258.
+RNG trace: 44 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -32676,6 +32947,7 @@ Brawlo grazes the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 303, port 303.
+RNG trace: 45 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -32746,6 +33018,7 @@ Brawlo grazes the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 351, port 351.
+RNG trace: 48 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -32817,6 +33090,7 @@ Brawlo is stunned, but will probably recover.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 364, port 364.
+RNG trace: 13 draws in 8 lines on both, the same.
 
 #### Harnessimp
 
@@ -32887,6 +33161,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 403, port 403.
+RNG trace: 39 draws in 34 lines on both, the same.
 
 #### Harnessimp
 
@@ -33077,6 +33352,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 460, port 460.
+RNG trace: 57 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -33102,6 +33378,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 486, port 486.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -33127,6 +33404,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 538, port 538.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -33152,6 +33430,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 563, port 563.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -33177,6 +33456,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 618, port 618.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -33202,6 +33482,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 645, port 645.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -33227,6 +33508,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 698, port 698.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -33252,6 +33534,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 725, port 725.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -33277,6 +33560,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 784, port 784.
+RNG trace: 59 draws in 59 lines on both, the same.
 
 #### Harnessimp
 
@@ -33302,6 +33586,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 809, port 809.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -33404,6 +33689,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 873, port 873.
+RNG trace: 64 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -33429,6 +33715,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 929, port 929.
+RNG trace: 56 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -33454,6 +33741,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 955, port 955.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -33479,6 +33767,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1007, port 1007.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -33504,6 +33793,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1038, port 1038.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -33529,6 +33819,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1092, port 1092.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -33554,6 +33845,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1118, port 1118.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -33579,6 +33871,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1174, port 1174.
+RNG trace: 56 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -33604,6 +33897,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1201, port 1201.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -33629,6 +33923,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1251, port 1251.
+RNG trace: 50 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -33731,6 +34026,7 @@ Brawlo is mortally wounded, and will die soon, if not aided.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1284, port 1284.
+RNG trace: 33 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -33756,6 +34052,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1341, port 1341.
+RNG trace: 57 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -33781,6 +34078,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1369, port 1369.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -33806,6 +34104,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1420, port 1420.
+RNG trace: 51 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -33831,6 +34130,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1444, port 1444.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -33856,6 +34156,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1498, port 1498.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -33881,6 +34182,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1525, port 1525.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -33906,6 +34208,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1577, port 1577.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -33931,6 +34234,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1605, port 1605.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -33956,6 +34260,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1658, port 1658.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -34061,6 +34366,7 @@ You hear Brawlo's death cry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1696, port 1696.
+RNG trace: 38 draws in 36 lines on both, the same.
 
 #### Harnessimp
 
@@ -34086,6 +34392,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1948, port 1948.
+RNG trace: 252 draws in 222 lines on both, the same.
 
 #### Harnessimp
 
@@ -34111,6 +34418,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2073, port 2073.
+RNG trace: 125 draws in 115 lines on both, the same.
 
 #### Harnessimp
 
@@ -34136,6 +34444,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2326, port 2326.
+RNG trace: 253 draws in 225 lines on both, the same.
 
 #### Harnessimp
 
@@ -34161,6 +34470,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2452, port 2452.
+RNG trace: 126 draws in 112 lines on both, the same.
 
 #### Harnessimp
 
@@ -34186,6 +34496,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2712, port 2712.
+RNG trace: 260 draws in 231 lines on both, the same.
 
 #### Harnessimp
 
@@ -34224,6 +34535,7 @@ The healer utters the words 'judicandus eugzagz'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2847, port 2847.
+RNG trace: 135 draws in 118 lines on both, the same.
 
 #### Harnessimp
 
@@ -34262,6 +34574,7 @@ The healer utters the words 'judicandus eugzagz'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3100, port 3100.
+RNG trace: 253 draws in 226 lines on both, the same.
 
 #### Harnessimp
 
@@ -34287,6 +34600,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3226, port 3226.
+RNG trace: 126 draws in 112 lines on both, the same.
 
 #### Harnessimp
 
@@ -34312,6 +34626,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3468, port 3468.
+RNG trace: 242 draws in 220 lines on both, the same.
 
 #### Harnessimp
 
@@ -34371,6 +34686,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3599, port 3599.
+RNG trace: 131 draws in 113 lines on both, the same.
 
 #### Harnessimp
 
@@ -34396,6 +34712,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3843, port 3843.
+RNG trace: 244 draws in 222 lines on both, the same.
 
 #### Harnessimp
 
@@ -34435,6 +34752,7 @@ You feel fully refreshed!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3967, port 3967.
+RNG trace: 124 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -34460,6 +34778,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4228, port 4228.
+RNG trace: 261 draws in 230 lines on both, the same.
 
 #### Harnessimp
 
@@ -34485,6 +34804,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4351, port 4351.
+RNG trace: 123 draws in 111 lines on both, the same.
 
 #### Harnessimp
 
@@ -34510,6 +34830,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4597, port 4597.
+RNG trace: 246 draws in 225 lines on both, the same.
 
 #### Harnessimp
 
@@ -34535,6 +34856,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4719, port 4719.
+RNG trace: 122 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -34573,6 +34895,7 @@ The healer utters the words 'judicandus sausabru'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4985, port 4985.
+RNG trace: 266 draws in 229 lines on both, the same.
 
 #### Harnessimp
 
@@ -34598,6 +34921,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5101, port 5101.
+RNG trace: 116 draws in 112 lines on both, the same.
 
 #### Harnessimp
 
@@ -34636,6 +34960,7 @@ The healer utters the words 'judicandus eugzagz'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5352, port 5352.
+RNG trace: 251 draws in 230 lines on both, the same.
 
 #### Harnessimp
 
@@ -34709,6 +35034,7 @@ You feel fully refreshed!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5621, port 5621.
+RNG trace: 269 draws in 233 lines on both, the same.
 
 #### Harnessimp
 
@@ -34734,6 +35060,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5734, port 5734.
+RNG trace: 113 draws in 110 lines on both, the same.
 
 #### Harnessimp
 
@@ -34772,6 +35099,7 @@ The healer utters the words 'judicandus noselacri'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5989, port 5989.
+RNG trace: 255 draws in 231 lines on both, the same.
 
 #### Harnessimp
 
@@ -34797,6 +35125,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6115, port 6115.
+RNG trace: 126 draws in 117 lines on both, the same.
 
 #### Harnessimp
 
@@ -34836,6 +35165,7 @@ You feel someone protecting you.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6364, port 6364.
+RNG trace: 249 draws in 228 lines on both, the same.
 
 #### Harnessimp
 
@@ -34874,6 +35204,7 @@ The healer utters the words 'judicandus sausabru'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6485, port 6485.
+RNG trace: 121 draws in 111 lines on both, the same.
 
 #### Harnessimp
 
@@ -34899,6 +35230,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6745, port 6745.
+RNG trace: 260 draws in 225 lines on both, the same.
 
 #### Harnessimp
 
@@ -34924,6 +35256,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6876, port 6876.
+RNG trace: 131 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -34962,6 +35295,7 @@ The healer utters the word 'abrazak'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7132, port 7132.
+RNG trace: 256 draws in 227 lines on both, the same.
 
 #### Harnessimp
 
@@ -34987,6 +35321,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7270, port 7270.
+RNG trace: 138 draws in 122 lines on both, the same.
 
 #### Harnessimp
 
@@ -35753,6 +36088,7 @@ Brawlo's heart is torn from his chest.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 172, port 172.
+RNG trace: 331 draws in 279 lines on both, the same.
 
 #### Harnessimp
 
@@ -36001,6 +36337,7 @@ The healer utters the words 'judicandus noselacri'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 416, port 416.
+RNG trace: 244 draws in 227 lines on both, the same.
 
 #### Harnessimp
 
@@ -36044,6 +36381,7 @@ You feel fully refreshed!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 657, port 657.
+RNG trace: 241 draws in 227 lines on both, the same.
 
 #### Harnessimp
 
@@ -36069,6 +36407,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 774, port 774.
+RNG trace: 117 draws in 111 lines on both, the same.
 
 #### Harnessimp
 
@@ -36094,6 +36433,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1028, port 1028.
+RNG trace: 254 draws in 221 lines on both, the same.
 
 #### Harnessimp
 
@@ -36119,6 +36459,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1160, port 1160.
+RNG trace: 132 draws in 113 lines on both, the same.
 
 #### Harnessimp
 
@@ -36158,6 +36499,7 @@ You feel fully refreshed!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1414, port 1414.
+RNG trace: 254 draws in 230 lines on both, the same.
 
 #### Harnessimp
 
@@ -36183,6 +36525,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1555, port 1555.
+RNG trace: 141 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -36208,6 +36551,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1800, port 1800.
+RNG trace: 245 draws in 228 lines on both, the same.
 
 #### Harnessimp
 
@@ -36276,6 +36620,7 @@ The corpse of Brawlo decays into dust.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1930, port 1930.
+RNG trace: 130 draws in 117 lines on both, the same.
 
 #### Harnessimp
 
@@ -36314,6 +36659,7 @@ The healer utters the words 'judicandus sausabru'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2186, port 2186.
+RNG trace: 256 draws in 222 lines on both, the same.
 
 #### Harnessimp
 
@@ -36373,6 +36719,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2319, port 2319.
+RNG trace: 133 draws in 111 lines on both, the same.
 
 #### Harnessimp
 
@@ -36398,6 +36745,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2583, port 2583.
+RNG trace: 264 draws in 230 lines on both, the same.
 
 #### Harnessimp
 
@@ -36436,6 +36784,7 @@ The healer utters the words 'judicandus eugzagz'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2706, port 2706.
+RNG trace: 123 draws in 115 lines on both, the same.
 
 #### Harnessimp
 
@@ -36461,6 +36810,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2952, port 2952.
+RNG trace: 246 draws in 221 lines on both, the same.
 
 #### Harnessimp
 
@@ -36499,6 +36849,7 @@ The healer utters the words 'judicandus noselacri'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3075, port 3075.
+RNG trace: 123 draws in 114 lines on both, the same.
 
 #### Harnessimp
 
@@ -36538,6 +36889,7 @@ You feel someone protecting you.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3329, port 3329.
+RNG trace: 254 draws in 226 lines on both, the same.
 
 #### Harnessimp
 
@@ -36563,6 +36915,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3456, port 3456.
+RNG trace: 127 draws in 116 lines on both, the same.
 
 #### Harnessimp
 
@@ -36601,6 +36954,7 @@ The healer utters the word 'fido'.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3711, port 3711.
+RNG trace: 255 draws in 218 lines on both, the same.
 
 #### Harnessimp
 
@@ -36626,6 +36980,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3853, port 3853.
+RNG trace: 142 draws in 119 lines on both, the same.
 
 #### Harnessimp
 
@@ -36651,6 +37006,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4096, port 4096.
+RNG trace: 243 draws in 217 lines on both, the same.
 
 #### Harnessimp
 
@@ -37287,6 +37643,7 @@ Brawlo's slash grazes the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 46, port 46.
+RNG trace: 361 draws in 306 lines on both, the same.
 
 #### Harnessimp
 
@@ -37357,6 +37714,7 @@ Brawlo's slash scratches the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 191, port 191.
+RNG trace: 22 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -37427,6 +37785,7 @@ Brawlo's slash scratches the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 329, port 329.
+RNG trace: 138 draws in 128 lines on both, the same.
 
 #### Harnessimp
 
@@ -37497,6 +37856,7 @@ Brawlo's slash scratches the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 472, port 472.
+RNG trace: 143 draws in 125 lines on both, the same.
 
 #### Harnessimp
 
@@ -37567,6 +37927,7 @@ Brawlo's slash scratches the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 491, port 491.
+RNG trace: 135 draws in 127 lines on both, the same.
 
 #### Harnessimp
 
@@ -37637,6 +37998,7 @@ Brawlo's slash scratches the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 631, port 631.
+RNG trace: 24 draws in 19 lines on both, the same.
 
 #### Harnessimp
 
@@ -37712,6 +38074,7 @@ Brawlo's slash scratches the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 800, port 800.
+RNG trace: 169 draws in 143 lines on both, the same.
 
 #### Harnessimp
 
@@ -37785,6 +38148,7 @@ Brawlo's slash scratches the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 969, port 969.
+RNG trace: 169 draws in 135 lines on both, the same.
 
 #### Harnessimp
 
@@ -37855,6 +38219,7 @@ Brawlo's slash grazes the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 991, port 991.
+RNG trace: 149 draws in 131 lines on both, the same.
 
 #### Harnessimp
 
@@ -37931,6 +38296,7 @@ Brawlo's slash scratches the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1162, port 1162.
+RNG trace: 44 draws in 38 lines on both, the same.
 
 #### Harnessimp
 
@@ -38004,6 +38370,7 @@ Brawlo's slash grazes the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1320, port 1320.
+RNG trace: 158 draws in 131 lines on both, the same.
 
 #### Harnessimp
 
@@ -38075,6 +38442,7 @@ Brawlo's slash grazes the vagabond.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1469, port 1469.
+RNG trace: 149 draws in 137 lines on both, the same.
 
 #### Harnessimp
 
@@ -38151,6 +38519,7 @@ You hear the vagabond's death cry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1487, port 1487.
+RNG trace: 140 draws in 124 lines on both, the same.
 
 #### Harnessimp
 
@@ -38219,6 +38588,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1740, port 1740.
+RNG trace: 131 draws in 117 lines on both, the same.
 
 #### Harnessimp
 
@@ -38244,6 +38614,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1845, port 1845.
+RNG trace: 105 draws in 93 lines on both, the same.
 
 #### Harnessimp
 
@@ -38269,6 +38640,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1871, port 1871.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -38294,6 +38666,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1923, port 1923.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -38319,6 +38692,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1952, port 1952.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -38344,6 +38718,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2006, port 2006.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -38369,6 +38744,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2035, port 2035.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -38394,6 +38770,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2085, port 2085.
+RNG trace: 50 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -38419,6 +38796,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2112, port 2112.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -38444,6 +38822,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2170, port 2170.
+RNG trace: 58 draws in 58 lines on both, the same.
 
 #### Harnessimp
 
@@ -38503,6 +38882,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2197, port 2197.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -38528,6 +38908,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2259, port 2259.
+RNG trace: 62 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -38553,6 +38934,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2285, port 2285.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -38578,6 +38960,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2341, port 2341.
+RNG trace: 56 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -38603,6 +38986,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2369, port 2369.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -38628,6 +39012,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2423, port 2423.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -38653,6 +39038,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2449, port 2449.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -38678,6 +39064,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2502, port 2502.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -38703,6 +39090,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2529, port 2529.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -38728,6 +39116,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2581, port 2581.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -38787,6 +39176,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2609, port 2609.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -38856,6 +39246,7 @@ The corpse of the vagabond decays into dust.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2676, port 2676.
+RNG trace: 67 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -38881,6 +39272,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2703, port 2703.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -38906,6 +39298,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2755, port 2755.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -38931,6 +39324,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2783, port 2783.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -38956,6 +39350,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2837, port 2837.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -38981,6 +39376,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2864, port 2864.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -39006,6 +39402,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2916, port 2916.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -39031,6 +39428,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2943, port 2943.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -39056,6 +39454,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2995, port 2995.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -39115,6 +39514,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3021, port 3021.
+RNG trace: 65 draws in 60 lines on both, the same.
 
 #### Harnessimp
 
@@ -39140,6 +39540,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3089, port 3089.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -39165,6 +39566,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3114, port 3114.
+RNG trace: 50 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -39190,6 +39592,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3167, port 3167.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -39215,6 +39618,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3192, port 3192.
+RNG trace: 50 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -39240,6 +39644,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3242, port 3242.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -39265,6 +39670,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3270, port 3270.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -39290,6 +39696,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3324, port 3324.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -39315,6 +39722,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3352, port 3352.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -39340,6 +39748,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3405, port 3405.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -39399,6 +39808,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3470, port 3470.
+RNG trace: 65 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -39424,6 +39834,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3495, port 3495.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -39449,6 +39860,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3547, port 3547.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -39474,6 +39886,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3573, port 3573.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -39499,6 +39912,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3627, port 3627.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -39524,6 +39938,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3655, port 3655.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -39549,6 +39964,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3711, port 3711.
+RNG trace: 56 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -39574,6 +39990,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3738, port 3738.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -39599,6 +40016,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3793, port 3793.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -39624,6 +40042,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3819, port 3819.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -39683,6 +40102,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3886, port 3886.
+RNG trace: 67 draws in 59 lines on both, the same.
 
 #### Harnessimp
 
@@ -39708,6 +40128,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3915, port 3915.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -39733,6 +40154,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3968, port 3968.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -39758,6 +40180,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3995, port 3995.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -39783,6 +40206,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4048, port 4048.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -39808,6 +40232,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4072, port 4072.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -39833,6 +40258,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4122, port 4122.
+RNG trace: 50 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -39858,6 +40284,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4148, port 4148.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -39883,6 +40310,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4204, port 4204.
+RNG trace: 56 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -39908,6 +40336,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4232, port 4232.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -39967,6 +40396,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4299, port 4299.
+RNG trace: 67 draws in 63 lines on both, the same.
 
 #### Harnessimp
 
@@ -39992,6 +40422,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4325, port 4325.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -40017,6 +40448,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4378, port 4378.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -40042,6 +40474,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4404, port 4404.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -40067,6 +40500,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4459, port 4459.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -40092,6 +40526,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4487, port 4487.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -40117,6 +40552,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4539, port 4539.
+RNG trace: 52 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -40142,6 +40578,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4567, port 4567.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -40167,6 +40604,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4621, port 4621.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -40192,6 +40630,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4648, port 4648.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -40251,6 +40690,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4715, port 4715.
+RNG trace: 67 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -40276,6 +40716,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4744, port 4744.
+RNG trace: 59 draws in 59 lines on both, the same.
 
 #### Harnessimp
 
@@ -40301,6 +40742,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4800, port 4800.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -40326,6 +40768,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4827, port 4827.
+RNG trace: 56 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -40351,6 +40794,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4884, port 4884.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -40376,6 +40820,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4912, port 4912.
+RNG trace: 57 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -40401,6 +40846,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4969, port 4969.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -40426,6 +40872,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4995, port 4995.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -40451,6 +40898,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5054, port 5054.
+RNG trace: 30 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -40476,6 +40924,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5080, port 5080.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -40853,6 +41302,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1359, port 1359.
+RNG trace: 1359 draws in 1063 lines on both, the same.
 
 #### Harnessimp
 
@@ -40878,6 +41328,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1389, port 1389.
+RNG trace: 30 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -40903,6 +41354,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1454, port 1454.
+RNG trace: 65 draws in 65 lines on both, the same.
 
 #### Harnessimp
 
@@ -40928,6 +41380,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1486, port 1486.
+RNG trace: 32 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -40953,6 +41406,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1553, port 1553.
+RNG trace: 67 draws in 67 lines on both, the same.
 
 #### Harnessimp
 
@@ -40978,6 +41432,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1587, port 1587.
+RNG trace: 34 draws in 34 lines on both, the same.
 
 #### Harnessimp
 
@@ -41003,6 +41458,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1652, port 1652.
+RNG trace: 65 draws in 65 lines on both, the same.
 
 #### Harnessimp
 
@@ -41028,6 +41484,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1683, port 1683.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -41053,6 +41510,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1750, port 1750.
+RNG trace: 67 draws in 67 lines on both, the same.
 
 #### Harnessimp
 
@@ -41078,6 +41536,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1783, port 1783.
+RNG trace: 33 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -41152,6 +41611,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1872, port 1872.
+RNG trace: 89 draws in 78 lines on both, the same.
 
 #### Harnessimp
 
@@ -41177,6 +41637,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1936, port 1936.
+RNG trace: 64 draws in 64 lines on both, the same.
 
 #### Harnessimp
 
@@ -41202,6 +41663,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1968, port 1968.
+RNG trace: 32 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -41227,6 +41689,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2034, port 2034.
+RNG trace: 66 draws in 66 lines on both, the same.
 
 #### Harnessimp
 
@@ -41252,6 +41715,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2066, port 2066.
+RNG trace: 32 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -41277,6 +41741,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2126, port 2126.
+RNG trace: 60 draws in 60 lines on both, the same.
 
 #### Harnessimp
 
@@ -41302,6 +41767,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2155, port 2155.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -41327,6 +41793,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2219, port 2219.
+RNG trace: 64 draws in 64 lines on both, the same.
 
 #### Harnessimp
 
@@ -41352,6 +41819,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2249, port 2249.
+RNG trace: 30 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -41377,6 +41845,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2334, port 2334.
+RNG trace: 85 draws in 78 lines on both, the same.
 
 #### Harnessimp
 
@@ -41436,6 +41905,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2364, port 2364.
+RNG trace: 30 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -41461,6 +41931,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2424, port 2424.
+RNG trace: 60 draws in 60 lines on both, the same.
 
 #### Harnessimp
 
@@ -41486,6 +41957,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2455, port 2455.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -41511,6 +41983,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2519, port 2519.
+RNG trace: 64 draws in 64 lines on both, the same.
 
 #### Harnessimp
 
@@ -41536,6 +42009,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2550, port 2550.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -41561,6 +42035,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2609, port 2609.
+RNG trace: 59 draws in 59 lines on both, the same.
 
 #### Harnessimp
 
@@ -41586,6 +42061,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2642, port 2642.
+RNG trace: 33 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -41611,6 +42087,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2708, port 2708.
+RNG trace: 66 draws in 66 lines on both, the same.
 
 #### Harnessimp
 
@@ -41636,6 +42113,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2745, port 2745.
+RNG trace: 37 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -41661,6 +42139,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2832, port 2832.
+RNG trace: 87 draws in 78 lines on both, the same.
 
 #### Harnessimp
 
@@ -41720,6 +42199,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2867, port 2867.
+RNG trace: 35 draws in 35 lines on both, the same.
 
 #### Harnessimp
 
@@ -41745,6 +42225,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2929, port 2929.
+RNG trace: 62 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -41770,6 +42251,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2968, port 2968.
+RNG trace: 39 draws in 39 lines on both, the same.
 
 #### Harnessimp
 
@@ -41795,6 +42277,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3030, port 3030.
+RNG trace: 62 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -41820,6 +42303,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3062, port 3062.
+RNG trace: 32 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -41845,6 +42329,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3130, port 3130.
+RNG trace: 68 draws in 68 lines on both, the same.
 
 #### Harnessimp
 
@@ -41870,6 +42355,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3161, port 3161.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -41895,6 +42381,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3221, port 3221.
+RNG trace: 60 draws in 60 lines on both, the same.
 
 #### Harnessimp
 
@@ -41920,6 +42407,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3249, port 3249.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -41945,6 +42433,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3331, port 3331.
+RNG trace: 82 draws in 74 lines on both, the same.
 
 #### Harnessimp
 
@@ -42004,6 +42493,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3360, port 3360.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -42029,6 +42519,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3422, port 3422.
+RNG trace: 62 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -42054,6 +42545,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3451, port 3451.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -42079,6 +42571,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3517, port 3517.
+RNG trace: 66 draws in 66 lines on both, the same.
 
 #### Harnessimp
 
@@ -42104,6 +42597,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3550, port 3550.
+RNG trace: 33 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -42129,6 +42623,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3611, port 3611.
+RNG trace: 61 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -42154,6 +42649,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3639, port 3639.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -42179,6 +42675,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3701, port 3701.
+RNG trace: 62 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -42204,6 +42701,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3731, port 3731.
+RNG trace: 30 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -42242,6 +42740,7 @@ Azreal wanders on home.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3808, port 3808.
+RNG trace: 77 draws in 72 lines on both, the same.
 
 #### Harnessimp
 
@@ -42301,6 +42800,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3873, port 3873.
+RNG trace: 65 draws in 65 lines on both, the same.
 
 #### Harnessimp
 
@@ -42326,6 +42826,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3901, port 3901.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -42351,6 +42852,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3964, port 3964.
+RNG trace: 63 draws in 63 lines on both, the same.
 
 #### Harnessimp
 
@@ -42376,6 +42878,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3997, port 3997.
+RNG trace: 33 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -42401,6 +42904,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4058, port 4058.
+RNG trace: 61 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -42426,6 +42930,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4089, port 4089.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -42451,6 +42956,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4154, port 4154.
+RNG trace: 65 draws in 65 lines on both, the same.
 
 #### Harnessimp
 
@@ -42476,6 +42982,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4186, port 4186.
+RNG trace: 32 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -42501,6 +43008,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4247, port 4247.
+RNG trace: 61 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -42526,6 +43034,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4296, port 4296.
+RNG trace: 49 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -42585,6 +43094,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4360, port 4360.
+RNG trace: 64 draws in 64 lines on both, the same.
 
 #### Harnessimp
 
@@ -42610,6 +43120,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4389, port 4389.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -42635,6 +43146,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4451, port 4451.
+RNG trace: 62 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -42660,6 +43172,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4480, port 4480.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -42685,6 +43198,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4543, port 4543.
+RNG trace: 63 draws in 63 lines on both, the same.
 
 #### Harnessimp
 
@@ -42710,6 +43224,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4575, port 4575.
+RNG trace: 32 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -42735,6 +43250,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4635, port 4635.
+RNG trace: 60 draws in 60 lines on both, the same.
 
 #### Harnessimp
 
@@ -42760,6 +43276,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4664, port 4664.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -42785,6 +43302,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4723, port 4723.
+RNG trace: 59 draws in 59 lines on both, the same.
 
 #### Harnessimp
 
@@ -42810,6 +43328,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4772, port 4772.
+RNG trace: 49 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -42869,6 +43388,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4834, port 4834.
+RNG trace: 62 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -42894,6 +43414,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4865, port 4865.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -42919,6 +43440,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4930, port 4930.
+RNG trace: 65 draws in 65 lines on both, the same.
 
 #### Harnessimp
 
@@ -42944,6 +43466,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4961, port 4961.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -42969,6 +43492,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5025, port 5025.
+RNG trace: 64 draws in 64 lines on both, the same.
 
 #### Harnessimp
 
@@ -42994,6 +43518,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5056, port 5056.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -43019,6 +43544,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5123, port 5123.
+RNG trace: 67 draws in 67 lines on both, the same.
 
 #### Harnessimp
 
@@ -43044,6 +43570,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5154, port 5154.
+RNG trace: 31 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -43069,6 +43596,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5215, port 5215.
+RNG trace: 61 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -43094,6 +43622,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5265, port 5265.
+RNG trace: 50 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -43310,6 +43839,7 @@ Alignment: 0.  You are neutral.
 ### Step 1657: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 143 draws in 143 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -43321,24 +43851,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Allowed in this run
-
-None.
-
-### Lagged steps
-
-None.
-
-### Fixed before this run (Task 14)
-
-Earlier runs of this sweep found these hunks.
-
-| Hunk then | Step | Stock | Port | Class | Fix |
-|---|---|---|---|---|---|
-| 832.1 (run at 5a126ff) | Harnessimp: stat char Pardner (after Pardner's link dropped in the knight's fight) | Age: 17  Played: 0  Last Level: 0  Timer: 0 | Age: 17  Played: 0  Last Level: 0  Timer: 1 | DIVERGENCE | Stock resets the idle timer for a readable socket (comm.c 736-738) before the read fails (739-746). Commit b74fed3; fix round 1 (506a426) moves the reset to close_lost_socket for a client whose read raised ConnectionLost, so it holds in real time too, and not after a failed write. tests/gameplay/test_diff_fight_events.py. |
-| 1334.1, 1356.1, 1356.2 (fix round 1 run) | step 23 | The heart of Brawlo decomposes. an hour later | The heart of Brawlo decomposes. an hour earlier | STOCK-BUILD | The vagabond's corpse held its dagger. Stock obj_update keeps obj->next from before an object decays (update.c 855-858); extract_obj frees the contents with it (handler.c 1882-1886), and free_obj points a freed object's next at the free list (recycle.c 290-291). So stock walked the free list for the rest of that hour and skipped the carried heart's timer; the port walks on. The decaying corpse now holds nothing. Global Constraints ruling "obj_update use-after-free not copied" (2026-10-13, Task 14): stock's walk is undefined behavior, so these hunks are STOCK-BUILD. |
-
-Re-run at 6b13bba in the wave-4 final fix wave, after a comment-only change to the scenario (it now names the ruling). Every step is byte for byte the same as in the run at 331fa2b. The class of the second row above is now STOCK-BUILD, by that ruling.
-
-tests/tools/test_task14_reports.py checks that each claimed branch's own text is in this report, and the Task 14 report lists the counts and the planted divergences the sweeps caught.

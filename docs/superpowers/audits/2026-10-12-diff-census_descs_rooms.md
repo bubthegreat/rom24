@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4c57175 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
 | Steps | 1778, 1854 passes |
@@ -1984,6 +1985,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -2979,6 +2981,7 @@ into the blue sky.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 58, port 58.
+RNG trace: 58 draws in 58 lines on both, the same.
 
 #### Harnessimp
 
@@ -6081,6 +6084,7 @@ The sign says: Don't forget our dinner menu.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 781, port 781.
+RNG trace: 781 draws in 620 lines on both, the same.
 
 #### Harnessimp
 
@@ -6884,6 +6888,7 @@ You puke.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 230, port 230.
+RNG trace: 230 draws in 195 lines on both, the same.
 
 #### Harnessimp
 
@@ -12179,6 +12184,7 @@ been for the size you could have sworn it was part of a spider web.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1610, port 1610.
+RNG trace: 1610 draws in 1312 lines on both, the same.
 
 #### Harnessimp
 
@@ -12501,6 +12507,7 @@ An ordinary chair, well used, glued to the ground by spiderweb.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 121, port 121.
+RNG trace: 121 draws in 90 lines on both, the same.
 
 #### Harnessimp
 
@@ -14849,6 +14856,7 @@ The blood drips from above your head and falls through the field...
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1071, port 1071.
+RNG trace: 1071 draws in 980 lines on both, the same.
 
 #### Harnessimp
 
@@ -15207,6 +15215,7 @@ it if I were you!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 229, port 229.
+RNG trace: 229 draws in 218 lines on both, the same.
 
 #### Harnessimp
 
@@ -15539,6 +15548,7 @@ Surprisingly the stairs look sturdy enough.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 303, port 303.
+RNG trace: 303 draws in 277 lines on both, the same.
 
 #### Harnessimp
 
@@ -16558,6 +16568,7 @@ The door closed on you so softly that you didn't even notice!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 940, port 940.
+RNG trace: 940 draws in 906 lines on both, the same.
 
 #### Harnessimp
 
@@ -16709,6 +16720,7 @@ area, but congrats for getting this far - Sandman
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 332, port 332.
+RNG trace: 332 draws in 314 lines on both, the same.
 
 #### Harnessimp
 
@@ -17311,6 +17323,7 @@ A huge platinum door separates you from harm
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 664, port 664.
+RNG trace: 664 draws in 640 lines on both, the same.
 
 #### Harnessimp
 
@@ -17466,6 +17479,7 @@ The shack looks hand-made by an amateur.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -17577,6 +17591,7 @@ A large adamantite gate with giant spider shaped emblems stands here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 341, port 341.
+RNG trace: 341 draws in 317 lines on both, the same.
 
 #### Harnessimp
 
@@ -17871,6 +17886,7 @@ secret door!!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 352, port 352.
+RNG trace: 352 draws in 339 lines on both, the same.
 
 #### Harnessimp
 
@@ -18077,6 +18093,7 @@ After blowing all the dust off the floor, you notice a trapdoor!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -18174,6 +18191,7 @@ almost see people walking around the temple in the picture.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 410, port 410.
+RNG trace: 410 draws in 399 lines on both, the same.
 
 #### Harnessimp
 
@@ -18572,6 +18590,7 @@ almost feel them pulling your arms out of their sockets.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 440, port 440.
+RNG trace: 440 draws in 431 lines on both, the same.
 
 #### Harnessimp
 
@@ -19354,6 +19373,7 @@ up in the ground.  The name has been erased by the ravages of time.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 894, port 894.
+RNG trace: 894 draws in 861 lines on both, the same.
 
 #### Harnessimp
 
@@ -19834,6 +19854,7 @@ portrait of a silver Dragon, sparkling with blue lightening, looking amused.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 920, port 920.
+RNG trace: 920 draws in 886 lines on both, the same.
 
 #### Harnessimp
 
@@ -20106,6 +20127,7 @@ The giant emerald is flawless, and must be incredibly valuable.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 502, port 502.
+RNG trace: 502 draws in 489 lines on both, the same.
 
 #### Harnessimp
 
@@ -20201,6 +20223,7 @@ the ogres.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -21657,6 +21680,7 @@ It looks like it leads to the hall.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2996, port 2996.
+RNG trace: 2996 draws in 2904 lines on both, the same.
 
 #### Harnessimp
 
@@ -22559,6 +22583,7 @@ It is hewn of black stone and heavily fortified.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1816, port 1816.
+RNG trace: 1816 draws in 1775 lines on both, the same.
 
 #### Harnessimp
 
@@ -22768,6 +22793,7 @@ however.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -23070,6 +23096,7 @@ The sign reads:
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 640, port 640.
+RNG trace: 640 draws in 612 lines on both, the same.
 
 #### Harnessimp
 
@@ -23866,6 +23893,7 @@ single block of white virgin marble.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2186, port 2186.
+RNG trace: 2186 draws in 2105 lines on both, the same.
 
 #### Harnessimp
 
@@ -24236,6 +24264,7 @@ dragon breathed poison gas; we are also going to die soon.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 754, port 754.
+RNG trace: 754 draws in 739 lines on both, the same.
 
 #### Harnessimp
 
@@ -26206,6 +26235,7 @@ ART EXHIBIT
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5319, port 5319.
+RNG trace: 5319 draws in 5146 lines on both, the same.
 
 #### Harnessimp
 
@@ -26364,6 +26394,7 @@ should attempt to enter the Tower of Nirvana.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -26501,6 +26532,7 @@ R.I.P. inscripted underneath them.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 889, port 889.
+RNG trace: 889 draws in 870 lines on both, the same.
 
 #### Harnessimp
 
@@ -26598,6 +26630,7 @@ you could slide it?
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -28761,6 +28794,7 @@ The sand is very white, and very sandy.  There sure is a lot of it.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6502, port 6502.
+RNG trace: 6502 draws in 6291 lines on both, the same.
 
 #### Harnessimp
 
@@ -29164,6 +29198,7 @@ You see yourself looking back at you.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 934, port 934.
+RNG trace: 934 draws in 899 lines on both, the same.
 
 #### Harnessimp
 
@@ -34246,6 +34281,7 @@ The hay is very dirty. The smell of it makes you feel sick.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 16491, port 16491.
+RNG trace: 16491 draws in 15686 lines on both, the same.
 
 #### Harnessimp
 
@@ -34590,6 +34626,7 @@ This is truly a wonderful relic of the past. In it is a large cushion.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 889, port 889.
+RNG trace: 889 draws in 874 lines on both, the same.
 
 #### Harnessimp
 
@@ -36075,6 +36112,7 @@ certain maximum.  When you have practiced all you wish to practice, go west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3600, port 3600.
+RNG trace: 3600 draws in 3528 lines on both, the same.
 
 #### Harnessimp
 
@@ -36172,6 +36210,7 @@ enough for you to get some water from.  I'm sure the smurfs wont mind.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -36649,6 +36688,7 @@ soon....
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1843, port 1843.
+RNG trace: 1843 draws in 1804 lines on both, the same.
 
 #### Harnessimp
 
@@ -36872,6 +36912,7 @@ plastering it on the wall.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 935, port 935.
+RNG trace: 935 draws in 917 lines on both, the same.
 
 #### Harnessimp
 
@@ -36890,6 +36931,7 @@ RNG calls: N
 ### Step 1778: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 2805 draws in 2745 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -36901,21 +36943,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Triage notes
-
-- **No DRIFT START.** 40 rngcheck steps, and stock and port agree in every one.
-- **Coverage (fix rounds 1 and 2, M1).** All 723 extra descriptions of 480 rooms, in area.lst order, reseeded per area. A script checked that each one's stock text appears in its `look` output: 723 of 723.
-  - First the imp drops its own gear in room 1 (remove banner, vest, sword, shield; drop all; purge). do_look checks carried objects before the room's text (act_info.c 1116-1186), so its banner and map answered "look banner" (room 9652) and "look midgaard" (room 7902) before.
-  - Each room is purged before its looks, so a mob or object no longer answers first (rooms 8310, 8735, 8754-8757, 7103, 7403).
-  - A plain purge spares ACT_NOPURGE mobs (act_wiz.c 2560-2564). One such reset mob catches a look word: the bartender in room 9502 ("look bar"). It is purged by name.
-  - A keyword word with a dot is looked up as "1.<word>". number_argument (interp.c 663-683) splits at the first dot, so "look 1.4.picture" reaches room 9501's "4.picture". The round-1 note that stock cannot show those four texts was wrong.
-  - The looks use a word that no later 'E' block of the room shadows (_census.ed_keyword).
-- **Fixed in round 1 (commit 686e7ab).** An empty extra description still matches (stock tests `pdesc != NULL`, act_info.c 1122, 1131, 1154, 1162 and 1180).
-- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
-  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
-  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
-  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
-- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts, and the mobs that a `goto` shows before the room's purge, differ from the last committed report. They changed the same way on both servers. Every `look` text is the same as in that run, so the 723 of 723 check still holds.
-- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
-- 1778 steps, 1854 passes on each server.

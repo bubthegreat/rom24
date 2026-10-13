@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 3d1cb7f |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 2 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 2 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10, 12, 14 |
 | Steps | 121, 342 passes |
@@ -327,6 +328,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -1192,6 +1194,7 @@ You will now see switches on wiznet.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 393, port 393.
+RNG trace: 393 draws in 319 lines on both, the same.
 
 #### Harnessimp
 
@@ -1515,34 +1518,34 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 #### Harnessimp
 
 <table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>[ 10  0] Farer@localhost
-[  9  0] Hearer@localhost
-[  8  0] Talker@localhost
-[  7  0] Lowgod@localhost
+<tr><td><pre>[ 11  0] Farer@localhost
+[ 10  0] Hearer@localhost
+[  9  0] Talker@localhost
+[  8  0] Lowgod@localhost
 [  5  0] Harnessimp@localhost
 5 users
 
-&lt;&lt;8&gt;&gt;</pre></td><td><pre>[ 12  0] Farer@127.0.0.1
-[ 11  0] Hearer@127.0.0.1
-[ 10  0] Talker@127.0.0.1
-[  9  0] Lowgod@127.0.0.1
-[  7  0] Harnessimp@127.0.0.1
+&lt;&lt;8&gt;&gt;</pre></td><td><pre>[ 13  0] Farer@127.0.0.1
+[ 12  0] Hearer@127.0.0.1
+[ 11  0] Talker@127.0.0.1
+[ 10  0] Lowgod@127.0.0.1
+[  8  0] Harnessimp@127.0.0.1
 5 users
 
 &lt;&lt;8&gt;&gt;</pre></td></tr></table>
 
 ```diff
 @@ hunk 41.1 (changed) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. PORT-DESIGN. Hosts are IP addresses: "the port shows a connection's host as the client's IP address and does no reverse DNS lookup". @@
--[ 10  0] Farer@localhost
--[  9  0] Hearer@localhost
--[  8  0] Talker@localhost
--[  7  0] Lowgod@localhost
+-[ 11  0] Farer@localhost
+-[ 10  0] Hearer@localhost
+-[  9  0] Talker@localhost
+-[  8  0] Lowgod@localhost
 -[  5  0] Harnessimp@localhost
-+[ 12  0] Farer@127.0.0.1
-+[ 11  0] Hearer@127.0.0.1
-+[ 10  0] Talker@127.0.0.1
-+[  9  0] Lowgod@127.0.0.1
-+[  7  0] Harnessimp@127.0.0.1
++[ 13  0] Farer@127.0.0.1
++[ 12  0] Hearer@127.0.0.1
++[ 11  0] Talker@127.0.0.1
++[ 10  0] Lowgod@127.0.0.1
++[  8  0] Harnessimp@127.0.0.1
 ```
 
 ### Step 42: `Talker: who`
@@ -1598,40 +1601,41 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 #### Lowgod
 
 <table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>[ 10  0] Farer@localhost
-[  9  0] Hearer@localhost
-[  8  0] Talker@localhost
-[  7  0] Lowgod@localhost
+<tr><td><pre>[ 11  0] Farer@localhost
+[ 10  0] Hearer@localhost
+[  9  0] Talker@localhost
+[  8  0] Lowgod@localhost
 [  5  0] Harnessimp@localhost
 5 users
 
-&lt;&lt;8&gt;&gt;</pre></td><td><pre>[ 12  0] Farer@127.0.0.1
-[ 11  0] Hearer@127.0.0.1
-[ 10  0] Talker@127.0.0.1
-[  9  0] Lowgod@127.0.0.1
-[  7  0] Harnessimp@127.0.0.1
+&lt;&lt;8&gt;&gt;</pre></td><td><pre>[ 13  0] Farer@127.0.0.1
+[ 12  0] Hearer@127.0.0.1
+[ 11  0] Talker@127.0.0.1
+[ 10  0] Lowgod@127.0.0.1
+[  8  0] Harnessimp@127.0.0.1
 5 users
 
 &lt;&lt;8&gt;&gt;</pre></td></tr></table>
 
 ```diff
 @@ hunk 44.1 (changed) allowed: PORT-DESIGN. Environment numbers: "shows each server's own OS socket descriptor numbers" and "have no port counterpart; neither is compared". Stock act_wiz.c do_sockets 4064-4070 prints d->descriptor, and db.c do_memory 2779-2785 its C string space and alloc_perm blocks. PORT-DESIGN. Hosts are IP addresses: "the port shows a connection's host as the client's IP address and does no reverse DNS lookup". @@
--[ 10  0] Farer@localhost
--[  9  0] Hearer@localhost
--[  8  0] Talker@localhost
--[  7  0] Lowgod@localhost
+-[ 11  0] Farer@localhost
+-[ 10  0] Hearer@localhost
+-[  9  0] Talker@localhost
+-[  8  0] Lowgod@localhost
 -[  5  0] Harnessimp@localhost
-+[ 12  0] Farer@127.0.0.1
-+[ 11  0] Hearer@127.0.0.1
-+[ 10  0] Talker@127.0.0.1
-+[  9  0] Lowgod@127.0.0.1
-+[  7  0] Harnessimp@127.0.0.1
++[ 13  0] Farer@127.0.0.1
++[ 12  0] Hearer@127.0.0.1
++[ 11  0] Talker@127.0.0.1
++[ 10  0] Lowgod@127.0.0.1
++[  8  0] Harnessimp@127.0.0.1
 ```
 
 ### Step 45: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 332, port 332.
+RNG trace: 332 draws in 274 lines on both, the same.
 
 #### Harnessimp
 
@@ -2488,6 +2492,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 271, port 271.
+RNG trace: 271 draws in 232 lines on both, the same.
 
 #### Harnessimp
 
@@ -2605,6 +2610,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 88, port 88.
+RNG trace: 88 draws in 77 lines on both, the same.
 
 #### Harnessimp
 
@@ -2722,6 +2728,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 92, port 92.
+RNG trace: 92 draws in 75 lines on both, the same.
 
 #### Harnessimp
 
@@ -2839,6 +2846,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 93, port 93.
+RNG trace: 93 draws in 75 lines on both, the same.
 
 #### Harnessimp
 
@@ -2956,6 +2964,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 87, port 87.
+RNG trace: 87 draws in 76 lines on both, the same.
 
 #### Harnessimp
 
@@ -3073,6 +3082,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 99, port 99.
+RNG trace: 99 draws in 76 lines on both, the same.
 
 #### Harnessimp
 
@@ -3190,6 +3200,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 103, port 103.
+RNG trace: 103 draws in 84 lines on both, the same.
 
 #### Harnessimp
 
@@ -3262,6 +3273,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -3351,6 +3363,7 @@ You are not affected by any spells.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 84 draws in 73 lines on both, the same.
 
 #### Harnessimp
 
@@ -3722,6 +3735,7 @@ You can't replay.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -4007,6 +4021,7 @@ Same on both (7 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 93, port 93.
+RNG trace: 93 draws in 78 lines on both, the same.
 
 #### Harnessimp
 
@@ -4025,6 +4040,7 @@ RNG calls: N
 ### Step 121: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 366 draws in 304 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -4036,11 +4052,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Allowed in this run
-
-- 41.1 and 44.1 (`sockets`, seen by the switched imp and by switched Lowgod): PORT-DESIGN under "Environment numbers" (ruled 2026-10-13 for Task 16) and "Hosts are IP addresses". The lines differ only in each server's own descriptor number and the host; the names (the switched imp is listed by its own name, d->original), the order, the state and the count match.
-
-### Notes
-
-- No DIVERGENCE. Switch, return, the switched body's look, score, who, mwhere, channels (the listener test reads d->original's flags: act_comm.c do_gossip 365), yell, shout (waited out), immtalk, casts (magic.c do_cast 311: an NPC with a link casts, at get_skill's NPC value), tells to and from a linked NPC (do_tell 846-850: an NPC only in the same room), and the tell kept for the imp's linkless body (853-861) all matched stock, with the RNG in step.

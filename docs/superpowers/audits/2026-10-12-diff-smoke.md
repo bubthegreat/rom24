@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4c57175 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8 |
 | Steps | 21, 157 passes |
@@ -227,6 +228,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -416,6 +418,7 @@ You are carrying:
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 22, port 22.
+RNG trace: 22 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -512,6 +515,7 @@ You are carrying:
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 22, port 22.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -566,6 +570,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 77, port 77.
+RNG trace: 72 draws in 72 lines on both, the same.
 
 #### Harnessimp
 
@@ -584,6 +589,7 @@ RNG calls: N
 ### Step 21: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 56 draws in 56 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -595,18 +601,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Triage notes
-
-Final re-run (port and runner at git 4c57175, the finished wave-4 code).
-
-- **No hunk is left to triage.** Task 12 (9074168) fixed the four "[H" hunks of the last run (1.1, 4.1, 4.2 and 8.1). Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
-- **Fixed by Task 11 (f1de7d3), before the last run.** The first run's Task 11 hunks:
-  - 1.1 and 8.1: CON_GET_NEW_PASSWORD and CON_CONFIRM_NEW_PASSWORD now write "\n\r" first (comm.c 1751-1753, 1782-1784).
-  - 1.2 and 8.2: the class list joins with single spaces (comm.c 1884-1891).
-  - 1.4, 4.3 and 8.4: CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130).
-  - 3.1: `quit` now closes the connection in pass 1 on both servers. close_socket closes the OS socket itself (comm.c 1022), so miniboa's next poll only drops the client.
-- **No DRIFT START.** Every rngcheck agrees: 0 / 0, 22 / 22, 22 / 22 and 77 / 77.
-- **The wait after `save` matches:** 49 passes on both servers.
-- **Telnet (a note only).** Both servers send IAC WILL ECHO once, at "Give me a password", and IAC WONT ECHO after the "\n\r" of the retyped password (and of the old password). The port also sends IAC DO TTYPE and DO NAWS after the greeting, for its `term` command (Global Constraints, port extras kept: "The mortal commands `scan` ..., `term` and `authenticator`").
-- 21 steps, 157 passes on each server.

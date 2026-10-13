@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 331fa2b |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 8 |
 | Steps | 1090, 3761 passes |
@@ -1728,6 +1729,7 @@ Harnessimp has restored you.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 31, port 31.
+RNG trace: 52440 draws in 13986 lines on both, the same.
 
 #### Harnessimp
 
@@ -2484,6 +2486,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 75, port 75.
+RNG trace: 218 draws in 195 lines on both, the same.
 
 #### Harnessimp
 
@@ -2557,6 +2560,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 91, port 91.
+RNG trace: 35 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -2678,6 +2682,7 @@ Spell: 'charm person' modifies none by 0 for 11 hours with bits charm, level 45.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 110, port 110.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -2784,6 +2789,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 18, port 18.
+RNG trace: 18 draws in 18 lines on both, the same.
 
 #### Harnessimp
 
@@ -3464,6 +3470,7 @@ Harnessimp purges the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 41, port 41.
+RNG trace: 64 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -3708,6 +3715,7 @@ The sorcerer is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 92, port 92.
+RNG trace: 92 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -3766,6 +3774,7 @@ The sorcerer is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 135, port 135.
+RNG trace: 43 draws in 34 lines on both, the same.
 
 #### Harnessimp
 
@@ -3828,6 +3837,7 @@ The sorcerer is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 224, port 224.
+RNG trace: 89 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -3865,6 +3875,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 224, port 224.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -4094,6 +4105,7 @@ Long  description: (none)
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 224, port 224.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -4288,6 +4300,7 @@ A powerful mage is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 104, port 104.
+RNG trace: 104 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -4345,6 +4358,7 @@ A powerful mage is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 147, port 147.
+RNG trace: 43 draws in 39 lines on both, the same.
 
 #### Harnessimp
 
@@ -4401,6 +4415,7 @@ A powerful mage is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 186, port 186.
+RNG trace: 39 draws in 36 lines on both, the same.
 
 #### Harnessimp
 
@@ -4465,6 +4480,7 @@ A powerful mage has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 235, port 235.
+RNG trace: 49 draws in 39 lines on both, the same.
 
 #### Harnessimp
 
@@ -4502,6 +4518,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 235, port 235.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -4718,6 +4735,7 @@ Spell: 'chill touch' modifies strength by -1 for 6 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 235, port 235.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -4911,6 +4929,7 @@ The senior mindflayer has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 73, port 73.
+RNG trace: 73 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -4967,6 +4986,7 @@ The senior mindflayer has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 112, port 112.
+RNG trace: 39 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -5022,6 +5042,7 @@ The senior mindflayer has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 151, port 151.
+RNG trace: 39 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -5086,6 +5107,7 @@ The senior mindflayer has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 196, port 196.
+RNG trace: 45 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -5123,6 +5145,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 196, port 196.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -5341,6 +5364,7 @@ Spell: 'chill touch' modifies strength by -1 for 6 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 196, port 196.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -5539,6 +5563,7 @@ The cyclops is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 114, port 114.
+RNG trace: 114 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -5597,6 +5622,7 @@ The cyclops has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 164, port 164.
+RNG trace: 50 draws in 40 lines on both, the same.
 
 #### Harnessimp
 
@@ -5658,6 +5684,7 @@ Your slash misses someone.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 207, port 207.
+RNG trace: 43 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -5695,6 +5722,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 207, port 207.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -5907,6 +5935,7 @@ Spell: 'chill touch' modifies strength by -1 for 6 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 207, port 207.
+RNG trace: 17 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -6120,6 +6149,7 @@ The priest has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 96, port 96.
+RNG trace: 96 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -6176,6 +6206,7 @@ The priest has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 116, port 116.
+RNG trace: 20 draws in 16 lines on both, the same.
 
 #### Harnessimp
 
@@ -6231,6 +6262,7 @@ The priest has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 150, port 150.
+RNG trace: 34 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -6288,6 +6320,7 @@ The priest has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 223, port 223.
+RNG trace: 73 draws in 66 lines on both, the same.
 
 #### Harnessimp
 
@@ -6325,6 +6358,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 223, port 223.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -6543,6 +6577,7 @@ Spell: 'chill touch' modifies strength by -1 for 5 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 248, port 248.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -6739,6 +6774,7 @@ The guardian naga has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 85, port 85.
+RNG trace: 85 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -6796,6 +6832,7 @@ The guardian naga has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 106, port 106.
+RNG trace: 21 draws in 16 lines on both, the same.
 
 #### Harnessimp
 
@@ -6852,6 +6889,7 @@ The guardian naga has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 150, port 150.
+RNG trace: 44 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -6909,6 +6947,7 @@ The guardian naga has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 205, port 205.
+RNG trace: 55 draws in 46 lines on both, the same.
 
 #### Harnessimp
 
@@ -6967,6 +7006,7 @@ The guardian naga has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 250, port 250.
+RNG trace: 45 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -7023,6 +7063,7 @@ The guardian naga has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 268, port 268.
+RNG trace: 18 draws in 14 lines on both, the same.
 
 #### Harnessimp
 
@@ -7080,6 +7121,7 @@ The guardian naga has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 319, port 319.
+RNG trace: 51 draws in 46 lines on both, the same.
 
 #### Harnessimp
 
@@ -7117,6 +7159,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 319, port 319.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -7335,6 +7378,7 @@ Spell: 'chill touch' modifies strength by -1 for 5 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 342, port 342.
+RNG trace: 23 draws in 23 lines on both, the same.
 
 #### Harnessimp
 
@@ -7533,6 +7577,7 @@ The guardian vampire is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 125, port 125.
+RNG trace: 125 draws in 76 lines on both, the same.
 
 #### Harnessimp
 
@@ -7588,6 +7633,7 @@ The guardian vampire is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 171, port 171.
+RNG trace: 46 draws in 38 lines on both, the same.
 
 #### Harnessimp
 
@@ -7645,6 +7691,7 @@ The guardian vampire is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 202, port 202.
+RNG trace: 31 draws in 20 lines on both, the same.
 
 #### Harnessimp
 
@@ -7701,6 +7748,7 @@ The guardian vampire is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 250, port 250.
+RNG trace: 48 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -7766,6 +7814,7 @@ The guardian vampire is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 301, port 301.
+RNG trace: 51 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -7803,6 +7852,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 301, port 301.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -8021,6 +8071,7 @@ Spell: 'chill touch' modifies strength by -1 for 5 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 330, port 330.
+RNG trace: 29 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -8189,6 +8240,7 @@ The evil necromancer is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 76, port 76.
+RNG trace: 76 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -8248,6 +8300,7 @@ The evil necromancer has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 106, port 106.
+RNG trace: 30 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -8305,6 +8358,7 @@ The evil necromancer has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 154, port 154.
+RNG trace: 48 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -8364,6 +8418,7 @@ The evil necromancer has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 217, port 217.
+RNG trace: 63 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -8401,6 +8456,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 217, port 217.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -8619,6 +8675,7 @@ Spell: 'chill touch' modifies strength by -1 for 4 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 241, port 241.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -8809,6 +8866,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 89, port 89.
+RNG trace: 110 draws in 84 lines on both, the same.
 
 #### Harnessimp
 
@@ -8854,6 +8912,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 110, port 110.
+RNG trace: 44 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -8898,6 +8957,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 154, port 154.
+RNG trace: 19 draws in 18 lines on both, the same.
 
 #### Harnessimp
 
@@ -8941,6 +9001,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 199, port 199.
+RNG trace: 54 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -8987,6 +9048,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 250, port 250.
+RNG trace: 48 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -9034,6 +9096,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 275, port 275.
+RNG trace: 42 draws in 38 lines on both, the same.
 
 #### Harnessimp
 
@@ -9078,6 +9141,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 317, port 317.
+RNG trace: 25 draws in 20 lines on both, the same.
 
 #### Harnessimp
 
@@ -9126,6 +9190,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 365, port 365.
+RNG trace: 45 draws in 40 lines on both, the same.
 
 #### Harnessimp
 
@@ -9171,6 +9236,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 413, port 413.
+RNG trace: 52 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -9215,6 +9281,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 439, port 439.
+RNG trace: 42 draws in 38 lines on both, the same.
 
 #### Harnessimp
 
@@ -9258,6 +9325,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 481, port 481.
+RNG trace: 16 draws in 13 lines on both, the same.
 
 #### Harnessimp
 
@@ -9301,6 +9369,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 521, port 521.
+RNG trace: 49 draws in 39 lines on both, the same.
 
 #### Harnessimp
 
@@ -9344,6 +9413,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 573, port 573.
+RNG trace: 50 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -9387,6 +9457,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 596, port 596.
+RNG trace: 37 draws in 36 lines on both, the same.
 
 #### Harnessimp
 
@@ -9430,6 +9501,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 633, port 633.
+RNG trace: 24 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -9477,6 +9549,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 684, port 684.
+RNG trace: 51 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -9522,6 +9595,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 733, port 733.
+RNG trace: 53 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -9572,6 +9646,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 761, port 761.
+RNG trace: 67 draws in 60 lines on both, the same.
 
 #### Harnessimp
 
@@ -9617,6 +9692,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 828, port 828.
+RNG trace: 20 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -9661,6 +9737,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 874, port 874.
+RNG trace: 45 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -9708,6 +9785,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 925, port 925.
+RNG trace: 49 draws in 45 lines on both, the same.
 
 #### Harnessimp
 
@@ -9751,6 +9829,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 942, port 942.
+RNG trace: 50 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -9797,6 +9876,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 992, port 992.
+RNG trace: 22 draws in 19 lines on both, the same.
 
 #### Harnessimp
 
@@ -9842,6 +9922,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1042, port 1042.
+RNG trace: 52 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -9888,6 +9969,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1094, port 1094.
+RNG trace: 45 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -9931,6 +10013,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1111, port 1111.
+RNG trace: 46 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -9974,6 +10057,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1157, port 1157.
+RNG trace: 24 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -10019,6 +10103,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1208, port 1208.
+RNG trace: 47 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -10065,6 +10150,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1256, port 1256.
+RNG trace: 44 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -10108,6 +10194,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1272, port 1272.
+RNG trace: 52 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -10153,6 +10240,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1324, port 1324.
+RNG trace: 21 draws in 20 lines on both, the same.
 
 #### Harnessimp
 
@@ -10197,6 +10285,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1369, port 1369.
+RNG trace: 45 draws in 40 lines on both, the same.
 
 #### Harnessimp
 
@@ -10240,6 +10329,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1415, port 1415.
+RNG trace: 48 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -10288,6 +10378,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1438, port 1438.
+RNG trace: 44 draws in 40 lines on both, the same.
 
 #### Harnessimp
 
@@ -10331,6 +10422,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1482, port 1482.
+RNG trace: 21 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -10374,6 +10466,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1529, port 1529.
+RNG trace: 47 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -10418,6 +10511,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1577, port 1577.
+RNG trace: 46 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -10462,6 +10556,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1596, port 1596.
+RNG trace: 63 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -10520,6 +10615,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1659, port 1659.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -10738,6 +10834,7 @@ Spell: 'chill touch' modifies strength by -1 for 2 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1659, port 1659.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -10938,6 +11035,7 @@ A rookie judge is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 89, port 89.
+RNG trace: 89 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -10975,6 +11073,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 89, port 89.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -11193,6 +11292,7 @@ Spell: 'chill touch' modifies strength by -1 for 2 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 114, port 114.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -11375,6 +11475,7 @@ The red dragon is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 120, port 120.
+RNG trace: 120 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -11430,6 +11531,7 @@ The red dragon is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 172, port 172.
+RNG trace: 52 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -11487,6 +11589,7 @@ The red dragon is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 192, port 192.
+RNG trace: 49 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -11543,6 +11646,7 @@ The red dragon is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 241, port 241.
+RNG trace: 20 draws in 11 lines on both, the same.
 
 #### Harnessimp
 
@@ -11599,6 +11703,7 @@ The red dragon is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 290, port 290.
+RNG trace: 49 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -11665,6 +11770,7 @@ Someone's blast of flame does UNSPEAKABLE things to you!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 418, port 418.
+RNG trace: 128 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -11702,6 +11808,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 418, port 418.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -11951,6 +12058,7 @@ Spell: 'chill touch' modifies strength by -1 for 2 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 418, port 418.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -12152,6 +12260,7 @@ You miss someone.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 94, port 94.
+RNG trace: 94 draws in 79 lines on both, the same.
 
 #### Harnessimp
 
@@ -12209,6 +12318,7 @@ You miss someone.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 115, port 115.
+RNG trace: 21 draws in 18 lines on both, the same.
 
 #### Harnessimp
 
@@ -12265,6 +12375,7 @@ You miss someone.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 168, port 168.
+RNG trace: 53 draws in 45 lines on both, the same.
 
 #### Harnessimp
 
@@ -12329,6 +12440,7 @@ You miss someone.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 241, port 241.
+RNG trace: 73 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -12366,6 +12478,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 241, port 241.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -12579,6 +12692,7 @@ Spell: 'chill touch' modifies strength by -1 for 2 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 241, port 241.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -12790,6 +12904,7 @@ Someone's blast of gas <<< ERADICATES >>> you!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 87, port 87.
+RNG trace: 87 draws in 68 lines on both, the same.
 
 #### Harnessimp
 
@@ -12827,6 +12942,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 87, port 87.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -13040,6 +13156,7 @@ Spell: 'chill touch' modifies strength by -1 for 2 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 87, port 87.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -13234,6 +13351,7 @@ You miss someone.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 73, port 73.
+RNG trace: 73 draws in 58 lines on both, the same.
 
 #### Harnessimp
 
@@ -13295,6 +13413,7 @@ The white bat is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 135, port 135.
+RNG trace: 62 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -13352,6 +13471,7 @@ The white bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 183, port 183.
+RNG trace: 48 draws in 45 lines on both, the same.
 
 #### Harnessimp
 
@@ -13418,6 +13538,7 @@ The white bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 255, port 255.
+RNG trace: 72 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -13455,6 +13576,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 255, port 255.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -13671,6 +13793,7 @@ Spell: 'chill touch' modifies strength by -1 for 1 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 255, port 255.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -13869,6 +13992,7 @@ The black bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 85, port 85.
+RNG trace: 85 draws in 76 lines on both, the same.
 
 #### Harnessimp
 
@@ -13927,6 +14051,7 @@ The black bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 136, port 136.
+RNG trace: 51 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -13986,6 +14111,7 @@ The black bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 193, port 193.
+RNG trace: 57 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -14044,6 +14170,7 @@ The black bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 238, port 238.
+RNG trace: 45 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -14103,6 +14230,7 @@ The black bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 274, port 274.
+RNG trace: 36 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -14162,6 +14290,7 @@ The black bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 335, port 335.
+RNG trace: 61 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -14231,6 +14360,7 @@ The black bat has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 412, port 412.
+RNG trace: 77 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -14268,6 +14398,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 412, port 412.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -14484,6 +14615,7 @@ Spell: 'chill touch' modifies strength by -1 for 1 hours with bits none, level 2
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 438, port 438.
+RNG trace: 26 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -14680,6 +14812,7 @@ The scaled basilisk has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 93, port 93.
+RNG trace: 93 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -14736,6 +14869,7 @@ The scaled basilisk has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 116, port 116.
+RNG trace: 23 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -14803,6 +14937,7 @@ The scaled basilisk has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 182, port 182.
+RNG trace: 66 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -14840,6 +14975,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 182, port 182.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -15056,6 +15192,7 @@ Spell: 'chill touch' modifies strength by -2 for 7 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 209, port 209.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -15243,6 +15380,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 93, port 93.
+RNG trace: 113 draws in 78 lines on both, the same.
 
 #### Harnessimp
 
@@ -15293,6 +15431,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 144, port 144.
+RNG trace: 50 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -15339,6 +15478,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 163, port 163.
+RNG trace: 61 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -15383,6 +15523,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 224, port 224.
+RNG trace: 20 draws in 15 lines on both, the same.
 
 #### Harnessimp
 
@@ -15460,6 +15601,7 @@ A baby rainbow dragon has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 300, port 300.
+RNG trace: 81 draws in 62 lines on both, the same.
 
 #### Harnessimp
 
@@ -15517,6 +15659,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 325, port 325.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -15733,6 +15876,7 @@ Spell: 'chill touch' modifies strength by -3 for 12 hours with bits none, level 
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 353, port 353.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -15929,6 +16073,7 @@ The slithering snake has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 70, port 70.
+RNG trace: 70 draws in 63 lines on both, the same.
 
 #### Harnessimp
 
@@ -15984,6 +16129,7 @@ The slithering snake has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 90, port 90.
+RNG trace: 53 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -16040,6 +16186,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 123, port 123.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -16256,6 +16403,7 @@ Spell: 'chill touch' modifies strength by -3 for 12 hours with bits none, level 
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 123, port 123.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -16451,6 +16599,7 @@ The sorcerer is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 61, port 61.
+RNG trace: 61 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -16603,6 +16752,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 140, port 140.
+RNG trace: 79 draws in 79 lines on both, the same.
 
 #### Harnessimp
 
@@ -16628,6 +16778,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 168, port 168.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -16742,6 +16893,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 168, port 168.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -16971,6 +17123,7 @@ Spell: 'chill touch' modifies strength by -3 for 12 hours with bits none, level 
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 196, port 196.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -17278,6 +17431,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 43, port 43.
+RNG trace: 68 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -17494,6 +17648,7 @@ Spell: 'chill touch' modifies strength by -3 for 12 hours with bits none, level 
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 68, port 68.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -17780,6 +17935,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 89, port 89.
+RNG trace: 89 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -17838,6 +17994,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 135, port 135.
+RNG trace: 46 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -17896,6 +18053,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 188, port 188.
+RNG trace: 53 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -17956,6 +18114,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 219, port 219.
+RNG trace: 58 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -18012,6 +18171,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 262, port 262.
+RNG trace: 16 draws in 13 lines on both, the same.
 
 #### Harnessimp
 
@@ -18068,6 +18228,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 315, port 315.
+RNG trace: 53 draws in 46 lines on both, the same.
 
 #### Harnessimp
 
@@ -18124,6 +18285,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 364, port 364.
+RNG trace: 49 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -18182,6 +18344,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 393, port 393.
+RNG trace: 59 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -18240,6 +18403,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 443, port 443.
+RNG trace: 20 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -18297,6 +18461,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 486, port 486.
+RNG trace: 43 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -18357,6 +18522,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 538, port 538.
+RNG trace: 52 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -18415,6 +18581,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 564, port 564.
+RNG trace: 50 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -18473,6 +18640,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 615, port 615.
+RNG trace: 27 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -18528,6 +18696,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 661, port 661.
+RNG trace: 46 draws in 39 lines on both, the same.
 
 #### Harnessimp
 
@@ -18586,6 +18755,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 714, port 714.
+RNG trace: 53 draws in 46 lines on both, the same.
 
 #### Harnessimp
 
@@ -18642,6 +18812,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 735, port 735.
+RNG trace: 47 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -18700,6 +18871,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 783, port 783.
+RNG trace: 22 draws in 20 lines on both, the same.
 
 #### Harnessimp
 
@@ -18758,6 +18930,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 845, port 845.
+RNG trace: 62 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -18814,6 +18987,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 891, port 891.
+RNG trace: 46 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -18871,6 +19045,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 917, port 917.
+RNG trace: 55 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -18927,6 +19102,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 962, port 962.
+RNG trace: 16 draws in 13 lines on both, the same.
 
 #### Harnessimp
 
@@ -18984,6 +19160,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1015, port 1015.
+RNG trace: 53 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -19039,6 +19216,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1057, port 1057.
+RNG trace: 42 draws in 39 lines on both, the same.
 
 #### Harnessimp
 
@@ -19101,6 +19279,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1094, port 1094.
+RNG trace: 67 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -19161,6 +19340,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1151, port 1151.
+RNG trace: 27 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -19232,6 +19412,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1151, port 1151.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -19448,6 +19629,7 @@ Spell: 'chill touch' modifies strength by -3 for 10 hours with bits none, level 
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1189, port 1189.
+RNG trace: 38 draws in 34 lines on both, the same.
 
 #### Harnessimp
 
@@ -19734,6 +19916,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 72, port 72.
+RNG trace: 72 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -19792,6 +19975,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 122, port 122.
+RNG trace: 50 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -19847,6 +20031,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 172, port 172.
+RNG trace: 50 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -19902,6 +20087,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 192, port 192.
+RNG trace: 20 draws in 14 lines on both, the same.
 
 #### Harnessimp
 
@@ -19959,6 +20145,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 243, port 243.
+RNG trace: 51 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -20015,6 +20202,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 295, port 295.
+RNG trace: 52 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -20073,6 +20261,7 @@ The cityguard has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 349, port 349.
+RNG trace: 54 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -20131,6 +20320,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 375, port 375.
+RNG trace: 26 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -20188,6 +20378,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 428, port 428.
+RNG trace: 53 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -20246,6 +20437,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 477, port 477.
+RNG trace: 49 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -20306,6 +20498,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 535, port 535.
+RNG trace: 58 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -20363,6 +20556,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 555, port 555.
+RNG trace: 20 draws in 14 lines on both, the same.
 
 #### Harnessimp
 
@@ -20421,6 +20615,7 @@ The cityguard has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 608, port 608.
+RNG trace: 53 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -20479,6 +20674,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 661, port 661.
+RNG trace: 53 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -20537,6 +20733,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 706, port 706.
+RNG trace: 45 draws in 40 lines on both, the same.
 
 #### Harnessimp
 
@@ -20593,6 +20790,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 721, port 721.
+RNG trace: 15 draws in 11 lines on both, the same.
 
 #### Harnessimp
 
@@ -20649,6 +20847,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 766, port 766.
+RNG trace: 45 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -20707,6 +20906,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 823, port 823.
+RNG trace: 57 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -20763,6 +20963,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 882, port 882.
+RNG trace: 59 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -20819,6 +21020,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 898, port 898.
+RNG trace: 16 draws in 13 lines on both, the same.
 
 #### Harnessimp
 
@@ -20877,6 +21079,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 952, port 952.
+RNG trace: 54 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -20933,6 +21136,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 993, port 993.
+RNG trace: 41 draws in 38 lines on both, the same.
 
 #### Harnessimp
 
@@ -20991,6 +21195,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1046, port 1046.
+RNG trace: 53 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -21048,6 +21253,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1071, port 1071.
+RNG trace: 25 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -21105,6 +21311,7 @@ The cityguard has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1127, port 1127.
+RNG trace: 56 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -21176,6 +21383,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1127, port 1127.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -21392,6 +21600,7 @@ Spell: 'chill touch' modifies strength by -3 for 9 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1157, port 1157.
+RNG trace: 30 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -21584,6 +21793,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 103, port 103.
+RNG trace: 103 draws in 73 lines on both, the same.
 
 #### Harnessimp
 
@@ -21643,6 +21853,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 178, port 178.
+RNG trace: 75 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -21707,6 +21918,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 230, port 230.
+RNG trace: 52 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -21772,6 +21984,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 307, port 307.
+RNG trace: 77 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -21829,6 +22042,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 368, port 368.
+RNG trace: 61 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -21889,6 +22103,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 432, port 432.
+RNG trace: 64 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -21953,6 +22168,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 483, port 483.
+RNG trace: 51 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -22011,6 +22227,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 536, port 536.
+RNG trace: 53 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -22073,6 +22290,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 604, port 604.
+RNG trace: 68 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -22133,6 +22351,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 669, port 669.
+RNG trace: 65 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -22191,6 +22410,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 699, port 699.
+RNG trace: 30 draws in 19 lines on both, the same.
 
 #### Harnessimp
 
@@ -22249,6 +22469,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 758, port 758.
+RNG trace: 59 draws in 47 lines on both, the same.
 
 #### Harnessimp
 
@@ -22308,6 +22529,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 827, port 827.
+RNG trace: 69 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -22371,6 +22593,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 891, port 891.
+RNG trace: 64 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -22428,6 +22651,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 915, port 915.
+RNG trace: 24 draws in 15 lines on both, the same.
 
 #### Harnessimp
 
@@ -22490,6 +22714,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 995, port 995.
+RNG trace: 80 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -22554,6 +22779,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1075, port 1075.
+RNG trace: 80 draws in 59 lines on both, the same.
 
 #### Harnessimp
 
@@ -22615,6 +22841,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1147, port 1147.
+RNG trace: 72 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -22674,6 +22901,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1185, port 1185.
+RNG trace: 38 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -22734,6 +22962,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1257, port 1257.
+RNG trace: 72 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -22792,6 +23021,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1324, port 1324.
+RNG trace: 67 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -22852,6 +23082,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1390, port 1390.
+RNG trace: 66 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -22913,6 +23144,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1428, port 1428.
+RNG trace: 38 draws in 23 lines on both, the same.
 
 #### Harnessimp
 
@@ -22974,6 +23206,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1495, port 1495.
+RNG trace: 67 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -23032,6 +23265,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1547, port 1547.
+RNG trace: 52 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -23103,6 +23337,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1547, port 1547.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -23333,6 +23568,7 @@ Spell: 'chill touch' modifies strength by -3 for 8 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1572, port 1572.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -23514,6 +23750,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 51, port 51.
+RNG trace: 51 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -23573,6 +23810,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 91, port 91.
+RNG trace: 40 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -23633,6 +23871,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 157, port 157.
+RNG trace: 66 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -23695,6 +23934,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 234, port 234.
+RNG trace: 77 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -23752,6 +23992,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 296, port 296.
+RNG trace: 62 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -23811,6 +24052,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 331, port 331.
+RNG trace: 35 draws in 20 lines on both, the same.
 
 #### Harnessimp
 
@@ -23869,6 +24111,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 406, port 406.
+RNG trace: 75 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -23930,6 +24173,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 474, port 474.
+RNG trace: 68 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -23990,6 +24234,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 537, port 537.
+RNG trace: 63 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -24048,6 +24293,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 575, port 575.
+RNG trace: 38 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -24108,6 +24354,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 640, port 640.
+RNG trace: 65 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -24165,6 +24412,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 692, port 692.
+RNG trace: 52 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -24223,6 +24471,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 744, port 744.
+RNG trace: 52 draws in 43 lines on both, the same.
 
 #### Harnessimp
 
@@ -24286,6 +24535,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 786, port 786.
+RNG trace: 42 draws in 26 lines on both, the same.
 
 #### Harnessimp
 
@@ -24346,6 +24596,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 853, port 853.
+RNG trace: 67 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -24407,6 +24658,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 924, port 924.
+RNG trace: 71 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -24469,6 +24721,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 992, port 992.
+RNG trace: 68 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -24526,6 +24779,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1029, port 1029.
+RNG trace: 37 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -24586,6 +24840,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1088, port 1088.
+RNG trace: 59 draws in 49 lines on both, the same.
 
 #### Harnessimp
 
@@ -24645,6 +24900,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1153, port 1153.
+RNG trace: 65 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -24703,6 +24959,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1211, port 1211.
+RNG trace: 58 draws in 46 lines on both, the same.
 
 #### Harnessimp
 
@@ -24762,6 +25019,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1248, port 1248.
+RNG trace: 37 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -24823,6 +25081,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1329, port 1329.
+RNG trace: 81 draws in 59 lines on both, the same.
 
 #### Harnessimp
 
@@ -24886,6 +25145,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1394, port 1394.
+RNG trace: 65 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -24947,6 +25207,7 @@ Hassan is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1463, port 1463.
+RNG trace: 69 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -25026,6 +25287,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1499, port 1499.
+RNG trace: 36 draws in 23 lines on both, the same.
 
 #### Harnessimp
 
@@ -25256,6 +25518,7 @@ Spell: 'chill touch' modifies strength by -3 for 7 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1499, port 1499.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -25528,6 +25791,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 131, port 131.
+RNG trace: 131 draws in 106 lines on both, the same.
 
 #### Harnessimp
 
@@ -25585,6 +25849,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 157, port 157.
+RNG trace: 26 draws in 22 lines on both, the same.
 
 #### Harnessimp
 
@@ -25642,6 +25907,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 213, port 213.
+RNG trace: 56 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -25701,6 +25967,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 274, port 274.
+RNG trace: 61 draws in 52 lines on both, the same.
 
 #### Harnessimp
 
@@ -25765,6 +26032,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 339, port 339.
+RNG trace: 65 draws in 58 lines on both, the same.
 
 #### Harnessimp
 
@@ -25824,6 +26092,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 369, port 369.
+RNG trace: 30 draws in 23 lines on both, the same.
 
 #### Harnessimp
 
@@ -25894,6 +26163,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 401, port 401.
+RNG trace: 32 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -26109,6 +26379,7 @@ Spell: 'chill touch' modifies strength by -3 for 6 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 401, port 401.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -26372,6 +26643,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 91, port 91.
+RNG trace: 91 draws in 63 lines on both, the same.
 
 #### Harnessimp
 
@@ -26442,6 +26714,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 168, port 168.
+RNG trace: 77 draws in 63 lines on both, the same.
 
 #### Harnessimp
 
@@ -26502,6 +26775,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 226, port 226.
+RNG trace: 58 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -26559,6 +26833,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 277, port 277.
+RNG trace: 51 draws in 45 lines on both, the same.
 
 #### Harnessimp
 
@@ -26619,6 +26894,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 318, port 318.
+RNG trace: 41 draws in 30 lines on both, the same.
 
 #### Harnessimp
 
@@ -26683,6 +26959,7 @@ The beggar has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 398, port 398.
+RNG trace: 80 draws in 66 lines on both, the same.
 
 #### Harnessimp
 
@@ -26753,6 +27030,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 398, port 398.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -26968,6 +27246,7 @@ Spell: 'chill touch' modifies strength by -3 for 6 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 426, port 426.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -27294,6 +27573,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 37, port 37.
+RNG trace: 133 draws in 108 lines on both, the same.
 
 #### Harnessimp
 
@@ -27353,6 +27633,7 @@ The thief is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 87, port 87.
+RNG trace: 50 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -27412,6 +27693,7 @@ The thief has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 146, port 146.
+RNG trace: 59 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -27474,6 +27756,7 @@ The thief has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 225, port 225.
+RNG trace: 79 draws in 64 lines on both, the same.
 
 #### Harnessimp
 
@@ -27515,6 +27798,7 @@ The thief has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 250, port 250.
+RNG trace: 25 draws in 19 lines on both, the same.
 
 #### Harnessimp
 
@@ -27575,6 +27859,7 @@ The thief has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 310, port 310.
+RNG trace: 60 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -27630,6 +27915,7 @@ The thief has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 358, port 358.
+RNG trace: 48 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -27685,6 +27971,7 @@ The thief has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 401, port 401.
+RNG trace: 43 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -27741,6 +28028,7 @@ The thief has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 419, port 419.
+RNG trace: 18 draws in 16 lines on both, the same.
 
 #### Harnessimp
 
@@ -27797,6 +28085,7 @@ The thief has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 466, port 466.
+RNG trace: 47 draws in 44 lines on both, the same.
 
 #### Harnessimp
 
@@ -27850,6 +28139,7 @@ The thief has fled!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 494, port 494.
+RNG trace: 28 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -28030,6 +28320,7 @@ Spell: 'chill touch' modifies strength by -3 for 5 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 494, port 494.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -28231,6 +28522,7 @@ The thief is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 64, port 64.
+RNG trace: 64 draws in 61 lines on both, the same.
 
 #### Harnessimp
 
@@ -28288,6 +28580,7 @@ The thief has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 88, port 88.
+RNG trace: 24 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -28346,6 +28639,7 @@ The thief has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 147, port 147.
+RNG trace: 59 draws in 56 lines on both, the same.
 
 #### Harnessimp
 
@@ -28405,6 +28699,7 @@ The thief has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 198, port 198.
+RNG trace: 51 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -28462,6 +28757,7 @@ The thief has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 248, port 248.
+RNG trace: 50 draws in 46 lines on both, the same.
 
 #### Harnessimp
 
@@ -28522,6 +28818,7 @@ The thief has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 270, port 270.
+RNG trace: 22 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -28575,6 +28872,7 @@ The thief has fled!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 302, port 302.
+RNG trace: 32 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -28755,6 +29053,7 @@ Spell: 'chill touch' modifies strength by -3 for 5 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 302, port 302.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -28956,6 +29255,7 @@ The thief is in excellent condition.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 40, port 40.
+RNG trace: 40 draws in 36 lines on both, the same.
 
 #### Harnessimp
 
@@ -29012,6 +29312,7 @@ The thief has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 58, port 58.
+RNG trace: 18 draws in 16 lines on both, the same.
 
 #### Harnessimp
 
@@ -29070,6 +29371,7 @@ The thief has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 113, port 113.
+RNG trace: 55 draws in 50 lines on both, the same.
 
 #### Harnessimp
 
@@ -29123,6 +29425,7 @@ The thief has fled!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 148, port 148.
+RNG trace: 35 draws in 34 lines on both, the same.
 
 #### Harnessimp
 
@@ -29303,6 +29606,7 @@ Spell: 'chill touch' modifies strength by -3 for 4 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 148, port 148.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -29420,6 +29724,7 @@ No output.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 38, port 38.
+RNG trace: 38 draws in 34 lines on both, the same.
 
 #### Harnessimp
 
@@ -29485,6 +29790,7 @@ The thief has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 121, port 121.
+RNG trace: 83 draws in 59 lines on both, the same.
 
 #### Harnessimp
 
@@ -29540,6 +29846,7 @@ The thief has a few scratches.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 172, port 172.
+RNG trace: 51 draws in 42 lines on both, the same.
 
 #### Harnessimp
 
@@ -29597,6 +29904,7 @@ The thief has some small wounds and bruises.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 239, port 239.
+RNG trace: 67 draws in 51 lines on both, the same.
 
 #### Harnessimp
 
@@ -29657,6 +29965,7 @@ The thief has quite a few wounds.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 288, port 288.
+RNG trace: 49 draws in 31 lines on both, the same.
 
 #### Harnessimp
 
@@ -29710,6 +30019,7 @@ The thief has fled!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 319, port 319.
+RNG trace: 31 draws in 32 lines on both, the same.
 
 #### Harnessimp
 
@@ -29890,6 +30200,7 @@ Spell: 'chill touch' modifies strength by -3 for 4 hours with bits none, level 1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 347, port 347.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -30021,6 +30332,7 @@ Alignment: 0.  You are neutral.
 ### Step 1090: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 104 draws in 104 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -30032,17 +30344,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Allowed in this run
-
-None.
-
-### Lagged steps
-
-None.
-
-### Fixed before this run
-
-None: no run of this sweep showed a hunk.
-
-tests/tools/test_task14_reports.py checks that each claimed branch's own text is in this report, and the Task 14 report lists the counts and the planted divergences the sweeps caught.

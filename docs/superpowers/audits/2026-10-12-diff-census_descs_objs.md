@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4c57175 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
 | Steps | 1594, 1670 passes |
@@ -1800,6 +1801,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -2019,6 +2021,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 16, port 16.
+RNG trace: 16 draws in 16 lines on both, the same.
 
 #### Harnessimp
 
@@ -2118,6 +2121,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -6763,6 +6767,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 282, port 282.
+RNG trace: 282 draws in 276 lines on both, the same.
 
 #### Harnessimp
 
@@ -7644,6 +7649,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 53, port 53.
+RNG trace: 53 draws in 53 lines on both, the same.
 
 #### Harnessimp
 
@@ -8827,6 +8833,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 70, port 70.
+RNG trace: 70 draws in 70 lines on both, the same.
 
 #### Harnessimp
 
@@ -8936,6 +8943,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -9045,6 +9053,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 20, port 20.
+RNG trace: 20 draws in 20 lines on both, the same.
 
 #### Harnessimp
 
@@ -10987,6 +10996,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 138, port 138.
+RNG trace: 138 draws in 140 lines on both, the same.
 
 #### Harnessimp
 
@@ -12669,6 +12679,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 143, port 143.
+RNG trace: 143 draws in 143 lines on both, the same.
 
 #### Harnessimp
 
@@ -13141,6 +13152,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 45, port 45.
+RNG trace: 45 draws in 45 lines on both, the same.
 
 #### Harnessimp
 
@@ -13487,6 +13499,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 24, port 24.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -13780,6 +13793,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 21, port 21.
+RNG trace: 21 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -15264,6 +15278,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 123, port 123.
+RNG trace: 123 draws in 120 lines on both, the same.
 
 #### Harnessimp
 
@@ -16030,6 +16045,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 74, port 74.
+RNG trace: 74 draws in 74 lines on both, the same.
 
 #### Harnessimp
 
@@ -16515,6 +16531,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 24, port 24.
+RNG trace: 24 draws in 24 lines on both, the same.
 
 #### Harnessimp
 
@@ -16966,6 +16983,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 48, port 48.
+RNG trace: 48 draws in 48 lines on both, the same.
 
 #### Harnessimp
 
@@ -17147,6 +17165,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -19490,6 +19509,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 200, port 200.
+RNG trace: 225 draws in 227 lines on both, the same.
 
 #### Harnessimp
 
@@ -19669,6 +19689,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -20777,6 +20798,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 99, port 99.
+RNG trace: 99 draws in 99 lines on both, the same.
 
 #### Harnessimp
 
@@ -21104,6 +21126,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 25, port 25.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -22329,6 +22352,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 102, port 102.
+RNG trace: 102 draws in 102 lines on both, the same.
 
 #### Harnessimp
 
@@ -24241,6 +24265,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 188, port 188.
+RNG trace: 188 draws in 185 lines on both, the same.
 
 #### Harnessimp
 
@@ -24567,6 +24592,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 27, port 27.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -24750,6 +24776,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -24901,6 +24928,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 25, port 25.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -26973,6 +27001,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 178, port 178.
+RNG trace: 178 draws in 178 lines on both, the same.
 
 #### Harnessimp
 
@@ -28350,6 +28379,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 137, port 137.
+RNG trace: 137 draws in 136 lines on both, the same.
 
 #### Harnessimp
 
@@ -28622,6 +28652,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 28, port 28.
+RNG trace: 28 draws in 28 lines on both, the same.
 
 #### Harnessimp
 
@@ -30287,6 +30318,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 136, port 136.
+RNG trace: 136 draws in 136 lines on both, the same.
 
 #### Harnessimp
 
@@ -30554,6 +30586,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 27, port 27.
+RNG trace: 27 draws in 27 lines on both, the same.
 
 #### Harnessimp
 
@@ -30881,6 +30914,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 29, port 29.
+RNG trace: 29 draws in 29 lines on both, the same.
 
 #### Harnessimp
 
@@ -31132,6 +31166,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 25, port 25.
+RNG trace: 25 draws in 25 lines on both, the same.
 
 #### Harnessimp
 
@@ -31150,6 +31185,7 @@ RNG calls: N
 ### Step 1594: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 102 draws in 102 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -31161,16 +31197,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Triage notes
-
-- **No DRIFT START.** 34 rngcheck steps, and stock and port agree in every one.
-- **Coverage (fix round 1, M1).** All 392 extra descriptions of 382 object indexes, reseeded per area, in room 1: load obj, `look <keyword>` for each, then drop and purge.
-- **Fixed (commit 686e7ab).** The first run had one hunk: `look The` on object 7209 (muddy boots, sewer.are). Its 'E' block has a sentence for a keyword and an empty description. Stock do_look tests `pdesc != NULL` (act_info.c 1121, 1152, 1173), so it sends the empty text; the port tested the text for truth and said "You do not see that here.". Now the same on both.
-- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
-  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
-  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
-  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
-- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts differ from the last committed report. They changed the same way on both servers. Every description text is the same as in that run.
-- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
-- 1594 steps, 1670 passes on each server.

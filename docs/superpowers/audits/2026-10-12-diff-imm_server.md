@@ -6,13 +6,14 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 3d1cb7f |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10, 12 |
-| Steps | 78, 132 passes |
+| Steps | 79, 132 passes |
 
 ## Summary
 
@@ -96,6 +97,7 @@
 | 76 | Harnessimp: snoop mortal | 1 (prompt) / 1 (prompt) |  | same |
 | 77 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 82 / 82 | same |
 | 78 | Harnessimp: shutdown | 1 (closed) / 1 (closed) |  | same |
+| 79 | final trace check | 0 / 0 |  | same |
 
 ## Steps
 
@@ -284,6 +286,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -831,6 +834,7 @@ You will now see secure on wiznet.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 279, port 279.
+RNG trace: 279 draws in 221 lines on both, the same.
 
 #### Harnessimp
 
@@ -1067,6 +1071,7 @@ Newlock removed.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 89, port 89.
+RNG trace: 89 draws in 75 lines on both, the same.
 
 #### Harnessimp
 
@@ -1711,6 +1716,7 @@ Huh?
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 180, port 180.
+RNG trace: 180 draws in 150 lines on both, the same.
 
 #### Harnessimp
 
@@ -2003,6 +2009,7 @@ You say 'Not logged.'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -2130,6 +2137,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 82, port 82.
+RNG trace: 82 draws in 74 lines on both, the same.
 
 #### Harnessimp
 
@@ -2217,6 +2225,14 @@ Shutdown by Harnessimp.
 
 </details>
 
+### Step 79: `final trace check`
+
+Passes: stock 0, port 0 (ran 0).
+RNG trace: 0 draws in 0 lines on both, the same.
+The servers ended at step 78 (s.final), so no pass runs. The draws since the last rngcheck are compared.
+
+No output.
+
 ## Triage
 
 One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED (Diff Protocol).
@@ -2224,7 +2240,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Notes
-
-- No hunk. wizlock and newlock with their wiznet lines, every ban and permban form, allow (with a higher power's ban), log all and log by name (the imp's wiznet secure "Log <name>: <line>" lines; Lowgod's own `wiznet secure` is refused, const.c 114: L1), reboo and shutdow, and the final `shutdown` (s.final): the echo with its trust prefix, the snooper's "Your victim has left the game.", every connection closed in the same pass on both servers, and each server exiting by itself with status 0 (the step's note).

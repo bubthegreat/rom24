@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4c57175 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
 | Steps | 1386, 1501 passes |
@@ -1592,6 +1593,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -6209,6 +6211,7 @@ Objects:   .
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 281, port 281.
+RNG trace: 281 draws in 279 lines on both, the same.
 
 #### Harnessimp
 
@@ -14159,6 +14162,7 @@ Mobile has special procedure spec_cast_cleric.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 915, port 915.
+RNG trace: 915 draws in 905 lines on both, the same.
 
 #### Harnessimp
 
@@ -18413,6 +18417,7 @@ Keyword: ''.  Description: More of the same.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 574, port 574.
+RNG trace: 574 draws in 572 lines on both, the same.
 
 #### Harnessimp
 
@@ -24972,6 +24977,7 @@ Mobile has special procedure spec_breath_gas.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1228, port 1228.
+RNG trace: 1228 draws in 1217 lines on both, the same.
 
 #### Harnessimp
 
@@ -36201,6 +36207,7 @@ Spell: 'sanctuary' modifies none by 0 for -1 hours with bits sanctuary, level 35
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3092, port 3092.
+RNG trace: 3092 draws in 3069 lines on both, the same.
 
 #### Harnessimp
 
@@ -36219,6 +36226,7 @@ RNG calls: N
 ### Step 1386: `final drain`
 
 Passes: stock 99, port 99 (ran 99).
+RNG trace: 648 draws in 635 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 #### Harnessimp
@@ -36243,17 +36251,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Triage notes
-
-- **No DRIFT START.** 6 rngcheck steps, and stock and port agree in every one.
-- **Coverage.** 291 rooms in 5 areas (plains.are, haon.are, air.are, arachnos.are, astral.are), in area.lst order, with a reseed before each area: goto, look, exits, stat room. Then each mob that an 'M' reset puts in the room gets `look` (its 'E' equipment) and `stat mob` (its rolled stats, carry count and weight); a shop keeper's room gets `list` (its 'G' wares); a container that an 'O' reset puts there gets `look in`. The rngcheck after each area counts every draw of the visit, ticks and area resets included.
-- A reset mob that has wandered off, or died, gives the same "You do not see that here." line on both servers. In this run 11 `look <mob>` steps answer so (counted by script; the last report's figure was not counted the same way).
-- **Fixed on the first run (commit 520bb6c).** Room 319's object "black gyvel" (plains.are #301) showed an extra blank line in `goto` and `look`. The stock file has a bare CR at the start of the description's second line; stock fread_string skips it (db.c 2344), but the old conversion read the file with universal newlines and made it a second line end. Now the same on both.
-- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
-  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
-  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
-  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
-- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts and some tick-driven lines (a weather line that lands in another step) differ from the last committed report. They changed the same way on both servers.
-- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
-- 1386 steps, 1501 passes on each server.

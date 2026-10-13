@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 89447c0 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 8, 10, 199, 219, 224 |
 | Steps | 279, 1327 passes |
@@ -1292,6 +1293,7 @@ Harnessimp appears in a swirling mist.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 196, port 196.
+RNG trace: 52605 draws in 14103 lines on both, the same.
 
 #### Harnessimp
 
@@ -2195,6 +2197,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 184, port 184.
+RNG trace: 184 draws in 148 lines on both, the same.
 
 #### Harnessimp
 
@@ -2683,6 +2686,7 @@ Lodestar's group:
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 89, port 89.
+RNG trace: 89 draws in 77 lines on both, the same.
 
 #### Harnessimp
 
@@ -3405,6 +3409,7 @@ You join Lodestar's group.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 186, port 186.
+RNG trace: 186 draws in 156 lines on both, the same.
 
 #### Harnessimp
 
@@ -4227,6 +4232,7 @@ Long  description: A large, trained wolf is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 190, port 190.
+RNG trace: 190 draws in 156 lines on both, the same.
 
 #### Harnessimp
 
@@ -5353,6 +5359,7 @@ Harnessimp appears in a swirling mist.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 540, port 540.
+RNG trace: 540 draws in 456 lines on both, the same.
 
 #### Harnessimp
 
@@ -5665,6 +5672,7 @@ Hassan is here, waiting to dispense some justice.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 336, port 336.
+RNG trace: 336 draws in 292 lines on both, the same.
 
 #### Harnessimp
 
@@ -6854,6 +6862,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2561, port 2561.
+RNG trace: 2561 draws in 2298 lines on both, the same.
 
 #### Harnessimp
 
@@ -7325,6 +7334,7 @@ Third's group:
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 531, port 531.
+RNG trace: 531 draws in 468 lines on both, the same.
 
 #### Harnessimp
 
@@ -7665,6 +7675,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2622, port 2622.
+RNG trace: 2622 draws in 2383 lines on both, the same.
 
 #### Harnessimp
 
@@ -7741,6 +7752,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5008, port 5008.
+RNG trace: 2386 draws in 2155 lines on both, the same.
 
 #### Harnessimp
 
@@ -7845,6 +7857,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7390, port 7390.
+RNG trace: 2614 draws in 2371 lines on both, the same.
 
 #### Harnessimp
 
@@ -8018,6 +8031,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8791, port 8791.
+RNG trace: 1169 draws in 1075 lines on both, the same.
 
 #### Harnessimp
 
@@ -8094,6 +8108,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 9969, port 9969.
+RNG trace: 1178 draws in 1074 lines on both, the same.
 
 #### Harnessimp
 
@@ -8170,6 +8185,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 11220, port 11220.
+RNG trace: 1251 draws in 1095 lines on both, the same.
 
 #### Harnessimp
 
@@ -8309,6 +8325,7 @@ Harnessimp appears in a swirling mist.
 ### Step 279: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 965 draws in 867 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -8320,7 +8337,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Notes
-
-- No difference. Every rngcheck equal, including the 480 passes of the charmed-skip check. (Run at 89447c0; c09efb8 changed only followers.py's docstring.)

@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 89447c0 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 8, 726 |
 | Steps | 743, 1143 passes |
@@ -1458,6 +1459,7 @@ Harnessimp the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 143, port 143.
+RNG trace: 52552 draws in 14073 lines on both, the same.
 
 #### Harnessimp
 
@@ -3225,6 +3227,7 @@ Holder gets a raft.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 54, port 54.
+RNG trace: 54 draws in 54 lines on both, the same.
 
 #### Harnessimp
 
@@ -5397,6 +5400,7 @@ Long  description: A beggar is here, asking for a few coins.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 59, port 59.
+RNG trace: 78 draws in 78 lines on both, the same.
 
 #### Harnessimp
 
@@ -9937,6 +9941,7 @@ Harnessimp purges the cityguard.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 332, port 332.
+RNG trace: 350 draws in 326 lines on both, the same.
 
 #### Harnessimp
 
@@ -13664,6 +13669,7 @@ Harnessimp the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 131, port 131.
+RNG trace: 131 draws in 132 lines on both, the same.
 
 #### Harnessimp
 
@@ -14875,6 +14881,7 @@ Harnessimp drops something.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 51, port 51.
+RNG trace: 76 draws in 75 lines on both, the same.
 
 #### Harnessimp
 
@@ -16251,6 +16258,7 @@ You stop following Holder.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 47, port 47.
+RNG trace: 69 draws in 69 lines on both, the same.
 
 #### Harnessimp
 
@@ -20212,6 +20220,7 @@ Spell: 'detect invis' modifies none by 0 for 19 hours with bits detect_invis, le
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 181, port 181.
+RNG trace: 181 draws in 176 lines on both, the same.
 
 #### Harnessimp
 
@@ -23246,6 +23255,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 361, port 361.
+RNG trace: 386 draws in 373 lines on both, the same.
 
 #### Harnessimp
 
@@ -24764,6 +24774,7 @@ The donation pit is not an acceptable sacrifice.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 230, port 230.
+RNG trace: 230 draws in 182 lines on both, the same.
 
 #### Harnessimp
 
@@ -26674,6 +26685,7 @@ Spell: 'armor' modifies armor class by -20 for 24 hours with bits none, level 40
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 588, port 588.
+RNG trace: 697 draws in 595 lines on both, the same.
 
 #### Harnessimp
 
@@ -26906,6 +26918,7 @@ Same on both (2 lines).
 ### Step 743: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 388 draws in 331 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -26917,7 +26930,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Notes
-
-- No difference. Every rngcheck equal.

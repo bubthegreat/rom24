@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git f839b4d |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 10 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 10 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 10, 12 |
 | Steps | 864, 976 passes |
@@ -1070,6 +1071,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -1422,6 +1424,7 @@ Prompt set to <<%h>>
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 55, port 55.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -4786,6 +4789,7 @@ Socactor cries on Socvictim's shoulder.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 51, port 51.
+RNG trace: 69 draws in 69 lines on both, the same.
 
 #### Harnessimp
 
@@ -8284,6 +8288,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 55, port 55.
+RNG trace: 55 draws in 55 lines on both, the same.
 
 #### Harnessimp
 
@@ -11599,6 +11604,7 @@ Socactor thanks Socvictim heartily.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 81, port 81.
+RNG trace: 81 draws in 79 lines on both, the same.
 
 #### Harnessimp
 
@@ -14644,6 +14650,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 69, port 69.
+RNG trace: 69 draws in 69 lines on both, the same.
 
 #### Harnessimp
 
@@ -17829,6 +17836,7 @@ Socactor gallantly tips his hat to Socvictim.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 70, port 70.
+RNG trace: 70 draws in 70 lines on both, the same.
 
 #### Harnessimp
 
@@ -21278,6 +21286,7 @@ Socactor nods at Socvictim.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 66, port 66.
+RNG trace: 66 draws in 66 lines on both, the same.
 
 #### Harnessimp
 
@@ -24590,6 +24599,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 78, port 78.
+RNG trace: 78 draws in 76 lines on both, the same.
 
 #### Harnessimp
 
@@ -27677,6 +27687,7 @@ Socactor burns holes through Socvictim with his explosive anger!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 72, port 72.
+RNG trace: 72 draws in 72 lines on both, the same.
 
 #### Harnessimp
 
@@ -30632,6 +30643,7 @@ Socactor grabs Socvictim in a head lock and NOOGIES him... ARGH!!!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 56, port 56.
+RNG trace: 74 draws in 74 lines on both, the same.
 
 #### Harnessimp
 
@@ -33484,6 +33496,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 57, port 57.
+RNG trace: 57 draws in 57 lines on both, the same.
 
 #### Harnessimp
 
@@ -36429,6 +36442,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 75, port 75.
+RNG trace: 75 draws in 72 lines on both, the same.
 
 #### Harnessimp
 
@@ -39378,6 +39392,7 @@ Socactor grabs Socvictim and ties his to a four poster bed.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 70, port 70.
+RNG trace: 70 draws in 70 lines on both, the same.
 
 #### Harnessimp
 
@@ -39803,6 +39818,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 17, port 17.
+RNG trace: 17 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -40871,6 +40887,7 @@ Socactor smiles happily.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 41, port 41.
+RNG trace: 41 draws in 41 lines on both, the same.
 
 #### Harnessimp
 
@@ -40971,6 +40988,7 @@ Harnessimp has created the monster!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 4 lines on both, the same.
 
 #### Harnessimp
 
@@ -41074,6 +41092,7 @@ The monster slaps Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -41177,6 +41196,7 @@ The monster kisses Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -41280,6 +41300,7 @@ The monster slaps Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -41383,6 +41404,7 @@ The monster beams a smile at Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 21, port 21.
+RNG trace: 21 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -41486,6 +41508,7 @@ The monster sends Socactor across the dancefloor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -41589,6 +41612,7 @@ The monster slaps Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -41692,6 +41716,7 @@ The monster laughs at Socactor mercilessly.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -41795,6 +41820,7 @@ The monster slaps Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -41898,6 +41924,7 @@ The monster shakes Socactor's hand.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 21 draws in 21 lines on both, the same.
 
 #### Harnessimp
 
@@ -42001,6 +42028,7 @@ The monster pukes on Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42104,6 +42132,7 @@ The monster growls at Socactor.  Better leave the room before the fighting start
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42203,6 +42232,7 @@ Socactor screams loudly at the monster.  Better leave before Socactor blames you
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42306,6 +42336,7 @@ The monster comforts Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42409,6 +42440,7 @@ The monster sighs at the sight of Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42463,6 +42495,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 17, port 17.
+RNG trace: 17 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -42566,6 +42599,7 @@ The monster hugs Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42669,6 +42703,7 @@ The monster slaps Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42768,6 +42803,7 @@ Socactor cuddles the monster.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42871,6 +42907,7 @@ The monster softly nuzzles Socactor's neck.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1, port 1.
+RNG trace: 1 draws in 1 lines on both, the same.
 
 #### Harnessimp
 
@@ -42974,6 +43011,7 @@ The monster slaps Socactor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 19, port 19.
+RNG trace: 19 draws in 19 lines on both, the same.
 
 #### Harnessimp
 
@@ -43055,6 +43093,7 @@ Harnessimp purges the monster.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 19, port 19.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -43073,6 +43112,7 @@ RNG calls: N
 ### Step 864: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 79 draws in 80 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -43084,12 +43124,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Allowed in this run
-
-- 292.1-292.6 (`stroke self`) and 717.1-717.4 (`conspire self`): PORT-DESIGN under "The `stroke` and `conspire` socials get corrected strings". Stock social.are (844-852, 2067-2075) ends each after seven lines with a "# " line; the space keeps it from ending the social, so stock's load_socials (db2.c 150-171) reads it as the others_auto message. Stock's watchers see "# " for `stroke self`; for `conspire` the self lines land one field off. The port shows the lines the social meant. Each Allow names its step.
-
-### Notes
-
-- No DRIFT START: every rngcheck agreed (twelve section checks, then one per NPC social). The twenty socials at the leashed monster (3702) each drew number_bits(4) on both servers at the same pass.
-- The first run (port 048a42e) also had the login motd hunks 1.1, 4.1, 4.2, 8.1, 10.1 and 12.1 ("[Hit Return to continue]" read as cursor home); fixed by commit 9074168 (see the help_keywords report).

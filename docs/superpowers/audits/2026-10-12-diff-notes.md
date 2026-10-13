@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git a5b0f73 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 4 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 4 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 9, 12, 15, 18, 267, 275, 278, 281, 284, 287, 290, 330, 333, 336, 364, 367 |
 | Steps | 382, 567 passes |
@@ -1400,6 +1401,7 @@ You are now a member of clan Rom.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 211, port 211.
+RNG trace: 52671 draws in 14166 lines on both, the same.
 
 #### Harnessimp
 
@@ -1863,6 +1865,7 @@ You have no unread notes.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 17, port 17.
+RNG trace: 17 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -2751,6 +2754,7 @@ Same on both (6 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 56, port 56.
+RNG trace: 73 draws in 73 lines on both, the same.
 
 #### Harnessimp
 
@@ -3336,6 +3340,7 @@ Same on both (4 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 18, port 18.
+RNG trace: 18 draws in 18 lines on both, the same.
 
 #### Harnessimp
 
@@ -3652,6 +3657,7 @@ Same on both (4 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 18, port 18.
+RNG trace: 18 draws in 18 lines on both, the same.
 
 #### Harnessimp
 
@@ -5059,6 +5065,7 @@ You have 2 unread ideas to peruse.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 99, port 99.
+RNG trace: 99 draws in 94 lines on both, the same.
 
 #### Harnessimp
 
@@ -5636,6 +5643,7 @@ Ok.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 36, port 36.
+RNG trace: 36 draws in 36 lines on both, the same.
 
 #### Harnessimp
 
@@ -6097,6 +6105,7 @@ You have 1 unread idea to peruse.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 19, port 19.
+RNG trace: 37 draws in 37 lines on both, the same.
 
 #### Harnessimp
 
@@ -6209,6 +6218,7 @@ Reboot by Harnessimp.
 ### Step 274: `restart`
 
 Passes: stock 0, port 0 (ran 0).
+RNG trace: 0 draws in 0 lines on both, the same.
 Both servers booted again on the data the last run left, with epoch 1700000089 and seed 7.
 
 No output.
@@ -7581,6 +7591,7 @@ You have 2 new notes waiting.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 69, port 69.
+RNG trace: 52420 draws in 13970 lines on both, the same.
 
 #### Harnessimp
 
@@ -7693,6 +7704,7 @@ Reboot by Harnessimp.
 ### Step 329: `restart`
 
 Passes: stock 0, port 0 (ran 0).
+RNG trace: 0 draws in 0 lines on both, the same.
 Both servers booted again on the data the last run left, with epoch 1701296000 and seed 7.
 
 No output.
@@ -8385,6 +8397,7 @@ You have 1 unread idea to peruse.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 37, port 37.
+RNG trace: 52388 draws in 13938 lines on both, the same.
 
 #### Harnessimp
 
@@ -8452,6 +8465,7 @@ Reboot by Harnessimp.
 ### Step 363: `restart`
 
 Passes: stock 0, port 0 (ran 0).
+RNG trace: 0 draws in 0 lines on both, the same.
 Both servers booted again on the data the last run left, with epoch 1702505600 and seed 7.
 
 No output.
@@ -8843,6 +8857,7 @@ A tower of ivory.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 19, port 19.
+RNG trace: 52370 draws in 13920 lines on both, the same.
 
 #### Harnessimp
 
@@ -8861,6 +8876,7 @@ RNG calls: N
 ### Step 382: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 71 draws in 71 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.

@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 89447c0 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 4 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 8, 10 |
 | Steps | 837, 1200 passes |
@@ -539,22 +540,22 @@
 | 519 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
 | 520 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
 | 521 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 522 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 522 | Walker: report (sector -1) | 1 (prompt) / 1 (prompt) |  | same |
 | 523 | Harnessimp: transfer Walker 1221 | 1 (prompt) / 1 (prompt) |  | same |
 | 524 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
 | 525 | Walker: down | 1 (prompt) / 1 (prompt) |  | same |
 | 526 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 527 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 527 | Walker: report (sector -1) | 1 (prompt) / 1 (prompt) |  | same |
 | 528 | Harnessimp: transfer Walker 7427 | 1 (prompt) / 1 (prompt) |  | same |
 | 529 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
 | 530 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
 | 531 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 532 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 532 | Walker: report (sector -1) | 1 (prompt) / 1 (prompt) |  | same |
 | 533 | Harnessimp: transfer Walker 7426 | 1 (prompt) / 1 (prompt) |  | same |
 | 534 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
 | 535 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
 | 536 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 537 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 537 | Walker: report (sector -1) | 1 (prompt) / 1 (prompt) |  | same |
 | 538 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 723 / 723 | same |
 | 539 | Harnessimp: rngseed 153013 | 1 (prompt) / 1 (prompt) |  | same |
 | 540 | Harnessimp: goto 2 | 1 (prompt) / 1 (prompt) |  | same |
@@ -1533,6 +1534,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 316, port 316.
+RNG trace: 52725 draws in 14215 lines on both, the same.
 
 #### Harnessimp
 
@@ -2741,6 +2743,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 665, port 665.
+RNG trace: 670 draws in 563 lines on both, the same.
 
 #### Harnessimp
 
@@ -3681,6 +3684,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 306, port 306.
+RNG trace: 311 draws in 283 lines on both, the same.
 
 #### Harnessimp
 
@@ -4315,6 +4319,7 @@ Harnessimp purges the beggar.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 198, port 198.
+RNG trace: 198 draws in 174 lines on both, the same.
 
 #### Harnessimp
 
@@ -5158,6 +5163,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 279, port 279.
+RNG trace: 279 draws in 230 lines on both, the same.
 
 #### Harnessimp
 
@@ -14614,6 +14620,7 @@ You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1184, port 1184.
+RNG trace: 11555 draws in 10928 lines on both, the same.
 
 #### Harnessimp
 
@@ -14756,24 +14763,23 @@ Same on both (2 lines).
 
 </details>
 
-### Step 522: `Walker: report`
+### Step 522: `Walker: report (sector -1)`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Walker
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
+Same on both (3 lines).
 
-&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+<details><summary>output</summary>
 
-&lt;&lt;562&gt;&gt;</pre></td></tr></table>
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
-```diff
-@@ hunk 522.1 (changed) allowed: STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: -6 in this build. @@
--You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
-+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+<<562>>
 ```
+
+</details>
 
 ### Step 523: `Harnessimp: transfer Walker 1221`
 
@@ -14884,24 +14890,23 @@ Same on both (2 lines).
 
 </details>
 
-### Step 527: `Walker: report`
+### Step 527: `Walker: report (sector -1)`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Walker
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
+Same on both (3 lines).
 
-&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+<details><summary>output</summary>
 
-&lt;&lt;562&gt;&gt;</pre></td></tr></table>
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
-```diff
-@@ hunk 527.1 (changed) allowed: STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: -6 in this build. @@
--You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
-+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+<<562>>
 ```
+
+</details>
 
 ### Step 528: `Harnessimp: transfer Walker 7427`
 
@@ -15010,24 +15015,23 @@ Same on both (2 lines).
 
 </details>
 
-### Step 532: `Walker: report`
+### Step 532: `Walker: report (sector -1)`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Walker
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
+Same on both (3 lines).
 
-&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+<details><summary>output</summary>
 
-&lt;&lt;562&gt;&gt;</pre></td></tr></table>
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
-```diff
-@@ hunk 532.1 (changed) allowed: STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: -6 in this build. @@
--You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
-+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+<<562>>
 ```
+
+</details>
 
 ### Step 533: `Harnessimp: transfer Walker 7426`
 
@@ -15136,29 +15140,29 @@ Same on both (2 lines).
 
 </details>
 
-### Step 537: `Walker: report`
+### Step 537: `Walker: report (sector -1)`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Walker
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
+Same on both (3 lines).
 
-&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+<details><summary>output</summary>
 
-&lt;&lt;562&gt;&gt;</pre></td></tr></table>
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
-```diff
-@@ hunk 537.1 (changed) allowed: STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: -6 in this build. @@
--You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
-+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+<<562>>
 ```
+
+</details>
 
 ### Step 538: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 723, port 723.
+RNG trace: 723 draws in 695 lines on both, the same.
 
 #### Harnessimp
 
@@ -16842,6 +16846,7 @@ Harnessimp purges the room!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3580, port 3580.
+RNG trace: 3580 draws in 3426 lines on both, the same.
 
 #### Harnessimp
 
@@ -18024,6 +18029,7 @@ You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2094, port 2094.
+RNG trace: 2094 draws in 2027 lines on both, the same.
 
 #### Harnessimp
 
@@ -18851,6 +18857,7 @@ You say 'I have 562/562 hp 200/200 mana 198/200 mv 51000 xp.'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1417, port 1417.
+RNG trace: 1417 draws in 1370 lines on both, the same.
 
 #### Harnessimp
 
@@ -19463,6 +19470,7 @@ Hassan is here, waiting to dispense some justice.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1492, port 1492.
+RNG trace: 1492 draws in 1415 lines on both, the same.
 
 #### Harnessimp
 
@@ -20386,6 +20394,7 @@ Hassan is here, waiting to dispense some justice.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1502, port 1502.
+RNG trace: 1502 draws in 1440 lines on both, the same.
 
 #### Harnessimp
 
@@ -21605,6 +21614,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4547, port 4547.
+RNG trace: 4547 draws in 4357 lines on both, the same.
 
 #### Harnessimp
 
@@ -22744,6 +22754,7 @@ faint magical glow which provides enough light to see by.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1529, port 1529.
+RNG trace: 1529 draws in 1471 lines on both, the same.
 
 #### Harnessimp
 
@@ -23322,6 +23333,7 @@ Harnessimp appears in a swirling mist.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3115, port 3115.
+RNG trace: 1586 draws in 1515 lines on both, the same.
 
 #### Harnessimp
 
@@ -23340,6 +23352,7 @@ RNG calls: N
 ### Step 837: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 2373 draws in 2277 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -23351,8 +23364,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Notes
-
-- 4 hunks allowed, STOCK-BUILD under the "Out-of-range sector" ruling: the `report` after each move into or out of a sector -1 room (immort.are 1221, sewer.are 7426). Stock move_char (act_move.c 168-169) reads movement_loss[-1], outside the array: -6 in this build (the top half of a jump-table entry before the array in .rodata), so Walker gains 2 points (202/200). The port charges the room as SECT_INSIDE (cost 1, 199/200; handler_ch.py `_sector_loss`, fixed in Task 15 fix round 1). tools/stock_c/README.md, "Build-dependent behavior".
-- Every other move (70 sector pairs, the eleven water_noswim moves with a canoe, the boat, flying and exhausted cases), every door, pick, recall and portal branch matched stock, with every rngcheck equal (the random gate's get_random_room included).

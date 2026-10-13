@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git a5b0f73 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 2 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 2 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 8, 10, 12 |
 | Steps | 138, 2272 passes |
@@ -1121,6 +1122,7 @@ Bopper disappears in a mushroom cloud.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 32, port 32.
+RNG trace: 52460 draws in 14006 lines on both, the same.
 
 #### Harnessimp
 
@@ -1230,6 +1232,7 @@ You see nothing to play.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -1571,6 +1574,7 @@ Values: 2 0 -1 -1 -1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 537, port 537.
+RNG trace: 537 draws in 454 lines on both, the same.
 
 #### Harnessimp
 
@@ -2088,6 +2092,7 @@ Values: -1 1 0 0 -1
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1756, port 1756.
+RNG trace: 1756 draws in 1453 lines on both, the same.
 
 #### Harnessimp
 
@@ -2567,6 +2572,7 @@ The juke bops: 'She ruled the Toads of the Short Forest'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1248, port 1248.
+RNG trace: 1248 draws in 1056 lines on both, the same.
 
 #### Harnessimp
 
@@ -2957,6 +2963,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 640, port 640.
+RNG trace: 640 draws in 542 lines on both, the same.
 
 #### Harnessimp
 
@@ -3500,6 +3507,7 @@ Your current prompt is: <<%h>>
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1100, port 1100.
+RNG trace: 1100 draws in 953 lines on both, the same.
 
 #### Harnessimp
 
@@ -3613,6 +3621,7 @@ Music: 'Bullet the blue sky'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 587, port 587.
+RNG trace: 587 draws in 491 lines on both, the same.
 
 #### Harnessimp
 
@@ -3708,6 +3717,7 @@ Music: 'Like a rose on a thorn bush'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1167, port 1167.
+RNG trace: 580 draws in 488 lines on both, the same.
 
 #### Harnessimp
 
@@ -3803,6 +3813,7 @@ Music: 'And I can see the fighter planes'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1745, port 1745.
+RNG trace: 578 draws in 496 lines on both, the same.
 
 #### Harnessimp
 
@@ -3898,6 +3909,7 @@ Music: 'Up the staircase to the first floor'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2323, port 2323.
+RNG trace: 578 draws in 486 lines on both, the same.
 
 #### Harnessimp
 
@@ -3993,6 +4005,7 @@ Music: 'Outside is America'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2917, port 2917.
+RNG trace: 594 draws in 496 lines on both, the same.
 
 #### Harnessimp
 
@@ -4079,6 +4092,7 @@ Music: 'She had that Camarillo brillo'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3502, port 3502.
+RNG trace: 585 draws in 498 lines on both, the same.
 
 #### Harnessimp
 
@@ -4174,6 +4188,7 @@ Music: 'She ruled the Toads of the Short Forest'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4092, port 4092.
+RNG trace: 590 draws in 503 lines on both, the same.
 
 #### Harnessimp
 
@@ -4269,6 +4284,7 @@ Music: 'She said she was a Magic Mama'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4667, port 4667.
+RNG trace: 575 draws in 496 lines on both, the same.
 
 #### Harnessimp
 
@@ -4287,6 +4303,7 @@ RNG calls: N
 ### Step 138: `final drain`
 
 Passes: stock 480, port 480 (ran 480).
+RNG trace: 2953 draws in 2556 lines on both, the same.
 The drain stopped at its cap of 480 passes with output still arriving.
 
 #### Harnessimp

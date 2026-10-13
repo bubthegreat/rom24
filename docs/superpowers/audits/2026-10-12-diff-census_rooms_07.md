@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4c57175 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
 | Steps | 1291, 1367 passes |
@@ -1497,6 +1498,7 @@ Same on both (2 lines).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 52369 draws in 13919 lines on both, the same.
 
 #### Harnessimp
 
@@ -15122,6 +15124,7 @@ Keyword: ''.  Description: You see the southern end of the temple.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3894, port 3894.
+RNG trace: 3894 draws in 3679 lines on both, the same.
 
 #### Harnessimp
 
@@ -19604,6 +19607,7 @@ Long  description: A pool of toxic slime lies on  the floor.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1462, port 1462.
+RNG trace: 1462 draws in 1407 lines on both, the same.
 
 #### Harnessimp
 
@@ -33964,6 +33968,7 @@ Keyword: ''.  Description: (none).
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6710, port 6710.
+RNG trace: 6710 draws in 6449 lines on both, the same.
 
 #### Harnessimp
 
@@ -33982,6 +33987,7 @@ RNG calls: N
 ### Step 1291: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 700 draws in 686 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -33993,16 +33999,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Triage notes
-
-- **No DRIFT START.** 4 rngcheck steps, and stock and port agree in every one.
-- **Coverage.** 232 rooms in 3 areas (mirror.are, mobfact.are, moria.are), in area.lst order, with a reseed before each area: goto, look, exits, stat room. Then each mob that an 'M' reset puts in the room gets `look` (its 'E' equipment) and `stat mob` (its rolled stats, carry count and weight); a shop keeper's room gets `list` (its 'G' wares); a container that an 'O' reset puts there gets `look in`. The rngcheck after each area counts every draw of the visit, ticks and area resets included.
-- A reset mob that has wandered off, or died, gives the same "You do not see that here." line on both servers. In this run 16 `look <mob>` steps answer so (counted by script; the last report's figure was not counted the same way).
-- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
-  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
-  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
-  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
-- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts and some tick-driven lines (a mob that wandered in or out of a room before the visit, seen in `goto`, `look` and `stat room`; a mob's rolled stats in `stat mob`) differ from the last committed report. They changed the same way on both servers.
-- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
-- 1291 steps, 1367 passes on each server.

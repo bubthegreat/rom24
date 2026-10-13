@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git a5b0f73 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 48 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 48 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 10, 12, 326, 328 |
 | Steps | 362, 22012 passes |
@@ -678,6 +679,7 @@ Reboot by Harnessimp.
 ### Step 9: `restart`
 
 Passes: stock 0, port 0 (ran 0).
+RNG trace: 52389 draws in 13939 lines on both, the same.
 Both servers booted again on the data the last run left, with epoch 1700371340 and seed 7.
 
 No output.
@@ -1189,6 +1191,7 @@ Harnessimp appears in a swirling mist.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 88, port 88.
+RNG trace: 52537 draws in 14059 lines on both, the same.
 
 #### Harnessimp
 
@@ -1243,6 +1246,7 @@ The sun slowly disappears in the west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1474, port 1474.
+RNG trace: 1386 draws in 1146 lines on both, the same.
 
 #### Harnessimp
 
@@ -1428,6 +1432,7 @@ Stormy the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1593, port 1593.
+RNG trace: 119 draws in 83 lines on both, the same.
 
 #### Harnessimp
 
@@ -1483,6 +1488,7 @@ The night has begun.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2988, port 2988.
+RNG trace: 1395 draws in 1166 lines on both, the same.
 
 #### Harnessimp
 
@@ -1539,6 +1545,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4428, port 4428.
+RNG trace: 1440 draws in 1211 lines on both, the same.
 
 #### Harnessimp
 
@@ -1648,6 +1655,7 @@ The mayor leaves west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5981, port 5981.
+RNG trace: 1553 draws in 1315 lines on both, the same.
 
 #### Harnessimp
 
@@ -1750,6 +1758,7 @@ The lightning has stopped.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7430, port 7430.
+RNG trace: 1449 draws in 1231 lines on both, the same.
 
 #### Harnessimp
 
@@ -1807,6 +1816,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8945, port 8945.
+RNG trace: 1515 draws in 1282 lines on both, the same.
 
 #### Harnessimp
 
@@ -1881,6 +1891,7 @@ The corpse of the beggar decays into dust.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10401, port 10401.
+RNG trace: 1456 draws in 1252 lines on both, the same.
 
 #### Harnessimp
 
@@ -1956,6 +1967,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1487, port 1487.
+RNG trace: 1487 draws in 1264 lines on both, the same.
 
 #### Harnessimp
 
@@ -2042,6 +2054,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2956, port 2956.
+RNG trace: 1469 draws in 1255 lines on both, the same.
 
 #### Harnessimp
 
@@ -2099,6 +2112,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4402, port 4402.
+RNG trace: 1546 draws in 1327 lines on both, the same.
 
 #### Harnessimp
 
@@ -2171,6 +2185,7 @@ The day has begun.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5944, port 5944.
+RNG trace: 1442 draws in 1244 lines on both, the same.
 
 #### Harnessimp
 
@@ -2244,6 +2259,7 @@ The sun rises in the east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7399, port 7399.
+RNG trace: 1455 draws in 1230 lines on both, the same.
 
 #### Harnessimp
 
@@ -2354,6 +2370,7 @@ The mayor says 'Good day, citizens!'
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8832, port 8832.
+RNG trace: 1433 draws in 1243 lines on both, the same.
 
 #### Harnessimp
 
@@ -2441,6 +2458,7 @@ The mayor leaves west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10263, port 10263.
+RNG trace: 1431 draws in 1217 lines on both, the same.
 
 #### Harnessimp
 
@@ -2513,6 +2531,7 @@ It starts to rain.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 11688, port 11688.
+RNG trace: 1425 draws in 1234 lines on both, the same.
 
 #### Harnessimp
 
@@ -2588,6 +2607,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1451, port 1451.
+RNG trace: 1451 draws in 1248 lines on both, the same.
 
 #### Harnessimp
 
@@ -2674,6 +2694,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2975, port 2975.
+RNG trace: 1524 draws in 1324 lines on both, the same.
 
 #### Harnessimp
 
@@ -2731,6 +2752,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4454, port 4454.
+RNG trace: 1479 draws in 1268 lines on both, the same.
 
 #### Harnessimp
 
@@ -2787,6 +2809,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5891, port 5891.
+RNG trace: 1437 draws in 1256 lines on both, the same.
 
 #### Harnessimp
 
@@ -2844,6 +2867,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7379, port 7379.
+RNG trace: 1488 draws in 1261 lines on both, the same.
 
 #### Harnessimp
 
@@ -2930,6 +2954,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8843, port 8843.
+RNG trace: 1464 draws in 1248 lines on both, the same.
 
 #### Harnessimp
 
@@ -2987,6 +3012,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10271, port 10271.
+RNG trace: 1428 draws in 1238 lines on both, the same.
 
 #### Harnessimp
 
@@ -3043,6 +3069,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 11706, port 11706.
+RNG trace: 1435 draws in 1253 lines on both, the same.
 
 #### Harnessimp
 
@@ -3118,6 +3145,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1561, port 1561.
+RNG trace: 1561 draws in 1337 lines on both, the same.
 
 #### Harnessimp
 
@@ -3220,6 +3248,7 @@ The sun slowly disappears in the west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3028, port 3028.
+RNG trace: 1467 draws in 1242 lines on both, the same.
 
 #### Harnessimp
 
@@ -3293,6 +3322,7 @@ The night has begun.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4478, port 4478.
+RNG trace: 1450 draws in 1260 lines on both, the same.
 
 #### Harnessimp
 
@@ -3379,6 +3409,7 @@ The mayor leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5917, port 5917.
+RNG trace: 1439 draws in 1228 lines on both, the same.
 
 #### Harnessimp
 
@@ -3460,6 +3491,7 @@ The mayor leaves west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7354, port 7354.
+RNG trace: 1437 draws in 1239 lines on both, the same.
 
 #### Harnessimp
 
@@ -3546,6 +3578,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8759, port 8759.
+RNG trace: 1405 draws in 1222 lines on both, the same.
 
 #### Harnessimp
 
@@ -3604,6 +3637,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10628, port 10628.
+RNG trace: 1869 draws in 1558 lines on both, the same.
 
 #### Harnessimp
 
@@ -3660,6 +3694,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 12469, port 12469.
+RNG trace: 1841 draws in 1621 lines on both, the same.
 
 #### Harnessimp
 
@@ -3735,6 +3770,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1724, port 1724.
+RNG trace: 1724 draws in 1527 lines on both, the same.
 
 #### Harnessimp
 
@@ -3839,6 +3875,7 @@ The cityguard leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3486, port 3486.
+RNG trace: 1762 draws in 1549 lines on both, the same.
 
 #### Harnessimp
 
@@ -3896,6 +3933,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5218, port 5218.
+RNG trace: 1732 draws in 1528 lines on both, the same.
 
 #### Harnessimp
 
@@ -3968,6 +4006,7 @@ The day has begun.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6888, port 6888.
+RNG trace: 1670 draws in 1515 lines on both, the same.
 
 #### Harnessimp
 
@@ -4041,6 +4080,7 @@ The sun rises in the east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8578, port 8578.
+RNG trace: 1690 draws in 1516 lines on both, the same.
 
 #### Harnessimp
 
@@ -4157,6 +4197,7 @@ The mayor leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10294, port 10294.
+RNG trace: 1831 draws in 1628 lines on both, the same.
 
 #### Harnessimp
 
@@ -4238,6 +4279,7 @@ The mayor leaves west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 12089, port 12089.
+RNG trace: 1680 draws in 1504 lines on both, the same.
 
 #### Harnessimp
 
@@ -4310,6 +4352,7 @@ The rain stopped.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 13749, port 13749.
+RNG trace: 1660 draws in 1508 lines on both, the same.
 
 #### Harnessimp
 
@@ -4385,6 +4428,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1710, port 1710.
+RNG trace: 1710 draws in 1517 lines on both, the same.
 
 #### Harnessimp
 
@@ -4471,6 +4515,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3440, port 3440.
+RNG trace: 1730 draws in 1533 lines on both, the same.
 
 #### Harnessimp
 
@@ -4546,6 +4591,7 @@ The beastly fido has arrived.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5126, port 5126.
+RNG trace: 1686 draws in 1519 lines on both, the same.
 
 #### Harnessimp
 
@@ -4602,6 +4648,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6806, port 6806.
+RNG trace: 1680 draws in 1493 lines on both, the same.
 
 #### Harnessimp
 
@@ -4677,6 +4724,7 @@ The beastly fido leaves north.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8482, port 8482.
+RNG trace: 1789 draws in 1596 lines on both, the same.
 
 #### Harnessimp
 
@@ -4781,6 +4829,7 @@ The beastly fido has arrived.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10278, port 10278.
+RNG trace: 1683 draws in 1491 lines on both, the same.
 
 #### Harnessimp
 
@@ -4838,6 +4887,7 @@ TICK!
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 11979, port 11979.
+RNG trace: 1701 draws in 1524 lines on both, the same.
 
 #### Harnessimp
 
@@ -4912,6 +4962,7 @@ The beastly fido leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 13710, port 13710.
+RNG trace: 1731 draws in 1524 lines on both, the same.
 
 #### Harnessimp
 
@@ -5011,6 +5062,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1797, port 1797.
+RNG trace: 1797 draws in 1554 lines on both, the same.
 
 #### Harnessimp
 
@@ -5121,6 +5173,7 @@ The beastly fido leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3549, port 3549.
+RNG trace: 1752 draws in 1539 lines on both, the same.
 
 #### Harnessimp
 
@@ -5202,6 +5255,7 @@ The cityguard has arrived.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5279, port 5279.
+RNG trace: 1730 draws in 1531 lines on both, the same.
 
 #### Harnessimp
 
@@ -5292,6 +5346,7 @@ The mayor leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7081, port 7081.
+RNG trace: 1802 draws in 1619 lines on both, the same.
 
 #### Harnessimp
 
@@ -5377,6 +5432,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8810, port 8810.
+RNG trace: 1729 draws in 1528 lines on both, the same.
 
 #### Harnessimp
 
@@ -5479,6 +5535,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10514, port 10514.
+RNG trace: 1704 draws in 1517 lines on both, the same.
 
 #### Harnessimp
 
@@ -5561,6 +5618,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 14610, port 14610.
+RNG trace: 4096 draws in 2647 lines on both, the same.
 
 #### Harnessimp
 
@@ -5633,6 +5691,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 16303, port 16303.
+RNG trace: 1693 draws in 1506 lines on both, the same.
 
 #### Harnessimp
 
@@ -5732,6 +5791,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 4176, port 4176.
+RNG trace: 4176 draws in 2084 lines on both, the same.
 
 #### Harnessimp
 
@@ -5840,6 +5900,7 @@ The cityguard has arrived.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5885, port 5885.
+RNG trace: 1829 draws in 1623 lines on both, the same.
 
 #### Harnessimp
 
@@ -5929,6 +5990,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 9001, port 9001.
+RNG trace: 2996 draws in 2088 lines on both, the same.
 
 #### Harnessimp
 
@@ -6009,6 +6071,7 @@ The cityguard leaves north.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10739, port 10739.
+RNG trace: 1738 draws in 1521 lines on both, the same.
 
 #### Harnessimp
 
@@ -6104,6 +6167,7 @@ The cityguard leaves west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 13399, port 13399.
+RNG trace: 2660 draws in 2005 lines on both, the same.
 
 #### Harnessimp
 
@@ -6226,6 +6290,7 @@ The mayor leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 15269, port 15269.
+RNG trace: 1870 draws in 1661 lines on both, the same.
 
 #### Harnessimp
 
@@ -6313,6 +6378,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 17127, port 17127.
+RNG trace: 1858 draws in 1663 lines on both, the same.
 
 #### Harnessimp
 
@@ -6391,6 +6457,7 @@ The cityguard has arrived.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 18952, port 18952.
+RNG trace: 1825 draws in 1648 lines on both, the same.
 
 #### Harnessimp
 
@@ -6484,6 +6551,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1828, port 1828.
+RNG trace: 1964 draws in 1764 lines on both, the same.
 
 #### Harnessimp
 
@@ -6586,6 +6654,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3769, port 3769.
+RNG trace: 1805 draws in 1625 lines on both, the same.
 
 #### Harnessimp
 
@@ -6659,6 +6728,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5593, port 5593.
+RNG trace: 1824 draws in 1654 lines on both, the same.
 
 #### Harnessimp
 
@@ -6743,6 +6813,7 @@ The cityguard leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7395, port 7395.
+RNG trace: 1802 draws in 1644 lines on both, the same.
 
 #### Harnessimp
 
@@ -6816,6 +6887,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 9196, port 9196.
+RNG trace: 1801 draws in 1630 lines on both, the same.
 
 #### Harnessimp
 
@@ -6930,6 +7002,7 @@ The beastly fido leaves east.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 11050, port 11050.
+RNG trace: 1854 draws in 1639 lines on both, the same.
 
 #### Harnessimp
 
@@ -7003,6 +7076,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 12873, port 12873.
+RNG trace: 1823 draws in 1634 lines on both, the same.
 
 #### Harnessimp
 
@@ -7075,6 +7149,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 14705, port 14705.
+RNG trace: 1954 draws in 1778 lines on both, the same.
 
 #### Harnessimp
 
@@ -7166,6 +7241,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1839, port 1839.
+RNG trace: 1839 draws in 1679 lines on both, the same.
 
 #### Harnessimp
 
@@ -7270,6 +7346,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3648, port 3648.
+RNG trace: 1809 draws in 1654 lines on both, the same.
 
 #### Harnessimp
 
@@ -7345,6 +7422,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5431, port 5431.
+RNG trace: 1783 draws in 1646 lines on both, the same.
 
 #### Harnessimp
 
@@ -7447,6 +7525,7 @@ The mayor leaves west.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7235, port 7235.
+RNG trace: 1804 draws in 1629 lines on both, the same.
 
 #### Harnessimp
 
@@ -7520,6 +7599,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 9053, port 9053.
+RNG trace: 1818 draws in 1633 lines on both, the same.
 
 #### Harnessimp
 
@@ -7628,6 +7708,7 @@ The beastly fido has arrived.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10866, port 10866.
+RNG trace: 1813 draws in 1638 lines on both, the same.
 
 #### Harnessimp
 
@@ -7718,6 +7799,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 12778, port 12778.
+RNG trace: 1912 draws in 1728 lines on both, the same.
 
 #### Harnessimp
 
@@ -7797,6 +7879,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 14568, port 14568.
+RNG trace: 1790 draws in 1619 lines on both, the same.
 
 #### Harnessimp
 
@@ -7893,6 +7976,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1788, port 1788.
+RNG trace: 1788 draws in 1598 lines on both, the same.
 
 #### Harnessimp
 
@@ -7998,6 +8082,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3561, port 3561.
+RNG trace: 1773 draws in 1613 lines on both, the same.
 
 #### Harnessimp
 
@@ -8072,6 +8157,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5330, port 5330.
+RNG trace: 1769 draws in 1603 lines on both, the same.
 
 #### Harnessimp
 
@@ -8147,6 +8233,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 7101, port 7101.
+RNG trace: 1771 draws in 1603 lines on both, the same.
 
 #### Harnessimp
 
@@ -8225,6 +8312,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 8860, port 8860.
+RNG trace: 1759 draws in 1597 lines on both, the same.
 
 #### Harnessimp
 
@@ -8367,6 +8455,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10828, port 10828.
+RNG trace: 1968 draws in 1766 lines on both, the same.
 
 #### Harnessimp
 
@@ -8434,6 +8523,7 @@ The system time is Sun Nov 19 06:48:25 2023
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 10828, port 10828.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -8486,6 +8576,7 @@ Reboot by Harnessimp.
 ### Step 325: `restart`
 
 Passes: stock 0, port 0 (ran 0).
+RNG trace: 0 draws in 0 lines on both, the same.
 Both servers booted again on the data the last run left, with epoch 1700774540 and seed 4.
 
 No output.
@@ -8977,6 +9068,7 @@ Stormy the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 77, port 77.
+RNG trace: 52322 draws in 14034 lines on both, the same.
 
 #### Harnessimp
 
@@ -9032,6 +9124,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 1257, port 1257.
+RNG trace: 1180 draws in 1032 lines on both, the same.
 
 #### Harnessimp
 
@@ -9105,6 +9198,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 2488, port 2488.
+RNG trace: 1231 draws in 1079 lines on both, the same.
 
 #### Harnessimp
 
@@ -9162,6 +9256,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 3790, port 3790.
+RNG trace: 1302 draws in 1146 lines on both, the same.
 
 #### Harnessimp
 
@@ -9261,6 +9356,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 5091, port 5091.
+RNG trace: 1301 draws in 1147 lines on both, the same.
 
 #### Harnessimp
 
@@ -9364,6 +9460,7 @@ You are hungry.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6505, port 6505.
+RNG trace: 1414 draws in 1249 lines on both, the same.
 
 #### Harnessimp
 
@@ -9401,6 +9498,7 @@ The sky is cloudy and a warm southerly breeze blows.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 6505, port 6505.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -9419,6 +9517,7 @@ RNG calls: N
 ### Step 362: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 266 draws in 238 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.

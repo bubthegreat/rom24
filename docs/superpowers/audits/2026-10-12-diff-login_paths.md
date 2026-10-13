@@ -6,10 +6,11 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 4c57175 |
+| Port | git 3ccafcb |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
+| RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8, 13, 17, 20, 21, 26, 27, 34, 41, 42, 48, 51, 55, 61, 69 |
 | Steps | 74, 246 passes |
@@ -440,6 +441,7 @@ Alas, all good things must come to an end.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 18, port 18.
+RNG trace: 52404 draws in 13954 lines on both, the same.
 
 #### Harnessimp
 
@@ -498,6 +500,7 @@ Wrong password.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -716,6 +719,7 @@ Newlock removed.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 16, port 16.
+RNG trace: 16 draws in 16 lines on both, the same.
 
 #### Harnessimp
 
@@ -867,6 +871,7 @@ Harnessimp the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 17, port 17.
+RNG trace: 17 draws in 17 lines on both, the same.
 
 #### Harnessimp
 
@@ -1024,6 +1029,7 @@ Harnessimp the Swordpupil is here.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 16, port 16.
+RNG trace: 16 draws in 16 lines on both, the same.
 
 #### Harnessimp
 
@@ -1202,6 +1208,7 @@ Prompt set to <<%h>>
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 16 draws in 16 lines on both, the same.
 
 #### Harnessimp
 
@@ -1300,6 +1307,7 @@ By what name do you wish to be known? You are denied access.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 0, port 0.
+RNG trace: 0 draws in 0 lines on both, the same.
 
 #### Harnessimp
 
@@ -1620,6 +1628,7 @@ Alas, all good things must come to an end.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 35, port 35.
+RNG trace: 35 draws in 35 lines on both, the same.
 
 #### Harnessimp
 
@@ -2027,6 +2036,7 @@ Alas, all good things must come to an end.
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 33, port 33.
+RNG trace: 33 draws in 33 lines on both, the same.
 
 #### Harnessimp
 
@@ -2045,6 +2055,7 @@ RNG calls: N
 ### Step 74: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
+RNG trace: 78 draws in 75 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.
@@ -2056,25 +2067,3 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
 | - | - | - | - | - | none | | |
-
-### Triage notes
-
-Final re-run (port and runner at git 4c57175, the finished wave-4 code).
-
-- **No hunk is left to triage.** The 10 hunks of the last run were Task 12's "[H" colour-code bug in the motd and imotd text. Task 12 (9074168) fixed it: colour codes are off by default, so every login keeps "[Hit Return to continue]".
-- **Found and fixed by this sweep (Task 11, test-first, tests/gameplay/test_diff_creation.py):**
-  - "You are denied access.", "The game is wizlocked." and "The game is newlocked." are stock's texts now (comm.c 1585-1629). The port had "You have been denied access.", "Game is Wizlocked. Try again later." and "Game is newlocked".
-  - A new name keeps its case past the first letter (comm.c 1573: `argument[0] = UPPER(argument[0])`). The port title-cased the whole name, so "mcDuck" became "Mcduck", and "LOginmort" was legal. An old name typed in another case gets the pfile's name, and check_playing, check_reconnect and CON_BREAK_CONNECT compare names with str_cmp.
-  - CON_GET_OLD_PASSWORD writes "\n\r" before it turns the echo on (comm.c 1648-1659); a wrong password gets "Wrong password." with no echo change.
-- **Paths that match stock** (text, passes, closes and RNG):
-  - check_parse_name refuses a reserved word, a clan name, an "Alan" name, a short name, a long one, a digit, only i and l, two capitals in a row, and a mob keyword.
-  - A wrong password closes the connection.
-  - Wizlock refuses a mortal; newlock refuses a new name, while an old name logs in.
-  - A second connection to a playing character: "n" goes back to "Name: ", where an empty line closes it; "y" closes the first connection ("$n has lost $s link.", in the same pass on both) and reconnects ("$n has reconnected.").
-  - A hang-up (`s.drop`) leaves the character link-dead, and the next login reconnects it.
-  - `password` changes the password; the old one then fails.
-  - `deny` quits the victim; the denied character is refused at its name.
-  - `delete` (with an argument, twice, undone, twice again) removes the pfile; the name is then new.
-- **No DRIFT START.** All 9 rngchecks agree.
-- **Telnet (a note only).** Only the port's IAC DO TTYPE and DO NAWS after the greeting differ (port extras kept: `term`). The echo commands now come at the same places on both servers.
-- 74 steps, 246 passes on each server.
