@@ -80,20 +80,29 @@ for rom24_file in (INSTANCE_NUM_FILE, AREA_LIST_FILE):
         rom24_file_path.touch(exist_ok=True)
 
 # Features
+
+
+def _env_on(name):
+    """An on/off environment switch, read as PYROM_PROXY_PROTOCOL is: "1",
+    "true" or "yes" is on; anything else, or unset, is off."""
+    return os.environ.get(name, "") in ("1", "true", "yes")
+
+
 # Port extras, off by default so stock text is the default (parity wave 4
 # Task 2, owner ruling 2026-10-12). The owner can turn any of these back on
-# for the live server.
+# for the live server with its PYROM_* environment switch (wave 4 final
+# review Minor 3; DEPLOYMENT.md, "Wave 4 upgrade").
 # Backlog item 1: a damage line ends " (N)" (fight.c dam_message 1967-2079).
-SHOW_DAMAGE_NUMBERS = False
+SHOW_DAMAGE_NUMBERS = _env_on("PYROM_SHOW_DAMAGE_NUMBERS")
 # Backlog item 24: an unknown command names itself instead of stock's "Huh?"
 # (interp.c 457).
-DETAILED_INVALID_COMMANDS = False
+DETAILED_INVALID_COMMANDS = _env_on("PYROM_DETAILED_INVALID_COMMANDS")
 # Backlog item 6: a bare "look <container>" lists its contents like
 # "look in <container>" (act_info.c 1111-1198 does not).
-LOOK_CONTAINER_SHOWS_CONTENTS = False
+LOOK_CONTAINER_SHOWS_CONTENTS = _env_on("PYROM_LOOK_CONTAINER_SHOWS_CONTENTS")
 # Backlog item 10: "remove all" takes off every worn item in one command
 # (act_obj.c do_remove, 1713-1734, has no "all" keyword).
-REMOVE_ALL = False
+REMOVE_ALL = _env_on("PYROM_REMOVE_ALL")
 # Wave 4 Task 12, ruled 2026-10-13 (Global Constraints, "Colour codes"):
 # colour codes are off by default. Stock ROM 2.4b6 has none: send_to_char
 # writes text byte for byte, so a stock help's "[Hit Return to continue]"
@@ -104,13 +113,13 @@ REMOVE_ALL = False
 # player types must never produce a line break or a cursor move, so the
 # line break, cursor, clear and bell codes stay out of the active map
 # (colors.PLAYER_UNSAFE_CODES) and print as written.
-COLOR_CODES = False
+COLOR_CODES = _env_on("PYROM_COLOR_CODES")
 # Wave-3 backlog item 2: read a PROXY protocol header (v1 or v2) at accept,
 # before the greeting, so d.host is the real client behind a TCP proxy.
 # Off by default. With this on, a connection that sends no header is
 # closed, and only the proxy may reach the game port. DEPLOYMENT.md has the
 # safe order for turning it on (PROXY v1 at the route first).
-PROXY_PROTOCOL = os.environ.get("PYROM_PROXY_PROTOCOL", "") in ("1", "true", "yes")
+PROXY_PROTOCOL = _env_on("PYROM_PROXY_PROTOCOL")
 
 # The differential harness (parity wave 4 Task 7; tools/stock_c/README.md).
 # PYROM_HARNESS=1 turns on the harness-only features, as ROM_HARNESS does
