@@ -17,8 +17,10 @@ bad input):
 - wiznet (49-150): toggle, on, off, status, show, an option, a bad
   option, and the events that later steps send to it;
 - holylight, incognito and wizinvis (4231-4340), with a level, a bad
-  level, and a mortal who looks and uses `who` in each state;
-- poofin and poofout (436-496), then goto (918-978) and violate
+  level, and a mortal who looks and uses `who` (and `where` from the
+  next room) in each state;
+- poofin and poofout (436-496), then goto (918-978; seen and while
+  wizinvis) and violate
   (980-1035), which show them, with a private room (Midgaard 3161,
   ROOM_PRIVATE: private once two people are in it);
 - at (863-916) in each form;
@@ -149,6 +151,10 @@ def steps(s):
     s.cmd(IMP, "incognito 61")
     s.cmd(IMP, "incognito 20")
     s.cmd(VIEWER, "who")
+    s.cmd(VIEWER, "north")
+    s.cmd(VIEWER, "who")
+    s.cmd(VIEWER, "where")
+    s.cmd(VIEWER, "south")
     s.cmd(IMP, "incognito")
     s.cmd(IMP, "wizinvis")
     s.cmd(VIEWER, "look")
@@ -176,6 +182,10 @@ def steps(s):
     s.cmd(IMP, "poofout")
     s.cmd(IMP, "goto %d" % TEMPLE)
     s.cmd(IMP, "goto viewer")
+    s.cmd(IMP, "wizinvis")
+    s.cmd(IMP, "goto %d" % TEMPLE)
+    s.cmd(IMP, "goto viewer")
+    s.cmd(IMP, "wizinvis")
     s.cmd(IMP, "goto")
     s.cmd(IMP, "goto 99999")
     s.cmd(IMP, "goto nosuchplace")
