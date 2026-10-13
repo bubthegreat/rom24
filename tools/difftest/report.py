@@ -11,7 +11,8 @@ the same generator state, so equal counts are back in step.
 
 Timing is compared too. A cmd, seed, rng or wait step whose prompt came
 at a different pass on each server gives a "timing" hunk ("ended at pass
-N"); so does a login whose nanny prompts came at different passes
+N"), as does a final step (s.final) whose last connection closed at a
+different pass; so does a login whose nanny prompts came at different passes
 ("prompts at passes ..."). In every step, each player's arrivals (the
 passes that brought output) and close (the pass at which the server
 closed the connection) are compared as well: "output at passes 1-3 5"
@@ -35,7 +36,8 @@ from dataclasses import dataclass, field
 from tools.difftest import allowlist, normalize
 
 SIDES = ("stock", "port")
-TIMED = ("cmd", "seed", "rng", "wait")  # steps that end at a prompt the step's own line asked for
+# Steps that end where the step's own line asked: at a prompt, or (final) at the last close.
+TIMED = ("cmd", "seed", "rng", "wait", "final")
 LAG_KINDS = ("cmd", "seed", "rng")  # a late prompt is a lag; for "wait" (wait_out) waiting is the point
 # Every step compares, for each player, the passes that brought output on
 # each server, and the pass at which the server closed the connection. In
@@ -51,7 +53,7 @@ TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
 class StepRecord:
     index: int
     label: str
-    kind: str  # login, cmd, seed, rng, wait, step, send, drop, drain
+    kind: str  # login, cmd, seed, rng, wait, step, send, drop, drain, final
     who: str = None
     outputs: dict = field(default_factory=dict)  # player -> {"stock": text, "port": text}
     passes: dict = field(default_factory=dict)  # side -> passes until its end, None if never

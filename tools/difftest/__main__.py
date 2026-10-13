@@ -6,7 +6,8 @@
 ``<scenario>`` is a name in tools/difftest/scenarios or a path to a
 scenario file. Both servers run in one temp dir, which is removed at the
 end (unless --keep-temp). Every server is stopped on every path. After
-the scenario's steps, the final drain runs (scenario.Session.drain).
+the scenario's steps, the final drain runs (scenario.Session.drain),
+unless the scenario's last step ended both servers (s.final).
 Without --report, the report is a new file in the temp dir.
 """
 

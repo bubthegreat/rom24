@@ -46,6 +46,15 @@ second step for the prompt, ``make_imp`` adds several):
   in step, and that is a harness failure.
 - ``s.rngcheck()`` runs ``rngstat`` as the imp on both and records both
   counts. Counts that differ are a diff.
+- ``s.final(who, line)`` is the last step of a scenario, for a command
+  that ends the server (``shutdown``, ``reboot``: stock act_wiz.c
+  2005-2062 set merc_down and close every socket, and game_loop_unix
+  833 then stops after the pass is acked). It runs passes until each
+  server has closed every player connection, and sends no more passes
+  to a server that has. The step's passes are the pass of each
+  server's last close ("ended at pass" when they differ). No step can
+  follow it, the final drain is skipped, and the runner still checks
+  each server's exit status (0) as it stops it.
 
 Every step records, for each player and each server, every pass that
 brought output (text or telnet), and the pass at which the server closed
@@ -241,10 +250,13 @@ class Session:
         self._iac_marks = {}  # (name, side) -> number of telnet sequences at the step's start
         self._reported_closed = set()
         self._connections = 0  # each login's connection gets its own number
+        self.ended = None  # the index of the s.final step that ended both servers
 
     # plumbing
 
     def _begin(self, label, kind, who=None):
+        if self.ended is not None:
+            raise ScenarioError("the servers ended at step %d (s.final); no step can follow it" % self.ended)
         step = StepRecord(index=len(self.run.steps) + 1, label=label, kind=kind, who=who)
         self.run.steps.append(step)
         self.current = step
@@ -520,7 +532,10 @@ class Session:
 
     def drain(self):
         """The final drain: run passes until DRAIN_QUIET passes in a row
-        bring no output, or DRAIN_CAP passes, and compare what came."""
+        bring no output, or DRAIN_CAP passes, and compare what came.
+        Nothing runs after s.final: the servers have ended."""
+        if self.ended is not None:
+            return None
         step = self._begin("final drain", "drain")
         quiet = 0
         while quiet < DRAIN_QUIET and step.total_passes < DRAIN_CAP:
@@ -549,4 +564,44 @@ class Session:
                 raise HarnessError(side, "rngstat printed no count: %r" % last_line(text))
             counts[side] = int(found.group(1))
         step.rng = counts
+        return step
+
+    def final(self, who, line):
+        """A command that ends both servers, as the scenario's last step
+        (see the module docstring). Each pass goes only to the servers
+        that still have an open player connection; a server that closed
+        them all has acked its last pass and is exiting."""
+        pair = self._pair(who)
+        step = self._begin("%s: %s" % (who, line), "final", who)
+        for client in pair.values():
+            client.send_line(line)
+        ended = {side: None for side in SIDES}
+        ran = 0
+        while any(value is None for value in ended.values()):
+            live = [side for side in SIDES if ended[side] is None]
+            if ran >= self.cap:
+                step.passes = ended
+                raise HarnessError(" and ".join(live), "player connections still open after %d passes" % self.cap)
+            for side in live:
+                self.servers[side].send_steps(1)
+            for side in live:
+                self.servers[side].wait_acks(1)
+            ran += 1
+            step.total_passes += 1
+            for name, players in self.players.items():
+                for side in live:
+                    client = players[side]
+                    before, was_closed = _size(client), client.closed
+                    client.pump(READ_GRACE)  # the close comes before the ack; give its FIN time to land
+                    if _size(client) != before:
+                        self._arrived(step, name, side)
+                    if client.closed and not was_closed:
+                        step.closes.setdefault(name, {})[side] = ran
+            for side in live:
+                if all(players[side].closed for players in self.players.values()):
+                    ended[side] = ran
+        step.passes = ended
+        step.ends = {side: "closed" for side in SIDES}
+        self._finish(step, grace=0)
+        self.ended = step.index
         return step
