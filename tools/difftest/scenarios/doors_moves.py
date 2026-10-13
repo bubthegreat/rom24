@@ -281,11 +281,13 @@ def section_doors(s):
     s.rngcheck()
 
 
-def move_check(s, room, direction):
+def move_check(s, room, direction, sector_minus_one=False):
     put(s, WALKER, room)
     s.cmd(IMP, "restore %s" % WALKER)
     run(s, WALKER, direction)
-    s.cmd(WALKER, "report")
+    # A sector -1 move's report gets its own step label, which the
+    # STOCK-BUILD Allow names (tools/difftest/allowlist.py).
+    s.cmd(WALKER, "report", label="%s: report (sector -1)" % WALKER if sector_minus_one else None)
 
 
 def section_moves(s):
@@ -301,7 +303,7 @@ def section_moves(s):
 
     s.seed(SEED + 12)
     for room, direction in SECTOR_MINUS_ONE:
-        move_check(s, room, direction)
+        move_check(s, room, direction, sector_minus_one=True)
     s.rngcheck()
 
     # The water_noswim moves again, with a canoe.

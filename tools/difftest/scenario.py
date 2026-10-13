@@ -35,7 +35,7 @@ second step for the prompt, ``make_imp`` adds several):
   passes until each server has sent the sentinel prompt (or the pager's
   "[Hit Return to continue]", or closed the connection). The cap is 200
   passes. Each server's pass count goes in the report; the text is what
-  is compared.
+  is compared. ``label=`` names the step in place of "<who>: <line>".
 - ``s.wait_out(who)`` sends an empty line and waits for its prompt, as a
   "wait" step. Stock turns the empty line into " " (comm.c 1153-1154) and
   runs it only once the wait state is over (comm.c 753-757), so the
@@ -638,8 +638,10 @@ class Session:
         self.login(name, password)
         self.imp = name
 
-    def cmd(self, who, line):
-        return self._command(who, line, "cmd")
+    def cmd(self, who, line, label=None):
+        """``label`` names the step (default "<who>: <line>"), so an Allow
+        can name one use of a command that a scenario sends often."""
+        return self._command(who, line, "cmd", label=label)
 
     def wait_out(self, who):
         """Send an empty line and wait for its prompt: the step's passes

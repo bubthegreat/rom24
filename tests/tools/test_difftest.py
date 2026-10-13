@@ -1404,3 +1404,12 @@ def test_lagged_steps_are_flagged_and_the_final_drain_catches_a_last_lagged_comm
     assert drain == [max(sections)], "the final drain is the last step"
     assert "Entrance to Mud School" in sections[drain[0]], "the drain caught the lagged look"
     _assert_clean(runner)
+
+
+def test_cmd_takes_a_label_for_its_step():
+    """s.cmd(who, line, label=...) names the step, so an Allow can name one
+    use of a command (wave 5 Task 2: doors_moves' sector -1 reports)."""
+    s, run = _session({1: "<<20>> "}, {1: "<<20>> "})
+    s.cmd("Mort", "report", label="Mort: report (sector -1)")
+    assert run.steps[-1].label == "Mort: report (sector -1)"
+    assert s.players["Mort"]["stock"].sent == ["report"]

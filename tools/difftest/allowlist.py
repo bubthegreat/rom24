@@ -630,18 +630,22 @@ ALLOWS += [
 
 # Task 15 fix round 1: the "Out-of-range sector" ruling (doors_moves, the
 # four moves into and out of immort.are 1221 and sewer.are 7426). The port
-# charges 1 move point (SECT_INSIDE); stock's out-of-bounds read gives -6 in
-# this build, so Walker gains 2. Only that one `report` line, exactly.
+# charges 1 move point (SECT_INSIDE), so Walker always has 199. Stock reads
+# outside the array, and the value depends on the build
+# (tools/stock_c/README.md, "Build-dependent behavior": -6 in wave 4's
+# build, 0 since 0003-rngtrace.patch, where stock also says 199 and no hunk
+# comes). Wave 5 Task 2: any stock total, on the four sector -1 report
+# steps only (doors_moves labels them), with the port's exact line.
 ALLOWS += [
     Allow(
         "doors_moves",
         [r"You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp\.'"],
-        [r"You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp\.'"],
+        [r"You say 'I have 562/562 hp 200/200 mana -?\d+/200 mv 51000 xp\.'"],
         'STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". '
-        "Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: "
-        "-6 in this build.",
+        "Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426, "
+        "outside the array; the value it reads depends on the build.",
         kind="changed",
-        step="Walker: report",
+        step="Walker: report (sector -1)",
     ),
 ]
 

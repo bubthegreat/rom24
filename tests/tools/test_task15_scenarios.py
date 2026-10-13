@@ -70,7 +70,7 @@ class Recorder:
     def login(self, name, answers=()):
         self.calls.append(("login", name))
 
-    def cmd(self, who, line):
+    def cmd(self, who, line, label=None):
         self.calls.append(("cmd", who, line))
         return _Step()
 

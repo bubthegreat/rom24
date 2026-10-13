@@ -23,10 +23,16 @@ uv run python tools/stock_c/build.py --out DIR  # build somewhere else
 2. It copies `.superpowers/ref/rom24b6/{src,area,player,gods,log,doc}` into
    the output dir. The reference tree is only read.
 3. It applies `patches/*.patch` in name order with `patch -p1`.
-4. It runs `make -j<cpus> PROF="-O -g -fno-omit-frame-pointer -no-pie"` in
-   `src/`. Stock's `PROF` is `-O -g`. The frame pointer and the fixed load
-   address (`-no-pie`) let a return address in the RNG trace resolve with
-   `addr2line -f -e src/rom <address>` (see "RNG trace" below).
+4. It runs `make -j<cpus> PROF="-O -g -no-pie"` in `src/`. Stock's
+   `PROF` is `-O -g`. The fixed load address (`-no-pie`) lets a return
+   address in the RNG trace resolve with `addr2line -f -e src/rom
+   <address>` (see "RNG trace" below). No frame pointer is needed: on
+   x86-64, `__builtin_return_address(0)` works without one. Wave 5 Task 2
+   checked this: a boot trace built with and without
+   `-fno-omit-frame-pointer` (both `-no-pie`) has the same draws, and
+   addr2line names the same function and line for every one of them.
+   Without `-no-pie`, addr2line names none. Fewer flags move less of
+   stock's undefined behavior.
 
 The binary path is the only line on stdout. Patch and make output go to
 stderr. Each run starts from a fresh copy, so running it twice is safe.
@@ -122,18 +128,27 @@ how this build lays out its data, so a sweep hunk on them is
   for both rooms. UMIN does not stop a negative index, so stock reads
   `movement_loss[-1]`. In this build that is the two bytes just before
   the array in `.rodata` (`objdump -s -j .rodata` at `movement_loss - 2`).
-  The value depends on the build flags:
-  - Wave 4 built with stock's `PROF` (`-O -g`). There the two bytes were
-    the top half of a switch jump-table entry, `0xfffa`, so -6. A move
-    between a city or field room (loss 2) and a sector -1 room then cost
-    (2 - 6) / 2 = -2: the player gained 2 move points. The four
-    `doors_moves` hunks (202 against 199 move points) were STOCK-BUILD,
-    covered by an exact Allow in `tools/difftest/allowlist.py`.
-  - Since wave 5 Task 1, `build.py` adds `-fno-omit-frame-pointer
-    -no-pie`. In that build the jump table before the array ends 8 bytes
-    before it, and the two bytes are alignment padding, `0x0000`, so 0.
-    A move between a loss-2 room and a sector -1 room now costs
-    (2 + 0) / 2 = 1.
+  The value depends on how the build lays out `.rodata`:
+  - Wave 4 built with patches 0001 and 0002 only. There the two bytes
+    were the top half of a switch jump-table entry, `0xfffa`, so -6. A
+    move between a city or field room (loss 2) and a sector -1 room then
+    cost (2 - 6) / 2 = -2: the player gained 2 move points. The four
+    `doors_moves` hunks (202 against 199 move points) were STOCK-BUILD.
+  - Wave 5 Task 1 added `0003-rngtrace.patch`. Its new db.c code moves
+    the array (from 0x78390 to 0x78400 at `-O -g`), and the two bytes
+    are now alignment padding, `0x0000`, so 0. A move between a loss-2
+    room and a sector -1 room now costs (2 + 0) / 2 = 1.
+  - It is the patch, not the flags, that moved the padding. Task 1's
+    report blamed `-fno-omit-frame-pointer -no-pie`; Task 2 built all
+    four mixes of those two flags. With 0001 and 0002 only, each of
+    `-O -g`, `-O -g -no-pie` and `-O -g -fno-omit-frame-pointer -no-pie`
+    reads `0xfffa`. With 0003 as well, all four mixes read `0x0000`.
+
+  The Allow for these hunks (tools/difftest/allowlist.py, doors_moves)
+  matches any stock move total, with the port's exact 199, on the four
+  sector -1 report steps only (doors_moves labels them `Walker: report
+  (sector -1)`). So it does not depend on the value a build reads. In
+  the current build stock also says 199, and the Allow matches no hunk.
 
   The port follows the Global Constraints ruling "Out-of-range sector": a
   negative sector counts as SECT_INSIDE (loss 1), so the move from a

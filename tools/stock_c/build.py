@@ -32,9 +32,11 @@ SUBDIRS = ("src", "area", "player", "gods", "log", "doc")
 BINARY = OUT / "src" / "rom"
 MARKER = ".stock_c_build"
 # make's PROF (C_FLAGS and L_FLAGS both read it): stock's "-O -g", plus a
-# frame pointer and a fixed load address, so a return address in the RNG
-# trace (0003-rngtrace.patch) resolves with `addr2line -f -e src/rom`.
-PROF = "-O -g -fno-omit-frame-pointer -no-pie"
+# fixed load address, so a return address in the RNG trace
+# (0003-rngtrace.patch) resolves with `addr2line -f -e src/rom`. x86-64's
+# __builtin_return_address(0) needs no frame pointer, and fewer flags move
+# less of stock's undefined behavior.
+PROF = "-O -g -no-pie"
 
 
 class BuildError(Exception):

@@ -60,3 +60,40 @@ def test_analyze_passes_each_hunks_step_label():
     run.steps.extend([_cmd_step(1, "Hearer: auction", "<<20>> "), _cmd_step(2, "Hearer: say hi", "<<20>> ")])
     analysis = report.analyze(run, allows=[allow])
     assert [(h.id, h.allow is not None) for h in analysis.hunks] == [("1.1", True), ("2.1", False)]
+
+
+def _move_report(mv):
+    return "You say 'I have 562/562 hp 200/200 mana %d/200 mv 51000 xp.'" % mv
+
+
+@pytest.mark.parametrize("stock_mv", [202, 199 - 3, 205])
+def test_the_sector_minus_one_allow_takes_any_stock_move_total(stock_mv):
+    """Wave 5 Task 2: stock reads movement_loss[-1] outside the array, and
+    the value depends on the build (tools/stock_c/README.md). The Allow
+    covers any stock total on the four sector -1 reports, and the port's
+    exact 199; it covers no other report step."""
+    hunk = normalize.Hunk("changed", [_move_report(199)], [_move_report(stock_mv)])
+    found = allowlist.find("doors_moves", hunk, allowlist.ALLOWS, step="Walker: report (sector -1)")
+    assert found is not None and "STOCK-BUILD" in found.reason
+    assert allowlist.find("doors_moves", hunk, allowlist.ALLOWS, step="Walker: report") is None
+    wrong_port = normalize.Hunk("changed", [_move_report(198)], [_move_report(stock_mv)])
+    assert allowlist.find("doors_moves", wrong_port, allowlist.ALLOWS, step="Walker: report (sector -1)") is None
+
+
+def test_doors_moves_labels_only_its_sector_minus_one_reports():
+    from tools.difftest.scenarios import doors_moves
+
+    labels = []
+
+    class _S:
+        def cmd(self, who, line, label=None):
+            labels.append(label)
+
+        def wait_out(self, who):
+            pass
+
+    for room, direction in doors_moves.SECTOR_MINUS_ONE:
+        doors_moves.move_check(_S(), room, direction, sector_minus_one=True)
+    doors_moves.move_check(_S(), 3001, "north")
+    reports = [label for label in labels if label]
+    assert reports == ["Walker: report (sector -1)"] * 4
