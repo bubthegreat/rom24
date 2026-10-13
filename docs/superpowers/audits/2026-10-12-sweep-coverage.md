@@ -31,30 +31,33 @@ Evidence for Task 10 comes from its opus review: independent call-site traces, p
 | mobile_update | the charmed skip (a janitor flagged charmed leaves trash for two ticks; uncharmed, it picks it up); spec_janitor (drink container, trash, cost < 10; not a lantern, not a fountain), spec_fido (an NPC corpse, its contents to the floor), spec_thief (coins taken from an awake and a sleeping player) | Task 15 | followers and decay reports |
 | obj_update | fountain, portal, potion carried, default, container on the floor, worn float container spilling, empty float container, a float container on the floor and one only carried (message, contents lost), an object inside a container on the floor and inside a carried bag (no message, stock obj_to_obj), an object in the pit (no message), an object a shop keeper carries (cost / 5 silver) | Task 15 | decay report |
 | skills | pick lock on doors, portals and containers (pickproof, guard, immortal); haggle in every shop and on pets | Task 15 | doors_moves, objects, shops and followers reports |
+| violence_update | every fighter each round in char_list order (an rngcheck every 12 passes): multi_hit and mob_hit (second and third attack, haste, OFF_FAST, an area attack that swings at a second group member (who parries, dodges and blocks it), and the mob skills bash, berserk, disarm, kick, trip and backstab), one_hit with the weapon flags flaming, frost, shocking, poison and vampiric and a two-handed weapon, damage with parry, dodge and shield block, immunity ("is unaffected by"), "That really did HURT!" and "You sure are BLEEDING!"; stop_fighting for a fighter that is not awake (stunned) and for one whose victim was teleported to another room; check_assist for an autoassist player, ASSIST_RACE, ASSIST_VNUM and ASSIST_PLAYERS ("screams and attacks!") | Task 14 | fights_1, fights_10, fights_30, fights_50, fight_events, fight_specs reports; every rngcheck equal |
+| death and corpses | a mortal's death at every level (the altar, the experience penalty, the PC corpse, can_loot refusing another player, `sacrifice` of the emptied corpse); NPC deaths with xp_compute and group_gain for one and two players (equal and unequal levels), death_cry and its body parts, the death cry next door, the corpse with the mob's gear and coins; autoloot, autogold, autosplit, autosac; wimpy flight, `flee` (PANIC from Limbo, the thief's sneak, the 10 exp), an NPC wimpy flight, and one that fails into a ROOM_NO_MOB room; a link-dead mortal's recall from combat | Task 14 | fight_events, fights_* reports |
+| aggr_update | the victim pick `number_range(0, count)` with two mortals that enter together (three seeds), and the attack; the wimpy aggressor that attacks only a sleeping mortal | Task 14 | fight_events report |
+| char_update | NPCs out of their zone wander home (eight reset mobs in The Void for eight hours); a stunned mortal heals and stands; incapacitated and mortally wounded mortals bleed a point an hour and die | Task 14 | fight_events report |
+| obj_update | an NPC corpse and a death cry's body part decay on their own timers; a PC corpse decays and spills its gear on the floor | Task 14 | fight_events report |
+| mobile_update | spec_fun actions in a fight: spec_cast_mage, spec_cast_cleric, spec_cast_undead, spec_cast_judge, spec_breath_fire, _lightning, _gas, _frost, _acid and _any, spec_poison; spec_nasty (backstab, murder and the victim's yell, the coin purse, flight); spec_guard on a KILLER and on the most evil fighter; spec_executioner on a THIEF | Task 14 | fight_specs, fight_events reports |
+| spells | casts by NPCs through their spec_funs: harm, acid blast, high explosive, fireball, colour spray, chill touch, curse, poison, and the breaths; teleport cast by a switched mob in a fight | Task 14 | fight_specs report |
+| skills | the passive combat skills at creation's 1%, at 75 and at 100 (levels 1, 10, 30, 50): parry, dodge, shield block, second and third attack, enhanced damage, hand to hand (after a disarm and bare-handed), and the sword, dagger, mace and staff skills | Task 14 | fights_* reports |
 
 ## Not exercised yet (owner)
 
 | Area | Path | Owner |
 |---|---|---|
-| mobile_update | spec_fun action branches other than adept, mayor, janitor, fido and thief (guard, executioner, nasty, cast_mage/cleric/undead, dragon breaths) | Task 14 (fights, criminals, corpses) |
 | mobile_update | ACT_UPDATE_ALWAYS (no stock mob has it) | none (no stock mob) |
-| aggr_update | victim pick `number_range(0, count)` and the attack | Task 14 |
-| char_update | NPC out of zone "wanders on home"; POS_STUNNED update_pos; incap/mortal damage | Task 14 |
 | char_update | autoquit (timer > 30) | Task 11 |
-| obj_update | corpses (NPC and PC): decay and the PC corpse's contents | Task 14 |
 | weather_update | "sky is getting cloudy", "starts to rain", "Lightning flashes in the sky"; hour 19 and 20 messages | Task 17 (a long idle run with an epoch that covers 19:00-21:00) |
 | area_update | reset with a player present (age >= 15); empty area at age >= 31 | Task 11 (player present) and Task 17 (age 31) |
 | song_update | songs and the jukebox | Task 17 |
-| violence_update | everything | Task 14 |
 | help | the pager on long helps (the help sweep pages off; paged text keeps even pages by ruling); help during creation (race help, group help) | Task 11 (creation) |
 | immortal commands | the ban safety extras (`ban` refusing the imp's own address, the shared-address warning) are kept by the "Ban safety extras" ruling and not swept; ban.py's check_ban matching fixes (an exact ban matches; `*name*` matches a host that contains the name) and a login refused by a ban (stock's host is "localhost", the port's the IP: "Hosts are IP addresses") cannot be lined up in the harness | owner ruling for the check_ban fixes (Task 16 report) |
 | immortal commands | `sockets` while a connection is at the name or password prompt (the port's CharDummy path); `at <room> quit` | none yet |
 | communication | doubled brackets in player text outside act's $t/$T (titles, prompt, notes, descriptions, echo) | wave-5 backlog, Text item 1 |
 | spells | call lightning's damage path: it needs an outdoor room in bad weather, and every sweep's sky stayed clear ("You need bad weather.") | Task 17 (a long idle run that reaches rain) |
-| spells | casts by NPCs (spec_cast_mage, spec_cast_cleric, spec_cast_undead, dragon breaths) and by charmed characters | Task 14 (spec_fun casters in fights) |
+| spells | casts by charmed characters: an NPC with no link cannot cast (magic.c do_cast 309-312), and a charmed player needs two clan members (fight.c is_safe 1072) | none yet |
+| violence_update | mob_hit's kick-dirt skill (OFF_KICK_DIRT: only the vagabond in the roster, and its 1-in-9 roll never came in the final runs) | none yet |
 | movement | pass door through a closed door; sneaking followers; an aggressive follower kept out of a ROOM_LAW room (move_char, do_enter); GATE_BUGGY (5%); a portal to a private room; a cursed player at a portal | none yet (Task 15 left them out) |
 | objects | get with the carry-number limit ("you can't carry that many items"); give to a character with full hands or too much weight; furniture in use ("appears to be using") | none yet (Task 15 left them out) |
-| skills | the passive combat skills (dodge, parry, shield block, enhanced damage, second and third attack, hand to hand, weapon skills) beyond the rounds the sweeps' fights reach before `peace` | Task 14 |
 
 ## Check strength
 
