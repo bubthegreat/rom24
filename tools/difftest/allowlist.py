@@ -214,11 +214,12 @@ def find(scenario, hunk, allows=None):
 
 
 ALLOWS = [
-    # Task 9 (the world census): stock do_ostat ends "Adds <bit> affect.",
-    # "... weapon flags.", "... object flag." and "Adds immunity to ..."
-    # with a bare \n (act_wiz.c 1448-1460 and 1491-1499).
+    # The "Line ends" ruling, for every scenario (controller ruling, Task 9
+    # fix round 2): a hunk whose only difference is stock's bare \n, for
+    # example do_ostat's "Adds <bit> affect." (act_wiz.c 1448-1460 and
+    # 1491-1499).
     LineEndAllow(
-        "census_*",
+        "*",
         'PORT-DESIGN. The ruling on line ends: "(for example act_wiz.c 1448-1499) is not copied".',
     ),
 ]

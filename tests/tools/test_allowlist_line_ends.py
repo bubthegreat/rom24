@@ -97,3 +97,18 @@ def test_the_census_uses_the_line_end_form_from_the_runners_list():
 
 def test_the_mark_is_the_one_normalize_writes():
     assert BARE_LF == "⏎LF"
+
+
+@pytest.mark.parametrize("scenario", ["smoke", "idle", "census_objs_1"])
+def test_the_shipped_line_end_allow_covers_every_scenario(scenario):
+    """Fix round 2 (controller ruling): the "Line ends" ruling holds for
+    every scenario, so the shipped LineEndAllow's glob is "*". It still
+    refuses anything but the bare-LF difference."""
+    good = _hunk(["Adds flying affect."], ["Adds flying affect.⏎LF"])
+    assert isinstance(allowlist.find(scenario, good), allowlist.LineEndAllow)
+    for port, stock in (
+        ("Adds flying affect.", "Adds invisible affect.⏎LF"),
+        ("Adds none affect.", "Adds haste affect.⏎LF"),
+        ("Adds invisible affect.", "Adds flying affect.⏎LF"),
+    ):
+        assert allowlist.find(scenario, _hunk([port], [stock])) is None, (scenario, port, stock)
