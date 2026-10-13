@@ -561,6 +561,26 @@ def c_div(a, b):
     return q if (a >= 0) == (b >= 0) else -q
 
 
+def _macro_arg(arg):
+    return arg() if callable(arg) else arg
+
+
+def c_umin(a, b):
+    """Stock UMIN as the macro runs it (merc.h 1801):
+    ``((a) < (b) ? (a) : (b))``. The chosen argument is evaluated a second
+    time. Pass an argument with a side effect (a roll) as a zero-argument
+    callable: it runs once for the test and AGAIN when it is chosen, so
+    stock's second draw is the value used (db.c 1315, 1433)."""
+    return _macro_arg(a) if _macro_arg(a) < _macro_arg(b) else _macro_arg(b)
+
+
+def c_umax(a, b):
+    """Stock UMAX as the macro runs it (merc.h 1802):
+    ``((a) > (b) ? (a) : (b))``. As c_umin: a callable argument runs again
+    when chosen (magic.c 1973, 2004, 2965)."""
+    return _macro_arg(a) if _macro_arg(a) > _macro_arg(b) else _macro_arg(b)
+
+
 def number_mm():
     """Stock db.c number_mm (3053-3077): `return random() >> 6;`, glibc's
     random() (OLD_RAND is not defined). Every stock roll draws through

@@ -256,8 +256,10 @@ def o_reset(pArea, pReset, last, level, npc):
         last = False
         return last, level, npc
 
+    # Stock db.c 1315-1316: UMIN(number_fuzzy(level), LEVEL_HERO - 1) is a
+    # macro, so number_fuzzy runs again when its first value is lower.
     item = object_creator.create_item(
-        itemTemplate, min(game_utils.number_fuzzy(level), merc.LEVEL_HERO - 1)
+        itemTemplate, game_utils.c_umin(lambda: game_utils.number_fuzzy(level), merc.LEVEL_HERO - 1)
     )
     item.cost = 0
     roomInstance.put(item)
@@ -350,8 +352,10 @@ def g_e_reset(pReset, last, level, npc):
             limit = pReset.arg2
 
         if item_count(itemTemplate.vnum) < limit or game_utils.number_range(0, 4) == 0:
+            # Stock db.c 1433-1434: the UMIN macro runs number_fuzzy again
+            # when its first value is lower (see o_reset).
             item = object_creator.create_item(
-                itemTemplate, min(game_utils.number_fuzzy(level), merc.LEVEL_HERO - 1)
+                itemTemplate, game_utils.c_umin(lambda: game_utils.number_fuzzy(level), merc.LEVEL_HERO - 1)
             )
             # Stock db.c 1432-1444: an object too high for its mob, or a
             # wielded weapon too low for it, is reported on stderr.
