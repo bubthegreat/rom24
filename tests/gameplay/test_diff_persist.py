@@ -83,3 +83,29 @@ def test_a_broken_stub_or_a_stray_file_does_not_stop_the_boot(tmp_path, monkeypa
     (broken / "inventory" / "notes.txt").write_text("not an item\n")
     monkeypatch.setattr(settings, "PLAYER_DIR", str(player_dir))
     assert _boot_counter(tmp_path, monkeypatch, 100) == 7574
+
+
+def test_a_deeply_nested_stub_is_skipped(tmp_path, monkeypatch):
+    """json.load raises RecursionError on deep nesting; the boot skips the
+    file (Task 17 fix round 1, minor 1)."""
+    player_dir = tmp_path / "pfiles"
+    player_dir.mkdir()
+    _pfile(str(player_dir), "Witnessa", 7573, item_ids=(7574,))
+    deep = player_dir / "d" / "Deep"
+    deep.mkdir(parents=True)
+    (deep / "login.json").write_text("[" * 200000 + "]" * 200000)
+    monkeypatch.setattr(settings, "PLAYER_DIR", str(player_dir))
+    assert _boot_counter(tmp_path, monkeypatch, 100) == 7574
+
+
+def test_an_item_file_named_with_other_digits_is_skipped(tmp_path, monkeypatch):
+    """"²" passes str.isdigit but not int(); "٣" passes both. The port
+    writes ids in ASCII digits only, so anything else is not an id."""
+    player_dir = tmp_path / "pfiles"
+    player_dir.mkdir()
+    _pfile(str(player_dir), "Witnessa", 7573, item_ids=(7574,))
+    inventory = player_dir / "w" / "Witnessa" / "inventory"
+    for name in ("²-item.json", "٣٣٣٣٣-item.json", "-item.json", "12.tmp-item.json"):
+        (inventory / name).write_text("{}")
+    monkeypatch.setattr(settings, "PLAYER_DIR", str(player_dir))
+    assert _boot_counter(tmp_path, monkeypatch, 100) == 7574

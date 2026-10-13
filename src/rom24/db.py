@@ -117,19 +117,20 @@ def _max_pfile_instance_id(player_dir):
     """The highest instance id a pfile holds: each player's own id (its
     login stub's "instance_id") and each carried object's (its file,
     <id>-item.json, under inventory/ or equipment/). 0 when there is none.
-    A file that cannot be read is skipped: it never stops the boot."""
+    A file that cannot be read is skipped: it never stops the boot. The
+    port writes ids in ASCII digits, so a name in other digits is no id."""
     highest = 0
     for folder, _dirs, files in os.walk(player_dir):
         for name in files:
             if name.endswith("-item.json"):
                 number = name[: -len("-item.json")]
-                if number.isdigit():
+                if number.isascii() and number.isdigit():
                     highest = max(highest, int(number))
             elif name == "login.json":
                 try:
                     with open(os.path.join(folder, name)) as fp:
                         found = json.load(fp).get("instance_id")
-                except (OSError, ValueError, AttributeError):
+                except (OSError, ValueError, AttributeError, RecursionError):
                     continue
                 if isinstance(found, int):
                     highest = max(highest, found)
