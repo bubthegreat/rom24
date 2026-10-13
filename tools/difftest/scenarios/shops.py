@@ -15,8 +15,12 @@ each shop, in area.lst order, one block (act_obj.c, stock line numbers):
     (a keeper with no wares: list, buy back the first kit object, stat obj)
     list   rngstat   stat mob <keeper>   worth
 
-The wares are the ones `list` shows (``_shops.sale_wares``), each named by
-a word no other ware starts with.
+The wares are the ones `list` shows (``_shops.sale_wares``). Each one is
+named so that stock's lookup finds it (``_shops.object_keyword``): a word
+no other object in the list starts with, or, when every word is shared
+(the wares of 3004, 3010, 9584 and 10454), number_argument's "N.word".
+The shopper gets enough gold for the first ware and two of the second
+(``shopper_gold``; Stanley's figurines need more than 400).
 
 so do_list (2742-2839), do_buy (2502-2738, with mult_argument and the
 haggle roll), do_sell (2843-2931, its haggle roll and number_range timer),
@@ -48,6 +52,7 @@ GROCER = 3010  # midgaard.are, the grocer (3002): buys types 1 8 13 15 19
 GROCER_KW = "grocer"
 KEEPALIVE_EVERY = 4  # shops between the players' keepalive lines (comm.c 736-739)
 KEEPER_GOLD = 500  # each keeper's gold once its own wealth is compared
+SHOPPER_GOLD = 400  # the shopper's gold at each shop, unless its buys cost more
 PULSE_TICK = 240  # passes per game hour (merc.h PULSE_TICK, 60 seconds at 4 passes a second)
 
 # One takeable object of each item type a shop buys (merc.h ITEM_*), with
@@ -97,8 +102,21 @@ def empty_pack(s, room):
     s.cmd(IMP, "purge")
 
 
+def shopper_gold(shop):
+    """Gold for the first ware and two of the second at full price
+    (get_cost 2456-2459: cost * profit_buy / 100; do_buy's money check
+    2660-2670), and never less than SHOPPER_GOLD. With 400 the shopper
+    could not afford Stanley's (10454) `buy 2*` (wave 4 parked minor 12)."""
+    wares = shop.sale_wares
+    if not wares:
+        return SHOPPER_GOLD
+    second = wares[1] if len(wares) > 1 else wares[0]
+    silver = shop.prices[wares[0]] + 2 * shop.prices[second]
+    return max(SHOPPER_GOLD, -(-silver // 100))
+
+
 def shop_block(s, shop, obj_names, seed):
-    s.cmd(IMP, "set char %s gold 400" % SHOPPER)
+    s.cmd(IMP, "set char %s gold %d" % (SHOPPER, shopper_gold(shop)))
     s.cmd(IMP, "set char %s silver 0" % SHOPPER)
     s.cmd(IMP, "transfer %s %d" % (SHOPPER, shop.room))
     s.cmd(IMP, "goto %d" % shop.room)
@@ -114,15 +132,24 @@ def shop_block(s, shop, obj_names, seed):
     # a keyword with them (the wizard's "potion").
     wares = shop.sale_wares
     if wares:
-        first = _shops.ware_keyword(obj_names, wares[0], wares)
-        second = _shops.ware_keyword(obj_names, wares[1] if len(wares) > 1 else wares[0], wares)
-        s.cmd(SHOPPER, "buy %s" % first)
-        s.cmd(SHOPPER, "buy 2*%s" % second)
+        first = wares[0]
+        second = wares[1] if len(wares) > 1 else first
+        keeper = list(reversed(shop.visible_wares))  # the keeper's list, newest first
+        buy_first = _shops.object_keyword(obj_names, first, keeper, skip_twins=True)
+        buy_second = _shops.object_keyword(obj_names, second, keeper, skip_twins=True)
+        # The shopper's pack, newest first: two of the second, then the
+        # first. The buy word, when it finds the first ware there too.
+        pack = [second, second, first]
+        sell_first = buy_first
+        if "." in buy_first or any(_shops.is_name(buy_first, obj_names, v) for v in pack if v != first):
+            sell_first = _shops.object_keyword(obj_names, first, pack)
+        s.cmd(SHOPPER, "buy %s" % buy_first)
+        s.cmd(SHOPPER, "buy 2*%s" % buy_second)
         # The newest object of that name is a bought one: its cost is the
         # price paid, its timer cleared (do_buy 2730-2736).
-        s.cmd(IMP, "stat obj %s" % second)
-        s.cmd(SHOPPER, "value %s" % first)
-        s.cmd(SHOPPER, "sell %s" % first)
+        s.cmd(IMP, "stat obj %s" % buy_second.split(".", 1)[-1])
+        s.cmd(SHOPPER, "value %s" % sell_first)
+        s.cmd(SHOPPER, "sell %s" % sell_first)
     sold = []
     for item_type in shop.buy_types:
         if item_type not in KIT:
@@ -201,7 +228,7 @@ def refusals(s):
     s.cmd(PAUPER, "buy bag")
     # Pauper sees the invisible box (a potion of see invisible); the grocer
     # does not. A box, not a torch: a lit light is always seen (handler.c
-    # can_see_obj 2495-2522, the light at 2506-2507).
+    # can_see_obj 2495-2520, the light at 2506-2507).
     give(s, 3041, "potion", PAUPER)
     s.cmd(PAUPER, "quaff potion")
     s.wait_out(PAUPER)

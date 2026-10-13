@@ -268,3 +268,121 @@ def test_each_shop_buys_only_wares_its_list_shows():
     by_keeper = {shop.keeper: shop for shop in found}
     assert 5219 not in by_keeper[5311].sale_wares  # George's venison costs 0
     assert by_keeper[306].sale_wares == [3030]  # Luxan: the wild flowers cost 0
+
+
+# --- Wave 4 parked minors 11 and 12: the ware keywords and the gold --------
+#
+# Stock finds a ware by number_argument ("N.word": the Nth match, 1 when
+# there is no dot) and is_name (one word: a prefix of a name, any case). It
+# walks a list newest first: obj_to_char puts each new object at the head,
+# so a keeper carries its G wares in the reverse of their reset order.
+# get_obj_keeper counts a run of twins once (act_obj.c 2420-2448);
+# get_obj_carry counts every object (handler.c).
+
+
+def _stock_find(arg, carrying, obj_names, skip_twins):
+    """The vnum that stock's object lookup returns for arg in carrying (a
+    list of vnums, newest first), or None."""
+    number, word = 1, arg
+    if "." in arg:
+        head, word = arg.split(".", 1)
+        number = int(head)
+    count, prev = 0, None
+    for vnum in carrying:
+        if skip_twins and vnum == prev:
+            continue
+        prev = vnum
+        if any(name.lower().startswith(word.lower()) for name in obj_names.get(vnum, "").split()):
+            count += 1
+            if count == number:
+                return vnum
+    return None
+
+
+def _block_starts(calls, room):
+    """Where each shop_block for the shop in room starts: the shopper's
+    transfer right after its gold and silver are set."""
+    transfer = ("cmd", shops.IMP, "transfer %s %d" % (shops.SHOPPER, room))
+    silver = ("cmd", shops.IMP, "set char %s silver 0" % shops.SHOPPER)
+    return [i for i, call in enumerate(calls) if call == transfer and calls[i - 1] == silver]
+
+
+NAMES = {1: "jerkin leather", 2: "jerkin hard leather", 3: "cap leather", 4: "cap"}
+
+
+def test_a_unique_word_names_an_object_with_no_prefix():
+    assert _shops.object_keyword(NAMES, 2, [3, 2, 1]) == "hard"
+    assert _shops.object_keyword(NAMES, 3, [3, 2, 1]) == "cap"
+
+
+def test_a_shared_word_gets_the_n_prefix_that_finds_it():
+    """No word of 1 is unique: "jerkin" finds 2 first, so 1 is
+    "2.jerkin". Of the shared words, the one with the smallest N wins."""
+    assert _shops.object_keyword(NAMES, 1, [3, 2, 1]) == "2.jerkin"
+    assert _shops.object_keyword(NAMES, 4, [3, 4]) == "2.cap"
+    assert _shops.object_keyword(NAMES, 1, [1, 2, 3]) == "jerkin"  # the first match
+
+
+def test_the_keeper_counts_a_run_of_twins_once_and_a_carrier_counts_each():
+    assert _shops.object_keyword(NAMES, 1, [2, 2, 1], skip_twins=True) == "2.jerkin"
+    assert _shops.object_keyword(NAMES, 1, [2, 2, 1]) == "3.jerkin"
+
+
+@needs_areas
+def test_every_shop_block_names_the_wares_it_means():
+    """Parked minor 11: at 4 shops (3004, 3010, 9584, 10454) no word of a
+    ware was unique, and `buy` fell back to a word that found another
+    ware. Each `buy` and `buy 2*` must find its ware in the keeper's list,
+    and `value` and `sell` the first ware in the shopper's pack (two of
+    the second ware, then the first)."""
+    found, obj_names = _shops.load_shops()
+    calls = _record(shops)
+    checked = set()
+    for shop in found:
+        if not shop.sale_wares:
+            continue
+        first = shop.sale_wares[0]
+        second = shop.sale_wares[1] if len(shop.sale_wares) > 1 else first
+        starts = _block_starts(calls, shop.room)
+        assert starts, shop
+        for at in starts:
+            block = [c[2] for c in calls[at:] if c[0] == "cmd" and c[1] == shops.SHOPPER][:7]
+            buys = [line for line in block if line.startswith("buy ")]
+            assert len(buys) == 2, (shop, block)
+            keeper = list(reversed(shop.visible_wares))
+            assert _stock_find(buys[0][len("buy ") :], keeper, obj_names, True) == first, (shop, buys)
+            assert buys[1].startswith("buy 2*"), (shop, buys)
+            assert _stock_find(buys[1][len("buy 2*") :], keeper, obj_names, True) == second, (shop, buys)
+            pack = [second, second, first]
+            for verb in ("value", "sell"):
+                line = next(line for line in block if line.startswith(verb + " "))  # the first ware's
+                assert _stock_find(line[len(verb) + 1 :], pack, obj_names, False) == first, (shop, line)
+        checked.add(shop.keeper)
+    assert {3004, 3010, 9584, 10454} <= checked
+
+
+@needs_areas
+def test_the_shopper_can_afford_each_shops_buys():
+    """Parked minor 12: with 400 gold the shopper could not afford
+    Stanley's (10454) `buy 2*`. Each block now gives the shopper enough
+    for the first ware and two of the second at full price (get_cost:
+    cost * profit_buy / 100), and never less than 400 gold."""
+    found, obj_names = _shops.load_shops()
+    objs = _shops.load_objs()
+    calls = _record(shops)
+    for shop in found:
+        starts = _block_starts(calls, shop.room)
+        assert starts, shop
+        for at in starts:
+            gold_line = calls[at - 2]
+            assert gold_line[2].startswith("set char %s gold " % shops.SHOPPER), (shop, gold_line)
+            gold = int(gold_line[2].rsplit(" ", 1)[1])
+            assert gold >= 400
+            if shop.sale_wares:
+                first = shop.sale_wares[0]
+                second = shop.sale_wares[1] if len(shop.sale_wares) > 1 else first
+                price = lambda vnum: objs[vnum].cost * shop.profit_buy // 100
+                assert gold * 100 >= price(first) + 2 * price(second), shop
+    stanley = next(shop for shop in found if shop.keeper == 10454)
+    [at] = _block_starts(calls, stanley.room)
+    assert calls[at - 2] == ("cmd", shops.IMP, "set char %s gold 1013" % shops.SHOPPER)

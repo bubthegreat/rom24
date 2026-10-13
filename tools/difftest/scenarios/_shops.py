@@ -32,6 +32,8 @@ class Shop:
         self.room = None
         self.wares = []  # obj vnums of the G resets after the keeper's M reset
         self.sale_wares = []  # the wares `list` shows (sale_wares below)
+        self.visible_wares = []  # the wares a buyer can see, sale or not, in reset order
+        self.prices = {}  # ware vnum -> get_cost's buy price (cost * profit_buy / 100)
         self.keyword = ""  # a word that finds the keeper in its room
         self.room_mobs = []  # every M reset of the keeper's room (mob vnums)
 
@@ -140,20 +142,52 @@ def load_shops(area_dir=_census.AREA_DIR):
         shop.keyword = next((w for w in words if not any(o.startswith(w.lower()) for o in others)), words[0])
     objs = load_objs(area_dir)
     for shop in shops:
-        shop.sale_wares = [
-            vnum
-            for vnum in shop.wares
-            if vnum in objs and objs[vnum].cost * shop.profit_buy // 100 > 0 and ITEM_INVIS not in objs[vnum].extra
-        ]
+        shop.visible_wares = [vnum for vnum in shop.wares if vnum in objs and ITEM_INVIS not in objs[vnum].extra]
+        shop.prices = {vnum: objs[vnum].cost * shop.profit_buy // 100 for vnum in shop.wares if vnum in objs}
+        shop.sale_wares = [vnum for vnum in shop.visible_wares if shop.prices[vnum] > 0]
     return shops, obj_names
 
 
-def ware_keyword(obj_names, vnum, others=()):
-    """A word of the ware's names that no other listed object starts with
-    (get_obj_keeper and get_obj_carry take the first is_name match, a
-    prefix of a name), so `buy`, `value` and `sell` reach this ware."""
+def is_name(word, obj_names, vnum):
+    """Stock is_name for one word: a prefix of one of the names, any case."""
+    return any(name.lower().startswith(word.lower()) for name in _names(obj_names.get(vnum, "")))
+
+
+def _nth(word, vnum, carrying, obj_names, skip_twins):
+    """The N of "N.word" that finds vnum in carrying, or None."""
+    count, prev = 0, None
+    for other in carrying:
+        if skip_twins and other == prev:
+            continue
+        prev = other
+        if is_name(word, obj_names, other):
+            count += 1
+            if other == vnum:
+                return count
+    return None
+
+
+def object_keyword(obj_names, vnum, carrying, skip_twins=False):
+    """The argument that makes stock's lookup find object ``vnum`` in
+    ``carrying``: a list of vnums, newest first (obj_to_char puts each new
+    object at the head, so a keeper carries its G wares in the reverse of
+    their reset order).
+
+    A word of the object's names that no other object in the list starts
+    with, as before. When every word is shared (wave 4 parked minor 11:
+    the wares of 3004, 3010, 9584 and 10454), the word whose match comes
+    soonest, with number_argument's "N." prefix: the Nth is_name match
+    (handler.c get_obj_carry). get_obj_keeper counts a run of twins once
+    (act_obj.c 2420-2448): ``skip_twins``."""
     words = _names(obj_names.get(vnum, ""))
     if not words:
         return str(vnum)
-    rivals = [w.lower() for other in others if other != vnum for w in _names(obj_names.get(other, ""))]
-    return next((w for w in words if not any(r.startswith(w.lower()) for r in rivals)), words[0])
+    others = [other for other in carrying if other != vnum]
+    for word in words:
+        if not any(is_name(word, obj_names, other) for other in others):
+            return word
+    best = min(words, key=lambda word: _nth(word, vnum, carrying, obj_names, skip_twins) or len(carrying) + 1)
+    number = _nth(best, vnum, carrying, obj_names, skip_twins)
+    if number is None:
+        raise ValueError("object %d is not in %r" % (vnum, carrying))
+    return best if number == 1 else "%d.%s" % (number, best)
