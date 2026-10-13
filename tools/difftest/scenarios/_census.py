@@ -32,6 +32,15 @@ IMP = "Harnessimp"
 
 ITEM_TAKE = "A"  # merc.h ITEM_TAKE (A), the first wear flag
 ITEM_NOPURGE = "O"  # merc.h ITEM_NOPURGE (O), an extra flag
+ACT_NOPURGE = "V"  # merc.h ACT_NOPURGE (V), a mob act flag
+
+# The imp's own gear: do_outfit (act_wiz.c 239-290) wears the school
+# banner, vest, sword (the census imp's weapon) and shield, and the nanny
+# gives a map (comm.c, OBJ_VNUM_MAP). do_look checks carried objects
+# before the room's extra descriptions (act_info.c 1116-1186), so the
+# banner's and the map's own texts would hide a room's "banner" and
+# "midgaard".
+IMP_GEAR = ("banner", "vest", "sword", "shield")
 
 
 class Area:
@@ -41,6 +50,7 @@ class Area:
         self.mobs = []  # (vnum, first keyword)
         self.objs = []  # (vnum, first keyword, takeable, nopurge)
         self.mob_names = {}  # vnum -> keyword list
+        self.mob_nopurge = set()  # mob vnums with ACT_NOPURGE
         self.obj_names = {}  # vnum -> keyword list
         self.obj_types = {}  # vnum -> item type word
         self.shops = set()  # keeper mob vnums
@@ -177,6 +187,22 @@ def ed_keyword(keywords, index):
     return words[0] if words else ""
 
 
+def look_arg(word):
+    """The `look` argument that reaches keyword ``word``. do_look reads
+    "<n>.<name>" with number_argument (interp.c 663-683), which splits at
+    the FIRST dot, so a keyword with a dot in it ("4.picture", room 9501)
+    needs "1." in front."""
+    return "1." + word if "." in word else word
+
+
+def shadows(names, words):
+    """True when `look <word>` for one of ``words`` would pick a mob with
+    these names before the room's text: get_char_room uses is_name, which
+    matches a word as a prefix of a name (handler.c)."""
+    names = [n.lower() for n in names.split()]
+    return any(name.startswith(word.lower()) for word in words for name in names)
+
+
 def first_word(names):
     words = names.split()
     return words[0] if words else ""
@@ -226,9 +252,13 @@ def load_areas(area_dir=AREA_DIR):
                         area.room_eds[vnum] = eds
             elif section == "MOBILES":
                 for vnum, entry in _entries(body):
-                    (names,), _ = _strings(entry, 1)
+                    (names, _short, _long, _desc, _race), rest = _strings(entry, 5)
                     area.mobs.append((vnum, first_word(names)))
                     area.mob_names[vnum] = names
+                    # db2.c load_mobiles: the act flags come first after race
+                    act = rest.split()[0] if rest.split() else ""
+                    if ACT_NOPURGE in act:
+                        area.mob_nopurge.add(vnum)
             elif section == "OBJECTS":
                 for vnum, entry in _entries(body):
                     (names, _short, _long, _material), rest = _strings(entry, 4)
@@ -364,10 +394,35 @@ def objs(s, files):
 # room's) and `look <mob>` (show_char_to_char_1, its description).
 
 
+def strip_imp(s):
+    """In the scratch room: the imp takes off its gear and drops it with
+    its map, and a purge removes them, so it carries nothing."""
+    s.cmd(IMP, "goto %d" % SCRATCH_ROOM)
+    for keyword in IMP_GEAR:
+        s.cmd(IMP, "remove %s" % keyword)
+    s.cmd(IMP, "drop all")
+    s.cmd(IMP, "purge")
+
+
 def room_descs(s, files):
     """For each listed area: reseed, then for each room with extra
-    descriptions: goto, and `look <keyword>` for each of them."""
-    for index, area in enumerate(load_areas()):
+    descriptions: goto, purge, and `look <keyword>` for each of them.
+
+    do_look shows a mob, then a carried or room object, before the room's
+    own extra descriptions (act_info.c 1110-1186). So the imp carries
+    nothing (strip_imp), a plain purge clears the room's mobs and objects,
+    and an ACT_NOPURGE mob that a reset puts in the room (a plain purge
+    spares it, act_wiz.c 2560-2564) is purged by name when its name would
+    catch one of the looks (shadows). ITEM_NOPURGE objects stay."""
+    areas = load_areas()
+    mob_names, nopurge, room_mobs = {}, set(), {}
+    for area in areas:
+        mob_names.update(area.mob_names)
+        nopurge |= area.mob_nopurge
+        for room, vnums in area.room_mobs.items():
+            room_mobs.setdefault(room, []).extend(vnums)
+    strip_imp(s)
+    for index, area in enumerate(areas):
         if area.file not in files or not area.room_eds:
             continue
         s.seed(area_seed(index))
@@ -376,8 +431,13 @@ def room_descs(s, files):
             if not eds:
                 continue
             s.cmd(IMP, "goto %d" % vnum)
-            for i in range(len(eds)):
-                s.cmd(IMP, "look %s" % ed_keyword(eds, i))
+            s.cmd(IMP, "purge")
+            words = [ed_keyword(eds, i) for i in range(len(eds))]
+            for mob in dict.fromkeys(room_mobs.get(vnum, [])):
+                if mob in nopurge and shadows(mob_names[mob], words):
+                    s.cmd(IMP, "purge %s" % room_keyword(mob_names[mob]))
+            for word in words:
+                s.cmd(IMP, "look %s" % look_arg(word))
         s.rngcheck()
 
 
@@ -396,7 +456,7 @@ def obj_descs(s, files):
                 continue
             s.cmd(IMP, "load obj %d" % vnum)
             for i in range(len(eds)):
-                s.cmd(IMP, "look %s" % ed_keyword(eds, i))
+                s.cmd(IMP, "look %s" % look_arg(ed_keyword(eds, i)))
             if takeable and not nopurge:
                 s.cmd(IMP, "drop %s" % keyword)
             if not nopurge:

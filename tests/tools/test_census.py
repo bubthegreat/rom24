@@ -33,7 +33,7 @@ A guard is here.
 A guard.
 ~
 human~
-B 0 0 0
+BV 0 0 0
 1 0 1d1+1 1d1+1 1d1+1 pound
 0 0 0 0
 0 0 0 0
@@ -173,3 +173,25 @@ def test_ed_keyword_skips_a_word_a_later_block_shadows():
     assert _census.ed_keyword(["plaq board", "plaque"], 0) == "board"
     # No word is free: the first one stays (both servers show the same).
     assert _census.ed_keyword(["rose", "rose bush"], 0) == "rose"
+
+
+def test_load_areas_reads_act_nopurge(tmp_path):
+    """Fix round 2: ACT_NOPURGE (V) mobs, which a plain purge spares."""
+    (area,) = _census.load_areas(_area_dir(tmp_path))
+    assert area.mob_nopurge == {101}
+
+
+def test_look_arg_reaches_a_keyword_with_a_dot():
+    """number_argument (interp.c 663-683) splits at the first dot, so
+    "1.4.picture" is the first "4.picture" (room 9501)."""
+    assert _census.look_arg("4.picture") == "1.4.picture"
+    assert _census.look_arg("1.1picture") == "1.1.1picture"
+    assert _census.look_arg("plaque") == "plaque"
+
+
+def test_shadows_is_a_prefix_match_on_any_name_word():
+    """get_char_room's is_name: "bar" catches "oldstyle bartender"."""
+    assert _census.shadows("oldstyle bartender", ["bar"])
+    assert _census.shadows("Brother John", ["joh"])
+    assert not _census.shadows("oldstyle bartender", ["barrel"])
+    assert not _census.shadows("guard", ["sign", "plaque"])
