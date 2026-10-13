@@ -20,26 +20,34 @@ def _gone(pc):
         pc.extract(True)
 
 
-# (start room, direction): each move joins a room of sector -1 with a city
-# (1) or field (2) room, whose loss is 2. (2 + 1) / 2 = 1 move point.
+# (start room, direction, end room, sector of the other room): each move
+# joins a room of sector -1 with a city (1) or field (2) room, whose loss is
+# 2. (2 + 1) / 2 = 1 move point.
 SECTOR_MINUS_ONE = [
-    (1220, "up"),  # On the Rainbow Bridge (city) -> 1221 (sector -1)
-    (1221, "down"),  # 1221 (sector -1) -> 1220 (city)
-    (7427, "north"),  # The L-shaped room (field) -> 7426 (sector -1)
-    (7426, "south"),  # 7426 (sector -1) -> 7427 (field)
+    (1220, "up", 1221, merc.SECT_CITY),  # On the Rainbow Bridge -> 1221 (sector -1)
+    (1221, "down", 1220, merc.SECT_CITY),  # 1221 (sector -1) -> 1220
+    (7427, "north", 7426, merc.SECT_FIELD),  # The L-shaped room -> 7426 (sector -1)
+    (7426, "south", 7427, merc.SECT_FIELD),  # 7426 (sector -1) -> 7427
 ]
 
 
-@pytest.mark.parametrize("start, direction", SECTOR_MINUS_ONE)
-def test_a_negative_sector_costs_as_inside(discord, booted_world, start, direction):
+@pytest.mark.parametrize("start, direction, end, other_sector", SECTOR_MINUS_ONE)
+def test_a_negative_sector_costs_as_inside(
+    discord, booted_world, start, direction, end, other_sector
+):
     """Before the fix the port's Python index -1 read the last entry
-    (desert, 6): (2 + 6) / 2 = 4 move points, so 196 were left."""
-    assert -1 in (_room(1221).sector_type, _room(7426).sector_type)
+    (desert, 6): (2 + 6) / 2 = 4 move points, so 196 were left. Each case
+    checks its own two rooms: one has sector -1, the other the city or
+    field sector (wave 4 parked minor 2)."""
+    assert _room(1221).sector_type == _room(7426).sector_type == -1
+    minus_one, other = (end, start) if end in (1221, 7426) else (start, end)
+    assert _room(minus_one).sector_type == -1
+    assert _room(other).sector_type == other_sector
     pc = make_pc(name="Diffwalker", room_vnum=start, level=51)
     try:
         pc.max_move = pc.move = 200
         run(pc, direction)
-        assert pc.in_room.vnum != start
+        assert pc.in_room.vnum == end
         assert pc.move == 199
     finally:
         _gone(pc)
