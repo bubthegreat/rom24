@@ -16057,7 +16057,7 @@
             "is_broken": false,
             "key": -1,
             "key_vnum": null,
-            "keyword": "secret door\n\n",
+            "keyword": "secret door\n",
             "name": "Exit secret door 9689 to 9688",
             "to_room": null,
             "to_room_vnum": 9688
@@ -17175,7 +17175,7 @@
             "is_broken": false,
             "key": 9593,
             "key_vnum": null,
-            "keyword": "cell\n\ncell",
+            "keyword": "cell\ncell",
             "name": "Exit cell\ncell 9703 to 9694",
             "to_room": null,
             "to_room_vnum": 9694
@@ -17238,7 +17238,7 @@
             "is_broken": false,
             "key": 9593,
             "key_vnum": null,
-            "keyword": "cell\n\ncell",
+            "keyword": "cell\ncell",
             "name": "Exit cell\ncell 9704 to 9695",
             "to_room": null,
             "to_room_vnum": 9695

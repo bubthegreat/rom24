@@ -209,7 +209,9 @@ class StockWorld:
         with open(os.path.join(STOCK_AREA, "area.lst")) as fp:
             files = [w for w in fp.read().split() if w != "$"]
         for name in files:
-            with open(os.path.join(STOCK_AREA, name), encoding="latin-1") as fp:
+            # newline="": no universal-newline translation. Stock fopen(.., "r")
+            # reads a bare "\r" as itself, and fread_string skips it (db.c 2344).
+            with open(os.path.join(STOCK_AREA, name), encoding="latin-1", newline="") as fp:
                 self.load_file(name, StockReader(fp.read()))
         self.fix_exits()
 
