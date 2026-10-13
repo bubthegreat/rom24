@@ -24,6 +24,12 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
    - Suggested fix. Let `on_disconnect` leave a descriptor that is still in `merc.descriptor_list` to the next `process_input` pass, which already closes an inactive descriptor in list order (comm.py:62-72). `on_disconnect` would then close only a descriptor that is no longer listed.
    - Size: about 10 lines, plus a real-socket test of the prompt line. The I2 timer-reset tests (tests/gameplay/test_diff_fight_events.py) cover both close paths and must still pass.
 
+4. **The prod log level is never applied, and the log files never rotate** (wave 4 final fix wave and its re-review; `src/rom24/__init__.py` 17 and 59-80).
+   - The k8s ConfigMaps set `PYROM_LOG_LEVEL` (prod: WARNING). No code reads it. The code reads `ROM24_LOGGING_LEVEL`, and with that unset it logs at DEBUG. So every environment logs at DEBUG today.
+   - The `info` and `error` handlers are `RotatingFileHandler`s with no `maxBytes`, so `~/.rom24/info.log` and the error log never rotate. At DEBUG, in a container, the file grows until the pod restarts.
+   - Fix options: read `PYROM_LOG_LEVEL` as a fallback for `ROM24_LOGGING_LEVEL` (this changes prod to WARNING and hides the wave-4 INFO repair lines, so the owner decides when), and give both file handlers a `maxBytes` and a `backupCount`. The k8s side is the owner's.
+   - Not a parity item: stock writes its log to stderr only. Size: about 6 lines plus a test.
+
 ## Data
 
 1. **An area change to an object's extra-description keywords can leave a stale copy on carried objects** (wave 4 Task 5 fix rounds 2 and 3; `handler_item.split_index_tail` and `Items._read_from_pfile`).
