@@ -6,22 +6,22 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 686e7ab |
+| Port | git 4c57175 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 8 hunks not allowed (1 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
-| Steps | 1514, 1591 passes |
+| Steps | 1514, 1590 passes |
 
 ## Summary
 
 | Step | Command | Passes stock / port | RNG stock / port | Result |
 |---|---|---|---|---|
-| 1 | login Harnessimp | 13 / 13 |  | 4 hunks, telnet |
+| 1 | login Harnessimp | 13 / 13 |  | telnet |
 | 2 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 3 | Harnessimp: quit | 1 (closed) / 2 (closed) |  | 1 hunk, timing |
-| 4 | login Harnessimp | 6 / 6 |  | 3 hunks, telnet |
+| 3 | Harnessimp: quit | 1 (closed) / 1 (closed) |  | same |
+| 4 | login Harnessimp | 6 / 6 |  | telnet |
 | 5 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 6 | Harnessimp: rngseed 304 | 1 (prompt) / 1 (prompt) |  | same |
 | 7 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
@@ -218,7 +218,7 @@
 | 198 | Harnessimp: load mob 8321 | 1 (prompt) / 1 (prompt) |  | same |
 | 199 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
 | 200 | Harnessimp: purge oldstyle | 1 (prompt) / 1 (prompt) |  | same |
-| 201 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 448 / 448 | same |
+| 201 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 457 / 457 | same |
 | 202 | Harnessimp: rngseed 9030 | 1 (prompt) / 1 (prompt) |  | same |
 | 203 | Harnessimp: load mob 8000 | 1 (prompt) / 1 (prompt) |  | same |
 | 204 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
@@ -519,7 +519,7 @@
 | 499 | Harnessimp: load mob 4160 | 1 (prompt) / 1 (prompt) |  | same |
 | 500 | Harnessimp: look orc | 1 (prompt) / 1 (prompt) |  | same |
 | 501 | Harnessimp: purge orc | 1 (prompt) / 1 (prompt) |  | same |
-| 502 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 591 / 591 | same |
+| 502 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 581 / 581 | same |
 | 503 | Harnessimp: rngseed 9035 | 1 (prompt) / 1 (prompt) |  | same |
 | 504 | Harnessimp: load mob 9500 | 1 (prompt) / 1 (prompt) |  | same |
 | 505 | Harnessimp: look mage | 1 (prompt) / 1 (prompt) |  | same |
@@ -800,7 +800,7 @@
 | 780 | Harnessimp: load mob 9592 | 1 (prompt) / 1 (prompt) |  | same |
 | 781 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
 | 782 | Harnessimp: purge oldstyle | 1 (prompt) / 1 (prompt) |  | same |
-| 783 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3065 / 3065 | same |
+| 783 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3027 / 3027 | same |
 | 784 | Harnessimp: rngseed 9036 | 1 (prompt) / 1 (prompt) |  | same |
 | 785 | Harnessimp: load mob 9000 | 1 (prompt) / 1 (prompt) |  | same |
 | 786 | Harnessimp: look tridrone | 1 (prompt) / 1 (prompt) |  | same |
@@ -838,7 +838,7 @@
 | 818 | Harnessimp: load mob 9011 | 1 (prompt) / 1 (prompt) |  | same |
 | 819 | Harnessimp: look Primus | 1 (prompt) / 1 (prompt) |  | same |
 | 820 | Harnessimp: purge Primus | 1 (prompt) / 1 (prompt) |  | same |
-| 821 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 568 / 568 | same |
+| 821 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 597 / 597 | same |
 | 822 | Harnessimp: rngseed 9038 | 1 (prompt) / 1 (prompt) |  | same |
 | 823 | Harnessimp: load mob 901 | 1 (prompt) / 1 (prompt) |  | same |
 | 824 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
@@ -1048,7 +1048,7 @@
 | 1028 | Harnessimp: load mob 7204 | 1 (prompt) / 1 (prompt) |  | same |
 | 1029 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
 | 1030 | Harnessimp: purge oldstyle | 1 (prompt) / 1 (prompt) |  | same |
-| 1031 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 526 / 526 | same |
+| 1031 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 495 / 495 | same |
 | 1032 | Harnessimp: rngseed 9042 | 1 (prompt) / 1 (prompt) |  | same |
 | 1033 | Harnessimp: load mob 7900 | 1 (prompt) / 1 (prompt) |  | same |
 | 1034 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
@@ -1156,7 +1156,7 @@
 | 1136 | Harnessimp: load mob 112 | 1 (prompt) / 1 (prompt) |  | same |
 | 1137 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
 | 1138 | Harnessimp: purge oldstyle | 1 (prompt) / 1 (prompt) |  | same |
-| 1139 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 203 / 203 | same |
+| 1139 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 200 / 200 | same |
 | 1140 | Harnessimp: rngseed 9048 | 1 (prompt) / 1 (prompt) |  | same |
 | 1141 | Harnessimp: load mob 10401 | 1 (prompt) / 1 (prompt) |  | same |
 | 1142 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
@@ -1368,7 +1368,7 @@
 | 1348 | Harnessimp: load mob 10471 | 1 (prompt) / 1 (prompt) |  | same |
 | 1349 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
 | 1350 | Harnessimp: purge oldstyle | 1 (prompt) / 1 (prompt) |  | same |
-| 1351 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 7335 / 7335 | same |
+| 1351 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 7326 / 7326 | same |
 | 1352 | Harnessimp: rngseed 9049 | 1 (prompt) / 1 (prompt) |  | same |
 | 1353 | Harnessimp: load mob 2800 | 1 (prompt) / 1 (prompt) |  | same |
 | 1354 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
@@ -1444,7 +1444,7 @@
 | 1424 | Harnessimp: load mob 7814 | 1 (prompt) / 1 (prompt) |  | same |
 | 1425 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
 | 1426 | Harnessimp: purge oldstyle | 1 (prompt) / 1 (prompt) |  | same |
-| 1427 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 370 / 370 | same |
+| 1427 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 372 / 372 | same |
 | 1428 | Harnessimp: rngseed 9051 | 1 (prompt) / 1 (prompt) |  | same |
 | 1429 | Harnessimp: load mob 1601 | 1 (prompt) / 1 (prompt) |  | same |
 | 1430 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
@@ -1530,7 +1530,7 @@
 | 1510 | Harnessimp: load mob 1720 | 1 (prompt) / 1 (prompt) |  | same |
 | 1511 | Harnessimp: look oldstyle | 1 (prompt) / 1 (prompt) |  | same |
 | 1512 | Harnessimp: purge oldstyle | 1 (prompt) / 1 (prompt) |  | same |
-| 1513 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 620 / 620 | same |
+| 1513 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 623 / 623 | same |
 | 1514 | final drain | 60 / 60 |  | same |
 
 ## Steps
@@ -1539,14 +1539,18 @@
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WILL ECHO after 'Give me a password for Harnessimp: Please retype password: ', WONT ECHO after 'Give me a password for Harnessimp: Please retype password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp:␠
-Please retype password:␠
+Same on both (44 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
+Give me a password for Harnessimp:
+Please retype password:
 The following races are available:
   human elf dwarf giant
 What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
@@ -1587,69 +1591,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp: Please retype password: The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 1.1 (changed) NOT ALLOWED @@
--Give me a password for Harnessimp:␠
--Please retype password:␠
--The following races are available:
-+Give me a password for Harnessimp: Please retype password: The following races are available:
-@@ hunk 1.2 (changed) NOT ALLOWED @@
--What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-@@ hunk 1.3 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 1.4 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 2: `Harnessimp: prompt <<%h>>`
 
@@ -1671,9 +1616,7 @@ Prompt set to <<%h>>
 
 ### Step 3: `Harnessimp: quit`
 
-Passes: stock 1 (closed), port 2 (closed) (ran 2).
-
-Timing hunk 3.1 (Harnessimp): stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
+Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
 #### Harnessimp
 
@@ -1693,12 +1636,16 @@ Alas, all good things must come to an end.
 
 Passes: stock 6, port 6 (ran 6).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after 'By what name do you wish to be known? Password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (31 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 Welcome Immortal!
 
 You are responsible for following the laws of immortal behavior. These can
@@ -1728,53 +1675,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-Welcome Immortal!
-
-You are responsible for following the laws of immortal behavior. These can
-be found by typing 'help laws' or 'help commandments'.
-
-* Excessive loading is not allowed, and is grounds for deletion.
-
-* Asking for promotion is grounds for instant deletion.
-
-* Type 'help jobs' to get some idea of what you should be doing.
-
- it Return to continue]
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 4.1 (changed) NOT ALLOWED @@
-- [Hit Return to continue]
-+ it Return to continue]
-@@ hunk 4.2 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 4.3 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<<20>>
 ```
+
+</details>
 
 ### Step 5: `Harnessimp: prompt <<%h>>`
 
@@ -5362,7 +5266,7 @@ Same on both (2 lines).
 ### Step 201: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 448, port 448.
+RNG calls stock 457, port 457.
 
 #### Harnessimp
 
@@ -10858,7 +10762,7 @@ Same on both (2 lines).
 ### Step 502: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 591, port 591.
+RNG calls stock 581, port 581.
 
 #### Harnessimp
 
@@ -15961,7 +15865,7 @@ Same on both (2 lines).
 ### Step 783: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3065, port 3065.
+RNG calls stock 3027, port 3027.
 
 #### Harnessimp
 
@@ -16656,7 +16560,7 @@ Same on both (2 lines).
 ### Step 821: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 568, port 568.
+RNG calls stock 597, port 597.
 
 #### Harnessimp
 
@@ -20544,7 +20448,7 @@ Same on both (2 lines).
 ### Step 1031: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 526, port 526.
+RNG calls stock 495, port 495.
 
 #### Harnessimp
 
@@ -22512,7 +22416,7 @@ Same on both (2 lines).
 ### Step 1139: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 203, port 203.
+RNG calls stock 200, port 200.
 
 #### Harnessimp
 
@@ -26428,7 +26332,7 @@ Same on both (2 lines).
 ### Step 1351: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 7335, port 7335.
+RNG calls stock 7326, port 7326.
 
 #### Harnessimp
 
@@ -27830,7 +27734,7 @@ Same on both (2 lines).
 ### Step 1427: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 370, port 370.
+RNG calls stock 372, port 372.
 
 #### Harnessimp
 
@@ -29380,7 +29284,7 @@ Same on both (2 lines).
 ### Step 1513: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 620, port 620.
+RNG calls stock 623, port 623.
 
 #### Harnessimp
 
@@ -29409,19 +29313,16 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 1.1 | login Harnessimp | changed | Give me a password for Harnessimp:␠ / Please retype passwor… | Give me a password for Harnessimp: Please retype password: … | DIVERGENCE | Task 11 | The imp's new-password prompt and its retype get no \n\r after the typed line (stock comm.c 1751-1753 and 1782-1784). Smoke hunk 1.1; not fixed here. |
-| 1.2 | login Harnessimp | changed | What is your race (help for more information)? What is your… | What is your race (help for more information)? What is your… | DIVERGENCE | Task 11 | The class list ends "warrior ]:" in the port; stock joins the names with single spaces (comm.c 1884-1891). Smoke hunk 1.2. |
-| 1.3 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H" to the port's color codes. Smoke hunk 1.3. |
-| 1.4 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The port prints "Terminal Type is ANSI ..." after the motd; stock CON_READ_MOTD (comm.c 2062-2130) does not. Smoke hunk 1.4. |
-| 3.1 | Harnessimp: quit | timing | ended at pass 1 | ended at pass 2 | DIVERGENCE | Task 11 | The imp's `quit` closes the socket one pass late in the port (stock act_comm.c 1428 closes it in the same pass). Smoke hunk 3.1. |
-| 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | The imotd's "[Hit Return to continue]" loses "[H" (the second login, as an immortal). Smoke hunk 4.1. |
-| 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd after the imotd loses "[H" the same way. Smoke hunk 4.2. |
-| 4.3 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The terminal-type line again, at the imp's second login. Smoke hunk 4.3. |
+| - | - | - | - | - | none | | |
 
 ### Triage notes
 
 - **No DRIFT START.** 21 rngcheck steps, and stock and port agree in every one.
 - **Coverage (fix round 1, M1).** 488 mob indexes from 23 areas, reseeded per area, in room 1: load mob, `look <mob>` (its description, its condition and its equipment), purge.
-- **The 8 hunks not allowed are smoke's login hunks.** The census makes its imp the same way smoke does (create, quit, Levl 60, log in again), so smoke hunks 1.1-1.4, 3.1 and 4.1-4.3 show up here unchanged. Tasks 11 and 12 own them (smoke report triage). They do not block the census, so no temporary Allow was added.
-- **Timing.** Port and runner at 686e7ab (the round-5 runner, 8860fb0). The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches.
-- 1514 steps, 1591 passes on each server.
+- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
+  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
+  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
+  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
+- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts differ from the last committed report. They changed the same way on both servers. Every description text is the same as in that run.
+- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
+- 1514 steps, 1590 passes on each server.
