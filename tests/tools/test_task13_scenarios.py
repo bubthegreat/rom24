@@ -292,11 +292,13 @@ def test_settle_waits_again_while_a_tick_message_ended_the_wait():
 
 
 @pytest.mark.parametrize("module", [spells_30, spells_51])
-def test_the_tick_section_poisons_a_target_with_no_plague_and_runs_six_ticks(module):
+def test_the_tick_section_poisons_a_target_with_no_plague_and_runs_eight_ticks(module):
     """Review I1: the plague branch blocks the poison tick on the same
     character (update.c 740-806), so the plague goes on the beggar and the
-    poison on the kitten and the cleric; two players at level 1 are the
-    spread's victims; at least six ticks of 240 passes run."""
+    poison on the cleric; two players at level 1 are the spread's victims,
+    and (round 2, I2) HALF_SAVERS kittens stand at the spread's save
+    level, so they save half the time; at least eight ticks of 240 passes
+    run."""
     recorder = Recorder()
     module.steps(recorder)
     calls = recorder.calls
@@ -305,11 +307,15 @@ def test_the_tick_section_poisons_a_target_with_no_plague_and_runs_six_ticks(mod
     assert ("cmd", _spells.IMP, "advance %s 1" % _spells.OTHER) in tail
     assert ("cmd", _spells.IMP, "advance %s 1" % _spells.MAGE) in tail
     assert ("cmd", _spells.CLERIC, "cast plague %s" % _spells.MOB_KW) in tail
-    assert ("cmd", _spells.CLERIC, "cast poison %s" % _spells.REMOTE_KW) in tail
     assert ("cmd", _spells.CLERIC, "cast poison self") in tail
+    assert ("cmd", _spells.CLERIC, "cast poison %s" % _spells.REMOTE_KW) not in tail
+    half = {30: 19, 51: 35}[module.LEVEL]
+    assert _spells.spread_save_level(module.LEVEL) == half
+    kittens = [c for c in tail if c == ("cmd", _spells.IMP, "set char %s level %d" % (_spells.REMOTE_KW, half))]
+    assert len(kittens) == _spells.HALF_SAVERS == 6
     assert ("cmd", _spells.CLERIC, "cast poison %s" % _spells.MOB_KW) not in tail
     passes = sum(call[1] for call in tail if call[0] == "step")
-    assert passes >= _spells.TICKS * 240 == 1440
+    assert passes >= _spells.TICKS * 240 == 1920
 
 
 def test_calm_in_a_fight_runs_before_the_fightless_calm():
@@ -329,3 +335,31 @@ def test_a_self_lightning_breath_waits_out_its_daze():
     """Review minor 4: the daze halves the next casts' skill."""
     self_cast = [c for c in _spells.casts("lightning breath", 51) if c.arg == "self"][0]
     assert self_cast.after == [("step", str(_spells.DAZE_PASSES))]
+
+
+def test_dispel_magic_runs_until_a_buff_comes_off_the_mob():
+    """Review round 2, I1: dispel magic's own check_dispel lines."""
+    first = _spells.casts("dispel magic", 30)[0]
+    assert first.mob and first.until == _spells.DISPEL_HITS
+
+
+def test_ray_of_truth_has_an_evil_caster():
+    """Review round 2, minor 3: "The energy explodes inside you!"."""
+    evil = [c for c in _spells.casts("ray of truth", 51) if c.note == "an evil caster"]
+    assert evil and evil[0].setup == [("imp", "set char {caster} align -1000")]
+
+
+def test_a_give_up_is_noted_on_the_last_step():
+    """Review round 2, minor 4."""
+
+    class Noted(_Scripted):
+        def cmd(self, who, line):
+            step = super().cmd(who, line)
+            step.note = ""
+            self.last = step
+            return step
+
+    line = "cast 'cure blindness'"
+    session = Noted({line: ["Spell failed."]})
+    step = _spells.Sweep(session, 30, 1000).cast(_spells.CLERIC, "cure blindness", _spells.casts("cure blindness", 30)[0])
+    assert step.note.startswith("Task 13: GAVE UP after %d tries" % _spells.TRIES)

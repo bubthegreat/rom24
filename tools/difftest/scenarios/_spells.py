@@ -318,6 +318,13 @@ WIELDS_METAL = [
     "give %s %s" % (SMALL_SWORD[1], MOB_KW),
     "force %s wield %s" % (MOB_KW, SMALL_SWORD[1]),
 ]
+# magic.c spell_dispel_magic 2014-2186: the room lines for three of the
+# four buffs _buffs puts on the mob (bless has none).
+DISPEL_HITS = (
+    "no longer looks so mighty.",
+    "is no longer moving so quickly.",
+    "The white aura around",
+)
 # magic.c spell_heat_metal 3035-3162: each message whose branch sets
 # fail = FALSE.
 HEAT_METAL_HITS = (
@@ -356,8 +363,11 @@ def casts(spell, level):
             Cast(OTHER),
         ],
         "cancellation": [Cast(""), Cast(OTHER, setup=_buffs(OTHER)), _mob()],
+        # The mob saves half the time (magic.c spell_dispel_magic
+        # 2019-2024), so the block runs until a buff comes off it: the
+        # room lines of dispel magic's own check_dispel calls.
         "dispel magic": [
-            _mob(setup=_buffs(MOB_KW)),
+            _mob(setup=_buffs(MOB_KW), until=DISPEL_HITS),
             Cast(OTHER),
             Cast("self", setup=_buffs("{caster}")),
             Cast(""),
@@ -413,7 +423,20 @@ def casts(spell, level):
         "dispel evil": [_mob(mob_setup=EVIL_MOB), _mob(mob_setup=EVIL_MOB + LOW_HP), _mob(), Cast(OTHER), Cast("self"), Cast("")],
         "dispel good": [_mob(mob_setup=GOOD_MOB), _mob(mob_setup=GOOD_MOB + LOW_HP), _mob(), Cast(OTHER), Cast("self"), Cast("")],
         "harm": [_mob(), _mob(mob_setup=LOW_HP), Cast(OTHER), Cast("self"), Cast("")],
-        "ray of truth": [_mob(mob_setup=EVIL_MOB), _mob(), Cast(OTHER), Cast("self"), Cast("")],
+        "ray of truth": [
+            _mob(mob_setup=EVIL_MOB),
+            _mob(),
+            # An evil caster takes the ray itself (magic.c spell_ray_of_truth
+            # 3933-3937: "The energy explodes inside you!").
+            _mob(
+                setup=[("imp", "set char {caster} align -1000")],
+                cleanup=[("imp", "set char {caster} align 0")],
+                note="an evil caster",
+            ),
+            Cast(OTHER),
+            Cast("self"),
+            Cast(""),
+        ],
         "demonfire": [
             _mob(
                 setup=[("imp", "set char {caster} align -1000")],
@@ -538,6 +561,12 @@ class Sweep:
             step = self.block(caster, spell, cast, vnum, keyword)
             if not cast.until or step is None or any(text in stock_text(step) for text in cast.until):
                 return step
+        # Review round 2, minor 4: a give-up is visible in the report.
+        if hasattr(step, "note"):
+            step.note = "Task 13: GAVE UP after %d tries; stock never showed %s." % (
+                TRIES,
+                " or ".join(repr(text) for text in cast.until),
+            )
         return step
 
     def block(self, caster, spell, cast, vnum=MOB, keyword=MOB_KW):
@@ -620,10 +649,11 @@ def setup_players(s, level, seed, casters=(MAGE, CLERIC)):
 
 TICK = 240  # PULSE_TICK = 60 * PULSE_PER_SECOND (merc.h 147); stock's tick is fixed (update.c 1114-1118)
 TICK_STEP = 20  # passes between rngchecks while the plague and poison ticks run
-TICKS = 6  # ticks the section runs at least
+TICKS = 8  # ticks the section runs at least
 TICK_CAP = 40  # ticks it runs at most, waiting for every TICK_TEXTS line
 TICK_KEEPALIVE = 4  # ticks between the mortals' keepalive lines
-SICK_LEVEL = 1  # the spread victims' level
+SICK_LEVEL = 1  # the level-1 spread victims' level: they fail the save (5%)
+HALF_SAVERS = 6  # kittens whose save against the spread is 50%
 # update.c char_update: the plague carrier (750-751), the spread's
 # infection branch (781-782), and the poison tick (803-804), seen by
 # the room and by the poisoned player.
@@ -636,20 +666,38 @@ TICK_TEXTS = (
 )
 
 
+def spread_save_level(level):
+    """The level the spread's save is made at, for a plague a level-
+    ``level`` caster cast: af.level = level * 3/4 (magic.c spell_plague),
+    the spread's plague.level = af.level - 1, the save at plague.level - 2
+    (update.c 770, 778)."""
+    return level * 3 // 4 - 1 - 2
+
+
 def tick_section(sweep):
     """The plague and poison ticks (update.c char_update 740-806).
 
     The plague branch is an `if` and the poison tick its `else if`, so a
     plagued character never takes the poison tick: the plague goes on the
-    beggar, the poison on a kitten and on the cleric. All three casts
-    land (each is tried until stock shows it landed). The spread's
-    infection needs a failed save at the plague's level less 3 and
-    number_bits(4) == 0 (update.c 775-780), so the mage and the other
-    player are lowered to level 1 (`advance`) as its victims. The ticks
-    run at least TICKS ticks, and on until every TICK_TEXTS line has come
-    (at most TICK_CAP ticks), with an rngcheck every TICK_STEP passes.
-    The cleric casts: plague and poison are cleric spells at 17 and 12.
-    It runs last, since it lowers two players."""
+    beggar (level 1) and the poison on the cleric. Both casts land (each
+    is tried until stock shows it landed). The spread's infection needs a
+    failed save at the plague's level less 3 and number_bits(4) == 0
+    (update.c 778-780):
+
+    - the mage and the other player, lowered to level 1 (`advance`), fail
+      the save (its 5% floor), so they catch it and show "You feel hot
+      and feverish.";
+    - HALF_SAVERS kittens stand at that save level (the cleric's plague
+      is level * 3/4, the carrier's spread one less, the save two less
+      again: 19 at level 30, 35 at level 51), so each saves half the time
+      (magic.c saves_spell 216-240). A change of the save level moves
+      that roll: a save skips the number_bits(4) draw, so the rngcheck
+      sees it (review round 2, I2).
+
+    The ticks run at least TICKS ticks, and on until every TICK_TEXTS line
+    has come (at most TICK_CAP ticks), with an rngcheck every TICK_STEP
+    passes. The cleric casts: plague and poison are cleric spells at 17
+    and 12. It runs last, since it lowers two players."""
     s = sweep.s
     if sweep.level < LEVELS["plague"][1]:
         return
@@ -663,11 +711,14 @@ def tick_section(sweep):
         for stat in ("hp", "mana", "move"):
             s.cmd(IMP, "set char %s %s %d" % (who, stat, MOB_HP))
     sweep.fresh_mob(level=SICK_LEVEL)
-    sweep.fresh_mob(vnum=REMOTE_MOB, keyword=REMOTE_KW, level=SICK_LEVEL, purge=False)
+    half = spread_save_level(sweep.level)
+    for _ in range(HALF_SAVERS):
+        # each new kitten is the first "kitten" in the room (char_to_room
+        # puts it at the head of the list, handler.c char_to_room)
+        sweep.fresh_mob(vnum=REMOTE_MOB, keyword=REMOTE_KW, level=half, purge=False)
     s.cmd(IMP, "restore room")
     for line, landed in (
         ("cast plague %s" % MOB_KW, "screams in agony as plague sores erupt"),
-        ("cast poison %s" % REMOTE_KW, "looks very ill."),
         ("cast poison self", "You feel very sick."),
     ):
         for _ in range(TRIES):
@@ -680,6 +731,9 @@ def tick_section(sweep):
             s.cmd(IMP, "stat char %s" % caster)
             if step is None or landed in stock_text(step):
                 break
+        else:
+            if hasattr(step, "note"):
+                step.note = "Task 13: GAVE UP after %d tries; stock never showed %r." % (TRIES, landed)
     s.rngcheck()
     s.seed(sweep.next_seed())
     seen = set()
@@ -695,10 +749,13 @@ def tick_section(sweep):
                 s.wait_out(who)
         if ticks >= TICKS and (step is None or len(seen) == len(TICK_TEXTS)):
             break
+    if step is not None and len(seen) < len(TICK_TEXTS) and hasattr(step, "note"):
+        step.note = "Task 13: the ticks stopped at TICK_CAP without %s." % sorted(set(TICK_TEXTS) - seen)
     for who in (caster, *sick):
         s.cmd(IMP, "stat char %s" % who)
     s.cmd(IMP, "stat char %s" % MOB_KW)
-    s.cmd(IMP, "stat char %s" % REMOTE_KW)
+    for n in range(1, HALF_SAVERS + 1):
+        s.cmd(IMP, "stat char %d.%s" % (n, REMOTE_KW))
     s.cmd(IMP, "restore room")
 
 
