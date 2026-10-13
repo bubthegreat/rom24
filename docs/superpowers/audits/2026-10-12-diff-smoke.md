@@ -6,26 +6,26 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 090b9c5 |
+| Port | git 048a42e |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 12 hunks not allowed (1 timing), 0 allowed |
+| Result | exit 1: 4 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8 |
-| Steps | 21, 158 passes |
+| Steps | 21, 157 passes |
 
 ## Summary
 
 | Step | Command | Passes stock / port | RNG stock / port | Result |
 |---|---|---|---|---|
-| 1 | login Harnessimp | 13 / 13 |  | 4 hunks, telnet |
+| 1 | login Harnessimp | 13 / 13 |  | 1 hunk, telnet |
 | 2 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 3 | Harnessimp: quit | 1 (closed) / 2 (closed) |  | 1 hunk, timing |
-| 4 | login Harnessimp | 6 / 6 |  | 3 hunks, telnet |
+| 3 | Harnessimp: quit | 1 (closed) / 1 (closed) |  | same |
+| 4 | login Harnessimp | 6 / 6 |  | 2 hunks, telnet |
 | 5 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 6 | Harnessimp: rngseed 1001 | 1 (prompt) / 1 (prompt) |  | same |
 | 7 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
-| 8 | login Harnessmort | 13 / 13 |  | 4 hunks, telnet |
+| 8 | login Harnessmort | 13 / 13 |  | 1 hunk, telnet |
 | 9 | Harnessmort: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 10 | Harnessmort: look | 1 (prompt) / 1 (prompt) |  | same |
 | 11 | Harnessmort: score | 1 (prompt) / 1 (prompt) |  | same |
@@ -37,7 +37,7 @@
 | 17 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 22 / 22 | same |
 | 18 | Harnessmort: save | 1 (prompt) / 1 (prompt) |  | same |
 | 19 | Harnessmort: wait_out | 49 (prompt) / 49 (prompt) |  | same |
-| 20 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 94 / 94 | same |
+| 20 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 77 / 77 | same |
 | 21 | final drain | 60 / 60 |  | same |
 
 ## Steps
@@ -46,14 +46,14 @@
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WILL ECHO after 'Give me a password for Harnessimp: Please retype password: ', WONT ECHO after 'Give me a password for Harnessimp: Please retype password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''.
 
 #### Harnessimp
 
 <table><tr><th>stock</th><th>port</th></tr>
 <tr><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp:␠
-Please retype password:␠
+Give me a password for Harnessimp:
+Please retype password:
 The following races are available:
   human elf dwarf giant
 What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
@@ -95,9 +95,11 @@ A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
 &lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp: Please retype password: The following races are available:
+Give me a password for Harnessimp:
+Please retype password:
+The following races are available:
   human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
 You may be good, neutral, or evil.
 Which alignment (G/N/E)?
 Do you wish to customize this character?
@@ -133,29 +135,14 @@ school.  If you have been here before and want to go directly to the arena,
 go south.
 
 A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
 You have no unread notes.
 
 &lt;20hp 100m 100mv&gt;</pre></td></tr></table>
 
 ```diff
 @@ hunk 1.1 (changed) NOT ALLOWED @@
--Give me a password for Harnessimp:␠
--Please retype password:␠
--The following races are available:
-+Give me a password for Harnessimp: Please retype password: The following races are available:
-@@ hunk 1.2 (changed) NOT ALLOWED @@
--What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-@@ hunk 1.3 (changed) NOT ALLOWED @@
 -[Hit Return to continue]
 +it Return to continue]
-@@ hunk 1.4 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
 ```
 
 ### Step 2: `Harnessimp: prompt <<%h>>`
@@ -178,9 +165,7 @@ Prompt set to <<%h>>
 
 ### Step 3: `Harnessimp: quit`
 
-Passes: stock 1 (closed), port 2 (closed) (ran 2).
-
-Timing hunk 3.1 (Harnessimp): stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
+Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
 #### Harnessimp
 
@@ -200,7 +185,7 @@ Alas, all good things must come to an end.
 
 Passes: stock 6, port 6 (ran 6).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after 'By what name do you wish to be known? Password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''.
 
 #### Harnessimp
 
@@ -263,9 +248,6 @@ school.  If you have been here before and want to go directly to the arena,
 go south.
 
 A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
 You have no unread notes.
 
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
@@ -277,10 +259,6 @@ You have no unread notes.
 @@ hunk 4.2 (changed) NOT ALLOWED @@
 -[Hit Return to continue]
 +it Return to continue]
-@@ hunk 4.3 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
 ```
 
 ### Step 5: `Harnessimp: prompt <<%h>>`
@@ -342,7 +320,7 @@ RNG calls: N
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessmort: stock WILL ECHO after 'Give me a password for Harnessmort: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessmort: ', WILL ECHO after 'Give me a password for Harnessmort: Please retype password: ', WONT ECHO after 'Give me a password for Harnessmort: Please retype password: '.
+Telnet differs for Harnessmort: stock WILL ECHO after 'Give me a password for Harnessmort: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessmort: ', WONT ECHO after ''.
 
 #### Harnessimp
 
@@ -363,8 +341,8 @@ Harnessmort has entered the game.
 
 <table><tr><th>stock</th><th>port</th></tr>
 <tr><td><pre>By what name do you wish to be known? Did I get that right, Harnessmort (Y/N)? New character.
-Give me a password for Harnessmort:␠
-Please retype password:␠
+Give me a password for Harnessmort:
+Please retype password:
 The following races are available:
   human elf dwarf giant
 What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
@@ -407,9 +385,11 @@ Harnessimp the Swordpupil is here.
 You have no unread notes.
 
 &lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Harnessmort (Y/N)? New character.
-Give me a password for Harnessmort: Please retype password: The following races are available:
+Give me a password for Harnessmort:
+Please retype password:
+The following races are available:
   human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
 You may be good, neutral, or evil.
 Which alignment (G/N/E)?
 Do you wish to customize this character?
@@ -446,29 +426,14 @@ go south.
 
 A sign warns 'You may not pass these doors once you have passed level 5.'
 Harnessimp the Swordpupil is here.
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
 You have no unread notes.
 
 &lt;20hp 100m 100mv&gt;</pre></td></tr></table>
 
 ```diff
 @@ hunk 8.1 (changed) NOT ALLOWED @@
--Give me a password for Harnessmort:␠
--Please retype password:␠
--The following races are available:
-+Give me a password for Harnessmort: Please retype password: The following races are available:
-@@ hunk 8.2 (changed) NOT ALLOWED @@
--What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-@@ hunk 8.3 (changed) NOT ALLOWED @@
 -[Hit Return to continue]
 +it Return to continue]
-@@ hunk 8.4 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
 ```
 
 ### Step 9: `Harnessmort: prompt <<%h>>`
@@ -717,7 +682,7 @@ Same on both (2 lines).
 ### Step 20: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 94, port 94.
+RNG calls stock 77, port 77.
 
 #### Harnessimp
 
@@ -746,30 +711,21 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 1.1 | login Harnessimp | changed | Give me a password for Harnessimp:␠ / Please retype passwor… | Give me a password for Harnessimp: Please retype password: … | DIVERGENCE | Task 11 | Stock writes \n\r when a new password is typed (comm.c 1751-1753, CON_GET_NEW_PASSWORD) and again on the retype (1782-1784, CON_CONFIRM_NEW_PASSWORD). The port's nanny con_get_new_password and con_confirm_new_password write none, so the next prompt shares the line. |
-| 1.2 | login Harnessimp | changed | What is your race (help for more information)? What is your… | What is your race (help for more information)? What is your… | DIVERGENCE | Task 11 | The class list ends "warrior ]:" in the port. Stock joins the names with single spaces and no trailing one (comm.c 1884-1891). Port nanny.py 330-333 sends "%s " per class. |
-| 1.3 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H": the port's color table reads it as a pyom code and sends ESC[H (cursor home, miniboa/colors.py 302). A real client sees the cursor jump. Root cause is help text going through color conversion, so the help sweep owns it; Task 11 sees it at every login. |
-| 1.4 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The port's con_read_motd ends with \n\n and do_term(""). Stock CON_READ_MOTD (comm.c 2062-2130) prints no terminal line. The rulings keep the `term` command, not a line at login; if the owner counts this as part of `term`, it becomes PORT-DESIGN with an Allow. |
-| 3.1 | Harnessimp: quit | timing | ended at pass 1 | ended at pass 2 | DIVERGENCE | Task 11 | `quit` closes the connection in pass 1 on stock and in pass 2 on the port; the text is the same. Stock do_quit calls close_socket in the pass the line runs (act_comm.c 1428). The controller ruled this a real divergence (fix round 1). |
-| 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | Same "[H" color-code bug as 1.3, in the imotd that an immortal reads. |
-| 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same as 1.3: the motd after the imotd. |
-| 4.3 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | Same login terminal line as 1.4, for a returning character. |
-| 8.1 | login Harnessmort | changed | Give me a password for Harnessmort:␠ / Please retype passwo… | Give me a password for Harnessmort: Please retype password:… | DIVERGENCE | Task 11 | Same missing \n\r after each new password as 1.1, for the second character. |
-| 8.2 | login Harnessmort | changed | What is your race (help for more information)? What is your… | What is your race (help for more information)? What is your… | DIVERGENCE | Task 11 | Same class-list trailing space as 1.2. |
-| 8.3 | login Harnessmort | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" color-code bug as 1.3. |
-| 8.4 | login Harnessmort | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | Same login terminal line as 1.4. |
+| 1.1 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H": the port's color table reads "[H" in help text as a pyom code and sends ESC[H (cursor home, miniboa/colors.py). Help text should not go through color conversion; the help sweep (Task 12) owns it, as smoke triage assigned. Every login reads the motd. |
+| 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the imotd at Harnessimp's login. |
+| 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at Harnessimp's login. |
+| 8.1 | login Harnessmort | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | Same "[H" bug as 1.1, in the motd at Harnessmort's login. |
 
 ### Triage notes
 
-- **No DRIFT START.** Every `rngcheck` agrees: 0 / 0 right after the seed, 22 / 22 after the mortal's creation and again after the commands, and 94 / 94 after the save and its wait.
-- **The wait after `save` matches.** `wait_out` (step 19) took 49 passes on both servers: stock's `WAIT_STATE(ch, 4 * PULSE_VIOLENCE)` (act_comm.c 1456) is 48 passes, and the empty line runs in the pass after it ends.
-- **No lagged step.** Every command's prompt came in pass 1 on both servers. The final drain ran 60 quiet passes and caught no late output.
-- **Telnet differs (steps 1, 4 and 8, a note only).**
-  - Stock sends IAC WILL ECHO after the password prompt, and IAC WONT ECHO at the start of the next line, after its \n\r.
-  - The port also sends IAC DO TTYPE and IAC DO NAWS after the greeting, and a second IAC WILL ECHO at the retype prompt.
-  - The port sends its IAC WONT ECHO on the password line: the place follows hunks 1.1 and 8.1, the missing \n\r.
-  - The client answers none of them, so the port keeps its defaults (ANSI, 80 columns, 24 rows).
-  - Neither server sends GA: COMM_TELNET_GA is off for new characters (item 26).
-- **Fixed in the harness, not the port.** The port's first-player promotion (nanny.py 663-676) makes the first character in an empty player dir an implementor. Stock has no such promotion, and a live player dir is never empty, so the runner keeps a marker file in the port's temp player dir. No Global Constraints ruling names this port extra.
-- **Greeting.** Both servers' greetings are stripped up to "By what name", as the brief says.
-- The run is reproducible: a second run with the same seed gave a byte-identical report.
+Re-run by Task 11 after its fixes (git 048a42e).
+
+- **Fixed by Task 11.** The earlier run's Task 11 hunks are gone:
+  - 1.1 and 8.1: CON_GET_NEW_PASSWORD and CON_CONFIRM_NEW_PASSWORD now write "\n\r" first (comm.c 1751-1753, 1782-1784).
+  - 1.2 and 8.2: the class list joins with single spaces (comm.c 1884-1891).
+  - 1.4, 4.3 and 8.4: CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130).
+  - 3.1: `quit` now closes the connection in pass 1 on both servers. close_socket closes the OS socket itself (comm.c 1022), so miniboa's next poll only drops the client.
+- **Left for Task 12.** The four hunks above are the "[H" color-code bug in the motd and imotd text (smoke triage, 1.3).
+- **No DRIFT START.** Every rngcheck agrees: 0 / 0, 22 / 22, 22 / 22 and 77 / 77. The last count was 94 before: `quit` now ends a pass sooner, so every later pass comes one pass earlier on the virtual clock, on both servers.
+- **The wait after `save` matches:** 49 passes on both servers.
+- **Telnet (a note only).** Both servers now send IAC WILL ECHO once, at "Give me a password", and IAC WONT ECHO after the "\n\r" of the retyped password (and of the old password). The port also sends IAC DO TTYPE and DO NAWS after the greeting, for its `term` command (Global Constraints, port extras kept: "The mortal commands `scan` ..., `term` and `authenticator`").
