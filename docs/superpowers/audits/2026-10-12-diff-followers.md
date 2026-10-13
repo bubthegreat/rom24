@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 969ea3d |
+| Port | git 89447c0 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
-| Telnet differs | 1, 4, 6, 8, 10, 191, 211, 216 |
-| Steps | 271, 1283 passes |
+| Telnet differs | 1, 4, 6, 8, 10, 199, 219, 224 |
+| Steps | 279, 1327 passes |
 
 ## Summary
 
@@ -82,213 +82,221 @@
 | 62 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
 | 63 | Lodestar: group Third | 1 (prompt) / 1 (prompt) |  | same |
 | 64 | Lodestar: group Lodestar | 1 (prompt) / 1 (prompt) |  | same |
-| 65 | Lodestar: group | 1 (prompt) / 1 (prompt) |  | same |
-| 66 | Friend: group Third | 1 (prompt) / 1 (prompt) |  | same |
-| 67 | Friend: group | 1 (prompt) / 1 (prompt) |  | same |
-| 68 | Third: group | 1 (prompt) / 1 (prompt) |  | same |
-| 69 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 89 / 89 | same |
-| 70 | Harnessimp: rngseed 154003 | 1 (prompt) / 1 (prompt) |  | same |
-| 71 | Harnessimp: set char Lodestar gold 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 72 | Harnessimp: set char Lodestar silver 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 73 | Lodestar: split | 1 (prompt) / 1 (prompt) |  | same |
-| 74 | Lodestar: split 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 75 | Lodestar: split 0 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 76 | Lodestar: split -5 | 1 (prompt) / 1 (prompt) |  | same |
-| 77 | Lodestar: split 5 -1 | 1 (prompt) / 1 (prompt) |  | same |
-| 78 | Lodestar: split 1000 | 1 (prompt) / 1 (prompt) |  | same |
-| 79 | Lodestar: split 0 1000 | 1 (prompt) / 1 (prompt) |  | same |
-| 80 | Lodestar: split 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 81 | Lodestar: split 0 50 | 1 (prompt) / 1 (prompt) |  | same |
-| 82 | Lodestar: split 31 7 | 1 (prompt) / 1 (prompt) |  | same |
-| 83 | Lodestar: split 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 84 | Lodestar: split abc | 1 (prompt) / 1 (prompt) |  | same |
-| 85 | Lodestar: worth | 1 (prompt) / 1 (prompt) |  | same |
-| 86 | Friend: worth | 1 (prompt) / 1 (prompt) |  | same |
-| 87 | Third: worth | 1 (prompt) / 1 (prompt) |  | same |
-| 88 | Third: split 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 89 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
-| 90 | Lodestar: group Third | 1 (prompt) / 1 (prompt) |  | same |
-| 91 | Lodestar: split 10 | 1 (prompt) / 1 (prompt) |  | same |
-| 92 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
-| 93 | Lodestar: group Third | 1 (prompt) / 1 (prompt) |  | same |
-| 94 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 186 / 186 | same |
-| 95 | Harnessimp: rngseed 154004 | 1 (prompt) / 1 (prompt) |  | same |
-| 96 | Harnessimp: transfer Lodestar 3031 | 1 (prompt) / 1 (prompt) |  | same |
-| 97 | Harnessimp: transfer Friend 3031 | 1 (prompt) / 1 (prompt) |  | same |
-| 98 | Harnessimp: transfer Third 3031 | 1 (prompt) / 1 (prompt) |  | same |
-| 99 | Harnessimp: goto 3031 | 1 (prompt) / 1 (prompt) |  | same |
-| 100 | Harnessimp: set skill Lodestar haggle 60 | 1 (prompt) / 1 (prompt) |  | same |
-| 101 | Harnessimp: set char Lodestar gold 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 102 | Harnessimp: set char Lodestar silver 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 103 | Lodestar: list | 1 (prompt) / 1 (prompt) |  | same |
-| 104 | Lodestar: list wolf | 1 (prompt) / 1 (prompt) |  | same |
-| 105 | Lodestar: buy | 1 (prompt) / 1 (prompt) |  | same |
-| 106 | Lodestar: buy nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 107 | Lodestar: buy wolf | 1 (prompt) / 1 (prompt) |  | same |
-| 108 | Lodestar: sell wolf | 1 (prompt) / 1 (prompt) |  | same |
-| 109 | Lodestar: value wolf | 1 (prompt) / 1 (prompt) |  | same |
-| 110 | Harnessimp: set char Lodestar gold 20 | 1 (prompt) / 1 (prompt) |  | same |
-| 111 | Third: buy rottweiler | 1 (prompt) / 1 (prompt) |  | same |
-| 112 | Harnessimp: set char Third gold 20 | 1 (prompt) / 1 (prompt) |  | same |
-| 113 | Third: buy rottweiler | 1 (prompt) / 1 (prompt) |  | same |
-| 114 | Lodestar: buy wolf Rover | 1 (prompt) / 1 (prompt) |  | same |
-| 115 | Lodestar: buy puppy | 1 (prompt) / 1 (prompt) |  | same |
-| 116 | Lodestar: worth | 1 (prompt) / 1 (prompt) |  | same |
-| 117 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
-| 118 | Lodestar: look rover | 1 (prompt) / 1 (prompt) |  | same |
-| 119 | Lodestar: list | 1 (prompt) / 1 (prompt) |  | same |
-| 120 | Harnessimp: stat mob rover | 1 (prompt) / 1 (prompt) |  | same |
-| 121 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 99 / 99 | same |
-| 122 | Harnessimp: rngseed 154005 | 1 (prompt) / 1 (prompt) |  | same |
-| 123 | Lodestar: order | 1 (prompt) / 1 (prompt) |  | same |
-| 124 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 125 | Lodestar: order rover | 1 (prompt) / 1 (prompt) |  | same |
-| 126 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 127 | Lodestar: order nobody sit | 1 (prompt) / 1 (prompt) |  | same |
-| 128 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 129 | Lodestar: order self sit | 1 (prompt) / 1 (prompt) |  | same |
-| 130 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 131 | Lodestar: order Friend sit | 1 (prompt) / 1 (prompt) |  | same |
-| 132 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 133 | Lodestar: order rover delete | 1 (prompt) / 1 (prompt) |  | same |
-| 134 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 135 | Lodestar: order rover sit | 1 (prompt) / 1 (prompt) |  | same |
-| 136 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 137 | Lodestar: order all stand | 1 (prompt) / 1 (prompt) |  | same |
-| 138 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 139 | Lodestar: order rover follow Friend | 1 (prompt) / 1 (prompt) |  | same |
-| 140 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 141 | Lodestar: order rover group | 1 (prompt) / 1 (prompt) |  | same |
-| 142 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 143 | Lodestar: order all say woof | 1 (prompt) / 1 (prompt) |  | same |
-| 144 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 145 | Friend: order rover sit | 1 (prompt) / 1 (prompt) |  | same |
-| 146 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 147 | Lodestar: group rover | 1 (prompt) / 1 (prompt) |  | same |
-| 148 | Lodestar: group | 1 (prompt) / 1 (prompt) |  | same |
-| 149 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
-| 150 | Lodestar: split 9 | 1 (prompt) / 1 (prompt) |  | same |
-| 151 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
-| 152 | Lodestar: south | 1 (prompt) / 1 (prompt) |  | same |
-| 153 | Lodestar: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 154 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 155 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 156 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 157 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
-| 158 | Lodestar: recall | 1 (prompt) / 1 (prompt) |  | same |
-| 159 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 160 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
-| 161 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 162 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 540 / 540 | same |
-| 163 | Harnessimp: rngseed 154006 | 1 (prompt) / 1 (prompt) |  | same |
-| 164 | Harnessimp: transfer Third 9621 | 1 (prompt) / 1 (prompt) |  | same |
-| 165 | Harnessimp: set char Third gold 200 | 1 (prompt) / 1 (prompt) |  | same |
-| 166 | Harnessimp: advance Third 30 | 1 (prompt) / 1 (prompt) |  | same |
-| 167 | Third: list | 1 (prompt) / 1 (prompt) |  | same |
-| 168 | Third: buy eagle | 1 (prompt) / 1 (prompt) |  | same |
-| 169 | Third: buy tiger | 1 (prompt) / 1 (prompt) |  | same |
-| 170 | Third: look | 1 (prompt) / 1 (prompt) |  | same |
-| 171 | Third: group | 1 (prompt) / 1 (prompt) |  | same |
-| 172 | Harnessimp: transfer Third 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 173 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 336 / 336 | same |
-| 174 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 175 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 176 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 177 | Harnessimp: rngseed 154007 | 1 (prompt) / 1 (prompt) |  | same |
-| 178 | Harnessimp: set skill Harnessimp all 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 179 | Harnessimp: set char Harnessimp mana 30000 | 1 (prompt) / 1 (prompt) |  | same |
-| 180 | Harnessimp: restore Harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 181 | Harnessimp: cast armor rover | 1 (prompt) / 1 (prompt) |  | same |
-| 182 | Harnessimp: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 183 | Harnessimp: cast 'giant strength' rover | 1 (prompt) / 1 (prompt) |  | same |
-| 184 | Harnessimp: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 185 | Harnessimp: set char rover gold 7 | 1 (prompt) / 1 (prompt) |  | same |
-| 186 | Harnessimp: stat mob rover | 1 (prompt) / 1 (prompt) |  | same |
-| 187 | Lodestar: save | 1 (prompt) / 1 (prompt) |  | same |
-| 188 | Lodestar: wait_out | 49 (prompt) / 49 (prompt) |  | same |
-| 189 | Lodestar: quit | 1 (closed) / 1 (closed) |  | same |
-| 190 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 191 | login Lodestar | 5 / 5 |  | telnet |
-| 192 | Lodestar: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 193 | Lodestar: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 194 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
-| 195 | Lodestar: group | 1 (prompt) / 1 (prompt) |  | same |
-| 196 | Lodestar: look rover | 1 (prompt) / 1 (prompt) |  | same |
-| 197 | Harnessimp: stat mob rover | 1 (prompt) / 1 (prompt) |  | same |
-| 198 | Lodestar: order rover sit | 1 (prompt) / 1 (prompt) |  | same |
-| 199 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 200 | Lodestar: order rover stand | 1 (prompt) / 1 (prompt) |  | same |
-| 201 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 202 | Lodestar: north | 1 (prompt) / 1 (prompt) |  | same |
-| 203 | Lodestar: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 204 | Lodestar: south | 1 (prompt) / 1 (prompt) |  | same |
-| 205 | Lodestar: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 206 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1861 / 1861 | same |
-| 207 | Harnessimp: rngseed 154008 | 1 (prompt) / 1 (prompt) |  | same |
-| 208 | Lodestar: order rover south | 1 (prompt) / 1 (prompt) |  | same |
+| 65 | Lodestar: group Harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 66 | Lodestar: group | 1 (prompt) / 1 (prompt) |  | same |
+| 67 | Friend: group Third | 1 (prompt) / 1 (prompt) |  | same |
+| 68 | Friend: group | 1 (prompt) / 1 (prompt) |  | same |
+| 69 | Third: group | 1 (prompt) / 1 (prompt) |  | same |
+| 70 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 89 / 89 | same |
+| 71 | Harnessimp: rngseed 154003 | 1 (prompt) / 1 (prompt) |  | same |
+| 72 | Harnessimp: set char Lodestar gold 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 73 | Harnessimp: set char Lodestar silver 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 74 | Lodestar: split | 1 (prompt) / 1 (prompt) |  | same |
+| 75 | Lodestar: split 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 76 | Lodestar: split 0 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 77 | Lodestar: split -5 | 1 (prompt) / 1 (prompt) |  | same |
+| 78 | Lodestar: split 5 -1 | 1 (prompt) / 1 (prompt) |  | same |
+| 79 | Lodestar: split 1000 | 1 (prompt) / 1 (prompt) |  | same |
+| 80 | Lodestar: split 0 1000 | 1 (prompt) / 1 (prompt) |  | same |
+| 81 | Lodestar: split 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 82 | Lodestar: split 0 50 | 1 (prompt) / 1 (prompt) |  | same |
+| 83 | Lodestar: split 31 7 | 1 (prompt) / 1 (prompt) |  | same |
+| 84 | Lodestar: split 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 85 | Lodestar: split abc | 1 (prompt) / 1 (prompt) |  | same |
+| 86 | Lodestar: worth | 1 (prompt) / 1 (prompt) |  | same |
+| 87 | Friend: worth | 1 (prompt) / 1 (prompt) |  | same |
+| 88 | Third: worth | 1 (prompt) / 1 (prompt) |  | same |
+| 89 | Third: split 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 90 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
+| 91 | Lodestar: group Third | 1 (prompt) / 1 (prompt) |  | same |
+| 92 | Lodestar: split 10 | 1 (prompt) / 1 (prompt) |  | same |
+| 93 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
+| 94 | Lodestar: group Third | 1 (prompt) / 1 (prompt) |  | same |
+| 95 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 186 / 186 | same |
+| 96 | Harnessimp: rngseed 154004 | 1 (prompt) / 1 (prompt) |  | same |
+| 97 | Harnessimp: transfer Lodestar 3031 | 1 (prompt) / 1 (prompt) |  | same |
+| 98 | Harnessimp: transfer Friend 3031 | 1 (prompt) / 1 (prompt) |  | same |
+| 99 | Harnessimp: transfer Third 3031 | 1 (prompt) / 1 (prompt) |  | same |
+| 100 | Harnessimp: goto 3031 | 1 (prompt) / 1 (prompt) |  | same |
+| 101 | Harnessimp: set skill Lodestar haggle 60 | 1 (prompt) / 1 (prompt) |  | same |
+| 102 | Harnessimp: set char Lodestar gold 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 103 | Harnessimp: set char Lodestar silver 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 104 | Lodestar: list | 1 (prompt) / 1 (prompt) |  | same |
+| 105 | Lodestar: list wolf | 1 (prompt) / 1 (prompt) |  | same |
+| 106 | Lodestar: buy | 1 (prompt) / 1 (prompt) |  | same |
+| 107 | Lodestar: buy nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 108 | Lodestar: buy wolf | 1 (prompt) / 1 (prompt) |  | same |
+| 109 | Lodestar: sell wolf | 1 (prompt) / 1 (prompt) |  | same |
+| 110 | Lodestar: value wolf | 1 (prompt) / 1 (prompt) |  | same |
+| 111 | Harnessimp: set char Lodestar gold 20 | 1 (prompt) / 1 (prompt) |  | same |
+| 112 | Third: buy rottweiler | 1 (prompt) / 1 (prompt) |  | same |
+| 113 | Harnessimp: set char Third gold 20 | 1 (prompt) / 1 (prompt) |  | same |
+| 114 | Third: buy rottweiler | 1 (prompt) / 1 (prompt) |  | same |
+| 115 | Lodestar: buy wolf Rover | 1 (prompt) / 1 (prompt) |  | same |
+| 116 | Lodestar: buy puppy | 1 (prompt) / 1 (prompt) |  | same |
+| 117 | Lodestar: worth | 1 (prompt) / 1 (prompt) |  | same |
+| 118 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
+| 119 | Lodestar: look rover | 1 (prompt) / 1 (prompt) |  | same |
+| 120 | Lodestar: list | 1 (prompt) / 1 (prompt) |  | same |
+| 121 | Harnessimp: stat mob rover | 1 (prompt) / 1 (prompt) |  | same |
+| 122 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 190 / 190 | same |
+| 123 | Harnessimp: rngseed 154005 | 1 (prompt) / 1 (prompt) |  | same |
+| 124 | Lodestar: order | 1 (prompt) / 1 (prompt) |  | same |
+| 125 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 126 | Lodestar: order rover | 1 (prompt) / 1 (prompt) |  | same |
+| 127 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 128 | Lodestar: order nobody sit | 1 (prompt) / 1 (prompt) |  | same |
+| 129 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 130 | Lodestar: order self sit | 1 (prompt) / 1 (prompt) |  | same |
+| 131 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 132 | Lodestar: order Friend sit | 1 (prompt) / 1 (prompt) |  | same |
+| 133 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 134 | Lodestar: order rover delete | 1 (prompt) / 1 (prompt) |  | same |
+| 135 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 136 | Lodestar: order rover sit | 1 (prompt) / 1 (prompt) |  | same |
+| 137 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 138 | Lodestar: order all stand | 1 (prompt) / 1 (prompt) |  | same |
+| 139 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 140 | Lodestar: order rover follow Friend | 1 (prompt) / 1 (prompt) |  | same |
+| 141 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 142 | Lodestar: order rover group | 1 (prompt) / 1 (prompt) |  | same |
+| 143 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 144 | Lodestar: order all say woof | 1 (prompt) / 1 (prompt) |  | same |
+| 145 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 146 | Friend: order rover sit | 1 (prompt) / 1 (prompt) |  | same |
+| 147 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 148 | Lodestar: group rover | 1 (prompt) / 1 (prompt) |  | same |
+| 149 | Lodestar: group | 1 (prompt) / 1 (prompt) |  | same |
+| 150 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
+| 151 | Lodestar: split 9 | 1 (prompt) / 1 (prompt) |  | same |
+| 152 | Lodestar: group Friend | 1 (prompt) / 1 (prompt) |  | same |
+| 153 | Lodestar: south | 1 (prompt) / 1 (prompt) |  | same |
+| 154 | Lodestar: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 155 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 156 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 157 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 158 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
+| 159 | Lodestar: recall | 1 (prompt) / 1 (prompt) |  | same |
+| 160 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 161 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
+| 162 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 163 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 540 / 540 | same |
+| 164 | Harnessimp: rngseed 154006 | 1 (prompt) / 1 (prompt) |  | same |
+| 165 | Harnessimp: transfer Third 9621 | 1 (prompt) / 1 (prompt) |  | same |
+| 166 | Harnessimp: set char Third gold 200 | 1 (prompt) / 1 (prompt) |  | same |
+| 167 | Harnessimp: advance Third 30 | 1 (prompt) / 1 (prompt) |  | same |
+| 168 | Third: list | 1 (prompt) / 1 (prompt) |  | same |
+| 169 | Third: buy eagle | 1 (prompt) / 1 (prompt) |  | same |
+| 170 | Third: buy tiger | 1 (prompt) / 1 (prompt) |  | same |
+| 171 | Third: look | 1 (prompt) / 1 (prompt) |  | same |
+| 172 | Third: group | 1 (prompt) / 1 (prompt) |  | same |
+| 173 | Harnessimp: transfer Third 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 174 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 336 / 336 | same |
+| 175 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 176 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 177 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 178 | Harnessimp: rngseed 154007 | 1 (prompt) / 1 (prompt) |  | same |
+| 179 | Harnessimp: set skill Harnessimp all 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 180 | Harnessimp: set char Harnessimp mana 30000 | 1 (prompt) / 1 (prompt) |  | same |
+| 181 | Harnessimp: restore Harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 182 | Harnessimp: cast armor rover | 1 (prompt) / 1 (prompt) |  | same |
+| 183 | Harnessimp: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 184 | Harnessimp: cast 'giant strength' rover | 1 (prompt) / 1 (prompt) |  | same |
+| 185 | Harnessimp: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 186 | Harnessimp: cast frenzy rover | 1 (prompt) / 1 (prompt) |  | same |
+| 187 | Harnessimp: wait_out | 25 (prompt) / 25 (prompt) |  | same |
+| 188 | Harnessimp: cast bless rover | 1 (prompt) / 1 (prompt) |  | same |
+| 189 | Harnessimp: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 190 | Harnessimp: set char rover level 12 | 1 (prompt) / 1 (prompt) |  | same |
+| 191 | Harnessimp: set char rover align 350 | 1 (prompt) / 1 (prompt) |  | same |
+| 192 | Harnessimp: set char rover silver 3 | 1 (prompt) / 1 (prompt) |  | same |
+| 193 | Harnessimp: set char rover gold 7 | 1 (prompt) / 1 (prompt) |  | same |
+| 194 | Harnessimp: stat mob rover | 1 (prompt) / 1 (prompt) |  | same |
+| 195 | Lodestar: save | 1 (prompt) / 1 (prompt) |  | same |
+| 196 | Lodestar: wait_out | 49 (prompt) / 49 (prompt) |  | same |
+| 197 | Lodestar: quit | 1 (closed) / 1 (closed) |  | same |
+| 198 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 199 | login Lodestar | 5 / 5 |  | telnet |
+| 200 | Lodestar: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 201 | Lodestar: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 202 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
+| 203 | Lodestar: group | 1 (prompt) / 1 (prompt) |  | same |
+| 204 | Lodestar: look rover | 1 (prompt) / 1 (prompt) |  | same |
+| 205 | Harnessimp: stat mob rover | 1 (prompt) / 1 (prompt) |  | same |
+| 206 | Lodestar: order rover sit | 1 (prompt) / 1 (prompt) |  | same |
+| 207 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 208 | Lodestar: order rover stand | 1 (prompt) / 1 (prompt) |  | same |
 | 209 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 210 | Lodestar: quit | 1 (closed) / 1 (closed) |  | same |
-| 211 | login Lodestar | 5 / 5 |  | telnet |
-| 212 | Lodestar: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 213 | Lodestar: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 214 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
-| 215 | Third: quit | 1 (closed) / 1 (closed) |  | same |
-| 216 | login Third | 5 / 5 |  | telnet |
-| 217 | Third: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 218 | Third: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 219 | Third: look | 1 (prompt) / 1 (prompt) |  | same |
-| 220 | Third: group | 1 (prompt) / 1 (prompt) |  | same |
-| 221 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 478 / 478 | same |
-| 222 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 223 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 224 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 225 | Harnessimp: rngseed 154009 | 1 (prompt) / 1 (prompt) |  | same |
-| 226 | Harnessimp: goto 3014 | 1 (prompt) / 1 (prompt) |  | same |
-| 227 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 228 | Harnessimp: load mob 3061 | 1 (prompt) / 1 (prompt) |  | same |
-| 229 | Harnessimp: flag mob janitor act + sentinel | 1 (prompt) / 1 (prompt) |  | same |
-| 230 | Harnessimp: flag mob janitor aff + charm | 1 (prompt) / 1 (prompt) |  | same |
-| 231 | Harnessimp: load obj 3129 | 1 (prompt) / 1 (prompt) |  | same |
-| 232 | Harnessimp: drop cuffs | 1 (prompt) / 1 (prompt) |  | same |
-| 233 | Harnessimp: load obj 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 234 | Harnessimp: drop bottle | 1 (prompt) / 1 (prompt) |  | same |
-| 235 | step 160 | 160 / 160 |  | same |
-| 236 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 237 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 238 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 239 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2674 / 2674 | same |
-| 240 | step 160 | 160 / 160 |  | same |
-| 241 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 242 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 243 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 244 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5018 / 5018 | same |
-| 245 | step 160 | 160 / 160 |  | same |
-| 246 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 247 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 248 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 249 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 7630 / 7630 | same |
-| 250 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 251 | Harnessimp: stat mob janitor | 1 (prompt) / 1 (prompt) |  | same |
-| 252 | Harnessimp: flag mob janitor aff - charm | 1 (prompt) / 1 (prompt) |  | same |
-| 253 | step 80 | 80 / 80 |  | same |
+| 210 | Lodestar: north | 1 (prompt) / 1 (prompt) |  | same |
+| 211 | Lodestar: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 212 | Lodestar: south | 1 (prompt) / 1 (prompt) |  | same |
+| 213 | Lodestar: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 214 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2561 / 2561 | same |
+| 215 | Harnessimp: rngseed 154008 | 1 (prompt) / 1 (prompt) |  | same |
+| 216 | Lodestar: order rover south | 1 (prompt) / 1 (prompt) |  | same |
+| 217 | Lodestar: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 218 | Lodestar: quit | 1 (closed) / 1 (closed) |  | same |
+| 219 | login Lodestar | 5 / 5 |  | telnet |
+| 220 | Lodestar: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 221 | Lodestar: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 222 | Lodestar: look | 1 (prompt) / 1 (prompt) |  | same |
+| 223 | Third: quit | 1 (closed) / 1 (closed) |  | same |
+| 224 | login Third | 5 / 5 |  | telnet |
+| 225 | Third: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 226 | Third: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 227 | Third: look | 1 (prompt) / 1 (prompt) |  | same |
+| 228 | Third: group | 1 (prompt) / 1 (prompt) |  | same |
+| 229 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 531 / 531 | same |
+| 230 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 231 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 232 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 233 | Harnessimp: rngseed 154009 | 1 (prompt) / 1 (prompt) |  | same |
+| 234 | Harnessimp: goto 3014 | 1 (prompt) / 1 (prompt) |  | same |
+| 235 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 236 | Harnessimp: load mob 3061 | 1 (prompt) / 1 (prompt) |  | same |
+| 237 | Harnessimp: flag mob janitor act + sentinel | 1 (prompt) / 1 (prompt) |  | same |
+| 238 | Harnessimp: flag mob janitor aff + charm | 1 (prompt) / 1 (prompt) |  | same |
+| 239 | Harnessimp: load obj 3129 | 1 (prompt) / 1 (prompt) |  | same |
+| 240 | Harnessimp: drop cuffs | 1 (prompt) / 1 (prompt) |  | same |
+| 241 | Harnessimp: load obj 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 242 | Harnessimp: drop bottle | 1 (prompt) / 1 (prompt) |  | same |
+| 243 | step 160 | 160 / 160 |  | same |
+| 244 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 245 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 246 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 247 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2622 / 2622 | same |
+| 248 | step 160 | 160 / 160 |  | same |
+| 249 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 250 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 251 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 252 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 5008 / 5008 | same |
+| 253 | step 160 | 160 / 160 |  | same |
 | 254 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 255 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 256 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 257 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 8787 / 8787 | same |
-| 258 | step 80 | 80 / 80 |  | same |
-| 259 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 260 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 261 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 262 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 9967 / 9967 | same |
-| 263 | step 80 | 80 / 80 |  | same |
-| 264 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 265 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 266 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 267 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 11427 / 11427 | same |
-| 268 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
-| 269 | Harnessimp: stat mob janitor | 1 (prompt) / 1 (prompt) |  | same |
-| 270 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 271 | final drain | 60 / 60 |  | same |
+| 257 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 7390 / 7390 | same |
+| 258 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 259 | Harnessimp: stat mob janitor | 1 (prompt) / 1 (prompt) |  | same |
+| 260 | Harnessimp: flag mob janitor aff - charm | 1 (prompt) / 1 (prompt) |  | same |
+| 261 | step 80 | 80 / 80 |  | same |
+| 262 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 263 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 264 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 265 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 8791 / 8791 | same |
+| 266 | step 80 | 80 / 80 |  | same |
+| 267 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 268 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 269 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 270 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 9969 / 9969 | same |
+| 271 | step 80 | 80 / 80 |  | same |
+| 272 | Lodestar: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 273 | Friend: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 274 | Third: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 275 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 11220 / 11220 | same |
+| 276 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
+| 277 | Harnessimp: stat mob janitor | 1 (prompt) / 1 (prompt) |  | same |
+| 278 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 279 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -2572,7 +2580,25 @@ Lodestar joins Lodestar's group.
 
 </details>
 
-### Step 65: `Lodestar: group`
+### Step 65: `Lodestar: group Harnessimp`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Lodestar
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Harnessimp isn't following you.
+
+<<20>>
+```
+
+</details>
+
+### Step 66: `Lodestar: group`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2593,7 +2619,7 @@ Lodestar's group:
 
 </details>
 
-### Step 66: `Friend: group Third`
+### Step 67: `Friend: group Third`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2611,7 +2637,7 @@ But you are following someone else!
 
 </details>
 
-### Step 67: `Friend: group`
+### Step 68: `Friend: group`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2632,7 +2658,7 @@ Lodestar's group:
 
 </details>
 
-### Step 68: `Third: group`
+### Step 69: `Third: group`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2653,7 +2679,7 @@ Lodestar's group:
 
 </details>
 
-### Step 69: `Harnessimp: rngstat`
+### Step 70: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 89, port 89.
@@ -2672,7 +2698,7 @@ RNG calls: N
 
 </details>
 
-### Step 70: `Harnessimp: rngseed 154003`
+### Step 71: `Harnessimp: rngseed 154003`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 154003.
@@ -2690,7 +2716,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 71: `Harnessimp: set char Lodestar gold 100`
+### Step 72: `Harnessimp: set char Lodestar gold 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2707,7 +2733,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 72: `Harnessimp: set char Lodestar silver 100`
+### Step 73: `Harnessimp: set char Lodestar silver 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2724,7 +2750,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 73: `Lodestar: split`
+### Step 74: `Lodestar: split`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2742,7 +2768,7 @@ Split how much?
 
 </details>
 
-### Step 74: `Lodestar: split 0`
+### Step 75: `Lodestar: split 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2760,7 +2786,7 @@ You hand out zero coins, but no one notices.
 
 </details>
 
-### Step 75: `Lodestar: split 0 0`
+### Step 76: `Lodestar: split 0 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2778,7 +2804,7 @@ You hand out zero coins, but no one notices.
 
 </details>
 
-### Step 76: `Lodestar: split -5`
+### Step 77: `Lodestar: split -5`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2796,7 +2822,7 @@ Your group wouldn't like that.
 
 </details>
 
-### Step 77: `Lodestar: split 5 -1`
+### Step 78: `Lodestar: split 5 -1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2814,7 +2840,7 @@ Your group wouldn't like that.
 
 </details>
 
-### Step 78: `Lodestar: split 1000`
+### Step 79: `Lodestar: split 1000`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2832,7 +2858,7 @@ You don't have that much to split.
 
 </details>
 
-### Step 79: `Lodestar: split 0 1000`
+### Step 80: `Lodestar: split 0 1000`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2850,7 +2876,7 @@ You don't have that much to split.
 
 </details>
 
-### Step 80: `Lodestar: split 100`
+### Step 81: `Lodestar: split 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2898,7 +2924,7 @@ Lodestar splits 100 silver coins. Your share is 33 silver.
 
 </details>
 
-### Step 81: `Lodestar: split 0 50`
+### Step 82: `Lodestar: split 0 50`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2946,7 +2972,7 @@ Lodestar splits 50 gold coins. Your share is 16 gold.
 
 </details>
 
-### Step 82: `Lodestar: split 31 7`
+### Step 83: `Lodestar: split 31 7`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -2997,7 +3023,7 @@ Lodestar splits 31 silver and 7 gold coins, giving you 10 silver and 2 gold.
 
 </details>
 
-### Step 83: `Lodestar: split 2`
+### Step 84: `Lodestar: split 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3015,7 +3041,7 @@ Don't even bother, cheapskate.
 
 </details>
 
-### Step 84: `Lodestar: split abc`
+### Step 85: `Lodestar: split abc`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3033,7 +3059,7 @@ You hand out zero coins, but no one notices.
 
 </details>
 
-### Step 85: `Lodestar: worth`
+### Step 86: `Lodestar: worth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3051,7 +3077,7 @@ You have 64 gold, 14 silver, and 20000 experience (1000 exp to level).
 
 </details>
 
-### Step 86: `Friend: worth`
+### Step 87: `Friend: worth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3069,7 +3095,7 @@ You have 18 gold, 43 silver, and 20000 experience (1000 exp to level).
 
 </details>
 
-### Step 87: `Third: worth`
+### Step 88: `Third: worth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3087,7 +3113,7 @@ You have 18 gold, 43 silver, and 5000 experience (1000 exp to level).
 
 </details>
 
-### Step 88: `Third: split 1`
+### Step 89: `Third: split 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3105,7 +3131,7 @@ Don't even bother, cheapskate.
 
 </details>
 
-### Step 89: `Lodestar: group Friend`
+### Step 90: `Lodestar: group Friend`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3168,7 +3194,7 @@ Lodestar removes Friend from his group.
 
 </details>
 
-### Step 90: `Lodestar: group Third`
+### Step 91: `Lodestar: group Third`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3231,7 +3257,7 @@ Lodestar removes you from his group.
 
 </details>
 
-### Step 91: `Lodestar: split 10`
+### Step 92: `Lodestar: split 10`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3249,7 +3275,7 @@ Just keep it all.
 
 </details>
 
-### Step 92: `Lodestar: group Friend`
+### Step 93: `Lodestar: group Friend`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3312,7 +3338,7 @@ Friend joins Lodestar's group.
 
 </details>
 
-### Step 93: `Lodestar: group Third`
+### Step 94: `Lodestar: group Third`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3375,7 +3401,7 @@ You join Lodestar's group.
 
 </details>
 
-### Step 94: `Harnessimp: rngstat`
+### Step 95: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 186, port 186.
@@ -3394,7 +3420,7 @@ RNG calls: N
 
 </details>
 
-### Step 95: `Harnessimp: rngseed 154004`
+### Step 96: `Harnessimp: rngseed 154004`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 154004.
@@ -3412,7 +3438,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 96: `Harnessimp: transfer Lodestar 3031`
+### Step 97: `Harnessimp: transfer Lodestar 3031`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3480,7 +3506,7 @@ Lodestar disappears in a mushroom cloud.
 
 </details>
 
-### Step 97: `Harnessimp: transfer Friend 3031`
+### Step 98: `Harnessimp: transfer Friend 3031`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3549,7 +3575,7 @@ Friend disappears in a mushroom cloud.
 
 </details>
 
-### Step 98: `Harnessimp: transfer Third 3031`
+### Step 99: `Harnessimp: transfer Third 3031`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3619,7 +3645,7 @@ A pet shop boy is here, humming gently.
 
 </details>
 
-### Step 99: `Harnessimp: goto 3031`
+### Step 100: `Harnessimp: goto 3031`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3688,7 +3714,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 100: `Harnessimp: set skill Lodestar haggle 60`
+### Step 101: `Harnessimp: set skill Lodestar haggle 60`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3705,7 +3731,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 101: `Harnessimp: set char Lodestar gold 0`
+### Step 102: `Harnessimp: set char Lodestar gold 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3722,7 +3748,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 102: `Harnessimp: set char Lodestar silver 0`
+### Step 103: `Harnessimp: set char Lodestar silver 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3739,7 +3765,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 103: `Lodestar: list`
+### Step 104: `Lodestar: list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3762,7 +3788,7 @@ Pets for sale:
 
 </details>
 
-### Step 104: `Lodestar: list wolf`
+### Step 105: `Lodestar: list wolf`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3785,7 +3811,7 @@ Pets for sale:
 
 </details>
 
-### Step 105: `Lodestar: buy`
+### Step 106: `Lodestar: buy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3803,7 +3829,7 @@ Buy what?
 
 </details>
 
-### Step 106: `Lodestar: buy nothing`
+### Step 107: `Lodestar: buy nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3821,7 +3847,7 @@ Sorry, you can't buy that here.
 
 </details>
 
-### Step 107: `Lodestar: buy wolf`
+### Step 108: `Lodestar: buy wolf`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3839,7 +3865,7 @@ You can't afford it.
 
 </details>
 
-### Step 108: `Lodestar: sell wolf`
+### Step 109: `Lodestar: sell wolf`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3857,7 +3883,7 @@ The pet shop boy tells you 'You don't have that item'.
 
 </details>
 
-### Step 109: `Lodestar: value wolf`
+### Step 110: `Lodestar: value wolf`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3875,7 +3901,7 @@ The pet shop boy tells you 'You don't have that item'.
 
 </details>
 
-### Step 110: `Harnessimp: set char Lodestar gold 20`
+### Step 111: `Harnessimp: set char Lodestar gold 20`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3892,7 +3918,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 111: `Third: buy rottweiler`
+### Step 112: `Third: buy rottweiler`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3910,7 +3936,7 @@ You're not powerful enough to master this pet.
 
 </details>
 
-### Step 112: `Harnessimp: set char Third gold 20`
+### Step 113: `Harnessimp: set char Third gold 20`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3927,7 +3953,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 113: `Third: buy rottweiler`
+### Step 114: `Third: buy rottweiler`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -3945,7 +3971,7 @@ You're not powerful enough to master this pet.
 
 </details>
 
-### Step 114: `Lodestar: buy wolf Rover`
+### Step 115: `Lodestar: buy wolf Rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4010,7 +4036,7 @@ Lodestar bought the wolf as a pet.
 
 </details>
 
-### Step 115: `Lodestar: buy puppy`
+### Step 116: `Lodestar: buy puppy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4028,7 +4054,7 @@ You already own a pet.
 
 </details>
 
-### Step 116: `Lodestar: worth`
+### Step 117: `Lodestar: worth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4046,7 +4072,7 @@ You have 12 gold, 66 silver, and 20000 experience (1000 exp to level).
 
 </details>
 
-### Step 117: `Lodestar: look`
+### Step 118: `Lodestar: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4071,7 +4097,7 @@ A pet shop boy is here, humming gently.
 
 </details>
 
-### Step 118: `Lodestar: look rover`
+### Step 119: `Lodestar: look rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4136,7 +4162,7 @@ Lodestar looks at the wolf.
 
 </details>
 
-### Step 119: `Lodestar: list`
+### Step 120: `Lodestar: list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4159,7 +4185,7 @@ Pets for sale:
 
 </details>
 
-### Step 120: `Harnessimp: stat mob rover`
+### Step 121: `Harnessimp: stat mob rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4197,10 +4223,10 @@ Long  description: A large, trained wolf is here.
 
 </details>
 
-### Step 121: `Harnessimp: rngstat`
+### Step 122: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 99, port 99.
+RNG calls stock 190, port 190.
 
 #### Harnessimp
 
@@ -4216,7 +4242,7 @@ RNG calls: N
 
 </details>
 
-### Step 122: `Harnessimp: rngseed 154005`
+### Step 123: `Harnessimp: rngseed 154005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 154005.
@@ -4234,7 +4260,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 123: `Lodestar: order`
+### Step 124: `Lodestar: order`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4252,7 +4278,7 @@ Order whom to do what?
 
 </details>
 
-### Step 124: `Lodestar: wait_out`
+### Step 125: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4269,7 +4295,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 125: `Lodestar: order rover`
+### Step 126: `Lodestar: order rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4287,7 +4313,7 @@ Order whom to do what?
 
 </details>
 
-### Step 126: `Lodestar: wait_out`
+### Step 127: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4304,7 +4330,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 127: `Lodestar: order nobody sit`
+### Step 128: `Lodestar: order nobody sit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4322,7 +4348,7 @@ They aren't here.
 
 </details>
 
-### Step 128: `Lodestar: wait_out`
+### Step 129: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4339,7 +4365,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 129: `Lodestar: order self sit`
+### Step 130: `Lodestar: order self sit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4357,7 +4383,7 @@ Aye aye, right away!
 
 </details>
 
-### Step 130: `Lodestar: wait_out`
+### Step 131: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4374,7 +4400,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 131: `Lodestar: order Friend sit`
+### Step 132: `Lodestar: order Friend sit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4392,7 +4418,7 @@ Do it yourself!
 
 </details>
 
-### Step 132: `Lodestar: wait_out`
+### Step 133: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4409,7 +4435,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 133: `Lodestar: order rover delete`
+### Step 134: `Lodestar: order rover delete`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4427,7 +4453,7 @@ That will NOT be done.
 
 </details>
 
-### Step 134: `Lodestar: wait_out`
+### Step 135: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4444,7 +4470,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 135: `Lodestar: order rover sit`
+### Step 136: `Lodestar: order rover sit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4508,7 +4534,7 @@ The wolf sits down on the ground.
 
 </details>
 
-### Step 136: `Lodestar: wait_out`
+### Step 137: `Lodestar: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -4525,7 +4551,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 137: `Lodestar: order all stand`
+### Step 138: `Lodestar: order all stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4589,7 +4615,7 @@ The wolf stands up.
 
 </details>
 
-### Step 138: `Lodestar: wait_out`
+### Step 139: `Lodestar: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -4606,7 +4632,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 139: `Lodestar: order rover follow Friend`
+### Step 140: `Lodestar: order rover follow Friend`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4624,7 +4650,7 @@ Ok.
 
 </details>
 
-### Step 140: `Lodestar: wait_out`
+### Step 141: `Lodestar: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -4641,7 +4667,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 141: `Lodestar: order rover group`
+### Step 142: `Lodestar: order rover group`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4659,7 +4685,7 @@ Ok.
 
 </details>
 
-### Step 142: `Lodestar: wait_out`
+### Step 143: `Lodestar: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -4676,7 +4702,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 143: `Lodestar: order all say woof`
+### Step 144: `Lodestar: order all say woof`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4740,7 +4766,7 @@ The wolf says 'woof'
 
 </details>
 
-### Step 144: `Lodestar: wait_out`
+### Step 145: `Lodestar: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -4757,7 +4783,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 145: `Friend: order rover sit`
+### Step 146: `Friend: order rover sit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4775,7 +4801,7 @@ Do it yourself!
 
 </details>
 
-### Step 146: `Friend: wait_out`
+### Step 147: `Friend: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4792,7 +4818,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 147: `Lodestar: group rover`
+### Step 148: `Lodestar: group rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4810,7 +4836,7 @@ You can't remove charmed mobs from your group.
 
 </details>
 
-### Step 148: `Lodestar: group`
+### Step 149: `Lodestar: group`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4832,7 +4858,7 @@ Lodestar's group:
 
 </details>
 
-### Step 149: `Lodestar: group Friend`
+### Step 150: `Lodestar: group Friend`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4895,7 +4921,7 @@ Lodestar removes Friend from his group.
 
 </details>
 
-### Step 150: `Lodestar: split 9`
+### Step 151: `Lodestar: split 9`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4928,7 +4954,7 @@ Lodestar splits 9 silver coins. Your share is 4 silver.
 
 </details>
 
-### Step 151: `Lodestar: group Friend`
+### Step 152: `Lodestar: group Friend`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -4991,7 +5017,7 @@ Friend joins Lodestar's group.
 
 </details>
 
-### Step 152: `Lodestar: south`
+### Step 153: `Lodestar: south`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5079,7 +5105,7 @@ Friend has arrived.
 
 </details>
 
-### Step 153: `Lodestar: wait_out`
+### Step 154: `Lodestar: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -5096,7 +5122,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 154: `Lodestar: wait_out`
+### Step 155: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5113,7 +5139,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 155: `Friend: wait_out`
+### Step 156: `Friend: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5130,7 +5156,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 156: `Third: wait_out`
+### Step 157: `Third: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5147,7 +5173,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 157: `Lodestar: look`
+### Step 158: `Lodestar: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5170,7 +5196,7 @@ Third the Soldier is here.
 
 </details>
 
-### Step 158: `Lodestar: recall`
+### Step 159: `Lodestar: recall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5234,7 +5260,7 @@ The wolf disappears.
 
 </details>
 
-### Step 159: `Lodestar: wait_out`
+### Step 160: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5251,7 +5277,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 160: `Lodestar: look`
+### Step 161: `Lodestar: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5279,7 +5305,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 161: `Harnessimp: goto 3001`
+### Step 162: `Harnessimp: goto 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5323,7 +5349,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 162: `Harnessimp: rngstat`
+### Step 163: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 540, port 540.
@@ -5342,7 +5368,7 @@ RNG calls: N
 
 </details>
 
-### Step 163: `Harnessimp: rngseed 154006`
+### Step 164: `Harnessimp: rngseed 154006`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 154006.
@@ -5360,7 +5386,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 164: `Harnessimp: transfer Third 9621`
+### Step 165: `Harnessimp: transfer Third 9621`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5416,7 +5442,7 @@ Nabil, purveyor of exotic pets, is waiting to serve you.
 
 </details>
 
-### Step 165: `Harnessimp: set char Third gold 200`
+### Step 166: `Harnessimp: set char Third gold 200`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5433,7 +5459,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 166: `Harnessimp: advance Third 30`
+### Step 167: `Harnessimp: advance Third 30`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5467,7 +5493,7 @@ You are now level 30.
 
 </details>
 
-### Step 167: `Third: list`
+### Step 168: `Third: list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5488,7 +5514,7 @@ Pets for sale:
 
 </details>
 
-### Step 168: `Third: buy eagle`
+### Step 169: `Third: buy eagle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5507,7 +5533,7 @@ Enjoy your pet.
 
 </details>
 
-### Step 169: `Third: buy tiger`
+### Step 170: `Third: buy tiger`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5525,7 +5551,7 @@ You already own a pet.
 
 </details>
 
-### Step 170: `Third: look`
+### Step 171: `Third: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5551,7 +5577,7 @@ Nabil, purveyor of exotic pets, is waiting to serve you.
 
 </details>
 
-### Step 171: `Third: group`
+### Step 172: `Third: group`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5573,7 +5599,7 @@ Lodestar's group:
 
 </details>
 
-### Step 172: `Harnessimp: transfer Third 3001`
+### Step 173: `Harnessimp: transfer Third 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5635,7 +5661,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 173: `Harnessimp: rngstat`
+### Step 174: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 336, port 336.
@@ -5654,7 +5680,7 @@ RNG calls: N
 
 </details>
 
-### Step 174: `Lodestar: wait_out`
+### Step 175: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5671,7 +5697,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 175: `Friend: wait_out`
+### Step 176: `Friend: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5688,7 +5714,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 176: `Third: wait_out`
+### Step 177: `Third: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5705,7 +5731,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 177: `Harnessimp: rngseed 154007`
+### Step 178: `Harnessimp: rngseed 154007`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 154007.
@@ -5723,7 +5749,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 178: `Harnessimp: set skill Harnessimp all 100`
+### Step 179: `Harnessimp: set skill Harnessimp all 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5740,7 +5766,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 179: `Harnessimp: set char Harnessimp mana 30000`
+### Step 180: `Harnessimp: set char Harnessimp mana 30000`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5757,7 +5783,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 180: `Harnessimp: restore Harnessimp`
+### Step 181: `Harnessimp: restore Harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5775,7 +5801,7 @@ Ok.
 
 </details>
 
-### Step 181: `Harnessimp: cast armor rover`
+### Step 182: `Harnessimp: cast armor rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5823,7 +5849,7 @@ Harnessimp utters the words, 'armor'.
 
 </details>
 
-### Step 182: `Harnessimp: wait_out`
+### Step 183: `Harnessimp: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -5840,7 +5866,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 183: `Harnessimp: cast 'giant strength' rover`
+### Step 184: `Harnessimp: cast 'giant strength' rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5890,7 +5916,7 @@ The wolf's muscles surge with heightened power.
 
 </details>
 
-### Step 184: `Harnessimp: wait_out`
+### Step 185: `Harnessimp: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -5907,7 +5933,139 @@ Same on both (2 lines).
 
 </details>
 
-### Step 185: `Harnessimp: set char rover gold 7`
+### Step 186: `Harnessimp: cast frenzy rover`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+The wolf gets a wild look in her eyes!
+
+<<20>>
+```
+
+</details>
+
+#### Lodestar
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp utters the words, 'frenzy'.
+The wolf gets a wild look in her eyes!
+
+<<26>>
+```
+
+</details>
+
+#### Third
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp utters the words, 'frenzy'.
+The wolf gets a wild look in her eyes!
+
+<<24>>
+```
+
+</details>
+
+### Step 187: `Harnessimp: wait_out`
+
+Passes: stock 25 (prompt), port 25 (prompt) (ran 25).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 188: `Harnessimp: cast bless rover`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You grant the wolf the favor of your god.
+
+<<20>>
+```
+
+</details>
+
+#### Lodestar
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp utters the words, 'bless'.
+
+<<26>>
+```
+
+</details>
+
+#### Third
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp utters the words, 'bless'.
+
+<<24>>
+```
+
+</details>
+
+### Step 189: `Harnessimp: wait_out`
+
+Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 190: `Harnessimp: set char rover level 12`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5924,13 +6082,64 @@ Same on both (2 lines).
 
 </details>
 
-### Step 186: `Harnessimp: stat mob rover`
+### Step 191: `Harnessimp: set char rover align 350`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (25 lines).
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 192: `Harnessimp: set char rover silver 3`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 193: `Harnessimp: set char rover gold 7`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 194: `Harnessimp: stat mob rover`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (30 lines).
 
 <details><summary>output</summary>
 
@@ -5940,9 +6149,9 @@ Vnum: 3094  Format: new  Race: wolf  Group: 0  Sex: female  Room: 3001
 Count: 2  Killed: 0
 Str: 13(17)  Int: 13(13)  Wis: 13(13)  Dex: 15(15)  Con: 13(13)
 Hp: 103/103  Mana: 100/100  Move: 50/100  Practices: 0
-Lv: 9  Class: mobile  Align: 0  Gold: 7  Silver: 0  Exp: 0
-Armor: pierce: 10  bash: 10  slash: 10  magic: 50
-Hit: 5  Dam: 4  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Lv: 12  Class: mobile  Align: 350  Gold: 7  Silver: 3  Exp: 0
+Armor: pierce: 40  bash: 40  slash: 40  magic: 80
+Hit: 17  Dam: 11  Saves: -5  Size: medium  Position: standing  Wimpy: 0
 Damage: 2d5  Message:  bite
 Fighting: (none)
 Carry number: 0  Carry weight: 0
@@ -5956,6 +6165,11 @@ Affected by detect_hidden charm dark_vision
 Master: Lodestar  Leader: Lodestar  Pet: (none)
 Short description: the wolf
 Long  description: A large, trained wolf is here.
+Spell: 'bless' modifies save vs spell by -5 for 51 hours with bits none, level 45.
+Spell: 'bless' modifies hit roll by 5 for 51 hours with bits none, level 45.
+Spell: 'frenzy' modifies armor class by 30 for 15 hours with bits none, level 45.
+Spell: 'frenzy' modifies damage roll by 7 for 15 hours with bits none, level 45.
+Spell: 'frenzy' modifies hit roll by 7 for 15 hours with bits none, level 45.
 Spell: 'giant strength' modifies strength by 4 for 45 hours with bits none, level 45.
 Spell: 'armor' modifies armor class by -20 for 24 hours with bits none, level 45.
 
@@ -5964,7 +6178,7 @@ Spell: 'armor' modifies armor class by -20 for 24 hours with bits none, level 45
 
 </details>
 
-### Step 187: `Lodestar: save`
+### Step 195: `Lodestar: save`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -5982,7 +6196,7 @@ Saving. Remember that ROM has automatic saving now.
 
 </details>
 
-### Step 188: `Lodestar: wait_out`
+### Step 196: `Lodestar: wait_out`
 
 Passes: stock 49 (prompt), port 49 (prompt) (ran 49).
 
@@ -5999,7 +6213,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 189: `Lodestar: quit`
+### Step 197: `Lodestar: quit`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
@@ -6068,7 +6282,7 @@ You stop following Lodestar.
 
 </details>
 
-### Step 190: `Harnessimp: look`
+### Step 198: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6096,7 +6310,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 191: `login Lodestar`
+### Step 199: `login Lodestar`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -6170,7 +6384,7 @@ You have no unread notes.
 
 </details>
 
-### Step 192: `Lodestar: prompt <<%h>>`
+### Step 200: `Lodestar: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6188,7 +6402,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 193: `Lodestar: scroll 0`
+### Step 201: `Lodestar: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6206,7 +6420,7 @@ Paging disabled.
 
 </details>
 
-### Step 194: `Lodestar: look`
+### Step 202: `Lodestar: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6236,7 +6450,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 195: `Lodestar: group`
+### Step 203: `Lodestar: group`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6249,14 +6463,14 @@ Same on both (5 lines).
 ```text
 Lodestar's group:
 [20 War] Lodestar           26/ 240 hp  102/ 138 mana   58/ 214 mv 20000 xp
-[ 9 Mob] The wolf          103/ 103 hp  100/ 100 mana   50/ 100 mv     0 xp
+[12 Mob] The wolf          103/ 103 hp  100/ 100 mana   50/ 100 mv     0 xp
 
 <<26>>
 ```
 
 </details>
 
-### Step 196: `Lodestar: look rover`
+### Step 204: `Lodestar: look rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6306,13 +6520,13 @@ The wolf is in excellent condition.
 
 </details>
 
-### Step 197: `Harnessimp: stat mob rover`
+### Step 205: `Harnessimp: stat mob rover`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (25 lines).
+Same on both (30 lines).
 
 <details><summary>output</summary>
 
@@ -6322,9 +6536,9 @@ Vnum: 3094  Format: new  Race: wolf  Group: 0  Sex: female  Room: 3001
 Count: 2  Killed: 0
 Str: 13(17)  Int: 13(13)  Wis: 13(13)  Dex: 15(15)  Con: 13(13)
 Hp: 103/103  Mana: 100/100  Move: 50/100  Practices: 0
-Lv: 9  Class: mobile  Align: 0  Gold: 7  Silver: 0  Exp: 0
-Armor: pierce: 10  bash: 10  slash: 10  magic: 50
-Hit: 5  Dam: 4  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Lv: 12  Class: mobile  Align: 350  Gold: 7  Silver: 3  Exp: 0
+Armor: pierce: 40  bash: 40  slash: 40  magic: 80
+Hit: 17  Dam: 11  Saves: -5  Size: medium  Position: standing  Wimpy: 0
 Damage: 2d5  Message:  bite
 Fighting: (none)
 Carry number: 0  Carry weight: 0
@@ -6340,13 +6554,18 @@ Short description: the wolf
 Long  description: A large, trained wolf is here.
 Spell: 'armor' modifies armor class by -20 for 24 hours with bits none, level 45.
 Spell: 'giant strength' modifies strength by 4 for 45 hours with bits none, level 45.
+Spell: 'frenzy' modifies hit roll by 7 for 15 hours with bits none, level 45.
+Spell: 'frenzy' modifies damage roll by 7 for 15 hours with bits none, level 45.
+Spell: 'frenzy' modifies armor class by 30 for 15 hours with bits none, level 45.
+Spell: 'bless' modifies hit roll by 5 for 51 hours with bits none, level 45.
+Spell: 'bless' modifies save vs spell by -5 for 51 hours with bits none, level 45.
 
 <<20>>
 ```
 
 </details>
 
-### Step 198: `Lodestar: order rover sit`
+### Step 206: `Lodestar: order rover sit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6394,7 +6613,7 @@ Ok.
 
 </details>
 
-### Step 199: `Lodestar: wait_out`
+### Step 207: `Lodestar: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -6411,7 +6630,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 200: `Lodestar: order rover stand`
+### Step 208: `Lodestar: order rover stand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6460,7 +6679,7 @@ Ok.
 
 </details>
 
-### Step 201: `Lodestar: wait_out`
+### Step 209: `Lodestar: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -6477,7 +6696,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 202: `Lodestar: north`
+### Step 210: `Lodestar: north`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6535,7 +6754,7 @@ The wolf has arrived.
 
 </details>
 
-### Step 203: `Lodestar: wait_out`
+### Step 211: `Lodestar: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -6552,7 +6771,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 204: `Lodestar: south`
+### Step 212: `Lodestar: south`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6614,7 +6833,7 @@ The wolf has arrived.
 
 </details>
 
-### Step 205: `Lodestar: wait_out`
+### Step 213: `Lodestar: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -6631,10 +6850,10 @@ Same on both (2 lines).
 
 </details>
 
-### Step 206: `Harnessimp: rngstat`
+### Step 214: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1861, port 1861.
+RNG calls stock 2561, port 2561.
 
 #### Harnessimp
 
@@ -6650,7 +6869,7 @@ RNG calls: N
 
 </details>
 
-### Step 207: `Harnessimp: rngseed 154008`
+### Step 215: `Harnessimp: rngseed 154008`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 154008.
@@ -6668,7 +6887,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 208: `Lodestar: order rover south`
+### Step 216: `Lodestar: order rover south`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6686,7 +6905,7 @@ Ok.
 
 </details>
 
-### Step 209: `Lodestar: wait_out`
+### Step 217: `Lodestar: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -6698,12 +6917,12 @@ Same on both (2 lines).
 
 ```text
 
-<<26>>
+<<32>>
 ```
 
 </details>
 
-### Step 210: `Lodestar: quit`
+### Step 218: `Lodestar: quit`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
@@ -6734,7 +6953,7 @@ Same on both (5 lines).
 Lodestar has left the game.
 The wolf slowly fades away.
 
-<<24>>
+<<31>>
 ```
 
 </details>
@@ -6754,7 +6973,7 @@ The wolf stops following you.
 
 </details>
 
-### Step 211: `login Lodestar`
+### Step 219: `login Lodestar`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -6787,7 +7006,7 @@ Same on both (5 lines).
 Lodestar has entered the game.
 The wolf has entered the game.
 
-<<24>>
+<<31>>
 ```
 
 </details>
@@ -6823,12 +7042,12 @@ Hassan is here, waiting to dispense some justice.
 The wolf has entered the game.
 You have no unread notes.
 
-<<26>>
+<<32>>
 ```
 
 </details>
 
-### Step 212: `Lodestar: prompt <<%h>>`
+### Step 220: `Lodestar: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6841,12 +7060,12 @@ Same on both (3 lines).
 ```text
 Prompt set to <<%h>>
 
-<<26>>
+<<32>>
 ```
 
 </details>
 
-### Step 213: `Lodestar: scroll 0`
+### Step 221: `Lodestar: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6859,12 +7078,12 @@ Same on both (3 lines).
 ```text
 Paging disabled.
 
-<<26>>
+<<32>>
 ```
 
 </details>
 
-### Step 214: `Lodestar: look`
+### Step 222: `Lodestar: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -6889,12 +7108,12 @@ Third the Overlord is here.
 Harnessimp the Swordpupil is here.
 Hassan is here, waiting to dispense some justice.
 
-<<26>>
+<<32>>
 ```
 
 </details>
 
-### Step 215: `Third: quit`
+### Step 223: `Third: quit`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
@@ -6940,12 +7159,12 @@ Same on both (5 lines).
 Third has left the game.
 The eagle slowly fades away.
 
-<<26>>
+<<32>>
 ```
 
 </details>
 
-### Step 216: `login Third`
+### Step 224: `login Third`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -6976,7 +7195,7 @@ Same on both (4 lines).
 
 Third has entered the game.
 
-<<26>>
+<<32>>
 ```
 
 </details>
@@ -7012,12 +7231,12 @@ Harnessimp the Swordpupil is here.
 Hassan is here, waiting to dispense some justice.
 You have no unread notes.
 
-<<24>>
+<<31>>
 ```
 
 </details>
 
-### Step 217: `Third: prompt <<%h>>`
+### Step 225: `Third: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7030,12 +7249,12 @@ Same on both (3 lines).
 ```text
 Prompt set to <<%h>>
 
-<<24>>
+<<31>>
 ```
 
 </details>
 
-### Step 218: `Third: scroll 0`
+### Step 226: `Third: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7048,12 +7267,12 @@ Same on both (3 lines).
 ```text
 Paging disabled.
 
-<<24>>
+<<31>>
 ```
 
 </details>
 
-### Step 219: `Third: look`
+### Step 227: `Third: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7078,12 +7297,12 @@ Lodestar the Knight is here.
 Harnessimp the Swordpupil is here.
 Hassan is here, waiting to dispense some justice.
 
-<<24>>
+<<31>>
 ```
 
 </details>
 
-### Step 220: `Third: group`
+### Step 228: `Third: group`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7095,17 +7314,17 @@ Same on both (4 lines).
 
 ```text
 Third's group:
-[30 War] Third              24/ 332 hp  101/ 158 mana  112/ 274 mv 30000 xp
+[30 War] Third              31/ 332 hp  104/ 158 mana  142/ 274 mv 30000 xp
 
-<<24>>
+<<31>>
 ```
 
 </details>
 
-### Step 221: `Harnessimp: rngstat`
+### Step 229: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 478, port 478.
+RNG calls stock 531, port 531.
 
 #### Harnessimp
 
@@ -7121,7 +7340,7 @@ RNG calls: N
 
 </details>
 
-### Step 222: `Lodestar: wait_out`
+### Step 230: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7133,12 +7352,12 @@ Same on both (2 lines).
 
 ```text
 
-<<26>>
+<<32>>
 ```
 
 </details>
 
-### Step 223: `Friend: wait_out`
+### Step 231: `Friend: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7150,12 +7369,12 @@ Same on both (2 lines).
 
 ```text
 
-<<26>>
+<<32>>
 ```
 
 </details>
 
-### Step 224: `Third: wait_out`
+### Step 232: `Third: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7167,12 +7386,12 @@ Same on both (2 lines).
 
 ```text
 
-<<24>>
+<<31>>
 ```
 
 </details>
 
-### Step 225: `Harnessimp: rngseed 154009`
+### Step 233: `Harnessimp: rngseed 154009`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 154009.
@@ -7190,7 +7409,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 226: `Harnessimp: goto 3014`
+### Step 234: `Harnessimp: goto 3014`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7223,7 +7442,7 @@ Same on both (4 lines).
 
 Harnessimp leaves in a swirling mist.
 
-<<26>>
+<<32>>
 ```
 
 </details>
@@ -7238,12 +7457,12 @@ Same on both (4 lines).
 
 Harnessimp leaves in a swirling mist.
 
-<<24>>
+<<31>>
 ```
 
 </details>
 
-### Step 227: `Harnessimp: purge`
+### Step 235: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7261,7 +7480,7 @@ Ok.
 
 </details>
 
-### Step 228: `Harnessimp: load mob 3061`
+### Step 236: `Harnessimp: load mob 3061`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7279,7 +7498,7 @@ Ok.
 
 </details>
 
-### Step 229: `Harnessimp: flag mob janitor act + sentinel`
+### Step 237: `Harnessimp: flag mob janitor act + sentinel`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7296,7 +7515,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 230: `Harnessimp: flag mob janitor aff + charm`
+### Step 238: `Harnessimp: flag mob janitor aff + charm`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7313,7 +7532,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 231: `Harnessimp: load obj 3129`
+### Step 239: `Harnessimp: load obj 3129`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7331,7 +7550,7 @@ Ok.
 
 </details>
 
-### Step 232: `Harnessimp: drop cuffs`
+### Step 240: `Harnessimp: drop cuffs`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7349,7 +7568,7 @@ You drop a pair of hand cuffs.
 
 </details>
 
-### Step 233: `Harnessimp: load obj 3001`
+### Step 241: `Harnessimp: load obj 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7367,7 +7586,7 @@ Ok.
 
 </details>
 
-### Step 234: `Harnessimp: drop bottle`
+### Step 242: `Harnessimp: drop bottle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7385,13 +7604,13 @@ You drop a bottle of beer.
 
 </details>
 
-### Step 235: `step 160`
+### Step 243: `step 160`
 
 Passes: stock 160, port 160 (ran 160).
 
 No output.
 
-### Step 236: `Lodestar: wait_out`
+### Step 244: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7408,7 +7627,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 237: `Friend: wait_out`
+### Step 245: `Friend: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7425,7 +7644,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 238: `Third: wait_out`
+### Step 246: `Third: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7442,10 +7661,10 @@ Same on both (2 lines).
 
 </details>
 
-### Step 239: `Harnessimp: rngstat`
+### Step 247: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2674, port 2674.
+RNG calls stock 2622, port 2622.
 
 #### Harnessimp
 
@@ -7461,13 +7680,13 @@ RNG calls: N
 
 </details>
 
-### Step 240: `step 160`
+### Step 248: `step 160`
 
 Passes: stock 160, port 160 (ran 160).
 
 No output.
 
-### Step 241: `Lodestar: wait_out`
+### Step 249: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7484,7 +7703,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 242: `Friend: wait_out`
+### Step 250: `Friend: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7501,7 +7720,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 243: `Third: wait_out`
+### Step 251: `Third: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7518,10 +7737,10 @@ Same on both (2 lines).
 
 </details>
 
-### Step 244: `Harnessimp: rngstat`
+### Step 252: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 5018, port 5018.
+RNG calls stock 5008, port 5008.
 
 #### Harnessimp
 
@@ -7537,181 +7756,36 @@ RNG calls: N
 
 </details>
 
-### Step 245: `step 160`
+### Step 253: `step 160`
 
 Passes: stock 160, port 160 (ran 160).
 
-No output.
+#### Harnessimp
 
-### Step 246: `Lodestar: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Lodestar
-
-Same on both (2 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-<<44>>
+The lightning has stopped.
+
+<<20>>
 ```
 
 </details>
-
-### Step 247: `Friend: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Friend
 
-Same on both (2 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
+
+The lightning has stopped.
 
 <<44>>
-```
-
-</details>
-
-### Step 248: `Third: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Third
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<45>>
-```
-
-</details>
-
-### Step 249: `Harnessimp: rngstat`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 7630, port 7630.
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-RNG calls: N
-
-<<20>>
-```
-
-</details>
-
-### Step 250: `Harnessimp: look`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (10 lines).
-
-<details><summary>output</summary>
-
-```text
-Market Square
-  You are standing on the market square, the famous Square of Midgaard.
-A large, peculiar looking statue is standing in the middle of the square.
-Roads lead in every direction, north to the temple square, south to the
-common square, east and westbound is the main street.
-     A beer bottle has been left here.
-     A pair of hand cuffs has been left here.
-(Charmed) A janitor is walking around, cleaning up.
-
-<<20>>
-```
-
-</details>
-
-### Step 251: `Harnessimp: stat mob janitor`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (24 lines).
-
-<details><summary>output</summary>
-
-```text
-Name: janitor
-Vnum: 3061  Format: new  Race: human  Group: 0  Sex: male  Room: 3014
-Count: 2  Killed: 0
-Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
-Hp: 17/17  Mana: 100/100  Move: 100/100  Practices: 0
-Lv: 1  Class: mobile  Align: 900  Gold: 0  Silver: 11  Exp: 0
-Armor: pierce: 100  bash: 100  slash: 100  magic: 100
-Hit: 0  Dam: 0  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 1d5  Message:  pound
-Fighting: (none)
-Carry number: 0  Carry weight: 0
-Act: npc sentinel stay_area wimpy
-Comm: no_shout no_tell no_channels
-Offense: trip assist_vnum
-Vulnerable: magic
-Form: edible sentient biped mammal
-Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Affected by charm
-Master: (none)  Leader: (none)  Pet: (none)
-Short description: the janitor
-Long  description: A janitor is walking around, cleaning up.
-Mobile has special procedure spec_janitor.
-
-<<20>>
-```
-
-</details>
-
-### Step 252: `Harnessimp: flag mob janitor aff - charm`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 253: `step 80`
-
-Passes: stock 80, port 80 (ran 80).
-
-#### Harnessimp
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The janitor picks up some trash.
-
-<<20>>
-The janitor picks up some trash.
-
-<<20>>
 ```
 
 </details>
@@ -7770,7 +7844,7 @@ Same on both (2 lines).
 ### Step 257: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 8787, port 8787.
+RNG calls stock 7390, port 7390.
 
 #### Harnessimp
 
@@ -7786,13 +7860,110 @@ RNG calls: N
 
 </details>
 
-### Step 258: `step 80`
+### Step 258: `Harnessimp: look`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (10 lines).
+
+<details><summary>output</summary>
+
+```text
+Market Square
+  You are standing on the market square, the famous Square of Midgaard.
+A large, peculiar looking statue is standing in the middle of the square.
+Roads lead in every direction, north to the temple square, south to the
+common square, east and westbound is the main street.
+     A beer bottle has been left here.
+     A pair of hand cuffs has been left here.
+(Charmed) A janitor is walking around, cleaning up.
+
+<<20>>
+```
+
+</details>
+
+### Step 259: `Harnessimp: stat mob janitor`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (24 lines).
+
+<details><summary>output</summary>
+
+```text
+Name: janitor
+Vnum: 3061  Format: new  Race: human  Group: 0  Sex: female  Room: 3014
+Count: 2  Killed: 0
+Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
+Hp: 21/21  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 1  Class: mobile  Align: 900  Gold: 0  Silver: 6  Exp: 0
+Armor: pierce: 100  bash: 100  slash: 100  magic: 100
+Hit: 0  Dam: 0  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 1d5  Message:  pound
+Fighting: (none)
+Carry number: 0  Carry weight: 0
+Act: npc sentinel stay_area wimpy
+Comm: no_shout no_tell no_channels
+Offense: trip assist_vnum
+Vulnerable: magic
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Affected by charm
+Master: (none)  Leader: (none)  Pet: (none)
+Short description: the janitor
+Long  description: A janitor is walking around, cleaning up.
+Mobile has special procedure spec_janitor.
+
+<<20>>
+```
+
+</details>
+
+### Step 260: `Harnessimp: flag mob janitor aff - charm`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 261: `step 80`
 
 Passes: stock 80, port 80 (ran 80).
 
-No output.
+#### Harnessimp
 
-### Step 259: `Lodestar: wait_out`
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The janitor picks up some trash.
+
+<<20>>
+The janitor picks up some trash.
+
+<<20>>
+```
+
+</details>
+
+### Step 262: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7809,7 +7980,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 260: `Friend: wait_out`
+### Step 263: `Friend: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7826,7 +7997,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 261: `Third: wait_out`
+### Step 264: `Third: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7843,10 +8014,10 @@ Same on both (2 lines).
 
 </details>
 
-### Step 262: `Harnessimp: rngstat`
+### Step 265: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 9967, port 9967.
+RNG calls stock 8791, port 8791.
 
 #### Harnessimp
 
@@ -7862,41 +8033,89 @@ RNG calls: N
 
 </details>
 
-### Step 263: `step 80`
+### Step 266: `step 80`
 
 Passes: stock 80, port 80 (ran 80).
 
-#### Harnessimp
+No output.
 
-Same on both (4 lines).
+### Step 267: `Lodestar: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Lodestar
+
+Same on both (2 lines).
 
 <details><summary>output</summary>
 
 ```text
 
-The lightning has stopped.
+<<44>>
+```
+
+</details>
+
+### Step 268: `Friend: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Friend
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<44>>
+```
+
+</details>
+
+### Step 269: `Third: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Third
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<45>>
+```
+
+</details>
+
+### Step 270: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 9969, port 9969.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
 
 <<20>>
 ```
 
 </details>
 
-#### Friend
+### Step 271: `step 80`
 
-Same on both (4 lines).
+Passes: stock 80, port 80 (ran 80).
 
-<details><summary>output</summary>
+No output.
 
-```text
-
-The lightning has stopped.
-
-<<50>>
-```
-
-</details>
-
-### Step 264: `Lodestar: wait_out`
+### Step 272: `Lodestar: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7913,7 +8132,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 265: `Friend: wait_out`
+### Step 273: `Friend: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7930,7 +8149,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 266: `Third: wait_out`
+### Step 274: `Third: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7947,10 +8166,10 @@ Same on both (2 lines).
 
 </details>
 
-### Step 267: `Harnessimp: rngstat`
+### Step 275: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 11427, port 11427.
+RNG calls stock 11220, port 11220.
 
 #### Harnessimp
 
@@ -7966,7 +8185,7 @@ RNG calls: N
 
 </details>
 
-### Step 268: `Harnessimp: look`
+### Step 276: `Harnessimp: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7989,7 +8208,7 @@ A janitor is walking around, cleaning up.
 
 </details>
 
-### Step 269: `Harnessimp: stat mob janitor`
+### Step 277: `Harnessimp: stat mob janitor`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8001,11 +8220,11 @@ Same on both (23 lines).
 
 ```text
 Name: janitor
-Vnum: 3061  Format: new  Race: human  Group: 0  Sex: male  Room: 3014
+Vnum: 3061  Format: new  Race: human  Group: 0  Sex: female  Room: 3014
 Count: 2  Killed: 0
 Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
-Hp: 17/17  Mana: 100/100  Move: 100/100  Practices: 0
-Lv: 1  Class: mobile  Align: 900  Gold: 0  Silver: 11  Exp: 0
+Hp: 21/21  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 1  Class: mobile  Align: 900  Gold: 0  Silver: 6  Exp: 0
 Armor: pierce: 100  bash: 100  slash: 100  magic: 100
 Hit: 0  Dam: 0  Saves: 0  Size: medium  Position: standing  Wimpy: 0
 Damage: 1d5  Message:  pound
@@ -8027,7 +8246,7 @@ Mobile has special procedure spec_janitor.
 
 </details>
 
-### Step 270: `Harnessimp: goto 3001`
+### Step 278: `Harnessimp: goto 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8087,7 +8306,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 271: `final drain`
+### Step 279: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
@@ -8104,4 +8323,4 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 ### Notes
 
-- No difference. Every rngcheck equal, including the 480 passes of the charmed-skip check.
+- No difference. Every rngcheck equal, including the 480 passes of the charmed-skip check. (Run at 89447c0; c09efb8 changed only followers.py's docstring.)

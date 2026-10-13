@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 5abc20a |
+| Port | git 89447c0 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 4 hunks not allowed (0 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 4 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 6, 8, 10 |
-| Steps | 740, 1090 passes |
+| Steps | 837, 1200 passes |
 
 ## Summary
 
@@ -500,264 +500,361 @@
 | 480 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
 | 481 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
 | 482 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 483 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1569 / 1569 | same |
-| 484 | Harnessimp: rngseed 153012 | 1 (prompt) / 1 (prompt) |  | same |
-| 485 | Harnessimp: transfer Walker 1220 | 1 (prompt) / 1 (prompt) |  | same |
-| 486 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 487 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
-| 488 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 489 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 hunk |
-| 490 | Harnessimp: transfer Walker 1221 | 1 (prompt) / 1 (prompt) |  | same |
-| 491 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 492 | Walker: down | 1 (prompt) / 1 (prompt) |  | same |
-| 493 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 494 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 hunk |
-| 495 | Harnessimp: transfer Walker 7427 | 1 (prompt) / 1 (prompt) |  | same |
-| 496 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 497 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
-| 498 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 499 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 hunk |
-| 500 | Harnessimp: transfer Walker 7426 | 1 (prompt) / 1 (prompt) |  | same |
-| 501 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 502 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 503 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 504 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 hunk |
-| 505 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1124 / 1124 | same |
-| 506 | Harnessimp: rngseed 153006 | 1 (prompt) / 1 (prompt) |  | same |
-| 507 | Harnessimp: transfer Walker 3049 | 1 (prompt) / 1 (prompt) |  | same |
-| 508 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 509 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 510 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 511 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 512 | Harnessimp: goto 3049 | 1 (prompt) / 1 (prompt) |  | same |
-| 513 | Harnessimp: load obj 3051 | 1 (prompt) / 1 (prompt) |  | same |
-| 514 | Harnessimp: give canoe Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 515 | Harnessimp: transfer Walker 3049 | 1 (prompt) / 1 (prompt) |  | same |
-| 516 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 517 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 518 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 519 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 520 | Harnessimp: goto 3203 | 1 (prompt) / 1 (prompt) |  | same |
-| 521 | Walker: drop canoe | 1 (prompt) / 1 (prompt) |  | same |
-| 522 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
-| 523 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 524 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 525 | Harnessimp: set char Walker move 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 526 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
-| 527 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 528 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
-| 529 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 530 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 531 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
-| 532 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 533 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 534 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 535 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 536 | Harnessimp: set char Walker move 200 | 1 (prompt) / 1 (prompt) |  | same |
-| 537 | Harnessimp: transfer Walker 3017 | 1 (prompt) / 1 (prompt) |  | same |
-| 538 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 539 | Walker: rest | 1 (prompt) / 1 (prompt) |  | same |
-| 540 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 541 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 542 | Walker: sleep | 1 (prompt) / 1 (prompt) |  | same |
-| 543 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 544 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 545 | Walker: wake | 1 (prompt) / 1 (prompt) |  | same |
-| 546 | Walker: stand | 1 (prompt) / 1 (prompt) |  | same |
-| 547 | Walker: east | 1 (prompt) / 1 (prompt) |  | same |
-| 548 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 549 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 550 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 551 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 483 | Harnessimp: rngseed 153164 | 1 (prompt) / 1 (prompt) |  | same |
+| 484 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 485 | Onlooka: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 486 | Harnessimp: transfer Walker 6123 | 1 (prompt) / 1 (prompt) |  | same |
+| 487 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 488 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 489 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 490 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 491 | Harnessimp: transfer Walker 9774 | 1 (prompt) / 1 (prompt) |  | same |
+| 492 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 493 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 494 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 495 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 496 | Harnessimp: transfer Walker 5014 | 1 (prompt) / 1 (prompt) |  | same |
+| 497 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 498 | Walker: east | 1 (prompt) / 1 (prompt) |  | same |
+| 499 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 500 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 501 | Harnessimp: transfer Walker 5015 | 1 (prompt) / 1 (prompt) |  | same |
+| 502 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 503 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 504 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 505 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 506 | Harnessimp: transfer Walker 5006 | 1 (prompt) / 1 (prompt) |  | same |
+| 507 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 508 | Walker: west | 1 (prompt) / 1 (prompt) |  | same |
+| 509 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 510 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 511 | Harnessimp: transfer Walker 5002 | 1 (prompt) / 1 (prompt) |  | same |
+| 512 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 513 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 514 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 515 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 516 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1184 / 1184 | same |
+| 517 | Harnessimp: rngseed 153012 | 1 (prompt) / 1 (prompt) |  | same |
+| 518 | Harnessimp: transfer Walker 1220 | 1 (prompt) / 1 (prompt) |  | same |
+| 519 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 520 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
+| 521 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 522 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 523 | Harnessimp: transfer Walker 1221 | 1 (prompt) / 1 (prompt) |  | same |
+| 524 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 525 | Walker: down | 1 (prompt) / 1 (prompt) |  | same |
+| 526 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 527 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 528 | Harnessimp: transfer Walker 7427 | 1 (prompt) / 1 (prompt) |  | same |
+| 529 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 530 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 531 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 532 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 533 | Harnessimp: transfer Walker 7426 | 1 (prompt) / 1 (prompt) |  | same |
+| 534 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 535 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 536 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 537 | Walker: report | 1 (prompt) / 1 (prompt) |  | 1 allowed |
+| 538 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 723 / 723 | same |
+| 539 | Harnessimp: rngseed 153013 | 1 (prompt) / 1 (prompt) |  | same |
+| 540 | Harnessimp: goto 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 541 | Harnessimp: transfer Walker 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 542 | Harnessimp: load obj 3051 | 1 (prompt) / 1 (prompt) |  | same |
+| 543 | Harnessimp: give canoe Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 544 | Harnessimp: transfer Walker 3150 | 1 (prompt) / 1 (prompt) |  | same |
+| 545 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 546 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 547 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 548 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 549 | Harnessimp: transfer Walker 3049 | 1 (prompt) / 1 (prompt) |  | same |
+| 550 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 551 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
 | 552 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
 | 553 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 554 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1680 / 1680 | same |
-| 555 | Harnessimp: rngseed 153007 | 1 (prompt) / 1 (prompt) |  | same |
-| 556 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
-| 557 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 558 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
-| 559 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 560 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 561 | Harnessimp: goto 3005 | 1 (prompt) / 1 (prompt) |  | same |
-| 562 | Harnessimp: load obj 3091 | 1 (prompt) / 1 (prompt) |  | same |
-| 563 | Harnessimp: give potion Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 564 | Walker: quaff potion | 1 (prompt) / 1 (prompt) |  | same |
-| 565 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
-| 566 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 567 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
-| 568 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 569 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 570 | Harnessimp: transfer Walker 3057 | 1 (prompt) / 1 (prompt) |  | same |
-| 571 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 572 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
-| 573 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 574 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 575 | Harnessimp: transfer Walker 3049 | 1 (prompt) / 1 (prompt) |  | same |
-| 576 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 577 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 578 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 579 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 580 | Harnessimp: transfer Walker 3120 | 1 (prompt) / 1 (prompt) |  | same |
-| 581 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 582 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
-| 583 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 584 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 585 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1143 / 1143 | same |
-| 586 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 587 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 588 | Onlooka: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 589 | Harnessimp: rngseed 153008 | 1 (prompt) / 1 (prompt) |  | same |
-| 590 | Harnessimp: set char Walker move 200 | 1 (prompt) / 1 (prompt) |  | same |
-| 591 | Harnessimp: transfer Walker 3120 | 1 (prompt) / 1 (prompt) |  | same |
-| 592 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 593 | Walker: recall | 1 (prompt) / 1 (prompt) |  | same |
-| 594 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 595 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 596 | Harnessimp: transfer Walker 3120 | 1 (prompt) / 1 (prompt) |  | same |
-| 597 | Walker: / | 1 (prompt) / 1 (prompt) |  | same |
-| 598 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 599 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
-| 600 | Walker: recall | 1 (prompt) / 1 (prompt) |  | same |
-| 601 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 602 | Harnessimp: transfer Walker 3416 | 1 (prompt) / 1 (prompt) |  | same |
-| 603 | Walker: recall | 1 (prompt) / 1 (prompt) |  | same |
-| 604 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 605 | Harnessimp: goto 3416 | 1 (prompt) / 1 (prompt) |  | same |
-| 606 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
-| 607 | Harnessimp: force beggar recall | 1 (prompt) / 1 (prompt) |  | same |
-| 608 | Harnessimp: purge beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 609 | Harnessimp: transfer Walker 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 610 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 618 / 618 | same |
-| 611 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 612 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 613 | Onlooka: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 614 | Harnessimp: rngseed 153009 | 1 (prompt) / 1 (prompt) |  | same |
-| 615 | Harnessimp: set char Walker move 200 | 1 (prompt) / 1 (prompt) |  | same |
-| 616 | Harnessimp: transfer Walker 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 617 | Harnessimp: transfer Doorman 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 618 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 619 | Doorman: follow Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 620 | Harnessimp: load obj 3032 | 1 (prompt) / 1 (prompt) |  | same |
-| 621 | Harnessimp: drop bag | 1 (prompt) / 1 (prompt) |  | same |
-| 622 | Walker: enter | 1 (prompt) / 1 (prompt) |  | same |
-| 623 | Walker: enter nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 624 | Walker: enter bag | 1 (prompt) / 1 (prompt) |  | same |
-| 625 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
-| 626 | Harnessimp: set obj gate v0 3 | 1 (prompt) / 1 (prompt) |  | same |
-| 627 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 628 | Harnessimp: set obj gate v2 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 629 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 630 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 631 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 632 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 633 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
-| 634 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 635 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 636 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 637 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 638 | Walker: look | 1 (prompt) / 1 (prompt) |  | same |
-| 639 | Doorman: look | 1 (prompt) / 1 (prompt) |  | same |
-| 640 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1200 / 1200 | same |
-| 641 | Harnessimp: rngseed 153010 | 1 (prompt) / 1 (prompt) |  | same |
-| 642 | Doorman: follow self | 1 (prompt) / 1 (prompt) |  | same |
-| 643 | Harnessimp: transfer Walker 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 644 | Harnessimp: transfer Doorman 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 645 | Harnessimp: goto 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 646 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
-| 647 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 648 | Harnessimp: set obj gate v1 3 | 1 (prompt) / 1 (prompt) |  | same |
-| 649 | Harnessimp: set obj gate v2 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 650 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 651 | Harnessimp: set obj gate v4 3120 | 1 (prompt) / 1 (prompt) |  | same |
-| 652 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 653 | Walker: open gate | 1 (prompt) / 1 (prompt) |  | same |
-| 654 | Walker: open gate | 1 (prompt) / 1 (prompt) |  | same |
-| 655 | Walker: close gate | 1 (prompt) / 1 (prompt) |  | same |
-| 656 | Walker: lock gate | 1 (prompt) / 1 (prompt) |  | same |
-| 657 | Walker: unlock gate | 1 (prompt) / 1 (prompt) |  | same |
-| 658 | Walker: lock gate | 1 (prompt) / 1 (prompt) |  | same |
-| 659 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
-| 660 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 661 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
-| 662 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 663 | Walker: open gate | 1 (prompt) / 1 (prompt) |  | same |
-| 664 | Harnessimp: set obj gate v1 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 665 | Harnessimp: set obj gate v4 -1 | 1 (prompt) / 1 (prompt) |  | same |
-| 666 | Walker: close gate | 1 (prompt) / 1 (prompt) |  | same |
-| 667 | Walker: lock gate | 1 (prompt) / 1 (prompt) |  | same |
-| 668 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
-| 669 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 670 | Harnessimp: set obj gate v1 33 | 1 (prompt) / 1 (prompt) |  | same |
-| 671 | Harnessimp: set obj gate v4 3120 | 1 (prompt) / 1 (prompt) |  | same |
-| 672 | Walker: close gate | 1 (prompt) / 1 (prompt) |  | same |
-| 673 | Walker: lock gate | 1 (prompt) / 1 (prompt) |  | same |
-| 674 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
-| 675 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 676 | Walker: unlock gate | 1 (prompt) / 1 (prompt) |  | same |
-| 677 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 678 | Walker: close gate | 1 (prompt) / 1 (prompt) |  | same |
-| 679 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
-| 680 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 681 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3691 / 3691 | same |
-| 682 | Harnessimp: rngseed 153011 | 1 (prompt) / 1 (prompt) |  | same |
-| 683 | Harnessimp: transfer Walker 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 684 | Harnessimp: transfer Doorman 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 685 | Harnessimp: goto 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 686 | Doorman: follow Walker | 1 (prompt) / 1 (prompt) |  | same |
-| 687 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
-| 688 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 689 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 690 | Harnessimp: set obj gate v2 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 691 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 692 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 693 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 694 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 695 | Harnessimp: transfer Walker 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 696 | Harnessimp: transfer Doorman 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 697 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 698 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
-| 699 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 700 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 701 | Harnessimp: set obj gate v2 4 | 1 (prompt) / 1 (prompt) |  | same |
-| 702 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 703 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 704 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 705 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 706 | Doorman: look | 1 (prompt) / 1 (prompt) |  | same |
-| 707 | Doorman: follow self | 1 (prompt) / 1 (prompt) |  | same |
-| 708 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
-| 709 | Harnessimp: goto 3005 | 1 (prompt) / 1 (prompt) |  | same |
-| 710 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
-| 711 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 712 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 713 | Harnessimp: set obj gate v2 16 | 1 (prompt) / 1 (prompt) |  | same |
-| 714 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 715 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 716 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 717 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1251 / 1251 | same |
-| 718 | Harnessimp: transfer Walker 3014 | 1 (prompt) / 1 (prompt) |  | same |
-| 719 | Harnessimp: goto 3014 | 1 (prompt) / 1 (prompt) |  | same |
-| 720 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
-| 721 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 722 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 723 | Harnessimp: set obj gate v2 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 724 | Harnessimp: set obj gate v3 3014 | 1 (prompt) / 1 (prompt) |  | same |
-| 725 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 726 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 727 | Harnessimp: transfer Walker 3416 | 1 (prompt) / 1 (prompt) |  | same |
-| 728 | Harnessimp: goto 3416 | 1 (prompt) / 1 (prompt) |  | same |
-| 729 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
-| 730 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 731 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 732 | Harnessimp: set obj gate v2 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 733 | Harnessimp: set obj gate v3 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 734 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 735 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 736 | Harnessimp: set obj gate v2 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 737 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
-| 738 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 739 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2487 / 2487 | same |
-| 740 | final drain | 60 / 60 |  | same |
+| 554 | Harnessimp: transfer Walker 1517 | 1 (prompt) / 1 (prompt) |  | same |
+| 555 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 556 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 557 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 558 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 559 | Harnessimp: transfer Walker 6123 | 1 (prompt) / 1 (prompt) |  | same |
+| 560 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 561 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 562 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 563 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 564 | Harnessimp: transfer Walker 5006 | 1 (prompt) / 1 (prompt) |  | same |
+| 565 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 566 | Walker: west | 1 (prompt) / 1 (prompt) |  | same |
+| 567 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 568 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 569 | Harnessimp: transfer Walker 3203 | 1 (prompt) / 1 (prompt) |  | same |
+| 570 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 571 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 572 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 573 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 574 | Harnessimp: transfer Walker 3203 | 1 (prompt) / 1 (prompt) |  | same |
+| 575 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 576 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 577 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 578 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 579 | Harnessimp: transfer Walker 1520 | 1 (prompt) / 1 (prompt) |  | same |
+| 580 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 581 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 582 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 583 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 584 | Harnessimp: transfer Walker 9774 | 1 (prompt) / 1 (prompt) |  | same |
+| 585 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 586 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 587 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 588 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 589 | Harnessimp: transfer Walker 5002 | 1 (prompt) / 1 (prompt) |  | same |
+| 590 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 591 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 592 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 593 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 594 | Harnessimp: transfer Walker 3200 | 1 (prompt) / 1 (prompt) |  | same |
+| 595 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 596 | Walker: east | 1 (prompt) / 1 (prompt) |  | same |
+| 597 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 598 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 599 | Harnessimp: transfer Walker 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 600 | Walker: drop canoe | 1 (prompt) / 1 (prompt) |  | same |
+| 601 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 602 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3580 / 3580 | same |
+| 603 | Harnessimp: rngseed 153006 | 1 (prompt) / 1 (prompt) |  | same |
+| 604 | Harnessimp: transfer Walker 3049 | 1 (prompt) / 1 (prompt) |  | same |
+| 605 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 606 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 607 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 608 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 609 | Harnessimp: goto 3049 | 1 (prompt) / 1 (prompt) |  | same |
+| 610 | Harnessimp: load obj 3051 | 1 (prompt) / 1 (prompt) |  | same |
+| 611 | Harnessimp: give canoe Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 612 | Harnessimp: transfer Walker 3049 | 1 (prompt) / 1 (prompt) |  | same |
+| 613 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 614 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 615 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 616 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 617 | Harnessimp: goto 3203 | 1 (prompt) / 1 (prompt) |  | same |
+| 618 | Walker: drop canoe | 1 (prompt) / 1 (prompt) |  | same |
+| 619 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 620 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 621 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 622 | Harnessimp: set char Walker move 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 623 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
+| 624 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 625 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 626 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 627 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 628 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
+| 629 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 630 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 631 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 632 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 633 | Harnessimp: set char Walker move 200 | 1 (prompt) / 1 (prompt) |  | same |
+| 634 | Harnessimp: transfer Walker 3017 | 1 (prompt) / 1 (prompt) |  | same |
+| 635 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 636 | Walker: rest | 1 (prompt) / 1 (prompt) |  | same |
+| 637 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 638 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 639 | Walker: sleep | 1 (prompt) / 1 (prompt) |  | same |
+| 640 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 641 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 642 | Walker: wake | 1 (prompt) / 1 (prompt) |  | same |
+| 643 | Walker: stand | 1 (prompt) / 1 (prompt) |  | same |
+| 644 | Walker: east | 1 (prompt) / 1 (prompt) |  | same |
+| 645 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 646 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 647 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 648 | Walker: north | 1 (prompt) / 1 (prompt) |  | same |
+| 649 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 650 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 651 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2094 / 2094 | same |
+| 652 | Harnessimp: rngseed 153007 | 1 (prompt) / 1 (prompt) |  | same |
+| 653 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
+| 654 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 655 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
+| 656 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 657 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 658 | Harnessimp: goto 3005 | 1 (prompt) / 1 (prompt) |  | same |
+| 659 | Harnessimp: load obj 3091 | 1 (prompt) / 1 (prompt) |  | same |
+| 660 | Harnessimp: give potion Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 661 | Walker: quaff potion | 1 (prompt) / 1 (prompt) |  | same |
+| 662 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
+| 663 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 664 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
+| 665 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 666 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 667 | Harnessimp: transfer Walker 3057 | 1 (prompt) / 1 (prompt) |  | same |
+| 668 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 669 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
+| 670 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 671 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 672 | Harnessimp: transfer Walker 3049 | 1 (prompt) / 1 (prompt) |  | same |
+| 673 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 674 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 675 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 676 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 677 | Harnessimp: transfer Walker 3120 | 1 (prompt) / 1 (prompt) |  | same |
+| 678 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 679 | Walker: up | 1 (prompt) / 1 (prompt) |  | same |
+| 680 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 681 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 682 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1417 / 1417 | same |
+| 683 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 684 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 685 | Onlooka: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 686 | Harnessimp: rngseed 153008 | 1 (prompt) / 1 (prompt) |  | same |
+| 687 | Harnessimp: set char Walker move 200 | 1 (prompt) / 1 (prompt) |  | same |
+| 688 | Harnessimp: transfer Walker 3120 | 1 (prompt) / 1 (prompt) |  | same |
+| 689 | Harnessimp: restore Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 690 | Walker: recall | 1 (prompt) / 1 (prompt) |  | same |
+| 691 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 692 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 693 | Harnessimp: transfer Walker 3120 | 1 (prompt) / 1 (prompt) |  | same |
+| 694 | Walker: / | 1 (prompt) / 1 (prompt) |  | same |
+| 695 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 696 | Walker: report | 1 (prompt) / 1 (prompt) |  | same |
+| 697 | Walker: recall | 1 (prompt) / 1 (prompt) |  | same |
+| 698 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 699 | Harnessimp: transfer Walker 3416 | 1 (prompt) / 1 (prompt) |  | same |
+| 700 | Walker: recall | 1 (prompt) / 1 (prompt) |  | same |
+| 701 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 702 | Harnessimp: goto 3416 | 1 (prompt) / 1 (prompt) |  | same |
+| 703 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
+| 704 | Harnessimp: force beggar recall | 1 (prompt) / 1 (prompt) |  | same |
+| 705 | Harnessimp: purge beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 706 | Harnessimp: transfer Walker 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 707 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1492 / 1492 | same |
+| 708 | Walker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 709 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 710 | Onlooka: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 711 | Harnessimp: rngseed 153009 | 1 (prompt) / 1 (prompt) |  | same |
+| 712 | Harnessimp: set char Walker move 200 | 1 (prompt) / 1 (prompt) |  | same |
+| 713 | Harnessimp: transfer Walker 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 714 | Harnessimp: transfer Doorman 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 715 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 716 | Doorman: follow Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 717 | Harnessimp: load obj 3032 | 1 (prompt) / 1 (prompt) |  | same |
+| 718 | Harnessimp: drop bag | 1 (prompt) / 1 (prompt) |  | same |
+| 719 | Walker: enter | 1 (prompt) / 1 (prompt) |  | same |
+| 720 | Walker: enter nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 721 | Walker: enter bag | 1 (prompt) / 1 (prompt) |  | same |
+| 722 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
+| 723 | Harnessimp: set obj gate v0 3 | 1 (prompt) / 1 (prompt) |  | same |
+| 724 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 725 | Harnessimp: set obj gate v2 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 726 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 727 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 728 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 729 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 730 | Walker: south | 1 (prompt) / 1 (prompt) |  | same |
+| 731 | Walker: wait_out | 2 (prompt) / 2 (prompt) |  | same |
+| 732 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 733 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 734 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 735 | Walker: look | 1 (prompt) / 1 (prompt) |  | same |
+| 736 | Doorman: look | 1 (prompt) / 1 (prompt) |  | same |
+| 737 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1502 / 1502 | same |
+| 738 | Harnessimp: rngseed 153010 | 1 (prompt) / 1 (prompt) |  | same |
+| 739 | Doorman: follow self | 1 (prompt) / 1 (prompt) |  | same |
+| 740 | Harnessimp: transfer Walker 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 741 | Harnessimp: transfer Doorman 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 742 | Harnessimp: goto 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 743 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
+| 744 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 745 | Harnessimp: set obj gate v1 3 | 1 (prompt) / 1 (prompt) |  | same |
+| 746 | Harnessimp: set obj gate v2 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 747 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 748 | Harnessimp: set obj gate v4 3120 | 1 (prompt) / 1 (prompt) |  | same |
+| 749 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 750 | Walker: open gate | 1 (prompt) / 1 (prompt) |  | same |
+| 751 | Walker: open gate | 1 (prompt) / 1 (prompt) |  | same |
+| 752 | Walker: close gate | 1 (prompt) / 1 (prompt) |  | same |
+| 753 | Walker: lock gate | 1 (prompt) / 1 (prompt) |  | same |
+| 754 | Walker: unlock gate | 1 (prompt) / 1 (prompt) |  | same |
+| 755 | Walker: lock gate | 1 (prompt) / 1 (prompt) |  | same |
+| 756 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
+| 757 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 758 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
+| 759 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 760 | Walker: open gate | 1 (prompt) / 1 (prompt) |  | same |
+| 761 | Harnessimp: set obj gate v1 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 762 | Harnessimp: set obj gate v4 -1 | 1 (prompt) / 1 (prompt) |  | same |
+| 763 | Walker: close gate | 1 (prompt) / 1 (prompt) |  | same |
+| 764 | Walker: lock gate | 1 (prompt) / 1 (prompt) |  | same |
+| 765 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
+| 766 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 767 | Harnessimp: set obj gate v1 33 | 1 (prompt) / 1 (prompt) |  | same |
+| 768 | Harnessimp: set obj gate v4 3120 | 1 (prompt) / 1 (prompt) |  | same |
+| 769 | Walker: close gate | 1 (prompt) / 1 (prompt) |  | same |
+| 770 | Walker: lock gate | 1 (prompt) / 1 (prompt) |  | same |
+| 771 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
+| 772 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 773 | Walker: unlock gate | 1 (prompt) / 1 (prompt) |  | same |
+| 774 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 775 | Walker: close gate | 1 (prompt) / 1 (prompt) |  | same |
+| 776 | Doorman: pick gate | 1 (prompt) / 1 (prompt) |  | same |
+| 777 | Doorman: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 778 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 4547 / 4547 | same |
+| 779 | Harnessimp: rngseed 153011 | 1 (prompt) / 1 (prompt) |  | same |
+| 780 | Harnessimp: transfer Walker 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 781 | Harnessimp: transfer Doorman 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 782 | Harnessimp: goto 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 783 | Doorman: follow Walker | 1 (prompt) / 1 (prompt) |  | same |
+| 784 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
+| 785 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 786 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 787 | Harnessimp: set obj gate v2 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 788 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 789 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 790 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 791 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 792 | Harnessimp: transfer Walker 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 793 | Harnessimp: transfer Doorman 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 794 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 795 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
+| 796 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 797 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 798 | Harnessimp: set obj gate v2 4 | 1 (prompt) / 1 (prompt) |  | same |
+| 799 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 800 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 801 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 802 | Doorman: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 803 | Doorman: look | 1 (prompt) / 1 (prompt) |  | same |
+| 804 | Doorman: follow self | 1 (prompt) / 1 (prompt) |  | same |
+| 805 | Harnessimp: transfer Walker 3005 | 1 (prompt) / 1 (prompt) |  | same |
+| 806 | Harnessimp: goto 3005 | 1 (prompt) / 1 (prompt) |  | same |
+| 807 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
+| 808 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 809 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 810 | Harnessimp: set obj gate v2 16 | 1 (prompt) / 1 (prompt) |  | same |
+| 811 | Harnessimp: set obj gate v3 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 812 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 813 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 814 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1529 / 1529 | same |
+| 815 | Harnessimp: transfer Walker 3014 | 1 (prompt) / 1 (prompt) |  | same |
+| 816 | Harnessimp: goto 3014 | 1 (prompt) / 1 (prompt) |  | same |
+| 817 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
+| 818 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 819 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 820 | Harnessimp: set obj gate v2 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 821 | Harnessimp: set obj gate v3 3014 | 1 (prompt) / 1 (prompt) |  | same |
+| 822 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 823 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 824 | Harnessimp: transfer Walker 3416 | 1 (prompt) / 1 (prompt) |  | same |
+| 825 | Harnessimp: goto 3416 | 1 (prompt) / 1 (prompt) |  | same |
+| 826 | Harnessimp: load obj 25 | 1 (prompt) / 1 (prompt) |  | same |
+| 827 | Harnessimp: set obj gate v0 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 828 | Harnessimp: set obj gate v1 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 829 | Harnessimp: set obj gate v2 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 830 | Harnessimp: set obj gate v3 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 831 | Harnessimp: set obj gate v4 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 832 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 833 | Harnessimp: set obj gate v2 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 834 | Walker: enter gate | 1 (prompt) / 1 (prompt) |  | same |
+| 835 | Harnessimp: goto 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 836 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3115 / 3115 | same |
+| 837 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -13728,10 +13825,795 @@ You say 'I have 562/562 hp 200/200 mana 194/200 mv 51000 xp.'
 
 </details>
 
-### Step 483: `Harnessimp: rngstat`
+### Step 483: `Harnessimp: rngseed 153164`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1569, port 1569.
+Seeded both servers with 153164.
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 484: `Doorman: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Doorman
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<34>>
+```
+
+</details>
+
+### Step 485: `Onlooka: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Onlooka
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 486: `Harnessimp: transfer Walker 6123`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+A junction on the river bank in the deep, dark forest
+  You are by a junction where three paths meet.  Ancient, grey trees seem to
+observe you silently you from all around.  To the south a dark river flows from
+east to west through the forest.  Paths lead north, east and west.
+
+<<562>>
+```
+
+</details>
+
+### Step 487: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 488: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You need a boat to go there.
+
+<<562>>
+```
+
+</details>
+
+### Step 489: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 490: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 491: `Harnessimp: transfer Walker 9774`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+On the Dark River
+  The river continues east and west meandering through the woods. You
+hear the sounds of chopping wood far off in the distance.
+
+<<562>>
+```
+
+</details>
+
+### Step 492: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 493: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You need a boat to go there.
+
+<<562>>
+```
+
+</details>
+
+### Step 494: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 495: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 496: `Harnessimp: transfer Walker 5014`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Damp hallway
+  The walls here are extremely damp, as well as the floor.
+A duergar is here mining precious stones with his pick.
+
+<<562>>
+```
+
+</details>
+
+### Step 497: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 498: `Walker: east`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Underground pool
+  You are wading in a knee deep pool of lime-water.
+
+<<562>>
+```
+
+</details>
+
+### Step 499: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 500: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 195/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 501: `Harnessimp: transfer Walker 5015`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Underground pool
+  You are wading in a knee deep pool of lime-water.
+
+<<562>>
+```
+
+</details>
+
+### Step 502: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 503: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+Damp hallway
+  The walls of the tunnel are extremely damp here. You hear the faint
+sound of running water to the south.
+
+<<562>>
+```
+
+</details>
+
+### Step 504: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 505: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 195/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 506: `Harnessimp: transfer Walker 5006`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+A long narrow tunnel
+  The tunnel rises sharply to the east.
+
+<<562>>
+```
+
+</details>
+
+### Step 507: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 508: `Walker: west`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You need a boat to go there.
+
+<<562>>
+```
+
+</details>
+
+### Step 509: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 510: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 511: `Harnessimp: transfer Walker 5002`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+A long tunnel
+  The tunnel branches off north.
+
+<<562>>
+```
+
+</details>
+
+### Step 512: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 513: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You need a boat to go there.
+
+<<562>>
+```
+
+</details>
+
+### Step 514: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 515: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 516: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 1184, port 1184.
 
 #### Harnessimp
 
@@ -13747,7 +14629,7 @@ RNG calls: N
 
 </details>
 
-### Step 484: `Harnessimp: rngseed 153012`
+### Step 517: `Harnessimp: rngseed 153012`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 153012.
@@ -13765,7 +14647,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 485: `Harnessimp: transfer Walker 1220`
+### Step 518: `Harnessimp: transfer Walker 1220`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13802,7 +14684,7 @@ that the heavens were saved for the gods personal pleasures.
 
 </details>
 
-### Step 486: `Harnessimp: restore Walker`
+### Step 519: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13835,7 +14717,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 487: `Walker: up`
+### Step 520: `Walker: up`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13857,7 +14739,7 @@ Heimdall, guardian of Bifrost, stands guard over the Rainbow Bridge.
 
 </details>
 
-### Step 488: `Walker: wait_out`
+### Step 521: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -13874,7 +14756,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 489: `Walker: report`
+### Step 522: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13883,17 +14765,17 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 <table><tr><th>stock</th><th>port</th></tr>
 <tr><td><pre>You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
 
-&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp.'
+&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
 &lt;&lt;562&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 489.1 (changed) NOT ALLOWED @@
+@@ hunk 522.1 (changed) allowed: STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: -6 in this build. @@
 -You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
-+You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp.'
++You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 ```
 
-### Step 490: `Harnessimp: transfer Walker 1221`
+### Step 523: `Harnessimp: transfer Walker 1221`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13931,7 +14813,7 @@ Heimdall, guardian of Bifrost, stands guard over the Rainbow Bridge.
 
 </details>
 
-### Step 491: `Harnessimp: restore Walker`
+### Step 524: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13964,7 +14846,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 492: `Walker: down`
+### Step 525: `Walker: down`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13985,7 +14867,7 @@ that the heavens were saved for the gods personal pleasures.
 
 </details>
 
-### Step 493: `Walker: wait_out`
+### Step 526: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -14002,7 +14884,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 494: `Walker: report`
+### Step 527: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14011,17 +14893,17 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 <table><tr><th>stock</th><th>port</th></tr>
 <tr><td><pre>You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
 
-&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp.'
+&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
 &lt;&lt;562&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 494.1 (changed) NOT ALLOWED @@
+@@ hunk 527.1 (changed) allowed: STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: -6 in this build. @@
 -You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
-+You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp.'
++You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 ```
 
-### Step 495: `Harnessimp: transfer Walker 7427`
+### Step 528: `Harnessimp: transfer Walker 7427`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14057,7 +14939,7 @@ tunnel to the east. You can feel fear! A sign is hanging on the wall.
 
 </details>
 
-### Step 496: `Harnessimp: restore Walker`
+### Step 529: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14090,7 +14972,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 497: `Walker: north`
+### Step 530: `Walker: north`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14111,7 +14993,7 @@ footprints.
 
 </details>
 
-### Step 498: `Walker: wait_out`
+### Step 531: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -14128,7 +15010,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 499: `Walker: report`
+### Step 532: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14137,17 +15019,17 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 <table><tr><th>stock</th><th>port</th></tr>
 <tr><td><pre>You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
 
-&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp.'
+&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
 &lt;&lt;562&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 499.1 (changed) NOT ALLOWED @@
+@@ hunk 532.1 (changed) allowed: STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: -6 in this build. @@
 -You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
-+You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp.'
++You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 ```
 
-### Step 500: `Harnessimp: transfer Walker 7426`
+### Step 533: `Harnessimp: transfer Walker 7426`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14184,7 +15066,7 @@ footprints.
 
 </details>
 
-### Step 501: `Harnessimp: restore Walker`
+### Step 534: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14217,7 +15099,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 502: `Walker: south`
+### Step 535: `Walker: south`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14237,7 +15119,7 @@ tunnel to the east. You can feel fear! A sign is hanging on the wall.
 
 </details>
 
-### Step 503: `Walker: wait_out`
+### Step 536: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -14254,7 +15136,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 504: `Walker: report`
+### Step 537: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14263,20 +15145,20 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 <table><tr><th>stock</th><th>port</th></tr>
 <tr><td><pre>You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
 
-&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp.'
+&lt;&lt;562&gt;&gt;</pre></td><td><pre>You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
 &lt;&lt;562&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 504.1 (changed) NOT ALLOWED @@
+@@ hunk 537.1 (changed) allowed: STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: -6 in this build. @@
 -You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp.'
-+You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp.'
++You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 ```
 
-### Step 505: `Harnessimp: rngstat`
+### Step 538: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1124, port 1124.
+RNG calls stock 723, port 723.
 
 #### Harnessimp
 
@@ -14292,10 +15174,10 @@ RNG calls: N
 
 </details>
 
-### Step 506: `Harnessimp: rngseed 153006`
+### Step 539: `Harnessimp: rngseed 153013`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-Seeded both servers with 153006.
+Seeded both servers with 153013.
 
 #### Harnessimp
 
@@ -14310,164 +15192,24 @@ Same on both (2 lines).
 
 </details>
 
-### Step 507: `Harnessimp: transfer Walker 3049`
+### Step 540: `Harnessimp: goto 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
 ```text
-Ok.
+Limbo
+  You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
 
 <<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (9 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has transferred you.
-Levee
-  You are at the levee.  South of here you see the river gently flowing west.
-The river bank is very low making it possible to enter the river.  Directly
-across the river you can see a small boat landing built off of Kate's Diner.
-A retired captain stands here, selling boats.
-
-<<562>>
-```
-
-</details>
-
-### Step 508: `Harnessimp: restore Walker`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has restored you.
-
-<<562>>
-```
-
-</details>
-
-### Step 509: `Walker: south`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You need a boat to go there.
-
-<<562>>
-```
-
-</details>
-
-### Step 510: `Walker: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<562>>
-```
-
-</details>
-
-### Step 511: `Walker: report`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
-
-<<562>>
-```
-
-</details>
-
-### Step 512: `Harnessimp: goto 3049`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (8 lines).
-
-<details><summary>output</summary>
-
-```text
-Levee
-  You are at the levee.  South of here you see the river gently flowing west.
-The river bank is very low making it possible to enter the river.  Directly
-across the river you can see a small boat landing built off of Kate's Diner.
-Walker the Knight Hero is here.
-A retired captain stands here, selling boats.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp appears in a swirling mist.
-
-<<562>>
 ```
 
 </details>
@@ -14487,7 +15229,47 @@ Harnessimp leaves in a swirling mist.
 
 </details>
 
-### Step 513: `Harnessimp: load obj 3051`
+### Step 541: `Harnessimp: transfer Walker 2`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Walker arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (10 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Limbo
+  You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
+Harnessimp the Swordpupil is here.
+
+<<562>>
+```
+
+</details>
+
+### Step 542: `Harnessimp: load obj 3051`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14520,7 +15302,7 @@ Harnessimp has created a canoe!
 
 </details>
 
-### Step 514: `Harnessimp: give canoe Walker`
+### Step 543: `Harnessimp: give canoe Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14553,19 +15335,18 @@ Harnessimp gives you a canoe.
 
 </details>
 
-### Step 515: `Harnessimp: transfer Walker 3049`
+### Step 544: `Harnessimp: transfer Walker 3150`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 Walker disappears in a mushroom cloud.
-Walker arrives from a puff of smoke.
 Ok.
 
 <<20>>
@@ -14575,26 +15356,36 @@ Ok.
 
 #### Walker
 
-Same on both (10 lines).
+Same on both (20 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Harnessimp has transferred you.
-Levee
-  You are at the levee.  South of here you see the river gently flowing west.
-The river bank is very low making it possible to enter the river.  Directly
-across the river you can see a small boat landing built off of Kate's Diner.
-Harnessimp the Swordpupil is here.
-A retired captain stands here, selling boats.
+Kate's Diner
+  The smells of baking bread and simmering stew lead you dancing through
+the doorway of the diner.  No greasy spoons to be seen here-- the
+booth walls are covered in casual paisleys; the chairs are carved wood,
+rescued from garage sales.  Most tables have chess or backgammon boards
+carved and painted on their fingertip-smooth tops.  The refrain of some
+musical or other from the 1930's blends with the dusty golden light and the
+wonderful smells to put you completely at ease.  A huge picture window
+looks out over the Midgaard River, and a doorway leads north onto the dock
+and the South Bank river landing, while the main entrance to the south
+returns you to Austral Square.
+On most days you will find Kate here, testing a batch of stew or brewing
+a special pot of cinnamon coffee, eerily just in time for your arrival
+Pull up a chair, perhaps play a game, and take time out to talk.
+     A neon-lit juke box sits in the corner of the bar.
+Esme the waitress hums to herself and wonders what you'd like to order.
 
 <<562>>
 ```
 
 </details>
 
-### Step 516: `Harnessimp: restore Walker`
+### Step 545: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14627,23 +15418,9 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 517: `Walker: south`
+### Step 546: `Walker: north`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Walker leaves south.
-
-<<20>>
-```
-
-</details>
 
 #### Walker
 
@@ -14661,7 +15438,7 @@ Diner is to the south.  The river flows in an east west direction.
 
 </details>
 
-### Step 518: `Walker: wait_out`
+### Step 547: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -14678,7 +15455,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 519: `Walker: report`
+### Step 548: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14696,13 +15473,84 @@ You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
 </details>
 
-### Step 520: `Harnessimp: goto 3203`
+### Step 549: `Harnessimp: transfer Walker 3049`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (9 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Levee
+  You are at the levee.  South of here you see the river gently flowing west.
+The river bank is very low making it possible to enter the river.  Directly
+across the river you can see a small boat landing built off of Kate's Diner.
+A retired captain stands here, selling boats.
+
+<<562>>
+```
+
+</details>
+
+### Step 550: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 551: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -14710,724 +15558,6 @@ Same on both (6 lines).
 On the River
   The levee is directly north of here, and a small boat landing for Kate's
 Diner is to the south.  The river flows in an east west direction.
-Walker the Knight Hero is here.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp appears in a swirling mist.
-
-<<562>>
-```
-
-</details>
-
-### Step 521: `Walker: drop canoe`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Walker drops a canoe.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You drop a canoe.
-
-<<562>>
-```
-
-</details>
-
-### Step 522: `Walker: north`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You need a boat to go there.
-
-<<562>>
-```
-
-</details>
-
-### Step 523: `Walker: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<562>>
-```
-
-</details>
-
-### Step 524: `Harnessimp: purge`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp purges the room!
-
-<<562>>
-```
-
-</details>
-
-### Step 525: `Harnessimp: set char Walker move 1`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 526: `Harnessimp: transfer Walker 3005`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-Walker disappears in a mushroom cloud.
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (11 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has transferred you.
-The Temple Square
-  You are standing on the temple square.  Huge marble steps lead up to the
-temple gate.  The entrance to the Clerics Guild is to the west, and the old
-Grunting Boar Inn, is to the east.  Just south of here you see the market
-square, the center of Midgaard.
-     A small white fountain gushes forth here.
-A cityguard stands here.
-
-<<562>>
-```
-
-</details>
-
-### Step 527: `Harnessimp: restore Walker`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has restored you.
-
-<<562>>
-```
-
-</details>
-
-### Step 528: `Walker: north`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (12 lines).
-
-<details><summary>output</summary>
-
-```text
-The Temple Of Mota
-  You are in the southern end of the temple hall in the Temple of Mota.
-The temple has been constructed from giant marble blocks, eternal in
-appearance, and most of the walls are covered by ancient wall paintings
-picturing gods, giants and peasants.
-   Large steps lead down through the grand temple gate, descending the huge
-mound upon which the temple is built and ends on the temple square below.
-   Equally large steps lead UP through a small door into the ENTRANCE to MUD
-SCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.
-Hassan is here, waiting to dispense some justice.
-
-<<562>>
-```
-
-</details>
-
-### Step 529: `Walker: wait_out`
-
-Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
-
-#### Walker
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<562>>
-```
-
-</details>
-
-### Step 530: `Walker: report`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You say 'I have 562/562 hp 200/200 mana 0/1 mv 51000 xp.'
-
-<<562>>
-```
-
-</details>
-
-### Step 531: `Harnessimp: transfer Walker 3005`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (11 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has transferred you.
-The Temple Square
-  You are standing on the temple square.  Huge marble steps lead up to the
-temple gate.  The entrance to the Clerics Guild is to the west, and the old
-Grunting Boar Inn, is to the east.  Just south of here you see the market
-square, the center of Midgaard.
-     A small white fountain gushes forth here.
-A cityguard stands here.
-
-<<562>>
-```
-
-</details>
-
-### Step 532: `Harnessimp: restore Walker`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has restored you.
-
-<<562>>
-```
-
-</details>
-
-### Step 533: `Walker: south`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You are too exhausted.
-
-<<562>>
-```
-
-</details>
-
-### Step 534: `Walker: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<562>>
-```
-
-</details>
-
-### Step 535: `Walker: report`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You say 'I have 562/562 hp 200/200 mana 1/1 mv 51000 xp.'
-
-<<562>>
-```
-
-</details>
-
-### Step 536: `Harnessimp: set char Walker move 200`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 537: `Harnessimp: transfer Walker 3017`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has transferred you.
-Entrance to Mage's Guild
-  The entrance hall is a small, poor lighted room.
-A cityguard stands here.
-
-<<562>>
-```
-
-</details>
-
-### Step 538: `Harnessimp: restore Walker`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Walker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has restored you.
-
-<<562>>
-```
-
-</details>
-
-### Step 539: `Walker: rest`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You rest.
-
-<<562>>
-```
-
-</details>
-
-### Step 540: `Walker: south`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Nah... You feel too relaxed...
-
-<<562>>
-```
-
-</details>
-
-### Step 541: `Walker: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<562>>
-```
-
-</details>
-
-### Step 542: `Walker: sleep`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You go to sleep.
-
-<<562>>
-```
-
-</details>
-
-### Step 543: `Walker: south`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-In your dreams, or what?
-
-<<562>>
-```
-
-</details>
-
-### Step 544: `Walker: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<562>>
-```
-
-</details>
-
-### Step 545: `Walker: wake`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-You wake and stand up.
-Entrance to Mage's Guild
-  The entrance hall is a small, poor lighted room.
-A cityguard stands here.
-
-<<562>>
-```
-
-</details>
-
-### Step 546: `Walker: stand`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You are already standing.
-
-<<562>>
-```
-
-</details>
-
-### Step 547: `Walker: east`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Alas, you cannot go that way.
-
-<<562>>
-```
-
-</details>
-
-### Step 548: `Walker: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<562>>
-```
-
-</details>
-
-### Step 549: `Walker: south`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You aren't allowed in there.
-
-<<562>>
-```
-
-</details>
-
-### Step 550: `Walker: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<562>>
-```
-
-</details>
-
-### Step 551: `Walker: north`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Walker
-
-Same on both (7 lines).
-
-<details><summary>output</summary>
-
-```text
-Main Street
-  You are at the end of the main street of Midgaard.  South of here is the
-entrance to the Guild of Magic Users.  The street continues east towards the
-market square.  The magic shop is to the north and to the west is the city
-gate.
 
 <<562>>
 ```
@@ -15469,10 +15599,1249 @@ You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
 
 </details>
 
-### Step 554: `Harnessimp: rngstat`
+### Step 554: `Harnessimp: transfer Walker 1517`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1680, port 1680.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Path by a Stream
+  You are on a small path leading north and west, that is surrounded on the
+other two sides by a small stream.  The water looks mighty cold.
+
+<<562>>
+```
+
+</details>
+
+### Step 555: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 556: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+On the Stream
+  The stream is cold and frigid, yet it supports plenty of life beneath its
+surface.  The current trickles west and there is a field to the south.
+
+<<562>>
+```
+
+</details>
+
+### Step 557: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 558: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 559: `Harnessimp: transfer Walker 6123`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+A junction on the river bank in the deep, dark forest
+  You are by a junction where three paths meet.  Ancient, grey trees seem to
+observe you silently you from all around.  To the south a dark river flows from
+east to west through the forest.  Paths lead north, east and west.
+
+<<562>>
+```
+
+</details>
+
+### Step 560: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 561: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+On the Dark River
+  The river continues east and west meandering through the woods. You
+hear the sounds of chopping wood far off in the distance.
+
+<<562>>
+```
+
+</details>
+
+### Step 562: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 563: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 198/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 564: `Harnessimp: transfer Walker 5006`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+A long narrow tunnel
+  The tunnel rises sharply to the east.
+
+<<562>>
+```
+
+</details>
+
+### Step 565: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 566: `Walker: west`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+An underground lake
+  You are floating on a jet-black underground lake fed by dripping
+water and lime from above. The tunnel continues to the east and the river
+leads back west. To the north is a roughly-hewn hallway. There is also
+a tunnel south.
+
+<<562>>
+```
+
+</details>
+
+### Step 567: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 568: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 197/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 569: `Harnessimp: transfer Walker 3203`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+On the River
+  The levee is directly north of here, and a small boat landing for Kate's
+Diner is to the south.  The river flows in an east west direction.
+
+<<562>>
+```
+
+</details>
+
+### Step 570: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 571: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (18 lines).
+
+<details><summary>output</summary>
+
+```text
+Kate's Diner
+  The smells of baking bread and simmering stew lead you dancing through
+the doorway of the diner.  No greasy spoons to be seen here-- the
+booth walls are covered in casual paisleys; the chairs are carved wood,
+rescued from garage sales.  Most tables have chess or backgammon boards
+carved and painted on their fingertip-smooth tops.  The refrain of some
+musical or other from the 1930's blends with the dusty golden light and the
+wonderful smells to put you completely at ease.  A huge picture window
+looks out over the Midgaard River, and a doorway leads north onto the dock
+and the South Bank river landing, while the main entrance to the south
+returns you to Austral Square.
+On most days you will find Kate here, testing a batch of stew or brewing
+a special pot of cinnamon coffee, eerily just in time for your arrival
+Pull up a chair, perhaps play a game, and take time out to talk.
+     A neon-lit juke box sits in the corner of the bar.
+Esme the waitress hums to herself and wonders what you'd like to order.
+
+<<562>>
+```
+
+</details>
+
+### Step 572: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 573: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 574: `Harnessimp: transfer Walker 3203`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+On the River
+  The levee is directly north of here, and a small boat landing for Kate's
+Diner is to the south.  The river flows in an east west direction.
+
+<<562>>
+```
+
+</details>
+
+### Step 575: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 576: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+Levee
+  You are at the levee.  South of here you see the river gently flowing west.
+The river bank is very low making it possible to enter the river.  Directly
+across the river you can see a small boat landing built off of Kate's Diner.
+A retired captain stands here, selling boats.
+
+<<562>>
+```
+
+</details>
+
+### Step 577: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 578: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 579: `Harnessimp: transfer Walker 1520`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+On the Stream
+  The stream is cold and frigid, yet it supports plenty of life beneath its
+surface.  The current trickles west and there is a field to the south.
+
+<<562>>
+```
+
+</details>
+
+### Step 580: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 581: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+Path by a Stream
+  You are on a small path leading north and west, that is surrounded on the
+other two sides by a small stream.  The water looks mighty cold.
+
+<<562>>
+```
+
+</details>
+
+### Step 582: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 583: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 584: `Harnessimp: transfer Walker 9774`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+On the Dark River
+  The river continues east and west meandering through the woods. You
+hear the sounds of chopping wood far off in the distance.
+
+<<562>>
+```
+
+</details>
+
+### Step 585: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 586: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+A junction on the river bank in the deep, dark forest
+  You are by a junction where three paths meet.  Ancient, grey trees seem to
+observe you silently you from all around.  To the south a dark river flows from
+east to west through the forest.  Paths lead north, east and west.
+
+<<562>>
+```
+
+</details>
+
+### Step 587: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 588: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 198/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 589: `Harnessimp: transfer Walker 5002`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+A long tunnel
+  The tunnel branches off north.
+
+<<562>>
+```
+
+</details>
+
+### Step 590: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 591: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+Cave-in
+  You stand at the edge of a large pile of rubble created from the last
+rockslide.
+
+<<562>>
+```
+
+</details>
+
+### Step 592: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 593: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 197/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 594: `Harnessimp: transfer Walker 3200`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Under the Bridge
+  The arch under the bridge is covered by seaweed for one foot above the
+surface of the river.  The water gently flows through an opening in the lower
+part of the city wall.
+
+<<562>>
+```
+
+</details>
+
+### Step 595: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 596: `Walker: east`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+On the River
+  North of here you see the miserable buildings of the poor alley.  The
+river flows west towards the bridge.  The riverbanks are too steep to climb.
+
+<<562>>
+```
+
+</details>
+
+### Step 597: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 598: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 599: `Harnessimp: transfer Walker 2`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Walker arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (10 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Limbo
+  You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
+Harnessimp the Swordpupil is here.
+
+<<562>>
+```
+
+</details>
+
+### Step 600: `Walker: drop canoe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Walker drops a canoe.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You drop a canoe.
+
+<<562>>
+```
+
+</details>
+
+### Step 601: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the room!
+
+<<562>>
+```
+
+</details>
+
+### Step 602: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 3580, port 3580.
 
 #### Harnessimp
 
@@ -15488,10 +16857,10 @@ RNG calls: N
 
 </details>
 
-### Step 555: `Harnessimp: rngseed 153007`
+### Step 603: `Harnessimp: rngseed 153006`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-Seeded both servers with 153007.
+Seeded both servers with 153006.
 
 #### Harnessimp
 
@@ -15506,7 +16875,668 @@ Same on both (2 lines).
 
 </details>
 
-### Step 556: `Harnessimp: transfer Walker 3005`
+### Step 604: `Harnessimp: transfer Walker 3049`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Walker disappears in a mushroom cloud.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (9 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Levee
+  You are at the levee.  South of here you see the river gently flowing west.
+The river bank is very low making it possible to enter the river.  Directly
+across the river you can see a small boat landing built off of Kate's Diner.
+A retired captain stands here, selling boats.
+
+<<562>>
+```
+
+</details>
+
+### Step 605: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 606: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You need a boat to go there.
+
+<<562>>
+```
+
+</details>
+
+### Step 607: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 608: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 609: `Harnessimp: goto 3049`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (8 lines).
+
+<details><summary>output</summary>
+
+```text
+Levee
+  You are at the levee.  South of here you see the river gently flowing west.
+The river bank is very low making it possible to enter the river.  Directly
+across the river you can see a small boat landing built off of Kate's Diner.
+Walker the Knight Hero is here.
+A retired captain stands here, selling boats.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp appears in a swirling mist.
+
+<<562>>
+```
+
+</details>
+
+### Step 610: `Harnessimp: load obj 3051`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a canoe!
+
+<<562>>
+```
+
+</details>
+
+### Step 611: `Harnessimp: give canoe Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You give a canoe to Walker.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives you a canoe.
+
+<<562>>
+```
+
+</details>
+
+### Step 612: `Harnessimp: transfer Walker 3049`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+Walker disappears in a mushroom cloud.
+Walker arrives from a puff of smoke.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (10 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Levee
+  You are at the levee.  South of here you see the river gently flowing west.
+The river bank is very low making it possible to enter the river.  Directly
+across the river you can see a small boat landing built off of Kate's Diner.
+Harnessimp the Swordpupil is here.
+A retired captain stands here, selling boats.
+
+<<562>>
+```
+
+</details>
+
+### Step 613: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 614: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Walker leaves south.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+On the River
+  The levee is directly north of here, and a small boat landing for Kate's
+Diner is to the south.  The river flows in an east west direction.
+
+<<562>>
+```
+
+</details>
+
+### Step 615: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 616: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 617: `Harnessimp: goto 3203`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+On the River
+  The levee is directly north of here, and a small boat landing for Kate's
+Diner is to the south.  The river flows in an east west direction.
+Walker the Knight Hero is here.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp appears in a swirling mist.
+
+<<562>>
+```
+
+</details>
+
+### Step 618: `Walker: drop canoe`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Walker drops a canoe.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You drop a canoe.
+
+<<562>>
+```
+
+</details>
+
+### Step 619: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You need a boat to go there.
+
+<<562>>
+```
+
+</details>
+
+### Step 620: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 621: `Harnessimp: purge`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp purges the room!
+
+<<562>>
+```
+
+</details>
+
+### Step 622: `Harnessimp: set char Walker move 1`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 623: `Harnessimp: transfer Walker 3005`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+Walker disappears in a mushroom cloud.
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (11 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+The Temple Square
+  You are standing on the temple square.  Huge marble steps lead up to the
+temple gate.  The entrance to the Clerics Guild is to the west, and the old
+Grunting Boar Inn, is to the east.  Just south of here you see the market
+square, the center of Midgaard.
+     A small white fountain gushes forth here.
+A cityguard stands here.
+
+<<562>>
+```
+
+</details>
+
+### Step 624: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 625: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (12 lines).
+
+<details><summary>output</summary>
+
+```text
+The Temple Of Mota
+  You are in the southern end of the temple hall in the Temple of Mota.
+The temple has been constructed from giant marble blocks, eternal in
+appearance, and most of the walls are covered by ancient wall paintings
+picturing gods, giants and peasants.
+   Large steps lead down through the grand temple gate, descending the huge
+mound upon which the temple is built and ends on the temple square below.
+   Equally large steps lead UP through a small door into the ENTRANCE to MUD
+SCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.
+Hassan is here, waiting to dispense some justice.
+
+<<562>>
+```
+
+</details>
+
+### Step 626: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 627: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 0/1 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 628: `Harnessimp: transfer Walker 3005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15546,7 +17576,7 @@ A cityguard stands here.
 
 </details>
 
-### Step 557: `Harnessimp: restore Walker`
+### Step 629: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15579,7 +17609,528 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 558: `Walker: up`
+### Step 630: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You are too exhausted.
+
+<<562>>
+```
+
+</details>
+
+### Step 631: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 632: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 1/1 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 633: `Harnessimp: set char Walker move 200`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 634: `Harnessimp: transfer Walker 3017`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+Entrance to Mage's Guild
+  The entrance hall is a small, poor lighted room.
+A cityguard stands here.
+
+<<562>>
+```
+
+</details>
+
+### Step 635: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 636: `Walker: rest`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You rest.
+
+<<562>>
+```
+
+</details>
+
+### Step 637: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Nah... You feel too relaxed...
+
+<<562>>
+```
+
+</details>
+
+### Step 638: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 639: `Walker: sleep`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You go to sleep.
+
+<<562>>
+```
+
+</details>
+
+### Step 640: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+In your dreams, or what?
+
+<<562>>
+```
+
+</details>
+
+### Step 641: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 642: `Walker: wake`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+You wake and stand up.
+Entrance to Mage's Guild
+  The entrance hall is a small, poor lighted room.
+A cityguard stands here.
+
+<<562>>
+```
+
+</details>
+
+### Step 643: `Walker: stand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You are already standing.
+
+<<562>>
+```
+
+</details>
+
+### Step 644: `Walker: east`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Alas, you cannot go that way.
+
+<<562>>
+```
+
+</details>
+
+### Step 645: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 646: `Walker: south`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You aren't allowed in there.
+
+<<562>>
+```
+
+</details>
+
+### Step 647: `Walker: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 648: `Walker: north`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (7 lines).
+
+<details><summary>output</summary>
+
+```text
+Main Street
+  You are at the end of the main street of Midgaard.  South of here is the
+entrance to the Guild of Magic Users.  The street continues east towards the
+market square.  The magic shop is to the north and to the west is the city
+gate.
+
+<<562>>
+```
+
+</details>
+
+### Step 649: `Walker: wait_out`
+
+Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+
+#### Walker
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<562>>
+```
+
+</details>
+
+### Step 650: `Walker: report`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Walker
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp.'
+
+<<562>>
+```
+
+</details>
+
+### Step 651: `Harnessimp: rngstat`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+RNG calls stock 2094, port 2094.
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+RNG calls: N
+
+<<20>>
+```
+
+</details>
+
+### Step 652: `Harnessimp: rngseed 153007`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+Seeded both servers with 153007.
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 653: `Harnessimp: transfer Walker 3005`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (11 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has transferred you.
+The Temple Square
+  You are standing on the temple square.  Huge marble steps lead up to the
+temple gate.  The entrance to the Clerics Guild is to the west, and the old
+Grunting Boar Inn, is to the east.  Just south of here you see the market
+square, the center of Midgaard.
+     A small white fountain gushes forth here.
+A cityguard stands here.
+
+<<562>>
+```
+
+</details>
+
+### Step 654: `Harnessimp: restore Walker`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Walker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has restored you.
+
+<<562>>
+```
+
+</details>
+
+### Step 655: `Walker: up`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15597,7 +18148,7 @@ You can't fly.
 
 </details>
 
-### Step 559: `Walker: wait_out`
+### Step 656: `Walker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15614,7 +18165,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 560: `Walker: report`
+### Step 657: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15632,7 +18183,7 @@ You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
 
 </details>
 
-### Step 561: `Harnessimp: goto 3005`
+### Step 658: `Harnessimp: goto 3005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15672,7 +18223,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 562: `Harnessimp: load obj 3091`
+### Step 659: `Harnessimp: load obj 3091`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15705,7 +18256,7 @@ Harnessimp has created a potion of flying!
 
 </details>
 
-### Step 563: `Harnessimp: give potion Walker`
+### Step 660: `Harnessimp: give potion Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15738,7 +18289,7 @@ Harnessimp gives you a potion of flying.
 
 </details>
 
-### Step 564: `Walker: quaff potion`
+### Step 661: `Walker: quaff potion`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15772,7 +18323,7 @@ Your feet rise off the ground.
 
 </details>
 
-### Step 565: `Harnessimp: transfer Walker 3005`
+### Step 662: `Harnessimp: transfer Walker 3005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15815,7 +18366,7 @@ A cityguard stands here.
 
 </details>
 
-### Step 566: `Harnessimp: restore Walker`
+### Step 663: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15848,7 +18399,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 567: `Walker: up`
+### Step 664: `Walker: up`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15881,7 +18432,7 @@ In the air...
 
 </details>
 
-### Step 568: `Walker: wait_out`
+### Step 665: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -15898,7 +18449,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 569: `Walker: report`
+### Step 666: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15916,7 +18467,7 @@ You say 'I have 562/562 hp 200/200 mana 197/200 mv 51000 xp.'
 
 </details>
 
-### Step 570: `Harnessimp: transfer Walker 3057`
+### Step 667: `Harnessimp: transfer Walker 3057`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15951,7 +18502,7 @@ In the air...
 
 </details>
 
-### Step 571: `Harnessimp: restore Walker`
+### Step 668: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15984,7 +18535,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 572: `Walker: up`
+### Step 669: `Walker: up`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16005,7 +18556,7 @@ It seems like you can see forever!
 
 </details>
 
-### Step 573: `Walker: wait_out`
+### Step 670: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -16022,7 +18573,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 574: `Walker: report`
+### Step 671: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16040,7 +18591,7 @@ You say 'I have 562/562 hp 200/200 mana 195/200 mv 51000 xp.'
 
 </details>
 
-### Step 575: `Harnessimp: transfer Walker 3049`
+### Step 672: `Harnessimp: transfer Walker 3049`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16078,7 +18629,7 @@ A retired captain stands here, selling boats.
 
 </details>
 
-### Step 576: `Harnessimp: restore Walker`
+### Step 673: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16111,7 +18662,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 577: `Walker: south`
+### Step 674: `Walker: south`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16131,7 +18682,7 @@ Diner is to the south.  The river flows in an east west direction.
 
 </details>
 
-### Step 578: `Walker: wait_out`
+### Step 675: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -16148,7 +18699,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 579: `Walker: report`
+### Step 676: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16166,7 +18717,7 @@ You say 'I have 562/562 hp 200/200 mana 200/200 mv 51000 xp.'
 
 </details>
 
-### Step 580: `Harnessimp: transfer Walker 3120`
+### Step 677: `Harnessimp: transfer Walker 3120`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16186,7 +18737,7 @@ Ok.
 
 #### Walker
 
-Same on both (12 lines).
+Same on both (11 lines).
 
 <details><summary>output</summary>
 
@@ -16199,7 +18750,6 @@ A huge black iron chain as thick as a tree trunk is fastened into the ground
 at the centre of the road cross.  Its other end leads directly upwards towards
 the sky.
 A road sign is here.
-The town crier is here, weeping quietly.
 A cityguard stands here.
 
 <<562>>
@@ -16207,7 +18757,7 @@ A cityguard stands here.
 
 </details>
 
-### Step 581: `Harnessimp: restore Walker`
+### Step 678: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16240,7 +18790,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 582: `Walker: up`
+### Step 679: `Walker: up`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16262,7 +18812,7 @@ from here.
 
 </details>
 
-### Step 583: `Walker: wait_out`
+### Step 680: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -16279,7 +18829,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 584: `Walker: report`
+### Step 681: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16297,10 +18847,10 @@ You say 'I have 562/562 hp 200/200 mana 198/200 mv 51000 xp.'
 
 </details>
 
-### Step 585: `Harnessimp: rngstat`
+### Step 682: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1143, port 1143.
+RNG calls stock 1417, port 1417.
 
 #### Harnessimp
 
@@ -16316,7 +18866,7 @@ RNG calls: N
 
 </details>
 
-### Step 586: `Walker: wait_out`
+### Step 683: `Walker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16333,7 +18883,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 587: `Doorman: wait_out`
+### Step 684: `Doorman: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16350,7 +18900,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 588: `Onlooka: wait_out`
+### Step 685: `Onlooka: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16367,7 +18917,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 589: `Harnessimp: rngseed 153008`
+### Step 686: `Harnessimp: rngseed 153008`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 153008.
@@ -16385,7 +18935,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 590: `Harnessimp: set char Walker move 200`
+### Step 687: `Harnessimp: set char Walker move 200`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16402,7 +18952,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 591: `Harnessimp: transfer Walker 3120`
+### Step 688: `Harnessimp: transfer Walker 3120`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16422,7 +18972,7 @@ Ok.
 
 #### Walker
 
-Same on both (12 lines).
+Same on both (11 lines).
 
 <details><summary>output</summary>
 
@@ -16435,7 +18985,6 @@ A huge black iron chain as thick as a tree trunk is fastened into the ground
 at the centre of the road cross.  Its other end leads directly upwards towards
 the sky.
 A road sign is here.
-The town crier is here, weeping quietly.
 A cityguard stands here.
 
 <<562>>
@@ -16443,7 +18992,7 @@ A cityguard stands here.
 
 </details>
 
-### Step 592: `Harnessimp: restore Walker`
+### Step 689: `Harnessimp: restore Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16476,7 +19025,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 593: `Walker: recall`
+### Step 690: `Walker: recall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16503,7 +19052,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 594: `Walker: wait_out`
+### Step 691: `Walker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16520,7 +19069,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 595: `Walker: report`
+### Step 692: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16538,7 +19087,7 @@ You say 'I have 562/562 hp 200/200 mana 100/200 mv 51000 xp.'
 
 </details>
 
-### Step 596: `Harnessimp: transfer Walker 3120`
+### Step 693: `Harnessimp: transfer Walker 3120`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16558,7 +19107,7 @@ Ok.
 
 #### Walker
 
-Same on both (12 lines).
+Same on both (11 lines).
 
 <details><summary>output</summary>
 
@@ -16571,7 +19120,6 @@ A huge black iron chain as thick as a tree trunk is fastened into the ground
 at the centre of the road cross.  Its other end leads directly upwards towards
 the sky.
 A road sign is here.
-The town crier is here, weeping quietly.
 A cityguard stands here.
 
 <<562>>
@@ -16579,7 +19127,7 @@ A cityguard stands here.
 
 </details>
 
-### Step 597: `Walker: /`
+### Step 694: `Walker: /`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16606,7 +19154,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 598: `Walker: wait_out`
+### Step 695: `Walker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16623,7 +19171,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 599: `Walker: report`
+### Step 696: `Walker: report`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16641,7 +19189,7 @@ You say 'I have 562/562 hp 200/200 mana 50/200 mv 51000 xp.'
 
 </details>
 
-### Step 600: `Walker: recall`
+### Step 697: `Walker: recall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16658,7 +19206,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 601: `Walker: wait_out`
+### Step 698: `Walker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16675,7 +19223,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 602: `Harnessimp: transfer Walker 3416`
+### Step 699: `Harnessimp: transfer Walker 3416`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16712,7 +19260,7 @@ The passage slopes upward here and also continues to the north.
 
 </details>
 
-### Step 603: `Walker: recall`
+### Step 700: `Walker: recall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16730,7 +19278,7 @@ Mota has forsaken you.
 
 </details>
 
-### Step 604: `Walker: wait_out`
+### Step 701: `Walker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16747,7 +19295,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 605: `Harnessimp: goto 3416`
+### Step 702: `Harnessimp: goto 3416`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16784,7 +19332,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 606: `Harnessimp: load mob 3065`
+### Step 703: `Harnessimp: load mob 3065`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16817,7 +19365,7 @@ Harnessimp has created the beggar!
 
 </details>
 
-### Step 607: `Harnessimp: force beggar recall`
+### Step 704: `Harnessimp: force beggar recall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16835,7 +19383,7 @@ Ok.
 
 </details>
 
-### Step 608: `Harnessimp: purge beggar`
+### Step 705: `Harnessimp: purge beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16867,7 +19415,7 @@ Harnessimp purges the beggar.
 
 </details>
 
-### Step 609: `Harnessimp: transfer Walker 3001`
+### Step 706: `Harnessimp: transfer Walker 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16911,10 +19459,10 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 610: `Harnessimp: rngstat`
+### Step 707: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 618, port 618.
+RNG calls stock 1492, port 1492.
 
 #### Harnessimp
 
@@ -16930,7 +19478,7 @@ RNG calls: N
 
 </details>
 
-### Step 611: `Walker: wait_out`
+### Step 708: `Walker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16947,7 +19495,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 612: `Doorman: wait_out`
+### Step 709: `Doorman: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16964,7 +19512,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 613: `Onlooka: wait_out`
+### Step 710: `Onlooka: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16981,7 +19529,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 614: `Harnessimp: rngseed 153009`
+### Step 711: `Harnessimp: rngseed 153009`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 153009.
@@ -16999,7 +19547,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 615: `Harnessimp: set char Walker move 200`
+### Step 712: `Harnessimp: set char Walker move 200`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17016,7 +19564,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 616: `Harnessimp: transfer Walker 3001`
+### Step 713: `Harnessimp: transfer Walker 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17059,7 +19607,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 617: `Harnessimp: transfer Doorman 3001`
+### Step 714: `Harnessimp: transfer Doorman 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17118,7 +19666,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 618: `Harnessimp: goto 3001`
+### Step 715: `Harnessimp: goto 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17177,7 +19725,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 619: `Doorman: follow Walker`
+### Step 716: `Doorman: follow Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17210,7 +19758,7 @@ You now follow Walker.
 
 </details>
 
-### Step 620: `Harnessimp: load obj 3032`
+### Step 717: `Harnessimp: load obj 3032`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17258,7 +19806,7 @@ Harnessimp has created a bag!
 
 </details>
 
-### Step 621: `Harnessimp: drop bag`
+### Step 718: `Harnessimp: drop bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17301,12 +19849,27 @@ Same on both (4 lines).
 
 Harnessimp drops a bag.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 622: `Walker: enter`
+#### Onlooka
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The lightning has stopped.
+
+<<20>>
+```
+
+</details>
+
+### Step 719: `Walker: enter`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17324,7 +19887,7 @@ Nope, can't do it.
 
 </details>
 
-### Step 623: `Walker: enter nothing`
+### Step 720: `Walker: enter nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17342,7 +19905,7 @@ You don't see that here.
 
 </details>
 
-### Step 624: `Walker: enter bag`
+### Step 721: `Walker: enter bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17360,7 +19923,7 @@ You can't seem to find a way in.
 
 </details>
 
-### Step 625: `Harnessimp: load obj 25`
+### Step 722: `Harnessimp: load obj 25`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17403,12 +19966,12 @@ Same on both (4 lines).
 
 Harnessimp has created a shimmering gate!
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 626: `Harnessimp: set obj gate v0 3`
+### Step 723: `Harnessimp: set obj gate v0 3`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17425,7 +19988,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 627: `Harnessimp: set obj gate v1 0`
+### Step 724: `Harnessimp: set obj gate v1 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17442,7 +20005,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 628: `Harnessimp: set obj gate v2 0`
+### Step 725: `Harnessimp: set obj gate v2 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17459,7 +20022,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 629: `Harnessimp: set obj gate v3 3054`
+### Step 726: `Harnessimp: set obj gate v3 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17476,7 +20039,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 630: `Harnessimp: set obj gate v4 0`
+### Step 727: `Harnessimp: set obj gate v4 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17493,7 +20056,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 631: `Walker: enter gate`
+### Step 728: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17556,12 +20119,12 @@ seen a rainbow.
 Walker the Knight Hero is here.
 (White Aura) A healer is here, selling spells.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 632: `Doorman: wait_out`
+### Step 729: `Doorman: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17573,12 +20136,12 @@ Same on both (2 lines).
 
 ```text
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 633: `Walker: south`
+### Step 730: `Walker: south`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17650,12 +20213,12 @@ Walker the Knight Hero is here.
 Harnessimp the Swordpupil is here.
 Hassan is here, waiting to dispense some justice.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 634: `Walker: wait_out`
+### Step 731: `Walker: wait_out`
 
 Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
 
@@ -17672,7 +20235,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 635: `Doorman: wait_out`
+### Step 732: `Doorman: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17684,12 +20247,12 @@ Same on both (2 lines).
 
 ```text
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 636: `Walker: enter gate`
+### Step 733: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17743,12 +20306,12 @@ Same on both (5 lines).
 Walker steps into a shimmering gate.
 A shimmering gate fades out of existence.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 637: `Doorman: wait_out`
+### Step 734: `Doorman: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17760,12 +20323,12 @@ Same on both (2 lines).
 
 ```text
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 638: `Walker: look`
+### Step 735: `Walker: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17790,7 +20353,7 @@ seen a rainbow.
 
 </details>
 
-### Step 639: `Doorman: look`
+### Step 736: `Doorman: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17814,15 +20377,15 @@ SCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.
 Harnessimp the Swordpupil is here.
 Hassan is here, waiting to dispense some justice.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 640: `Harnessimp: rngstat`
+### Step 737: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1200, port 1200.
+RNG calls stock 1502, port 1502.
 
 #### Harnessimp
 
@@ -17838,7 +20401,7 @@ RNG calls: N
 
 </details>
 
-### Step 641: `Harnessimp: rngseed 153010`
+### Step 738: `Harnessimp: rngseed 153010`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 153010.
@@ -17856,7 +20419,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 642: `Doorman: follow self`
+### Step 739: `Doorman: follow self`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17884,12 +20447,12 @@ Same on both (3 lines).
 ```text
 You stop following Walker.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 643: `Harnessimp: transfer Walker 2`
+### Step 740: `Harnessimp: transfer Walker 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17927,7 +20490,7 @@ darkness around you without any trace of edges or shadow.
 
 </details>
 
-### Step 644: `Harnessimp: transfer Doorman 2`
+### Step 741: `Harnessimp: transfer Doorman 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17977,12 +20540,12 @@ darkness around you without any trace of edges or shadow.
    There is a "No Tipping" notice pinned to the darkness.
 Walker the Knight Hero is here.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 645: `Harnessimp: goto 2`
+### Step 742: `Harnessimp: goto 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18031,12 +20594,12 @@ Same on both (4 lines).
 
 Harnessimp appears in a swirling mist.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 646: `Harnessimp: load obj 25`
+### Step 743: `Harnessimp: load obj 25`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18079,12 +20642,12 @@ Same on both (4 lines).
 
 Harnessimp has created a shimmering gate!
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 647: `Harnessimp: set obj gate v0 0`
+### Step 744: `Harnessimp: set obj gate v0 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18101,7 +20664,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 648: `Harnessimp: set obj gate v1 3`
+### Step 745: `Harnessimp: set obj gate v1 3`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18118,7 +20681,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 649: `Harnessimp: set obj gate v2 0`
+### Step 746: `Harnessimp: set obj gate v2 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18135,7 +20698,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 650: `Harnessimp: set obj gate v3 3054`
+### Step 747: `Harnessimp: set obj gate v3 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18152,7 +20715,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 651: `Harnessimp: set obj gate v4 3120`
+### Step 748: `Harnessimp: set obj gate v4 3120`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18169,7 +20732,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 652: `Walker: enter gate`
+### Step 749: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18187,7 +20750,7 @@ You can't seem to find a way in.
 
 </details>
 
-### Step 653: `Walker: open gate`
+### Step 750: `Walker: open gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18230,12 +20793,12 @@ Same on both (4 lines).
 
 Walker opens a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 654: `Walker: open gate`
+### Step 751: `Walker: open gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18253,7 +20816,7 @@ It's already open.
 
 </details>
 
-### Step 655: `Walker: close gate`
+### Step 752: `Walker: close gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18296,12 +20859,12 @@ Same on both (4 lines).
 
 Walker closes a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 656: `Walker: lock gate`
+### Step 753: `Walker: lock gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18344,12 +20907,12 @@ Same on both (4 lines).
 
 Walker locks a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 657: `Walker: unlock gate`
+### Step 754: `Walker: unlock gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18392,12 +20955,12 @@ Same on both (4 lines).
 
 Walker unlocks a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 658: `Walker: lock gate`
+### Step 755: `Walker: lock gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18440,12 +21003,12 @@ Same on both (4 lines).
 
 Walker locks a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 659: `Doorman: pick gate`
+### Step 756: `Doorman: pick gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18487,12 +21050,12 @@ Same on both (3 lines).
 ```text
 You pick the lock on a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 660: `Doorman: wait_out`
+### Step 757: `Doorman: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -18504,12 +21067,12 @@ Same on both (2 lines).
 
 ```text
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 661: `Doorman: pick gate`
+### Step 758: `Doorman: pick gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18552,12 +21115,12 @@ Same on both (3 lines).
 ```text
 You pick the lock on a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 662: `Doorman: wait_out`
+### Step 759: `Doorman: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -18569,12 +21132,12 @@ Same on both (2 lines).
 
 ```text
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 663: `Walker: open gate`
+### Step 760: `Walker: open gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18617,12 +21180,12 @@ Same on both (4 lines).
 
 Walker opens a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 664: `Harnessimp: set obj gate v1 1`
+### Step 761: `Harnessimp: set obj gate v1 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18639,7 +21202,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 665: `Harnessimp: set obj gate v4 -1`
+### Step 762: `Harnessimp: set obj gate v4 -1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18656,7 +21219,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 666: `Walker: close gate`
+### Step 763: `Walker: close gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18698,12 +21261,12 @@ Same on both (4 lines).
 
 Walker closes a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 667: `Walker: lock gate`
+### Step 764: `Walker: lock gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18721,7 +21284,7 @@ It can't be locked.
 
 </details>
 
-### Step 668: `Doorman: pick gate`
+### Step 765: `Doorman: pick gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18734,12 +21297,12 @@ Same on both (3 lines).
 ```text
 It can't be unlocked.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 669: `Doorman: wait_out`
+### Step 766: `Doorman: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -18751,12 +21314,12 @@ Same on both (2 lines).
 
 ```text
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 670: `Harnessimp: set obj gate v1 33`
+### Step 767: `Harnessimp: set obj gate v1 33`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18773,7 +21336,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 671: `Harnessimp: set obj gate v4 3120`
+### Step 768: `Harnessimp: set obj gate v4 3120`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18790,7 +21353,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 672: `Walker: close gate`
+### Step 769: `Walker: close gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18832,12 +21395,12 @@ Same on both (4 lines).
 
 Walker closes a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 673: `Walker: lock gate`
+### Step 770: `Walker: lock gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18880,12 +21443,12 @@ Same on both (4 lines).
 
 Walker locks a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 674: `Doorman: pick gate`
+### Step 771: `Doorman: pick gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18898,12 +21461,12 @@ Same on both (3 lines).
 ```text
 You failed.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 675: `Doorman: wait_out`
+### Step 772: `Doorman: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -18915,12 +21478,12 @@ Same on both (2 lines).
 
 ```text
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 676: `Walker: unlock gate`
+### Step 773: `Walker: unlock gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18963,12 +21526,12 @@ Same on both (4 lines).
 
 Walker unlocks a shimmering gate.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 677: `Harnessimp: set obj gate v1 0`
+### Step 774: `Harnessimp: set obj gate v1 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18985,7 +21548,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 678: `Walker: close gate`
+### Step 775: `Walker: close gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19003,7 +21566,7 @@ You can't do that.
 
 </details>
 
-### Step 679: `Doorman: pick gate`
+### Step 776: `Doorman: pick gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19016,12 +21579,12 @@ Same on both (3 lines).
 ```text
 You can't do that.
 
-<<41>>
+<<48>>
 ```
 
 </details>
 
-### Step 680: `Doorman: wait_out`
+### Step 777: `Doorman: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -19038,25 +21601,10 @@ Same on both (2 lines).
 
 </details>
 
-#### Onlooka
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-The lightning has stopped.
-
-<<20>>
-```
-
-</details>
-
-### Step 681: `Harnessimp: rngstat`
+### Step 778: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3691, port 3691.
+RNG calls stock 4547, port 4547.
 
 #### Harnessimp
 
@@ -19072,7 +21620,7 @@ RNG calls: N
 
 </details>
 
-### Step 682: `Harnessimp: rngseed 153011`
+### Step 779: `Harnessimp: rngseed 153011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 153011.
@@ -19090,7 +21638,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 683: `Harnessimp: transfer Walker 1`
+### Step 780: `Harnessimp: transfer Walker 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19141,7 +21689,7 @@ Walker disappears in a mushroom cloud.
 
 </details>
 
-### Step 684: `Harnessimp: transfer Doorman 1`
+### Step 781: `Harnessimp: transfer Doorman 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19193,7 +21741,7 @@ Walker the Knight Hero is here.
 
 </details>
 
-### Step 685: `Harnessimp: goto 1`
+### Step 782: `Harnessimp: goto 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19244,7 +21792,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 686: `Doorman: follow Walker`
+### Step 783: `Doorman: follow Walker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19277,7 +21825,7 @@ You now follow Walker.
 
 </details>
 
-### Step 687: `Harnessimp: load obj 25`
+### Step 784: `Harnessimp: load obj 25`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19325,7 +21873,7 @@ Harnessimp has created a shimmering gate!
 
 </details>
 
-### Step 688: `Harnessimp: set obj gate v0 0`
+### Step 785: `Harnessimp: set obj gate v0 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19342,7 +21890,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 689: `Harnessimp: set obj gate v1 0`
+### Step 786: `Harnessimp: set obj gate v1 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19359,7 +21907,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 690: `Harnessimp: set obj gate v2 1`
+### Step 787: `Harnessimp: set obj gate v2 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19376,7 +21924,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 691: `Harnessimp: set obj gate v3 3054`
+### Step 788: `Harnessimp: set obj gate v3 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19393,7 +21941,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 692: `Harnessimp: set obj gate v4 0`
+### Step 789: `Harnessimp: set obj gate v4 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19410,7 +21958,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 693: `Walker: enter gate`
+### Step 790: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19478,7 +22026,7 @@ Walker the Knight Hero is here.
 
 </details>
 
-### Step 694: `Doorman: wait_out`
+### Step 791: `Doorman: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19495,7 +22043,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 695: `Harnessimp: transfer Walker 3001`
+### Step 792: `Harnessimp: transfer Walker 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19554,7 +22102,7 @@ Walker disappears in a mushroom cloud.
 
 </details>
 
-### Step 696: `Harnessimp: transfer Doorman 3001`
+### Step 793: `Harnessimp: transfer Doorman 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19614,7 +22162,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 697: `Harnessimp: goto 3001`
+### Step 794: `Harnessimp: goto 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19674,7 +22222,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 698: `Harnessimp: load obj 25`
+### Step 795: `Harnessimp: load obj 25`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19722,7 +22270,7 @@ Harnessimp has created a shimmering gate!
 
 </details>
 
-### Step 699: `Harnessimp: set obj gate v0 0`
+### Step 796: `Harnessimp: set obj gate v0 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19739,7 +22287,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 700: `Harnessimp: set obj gate v1 0`
+### Step 797: `Harnessimp: set obj gate v1 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19756,7 +22304,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 701: `Harnessimp: set obj gate v2 4`
+### Step 798: `Harnessimp: set obj gate v2 4`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19773,7 +22321,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 702: `Harnessimp: set obj gate v3 3054`
+### Step 799: `Harnessimp: set obj gate v3 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19790,7 +22338,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 703: `Harnessimp: set obj gate v4 0`
+### Step 800: `Harnessimp: set obj gate v4 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19807,7 +22355,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 704: `Walker: enter gate`
+### Step 801: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19865,7 +22413,7 @@ You don't see that here.
 
 </details>
 
-### Step 705: `Doorman: wait_out`
+### Step 802: `Doorman: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19882,7 +22430,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 706: `Doorman: look`
+### Step 803: `Doorman: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19911,7 +22459,7 @@ Hassan is here, waiting to dispense some justice.
 
 </details>
 
-### Step 707: `Doorman: follow self`
+### Step 804: `Doorman: follow self`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19944,7 +22492,7 @@ You stop following Walker.
 
 </details>
 
-### Step 708: `Harnessimp: transfer Walker 3005`
+### Step 805: `Harnessimp: transfer Walker 3005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19984,7 +22532,7 @@ A cityguard stands here.
 
 </details>
 
-### Step 709: `Harnessimp: goto 3005`
+### Step 806: `Harnessimp: goto 3005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20039,7 +22587,7 @@ Harnessimp leaves in a swirling mist.
 
 </details>
 
-### Step 710: `Harnessimp: load obj 25`
+### Step 807: `Harnessimp: load obj 25`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20072,7 +22620,7 @@ Harnessimp has created a shimmering gate!
 
 </details>
 
-### Step 711: `Harnessimp: set obj gate v0 0`
+### Step 808: `Harnessimp: set obj gate v0 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20089,7 +22637,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 712: `Harnessimp: set obj gate v1 0`
+### Step 809: `Harnessimp: set obj gate v1 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20106,7 +22654,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 713: `Harnessimp: set obj gate v2 16`
+### Step 810: `Harnessimp: set obj gate v2 16`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20123,7 +22671,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 714: `Harnessimp: set obj gate v3 3054`
+### Step 811: `Harnessimp: set obj gate v3 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20140,7 +22688,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 715: `Harnessimp: set obj gate v4 0`
+### Step 812: `Harnessimp: set obj gate v4 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20157,7 +22705,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 716: `Walker: enter gate`
+### Step 813: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20177,26 +22725,25 @@ Walker steps into a shimmering gate.
 
 #### Walker
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 You walk through a shimmering gate and find yourself somewhere else...
-A large room
-  You have entered a room where you are not wanted.  The only exit lies to the
-south.
-(White Aura) A hexton is here watching over his armies.
+A hallway
+  You are in a long hallway leading north and south. The walls emit a
+faint magical glow which provides enough light to see by.
 
 <<562>>
 ```
 
 </details>
 
-### Step 717: `Harnessimp: rngstat`
+### Step 814: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1251, port 1251.
+RNG calls stock 1529, port 1529.
 
 #### Harnessimp
 
@@ -20212,7 +22759,7 @@ RNG calls: N
 
 </details>
 
-### Step 718: `Harnessimp: transfer Walker 3014`
+### Step 815: `Harnessimp: transfer Walker 3014`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20232,7 +22779,7 @@ Ok.
 
 #### Walker
 
-Same on both (10 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -20244,20 +22791,19 @@ Market Square
 A large, peculiar looking statue is standing in the middle of the square.
 Roads lead in every direction, north to the temple square, south to the
 common square, east and westbound is the main street.
-A cityguard stands here.
 
 <<562>>
 ```
 
 </details>
 
-### Step 719: `Harnessimp: goto 3014`
+### Step 816: `Harnessimp: goto 3014`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -20268,7 +22814,6 @@ A large, peculiar looking statue is standing in the middle of the square.
 Roads lead in every direction, north to the temple square, south to the
 common square, east and westbound is the main street.
 Walker the Knight Hero is here.
-A cityguard stands here.
 
 <<20>>
 ```
@@ -20290,7 +22835,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 720: `Harnessimp: load obj 25`
+### Step 817: `Harnessimp: load obj 25`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20323,7 +22868,7 @@ Harnessimp has created a shimmering gate!
 
 </details>
 
-### Step 721: `Harnessimp: set obj gate v0 0`
+### Step 818: `Harnessimp: set obj gate v0 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20340,7 +22885,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 722: `Harnessimp: set obj gate v1 0`
+### Step 819: `Harnessimp: set obj gate v1 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20357,7 +22902,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 723: `Harnessimp: set obj gate v2 0`
+### Step 820: `Harnessimp: set obj gate v2 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20374,7 +22919,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 724: `Harnessimp: set obj gate v3 3014`
+### Step 821: `Harnessimp: set obj gate v3 3014`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20391,7 +22936,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 725: `Harnessimp: set obj gate v4 0`
+### Step 822: `Harnessimp: set obj gate v4 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20408,7 +22953,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 726: `Walker: enter gate`
+### Step 823: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20426,7 +22971,7 @@ A shimmering gate doesn't seem to go anywhere.
 
 </details>
 
-### Step 727: `Harnessimp: transfer Walker 3416`
+### Step 824: `Harnessimp: transfer Walker 3416`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20464,7 +23009,7 @@ The passage slopes upward here and also continues to the north.
 
 </details>
 
-### Step 728: `Harnessimp: goto 3416`
+### Step 825: `Harnessimp: goto 3416`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20501,7 +23046,7 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 729: `Harnessimp: load obj 25`
+### Step 826: `Harnessimp: load obj 25`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20534,7 +23079,7 @@ Harnessimp has created a shimmering gate!
 
 </details>
 
-### Step 730: `Harnessimp: set obj gate v0 0`
+### Step 827: `Harnessimp: set obj gate v0 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20551,7 +23096,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 731: `Harnessimp: set obj gate v1 0`
+### Step 828: `Harnessimp: set obj gate v1 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20568,7 +23113,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 732: `Harnessimp: set obj gate v2 0`
+### Step 829: `Harnessimp: set obj gate v2 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20585,7 +23130,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 733: `Harnessimp: set obj gate v3 3001`
+### Step 830: `Harnessimp: set obj gate v3 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20602,7 +23147,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 734: `Harnessimp: set obj gate v4 0`
+### Step 831: `Harnessimp: set obj gate v4 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20619,7 +23164,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 735: `Walker: enter gate`
+### Step 832: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20637,7 +23182,7 @@ Something prevents you from leaving...
 
 </details>
 
-### Step 736: `Harnessimp: set obj gate v2 2`
+### Step 833: `Harnessimp: set obj gate v2 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20654,7 +23199,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 737: `Walker: enter gate`
+### Step 834: `Walker: enter gate`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20713,7 +23258,7 @@ Walker has arrived through a shimmering gate.
 
 </details>
 
-### Step 738: `Harnessimp: goto 3001`
+### Step 835: `Harnessimp: goto 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20773,10 +23318,10 @@ Harnessimp appears in a swirling mist.
 
 </details>
 
-### Step 739: `Harnessimp: rngstat`
+### Step 836: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2487, port 2487.
+RNG calls stock 3115, port 3115.
 
 #### Harnessimp
 
@@ -20792,7 +23337,7 @@ RNG calls: N
 
 </details>
 
-### Step 740: `final drain`
+### Step 837: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
@@ -20805,12 +23350,9 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 489.1 | Walker: report | changed | You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp… | You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp… | STOCK-BUILD | owner ruling | Stock move_char (act_move.c 168-169) reads movement_loss[UMIN(SECT_MAX-1, -1)], outside the array: -6 in this build (the top half of a jump-table entry before it in .rodata), so the move costs (2 - 6) / 2 = -2 and Walker gains 2 points. The port's Python index -1 reads desert (6): cost 4. tools/stock_c/README.md, "Build-dependent behavior". |
-| 494.1 | Walker: report | changed | You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp… | You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp… | STOCK-BUILD | owner ruling | Stock move_char (act_move.c 168-169) reads movement_loss[UMIN(SECT_MAX-1, -1)], outside the array: -6 in this build (the top half of a jump-table entry before it in .rodata), so the move costs (2 - 6) / 2 = -2 and Walker gains 2 points. The port's Python index -1 reads desert (6): cost 4. tools/stock_c/README.md, "Build-dependent behavior". |
-| 499.1 | Walker: report | changed | You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp… | You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp… | STOCK-BUILD | owner ruling | Stock move_char (act_move.c 168-169) reads movement_loss[UMIN(SECT_MAX-1, -1)], outside the array: -6 in this build (the top half of a jump-table entry before it in .rodata), so the move costs (2 - 6) / 2 = -2 and Walker gains 2 points. The port's Python index -1 reads desert (6): cost 4. tools/stock_c/README.md, "Build-dependent behavior". |
-| 504.1 | Walker: report | changed | You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp… | You say 'I have 562/562 hp 200/200 mana 196/200 mv 51000 xp… | STOCK-BUILD | owner ruling | Stock move_char (act_move.c 168-169) reads movement_loss[UMIN(SECT_MAX-1, -1)], outside the array: -6 in this build (the top half of a jump-table entry before it in .rodata), so the move costs (2 - 6) / 2 = -2 and Walker gains 2 points. The port's Python index -1 reads desert (6): cost 4. tools/stock_c/README.md, "Build-dependent behavior". |
+| - | - | - | - | - | none | | |
 
 ### Notes
 
-- The four hunks are the only difference in the run. Each is a `report` after one move between a room of sector -1 and a city or field room: 489.1 is 1220 up into 1221 (city to sector -1); 494.1 is 1221 down into 1220 (sector -1 to city); 499.1 is 7427 north into 7426 (field to sector -1); 504.1 is 7426 south into 7427 (sector -1 to field). The owner rules on the cost a sector -1 room should have (stock's value is an accident of its memory layout).
-- Every other move (64 sector pairs, the boat, flying and exhausted cases), every door, pick, recall and portal branch matched stock, with every rngcheck equal (the random gate's get_random_room included).
+- 4 hunks allowed, STOCK-BUILD under the "Out-of-range sector" ruling: the `report` after each move into or out of a sector -1 room (immort.are 1221, sewer.are 7426). Stock move_char (act_move.c 168-169) reads movement_loss[-1], outside the array: -6 in this build (the top half of a jump-table entry before the array in .rodata), so Walker gains 2 points (202/200). The port charges the room as SECT_INSIDE (cost 1, 199/200; handler_ch.py `_sector_loss`, fixed in Task 15 fix round 1). tools/stock_c/README.md, "Build-dependent behavior".
+- Every other move (70 sector pairs, the eleven water_noswim moves with a canoe, the boat, flying and exhausted cases), every door, pick, recall and portal branch matched stock, with every rngcheck equal (the random gate's get_random_room included).

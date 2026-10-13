@@ -6,13 +6,13 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 969ea3d |
+| Port | git 89447c0 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
-| Telnet differs | 1, 4, 6, 8, 719 |
-| Steps | 736, 1136 passes |
+| Telnet differs | 1, 4, 6, 8, 726 |
+| Steps | 743, 1143 passes |
 
 ## Summary
 
@@ -217,543 +217,550 @@
 | 197 | Harnessimp: give pouch Holder | 1 (prompt) / 1 (prompt) |  | same |
 | 198 | Harnessimp: load obj 2319 | 1 (prompt) / 1 (prompt) |  | same |
 | 199 | Harnessimp: give girdle Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 200 | Harnessimp: load obj 3021 | 1 (prompt) / 1 (prompt) |  | same |
-| 201 | Harnessimp: give small Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 200 | Harnessimp: load obj 3032 | 1 (prompt) / 1 (prompt) |  | same |
+| 201 | Harnessimp: give bag Holder | 1 (prompt) / 1 (prompt) |  | same |
 | 202 | Harnessimp: load obj 3021 | 1 (prompt) / 1 (prompt) |  | same |
 | 203 | Harnessimp: give small Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 204 | Holder: put small leather | 1 (prompt) / 1 (prompt) |  | same |
-| 205 | Holder: put small girdle | 1 (prompt) / 1 (prompt) |  | same |
-| 206 | Holder: put leather girdle | 1 (prompt) / 1 (prompt) |  | same |
-| 207 | Holder: look in girdle | 1 (prompt) / 1 (prompt) |  | same |
-| 208 | Holder: look in leather | 1 (prompt) / 1 (prompt) |  | same |
-| 209 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 210 | Holder: get leather girdle | 1 (prompt) / 1 (prompt) |  | same |
-| 211 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 212 | Harnessimp: load obj 3130 | 1 (prompt) / 1 (prompt) |  | same |
-| 213 | Holder: look in desk | 1 (prompt) / 1 (prompt) |  | same |
-| 214 | Holder: get all desk | 1 (prompt) / 1 (prompt) |  | same |
-| 215 | Holder: put bread desk | 1 (prompt) / 1 (prompt) |  | same |
-| 216 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
-| 217 | Holder: unlock desk | 1 (prompt) / 1 (prompt) |  | same |
-| 218 | Holder: pick desk | 1 (prompt) / 1 (prompt) |  | same |
-| 219 | Holder: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 220 | Harnessimp: load obj 3122 | 1 (prompt) / 1 (prompt) |  | same |
-| 221 | Harnessimp: give key Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 222 | Holder: unlock desk | 1 (prompt) / 1 (prompt) |  | same |
-| 223 | Holder: unlock desk | 1 (prompt) / 1 (prompt) |  | same |
-| 224 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
-| 225 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
-| 226 | Holder: put bread desk | 1 (prompt) / 1 (prompt) |  | same |
-| 227 | Holder: look in desk | 1 (prompt) / 1 (prompt) |  | same |
-| 228 | Holder: close desk | 1 (prompt) / 1 (prompt) |  | same |
-| 229 | Holder: close desk | 1 (prompt) / 1 (prompt) |  | same |
-| 230 | Holder: lock desk | 1 (prompt) / 1 (prompt) |  | same |
-| 231 | Holder: lock desk | 1 (prompt) / 1 (prompt) |  | same |
+| 204 | Harnessimp: load obj 3021 | 1 (prompt) / 1 (prompt) |  | same |
+| 205 | Harnessimp: give small Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 206 | Harnessimp: load obj 3021 | 1 (prompt) / 1 (prompt) |  | same |
+| 207 | Harnessimp: give small Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 208 | Holder: put small leather | 1 (prompt) / 1 (prompt) |  | same |
+| 209 | Holder: put small girdle | 1 (prompt) / 1 (prompt) |  | same |
+| 210 | Holder: put leather girdle | 1 (prompt) / 1 (prompt) |  | same |
+| 211 | Holder: put small bag | 1 (prompt) / 1 (prompt) |  | same |
+| 212 | Holder: put bag girdle | 1 (prompt) / 1 (prompt) |  | same |
+| 213 | Holder: look in girdle | 1 (prompt) / 1 (prompt) |  | same |
+| 214 | Holder: look in leather | 1 (prompt) / 1 (prompt) |  | same |
+| 215 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 216 | Holder: get bag girdle | 1 (prompt) / 1 (prompt) |  | same |
+| 217 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 218 | Holder: look in bag | 1 (prompt) / 1 (prompt) |  | same |
+| 219 | Harnessimp: load obj 3130 | 1 (prompt) / 1 (prompt) |  | same |
+| 220 | Holder: look in desk | 1 (prompt) / 1 (prompt) |  | same |
+| 221 | Holder: get all desk | 1 (prompt) / 1 (prompt) |  | same |
+| 222 | Holder: put bread desk | 1 (prompt) / 1 (prompt) |  | same |
+| 223 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
+| 224 | Holder: unlock desk | 1 (prompt) / 1 (prompt) |  | same |
+| 225 | Holder: pick desk | 1 (prompt) / 1 (prompt) |  | same |
+| 226 | Holder: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 227 | Harnessimp: load obj 3122 | 1 (prompt) / 1 (prompt) |  | same |
+| 228 | Harnessimp: give key Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 229 | Holder: unlock desk | 1 (prompt) / 1 (prompt) |  | same |
+| 230 | Holder: unlock desk | 1 (prompt) / 1 (prompt) |  | same |
+| 231 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
 | 232 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
-| 233 | Holder: unlock desk | 1 (prompt) / 1 (prompt) |  | same |
-| 234 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
-| 235 | Holder: get bread desk | 1 (prompt) / 1 (prompt) |  | same |
+| 233 | Holder: put bread desk | 1 (prompt) / 1 (prompt) |  | same |
+| 234 | Holder: look in desk | 1 (prompt) / 1 (prompt) |  | same |
+| 235 | Holder: close desk | 1 (prompt) / 1 (prompt) |  | same |
 | 236 | Holder: close desk | 1 (prompt) / 1 (prompt) |  | same |
 | 237 | Holder: lock desk | 1 (prompt) / 1 (prompt) |  | same |
-| 238 | Harnessimp: set skill Taker 'pick lock' 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 239 | Taker: pick | 1 (prompt) / 1 (prompt) |  | same |
-| 240 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 241 | Taker: pick nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 242 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 243 | Holder: drop bag | 1 (prompt) / 1 (prompt) |  | same |
-| 244 | Taker: pick bag | 1 (prompt) / 1 (prompt) |  | same |
-| 245 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 246 | Taker: pick desk | 1 (prompt) / 1 (prompt) |  | same |
-| 247 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 248 | Taker: pick torch | 1 (prompt) / 1 (prompt) |  | same |
+| 238 | Holder: lock desk | 1 (prompt) / 1 (prompt) |  | same |
+| 239 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
+| 240 | Holder: unlock desk | 1 (prompt) / 1 (prompt) |  | same |
+| 241 | Holder: open desk | 1 (prompt) / 1 (prompt) |  | same |
+| 242 | Holder: get bread desk | 1 (prompt) / 1 (prompt) |  | same |
+| 243 | Holder: close desk | 1 (prompt) / 1 (prompt) |  | same |
+| 244 | Holder: lock desk | 1 (prompt) / 1 (prompt) |  | same |
+| 245 | Harnessimp: set skill Taker 'pick lock' 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 246 | Taker: pick | 1 (prompt) / 1 (prompt) |  | same |
+| 247 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 248 | Taker: pick nothing | 1 (prompt) / 1 (prompt) |  | same |
 | 249 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 250 | Harnessimp: load obj 3131 | 1 (prompt) / 1 (prompt) |  | same |
-| 251 | Harnessimp: set obj safe v1 13 | 1 (prompt) / 1 (prompt) |  | same |
-| 252 | Taker: pick safe | 1 (prompt) / 1 (prompt) |  | same |
-| 253 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 254 | Taker: pick safe | 1 (prompt) / 1 (prompt) |  | same |
-| 255 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 256 | Taker: open safe | 1 (prompt) / 1 (prompt) |  | same |
-| 257 | Taker: look in safe | 1 (prompt) / 1 (prompt) |  | same |
-| 258 | Harnessimp: set obj safe v2 -1 | 1 (prompt) / 1 (prompt) |  | same |
-| 259 | Taker: close safe | 1 (prompt) / 1 (prompt) |  | same |
-| 260 | Taker: pick safe | 1 (prompt) / 1 (prompt) |  | same |
-| 261 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 262 | Harnessimp: load mob 3060 | 1 (prompt) / 1 (prompt) |  | same |
-| 263 | Harnessimp: set char cityguard level 40 | 1 (prompt) / 1 (prompt) |  | same |
-| 264 | Taker: pick safe | 1 (prompt) / 1 (prompt) |  | same |
-| 265 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 266 | Harnessimp: purge cityguard | 1 (prompt) / 1 (prompt) |  | same |
-| 267 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 316 / 316 | same |
-| 268 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 269 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 270 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 271 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 272 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 273 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 274 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 275 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 276 | Harnessimp: rngseed 152004 | 1 (prompt) / 1 (prompt) |  | same |
-| 277 | Harnessimp: load obj 3061 | 1 (prompt) / 1 (prompt) |  | same |
-| 278 | Harnessimp: give cap Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 279 | Harnessimp: load obj 3063 | 1 (prompt) / 1 (prompt) |  | same |
-| 280 | Harnessimp: give boots Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 281 | Harnessimp: load obj 3064 | 1 (prompt) / 1 (prompt) |  | same |
-| 282 | Harnessimp: give gloves Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 283 | Harnessimp: load obj 3065 | 1 (prompt) / 1 (prompt) |  | same |
-| 284 | Harnessimp: give sleeves Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 285 | Harnessimp: load obj 3062 | 1 (prompt) / 1 (prompt) |  | same |
-| 286 | Harnessimp: give pants Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 287 | Harnessimp: load obj 3060 | 1 (prompt) / 1 (prompt) |  | same |
-| 288 | Harnessimp: give jerkin Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 289 | Harnessimp: load obj 3053 | 1 (prompt) / 1 (prompt) |  | same |
-| 290 | Harnessimp: give belt Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 291 | Harnessimp: load obj 3052 | 1 (prompt) / 1 (prompt) |  | same |
-| 292 | Harnessimp: give bracer Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 293 | Harnessimp: load obj 3052 | 1 (prompt) / 1 (prompt) |  | same |
-| 294 | Harnessimp: give bracer Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 295 | Harnessimp: load obj 3052 | 1 (prompt) / 1 (prompt) |  | same |
-| 296 | Harnessimp: give bracer Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 297 | Harnessimp: load obj 3043 | 1 (prompt) / 1 (prompt) |  | same |
-| 298 | Harnessimp: give ring Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 299 | Harnessimp: load obj 3043 | 1 (prompt) / 1 (prompt) |  | same |
-| 300 | Harnessimp: give ring Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 301 | Harnessimp: load obj 3043 | 1 (prompt) / 1 (prompt) |  | same |
-| 302 | Harnessimp: give ring Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 303 | Harnessimp: load obj 1509 | 1 (prompt) / 1 (prompt) |  | same |
-| 304 | Harnessimp: give necklace Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 305 | Harnessimp: load obj 1509 | 1 (prompt) / 1 (prompt) |  | same |
-| 306 | Harnessimp: give necklace Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 307 | Harnessimp: load obj 1509 | 1 (prompt) / 1 (prompt) |  | same |
-| 308 | Harnessimp: give necklace Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 309 | Harnessimp: load obj 3361 | 1 (prompt) / 1 (prompt) |  | same |
-| 310 | Harnessimp: give cape Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 311 | Harnessimp: load obj 3044 | 1 (prompt) / 1 (prompt) |  | same |
-| 312 | Harnessimp: give wand Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 313 | Harnessimp: load obj 3026 | 1 (prompt) / 1 (prompt) |  | same |
-| 314 | Harnessimp: give axe Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 315 | Harnessimp: load obj 3124 | 1 (prompt) / 1 (prompt) |  | same |
-| 316 | Harnessimp: give long Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 317 | Holder: remove all | 1 (prompt) / 1 (prompt) |  | same |
-| 318 | Holder: wear | 1 (prompt) / 1 (prompt) |  | same |
-| 319 | Holder: wear nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 320 | Holder: remove | 1 (prompt) / 1 (prompt) |  | same |
-| 321 | Holder: remove nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 322 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 323 | Holder: wear all | 1 (prompt) / 1 (prompt) |  | same |
-| 324 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 325 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 326 | Holder: wear ring | 1 (prompt) / 1 (prompt) |  | same |
-| 327 | Holder: wear necklace | 1 (prompt) / 1 (prompt) |  | same |
-| 328 | Holder: wear bracer | 1 (prompt) / 1 (prompt) |  | same |
-| 329 | Holder: wield axe | 1 (prompt) / 1 (prompt) |  | same |
-| 330 | Holder: remove shield | 1 (prompt) / 1 (prompt) |  | same |
-| 331 | Holder: wield axe | 1 (prompt) / 1 (prompt) |  | same |
-| 332 | Holder: wear shield | 1 (prompt) / 1 (prompt) |  | same |
-| 333 | Holder: hold wand | 1 (prompt) / 1 (prompt) |  | same |
-| 334 | Holder: wear long | 1 (prompt) / 1 (prompt) |  | same |
-| 335 | Holder: wield long | 1 (prompt) / 1 (prompt) |  | same |
-| 336 | Holder: remove cap | 1 (prompt) / 1 (prompt) |  | same |
-| 337 | Holder: remove cap | 1 (prompt) / 1 (prompt) |  | same |
-| 338 | Holder: wear cap | 1 (prompt) / 1 (prompt) |  | same |
-| 339 | Holder: remove axe | 1 (prompt) / 1 (prompt) |  | same |
-| 340 | Holder: wield sword | 1 (prompt) / 1 (prompt) |  | same |
-| 341 | Holder: wear shield | 1 (prompt) / 1 (prompt) |  | same |
-| 342 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 343 | Harnessimp: load obj 3025 | 1 (prompt) / 1 (prompt) |  | same |
-| 344 | Harnessimp: set obj hand weight 500 | 1 (prompt) / 1 (prompt) |  | same |
-| 345 | Harnessimp: give hand Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 346 | Holder: wield hand | 1 (prompt) / 1 (prompt) |  | same |
-| 347 | Harnessimp: load obj 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 348 | Harnessimp: set obj girdle extra 4096 | 1 (prompt) / 1 (prompt) |  | same |
-| 349 | Harnessimp: give girdle Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 350 | Holder: wear girdle | 1 (prompt) / 1 (prompt) |  | same |
-| 351 | Holder: remove girdle | 1 (prompt) / 1 (prompt) |  | same |
-| 352 | Harnessimp: load obj 3067 | 1 (prompt) / 1 (prompt) |  | same |
-| 353 | Harnessimp: set obj cap extra 2048 | 1 (prompt) / 1 (prompt) |  | same |
-| 354 | Harnessimp: give cap Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 355 | Holder: wear cap | 1 (prompt) / 1 (prompt) |  | same |
-| 356 | Holder: look | 1 (prompt) / 1 (prompt) |  | same |
-| 357 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 131 / 131 | same |
-| 358 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 359 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 360 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 361 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 362 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 363 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 364 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 365 | Harnessimp: rngseed 152005 | 1 (prompt) / 1 (prompt) |  | same |
-| 366 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 367 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 368 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 369 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 370 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 371 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 372 | Harnessimp: load obj 7704 | 1 (prompt) / 1 (prompt) |  | same |
-| 373 | Harnessimp: give amulet Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 374 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
-| 375 | Holder: give | 1 (prompt) / 1 (prompt) |  | same |
-| 376 | Holder: give bread | 1 (prompt) / 1 (prompt) |  | same |
-| 377 | Holder: give bread nobody | 1 (prompt) / 1 (prompt) |  | same |
-| 378 | Holder: give nothing Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 379 | Holder: give bread Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 380 | Holder: give amulet Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 381 | Holder: give bread self | 1 (prompt) / 1 (prompt) |  | same |
-| 382 | Holder: give bread beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 383 | Holder: give all Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 384 | Harnessimp: set skill Harnessimp all 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 385 | Harnessimp: set char Harnessimp mana 30000 | 1 (prompt) / 1 (prompt) |  | same |
-| 386 | Harnessimp: restore Harnessimp | 1 (prompt) / 1 (prompt) |  | same |
-| 387 | Harnessimp: load obj 3033 | 1 (prompt) / 1 (prompt) |  | same |
-| 388 | Harnessimp: cast invisibility box | 1 (prompt) / 1 (prompt) |  | same |
-| 389 | Harnessimp: wait_out | 13 (prompt) / 13 (prompt) |  | same |
-| 390 | Harnessimp: give box Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 391 | Harnessimp: drop box | 1 (prompt) / 1 (prompt) |  | same |
-| 392 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 76 / 76 | same |
-| 393 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 394 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 395 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 396 | Harnessimp: stat char Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 397 | Taker: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 398 | Taker: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 399 | Harnessimp: stat mob beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 400 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 401 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 402 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 403 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 404 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 405 | Harnessimp: rngseed 152006 | 1 (prompt) / 1 (prompt) |  | same |
-| 406 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 407 | Harnessimp: drop bread | 1 (prompt) / 1 (prompt) |  | same |
-| 408 | Harnessimp: load obj 3135 | 1 (prompt) / 1 (prompt) |  | same |
-| 409 | Harnessimp: load obj 3030 | 1 (prompt) / 1 (prompt) |  | same |
-| 410 | Harnessimp: drop torch | 1 (prompt) / 1 (prompt) |  | same |
-| 411 | Harnessimp: load obj 3043 | 1 (prompt) / 1 (prompt) |  | same |
-| 412 | Harnessimp: drop ring | 1 (prompt) / 1 (prompt) |  | same |
-| 413 | Harnessimp: load obj 3349 | 1 (prompt) / 1 (prompt) |  | same |
-| 414 | Harnessimp: drop long | 1 (prompt) / 1 (prompt) |  | same |
-| 415 | Holder: sacrifice | 1 (prompt) / 1 (prompt) |  | same |
-| 416 | Holder: sacrifice Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 417 | Holder: sacrifice nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 418 | Holder: sacrifice fountain | 1 (prompt) / 1 (prompt) |  | same |
-| 419 | Holder: sacrifice bread | 1 (prompt) / 1 (prompt) |  | same |
-| 420 | Holder: junk torch | 1 (prompt) / 1 (prompt) |  | same |
-| 421 | Holder: worth | 1 (prompt) / 1 (prompt) |  | same |
-| 422 | Taker: follow Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 423 | Holder: group Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 424 | Holder: autosplit | 1 (prompt) / 1 (prompt) |  | same |
-| 425 | Holder: tap ring | 1 (prompt) / 1 (prompt) |  | same |
-| 426 | Holder: sacrifice long | 1 (prompt) / 1 (prompt) |  | same |
-| 427 | Holder: worth | 1 (prompt) / 1 (prompt) |  | same |
-| 428 | Taker: worth | 1 (prompt) / 1 (prompt) |  | same |
-| 429 | Holder: autosplit | 1 (prompt) / 1 (prompt) |  | same |
-| 430 | Taker: follow self | 1 (prompt) / 1 (prompt) |  | same |
-| 431 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 24 / 24 | same |
-| 432 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 433 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 434 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 435 | Harnessimp: stat char Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 436 | Taker: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 437 | Taker: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 438 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 439 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 440 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 441 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 442 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 443 | Harnessimp: rngseed 152007 | 1 (prompt) / 1 (prompt) |  | same |
-| 444 | Harnessimp: set char Holder full 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 445 | Harnessimp: set char Holder thirst 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 446 | Harnessimp: set char Holder hunger 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 447 | Harnessimp: set char Holder drunk 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 448 | Harnessimp: load obj 3135 | 1 (prompt) / 1 (prompt) |  | same |
-| 449 | Harnessimp: load obj 3138 | 1 (prompt) / 1 (prompt) |  | same |
-| 450 | Harnessimp: give skin Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 451 | Harnessimp: load obj 3602 | 1 (prompt) / 1 (prompt) |  | same |
-| 452 | Harnessimp: give brandy Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 453 | Harnessimp: load obj 3100 | 1 (prompt) / 1 (prompt) |  | same |
-| 454 | Harnessimp: give tea Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 455 | Harnessimp: load obj 3003 | 1 (prompt) / 1 (prompt) |  | same |
-| 456 | Harnessimp: give firebreather Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 457 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 458 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 459 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 460 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 461 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 462 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 463 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 464 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 465 | Harnessimp: load obj 9225 | 1 (prompt) / 1 (prompt) |  | same |
-| 466 | Harnessimp: give dust Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 467 | Harnessimp: load obj 7723 | 1 (prompt) / 1 (prompt) |  | same |
-| 468 | Harnessimp: give mint Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 469 | Holder: eat | 1 (prompt) / 1 (prompt) |  | same |
-| 470 | Holder: eat nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 471 | Holder: eat skin | 1 (prompt) / 1 (prompt) |  | same |
-| 472 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
-| 473 | Holder: eat dust | 1 (prompt) / 1 (prompt) |  | same |
-| 474 | Holder: eat mint | 1 (prompt) / 1 (prompt) |  | same |
-| 475 | Harnessimp: set char Holder full 30 | 1 (prompt) / 1 (prompt) |  | same |
-| 476 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
-| 477 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
-| 478 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
-| 479 | Harnessimp: set char Holder full 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 480 | Holder: drink | 1 (prompt) / 1 (prompt) |  | same |
-| 481 | Holder: drink fountain | 1 (prompt) / 1 (prompt) |  | same |
-| 482 | Holder: drink skin | 1 (prompt) / 1 (prompt) |  | same |
-| 483 | Holder: drink brandy | 1 (prompt) / 1 (prompt) |  | same |
-| 484 | Holder: drink tea | 1 (prompt) / 1 (prompt) |  | same |
-| 485 | Holder: drink nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 486 | Holder: drink bread | 1 (prompt) / 1 (prompt) |  | same |
-| 487 | Holder: drink firebreather | 1 (prompt) / 1 (prompt) |  | same |
-| 488 | Holder: drink firebreather | 1 (prompt) / 1 (prompt) |  | same |
-| 489 | Holder: drink firebreather | 1 (prompt) / 1 (prompt) |  | same |
-| 490 | Harnessimp: set char Holder drunk 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 491 | Harnessimp: set char Holder full 46 | 1 (prompt) / 1 (prompt) |  | same |
-| 492 | Holder: drink skin | 1 (prompt) / 1 (prompt) |  | same |
-| 493 | Harnessimp: set char Holder full 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 494 | Harnessimp: set char Holder thirst 47 | 1 (prompt) / 1 (prompt) |  | same |
-| 495 | Holder: drink skin | 1 (prompt) / 1 (prompt) |  | same |
-| 496 | Harnessimp: set char Holder thirst 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 497 | Holder: fill | 1 (prompt) / 1 (prompt) |  | same |
-| 498 | Holder: fill nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 499 | Holder: fill bread | 1 (prompt) / 1 (prompt) |  | same |
-| 500 | Holder: fill skin | 1 (prompt) / 1 (prompt) |  | same |
-| 501 | Holder: fill skin | 1 (prompt) / 1 (prompt) |  | same |
-| 502 | Holder: fill tea | 1 (prompt) / 1 (prompt) |  | same |
-| 503 | Holder: pour | 1 (prompt) / 1 (prompt) |  | same |
-| 504 | Holder: pour nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 505 | Holder: pour bread out | 1 (prompt) / 1 (prompt) |  | same |
-| 506 | Holder: pour tea out | 1 (prompt) / 1 (prompt) |  | same |
-| 507 | Holder: pour tea out | 1 (prompt) / 1 (prompt) |  | same |
-| 508 | Holder: fill tea | 1 (prompt) / 1 (prompt) |  | same |
-| 509 | Holder: pour skin brandy | 1 (prompt) / 1 (prompt) |  | same |
-| 510 | Holder: pour brandy skin | 1 (prompt) / 1 (prompt) |  | same |
-| 511 | Holder: pour skin skin | 1 (prompt) / 1 (prompt) |  | same |
-| 512 | Holder: pour skin Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 513 | Holder: drink brandy | 1 (prompt) / 1 (prompt) |  | same |
-| 514 | Harnessimp: load obj 3102 | 1 (prompt) / 1 (prompt) |  | same |
-| 515 | Harnessimp: set obj cup wear 16385 | 1 (prompt) / 1 (prompt) |  | same |
-| 516 | Harnessimp: give cup Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 517 | Taker: hold cup | 1 (prompt) / 1 (prompt) |  | same |
-| 518 | Holder: pour skin Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 519 | Taker: remove cup | 1 (prompt) / 1 (prompt) |  | same |
-| 520 | Taker: drop cup | 1 (prompt) / 1 (prompt) |  | same |
-| 521 | Harnessimp: load obj 3100 | 1 (prompt) / 1 (prompt) |  | same |
-| 522 | Harnessimp: set obj tea wear 16385 | 1 (prompt) / 1 (prompt) |  | same |
-| 523 | Harnessimp: give tea Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 524 | Taker: hold tea | 1 (prompt) / 1 (prompt) |  | same |
+| 250 | Holder: drop bag | 1 (prompt) / 1 (prompt) |  | same |
+| 251 | Taker: pick bag | 1 (prompt) / 1 (prompt) |  | same |
+| 252 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 253 | Taker: pick desk | 1 (prompt) / 1 (prompt) |  | same |
+| 254 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 255 | Taker: pick torch | 1 (prompt) / 1 (prompt) |  | same |
+| 256 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 257 | Harnessimp: load obj 3131 | 1 (prompt) / 1 (prompt) |  | same |
+| 258 | Harnessimp: set obj safe v1 13 | 1 (prompt) / 1 (prompt) |  | same |
+| 259 | Taker: pick safe | 1 (prompt) / 1 (prompt) |  | same |
+| 260 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 261 | Taker: pick safe | 1 (prompt) / 1 (prompt) |  | same |
+| 262 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 263 | Taker: open safe | 1 (prompt) / 1 (prompt) |  | same |
+| 264 | Taker: look in safe | 1 (prompt) / 1 (prompt) |  | same |
+| 265 | Harnessimp: set obj safe v2 -1 | 1 (prompt) / 1 (prompt) |  | same |
+| 266 | Taker: close safe | 1 (prompt) / 1 (prompt) |  | same |
+| 267 | Taker: pick safe | 1 (prompt) / 1 (prompt) |  | same |
+| 268 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 269 | Harnessimp: load mob 3060 | 1 (prompt) / 1 (prompt) |  | same |
+| 270 | Harnessimp: set char cityguard level 40 | 1 (prompt) / 1 (prompt) |  | same |
+| 271 | Taker: pick safe | 1 (prompt) / 1 (prompt) |  | same |
+| 272 | Taker: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 273 | Harnessimp: purge cityguard | 1 (prompt) / 1 (prompt) |  | same |
+| 274 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 332 / 332 | same |
+| 275 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 276 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 277 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 278 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 279 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 280 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 281 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 282 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 283 | Harnessimp: rngseed 152004 | 1 (prompt) / 1 (prompt) |  | same |
+| 284 | Harnessimp: load obj 3061 | 1 (prompt) / 1 (prompt) |  | same |
+| 285 | Harnessimp: give cap Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 286 | Harnessimp: load obj 3063 | 1 (prompt) / 1 (prompt) |  | same |
+| 287 | Harnessimp: give boots Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 288 | Harnessimp: load obj 3064 | 1 (prompt) / 1 (prompt) |  | same |
+| 289 | Harnessimp: give gloves Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 290 | Harnessimp: load obj 3065 | 1 (prompt) / 1 (prompt) |  | same |
+| 291 | Harnessimp: give sleeves Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 292 | Harnessimp: load obj 3062 | 1 (prompt) / 1 (prompt) |  | same |
+| 293 | Harnessimp: give pants Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 294 | Harnessimp: load obj 3060 | 1 (prompt) / 1 (prompt) |  | same |
+| 295 | Harnessimp: give jerkin Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 296 | Harnessimp: load obj 3053 | 1 (prompt) / 1 (prompt) |  | same |
+| 297 | Harnessimp: give belt Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 298 | Harnessimp: load obj 3052 | 1 (prompt) / 1 (prompt) |  | same |
+| 299 | Harnessimp: give bracer Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 300 | Harnessimp: load obj 3052 | 1 (prompt) / 1 (prompt) |  | same |
+| 301 | Harnessimp: give bracer Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 302 | Harnessimp: load obj 3052 | 1 (prompt) / 1 (prompt) |  | same |
+| 303 | Harnessimp: give bracer Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 304 | Harnessimp: load obj 3043 | 1 (prompt) / 1 (prompt) |  | same |
+| 305 | Harnessimp: give ring Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 306 | Harnessimp: load obj 3043 | 1 (prompt) / 1 (prompt) |  | same |
+| 307 | Harnessimp: give ring Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 308 | Harnessimp: load obj 3043 | 1 (prompt) / 1 (prompt) |  | same |
+| 309 | Harnessimp: give ring Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 310 | Harnessimp: load obj 1509 | 1 (prompt) / 1 (prompt) |  | same |
+| 311 | Harnessimp: give necklace Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 312 | Harnessimp: load obj 1509 | 1 (prompt) / 1 (prompt) |  | same |
+| 313 | Harnessimp: give necklace Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 314 | Harnessimp: load obj 1509 | 1 (prompt) / 1 (prompt) |  | same |
+| 315 | Harnessimp: give necklace Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 316 | Harnessimp: load obj 3361 | 1 (prompt) / 1 (prompt) |  | same |
+| 317 | Harnessimp: give cape Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 318 | Harnessimp: load obj 3044 | 1 (prompt) / 1 (prompt) |  | same |
+| 319 | Harnessimp: give wand Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 320 | Harnessimp: load obj 3026 | 1 (prompt) / 1 (prompt) |  | same |
+| 321 | Harnessimp: give axe Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 322 | Harnessimp: load obj 3124 | 1 (prompt) / 1 (prompt) |  | same |
+| 323 | Harnessimp: give long Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 324 | Holder: remove all | 1 (prompt) / 1 (prompt) |  | same |
+| 325 | Holder: wear | 1 (prompt) / 1 (prompt) |  | same |
+| 326 | Holder: wear nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 327 | Holder: remove | 1 (prompt) / 1 (prompt) |  | same |
+| 328 | Holder: remove nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 329 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 330 | Holder: wear all | 1 (prompt) / 1 (prompt) |  | same |
+| 331 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 332 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 333 | Holder: wear ring | 1 (prompt) / 1 (prompt) |  | same |
+| 334 | Holder: wear necklace | 1 (prompt) / 1 (prompt) |  | same |
+| 335 | Holder: wear bracer | 1 (prompt) / 1 (prompt) |  | same |
+| 336 | Holder: wield axe | 1 (prompt) / 1 (prompt) |  | same |
+| 337 | Holder: remove shield | 1 (prompt) / 1 (prompt) |  | same |
+| 338 | Holder: wield axe | 1 (prompt) / 1 (prompt) |  | same |
+| 339 | Holder: wear shield | 1 (prompt) / 1 (prompt) |  | same |
+| 340 | Holder: hold wand | 1 (prompt) / 1 (prompt) |  | same |
+| 341 | Holder: wear long | 1 (prompt) / 1 (prompt) |  | same |
+| 342 | Holder: wield long | 1 (prompt) / 1 (prompt) |  | same |
+| 343 | Holder: remove cap | 1 (prompt) / 1 (prompt) |  | same |
+| 344 | Holder: remove cap | 1 (prompt) / 1 (prompt) |  | same |
+| 345 | Holder: wear cap | 1 (prompt) / 1 (prompt) |  | same |
+| 346 | Holder: remove axe | 1 (prompt) / 1 (prompt) |  | same |
+| 347 | Holder: wield sword | 1 (prompt) / 1 (prompt) |  | same |
+| 348 | Holder: wear shield | 1 (prompt) / 1 (prompt) |  | same |
+| 349 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 350 | Harnessimp: load obj 3025 | 1 (prompt) / 1 (prompt) |  | same |
+| 351 | Harnessimp: set obj hand weight 500 | 1 (prompt) / 1 (prompt) |  | same |
+| 352 | Harnessimp: give hand Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 353 | Holder: wield hand | 1 (prompt) / 1 (prompt) |  | same |
+| 354 | Harnessimp: load obj 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 355 | Harnessimp: set obj girdle extra 4096 | 1 (prompt) / 1 (prompt) |  | same |
+| 356 | Harnessimp: give girdle Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 357 | Holder: wear girdle | 1 (prompt) / 1 (prompt) |  | same |
+| 358 | Holder: remove girdle | 1 (prompt) / 1 (prompt) |  | same |
+| 359 | Harnessimp: load obj 3067 | 1 (prompt) / 1 (prompt) |  | same |
+| 360 | Harnessimp: set obj cap extra 2048 | 1 (prompt) / 1 (prompt) |  | same |
+| 361 | Harnessimp: give cap Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 362 | Holder: wear cap | 1 (prompt) / 1 (prompt) |  | same |
+| 363 | Holder: look | 1 (prompt) / 1 (prompt) |  | same |
+| 364 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 131 / 131 | same |
+| 365 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 366 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 367 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 368 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 369 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 370 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 371 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 372 | Harnessimp: rngseed 152005 | 1 (prompt) / 1 (prompt) |  | same |
+| 373 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 374 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 375 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 376 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 377 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 378 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 379 | Harnessimp: load obj 7704 | 1 (prompt) / 1 (prompt) |  | same |
+| 380 | Harnessimp: give amulet Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 381 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
+| 382 | Holder: give | 1 (prompt) / 1 (prompt) |  | same |
+| 383 | Holder: give bread | 1 (prompt) / 1 (prompt) |  | same |
+| 384 | Holder: give bread nobody | 1 (prompt) / 1 (prompt) |  | same |
+| 385 | Holder: give nothing Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 386 | Holder: give bread Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 387 | Holder: give amulet Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 388 | Holder: give bread self | 1 (prompt) / 1 (prompt) |  | same |
+| 389 | Holder: give bread beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 390 | Holder: give all Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 391 | Harnessimp: set skill Harnessimp all 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 392 | Harnessimp: set char Harnessimp mana 30000 | 1 (prompt) / 1 (prompt) |  | same |
+| 393 | Harnessimp: restore Harnessimp | 1 (prompt) / 1 (prompt) |  | same |
+| 394 | Harnessimp: load obj 3033 | 1 (prompt) / 1 (prompt) |  | same |
+| 395 | Harnessimp: cast invisibility box | 1 (prompt) / 1 (prompt) |  | same |
+| 396 | Harnessimp: wait_out | 13 (prompt) / 13 (prompt) |  | same |
+| 397 | Harnessimp: give box Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 398 | Harnessimp: drop box | 1 (prompt) / 1 (prompt) |  | same |
+| 399 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 51 / 51 | same |
+| 400 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 401 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 402 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 403 | Harnessimp: stat char Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 404 | Taker: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 405 | Taker: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 406 | Harnessimp: stat mob beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 407 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 408 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 409 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 410 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 411 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 412 | Harnessimp: rngseed 152006 | 1 (prompt) / 1 (prompt) |  | same |
+| 413 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 414 | Harnessimp: drop bread | 1 (prompt) / 1 (prompt) |  | same |
+| 415 | Harnessimp: load obj 3135 | 1 (prompt) / 1 (prompt) |  | same |
+| 416 | Harnessimp: load obj 3030 | 1 (prompt) / 1 (prompt) |  | same |
+| 417 | Harnessimp: drop torch | 1 (prompt) / 1 (prompt) |  | same |
+| 418 | Harnessimp: load obj 3043 | 1 (prompt) / 1 (prompt) |  | same |
+| 419 | Harnessimp: drop ring | 1 (prompt) / 1 (prompt) |  | same |
+| 420 | Harnessimp: load obj 3349 | 1 (prompt) / 1 (prompt) |  | same |
+| 421 | Harnessimp: drop long | 1 (prompt) / 1 (prompt) |  | same |
+| 422 | Holder: sacrifice | 1 (prompt) / 1 (prompt) |  | same |
+| 423 | Holder: sacrifice Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 424 | Holder: sacrifice nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 425 | Holder: sacrifice fountain | 1 (prompt) / 1 (prompt) |  | same |
+| 426 | Holder: sacrifice bread | 1 (prompt) / 1 (prompt) |  | same |
+| 427 | Holder: junk torch | 1 (prompt) / 1 (prompt) |  | same |
+| 428 | Holder: worth | 1 (prompt) / 1 (prompt) |  | same |
+| 429 | Taker: follow Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 430 | Holder: group Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 431 | Holder: autosplit | 1 (prompt) / 1 (prompt) |  | same |
+| 432 | Holder: tap ring | 1 (prompt) / 1 (prompt) |  | same |
+| 433 | Holder: sacrifice long | 1 (prompt) / 1 (prompt) |  | same |
+| 434 | Holder: worth | 1 (prompt) / 1 (prompt) |  | same |
+| 435 | Taker: worth | 1 (prompt) / 1 (prompt) |  | same |
+| 436 | Holder: autosplit | 1 (prompt) / 1 (prompt) |  | same |
+| 437 | Taker: follow self | 1 (prompt) / 1 (prompt) |  | same |
+| 438 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 47 / 47 | same |
+| 439 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 440 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 441 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 442 | Harnessimp: stat char Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 443 | Taker: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 444 | Taker: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 445 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 446 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 447 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 448 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 449 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 450 | Harnessimp: rngseed 152007 | 1 (prompt) / 1 (prompt) |  | same |
+| 451 | Harnessimp: set char Holder full 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 452 | Harnessimp: set char Holder thirst 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 453 | Harnessimp: set char Holder hunger 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 454 | Harnessimp: set char Holder drunk 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 455 | Harnessimp: load obj 3135 | 1 (prompt) / 1 (prompt) |  | same |
+| 456 | Harnessimp: load obj 3138 | 1 (prompt) / 1 (prompt) |  | same |
+| 457 | Harnessimp: give skin Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 458 | Harnessimp: load obj 3602 | 1 (prompt) / 1 (prompt) |  | same |
+| 459 | Harnessimp: give brandy Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 460 | Harnessimp: load obj 3100 | 1 (prompt) / 1 (prompt) |  | same |
+| 461 | Harnessimp: give tea Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 462 | Harnessimp: load obj 3003 | 1 (prompt) / 1 (prompt) |  | same |
+| 463 | Harnessimp: give firebreather Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 464 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 465 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 466 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 467 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 468 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 469 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 470 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 471 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 472 | Harnessimp: load obj 9225 | 1 (prompt) / 1 (prompt) |  | same |
+| 473 | Harnessimp: give dust Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 474 | Harnessimp: load obj 7723 | 1 (prompt) / 1 (prompt) |  | same |
+| 475 | Harnessimp: give mint Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 476 | Holder: eat | 1 (prompt) / 1 (prompt) |  | same |
+| 477 | Holder: eat nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 478 | Holder: eat skin | 1 (prompt) / 1 (prompt) |  | same |
+| 479 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
+| 480 | Holder: eat dust | 1 (prompt) / 1 (prompt) |  | same |
+| 481 | Holder: eat mint | 1 (prompt) / 1 (prompt) |  | same |
+| 482 | Harnessimp: set char Holder full 30 | 1 (prompt) / 1 (prompt) |  | same |
+| 483 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
+| 484 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
+| 485 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
+| 486 | Harnessimp: set char Holder full 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 487 | Holder: drink | 1 (prompt) / 1 (prompt) |  | same |
+| 488 | Holder: drink fountain | 1 (prompt) / 1 (prompt) |  | same |
+| 489 | Holder: drink skin | 1 (prompt) / 1 (prompt) |  | same |
+| 490 | Holder: drink brandy | 1 (prompt) / 1 (prompt) |  | same |
+| 491 | Holder: drink tea | 1 (prompt) / 1 (prompt) |  | same |
+| 492 | Holder: drink nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 493 | Holder: drink bread | 1 (prompt) / 1 (prompt) |  | same |
+| 494 | Holder: drink firebreather | 1 (prompt) / 1 (prompt) |  | same |
+| 495 | Holder: drink firebreather | 1 (prompt) / 1 (prompt) |  | same |
+| 496 | Holder: drink firebreather | 1 (prompt) / 1 (prompt) |  | same |
+| 497 | Harnessimp: set char Holder drunk 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 498 | Harnessimp: set char Holder full 46 | 1 (prompt) / 1 (prompt) |  | same |
+| 499 | Holder: drink skin | 1 (prompt) / 1 (prompt) |  | same |
+| 500 | Harnessimp: set char Holder full 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 501 | Harnessimp: set char Holder thirst 47 | 1 (prompt) / 1 (prompt) |  | same |
+| 502 | Holder: drink skin | 1 (prompt) / 1 (prompt) |  | same |
+| 503 | Harnessimp: set char Holder thirst 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 504 | Holder: fill | 1 (prompt) / 1 (prompt) |  | same |
+| 505 | Holder: fill nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 506 | Holder: fill bread | 1 (prompt) / 1 (prompt) |  | same |
+| 507 | Holder: fill skin | 1 (prompt) / 1 (prompt) |  | same |
+| 508 | Holder: fill skin | 1 (prompt) / 1 (prompt) |  | same |
+| 509 | Holder: fill tea | 1 (prompt) / 1 (prompt) |  | same |
+| 510 | Holder: pour | 1 (prompt) / 1 (prompt) |  | same |
+| 511 | Holder: pour nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 512 | Holder: pour bread out | 1 (prompt) / 1 (prompt) |  | same |
+| 513 | Holder: pour tea out | 1 (prompt) / 1 (prompt) |  | same |
+| 514 | Holder: pour tea out | 1 (prompt) / 1 (prompt) |  | same |
+| 515 | Holder: fill tea | 1 (prompt) / 1 (prompt) |  | same |
+| 516 | Holder: pour skin brandy | 1 (prompt) / 1 (prompt) |  | same |
+| 517 | Holder: pour brandy skin | 1 (prompt) / 1 (prompt) |  | same |
+| 518 | Holder: pour skin skin | 1 (prompt) / 1 (prompt) |  | same |
+| 519 | Holder: pour skin Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 520 | Holder: drink brandy | 1 (prompt) / 1 (prompt) |  | same |
+| 521 | Harnessimp: load obj 3102 | 1 (prompt) / 1 (prompt) |  | same |
+| 522 | Harnessimp: set obj cup wear 16385 | 1 (prompt) / 1 (prompt) |  | same |
+| 523 | Harnessimp: give cup Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 524 | Taker: hold cup | 1 (prompt) / 1 (prompt) |  | same |
 | 525 | Holder: pour skin Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 526 | Taker: drink tea | 1 (prompt) / 1 (prompt) |  | same |
-| 527 | Taker: remove tea | 1 (prompt) / 1 (prompt) |  | same |
-| 528 | Harnessimp: load obj 3602 | 1 (prompt) / 1 (prompt) |  | same |
-| 529 | Harnessimp: set obj brandy wear 16385 | 1 (prompt) / 1 (prompt) |  | same |
-| 530 | Harnessimp: give brandy Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 531 | Taker: hold brandy | 1 (prompt) / 1 (prompt) |  | same |
+| 526 | Taker: remove cup | 1 (prompt) / 1 (prompt) |  | same |
+| 527 | Taker: drop cup | 1 (prompt) / 1 (prompt) |  | same |
+| 528 | Harnessimp: load obj 3100 | 1 (prompt) / 1 (prompt) |  | same |
+| 529 | Harnessimp: set obj tea wear 16385 | 1 (prompt) / 1 (prompt) |  | same |
+| 530 | Harnessimp: give tea Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 531 | Taker: hold tea | 1 (prompt) / 1 (prompt) |  | same |
 | 532 | Holder: pour skin Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 533 | Taker: drink brandy | 1 (prompt) / 1 (prompt) |  | same |
-| 534 | Harnessimp: set char Holder full 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 535 | Harnessimp: set char Holder thirst 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 536 | Harnessimp: set char Holder drunk 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 537 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 538 | Harnessimp: set obj bread v3 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 539 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 540 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
-| 541 | Harnessimp: load obj 3001 | 1 (prompt) / 1 (prompt) |  | same |
-| 542 | Harnessimp: set obj bottle v3 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 543 | Harnessimp: give bottle Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 544 | Holder: drink bottle | 1 (prompt) / 1 (prompt) |  | same |
-| 545 | Holder: affects | 1 (prompt) / 1 (prompt) |  | same |
-| 546 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 547 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 144 / 144 | same |
-| 548 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 549 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 550 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 551 | Harnessimp: stat char Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 552 | Taker: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 553 | Taker: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 554 | Harnessimp: restore Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 555 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 556 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 557 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 558 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 559 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 560 | Harnessimp: rngseed 152008 | 1 (prompt) / 1 (prompt) |  | same |
-| 561 | Harnessimp: load obj 3083 | 1 (prompt) / 1 (prompt) |  | same |
-| 562 | Harnessimp: give potion Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 563 | Harnessimp: load obj 3082 | 1 (prompt) / 1 (prompt) |  | same |
-| 564 | Harnessimp: give divine Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 565 | Harnessimp: load obj 3040 | 1 (prompt) / 1 (prompt) |  | same |
-| 566 | Harnessimp: give scroll Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 567 | Harnessimp: load obj 3040 | 1 (prompt) / 1 (prompt) |  | same |
-| 568 | Harnessimp: give scroll Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 569 | Harnessimp: load obj 3040 | 1 (prompt) / 1 (prompt) |  | same |
-| 570 | Harnessimp: give scroll Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 571 | Harnessimp: load obj 3042 | 1 (prompt) / 1 (prompt) |  | same |
-| 572 | Harnessimp: give scroll Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 573 | Harnessimp: load obj 3044 | 1 (prompt) / 1 (prompt) |  | same |
-| 574 | Harnessimp: give wand Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 575 | Harnessimp: load obj 1373 | 1 (prompt) / 1 (prompt) |  | same |
-| 576 | Harnessimp: give figurine Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 577 | Harnessimp: load obj 3138 | 1 (prompt) / 1 (prompt) |  | same |
-| 578 | Harnessimp: give skin Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 579 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
-| 580 | Harnessimp: set char beggar hp 30000 | 1 (prompt) / 1 (prompt) |  | same |
-| 581 | Harnessimp: restore beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 582 | Holder: quaff | 1 (prompt) / 1 (prompt) |  | same |
-| 583 | Holder: quaff nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 584 | Holder: quaff skin | 1 (prompt) / 1 (prompt) |  | same |
-| 585 | Holder: quaff divine | 1 (prompt) / 1 (prompt) |  | same |
-| 586 | Holder: quaff light | 1 (prompt) / 1 (prompt) |  | same |
-| 587 | Holder: recite | 1 (prompt) / 1 (prompt) |  | same |
-| 588 | Holder: recite nothing | 1 (prompt) / 1 (prompt) |  | same |
-| 589 | Holder: recite skin | 1 (prompt) / 1 (prompt) |  | same |
-| 590 | Holder: recite recall | 1 (prompt) / 1 (prompt) |  | same |
-| 591 | Holder: recite identify | 1 (prompt) / 1 (prompt) |  | same |
-| 592 | Holder: recite identify skin | 1 (prompt) / 1 (prompt) |  | same |
-| 593 | Holder: zap | 1 (prompt) / 1 (prompt) |  | same |
-| 594 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 595 | Holder: brandish | 1 (prompt) / 1 (prompt) |  | same |
-| 596 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 597 | Holder: hold wand | 1 (prompt) / 1 (prompt) |  | same |
-| 598 | Holder: zap | 1 (prompt) / 1 (prompt) |  | same |
-| 599 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 600 | Holder: zap nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 533 | Taker: drink tea | 1 (prompt) / 1 (prompt) |  | same |
+| 534 | Taker: remove tea | 1 (prompt) / 1 (prompt) |  | same |
+| 535 | Harnessimp: load obj 3602 | 1 (prompt) / 1 (prompt) |  | same |
+| 536 | Harnessimp: set obj brandy wear 16385 | 1 (prompt) / 1 (prompt) |  | same |
+| 537 | Harnessimp: give brandy Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 538 | Taker: hold brandy | 1 (prompt) / 1 (prompt) |  | same |
+| 539 | Holder: pour skin Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 540 | Taker: drink brandy | 1 (prompt) / 1 (prompt) |  | same |
+| 541 | Harnessimp: set char Holder full 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 542 | Harnessimp: set char Holder thirst 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 543 | Harnessimp: set char Holder drunk 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 544 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 545 | Harnessimp: set obj bread v3 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 546 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 547 | Holder: eat bread | 1 (prompt) / 1 (prompt) |  | same |
+| 548 | Harnessimp: load obj 3001 | 1 (prompt) / 1 (prompt) |  | same |
+| 549 | Harnessimp: set obj bottle v3 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 550 | Harnessimp: give bottle Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 551 | Holder: drink bottle | 1 (prompt) / 1 (prompt) |  | same |
+| 552 | Holder: affects | 1 (prompt) / 1 (prompt) |  | same |
+| 553 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 554 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 181 / 181 | same |
+| 555 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 556 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 557 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 558 | Harnessimp: stat char Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 559 | Taker: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 560 | Taker: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 561 | Harnessimp: restore Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 562 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 563 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 564 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 565 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 566 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 567 | Harnessimp: rngseed 152008 | 1 (prompt) / 1 (prompt) |  | same |
+| 568 | Harnessimp: load obj 3083 | 1 (prompt) / 1 (prompt) |  | same |
+| 569 | Harnessimp: give potion Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 570 | Harnessimp: load obj 3082 | 1 (prompt) / 1 (prompt) |  | same |
+| 571 | Harnessimp: give divine Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 572 | Harnessimp: load obj 3040 | 1 (prompt) / 1 (prompt) |  | same |
+| 573 | Harnessimp: give scroll Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 574 | Harnessimp: load obj 3040 | 1 (prompt) / 1 (prompt) |  | same |
+| 575 | Harnessimp: give scroll Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 576 | Harnessimp: load obj 3040 | 1 (prompt) / 1 (prompt) |  | same |
+| 577 | Harnessimp: give scroll Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 578 | Harnessimp: load obj 3042 | 1 (prompt) / 1 (prompt) |  | same |
+| 579 | Harnessimp: give scroll Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 580 | Harnessimp: load obj 3044 | 1 (prompt) / 1 (prompt) |  | same |
+| 581 | Harnessimp: give wand Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 582 | Harnessimp: load obj 1373 | 1 (prompt) / 1 (prompt) |  | same |
+| 583 | Harnessimp: give figurine Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 584 | Harnessimp: load obj 3138 | 1 (prompt) / 1 (prompt) |  | same |
+| 585 | Harnessimp: give skin Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 586 | Harnessimp: load mob 3065 | 1 (prompt) / 1 (prompt) |  | same |
+| 587 | Harnessimp: set char beggar hp 30000 | 1 (prompt) / 1 (prompt) |  | same |
+| 588 | Harnessimp: restore beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 589 | Holder: quaff | 1 (prompt) / 1 (prompt) |  | same |
+| 590 | Holder: quaff nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 591 | Holder: quaff skin | 1 (prompt) / 1 (prompt) |  | same |
+| 592 | Holder: quaff divine | 1 (prompt) / 1 (prompt) |  | same |
+| 593 | Holder: quaff light | 1 (prompt) / 1 (prompt) |  | same |
+| 594 | Holder: recite | 1 (prompt) / 1 (prompt) |  | same |
+| 595 | Holder: recite nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 596 | Holder: recite skin | 1 (prompt) / 1 (prompt) |  | same |
+| 597 | Holder: recite recall | 1 (prompt) / 1 (prompt) |  | same |
+| 598 | Holder: recite identify | 1 (prompt) / 1 (prompt) |  | same |
+| 599 | Holder: recite identify skin | 1 (prompt) / 1 (prompt) |  | same |
+| 600 | Holder: zap | 1 (prompt) / 1 (prompt) |  | same |
 | 601 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
 | 602 | Holder: brandish | 1 (prompt) / 1 (prompt) |  | same |
 | 603 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 604 | Holder: zap beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 605 | Holder: wait_out | 25 (prompt) / 25 (prompt) |  | same |
-| 606 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 607 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 608 | Harnessimp: set skill Holder scrolls 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 609 | Harnessimp: set skill Holder staves 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 610 | Harnessimp: set skill Holder wands 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 611 | Holder: recite identify | 1 (prompt) / 1 (prompt) |  | same |
-| 612 | Holder: recite identify skin | 1 (prompt) / 1 (prompt) |  | same |
-| 613 | Holder: zap beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 614 | Holder: wait_out | 7 (prompt) / 7 (prompt) |  | same |
-| 615 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 616 | Holder: wait_out | 17 (prompt) / 17 (prompt) |  | same |
-| 617 | Harnessimp: load obj 3044 | 1 (prompt) / 1 (prompt) |  | same |
-| 618 | Harnessimp: set obj wand v2 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 619 | Harnessimp: give wand Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 620 | Holder: remove wand | 1 (prompt) / 1 (prompt) |  | same |
-| 621 | Holder: hold wand | 1 (prompt) / 1 (prompt) |  | same |
-| 622 | Holder: zap beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 604 | Holder: hold wand | 1 (prompt) / 1 (prompt) |  | same |
+| 605 | Holder: zap | 1 (prompt) / 1 (prompt) |  | same |
+| 606 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 607 | Holder: zap nothing | 1 (prompt) / 1 (prompt) |  | same |
+| 608 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 609 | Holder: brandish | 1 (prompt) / 1 (prompt) |  | same |
+| 610 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 611 | Holder: zap beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 612 | Holder: wait_out | 25 (prompt) / 25 (prompt) |  | same |
+| 613 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 614 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 615 | Harnessimp: set skill Holder scrolls 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 616 | Harnessimp: set skill Holder staves 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 617 | Harnessimp: set skill Holder wands 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 618 | Holder: recite identify | 1 (prompt) / 1 (prompt) |  | same |
+| 619 | Holder: recite identify skin | 1 (prompt) / 1 (prompt) |  | same |
+| 620 | Holder: zap beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 621 | Holder: wait_out | 12 (prompt) / 12 (prompt) |  | same |
+| 622 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
 | 623 | Holder: wait_out | 12 (prompt) / 12 (prompt) |  | same |
-| 624 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 625 | Holder: wait_out | 12 (prompt) / 12 (prompt) |  | same |
-| 626 | Holder: hold figurine | 1 (prompt) / 1 (prompt) |  | same |
-| 627 | Holder: brandish | 1 (prompt) / 1 (prompt) |  | same |
-| 628 | Holder: wait_out | 25 (prompt) / 25 (prompt) |  | same |
-| 629 | Harnessimp: load obj 1373 | 1 (prompt) / 1 (prompt) |  | same |
-| 630 | Harnessimp: set obj figurine v2 1 | 1 (prompt) / 1 (prompt) |  | same |
-| 631 | Harnessimp: give figurine Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 632 | Holder: remove figurine | 1 (prompt) / 1 (prompt) |  | same |
+| 624 | Harnessimp: load obj 3044 | 1 (prompt) / 1 (prompt) |  | same |
+| 625 | Harnessimp: set obj wand v2 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 626 | Harnessimp: give wand Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 627 | Holder: remove wand | 1 (prompt) / 1 (prompt) |  | same |
+| 628 | Holder: hold wand | 1 (prompt) / 1 (prompt) |  | same |
+| 629 | Holder: zap beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 630 | Holder: wait_out | 5 (prompt) / 5 (prompt) |  | same |
+| 631 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 632 | Holder: wait_out | 19 (prompt) / 19 (prompt) |  | same |
 | 633 | Holder: hold figurine | 1 (prompt) / 1 (prompt) |  | same |
 | 634 | Holder: brandish | 1 (prompt) / 1 (prompt) |  | same |
 | 635 | Holder: wait_out | 25 (prompt) / 25 (prompt) |  | same |
-| 636 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
-| 637 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 362 / 362 | same |
-| 638 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 639 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 640 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 641 | Harnessimp: stat char beggar | 1 (prompt) / 1 (prompt) |  | same |
-| 642 | Holder: remove figurine | 1 (prompt) / 1 (prompt) |  | same |
-| 643 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 644 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 645 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 646 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 647 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 648 | Harnessimp: rngseed 152009 | 1 (prompt) / 1 (prompt) |  | same |
-| 649 | Harnessimp: transfer Holder 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 650 | Harnessimp: transfer Taker 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 651 | Harnessimp: goto 3054 | 1 (prompt) / 1 (prompt) |  | same |
-| 652 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 653 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 654 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 655 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 656 | Harnessimp: load obj 3083 | 1 (prompt) / 1 (prompt) |  | same |
-| 657 | Harnessimp: give potion Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 658 | Harnessimp: load obj 3124 | 1 (prompt) / 1 (prompt) |  | same |
-| 659 | Harnessimp: give long Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 660 | Harnessimp: load obj 3030 | 1 (prompt) / 1 (prompt) |  | same |
-| 661 | Harnessimp: give torch Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 662 | Holder: look in pit | 1 (prompt) / 1 (prompt) |  | same |
-| 663 | Holder: put bread pit | 1 (prompt) / 1 (prompt) |  | same |
-| 664 | Holder: put all.bread pit | 1 (prompt) / 1 (prompt) |  | same |
-| 665 | Holder: put torch pit | 1 (prompt) / 1 (prompt) |  | same |
-| 666 | Holder: look in pit | 1 (prompt) / 1 (prompt) |  | same |
-| 667 | Holder: get all pit | 1 (prompt) / 1 (prompt) |  | same |
-| 668 | Holder: get all.bread pit | 1 (prompt) / 1 (prompt) |  | same |
-| 669 | Holder: get bread pit | 1 (prompt) / 1 (prompt) |  | same |
-| 670 | Harnessimp: stat obj torch | 1 (prompt) / 1 (prompt) |  | same |
-| 671 | Taker: put long pit | 1 (prompt) / 1 (prompt) |  | same |
-| 672 | Holder: get long pit | 1 (prompt) / 1 (prompt) |  | same |
-| 673 | Holder: get torch pit | 1 (prompt) / 1 (prompt) |  | same |
-| 674 | Harnessimp: stat obj torch | 1 (prompt) / 1 (prompt) |  | same |
-| 675 | Holder: put potion pit | 1 (prompt) / 1 (prompt) |  | same |
-| 676 | Holder: get pit | 1 (prompt) / 1 (prompt) |  | same |
-| 677 | Holder: sacrifice pit | 1 (prompt) / 1 (prompt) |  | same |
-| 678 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 228 / 228 | same |
-| 679 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 680 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 681 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 682 | Harnessimp: stat char Taker | 1 (prompt) / 1 (prompt) |  | same |
-| 683 | Taker: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 684 | Taker: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 685 | Harnessimp: transfer Holder 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 686 | Harnessimp: transfer Taker 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 687 | Harnessimp: goto 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 688 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 689 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 690 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 691 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 692 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 693 | Harnessimp: rngseed 152010 | 1 (prompt) / 1 (prompt) |  | same |
-| 694 | Harnessimp: load obj 3032 | 1 (prompt) / 1 (prompt) |  | same |
-| 695 | Harnessimp: give bag Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 696 | Harnessimp: load obj 3033 | 1 (prompt) / 1 (prompt) |  | same |
-| 697 | Harnessimp: give box Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 698 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 699 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 700 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
-| 701 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 702 | Harnessimp: load obj 3083 | 1 (prompt) / 1 (prompt) |  | same |
-| 703 | Harnessimp: give potion Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 704 | Harnessimp: load obj 3061 | 1 (prompt) / 1 (prompt) |  | same |
-| 705 | Harnessimp: give cap Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 706 | Harnessimp: load obj 3030 | 1 (prompt) / 1 (prompt) |  | same |
-| 707 | Harnessimp: give torch Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 708 | Holder: put bread box | 1 (prompt) / 1 (prompt) |  | same |
-| 709 | Holder: put potion box | 1 (prompt) / 1 (prompt) |  | same |
-| 710 | Holder: put box bag | 1 (prompt) / 1 (prompt) |  | same |
-| 711 | Holder: wear cap | 1 (prompt) / 1 (prompt) |  | same |
-| 712 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 713 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 714 | Holder: look in bag | 1 (prompt) / 1 (prompt) |  | same |
-| 715 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 716 | Holder: save | 1 (prompt) / 1 (prompt) |  | same |
-| 717 | Holder: wait_out | 49 (prompt) / 49 (prompt) |  | same |
-| 718 | Holder: quit | 1 (closed) / 1 (closed) |  | same |
-| 719 | login Holder | 5 / 5 |  | telnet |
-| 720 | Holder: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 721 | Holder: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
-| 722 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
-| 723 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
-| 724 | Holder: look in bag | 1 (prompt) / 1 (prompt) |  | same |
-| 725 | Holder: get box bag | 1 (prompt) / 1 (prompt) |  | same |
-| 726 | Holder: look in box | 1 (prompt) / 1 (prompt) |  | same |
-| 727 | Holder: worth | 1 (prompt) / 1 (prompt) |  | same |
-| 728 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
-| 729 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 491 / 491 | same |
-| 730 | Harnessimp: transfer Holder 2 | 1 (prompt) / 1 (prompt) |  | same |
-| 731 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 732 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
-| 733 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
-| 734 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 735 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 736 | final drain | 60 / 60 |  | same |
+| 636 | Harnessimp: load obj 1373 | 1 (prompt) / 1 (prompt) |  | same |
+| 637 | Harnessimp: set obj figurine v2 1 | 1 (prompt) / 1 (prompt) |  | same |
+| 638 | Harnessimp: give figurine Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 639 | Holder: remove figurine | 1 (prompt) / 1 (prompt) |  | same |
+| 640 | Holder: hold figurine | 1 (prompt) / 1 (prompt) |  | same |
+| 641 | Holder: brandish | 1 (prompt) / 1 (prompt) |  | same |
+| 642 | Holder: wait_out | 25 (prompt) / 25 (prompt) |  | same |
+| 643 | Harnessimp: peace | 1 (prompt) / 1 (prompt) |  | same |
+| 644 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 361 / 361 | same |
+| 645 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 646 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 647 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 648 | Harnessimp: stat char beggar | 1 (prompt) / 1 (prompt) |  | same |
+| 649 | Holder: remove figurine | 1 (prompt) / 1 (prompt) |  | same |
+| 650 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 651 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 652 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 653 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 654 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 655 | Harnessimp: rngseed 152009 | 1 (prompt) / 1 (prompt) |  | same |
+| 656 | Harnessimp: transfer Holder 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 657 | Harnessimp: transfer Taker 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 658 | Harnessimp: goto 3054 | 1 (prompt) / 1 (prompt) |  | same |
+| 659 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 660 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 661 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 662 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 663 | Harnessimp: load obj 3083 | 1 (prompt) / 1 (prompt) |  | same |
+| 664 | Harnessimp: give potion Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 665 | Harnessimp: load obj 3124 | 1 (prompt) / 1 (prompt) |  | same |
+| 666 | Harnessimp: give long Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 667 | Harnessimp: load obj 3030 | 1 (prompt) / 1 (prompt) |  | same |
+| 668 | Harnessimp: give torch Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 669 | Holder: look in pit | 1 (prompt) / 1 (prompt) |  | same |
+| 670 | Holder: put bread pit | 1 (prompt) / 1 (prompt) |  | same |
+| 671 | Holder: put all.bread pit | 1 (prompt) / 1 (prompt) |  | same |
+| 672 | Holder: put torch pit | 1 (prompt) / 1 (prompt) |  | same |
+| 673 | Holder: look in pit | 1 (prompt) / 1 (prompt) |  | same |
+| 674 | Holder: get all pit | 1 (prompt) / 1 (prompt) |  | same |
+| 675 | Holder: get all.bread pit | 1 (prompt) / 1 (prompt) |  | same |
+| 676 | Holder: get bread pit | 1 (prompt) / 1 (prompt) |  | same |
+| 677 | Harnessimp: stat obj torch | 1 (prompt) / 1 (prompt) |  | same |
+| 678 | Taker: put long pit | 1 (prompt) / 1 (prompt) |  | same |
+| 679 | Holder: get long pit | 1 (prompt) / 1 (prompt) |  | same |
+| 680 | Holder: get torch pit | 1 (prompt) / 1 (prompt) |  | same |
+| 681 | Harnessimp: stat obj torch | 1 (prompt) / 1 (prompt) |  | same |
+| 682 | Holder: put potion pit | 1 (prompt) / 1 (prompt) |  | same |
+| 683 | Holder: get pit | 1 (prompt) / 1 (prompt) |  | same |
+| 684 | Holder: sacrifice pit | 1 (prompt) / 1 (prompt) |  | same |
+| 685 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 230 / 230 | same |
+| 686 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 687 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 688 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 689 | Harnessimp: stat char Taker | 1 (prompt) / 1 (prompt) |  | same |
+| 690 | Taker: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 691 | Taker: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 692 | Harnessimp: transfer Holder 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 693 | Harnessimp: transfer Taker 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 694 | Harnessimp: goto 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 695 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 696 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 697 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 698 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 699 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 700 | Harnessimp: rngseed 152010 | 1 (prompt) / 1 (prompt) |  | same |
+| 701 | Harnessimp: load obj 3032 | 1 (prompt) / 1 (prompt) |  | same |
+| 702 | Harnessimp: give bag Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 703 | Harnessimp: load obj 3033 | 1 (prompt) / 1 (prompt) |  | same |
+| 704 | Harnessimp: give box Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 705 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 706 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 707 | Harnessimp: load obj 3011 | 1 (prompt) / 1 (prompt) |  | same |
+| 708 | Harnessimp: give bread Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 709 | Harnessimp: load obj 3083 | 1 (prompt) / 1 (prompt) |  | same |
+| 710 | Harnessimp: give potion Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 711 | Harnessimp: load obj 3061 | 1 (prompt) / 1 (prompt) |  | same |
+| 712 | Harnessimp: give cap Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 713 | Harnessimp: load obj 3030 | 1 (prompt) / 1 (prompt) |  | same |
+| 714 | Harnessimp: give torch Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 715 | Holder: put bread box | 1 (prompt) / 1 (prompt) |  | same |
+| 716 | Holder: put potion box | 1 (prompt) / 1 (prompt) |  | same |
+| 717 | Holder: put box bag | 1 (prompt) / 1 (prompt) |  | same |
+| 718 | Holder: wear cap | 1 (prompt) / 1 (prompt) |  | same |
+| 719 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 720 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 721 | Holder: look in bag | 1 (prompt) / 1 (prompt) |  | same |
+| 722 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 723 | Holder: save | 1 (prompt) / 1 (prompt) |  | same |
+| 724 | Holder: wait_out | 49 (prompt) / 49 (prompt) |  | same |
+| 725 | Holder: quit | 1 (closed) / 1 (closed) |  | same |
+| 726 | login Holder | 5 / 5 |  | telnet |
+| 727 | Holder: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 728 | Holder: scroll 0 | 1 (prompt) / 1 (prompt) |  | same |
+| 729 | Holder: inventory | 1 (prompt) / 1 (prompt) |  | same |
+| 730 | Holder: equipment | 1 (prompt) / 1 (prompt) |  | same |
+| 731 | Holder: look in bag | 1 (prompt) / 1 (prompt) |  | same |
+| 732 | Holder: get box bag | 1 (prompt) / 1 (prompt) |  | same |
+| 733 | Holder: look in box | 1 (prompt) / 1 (prompt) |  | same |
+| 734 | Holder: worth | 1 (prompt) / 1 (prompt) |  | same |
+| 735 | Harnessimp: stat char Holder | 1 (prompt) / 1 (prompt) |  | same |
+| 736 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 588 / 588 | same |
+| 737 | Harnessimp: transfer Holder 2 | 1 (prompt) / 1 (prompt) |  | same |
+| 738 | Holder: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 739 | Taker: drop all | 1 (prompt) / 1 (prompt) |  | same |
+| 740 | Harnessimp: purge | 1 (prompt) / 1 (prompt) |  | same |
+| 741 | Holder: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 742 | Taker: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 743 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -7584,7 +7591,7 @@ Harnessimp gives a girdle of many pouches to Holder.
 
 </details>
 
-### Step 200: `Harnessimp: load obj 3021`
+### Step 200: `Harnessimp: load obj 3032`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7610,7 +7617,7 @@ Same on both (4 lines).
 
 ```text
 
-Harnessimp has created a small sword!
+Harnessimp has created a bag!
 
 <<25>>
 ```
@@ -7625,14 +7632,14 @@ Same on both (4 lines).
 
 ```text
 
-Harnessimp has created a small sword!
+Harnessimp has created a bag!
 
 <<27>>
 ```
 
 </details>
 
-### Step 201: `Harnessimp: give small Holder`
+### Step 201: `Harnessimp: give bag Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7643,7 +7650,7 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
-You give a small sword to Holder.
+You give a bag to Holder.
 
 <<20>>
 ```
@@ -7658,7 +7665,7 @@ Same on both (4 lines).
 
 ```text
 
-Harnessimp gives you a small sword.
+Harnessimp gives you a bag.
 
 <<25>>
 ```
@@ -7673,7 +7680,7 @@ Same on both (4 lines).
 
 ```text
 
-Harnessimp gives a small sword to Holder.
+Harnessimp gives a bag to Holder.
 
 <<27>>
 ```
@@ -7776,7 +7783,199 @@ Harnessimp gives a small sword to Holder.
 
 </details>
 
-### Step 204: `Holder: put small leather`
+### Step 204: `Harnessimp: load obj 3021`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a small sword!
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a small sword!
+
+<<27>>
+```
+
+</details>
+
+### Step 205: `Harnessimp: give small Holder`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You give a small sword to Holder.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives you a small sword.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives a small sword to Holder.
+
+<<27>>
+```
+
+</details>
+
+### Step 206: `Harnessimp: load obj 3021`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a small sword!
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a small sword!
+
+<<27>>
+```
+
+</details>
+
+### Step 207: `Harnessimp: give small Holder`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You give a small sword to Holder.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives you a small sword.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives a small sword to Holder.
+
+<<27>>
+```
+
+</details>
+
+### Step 208: `Holder: put small leather`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7823,7 +8022,7 @@ Holder puts a small sword in a leather pouch.
 
 </details>
 
-### Step 205: `Holder: put small girdle`
+### Step 209: `Holder: put small girdle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7871,7 +8070,7 @@ Holder puts a small sword in a girdle of many pouches.
 
 </details>
 
-### Step 206: `Holder: put leather girdle`
+### Step 210: `Holder: put leather girdle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7889,18 +8088,115 @@ You have a feeling that would be a bad idea.
 
 </details>
 
-### Step 207: `Holder: look in girdle`
+### Step 211: `Holder: put small bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
-#### Holder
+#### Harnessimp
 
 Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
+
+Holder puts a small sword in a bag.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You put a small sword in a bag.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder puts a small sword in a bag.
+
+<<27>>
+```
+
+</details>
+
+### Step 212: `Holder: put bag girdle`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder puts a bag in a girdle of many pouches.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You put a bag in a girdle of many pouches.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder puts a bag in a girdle of many pouches.
+
+<<27>>
+```
+
+</details>
+
+### Step 213: `Holder: look in girdle`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
 A girdle of many pouches holds:
+     a bag
      a small sword
 
 <<25>>
@@ -7908,7 +8204,7 @@ A girdle of many pouches holds:
 
 </details>
 
-### Step 208: `Holder: look in leather`
+### Step 214: `Holder: look in leather`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7927,7 +8223,7 @@ A leather pouch holds:
 
 </details>
 
-### Step 209: `Harnessimp: stat char Holder`
+### Step 215: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7947,7 +8243,7 @@ Armor: pierce: 95  bash: 95  slash: 95  magic: 99
 Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
 Thirst: 47  Hunger: 47  Full: 46  Drunk: 0
-Carry number: 11  Carry weight: 56
+Carry number: 12  Carry weight: 57
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
 Comm: prompt combine
@@ -7962,9 +8258,23 @@ Long  description: (none)
 
 </details>
 
-### Step 210: `Holder: get leather girdle`
+### Step 216: `Holder: get bag girdle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Holder gets a bag from a girdle of many pouches.
+
+<<20>>
+```
+
+</details>
 
 #### Holder
 
@@ -7973,14 +8283,29 @@ Same on both (3 lines).
 <details><summary>output</summary>
 
 ```text
-I see nothing like that in the girdle.
+You get a bag from a girdle of many pouches.
 
 <<25>>
 ```
 
 </details>
 
-### Step 211: `Harnessimp: stat char Holder`
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder gets a bag from a girdle of many pouches.
+
+<<27>>
+```
+
+</details>
+
+### Step 217: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8000,7 +8325,7 @@ Armor: pierce: 95  bash: 95  slash: 95  magic: 99
 Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
 Thirst: 47  Hunger: 47  Full: 46  Drunk: 0
-Carry number: 11  Carry weight: 56
+Carry number: 12  Carry weight: 60
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
 Comm: prompt combine
@@ -8015,7 +8340,26 @@ Long  description: (none)
 
 </details>
 
-### Step 212: `Harnessimp: load obj 3130`
+### Step 218: `Holder: look in bag`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+A bag holds:
+     a small sword
+
+<<25>>
+```
+
+</details>
+
+### Step 219: `Harnessimp: load obj 3130`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8063,7 +8407,7 @@ Harnessimp has created the desk!
 
 </details>
 
-### Step 213: `Holder: look in desk`
+### Step 220: `Holder: look in desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8081,7 +8425,7 @@ It is closed.
 
 </details>
 
-### Step 214: `Holder: get all desk`
+### Step 221: `Holder: get all desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8099,7 +8443,7 @@ The desk is closed.
 
 </details>
 
-### Step 215: `Holder: put bread desk`
+### Step 222: `Holder: put bread desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8117,7 +8461,7 @@ The desk is closed.
 
 </details>
 
-### Step 216: `Holder: open desk`
+### Step 223: `Holder: open desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8135,7 +8479,7 @@ It's locked.
 
 </details>
 
-### Step 217: `Holder: unlock desk`
+### Step 224: `Holder: unlock desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8153,7 +8497,7 @@ You lack the key.
 
 </details>
 
-### Step 218: `Holder: pick desk`
+### Step 225: `Holder: pick desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8171,7 +8515,7 @@ You failed.
 
 </details>
 
-### Step 219: `Holder: wait_out`
+### Step 226: `Holder: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -8188,7 +8532,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 220: `Harnessimp: load obj 3122`
+### Step 227: `Harnessimp: load obj 3122`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8236,7 +8580,7 @@ Harnessimp has created a key!
 
 </details>
 
-### Step 221: `Harnessimp: give key Holder`
+### Step 228: `Harnessimp: give key Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8284,7 +8628,7 @@ Harnessimp gives a key to Holder.
 
 </details>
 
-### Step 222: `Holder: unlock desk`
+### Step 229: `Holder: unlock desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8331,7 +8675,7 @@ Holder unlocks the desk.
 
 </details>
 
-### Step 223: `Holder: unlock desk`
+### Step 230: `Holder: unlock desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8349,7 +8693,7 @@ It's already unlocked.
 
 </details>
 
-### Step 224: `Holder: open desk`
+### Step 231: `Holder: open desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8397,7 +8741,7 @@ Holder opens the desk.
 
 </details>
 
-### Step 225: `Holder: open desk`
+### Step 232: `Holder: open desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8415,7 +8759,7 @@ It's already open.
 
 </details>
 
-### Step 226: `Holder: put bread desk`
+### Step 233: `Holder: put bread desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8463,7 +8807,7 @@ Holder puts a bread in the desk.
 
 </details>
 
-### Step 227: `Holder: look in desk`
+### Step 234: `Holder: look in desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8482,7 +8826,7 @@ The desk holds:
 
 </details>
 
-### Step 228: `Holder: close desk`
+### Step 235: `Holder: close desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8530,7 +8874,7 @@ Holder closes the desk.
 
 </details>
 
-### Step 229: `Holder: close desk`
+### Step 236: `Holder: close desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8544,282 +8888,6 @@ Same on both (3 lines).
 It's already closed.
 
 <<25>>
-```
-
-</details>
-
-### Step 230: `Holder: lock desk`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder locks the desk.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You lock the desk.
-
-<<25>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder locks the desk.
-
-<<27>>
-```
-
-</details>
-
-### Step 231: `Holder: lock desk`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-It's already locked.
-
-<<25>>
-```
-
-</details>
-
-### Step 232: `Holder: open desk`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-It's locked.
-
-<<25>>
-```
-
-</details>
-
-### Step 233: `Holder: unlock desk`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder unlocks the desk.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You unlock the desk.
-
-<<25>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder unlocks the desk.
-
-<<27>>
-```
-
-</details>
-
-### Step 234: `Holder: open desk`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder opens the desk.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You open the desk.
-
-<<25>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder opens the desk.
-
-<<27>>
-```
-
-</details>
-
-### Step 235: `Holder: get bread desk`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder gets a bread from the desk.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You get a bread from the desk.
-
-<<25>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder gets a bread from the desk.
-
-<<27>>
-```
-
-</details>
-
-### Step 236: `Holder: close desk`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder closes the desk.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You close the desk.
-
-<<25>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder closes the desk.
-
-<<27>>
 ```
 
 </details>
@@ -8872,7 +8940,283 @@ Holder locks the desk.
 
 </details>
 
-### Step 238: `Harnessimp: set skill Taker 'pick lock' 100`
+### Step 238: `Holder: lock desk`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+It's already locked.
+
+<<25>>
+```
+
+</details>
+
+### Step 239: `Holder: open desk`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+It's locked.
+
+<<25>>
+```
+
+</details>
+
+### Step 240: `Holder: unlock desk`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder unlocks the desk.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You unlock the desk.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder unlocks the desk.
+
+<<27>>
+```
+
+</details>
+
+### Step 241: `Holder: open desk`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder opens the desk.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You open the desk.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder opens the desk.
+
+<<27>>
+```
+
+</details>
+
+### Step 242: `Holder: get bread desk`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder gets a bread from the desk.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You get a bread from the desk.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder gets a bread from the desk.
+
+<<27>>
+```
+
+</details>
+
+### Step 243: `Holder: close desk`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder closes the desk.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You close the desk.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder closes the desk.
+
+<<27>>
+```
+
+</details>
+
+### Step 244: `Holder: lock desk`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder locks the desk.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You lock the desk.
+
+<<25>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder locks the desk.
+
+<<27>>
+```
+
+</details>
+
+### Step 245: `Harnessimp: set skill Taker 'pick lock' 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8889,7 +9233,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 239: `Taker: pick`
+### Step 246: `Taker: pick`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8907,7 +9251,7 @@ Pick what?
 
 </details>
 
-### Step 240: `Taker: wait_out`
+### Step 247: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8924,7 +9268,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 241: `Taker: pick nothing`
+### Step 248: `Taker: pick nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8942,7 +9286,7 @@ I see no nothing here.
 
 </details>
 
-### Step 242: `Taker: wait_out`
+### Step 249: `Taker: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -8959,7 +9303,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 243: `Holder: drop bag`
+### Step 250: `Holder: drop bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9007,7 +9351,7 @@ Holder drops a bag.
 
 </details>
 
-### Step 244: `Taker: pick bag`
+### Step 251: `Taker: pick bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9025,7 +9369,7 @@ It's not closed.
 
 </details>
 
-### Step 245: `Taker: wait_out`
+### Step 252: `Taker: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -9042,7 +9386,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 246: `Taker: pick desk`
+### Step 253: `Taker: pick desk`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9060,7 +9404,7 @@ You failed.
 
 </details>
 
-### Step 247: `Taker: wait_out`
+### Step 254: `Taker: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -9077,7 +9421,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 248: `Taker: pick torch`
+### Step 255: `Taker: pick torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9095,7 +9439,7 @@ I see no torch here.
 
 </details>
 
-### Step 249: `Taker: wait_out`
+### Step 256: `Taker: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -9112,7 +9456,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 250: `Harnessimp: load obj 3131`
+### Step 257: `Harnessimp: load obj 3131`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9160,7 +9504,7 @@ Harnessimp has created the safe!
 
 </details>
 
-### Step 251: `Harnessimp: set obj safe v1 13`
+### Step 258: `Harnessimp: set obj safe v1 13`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9177,7 +9521,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 252: `Taker: pick safe`
+### Step 259: `Taker: pick safe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9224,7 +9568,7 @@ You pick the lock on the safe.
 
 </details>
 
-### Step 253: `Taker: wait_out`
+### Step 260: `Taker: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -9241,7 +9585,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 254: `Taker: pick safe`
+### Step 261: `Taker: pick safe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9259,7 +9603,7 @@ It's already unlocked.
 
 </details>
 
-### Step 255: `Taker: wait_out`
+### Step 262: `Taker: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -9276,7 +9620,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 256: `Taker: open safe`
+### Step 263: `Taker: open safe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9324,7 +9668,7 @@ You open the safe.
 
 </details>
 
-### Step 257: `Taker: look in safe`
+### Step 264: `Taker: look in safe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9343,7 +9687,7 @@ The safe holds:
 
 </details>
 
-### Step 258: `Harnessimp: set obj safe v2 -1`
+### Step 265: `Harnessimp: set obj safe v2 -1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9360,7 +9704,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 259: `Taker: close safe`
+### Step 266: `Taker: close safe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9407,7 +9751,7 @@ You close the safe.
 
 </details>
 
-### Step 260: `Taker: pick safe`
+### Step 267: `Taker: pick safe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9425,7 +9769,7 @@ It can't be unlocked.
 
 </details>
 
-### Step 261: `Taker: wait_out`
+### Step 268: `Taker: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -9442,7 +9786,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 262: `Harnessimp: load mob 3060`
+### Step 269: `Harnessimp: load mob 3060`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9490,7 +9834,7 @@ Harnessimp has created the cityguard!
 
 </details>
 
-### Step 263: `Harnessimp: set char cityguard level 40`
+### Step 270: `Harnessimp: set char cityguard level 40`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9507,7 +9851,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 264: `Taker: pick safe`
+### Step 271: `Taker: pick safe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9525,7 +9869,7 @@ The cityguard is standing too close to the lock.
 
 </details>
 
-### Step 265: `Taker: wait_out`
+### Step 272: `Taker: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -9542,7 +9886,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 266: `Harnessimp: purge cityguard`
+### Step 273: `Harnessimp: purge cityguard`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9589,10 +9933,10 @@ Harnessimp purges the cityguard.
 
 </details>
 
-### Step 267: `Harnessimp: rngstat`
+### Step 274: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 316, port 316.
+RNG calls stock 332, port 332.
 
 #### Harnessimp
 
@@ -9608,7 +9952,7 @@ RNG calls: N
 
 </details>
 
-### Step 268: `Harnessimp: stat char Holder`
+### Step 275: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9628,7 +9972,7 @@ Armor: pierce: 95  bash: 95  slash: 95  magic: 99
 Hit: 2  Dam: 2  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
 Thirst: 47  Hunger: 47  Full: 46  Drunk: 0
-Carry number: 12  Carry weight: 56
+Carry number: 12  Carry weight: 57
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
 Comm: prompt combine
@@ -9643,13 +9987,13 @@ Long  description: (none)
 
 </details>
 
-### Step 269: `Holder: inventory`
+### Step 276: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Holder
 
-Same on both (10 lines).
+Same on both (11 lines).
 
 <details><summary>output</summary>
 
@@ -9659,6 +10003,7 @@ You are carrying:
      a key
      a girdle of many pouches
      a leather pouch
+     a bag
      a box
      a torch
      a battle axe
@@ -9668,7 +10013,7 @@ You are carrying:
 
 </details>
 
-### Step 270: `Holder: equipment`
+### Step 277: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9690,13 +10035,13 @@ You are using:
 
 </details>
 
-### Step 271: `Holder: drop all`
+### Step 278: `Holder: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (11 lines).
+Same on both (12 lines).
 
 <details><summary>output</summary>
 
@@ -9706,6 +10051,7 @@ Holder drops a bread.
 Holder drops a key.
 Holder drops a girdle of many pouches.
 Holder drops a leather pouch.
+Holder drops a bag.
 Holder drops a bread.
 Holder drops a box.
 Holder drops a torch.
@@ -9718,7 +10064,7 @@ Holder drops a battle axe.
 
 #### Holder
 
-Same on both (10 lines).
+Same on both (11 lines).
 
 <details><summary>output</summary>
 
@@ -9727,6 +10073,7 @@ You drop a bread.
 You drop a key.
 You drop a girdle of many pouches.
 You drop a leather pouch.
+You drop a bag.
 You drop a bread.
 You drop a box.
 You drop a torch.
@@ -9739,7 +10086,7 @@ You drop a battle axe.
 
 #### Taker
 
-Same on both (11 lines).
+Same on both (12 lines).
 
 <details><summary>output</summary>
 
@@ -9749,6 +10096,7 @@ Holder drops a bread.
 Holder drops a key.
 Holder drops a girdle of many pouches.
 Holder drops a leather pouch.
+Holder drops a bag.
 Holder drops a bread.
 Holder drops a box.
 Holder drops a torch.
@@ -9759,7 +10107,7 @@ Holder drops a battle axe.
 
 </details>
 
-### Step 272: `Taker: drop all`
+### Step 279: `Taker: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9777,7 +10125,7 @@ You are not carrying anything.
 
 </details>
 
-### Step 273: `Harnessimp: purge`
+### Step 280: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9825,7 +10173,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 274: `Holder: wait_out`
+### Step 281: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9842,7 +10190,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 275: `Taker: wait_out`
+### Step 282: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9859,7 +10207,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 276: `Harnessimp: rngseed 152004`
+### Step 283: `Harnessimp: rngseed 152004`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 152004.
@@ -9877,7 +10225,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 277: `Harnessimp: load obj 3061`
+### Step 284: `Harnessimp: load obj 3061`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9925,7 +10273,7 @@ Harnessimp has created a leather cap!
 
 </details>
 
-### Step 278: `Harnessimp: give cap Holder`
+### Step 285: `Harnessimp: give cap Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9973,7 +10321,7 @@ Harnessimp gives a leather cap to Holder.
 
 </details>
 
-### Step 279: `Harnessimp: load obj 3063`
+### Step 286: `Harnessimp: load obj 3063`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10021,7 +10369,7 @@ Harnessimp has created a pair of leather boots!
 
 </details>
 
-### Step 280: `Harnessimp: give boots Holder`
+### Step 287: `Harnessimp: give boots Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10069,7 +10417,7 @@ Harnessimp gives a pair of leather boots to Holder.
 
 </details>
 
-### Step 281: `Harnessimp: load obj 3064`
+### Step 288: `Harnessimp: load obj 3064`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10117,7 +10465,7 @@ Harnessimp has created a pair of leather gloves!
 
 </details>
 
-### Step 282: `Harnessimp: give gloves Holder`
+### Step 289: `Harnessimp: give gloves Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10165,7 +10513,7 @@ Harnessimp gives a pair of leather gloves to Holder.
 
 </details>
 
-### Step 283: `Harnessimp: load obj 3065`
+### Step 290: `Harnessimp: load obj 3065`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10213,7 +10561,7 @@ Harnessimp has created a pair of leather sleeves!
 
 </details>
 
-### Step 284: `Harnessimp: give sleeves Holder`
+### Step 291: `Harnessimp: give sleeves Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10261,7 +10609,7 @@ Harnessimp gives a pair of leather sleeves to Holder.
 
 </details>
 
-### Step 285: `Harnessimp: load obj 3062`
+### Step 292: `Harnessimp: load obj 3062`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10309,7 +10657,7 @@ Harnessimp has created a pair of leather pants!
 
 </details>
 
-### Step 286: `Harnessimp: give pants Holder`
+### Step 293: `Harnessimp: give pants Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10357,7 +10705,7 @@ Harnessimp gives a pair of leather pants to Holder.
 
 </details>
 
-### Step 287: `Harnessimp: load obj 3060`
+### Step 294: `Harnessimp: load obj 3060`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10405,7 +10753,7 @@ Harnessimp has created a leather jerkin!
 
 </details>
 
-### Step 288: `Harnessimp: give jerkin Holder`
+### Step 295: `Harnessimp: give jerkin Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10453,7 +10801,7 @@ Harnessimp gives a leather jerkin to Holder.
 
 </details>
 
-### Step 289: `Harnessimp: load obj 3053`
+### Step 296: `Harnessimp: load obj 3053`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10501,7 +10849,7 @@ Harnessimp has created a leather belt!
 
 </details>
 
-### Step 290: `Harnessimp: give belt Holder`
+### Step 297: `Harnessimp: give belt Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10549,7 +10897,7 @@ Harnessimp gives a leather belt to Holder.
 
 </details>
 
-### Step 291: `Harnessimp: load obj 3052`
+### Step 298: `Harnessimp: load obj 3052`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10597,7 +10945,7 @@ Harnessimp has created a leather bracer!
 
 </details>
 
-### Step 292: `Harnessimp: give bracer Holder`
+### Step 299: `Harnessimp: give bracer Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10645,7 +10993,7 @@ Harnessimp gives a leather bracer to Holder.
 
 </details>
 
-### Step 293: `Harnessimp: load obj 3052`
+### Step 300: `Harnessimp: load obj 3052`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10693,7 +11041,7 @@ Harnessimp has created a leather bracer!
 
 </details>
 
-### Step 294: `Harnessimp: give bracer Holder`
+### Step 301: `Harnessimp: give bracer Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10741,7 +11089,7 @@ Harnessimp gives a leather bracer to Holder.
 
 </details>
 
-### Step 295: `Harnessimp: load obj 3052`
+### Step 302: `Harnessimp: load obj 3052`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10789,7 +11137,7 @@ Harnessimp has created a leather bracer!
 
 </details>
 
-### Step 296: `Harnessimp: give bracer Holder`
+### Step 303: `Harnessimp: give bracer Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10837,7 +11185,7 @@ Harnessimp gives a leather bracer to Holder.
 
 </details>
 
-### Step 297: `Harnessimp: load obj 3043`
+### Step 304: `Harnessimp: load obj 3043`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10885,7 +11233,7 @@ Harnessimp has created a ring of protection!
 
 </details>
 
-### Step 298: `Harnessimp: give ring Holder`
+### Step 305: `Harnessimp: give ring Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10933,7 +11281,7 @@ Harnessimp gives a ring of protection to Holder.
 
 </details>
 
-### Step 299: `Harnessimp: load obj 3043`
+### Step 306: `Harnessimp: load obj 3043`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -10981,7 +11329,7 @@ Harnessimp has created a ring of protection!
 
 </details>
 
-### Step 300: `Harnessimp: give ring Holder`
+### Step 307: `Harnessimp: give ring Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11029,7 +11377,7 @@ Harnessimp gives a ring of protection to Holder.
 
 </details>
 
-### Step 301: `Harnessimp: load obj 3043`
+### Step 308: `Harnessimp: load obj 3043`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11077,7 +11425,7 @@ Harnessimp has created a ring of protection!
 
 </details>
 
-### Step 302: `Harnessimp: give ring Holder`
+### Step 309: `Harnessimp: give ring Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11125,7 +11473,7 @@ Harnessimp gives a ring of protection to Holder.
 
 </details>
 
-### Step 303: `Harnessimp: load obj 1509`
+### Step 310: `Harnessimp: load obj 1509`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11173,7 +11521,7 @@ Harnessimp has created a bead necklace!
 
 </details>
 
-### Step 304: `Harnessimp: give necklace Holder`
+### Step 311: `Harnessimp: give necklace Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11221,7 +11569,7 @@ Harnessimp gives a bead necklace to Holder.
 
 </details>
 
-### Step 305: `Harnessimp: load obj 1509`
+### Step 312: `Harnessimp: load obj 1509`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11269,7 +11617,7 @@ Harnessimp has created a bead necklace!
 
 </details>
 
-### Step 306: `Harnessimp: give necklace Holder`
+### Step 313: `Harnessimp: give necklace Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11317,7 +11665,7 @@ Harnessimp gives a bead necklace to Holder.
 
 </details>
 
-### Step 307: `Harnessimp: load obj 1509`
+### Step 314: `Harnessimp: load obj 1509`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11365,7 +11713,7 @@ Harnessimp has created a bead necklace!
 
 </details>
 
-### Step 308: `Harnessimp: give necklace Holder`
+### Step 315: `Harnessimp: give necklace Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11413,7 +11761,7 @@ Harnessimp gives a bead necklace to Holder.
 
 </details>
 
-### Step 309: `Harnessimp: load obj 3361`
+### Step 316: `Harnessimp: load obj 3361`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11461,7 +11809,7 @@ Harnessimp has created a standard issue cape!
 
 </details>
 
-### Step 310: `Harnessimp: give cape Holder`
+### Step 317: `Harnessimp: give cape Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11509,7 +11857,7 @@ Harnessimp gives a standard issue cape to Holder.
 
 </details>
 
-### Step 311: `Harnessimp: load obj 3044`
+### Step 318: `Harnessimp: load obj 3044`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11557,7 +11905,7 @@ Harnessimp has created a wand of magic missiles!
 
 </details>
 
-### Step 312: `Harnessimp: give wand Holder`
+### Step 319: `Harnessimp: give wand Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11605,7 +11953,7 @@ Harnessimp gives a wand of magic missiles to Holder.
 
 </details>
 
-### Step 313: `Harnessimp: load obj 3026`
+### Step 320: `Harnessimp: load obj 3026`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11633,7 +11981,7 @@ Same on both (4 lines).
 
 Harnessimp has created a battle axe!
 
-<<25>>
+<<30>>
 ```
 
 </details>
@@ -11648,12 +11996,12 @@ Same on both (4 lines).
 
 Harnessimp has created a battle axe!
 
-<<27>>
+<<34>>
 ```
 
 </details>
 
-### Step 314: `Harnessimp: give axe Holder`
+### Step 321: `Harnessimp: give axe Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11681,7 +12029,7 @@ Same on both (4 lines).
 
 Harnessimp gives you a battle axe.
 
-<<25>>
+<<30>>
 ```
 
 </details>
@@ -11696,12 +12044,12 @@ Same on both (4 lines).
 
 Harnessimp gives a battle axe to Holder.
 
-<<27>>
+<<34>>
 ```
 
 </details>
 
-### Step 315: `Harnessimp: load obj 3124`
+### Step 322: `Harnessimp: load obj 3124`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11729,7 +12077,7 @@ Same on both (4 lines).
 
 Harnessimp has created a long sword!
 
-<<25>>
+<<30>>
 ```
 
 </details>
@@ -11744,12 +12092,12 @@ Same on both (4 lines).
 
 Harnessimp has created a long sword!
 
-<<27>>
+<<34>>
 ```
 
 </details>
 
-### Step 316: `Harnessimp: give long Holder`
+### Step 323: `Harnessimp: give long Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11777,7 +12125,7 @@ Same on both (4 lines).
 
 Harnessimp gives you a long sword.
 
-<<25>>
+<<30>>
 ```
 
 </details>
@@ -11792,12 +12140,12 @@ Same on both (4 lines).
 
 Harnessimp gives a long sword to Holder.
 
-<<27>>
+<<34>>
 ```
 
 </details>
 
-### Step 317: `Holder: remove all`
+### Step 324: `Holder: remove all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11810,12 +12158,12 @@ Same on both (3 lines).
 ```text
 You do not have that item.
 
-<<25>>
+<<30>>
 ```
 
 </details>
 
-### Step 318: `Holder: wear`
+### Step 325: `Holder: wear`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11828,12 +12176,12 @@ Same on both (3 lines).
 ```text
 Wear, wield, or hold what?
 
-<<25>>
+<<30>>
 ```
 
 </details>
 
-### Step 319: `Holder: wear nothing`
+### Step 326: `Holder: wear nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11846,12 +12194,12 @@ Same on both (3 lines).
 ```text
 You do not have that item.
 
-<<25>>
+<<30>>
 ```
 
 </details>
 
-### Step 320: `Holder: remove`
+### Step 327: `Holder: remove`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11869,7 +12217,7 @@ Remove what?
 
 </details>
 
-### Step 321: `Holder: remove nothing`
+### Step 328: `Holder: remove nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11887,7 +12235,7 @@ You do not have that item.
 
 </details>
 
-### Step 322: `Holder: equipment`
+### Step 329: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11909,7 +12257,7 @@ You are using:
 
 </details>
 
-### Step 323: `Holder: wear all`
+### Step 330: `Holder: wear all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -11999,7 +12347,7 @@ Holder wears a leather cap on his head.
 
 </details>
 
-### Step 324: `Holder: equipment`
+### Step 331: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12035,7 +12383,7 @@ You are using:
 
 </details>
 
-### Step 325: `Holder: inventory`
+### Step 332: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12059,7 +12407,7 @@ You are carrying:
 
 </details>
 
-### Step 326: `Holder: wear ring`
+### Step 333: `Holder: wear ring`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12110,7 +12458,7 @@ Holder wears a ring of protection on his left finger.
 
 </details>
 
-### Step 327: `Holder: wear necklace`
+### Step 334: `Holder: wear necklace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12161,7 +12509,7 @@ Holder wears a bead necklace around his neck.
 
 </details>
 
-### Step 328: `Holder: wear bracer`
+### Step 335: `Holder: wear bracer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12212,7 +12560,7 @@ Holder wears a leather bracer around his left wrist.
 
 </details>
 
-### Step 329: `Holder: wield axe`
+### Step 336: `Holder: wield axe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12261,7 +12609,7 @@ Holder stops using a sub issue sword.
 
 </details>
 
-### Step 330: `Holder: remove shield`
+### Step 337: `Holder: remove shield`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12309,7 +12657,7 @@ Holder stops using a sub issue shield.
 
 </details>
 
-### Step 331: `Holder: wield axe`
+### Step 338: `Holder: wield axe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12358,7 +12706,7 @@ Holder wields a battle axe.
 
 </details>
 
-### Step 332: `Holder: wear shield`
+### Step 339: `Holder: wear shield`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12376,7 +12724,7 @@ Your hands are tied up with your weapon!
 
 </details>
 
-### Step 333: `Holder: hold wand`
+### Step 340: `Holder: hold wand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12394,7 +12742,7 @@ You do not have that item.
 
 </details>
 
-### Step 334: `Holder: wear long`
+### Step 341: `Holder: wear long`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12442,7 +12790,7 @@ Holder tries to use a long sword, but is too inexperienced.
 
 </details>
 
-### Step 335: `Holder: wield long`
+### Step 342: `Holder: wield long`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12490,7 +12838,7 @@ Holder tries to use a long sword, but is too inexperienced.
 
 </details>
 
-### Step 336: `Holder: remove cap`
+### Step 343: `Holder: remove cap`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12538,7 +12886,7 @@ Holder stops using a standard issue cape.
 
 </details>
 
-### Step 337: `Holder: remove cap`
+### Step 344: `Holder: remove cap`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12586,7 +12934,7 @@ Holder stops using a leather cap.
 
 </details>
 
-### Step 338: `Holder: wear cap`
+### Step 345: `Holder: wear cap`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12634,7 +12982,7 @@ Holder wears a standard issue cape about his torso.
 
 </details>
 
-### Step 339: `Holder: remove axe`
+### Step 346: `Holder: remove axe`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12682,7 +13030,7 @@ Holder stops using a battle axe.
 
 </details>
 
-### Step 340: `Holder: wield sword`
+### Step 347: `Holder: wield sword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12730,7 +13078,7 @@ Holder tries to use a long sword, but is too inexperienced.
 
 </details>
 
-### Step 341: `Holder: wear shield`
+### Step 348: `Holder: wear shield`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12778,7 +13126,7 @@ Holder wears a sub issue shield as a shield.
 
 </details>
 
-### Step 342: `Holder: equipment`
+### Step 349: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12812,7 +13160,7 @@ You are using:
 
 </details>
 
-### Step 343: `Harnessimp: load obj 3025`
+### Step 350: `Harnessimp: load obj 3025`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12860,7 +13208,7 @@ Harnessimp has created a hand axe!
 
 </details>
 
-### Step 344: `Harnessimp: set obj hand weight 500`
+### Step 351: `Harnessimp: set obj hand weight 500`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12877,7 +13225,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 345: `Harnessimp: give hand Holder`
+### Step 352: `Harnessimp: give hand Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12925,7 +13273,7 @@ Harnessimp gives a hand axe to Holder.
 
 </details>
 
-### Step 346: `Holder: wield hand`
+### Step 353: `Holder: wield hand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12943,7 +13291,7 @@ It is too heavy for you to wield.
 
 </details>
 
-### Step 347: `Harnessimp: load obj 3054`
+### Step 354: `Harnessimp: load obj 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -12991,7 +13339,7 @@ Harnessimp has created a leather girdle!
 
 </details>
 
-### Step 348: `Harnessimp: set obj girdle extra 4096`
+### Step 355: `Harnessimp: set obj girdle extra 4096`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13008,7 +13356,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 349: `Harnessimp: give girdle Holder`
+### Step 356: `Harnessimp: give girdle Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13056,7 +13404,7 @@ Harnessimp gives a leather girdle to Holder.
 
 </details>
 
-### Step 350: `Holder: wear girdle`
+### Step 357: `Holder: wear girdle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13106,7 +13454,7 @@ Holder wears a leather girdle about his waist.
 
 </details>
 
-### Step 351: `Holder: remove girdle`
+### Step 358: `Holder: remove girdle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13124,7 +13472,7 @@ You can't remove a leather girdle.
 
 </details>
 
-### Step 352: `Harnessimp: load obj 3067`
+### Step 359: `Harnessimp: load obj 3067`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13172,7 +13520,7 @@ Harnessimp has created a hard leather cap!
 
 </details>
 
-### Step 353: `Harnessimp: set obj cap extra 2048`
+### Step 360: `Harnessimp: set obj cap extra 2048`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13189,7 +13537,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 354: `Harnessimp: give cap Holder`
+### Step 361: `Harnessimp: give cap Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13237,7 +13585,7 @@ Harnessimp gives a hard leather cap to Holder.
 
 </details>
 
-### Step 355: `Holder: wear cap`
+### Step 362: `Holder: wear cap`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13287,7 +13635,7 @@ Holder is zapped by a hard leather cap and drops it.
 
 </details>
 
-### Step 356: `Holder: look`
+### Step 363: `Holder: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13312,7 +13660,7 @@ Harnessimp the Swordpupil is here.
 
 </details>
 
-### Step 357: `Harnessimp: rngstat`
+### Step 364: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 131, port 131.
@@ -13331,7 +13679,7 @@ RNG calls: N
 
 </details>
 
-### Step 358: `Harnessimp: stat char Holder`
+### Step 365: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13366,7 +13714,7 @@ Long  description: (none)
 
 </details>
 
-### Step 359: `Holder: inventory`
+### Step 366: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13394,7 +13742,7 @@ You are carrying:
 
 </details>
 
-### Step 360: `Holder: equipment`
+### Step 367: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13428,7 +13776,7 @@ You are using:
 
 </details>
 
-### Step 361: `Holder: drop all`
+### Step 368: `Holder: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13506,7 +13854,7 @@ A sub issue sword dissolves into smoke.
 
 </details>
 
-### Step 362: `Harnessimp: purge`
+### Step 369: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13554,7 +13902,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 363: `Holder: wait_out`
+### Step 370: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13571,7 +13919,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 364: `Taker: wait_out`
+### Step 371: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13588,7 +13936,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 365: `Harnessimp: rngseed 152005`
+### Step 372: `Harnessimp: rngseed 152005`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 152005.
@@ -13606,7 +13954,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 366: `Harnessimp: load obj 3011`
+### Step 373: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13654,7 +14002,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 367: `Harnessimp: give bread Holder`
+### Step 374: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13702,7 +14050,7 @@ Harnessimp gives a bread to Holder.
 
 </details>
 
-### Step 368: `Harnessimp: load obj 3011`
+### Step 375: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13750,7 +14098,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 369: `Harnessimp: give bread Holder`
+### Step 376: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13798,7 +14146,7 @@ Harnessimp gives a bread to Holder.
 
 </details>
 
-### Step 370: `Harnessimp: load obj 3011`
+### Step 377: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13846,7 +14194,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 371: `Harnessimp: give bread Holder`
+### Step 378: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13894,7 +14242,7 @@ Harnessimp gives a bread to Holder.
 
 </details>
 
-### Step 372: `Harnessimp: load obj 7704`
+### Step 379: `Harnessimp: load obj 7704`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13942,7 +14290,7 @@ Harnessimp has created a small demon's amulet!
 
 </details>
 
-### Step 373: `Harnessimp: give amulet Holder`
+### Step 380: `Harnessimp: give amulet Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -13990,7 +14338,7 @@ Harnessimp gives a small demon's amulet to Holder.
 
 </details>
 
-### Step 374: `Harnessimp: load mob 3065`
+### Step 381: `Harnessimp: load mob 3065`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14038,7 +14386,7 @@ Harnessimp has created the beggar!
 
 </details>
 
-### Step 375: `Holder: give`
+### Step 382: `Holder: give`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14056,7 +14404,7 @@ Give what to whom?
 
 </details>
 
-### Step 376: `Holder: give bread`
+### Step 383: `Holder: give bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14074,7 +14422,7 @@ Give what to whom?
 
 </details>
 
-### Step 377: `Holder: give bread nobody`
+### Step 384: `Holder: give bread nobody`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14092,7 +14440,7 @@ They aren't here.
 
 </details>
 
-### Step 378: `Holder: give nothing Taker`
+### Step 385: `Holder: give nothing Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14110,7 +14458,7 @@ You do not have that item.
 
 </details>
 
-### Step 379: `Holder: give bread Taker`
+### Step 386: `Holder: give bread Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14158,7 +14506,7 @@ Holder gives you a bread.
 
 </details>
 
-### Step 380: `Holder: give amulet Taker`
+### Step 387: `Holder: give amulet Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14176,7 +14524,7 @@ You can't let go of it.
 
 </details>
 
-### Step 381: `Holder: give bread self`
+### Step 388: `Holder: give bread self`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14224,7 +14572,7 @@ Holder gives a bread to Holder.
 
 </details>
 
-### Step 382: `Holder: give bread beggar`
+### Step 389: `Holder: give bread beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14272,7 +14620,7 @@ Holder gives a bread to the beggar.
 
 </details>
 
-### Step 383: `Holder: give all Taker`
+### Step 390: `Holder: give all Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14290,7 +14638,7 @@ You do not have that item.
 
 </details>
 
-### Step 384: `Harnessimp: set skill Harnessimp all 100`
+### Step 391: `Harnessimp: set skill Harnessimp all 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14307,7 +14655,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 385: `Harnessimp: set char Harnessimp mana 30000`
+### Step 392: `Harnessimp: set char Harnessimp mana 30000`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14324,7 +14672,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 386: `Harnessimp: restore Harnessimp`
+### Step 393: `Harnessimp: restore Harnessimp`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14342,7 +14690,7 @@ Ok.
 
 </details>
 
-### Step 387: `Harnessimp: load obj 3033`
+### Step 394: `Harnessimp: load obj 3033`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14390,7 +14738,7 @@ Harnessimp has created a box!
 
 </details>
 
-### Step 388: `Harnessimp: cast invisibility box`
+### Step 395: `Harnessimp: cast invisibility box`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14440,7 +14788,7 @@ Something fades out of sight.
 
 </details>
 
-### Step 389: `Harnessimp: wait_out`
+### Step 396: `Harnessimp: wait_out`
 
 Passes: stock 13 (prompt), port 13 (prompt) (ran 13).
 
@@ -14457,7 +14805,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 390: `Harnessimp: give box Taker`
+### Step 397: `Harnessimp: give box Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14475,7 +14823,7 @@ Taker can't see it.
 
 </details>
 
-### Step 391: `Harnessimp: drop box`
+### Step 398: `Harnessimp: drop box`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14523,10 +14871,10 @@ Harnessimp drops something.
 
 </details>
 
-### Step 392: `Harnessimp: rngstat`
+### Step 399: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 76, port 76.
+RNG calls stock 51, port 51.
 
 #### Harnessimp
 
@@ -14542,7 +14890,7 @@ RNG calls: N
 
 </details>
 
-### Step 393: `Harnessimp: stat char Holder`
+### Step 400: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14577,7 +14925,7 @@ Long  description: (none)
 
 </details>
 
-### Step 394: `Holder: inventory`
+### Step 401: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14597,7 +14945,7 @@ You are carrying:
 
 </details>
 
-### Step 395: `Holder: equipment`
+### Step 402: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14631,7 +14979,7 @@ You are using:
 
 </details>
 
-### Step 396: `Harnessimp: stat char Taker`
+### Step 403: `Harnessimp: stat char Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14666,7 +15014,7 @@ Long  description: (none)
 
 </details>
 
-### Step 397: `Taker: inventory`
+### Step 404: `Taker: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14685,7 +15033,7 @@ You are carrying:
 
 </details>
 
-### Step 398: `Taker: equipment`
+### Step 405: `Taker: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14707,7 +15055,7 @@ You are using:
 
 </details>
 
-### Step 399: `Harnessimp: stat mob beggar`
+### Step 406: `Harnessimp: stat mob beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14722,7 +15070,7 @@ Name: beggar
 Vnum: 3065  Format: new  Race: human  Group: 0  Sex: female  Room: 2
 Count: 3  Killed: 0
 Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
-Hp: 21/21  Mana: 100/100  Move: 100/100  Practices: 0
+Hp: 16/16  Mana: 100/100  Move: 100/100  Practices: 0
 Lv: 1  Class: mobile  Align: 400  Gold: 0  Silver: 0  Exp: 0
 Armor: pierce: 80  bash: 80  slash: 80  magic: 100
 Hit: 0  Dam: 0  Saves: 0  Size: medium  Position: standing  Wimpy: 0
@@ -14744,7 +15092,7 @@ Long  description: A beggar is here, asking for a few coins.
 
 </details>
 
-### Step 400: `Holder: drop all`
+### Step 407: `Holder: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14791,7 +15139,7 @@ Holder drops a bread.
 
 </details>
 
-### Step 401: `Taker: drop all`
+### Step 408: `Taker: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14838,7 +15186,7 @@ You drop a bread.
 
 </details>
 
-### Step 402: `Harnessimp: purge`
+### Step 409: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14886,7 +15234,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 403: `Holder: wait_out`
+### Step 410: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14903,7 +15251,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 404: `Taker: wait_out`
+### Step 411: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14920,7 +15268,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 405: `Harnessimp: rngseed 152006`
+### Step 412: `Harnessimp: rngseed 152006`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 152006.
@@ -14938,7 +15286,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 406: `Harnessimp: load obj 3011`
+### Step 413: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -14986,7 +15334,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 407: `Harnessimp: drop bread`
+### Step 414: `Harnessimp: drop bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15034,7 +15382,7 @@ Harnessimp drops a bread.
 
 </details>
 
-### Step 408: `Harnessimp: load obj 3135`
+### Step 415: `Harnessimp: load obj 3135`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15082,7 +15430,7 @@ Harnessimp has created a fountain!
 
 </details>
 
-### Step 409: `Harnessimp: load obj 3030`
+### Step 416: `Harnessimp: load obj 3030`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15130,7 +15478,7 @@ Harnessimp has created a torch!
 
 </details>
 
-### Step 410: `Harnessimp: drop torch`
+### Step 417: `Harnessimp: drop torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15178,7 +15526,7 @@ Harnessimp drops a torch.
 
 </details>
 
-### Step 411: `Harnessimp: load obj 3043`
+### Step 418: `Harnessimp: load obj 3043`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15226,7 +15574,7 @@ Harnessimp has created a ring of protection!
 
 </details>
 
-### Step 412: `Harnessimp: drop ring`
+### Step 419: `Harnessimp: drop ring`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15274,7 +15622,7 @@ Harnessimp drops a ring of protection.
 
 </details>
 
-### Step 413: `Harnessimp: load obj 3349`
+### Step 420: `Harnessimp: load obj 3349`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15322,7 +15670,7 @@ Harnessimp has created a glowing long sword!
 
 </details>
 
-### Step 414: `Harnessimp: drop long`
+### Step 421: `Harnessimp: drop long`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15370,7 +15718,7 @@ Harnessimp drops a glowing long sword.
 
 </details>
 
-### Step 415: `Holder: sacrifice`
+### Step 422: `Holder: sacrifice`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15417,7 +15765,7 @@ Holder offers himself to Mota, who graciously declines.
 
 </details>
 
-### Step 416: `Holder: sacrifice Holder`
+### Step 423: `Holder: sacrifice Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15465,7 +15813,7 @@ Holder offers himself to Mota, who graciously declines.
 
 </details>
 
-### Step 417: `Holder: sacrifice nothing`
+### Step 424: `Holder: sacrifice nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15483,7 +15831,7 @@ You can't find it.
 
 </details>
 
-### Step 418: `Holder: sacrifice fountain`
+### Step 425: `Holder: sacrifice fountain`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15501,7 +15849,7 @@ A fountain is not an acceptable sacrifice.
 
 </details>
 
-### Step 419: `Holder: sacrifice bread`
+### Step 426: `Holder: sacrifice bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15549,7 +15897,7 @@ Holder sacrifices a bread to Mota.
 
 </details>
 
-### Step 420: `Holder: junk torch`
+### Step 427: `Holder: junk torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15597,7 +15945,7 @@ Holder sacrifices a torch to Mota.
 
 </details>
 
-### Step 421: `Holder: worth`
+### Step 428: `Holder: worth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15615,7 +15963,7 @@ You have 88 gold, 1445 silver, and 10000 experience (1000 exp to level).
 
 </details>
 
-### Step 422: `Taker: follow Holder`
+### Step 429: `Taker: follow Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15647,7 +15995,7 @@ You now follow Holder.
 
 </details>
 
-### Step 423: `Holder: group Taker`
+### Step 430: `Holder: group Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15695,7 +16043,7 @@ You join Holder's group.
 
 </details>
 
-### Step 424: `Holder: autosplit`
+### Step 431: `Holder: autosplit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15713,7 +16061,7 @@ Automatic gold splitting set.
 
 </details>
 
-### Step 425: `Holder: tap ring`
+### Step 432: `Holder: tap ring`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15763,7 +16111,7 @@ Holder sacrifices a ring of protection to Mota.
 
 </details>
 
-### Step 426: `Holder: sacrifice long`
+### Step 433: `Holder: sacrifice long`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15813,7 +16161,7 @@ Holder sacrifices a glowing long sword to Mota.
 
 </details>
 
-### Step 427: `Holder: worth`
+### Step 434: `Holder: worth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15831,7 +16179,7 @@ You have 88 gold, 1501 silver, and 10000 experience (1000 exp to level).
 
 </details>
 
-### Step 428: `Taker: worth`
+### Step 435: `Taker: worth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15849,7 +16197,7 @@ You have 8 gold, 69 silver, and 30000 experience (1000 exp to level).
 
 </details>
 
-### Step 429: `Holder: autosplit`
+### Step 436: `Holder: autosplit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15867,7 +16215,7 @@ Autosplitting removed.
 
 </details>
 
-### Step 430: `Taker: follow self`
+### Step 437: `Taker: follow self`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15899,10 +16247,10 @@ You stop following Holder.
 
 </details>
 
-### Step 431: `Harnessimp: rngstat`
+### Step 438: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 24, port 24.
+RNG calls stock 47, port 47.
 
 #### Harnessimp
 
@@ -15918,7 +16266,7 @@ RNG calls: N
 
 </details>
 
-### Step 432: `Harnessimp: stat char Holder`
+### Step 439: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15953,7 +16301,7 @@ Long  description: (none)
 
 </details>
 
-### Step 433: `Holder: inventory`
+### Step 440: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -15972,7 +16320,7 @@ You are carrying:
 
 </details>
 
-### Step 434: `Holder: equipment`
+### Step 441: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16006,7 +16354,7 @@ You are using:
 
 </details>
 
-### Step 435: `Harnessimp: stat char Taker`
+### Step 442: `Harnessimp: stat char Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16041,7 +16389,7 @@ Long  description: (none)
 
 </details>
 
-### Step 436: `Taker: inventory`
+### Step 443: `Taker: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16060,7 +16408,7 @@ You are carrying:
 
 </details>
 
-### Step 437: `Taker: equipment`
+### Step 444: `Taker: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16082,7 +16430,7 @@ You are using:
 
 </details>
 
-### Step 438: `Holder: drop all`
+### Step 445: `Holder: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16100,7 +16448,7 @@ You are not carrying anything.
 
 </details>
 
-### Step 439: `Taker: drop all`
+### Step 446: `Taker: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16118,7 +16466,7 @@ You are not carrying anything.
 
 </details>
 
-### Step 440: `Harnessimp: purge`
+### Step 447: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16166,7 +16514,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 441: `Holder: wait_out`
+### Step 448: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16183,7 +16531,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 442: `Taker: wait_out`
+### Step 449: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16200,7 +16548,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 443: `Harnessimp: rngseed 152007`
+### Step 450: `Harnessimp: rngseed 152007`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 152007.
@@ -16218,7 +16566,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 444: `Harnessimp: set char Holder full 0`
+### Step 451: `Harnessimp: set char Holder full 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16235,7 +16583,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 445: `Harnessimp: set char Holder thirst 0`
+### Step 452: `Harnessimp: set char Holder thirst 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16252,7 +16600,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 446: `Harnessimp: set char Holder hunger 0`
+### Step 453: `Harnessimp: set char Holder hunger 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16269,7 +16617,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 447: `Harnessimp: set char Holder drunk 0`
+### Step 454: `Harnessimp: set char Holder drunk 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16286,7 +16634,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 448: `Harnessimp: load obj 3135`
+### Step 455: `Harnessimp: load obj 3135`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16334,7 +16682,7 @@ Harnessimp has created a fountain!
 
 </details>
 
-### Step 449: `Harnessimp: load obj 3138`
+### Step 456: `Harnessimp: load obj 3138`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16382,7 +16730,7 @@ Harnessimp has created a buffalo water skin!
 
 </details>
 
-### Step 450: `Harnessimp: give skin Holder`
+### Step 457: `Harnessimp: give skin Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16430,7 +16778,7 @@ Harnessimp gives a buffalo water skin to Holder.
 
 </details>
 
-### Step 451: `Harnessimp: load obj 3602`
+### Step 458: `Harnessimp: load obj 3602`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16478,7 +16826,7 @@ Harnessimp has created a brandy bottle!
 
 </details>
 
-### Step 452: `Harnessimp: give brandy Holder`
+### Step 459: `Harnessimp: give brandy Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16526,7 +16874,7 @@ Harnessimp gives a brandy bottle to Holder.
 
 </details>
 
-### Step 453: `Harnessimp: load obj 3100`
+### Step 460: `Harnessimp: load obj 3100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16574,7 +16922,7 @@ Harnessimp has created a cup of tea!
 
 </details>
 
-### Step 454: `Harnessimp: give tea Holder`
+### Step 461: `Harnessimp: give tea Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16622,7 +16970,7 @@ Harnessimp gives a cup of tea to Holder.
 
 </details>
 
-### Step 455: `Harnessimp: load obj 3003`
+### Step 462: `Harnessimp: load obj 3003`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16670,7 +17018,7 @@ Harnessimp has created a bottle of firebreather!
 
 </details>
 
-### Step 456: `Harnessimp: give firebreather Holder`
+### Step 463: `Harnessimp: give firebreather Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16718,7 +17066,7 @@ Harnessimp gives a bottle of firebreather to Holder.
 
 </details>
 
-### Step 457: `Harnessimp: load obj 3011`
+### Step 464: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16766,7 +17114,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 458: `Harnessimp: give bread Holder`
+### Step 465: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16814,7 +17162,7 @@ Harnessimp gives a bread to Holder.
 
 </details>
 
-### Step 459: `Harnessimp: load obj 3011`
+### Step 466: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16862,7 +17210,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 460: `Harnessimp: give bread Holder`
+### Step 467: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16910,7 +17258,7 @@ Harnessimp gives a bread to Holder.
 
 </details>
 
-### Step 461: `Harnessimp: load obj 3011`
+### Step 468: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -16958,7 +17306,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 462: `Harnessimp: give bread Holder`
+### Step 469: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17006,7 +17354,7 @@ Harnessimp gives a bread to Holder.
 
 </details>
 
-### Step 463: `Harnessimp: load obj 3011`
+### Step 470: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17054,7 +17402,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 464: `Harnessimp: give bread Holder`
+### Step 471: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17102,7 +17450,7 @@ Harnessimp gives a bread to Holder.
 
 </details>
 
-### Step 465: `Harnessimp: load obj 9225`
+### Step 472: `Harnessimp: load obj 9225`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17150,7 +17498,7 @@ Harnessimp has created magic dust!
 
 </details>
 
-### Step 466: `Harnessimp: give dust Holder`
+### Step 473: `Harnessimp: give dust Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17198,7 +17546,7 @@ Harnessimp gives magic dust to Holder.
 
 </details>
 
-### Step 467: `Harnessimp: load obj 7723`
+### Step 474: `Harnessimp: load obj 7723`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17246,7 +17594,7 @@ Harnessimp has created a tasty-looking chocolate mint!
 
 </details>
 
-### Step 468: `Harnessimp: give mint Holder`
+### Step 475: `Harnessimp: give mint Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17294,7 +17642,7 @@ Harnessimp gives a tasty-looking chocolate mint to Holder.
 
 </details>
 
-### Step 469: `Holder: eat`
+### Step 476: `Holder: eat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17312,7 +17660,7 @@ Eat what?
 
 </details>
 
-### Step 470: `Holder: eat nothing`
+### Step 477: `Holder: eat nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17330,7 +17678,7 @@ You do not have that item.
 
 </details>
 
-### Step 471: `Holder: eat skin`
+### Step 478: `Holder: eat skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17348,7 +17696,7 @@ That's not edible.
 
 </details>
 
-### Step 472: `Holder: eat bread`
+### Step 479: `Holder: eat bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17397,7 +17745,7 @@ Holder eats a bread.
 
 </details>
 
-### Step 473: `Holder: eat dust`
+### Step 480: `Holder: eat dust`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17446,7 +17794,7 @@ Holder eats magic dust.
 
 </details>
 
-### Step 474: `Holder: eat mint`
+### Step 481: `Holder: eat mint`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17496,7 +17844,7 @@ Holder eats a tasty-looking chocolate mint.
 
 </details>
 
-### Step 475: `Harnessimp: set char Holder full 30`
+### Step 482: `Harnessimp: set char Holder full 30`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17513,7 +17861,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 476: `Holder: eat bread`
+### Step 483: `Holder: eat bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17561,7 +17909,7 @@ Holder eats a bread.
 
 </details>
 
-### Step 477: `Holder: eat bread`
+### Step 484: `Holder: eat bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17579,7 +17927,7 @@ You are too full to eat more.
 
 </details>
 
-### Step 478: `Holder: eat bread`
+### Step 485: `Holder: eat bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17597,7 +17945,7 @@ You are too full to eat more.
 
 </details>
 
-### Step 479: `Harnessimp: set char Holder full 0`
+### Step 486: `Harnessimp: set char Holder full 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17614,7 +17962,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 480: `Holder: drink`
+### Step 487: `Holder: drink`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17662,7 +18010,7 @@ Holder drinks water from a fountain.
 
 </details>
 
-### Step 481: `Holder: drink fountain`
+### Step 488: `Holder: drink fountain`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17711,7 +18059,7 @@ Holder drinks water from a fountain.
 
 </details>
 
-### Step 482: `Holder: drink skin`
+### Step 489: `Holder: drink skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17760,7 +18108,7 @@ Holder drinks water from a buffalo water skin.
 
 </details>
 
-### Step 483: `Holder: drink brandy`
+### Step 490: `Holder: drink brandy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17778,7 +18126,7 @@ It is already empty.
 
 </details>
 
-### Step 484: `Holder: drink tea`
+### Step 491: `Holder: drink tea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17827,7 +18175,7 @@ Holder drinks tea from a cup of tea.
 
 </details>
 
-### Step 485: `Holder: drink nothing`
+### Step 492: `Holder: drink nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17845,7 +18193,7 @@ You can't find it.
 
 </details>
 
-### Step 486: `Holder: drink bread`
+### Step 493: `Holder: drink bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17863,7 +18211,7 @@ You can't drink from that.
 
 </details>
 
-### Step 487: `Holder: drink firebreather`
+### Step 494: `Holder: drink firebreather`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17912,7 +18260,7 @@ Holder drinks firebreather from a bottle of firebreather.
 
 </details>
 
-### Step 488: `Holder: drink firebreather`
+### Step 495: `Holder: drink firebreather`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17962,7 +18310,7 @@ Holder drinks firebreather from a bottle of firebreather.
 
 </details>
 
-### Step 489: `Holder: drink firebreather`
+### Step 496: `Holder: drink firebreather`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17980,7 +18328,7 @@ You fail to reach your mouth.  *Hic*
 
 </details>
 
-### Step 490: `Harnessimp: set char Holder drunk 0`
+### Step 497: `Harnessimp: set char Holder drunk 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -17997,7 +18345,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 491: `Harnessimp: set char Holder full 46`
+### Step 498: `Harnessimp: set char Holder full 46`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18014,7 +18362,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 492: `Holder: drink skin`
+### Step 499: `Holder: drink skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18032,7 +18380,7 @@ You're too full to drink more.
 
 </details>
 
-### Step 493: `Harnessimp: set char Holder full 0`
+### Step 500: `Harnessimp: set char Holder full 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18049,7 +18397,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 494: `Harnessimp: set char Holder thirst 47`
+### Step 501: `Harnessimp: set char Holder thirst 47`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18066,7 +18414,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 495: `Holder: drink skin`
+### Step 502: `Holder: drink skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18114,7 +18462,7 @@ Holder drinks water from a buffalo water skin.
 
 </details>
 
-### Step 496: `Harnessimp: set char Holder thirst 0`
+### Step 503: `Harnessimp: set char Holder thirst 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18131,7 +18479,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 497: `Holder: fill`
+### Step 504: `Holder: fill`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18149,7 +18497,7 @@ Fill what?
 
 </details>
 
-### Step 498: `Holder: fill nothing`
+### Step 505: `Holder: fill nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18167,7 +18515,7 @@ You do not have that item.
 
 </details>
 
-### Step 499: `Holder: fill bread`
+### Step 506: `Holder: fill bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18185,7 +18533,7 @@ You can't fill that.
 
 </details>
 
-### Step 500: `Holder: fill skin`
+### Step 507: `Holder: fill skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18233,7 +18581,7 @@ Holder fills a buffalo water skin with water from a fountain.
 
 </details>
 
-### Step 501: `Holder: fill skin`
+### Step 508: `Holder: fill skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18251,7 +18599,7 @@ Your container is full.
 
 </details>
 
-### Step 502: `Holder: fill tea`
+### Step 509: `Holder: fill tea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18299,7 +18647,7 @@ Holder fills a cup of tea with water from a fountain.
 
 </details>
 
-### Step 503: `Holder: pour`
+### Step 510: `Holder: pour`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18317,7 +18665,7 @@ Pour what into what?
 
 </details>
 
-### Step 504: `Holder: pour nothing`
+### Step 511: `Holder: pour nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18335,7 +18683,7 @@ Pour what into what?
 
 </details>
 
-### Step 505: `Holder: pour bread out`
+### Step 512: `Holder: pour bread out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18353,7 +18701,7 @@ That's not a drink container.
 
 </details>
 
-### Step 506: `Holder: pour tea out`
+### Step 513: `Holder: pour tea out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18401,7 +18749,7 @@ Holder inverts a cup of tea, spilling water all over the ground.
 
 </details>
 
-### Step 507: `Holder: pour tea out`
+### Step 514: `Holder: pour tea out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18419,7 +18767,7 @@ It's already empty.
 
 </details>
 
-### Step 508: `Holder: fill tea`
+### Step 515: `Holder: fill tea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18467,7 +18815,7 @@ Holder fills a cup of tea with water from a fountain.
 
 </details>
 
-### Step 509: `Holder: pour skin brandy`
+### Step 516: `Holder: pour skin brandy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18515,7 +18863,7 @@ Holder pours water from a buffalo water skin into a brandy bottle.
 
 </details>
 
-### Step 510: `Holder: pour brandy skin`
+### Step 517: `Holder: pour brandy skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18563,7 +18911,7 @@ Holder pours water from a brandy bottle into a buffalo water skin.
 
 </details>
 
-### Step 511: `Holder: pour skin skin`
+### Step 518: `Holder: pour skin skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18581,7 +18929,7 @@ You cannot change the laws of physics!
 
 </details>
 
-### Step 512: `Holder: pour skin Taker`
+### Step 519: `Holder: pour skin Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18598,7 +18946,7 @@ They aren't holding anything.
 
 </details>
 
-### Step 513: `Holder: drink brandy`
+### Step 520: `Holder: drink brandy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18616,7 +18964,7 @@ It is already empty.
 
 </details>
 
-### Step 514: `Harnessimp: load obj 3102`
+### Step 521: `Harnessimp: load obj 3102`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18664,7 +19012,7 @@ Harnessimp has created a cup of water!
 
 </details>
 
-### Step 515: `Harnessimp: set obj cup wear 16385`
+### Step 522: `Harnessimp: set obj cup wear 16385`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18681,7 +19029,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 516: `Harnessimp: give cup Taker`
+### Step 523: `Harnessimp: give cup Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18729,7 +19077,7 @@ Harnessimp gives you a cup of water.
 
 </details>
 
-### Step 517: `Taker: hold cup`
+### Step 524: `Taker: hold cup`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18776,7 +19124,7 @@ You hold a cup of water in your hand.
 
 </details>
 
-### Step 518: `Holder: pour skin Taker`
+### Step 525: `Holder: pour skin Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18794,7 +19142,7 @@ A cup of water is already filled to the top.
 
 </details>
 
-### Step 519: `Taker: remove cup`
+### Step 526: `Taker: remove cup`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18841,7 +19189,7 @@ You stop using a cup of water.
 
 </details>
 
-### Step 520: `Taker: drop cup`
+### Step 527: `Taker: drop cup`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18889,7 +19237,7 @@ You drop a cup of water.
 
 </details>
 
-### Step 521: `Harnessimp: load obj 3100`
+### Step 528: `Harnessimp: load obj 3100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18937,7 +19285,7 @@ Harnessimp has created a cup of tea!
 
 </details>
 
-### Step 522: `Harnessimp: set obj tea wear 16385`
+### Step 529: `Harnessimp: set obj tea wear 16385`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -18954,7 +19302,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 523: `Harnessimp: give tea Taker`
+### Step 530: `Harnessimp: give tea Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19002,7 +19350,7 @@ Harnessimp gives you a cup of tea.
 
 </details>
 
-### Step 524: `Taker: hold tea`
+### Step 531: `Taker: hold tea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19049,7 +19397,7 @@ You hold a cup of tea in your hand.
 
 </details>
 
-### Step 525: `Holder: pour skin Taker`
+### Step 532: `Holder: pour skin Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19067,7 +19415,7 @@ They don't hold the same liquid.
 
 </details>
 
-### Step 526: `Taker: drink tea`
+### Step 533: `Taker: drink tea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19116,7 +19464,7 @@ Your thirst is quenched.
 
 </details>
 
-### Step 527: `Taker: remove tea`
+### Step 534: `Taker: remove tea`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19164,7 +19512,7 @@ You stop using a cup of tea.
 
 </details>
 
-### Step 528: `Harnessimp: load obj 3602`
+### Step 535: `Harnessimp: load obj 3602`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19212,7 +19560,7 @@ Harnessimp has created a brandy bottle!
 
 </details>
 
-### Step 529: `Harnessimp: set obj brandy wear 16385`
+### Step 536: `Harnessimp: set obj brandy wear 16385`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19229,7 +19577,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 530: `Harnessimp: give brandy Taker`
+### Step 537: `Harnessimp: give brandy Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19277,7 +19625,7 @@ Harnessimp gives you a brandy bottle.
 
 </details>
 
-### Step 531: `Taker: hold brandy`
+### Step 538: `Taker: hold brandy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19324,7 +19672,7 @@ You hold a brandy bottle in your hand.
 
 </details>
 
-### Step 532: `Holder: pour skin Taker`
+### Step 539: `Holder: pour skin Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19372,7 +19720,7 @@ Holder pours you some water.
 
 </details>
 
-### Step 533: `Taker: drink brandy`
+### Step 540: `Taker: drink brandy`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19421,7 +19769,7 @@ Your thirst is quenched.
 
 </details>
 
-### Step 534: `Harnessimp: set char Holder full 0`
+### Step 541: `Harnessimp: set char Holder full 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19438,7 +19786,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 535: `Harnessimp: set char Holder thirst 0`
+### Step 542: `Harnessimp: set char Holder thirst 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19455,7 +19803,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 536: `Harnessimp: set char Holder drunk 0`
+### Step 543: `Harnessimp: set char Holder drunk 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19472,7 +19820,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 537: `Harnessimp: load obj 3011`
+### Step 544: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19520,7 +19868,7 @@ Harnessimp has created a bread!
 
 </details>
 
-### Step 538: `Harnessimp: set obj bread v3 1`
+### Step 545: `Harnessimp: set obj bread v3 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19537,7 +19885,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 539: `Harnessimp: give bread Holder`
+### Step 546: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19585,7 +19933,7 @@ Harnessimp gives a bread to Holder.
 
 </details>
 
-### Step 540: `Holder: eat bread`
+### Step 547: `Holder: eat bread`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19635,18 +19983,19 @@ Holder chokes and gags.
 
 </details>
 
-### Step 541: `Harnessimp: load obj 3001`
+### Step 548: `Harnessimp: load obj 3001`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 Ok.
+Holder shivers and suffers.
 
 <<20>>
 ```
@@ -19655,35 +20004,38 @@ Ok.
 
 #### Holder
 
-Same on both (4 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Harnessimp has created a bottle of beer!
+You are thirsty.
+You shiver and suffer.
 
-<<121>>
+<<119>>
 ```
 
 </details>
 
 #### Taker
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Harnessimp has created a bottle of beer!
+Holder shivers and suffers.
 
-<<34>>
+<<41>>
 ```
 
 </details>
 
-### Step 542: `Harnessimp: set obj bottle v3 1`
+### Step 549: `Harnessimp: set obj bottle v3 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19700,7 +20052,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 543: `Harnessimp: give bottle Holder`
+### Step 550: `Harnessimp: give bottle Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19728,7 +20080,7 @@ Same on both (4 lines).
 
 Harnessimp gives you a bottle of beer.
 
-<<121>>
+<<119>>
 ```
 
 </details>
@@ -19743,12 +20095,12 @@ Same on both (4 lines).
 
 Harnessimp gives a bottle of beer to Holder.
 
-<<34>>
+<<41>>
 ```
 
 </details>
 
-### Step 544: `Holder: drink bottle`
+### Step 551: `Holder: drink bottle`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19777,7 +20129,7 @@ Same on both (4 lines).
 You drink beer from a bottle of beer.
 You choke and gag.
 
-<<121>>
+<<119>>
 ```
 
 </details>
@@ -19793,12 +20145,12 @@ Same on both (5 lines).
 Holder drinks beer from a bottle of beer.
 Holder chokes and gags.
 
-<<34>>
+<<41>>
 ```
 
 </details>
 
-### Step 545: `Holder: affects`
+### Step 552: `Holder: affects`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19813,12 +20165,12 @@ You are affected by the following spells:
 Spell: poison
 Spell: detect invis
 
-<<121>>
+<<119>>
 ```
 
 </details>
 
-### Step 546: `Harnessimp: stat char Holder`
+### Step 553: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19832,12 +20184,12 @@ Same on both (23 lines).
 Name: Holder
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: 121/121  Mana: 104/118  Move: 154/154  Practices: 14
+Hp: 119/121  Mana: 104/118  Move: 154/154  Practices: 14
 Lv: 10  Class: warrior  Align: 0  Gold: 88  Silver: 1501  Exp: 10000
 Armor: pierce: 79  bash: 66  slash: 68  magic: 93
 Hit: 3  Dam: 2  Saves: -3  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 9  Hunger: 42  Full: 21  Drunk: 4
+Thirst: 9  Hunger: 41  Full: 19  Drunk: 4
 Carry number: 22  Carry weight: 81
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
@@ -19848,18 +20200,18 @@ Affected by detect_invis poison
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
-Spell: 'poison' modifies none by 0 for 72 hours with bits poison, level 15.
-Spell: 'detect invis' modifies none by 0 for 20 hours with bits detect_invis, level 20.
+Spell: 'poison' modifies none by 0 for 71 hours with bits poison, level 15.
+Spell: 'detect invis' modifies none by 0 for 19 hours with bits detect_invis, level 20.
 
 <<20>>
 ```
 
 </details>
 
-### Step 547: `Harnessimp: rngstat`
+### Step 554: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 144, port 144.
+RNG calls stock 181, port 181.
 
 #### Harnessimp
 
@@ -19875,13 +20227,13 @@ RNG calls: N
 
 </details>
 
-### Step 548: `Harnessimp: stat char Holder`
+### Step 555: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (24 lines).
+Same on both (23 lines).
 
 <details><summary>output</summary>
 
@@ -19889,12 +20241,12 @@ Same on both (24 lines).
 Name: Holder
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: 121/121  Mana: 104/118  Move: 154/154  Practices: 14
+Hp: 119/121  Mana: 104/118  Move: 154/154  Practices: 14
 Lv: 10  Class: warrior  Align: 0  Gold: 88  Silver: 1501  Exp: 10000
 Armor: pierce: 79  bash: 66  slash: 68  magic: 93
 Hit: 3  Dam: 2  Saves: -3  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 9  Hunger: 42  Full: 21  Drunk: 4
+Thirst: 9  Hunger: 41  Full: 19  Drunk: 4
 Carry number: 22  Carry weight: 81
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
@@ -19905,46 +20257,15 @@ Affected by detect_invis poison
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
-Spell: 'poison' modifies none by 0 for 72 hours with bits poison, level 15.
-Spell: 'detect invis' modifies none by 0 for 20 hours with bits detect_invis, level 20.
-Holder shivers and suffers.
+Spell: 'poison' modifies none by 0 for 71 hours with bits poison, level 15.
+Spell: 'detect invis' modifies none by 0 for 19 hours with bits detect_invis, level 20.
 
 <<20>>
 ```
 
 </details>
 
-#### Holder
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-You shiver and suffer.
-
-<<119>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder shivers and suffers.
-
-<<41>>
-```
-
-</details>
-
-### Step 549: `Holder: inventory`
+### Step 556: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -19969,7 +20290,7 @@ You are carrying:
 
 </details>
 
-### Step 550: `Holder: equipment`
+### Step 557: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20003,7 +20324,7 @@ You are using:
 
 </details>
 
-### Step 551: `Harnessimp: stat char Taker`
+### Step 558: `Harnessimp: stat char Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20038,7 +20359,7 @@ Long  description: (none)
 
 </details>
 
-### Step 552: `Taker: inventory`
+### Step 559: `Taker: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20057,7 +20378,7 @@ You are carrying:
 
 </details>
 
-### Step 553: `Taker: equipment`
+### Step 560: `Taker: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20080,7 +20401,7 @@ You are using:
 
 </details>
 
-### Step 554: `Harnessimp: restore Holder`
+### Step 561: `Harnessimp: restore Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20113,7 +20434,7 @@ Harnessimp has restored you.
 
 </details>
 
-### Step 555: `Holder: drop all`
+### Step 562: `Holder: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20178,7 +20499,7 @@ Holder drops a buffalo water skin.
 
 </details>
 
-### Step 556: `Taker: drop all`
+### Step 563: `Taker: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20225,7 +20546,7 @@ You drop a cup of tea.
 
 </details>
 
-### Step 557: `Harnessimp: purge`
+### Step 564: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20273,7 +20594,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 558: `Holder: wait_out`
+### Step 565: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20290,7 +20611,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 559: `Taker: wait_out`
+### Step 566: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20307,7 +20628,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 560: `Harnessimp: rngseed 152008`
+### Step 567: `Harnessimp: rngseed 152008`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 152008.
@@ -20325,7 +20646,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 561: `Harnessimp: load obj 3083`
+### Step 568: `Harnessimp: load obj 3083`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20373,7 +20694,7 @@ Harnessimp has created a potion of cure light wounds!
 
 </details>
 
-### Step 562: `Harnessimp: give potion Holder`
+### Step 569: `Harnessimp: give potion Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20421,7 +20742,7 @@ Harnessimp gives a potion of cure light wounds to Holder.
 
 </details>
 
-### Step 563: `Harnessimp: load obj 3082`
+### Step 570: `Harnessimp: load obj 3082`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20469,7 +20790,7 @@ Harnessimp has created a potion of divine protection!
 
 </details>
 
-### Step 564: `Harnessimp: give divine Holder`
+### Step 571: `Harnessimp: give divine Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20517,7 +20838,7 @@ Harnessimp gives a potion of divine protection to Holder.
 
 </details>
 
-### Step 565: `Harnessimp: load obj 3040`
+### Step 572: `Harnessimp: load obj 3040`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20565,7 +20886,7 @@ Harnessimp has created a scroll of identify!
 
 </details>
 
-### Step 566: `Harnessimp: give scroll Holder`
+### Step 573: `Harnessimp: give scroll Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20613,7 +20934,7 @@ Harnessimp gives a scroll of identify to Holder.
 
 </details>
 
-### Step 567: `Harnessimp: load obj 3040`
+### Step 574: `Harnessimp: load obj 3040`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20661,7 +20982,7 @@ Harnessimp has created a scroll of identify!
 
 </details>
 
-### Step 568: `Harnessimp: give scroll Holder`
+### Step 575: `Harnessimp: give scroll Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20709,7 +21030,7 @@ Harnessimp gives a scroll of identify to Holder.
 
 </details>
 
-### Step 569: `Harnessimp: load obj 3040`
+### Step 576: `Harnessimp: load obj 3040`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20757,7 +21078,7 @@ Harnessimp has created a scroll of identify!
 
 </details>
 
-### Step 570: `Harnessimp: give scroll Holder`
+### Step 577: `Harnessimp: give scroll Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20805,7 +21126,7 @@ Harnessimp gives a scroll of identify to Holder.
 
 </details>
 
-### Step 571: `Harnessimp: load obj 3042`
+### Step 578: `Harnessimp: load obj 3042`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20853,7 +21174,7 @@ Harnessimp has created a scroll of recall!
 
 </details>
 
-### Step 572: `Harnessimp: give scroll Holder`
+### Step 579: `Harnessimp: give scroll Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20901,7 +21222,7 @@ Harnessimp gives a scroll of recall to Holder.
 
 </details>
 
-### Step 573: `Harnessimp: load obj 3044`
+### Step 580: `Harnessimp: load obj 3044`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20949,7 +21270,7 @@ Harnessimp has created a wand of magic missiles!
 
 </details>
 
-### Step 574: `Harnessimp: give wand Holder`
+### Step 581: `Harnessimp: give wand Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -20997,7 +21318,7 @@ Harnessimp gives a wand of magic missiles to Holder.
 
 </details>
 
-### Step 575: `Harnessimp: load obj 1373`
+### Step 582: `Harnessimp: load obj 1373`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21045,7 +21366,7 @@ Harnessimp has created a small figurine!
 
 </details>
 
-### Step 576: `Harnessimp: give figurine Holder`
+### Step 583: `Harnessimp: give figurine Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21093,7 +21414,7 @@ Harnessimp gives a small figurine to Holder.
 
 </details>
 
-### Step 577: `Harnessimp: load obj 3138`
+### Step 584: `Harnessimp: load obj 3138`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21141,7 +21462,7 @@ Harnessimp has created a buffalo water skin!
 
 </details>
 
-### Step 578: `Harnessimp: give skin Holder`
+### Step 585: `Harnessimp: give skin Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21189,7 +21510,7 @@ Harnessimp gives a buffalo water skin to Holder.
 
 </details>
 
-### Step 579: `Harnessimp: load mob 3065`
+### Step 586: `Harnessimp: load mob 3065`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21237,7 +21558,7 @@ Harnessimp has created the beggar!
 
 </details>
 
-### Step 580: `Harnessimp: set char beggar hp 30000`
+### Step 587: `Harnessimp: set char beggar hp 30000`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21254,7 +21575,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 581: `Harnessimp: restore beggar`
+### Step 588: `Harnessimp: restore beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21272,7 +21593,7 @@ Ok.
 
 </details>
 
-### Step 582: `Holder: quaff`
+### Step 589: `Holder: quaff`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21290,7 +21611,7 @@ Quaff what?
 
 </details>
 
-### Step 583: `Holder: quaff nothing`
+### Step 590: `Holder: quaff nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21308,7 +21629,7 @@ You do not have that potion.
 
 </details>
 
-### Step 584: `Holder: quaff skin`
+### Step 591: `Holder: quaff skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21326,7 +21647,7 @@ You can quaff only potions.
 
 </details>
 
-### Step 585: `Holder: quaff divine`
+### Step 592: `Holder: quaff divine`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21344,7 +21665,7 @@ This liquid is too powerful for you to drink.
 
 </details>
 
-### Step 586: `Holder: quaff light`
+### Step 593: `Holder: quaff light`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21393,7 +21714,7 @@ Holder quaffs a potion of cure light wounds.
 
 </details>
 
-### Step 587: `Holder: recite`
+### Step 594: `Holder: recite`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21411,7 +21732,7 @@ You do not have that scroll.
 
 </details>
 
-### Step 588: `Holder: recite nothing`
+### Step 595: `Holder: recite nothing`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21429,7 +21750,7 @@ You do not have that scroll.
 
 </details>
 
-### Step 589: `Holder: recite skin`
+### Step 596: `Holder: recite skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21447,7 +21768,7 @@ You can recite only scrolls.
 
 </details>
 
-### Step 590: `Holder: recite recall`
+### Step 597: `Holder: recite recall`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21465,7 +21786,7 @@ This scroll is too complex for you to comprehend.
 
 </details>
 
-### Step 591: `Holder: recite identify`
+### Step 598: `Holder: recite identify`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21514,7 +21835,7 @@ Holder recites a scroll of identify.
 
 </details>
 
-### Step 592: `Holder: recite identify skin`
+### Step 599: `Holder: recite identify skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21563,7 +21884,7 @@ Holder recites a scroll of identify.
 
 </details>
 
-### Step 593: `Holder: zap`
+### Step 600: `Holder: zap`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21575,162 +21896,6 @@ Same on both (3 lines).
 
 ```text
 Zap whom or what?
-
-<<121>>
-```
-
-</details>
-
-### Step 594: `Holder: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Holder
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<121>>
-```
-
-</details>
-
-### Step 595: `Holder: brandish`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You can brandish only with a staff.
-
-<<121>>
-```
-
-</details>
-
-### Step 596: `Holder: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Holder
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<121>>
-```
-
-</details>
-
-### Step 597: `Holder: hold wand`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder stops using a wand of magic missiles.
-Holder holds a wand of magic missiles in his hand.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-You stop using a wand of magic missiles.
-You hold a wand of magic missiles in your hand.
-
-<<121>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder stops using a wand of magic missiles.
-Holder holds a wand of magic missiles in his hand.
-
-<<41>>
-```
-
-</details>
-
-### Step 598: `Holder: zap`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Zap whom or what?
-
-<<121>>
-```
-
-</details>
-
-### Step 599: `Holder: wait_out`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Holder
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<121>>
-```
-
-</details>
-
-### Step 600: `Holder: zap nothing`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You can't find it.
 
 <<121>>
 ```
@@ -21789,7 +21954,163 @@ Same on both (2 lines).
 
 </details>
 
-### Step 604: `Holder: zap beggar`
+### Step 604: `Holder: hold wand`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder stops using a wand of magic missiles.
+Holder holds a wand of magic missiles in his hand.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+You stop using a wand of magic missiles.
+You hold a wand of magic missiles in your hand.
+
+<<121>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder stops using a wand of magic missiles.
+Holder holds a wand of magic missiles in his hand.
+
+<<41>>
+```
+
+</details>
+
+### Step 605: `Holder: zap`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Zap whom or what?
+
+<<121>>
+```
+
+</details>
+
+### Step 606: `Holder: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<121>>
+```
+
+</details>
+
+### Step 607: `Holder: zap nothing`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You can't find it.
+
+<<121>>
+```
+
+</details>
+
+### Step 608: `Holder: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<121>>
+```
+
+</details>
+
+### Step 609: `Holder: brandish`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You can brandish only with a staff.
+
+<<121>>
+```
+
+</details>
+
+### Step 610: `Holder: wait_out`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Holder
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<121>>
+```
+
+</details>
+
+### Step 611: `Holder: zap beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21840,7 +22161,7 @@ Holder's efforts with a wand of magic missiles produce only smoke and sparks.
 
 </details>
 
-### Step 605: `Holder: wait_out`
+### Step 612: `Holder: wait_out`
 
 Passes: stock 25 (prompt), port 25 (prompt) (ran 25).
 
@@ -21857,7 +22178,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 606: `Harnessimp: peace`
+### Step 613: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21875,7 +22196,7 @@ Ok.
 
 </details>
 
-### Step 607: `Holder: wait_out`
+### Step 614: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21892,7 +22213,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 608: `Harnessimp: set skill Holder scrolls 100`
+### Step 615: `Harnessimp: set skill Holder scrolls 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21909,7 +22230,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 609: `Harnessimp: set skill Holder staves 100`
+### Step 616: `Harnessimp: set skill Holder staves 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21926,7 +22247,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 610: `Harnessimp: set skill Holder wands 100`
+### Step 617: `Harnessimp: set skill Holder wands 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21943,7 +22264,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 611: `Holder: recite identify`
+### Step 618: `Holder: recite identify`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -21991,7 +22312,7 @@ Holder recites a scroll of identify.
 
 </details>
 
-### Step 612: `Holder: recite identify skin`
+### Step 619: `Holder: recite identify skin`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22009,20 +22330,21 @@ You do not have that scroll.
 
 </details>
 
-### Step 613: `Holder: zap beggar`
+### Step 620: `Holder: zap beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Holder zaps the beggar with a wand of magic missiles.
-Holder's magic missile hits the beggar.
+Holder's magic missile scratches the beggar.
+Holder scratches the beggar.
 
 <<20>>
 ```
@@ -22031,13 +22353,15 @@ Holder's magic missile hits the beggar.
 
 #### Holder
 
-Same on both (5 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
 ```text
 You zap the beggar with a wand of magic missiles.
-Your magic missile hits the beggar.
+Your magic missile scratches the beggar.
+You dodge the beggar's attack.
+You scratch the beggar.
 The beggar has a few scratches.
 
 <<121>>
@@ -22047,23 +22371,24 @@ The beggar has a few scratches.
 
 #### Taker
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Holder zaps the beggar with a wand of magic missiles.
-Holder's magic missile hits the beggar.
+Holder's magic missile scratches the beggar.
+Holder scratches the beggar.
 
 <<41>>
 ```
 
 </details>
 
-### Step 614: `Holder: wait_out`
+### Step 621: `Holder: wait_out`
 
-Passes: stock 7 (prompt), port 7 (prompt) (ran 7).
+Passes: stock 12 (prompt), port 12 (prompt) (ran 12).
 
 #### Harnessimp
 
@@ -22114,7 +22439,7 @@ Holder scratches the beggar.
 
 </details>
 
-### Step 615: `Harnessimp: peace`
+### Step 622: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22132,9 +22457,9 @@ Ok.
 
 </details>
 
-### Step 616: `Holder: wait_out`
+### Step 623: `Holder: wait_out`
 
-Passes: stock 17 (prompt), port 17 (prompt) (ran 17).
+Passes: stock 12 (prompt), port 12 (prompt) (ran 12).
 
 #### Holder
 
@@ -22149,7 +22474,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 617: `Harnessimp: load obj 3044`
+### Step 624: `Harnessimp: load obj 3044`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22197,7 +22522,7 @@ Harnessimp has created a wand of magic missiles!
 
 </details>
 
-### Step 618: `Harnessimp: set obj wand v2 1`
+### Step 625: `Harnessimp: set obj wand v2 1`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22214,7 +22539,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 619: `Harnessimp: give wand Holder`
+### Step 626: `Harnessimp: give wand Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22262,7 +22587,7 @@ Harnessimp gives a wand of magic missiles to Holder.
 
 </details>
 
-### Step 620: `Holder: remove wand`
+### Step 627: `Holder: remove wand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22309,7 +22634,7 @@ Holder stops using a wand of magic missiles.
 
 </details>
 
-### Step 621: `Holder: hold wand`
+### Step 628: `Holder: hold wand`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22357,13 +22682,13 @@ Holder holds a wand of magic missiles in his hand.
 
 </details>
 
-### Step 622: `Holder: zap beggar`
+### Step 629: `Holder: zap beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -22372,8 +22697,6 @@ Same on both (8 lines).
 Holder zaps the beggar with a wand of magic missiles.
 Holder's magic missile hits the beggar.
 Holder's a wand of magic missiles explodes into fragments.
-The beggar's beating misses Holder.
-Holder misses the beggar.
 
 <<20>>
 ```
@@ -22382,7 +22705,7 @@ Holder misses the beggar.
 
 #### Holder
 
-Same on both (8 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -22390,8 +22713,6 @@ Same on both (8 lines).
 You zap the beggar with a wand of magic missiles.
 Your magic missile hits the beggar.
 Your a wand of magic missiles explodes into fragments.
-The beggar's beating misses you.
-You miss the beggar.
 The beggar has a few scratches.
 
 <<121>>
@@ -22401,7 +22722,7 @@ The beggar has a few scratches.
 
 #### Taker
 
-Same on both (8 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -22410,26 +22731,25 @@ Same on both (8 lines).
 Holder zaps the beggar with a wand of magic missiles.
 Holder's magic missile hits the beggar.
 Holder's a wand of magic missiles explodes into fragments.
-The beggar's beating misses Holder.
-Holder misses the beggar.
 
 <<41>>
 ```
 
 </details>
 
-### Step 623: `Holder: wait_out`
+### Step 630: `Holder: wait_out`
 
-Passes: stock 12 (prompt), port 12 (prompt) (ran 12).
+Passes: stock 5 (prompt), port 5 (prompt) (ran 5).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 
+The beggar's beating misses Holder.
 Holder scratches the beggar.
 
 <<20>>
@@ -22445,7 +22765,7 @@ Same on both (6 lines).
 
 ```text
 
-You dodge the beggar's attack.
+The beggar's beating misses you.
 You scratch the beggar.
 The beggar has a few scratches.
 
@@ -22456,12 +22776,13 @@ The beggar has a few scratches.
 
 #### Taker
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 
+The beggar's beating misses Holder.
 Holder scratches the beggar.
 
 <<41>>
@@ -22469,7 +22790,7 @@ Holder scratches the beggar.
 
 </details>
 
-### Step 624: `Harnessimp: peace`
+### Step 631: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22487,9 +22808,9 @@ Ok.
 
 </details>
 
-### Step 625: `Holder: wait_out`
+### Step 632: `Holder: wait_out`
 
-Passes: stock 12 (prompt), port 12 (prompt) (ran 12).
+Passes: stock 19 (prompt), port 19 (prompt) (ran 19).
 
 #### Holder
 
@@ -22500,284 +22821,6 @@ Same on both (2 lines).
 ```text
 
 <<121>>
-```
-
-</details>
-
-### Step 626: `Holder: hold figurine`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder holds a small figurine in his hand.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You hold a small figurine in your hand.
-
-<<121>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder holds a small figurine in his hand.
-
-<<41>>
-```
-
-</details>
-
-### Step 627: `Holder: brandish`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder brandishes a small figurine.
-You feel better!
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-You brandish a small figurine.
-Ok.
-You feel better!
-Ok.
-
-<<121>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (5 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder brandishes a small figurine.
-You feel better!
-
-<<60>>
-```
-
-</details>
-
-### Step 628: `Holder: wait_out`
-
-Passes: stock 25 (prompt), port 25 (prompt) (ran 25).
-
-#### Holder
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<121>>
-```
-
-</details>
-
-### Step 629: `Harnessimp: load obj 1373`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Ok.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created a small figurine!
-
-<<121>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created a small figurine!
-
-<<60>>
-```
-
-</details>
-
-### Step 630: `Harnessimp: set obj figurine v2 1`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 631: `Harnessimp: give figurine Holder`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You give a small figurine to Holder.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp gives you a small figurine.
-
-<<121>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp gives a small figurine to Holder.
-
-<<60>>
-```
-
-</details>
-
-### Step 632: `Holder: remove figurine`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Holder stops using a small figurine.
-
-<<20>>
-```
-
-</details>
-
-#### Holder
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-You stop using a small figurine.
-
-<<121>>
-```
-
-</details>
-
-#### Taker
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Holder stops using a small figurine.
-
-<<60>>
 ```
 
 </details>
@@ -22825,12 +22868,290 @@ Same on both (4 lines).
 
 Holder holds a small figurine in his hand.
 
-<<60>>
+<<41>>
 ```
 
 </details>
 
 ### Step 634: `Holder: brandish`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder brandishes a small figurine.
+You feel better!
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+You brandish a small figurine.
+Ok.
+You feel better!
+Ok.
+
+<<121>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (5 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder brandishes a small figurine.
+You feel better!
+
+<<63>>
+```
+
+</details>
+
+### Step 635: `Holder: wait_out`
+
+Passes: stock 25 (prompt), port 25 (prompt) (ran 25).
+
+#### Holder
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<121>>
+```
+
+</details>
+
+### Step 636: `Harnessimp: load obj 1373`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a small figurine!
+
+<<121>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a small figurine!
+
+<<63>>
+```
+
+</details>
+
+### Step 637: `Harnessimp: set obj figurine v2 1`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 638: `Harnessimp: give figurine Holder`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You give a small figurine to Holder.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives you a small figurine.
+
+<<121>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp gives a small figurine to Holder.
+
+<<63>>
+```
+
+</details>
+
+### Step 639: `Holder: remove figurine`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Holder stops using a small figurine.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You stop using a small figurine.
+
+<<121>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder stops using a small figurine.
+
+<<63>>
+```
+
+</details>
+
+### Step 640: `Holder: hold figurine`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder holds a small figurine in his hand.
+
+<<20>>
+```
+
+</details>
+
+#### Holder
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You hold a small figurine in your hand.
+
+<<121>>
+```
+
+</details>
+
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Holder holds a small figurine in his hand.
+
+<<63>>
+```
+
+</details>
+
+### Step 641: `Holder: brandish`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22881,12 +23202,12 @@ Holder brandishes a small figurine.
 You feel better!
 Holder's a small figurine blazes bright and is gone.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 635: `Holder: wait_out`
+### Step 642: `Holder: wait_out`
 
 Passes: stock 25 (prompt), port 25 (prompt) (ran 25).
 
@@ -22903,7 +23224,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 636: `Harnessimp: peace`
+### Step 643: `Harnessimp: peace`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22921,10 +23242,10 @@ Ok.
 
 </details>
 
-### Step 637: `Harnessimp: rngstat`
+### Step 644: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 362, port 362.
+RNG calls stock 361, port 361.
 
 #### Harnessimp
 
@@ -22940,7 +23261,7 @@ RNG calls: N
 
 </details>
 
-### Step 638: `Harnessimp: stat char Holder`
+### Step 645: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -22959,7 +23280,7 @@ Lv: 10  Class: warrior  Align: 0  Gold: 88  Silver: 1501  Exp: 10000
 Armor: pierce: 79  bash: 66  slash: 68  magic: 93
 Hit: 3  Dam: 2  Saves: -3  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 8  Hunger: 41  Full: 19  Drunk: 3
+Thirst: 9  Hunger: 41  Full: 19  Drunk: 4
 Carry number: 20  Carry weight: 82
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
@@ -22977,7 +23298,7 @@ Spell: 'detect invis' modifies none by 0 for 19 hours with bits detect_invis, le
 
 </details>
 
-### Step 639: `Holder: inventory`
+### Step 646: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23001,7 +23322,7 @@ You are carrying:
 
 </details>
 
-### Step 640: `Holder: equipment`
+### Step 647: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23034,7 +23355,7 @@ You are using:
 
 </details>
 
-### Step 641: `Harnessimp: stat char beggar`
+### Step 648: `Harnessimp: stat char beggar`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23049,7 +23370,7 @@ Name: beggar
 Vnum: 3065  Format: new  Race: human  Group: 0  Sex: female  Room: 2
 Count: 3  Killed: 0
 Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
-Hp: 29977/30000  Mana: 100/100  Move: 100/100  Practices: 0
+Hp: 29984/30000  Mana: 100/100  Move: 100/100  Practices: 0
 Lv: 1  Class: mobile  Align: 400  Gold: 0  Silver: 0  Exp: 0
 Armor: pierce: 80  bash: 80  slash: 80  magic: 100
 Hit: 0  Dam: 0  Saves: 0  Size: medium  Position: standing  Wimpy: 0
@@ -23071,7 +23392,7 @@ Long  description: A beggar is here, asking for a few coins.
 
 </details>
 
-### Step 642: `Holder: remove figurine`
+### Step 649: `Holder: remove figurine`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23089,7 +23410,7 @@ You do not have that item.
 
 </details>
 
-### Step 643: `Holder: drop all`
+### Step 650: `Holder: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23147,12 +23468,12 @@ Holder drops a scroll of recall.
 Holder drops a potion of divine protection.
 Holder drops a wand of magic missiles.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 644: `Taker: drop all`
+### Step 651: `Taker: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23165,12 +23486,12 @@ Same on both (3 lines).
 ```text
 You are not carrying anything.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 645: `Harnessimp: purge`
+### Step 652: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23213,12 +23534,12 @@ Same on both (4 lines).
 
 Harnessimp purges the room!
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 646: `Holder: wait_out`
+### Step 653: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23235,7 +23556,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 647: `Taker: wait_out`
+### Step 654: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23247,12 +23568,12 @@ Same on both (2 lines).
 
 ```text
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 648: `Harnessimp: rngseed 152009`
+### Step 655: `Harnessimp: rngseed 152009`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 152009.
@@ -23270,7 +23591,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 649: `Harnessimp: transfer Holder 3054`
+### Step 656: `Harnessimp: transfer Holder 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23322,12 +23643,12 @@ Same on both (4 lines).
 
 Holder disappears in a mushroom cloud.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 650: `Harnessimp: transfer Taker 3054`
+### Step 657: `Harnessimp: transfer Taker 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23380,12 +23701,12 @@ seen a rainbow.
 Holder the Combatant is here.
 (White Aura) A healer is here, selling spells.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 651: `Harnessimp: goto 3054`
+### Step 658: `Harnessimp: goto 3054`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23437,12 +23758,12 @@ Same on both (4 lines).
 
 Harnessimp appears in a swirling mist.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 652: `Harnessimp: load obj 3011`
+### Step 659: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23485,12 +23806,12 @@ Same on both (4 lines).
 
 Harnessimp has created a bread!
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 653: `Harnessimp: give bread Holder`
+### Step 660: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23533,12 +23854,12 @@ Same on both (4 lines).
 
 Harnessimp gives a bread to Holder.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 654: `Harnessimp: load obj 3011`
+### Step 661: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23581,12 +23902,12 @@ Same on both (4 lines).
 
 Harnessimp has created a bread!
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 655: `Harnessimp: give bread Holder`
+### Step 662: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23629,24 +23950,23 @@ Same on both (4 lines).
 
 Harnessimp gives a bread to Holder.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 656: `Harnessimp: load obj 3083`
+### Step 663: `Harnessimp: load obj 3083`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
 Ok.
-The healer utters the words 'judicandus dies'.
 
 <<20>>
 ```
@@ -23655,15 +23975,13 @@ The healer utters the words 'judicandus dies'.
 
 #### Holder
 
-Same on both (6 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Harnessimp has created a potion of cure light wounds!
-The healer utters the words 'judicandus dies'.
-You feel better!
 
 <<121>>
 ```
@@ -23672,21 +23990,20 @@ You feel better!
 
 #### Taker
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 
 Harnessimp has created a potion of cure light wounds!
-The healer utters the words 'judicandus dies'.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 657: `Harnessimp: give potion Holder`
+### Step 664: `Harnessimp: give potion Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23729,12 +24046,12 @@ Same on both (4 lines).
 
 Harnessimp gives a potion of cure light wounds to Holder.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 658: `Harnessimp: load obj 3124`
+### Step 665: `Harnessimp: load obj 3124`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23777,12 +24094,12 @@ Same on both (4 lines).
 
 Harnessimp has created a long sword!
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 659: `Harnessimp: give long Taker`
+### Step 666: `Harnessimp: give long Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23825,12 +24142,12 @@ Same on both (4 lines).
 
 Harnessimp gives you a long sword.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 660: `Harnessimp: load obj 3030`
+### Step 667: `Harnessimp: load obj 3030`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23873,12 +24190,12 @@ Same on both (4 lines).
 
 Harnessimp has created a torch!
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 661: `Harnessimp: give torch Holder`
+### Step 668: `Harnessimp: give torch Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23921,12 +24238,12 @@ Same on both (4 lines).
 
 Harnessimp gives a torch to Holder.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 662: `Holder: look in pit`
+### Step 669: `Holder: look in pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23945,7 +24262,7 @@ The donation pit holds:
 
 </details>
 
-### Step 663: `Holder: put bread pit`
+### Step 670: `Holder: put bread pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -23988,12 +24305,12 @@ Same on both (4 lines).
 
 Holder puts a bread in the donation pit.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 664: `Holder: put all.bread pit`
+### Step 671: `Holder: put all.bread pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24036,12 +24353,12 @@ Same on both (4 lines).
 
 Holder puts a bread in the donation pit.
 
-<<84>>
+<<85>>
 ```
 
 </details>
 
-### Step 665: `Holder: put torch pit`
+### Step 672: `Holder: put torch pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24084,12 +24401,12 @@ Same on both (4 lines).
 
 Holder puts a torch in the donation pit.
 
-<<84>>
+<<92>>
 ```
 
 </details>
 
-### Step 666: `Holder: look in pit`
+### Step 673: `Holder: look in pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24109,7 +24426,7 @@ The donation pit holds:
 
 </details>
 
-### Step 667: `Holder: get all pit`
+### Step 674: `Holder: get all pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24127,7 +24444,7 @@ Don't be so greedy!
 
 </details>
 
-### Step 668: `Holder: get all.bread pit`
+### Step 675: `Holder: get all.bread pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24145,7 +24462,7 @@ Don't be so greedy!
 
 </details>
 
-### Step 669: `Holder: get bread pit`
+### Step 676: `Holder: get bread pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24188,12 +24505,12 @@ Same on both (4 lines).
 
 Holder gets a bread from the donation pit.
 
-<<84>>
+<<92>>
 ```
 
 </details>
 
-### Step 670: `Harnessimp: stat obj torch`
+### Step 677: `Harnessimp: stat obj torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24211,7 +24528,7 @@ Long description: A large torch.
 Wear bits: take
 Extra bits: none
 Number: 1/1  Weight: 30/30/30 (10th pounds)
-Level: 0  Cost: 0  Condition: 0  Timer: 143
+Level: 0  Cost: 0  Condition: 0  Timer: 142
 In room: 0  In object: the donation pit  Carried by: (none)  Wear_loc: -1
 Values: 0 0 50 0 0
 
@@ -24220,7 +24537,7 @@ Values: 0 0 50 0 0
 
 </details>
 
-### Step 671: `Taker: put long pit`
+### Step 678: `Taker: put long pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24262,12 +24579,12 @@ Same on both (3 lines).
 ```text
 You put a long sword in the donation pit.
 
-<<84>>
+<<92>>
 ```
 
 </details>
 
-### Step 672: `Holder: get long pit`
+### Step 679: `Holder: get long pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24285,7 +24602,7 @@ You are not powerful enough to use it.
 
 </details>
 
-### Step 673: `Holder: get torch pit`
+### Step 680: `Holder: get torch pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24328,12 +24645,12 @@ Same on both (4 lines).
 
 Holder gets a torch from the donation pit.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 674: `Harnessimp: stat obj torch`
+### Step 681: `Harnessimp: stat obj torch`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24360,7 +24677,7 @@ Values: 0 0 50 0 0
 
 </details>
 
-### Step 675: `Holder: put potion pit`
+### Step 682: `Holder: put potion pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24402,12 +24719,12 @@ Same on both (4 lines).
 
 Holder puts a potion of cure light wounds in the donation pit.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 676: `Holder: get pit`
+### Step 683: `Holder: get pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24425,7 +24742,7 @@ You can't take that.
 
 </details>
 
-### Step 677: `Holder: sacrifice pit`
+### Step 684: `Holder: sacrifice pit`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24443,10 +24760,10 @@ The donation pit is not an acceptable sacrifice.
 
 </details>
 
-### Step 678: `Harnessimp: rngstat`
+### Step 685: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 228, port 228.
+RNG calls stock 230, port 230.
 
 #### Harnessimp
 
@@ -24462,7 +24779,7 @@ RNG calls: N
 
 </details>
 
-### Step 679: `Harnessimp: stat char Holder`
+### Step 686: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24481,7 +24798,7 @@ Lv: 10  Class: warrior  Align: 0  Gold: 88  Silver: 1501  Exp: 10000
 Armor: pierce: 79  bash: 66  slash: 68  magic: 93
 Hit: 3  Dam: 2  Saves: -3  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 7  Hunger: 40  Full: 17  Drunk: 2
+Thirst: 8  Hunger: 40  Full: 17  Drunk: 3
 Carry number: 16  Carry weight: 73
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
@@ -24499,7 +24816,7 @@ Spell: 'detect invis' modifies none by 0 for 18 hours with bits detect_invis, le
 
 </details>
 
-### Step 680: `Holder: inventory`
+### Step 687: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24520,13 +24837,28 @@ You are carrying:
 
 </details>
 
-### Step 681: `Holder: equipment`
+### Step 688: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the word 'abrazak'.
+
+<<20>>
+```
+
+</details>
+
 #### Holder
 
-Same on both (18 lines).
+Same on both (20 lines).
 
 <details><summary>output</summary>
 
@@ -24547,13 +24879,30 @@ You are using:
 <worn about waist>  a leather girdle
 <worn around wrist> a leather bracer
 <worn around wrist> a leather bracer
+The healer utters the word 'abrazak'.
+You feel someone protecting you.
 
 <<121>>
 ```
 
 </details>
 
-### Step 682: `Harnessimp: stat char Taker`
+#### Taker
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+The healer utters the word 'abrazak'.
+
+<<92>>
+```
+
+</details>
+
+### Step 689: `Harnessimp: stat char Taker`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24567,14 +24916,14 @@ Same on both (20 lines).
 Name: Taker
 Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 3054
 Str: 13(13)  Int: 13(13)  Wis: 13(13)  Dex: 16(16)  Con: 13(13)
-Hp: 91/281  Mana: 112/158  Move: 223/274  Practices: 34
+Hp: 92/281  Mana: 112/158  Move: 223/274  Practices: 34
 Lv: 30  Class: thief  Align: 0  Gold: 8  Silver: 69  Exp: 30000
 Armor: pierce: 80  bash: 80  slash: 80  magic: 84
 Hit: 1  Dam: 0  Saves: -1  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
 Thirst: 46  Hunger: 44  Full: 44  Drunk: 0
 Carry number: 5  Carry weight: 13
-Age: 17  Played: 0  Last Level: 0  Timer: 1
+Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
 Comm: prompt combine
 Form: edible sentient biped mammal
@@ -24588,7 +24937,7 @@ Long  description: (none)
 
 </details>
 
-### Step 683: `Taker: inventory`
+### Step 690: `Taker: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24602,12 +24951,12 @@ Same on both (4 lines).
 You are carrying:
      Nothing.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 684: `Taker: equipment`
+### Step 691: `Taker: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24625,12 +24974,12 @@ You are using:
 <wielded>           a sub issue dagger
 <held>              a brandy bottle
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 685: `Harnessimp: transfer Holder 2`
+### Step 692: `Harnessimp: transfer Holder 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24679,12 +25028,12 @@ Same on both (4 lines).
 
 Holder disappears in a mushroom cloud.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 686: `Harnessimp: transfer Taker 2`
+### Step 693: `Harnessimp: transfer Taker 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24734,12 +25083,12 @@ darkness around you without any trace of edges or shadow.
    There is a "No Tipping" notice pinned to the darkness.
 Holder the Combatant is here.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 687: `Harnessimp: goto 2`
+### Step 694: `Harnessimp: goto 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24788,12 +25137,12 @@ Same on both (4 lines).
 
 Harnessimp appears in a swirling mist.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 688: `Holder: drop all`
+### Step 695: `Holder: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24838,12 +25187,12 @@ Same on both (5 lines).
 Holder drops a torch.
 Holder drops a bread.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 689: `Taker: drop all`
+### Step 696: `Taker: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24856,12 +25205,12 @@ Same on both (3 lines).
 ```text
 You are not carrying anything.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 690: `Harnessimp: purge`
+### Step 697: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24904,12 +25253,12 @@ Same on both (4 lines).
 
 Harnessimp purges the room!
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 691: `Holder: wait_out`
+### Step 698: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24926,7 +25275,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 692: `Taker: wait_out`
+### Step 699: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -24938,12 +25287,12 @@ Same on both (2 lines).
 
 ```text
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 693: `Harnessimp: rngseed 152010`
+### Step 700: `Harnessimp: rngseed 152010`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 152010.
@@ -24961,7 +25310,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 694: `Harnessimp: load obj 3032`
+### Step 701: `Harnessimp: load obj 3032`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25004,12 +25353,12 @@ Same on both (4 lines).
 
 Harnessimp has created a bag!
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 695: `Harnessimp: give bag Holder`
+### Step 702: `Harnessimp: give bag Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25052,12 +25401,12 @@ Same on both (4 lines).
 
 Harnessimp gives a bag to Holder.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 696: `Harnessimp: load obj 3033`
+### Step 703: `Harnessimp: load obj 3033`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25100,12 +25449,12 @@ Same on both (4 lines).
 
 Harnessimp has created a box!
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 697: `Harnessimp: give box Holder`
+### Step 704: `Harnessimp: give box Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25148,12 +25497,12 @@ Same on both (4 lines).
 
 Harnessimp gives a box to Holder.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 698: `Harnessimp: load obj 3011`
+### Step 705: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25196,12 +25545,12 @@ Same on both (4 lines).
 
 Harnessimp has created a bread!
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 699: `Harnessimp: give bread Holder`
+### Step 706: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25244,12 +25593,12 @@ Same on both (4 lines).
 
 Harnessimp gives a bread to Holder.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 700: `Harnessimp: load obj 3011`
+### Step 707: `Harnessimp: load obj 3011`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25292,12 +25641,12 @@ Same on both (4 lines).
 
 Harnessimp has created a bread!
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 701: `Harnessimp: give bread Holder`
+### Step 708: `Harnessimp: give bread Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25340,12 +25689,12 @@ Same on both (4 lines).
 
 Harnessimp gives a bread to Holder.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 702: `Harnessimp: load obj 3083`
+### Step 709: `Harnessimp: load obj 3083`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25388,12 +25737,12 @@ Same on both (4 lines).
 
 Harnessimp has created a potion of cure light wounds!
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 703: `Harnessimp: give potion Holder`
+### Step 710: `Harnessimp: give potion Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25436,12 +25785,12 @@ Same on both (4 lines).
 
 Harnessimp gives a potion of cure light wounds to Holder.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 704: `Harnessimp: load obj 3061`
+### Step 711: `Harnessimp: load obj 3061`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25484,12 +25833,12 @@ Same on both (4 lines).
 
 Harnessimp has created a leather cap!
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 705: `Harnessimp: give cap Holder`
+### Step 712: `Harnessimp: give cap Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25532,12 +25881,12 @@ Same on both (4 lines).
 
 Harnessimp gives a leather cap to Holder.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 706: `Harnessimp: load obj 3030`
+### Step 713: `Harnessimp: load obj 3030`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25580,12 +25929,12 @@ Same on both (4 lines).
 
 Harnessimp has created a torch!
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 707: `Harnessimp: give torch Holder`
+### Step 714: `Harnessimp: give torch Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25628,12 +25977,12 @@ Same on both (4 lines).
 
 Harnessimp gives a torch to Holder.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 708: `Holder: put bread box`
+### Step 715: `Holder: put bread box`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25675,12 +26024,12 @@ Same on both (4 lines).
 
 Holder puts a bread in a box.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 709: `Holder: put potion box`
+### Step 716: `Holder: put potion box`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25723,12 +26072,12 @@ Same on both (4 lines).
 
 Holder puts a potion of cure light wounds in a box.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 710: `Holder: put box bag`
+### Step 717: `Holder: put box bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25771,12 +26120,12 @@ Same on both (4 lines).
 
 Holder puts a box in a bag.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 711: `Holder: wear cap`
+### Step 718: `Holder: wear cap`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25819,12 +26168,12 @@ Same on both (4 lines).
 
 Holder wears a leather cap on his head.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 712: `Holder: inventory`
+### Step 719: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25846,7 +26195,7 @@ You are carrying:
 
 </details>
 
-### Step 713: `Holder: equipment`
+### Step 720: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25880,7 +26229,7 @@ You are using:
 
 </details>
 
-### Step 714: `Holder: look in bag`
+### Step 721: `Holder: look in bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25899,13 +26248,13 @@ A bag holds:
 
 </details>
 
-### Step 715: `Harnessimp: stat char Holder`
+### Step 722: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (22 lines).
+Same on both (23 lines).
 
 <details><summary>output</summary>
 
@@ -25915,10 +26264,10 @@ Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 121/121  Mana: 118/118  Move: 154/154  Practices: 14
 Lv: 10  Class: warrior  Align: 0  Gold: 88  Silver: 1501  Exp: 10000
-Armor: pierce: 77  bash: 62  slash: 64  magic: 93
+Armor: pierce: 57  bash: 42  slash: 44  magic: 73
 Hit: 3  Dam: 2  Saves: -3  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 7  Hunger: 40  Full: 17  Drunk: 2
+Thirst: 8  Hunger: 40  Full: 17  Drunk: 3
 Carry number: 19  Carry weight: 78
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
@@ -25929,6 +26278,7 @@ Affected by detect_invis
 Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
+Spell: 'armor' modifies armor class by -20 for 24 hours with bits none, level 40.
 Spell: 'detect invis' modifies none by 0 for 18 hours with bits detect_invis, level 19.
 
 <<20>>
@@ -25936,7 +26286,7 @@ Spell: 'detect invis' modifies none by 0 for 18 hours with bits detect_invis, le
 
 </details>
 
-### Step 716: `Holder: save`
+### Step 723: `Holder: save`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -25954,7 +26304,7 @@ Saving. Remember that ROM has automatic saving now.
 
 </details>
 
-### Step 717: `Holder: wait_out`
+### Step 724: `Holder: wait_out`
 
 Passes: stock 49 (prompt), port 49 (prompt) (ran 49).
 
@@ -25971,7 +26321,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 718: `Holder: quit`
+### Step 725: `Holder: quit`
 
 Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
@@ -26014,12 +26364,12 @@ Same on both (4 lines).
 
 Holder has left the game.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 719: `login Holder`
+### Step 726: `login Holder`
 
 Passes: stock 5, port 5 (ran 5).
 
@@ -26050,7 +26400,7 @@ Same on both (4 lines).
 
 Holder has entered the game.
 
-<<91>>
+<<92>>
 ```
 
 </details>
@@ -26085,7 +26435,7 @@ You have no unread notes.
 
 </details>
 
-### Step 720: `Holder: prompt <<%h>>`
+### Step 727: `Holder: prompt <<%h>>`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26103,7 +26453,7 @@ Prompt set to <<%h>>
 
 </details>
 
-### Step 721: `Holder: scroll 0`
+### Step 728: `Holder: scroll 0`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26121,7 +26471,7 @@ Paging disabled.
 
 </details>
 
-### Step 722: `Holder: inventory`
+### Step 729: `Holder: inventory`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26143,7 +26493,7 @@ You are carrying:
 
 </details>
 
-### Step 723: `Holder: equipment`
+### Step 730: `Holder: equipment`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26177,7 +26527,7 @@ You are using:
 
 </details>
 
-### Step 724: `Holder: look in bag`
+### Step 731: `Holder: look in bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26196,7 +26546,7 @@ A bag holds:
 
 </details>
 
-### Step 725: `Holder: get box bag`
+### Step 732: `Holder: get box bag`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26225,7 +26575,7 @@ Same on both (4 lines).
 
 Holder gets a box from a bag.
 
-<<91>>
+<<92>>
 ```
 
 </details>
@@ -26244,7 +26594,7 @@ You get a box from a bag.
 
 </details>
 
-### Step 726: `Holder: look in box`
+### Step 733: `Holder: look in box`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26264,7 +26614,7 @@ A box holds:
 
 </details>
 
-### Step 727: `Holder: worth`
+### Step 734: `Holder: worth`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26282,13 +26632,13 @@ You have 88 gold, 1501 silver, and 10000 experience (1000 exp to level).
 
 </details>
 
-### Step 728: `Harnessimp: stat char Holder`
+### Step 735: `Harnessimp: stat char Holder`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (22 lines).
+Same on both (23 lines).
 
 <details><summary>output</summary>
 
@@ -26298,10 +26648,10 @@ Vnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 2
 Str: 16(16)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 121/121  Mana: 118/118  Move: 154/154  Practices: 14
 Lv: 10  Class: warrior  Align: 0  Gold: 88  Silver: 1501  Exp: 10000
-Armor: pierce: 77  bash: 62  slash: 64  magic: 93
+Armor: pierce: 57  bash: 42  slash: 44  magic: 73
 Hit: 3  Dam: 2  Saves: -3  Size: medium  Position: standing  Wimpy: 0
 Fighting: (none)
-Thirst: 7  Hunger: 40  Full: 17  Drunk: 2
+Thirst: 8  Hunger: 40  Full: 17  Drunk: 3
 Carry number: 19  Carry weight: 78
 Age: 17  Played: 0  Last Level: 0  Timer: 0
 Act: player no_summon
@@ -26313,16 +26663,17 @@ Master: (none)  Leader: (none)  Pet: (none)
 Short description:
 Long  description: (none)
 Spell: 'detect invis' modifies none by 0 for 18 hours with bits detect_invis, level 19.
+Spell: 'armor' modifies armor class by -20 for 24 hours with bits none, level 40.
 
 <<20>>
 ```
 
 </details>
 
-### Step 729: `Harnessimp: rngstat`
+### Step 736: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 491, port 491.
+RNG calls stock 588, port 588.
 
 #### Harnessimp
 
@@ -26338,7 +26689,7 @@ RNG calls: N
 
 </details>
 
-### Step 730: `Harnessimp: transfer Holder 2`
+### Step 737: `Harnessimp: transfer Holder 2`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26369,7 +26720,7 @@ Same on both (5 lines).
 Holder disappears in a mushroom cloud.
 Holder arrives from a puff of smoke.
 
-<<91>>
+<<92>>
 ```
 
 </details>
@@ -26396,7 +26747,7 @@ Taker the Master of Touch is here.
 
 </details>
 
-### Step 731: `Holder: drop all`
+### Step 738: `Holder: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26430,7 +26781,7 @@ Holder drops a torch.
 Holder drops a bread.
 Holder drops a bag.
 
-<<91>>
+<<92>>
 ```
 
 </details>
@@ -26452,7 +26803,7 @@ You drop a bag.
 
 </details>
 
-### Step 732: `Taker: drop all`
+### Step 739: `Taker: drop all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26465,12 +26816,12 @@ Same on both (3 lines).
 ```text
 You are not carrying anything.
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 733: `Harnessimp: purge`
+### Step 740: `Harnessimp: purge`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26498,7 +26849,7 @@ Same on both (4 lines).
 
 Harnessimp purges the room!
 
-<<91>>
+<<92>>
 ```
 
 </details>
@@ -26518,7 +26869,7 @@ Harnessimp purges the room!
 
 </details>
 
-### Step 734: `Holder: wait_out`
+### Step 741: `Holder: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26535,7 +26886,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 735: `Taker: wait_out`
+### Step 742: `Taker: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -26547,12 +26898,12 @@ Same on both (2 lines).
 
 ```text
 
-<<91>>
+<<92>>
 ```
 
 </details>
 
-### Step 736: `final drain`
+### Step 743: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
 The drain ended after 60 passes with no output.
