@@ -6,7 +6,7 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 077dcc3 |
+| Port | git f839b4d |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 23 allowed |
@@ -8870,8 +8870,8 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 ### Allowed in this run
 
-- 122.1-122.10 and 125.1-125.9 (`auction` with no argument): PORT-DESIGN under "An empty `auction` only toggles the channel". Stock act_comm.c do_auction toggles (276-285), then falls through to 304-317 and sends "You auction ''" to the player and "<name> auctions ''" to every listener; the port only toggles.
-- 175.1-175.2 and 176.1-176.2 (`guild <name> rom`): PORT-DESIGN under "`guild` tells the new member". Stock act_wiz.c do_guild 224-225 builds "You are now a member of clan Rom." and never sends it.
+- 122.1-122.10 and 125.1-125.9 (`auction` with no argument): PORT-DESIGN under "An empty `auction` only toggles the channel". Stock act_comm.c do_auction toggles (276-285), then falls through to 304-317 and sends "You auction ''" to the player and "<name> auctions ''" to every listener; the port only toggles. The Allows name the step "Hearer: auction".
+- 175.1-175.2 and 176.1-176.2 (`guild <name> rom`): PORT-DESIGN under "`guild` tells the new member". Stock act_wiz.c do_guild 224-225 builds "You are now a member of clan Rom." and never sends it. The Allows name the steps "Harnessimp: guild * rom".
 
 ### Fixed before this run (Task 12)
 
@@ -8881,3 +8881,4 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 | 25.1-25.3 | say [Hello] {Rred{x ]] [[x [* | Talker says '[Hello] {Rred{x ]] [[x [*' | Talker says 'ello] {Rred{x ] [x ␇' | DIVERGENCE | "[H" became cursor home, "[*" a bell, and "]]" / "[[" one bracket. Stock act_new copies $T as written (do_say 754-755). Commit 9074168 (stock text) fixed "[H" and "[*"; commit acda42e (terminal.as_typed in act $t/$T, the channel echoes and the kept tells) fixed the doubled brackets. Tests tests/gameplay/test_diff_communication.py. |
 | 158.1-158.5 | gossip {R[Gold]{x for sale [Hit me] | ...'{R[Gold]{x for sale [Hit me]' | ...'{Rold]{x for sale it me]' | DIVERGENCE | "[G" and "[H" read as codes. Commit 9074168. This run's gossip also holds "]] [[x [/" and the AFK tell "[[x]] [H"; both match stock. |
 
+With colour codes on (not the default), fix round 1 (commit db7d0fc) keeps the line break, cursor, clear and bell codes out of the active map, so typed text can only colour; tests/gameplay/test_diff_communication.py checks it over the wire. The sweep itself runs with the default (off).

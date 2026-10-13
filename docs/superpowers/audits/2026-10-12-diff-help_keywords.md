@@ -6,10 +6,10 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 077dcc3 |
+| Port | git f839b4d |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 2 hunks not allowed (0 timing), 2 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 3 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4, 8 |
 | Steps | 689, 777 passes |
@@ -686,8 +686,8 @@
 | 666 | Helpmort: help ALIAS | 1 (prompt) / 1 (prompt) |  | same |
 | 667 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 740 / 740 | same |
 | 668 | Harnessimp: help debug | 1 (prompt) / 1 (prompt) |  | 1 allowed |
-| 669 | Harnessimp: help doat | 1 (prompt) / 1 (prompt) |  | 1 hunk |
-| 670 | Harnessimp: help owhere | 1 (prompt) / 1 (prompt) |  | 1 hunk |
+| 669 | Harnessimp: help doat | 1 (prompt) / 1 (prompt) |  | same |
+| 670 | Harnessimp: help owhere | 1 (prompt) / 1 (prompt) |  | 1 allowed |
 | 671 | Harnessimp: help sset | 1 (prompt) / 1 (prompt) |  | 1 allowed |
 | 672 | Harnessimp: help xyzzyplugh | 1 (prompt) / 1 (prompt) |  | same |
 | 673 | Helpmort: help xyzzyplugh | 1 (prompt) / 1 (prompt) |  | same |
@@ -19647,7 +19647,7 @@ Safely execute commands and get valuable debugging information.
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 668.1 (changed) allowed: PORT-DESIGN. Port extras kept: "The immortal tools `apickle`, `debug`, `freset`" ... "`sset`". The help entry documents the kept tool; stock has no such help. @@
+@@ hunk 668.1 (changed) allowed: PORT-DESIGN. The "Port-only helps" ruling: "help entries the port adds for its own or stock immortal commands (for example DEBUG, SSET, OWHERE) are kept as port design". Stock has no such help. @@
 -No help on that word.
 +DEBUG
 +Syntax: debug <command> <arguments>
@@ -19661,36 +19661,17 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>No help on that word.
+Same on both (3 lines).
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>DOAT
-Syntax: doat &lt;location&gt; &lt;command&gt;
+<details><summary>output</summary>
 
-At executes the given command (which may have arguments) at the given
-location.  The location may be specified as a vnum, as the name of
-a mobile, or as the name of an object.
+```text
+No help on that word.
 
-At works by temporarily moving you to that location, executing the
-command, and then moving you back (if the command didn't change your
-location).
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 669.1 (changed) NOT ALLOWED @@
--No help on that word.
-+DOAT
-+Syntax: doat <location> <command>
-+
-+At executes the given command (which may have arguments) at the given
-+location.  The location may be specified as a vnum, as the name of
-+a mobile, or as the name of an object.
-+
-+At works by temporarily moving you to that location, executing the
-+command, and then moving you back (if the command didn't change your
-+location).
+<<20>>
 ```
+
+</details>
 
 ### Step 670: `Harnessimp: help owhere`
 
@@ -19717,7 +19698,7 @@ see also: OLOAD
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 670.1 (changed) NOT ALLOWED @@
+@@ hunk 670.1 (changed) allowed: PORT-DESIGN. The "Port-only helps" ruling: "help entries the port adds for its own or stock immortal commands (for example DEBUG, SSET, OWHERE) are kept as port design". Stock has no such help. @@
 -No help on that word.
 +OWHERE
 +Syntax: owhere <key word>
@@ -19753,7 +19734,7 @@ The sset command is a shortcut for `set skill`.
 &lt;&lt;20&gt;&gt;</pre></td></tr></table>
 
 ```diff
-@@ hunk 671.1 (changed) allowed: PORT-DESIGN. Port extras kept: "The immortal tools `apickle`, `debug`, `freset`" ... "`sset`". The help entry documents the kept tool; stock has no such help. @@
+@@ hunk 671.1 (changed) allowed: PORT-DESIGN. The "Port-only helps" ruling: "help entries the port adds for its own or stock immortal commands (for example DEBUG, SSET, OWHERE) are kept as port design". Stock has no such help. @@
 -No help on that word.
 +SSET
 +Syntax: sset mob   <mobile> <field> <value>
@@ -20311,22 +20292,20 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 669.1 | Harnessimp: help doat | changed | No help on that word. | DOAT / Syntax: doat <location> <command> /  / At executes t… | DIVERGENCE, held for an owner ruling | owner | A help only the port has (level 54, helps.json entry 249). It documents a "doat" command that does not exist: the port registers the stock command as "at" (do_doat.py, interp.c 80), and stock has no DOAT help. No Global Constraints ruling covers it. If it is ruled a divergence, the fix is to delete the entry; if the owner keeps it, an Allow quoting that ruling. |
-| 670.1 | Harnessimp: help owhere | changed | No help on that word. | OWHERE / Syntax: owhere <key word> /  / owhere command will… | DIVERGENCE, held for an owner ruling | owner | A help only the port has (level 57, helps.json entry 250) for stock's own `owhere` command (interp.c 331); stock ships no OWHERE help. No ruling covers it. Delete it, or keep it with an Allow quoting a new ruling. |
+| - | - | - | - | - | none | | |
 
 ### Allowed in this run
 
-- 668.1 (DEBUG) and 671.1 (SSET): the helps of two kept port tools, PORT-DESIGN under "The immortal tools `apickle`, `debug`, `freset`, ... `sset` ..." (tools/difftest/allowlist.py).
+- 668.1 (DEBUG), 670.1 (OWHERE) and 671.1 (SSET): PORT-DESIGN under the "Port-only helps" ruling (2026-10-13): "help entries the port adds for its own or stock immortal commands (for example DEBUG, SSET, OWHERE) are kept as port design". Each Allow covers only its own help's exact lines, in its own step (tools/difftest/allowlist.py).
 
-### Fixed before this run (Task 12)
+### Fixed before this run (Task 12 and its fix round 1)
 
 The first run (port 048a42e) had 18 hunks that are gone now:
 
 | Hunk then | Step | Stock | Port | Class | Fix |
 |---|---|---|---|---|---|
-| 1.1, 4.1, 4.2, 8.1 | logins | [Hit Return to continue] | it Return to continue] | DIVERGENCE | The colour pass read "[H" in the MOTD and IMOTD helps (rom.are 259-275) as cursor home. Stock has no colour codes. Commit 9074168: settings.COLOR_CODES (off by default) makes the pass read only the port's "[[" and "]]" escapes; the four stock helps with brackets store them escaped, so they print as written with colour codes on too. Test tests/gameplay/test_diff_help_keywords.py. |
+| 1.1, 4.1, 4.2, 8.1 | logins | [Hit Return to continue] | it Return to continue] | DIVERGENCE | The colour pass read "[H" in the MOTD and IMOTD helps (rom.are 259-275) as cursor home. Stock has no colour codes. Commit 9074168: settings.COLOR_CODES (off by default, ruled 2026-10-13) makes the pass read only the port's "[[" and "]]" escapes; the four stock helps with brackets store them escaped, so they print as written with colour codes on too. Test tests/gameplay/test_diff_help_keywords.py. |
 | 12.1, 420.1, 680.1, 687.1 | help DIKU, credits | Hans Henrik Staerfeldt           [God] (...) | ...           od] (...) | DIVERGENCE | "[G" in the DIKU help (help.are) read as bold green. Same fix. |
 | 265.1, 266.1, 570.1, 675.1, 676.1, 682.1 | help MOTD, help IMOTD, motd, imotd | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Same fix. |
-| 668.1, 671.1 | help debug, help sset | No help on that word. | the DEBUG / SSET help | PORT-DESIGN | Allowed (above). |
-| 669.1, 670.1 | help doat, help owhere | No help on that word. | the DOAT / OWHERE help | held | Owner ruling asked (rows above). |
-
+| 668.1, 670.1, 671.1 | help debug, help owhere, help sset | No help on that word. | the DEBUG / OWHERE / SSET help | PORT-DESIGN | Allowed (above). |
+| 669.1 | help doat | No help on that word. | the DOAT help | DIVERGENCE | Removed by the "Port-only helps" ruling (fix round 1, commit 11ce4ac): it described a "doat" command that does not exist. Step 669 is now the same on both. |

@@ -6,7 +6,7 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 077dcc3 |
+| Port | git f839b4d |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 10 allowed |
@@ -43087,10 +43087,9 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 ### Allowed in this run
 
-- 292.1-292.6 (`stroke self`) and 717.1-717.4 (`conspire self`): PORT-DESIGN under "The `stroke` and `conspire` socials get corrected strings". Stock social.are (844-852, 2067-2075) ends each after seven lines with a "# " line; the space keeps it from ending the social, so stock's load_socials (db2.c 150-171) reads it as the others_auto message. Stock's watchers see "# " for `stroke self`; for `conspire` the self lines land one field off. The port shows the lines the social meant.
+- 292.1-292.6 (`stroke self`) and 717.1-717.4 (`conspire self`): PORT-DESIGN under "The `stroke` and `conspire` socials get corrected strings". Stock social.are (844-852, 2067-2075) ends each after seven lines with a "# " line; the space keeps it from ending the social, so stock's load_socials (db2.c 150-171) reads it as the others_auto message. Stock's watchers see "# " for `stroke self`; for `conspire` the self lines land one field off. The port shows the lines the social meant. Each Allow names its step.
 
 ### Notes
 
 - No DRIFT START: every rngcheck agreed (twelve section checks, then one per NPC social). The twenty socials at the leashed monster (3702) each drew number_bits(4) on both servers at the same pass.
 - The first run (port 048a42e) also had the login motd hunks 1.1, 4.1, 4.2, 8.1, 10.1 and 12.1 ("[Hit Return to continue]" read as cursor home); fixed by commit 9074168 (see the help_keywords report).
-
