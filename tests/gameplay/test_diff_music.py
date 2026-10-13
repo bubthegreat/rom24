@@ -1,7 +1,7 @@
 """Divergences the music sweep found (parity wave 4, Task 17;
 docs/superpowers/audits/2026-10-12-diff-music.md).
 
-song_update walks object_list for the jukeboxes (music.c 103:
+song_update walks object_list for the jukeboxes (music.c 99:
 ``for (obj = object_list; ...)``), and create_object puts each new
 object at the head of that list, so in one pass the newest jukebox
 speaks first. The port walked instance.items oldest first.

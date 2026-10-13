@@ -210,7 +210,7 @@ def note_remove(ch, note, delete):
     stock forgets to save it (the name silently reappears after a reboot).
     """
     if not delete:
-        # Stock note.c 344-357 builds the new list from one_argument's
+        # Stock note.c 395-416 builds the new list from one_argument's
         # words, which it lowercases (and a quoted group is one word),
         # leaving out each word that is ch's name.
         words = []

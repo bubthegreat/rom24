@@ -12,7 +12,7 @@ next boot's world then took again, so loading that pfile put the player
 or its object in place of a room or a mob.
 
 Stock has no ids: after a reboot every room, mob and object of the world
-is new, and fread_obj (save.c 1185-1500) makes each carried object anew
+is new, and fread_obj (save.c 1344-1664) makes each carried object anew
 (create_object), so a pfile never replaces a world object. The port's
 boot now starts its counter above every id a pfile holds.
 """

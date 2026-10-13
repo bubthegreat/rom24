@@ -2,12 +2,12 @@
 docs/superpowers/audits/2026-10-12-diff-notes.md).
 
 - parse_note smashes the tildes in everything after the subcommand word
-  (note.c 503-504: smash_tilde(argument)), so a subject, a recipient
+  (note.c 580-581: smash_tilde(argument)), so a subject, a recipient
   list and a text line show "-" where the player typed "~".
 - A recipient's `note remove` rebuilds the recipient list from
-  one_argument's words (note.c note_remove 344-357), and one_argument
+  one_argument's words (note.c note_remove 395-416), and one_argument
   lowercases each word: "Perusa Witnessa" becomes "witnessa".
-- "Note too long." (note.c 687-691) counts the text as stock holds it,
+- "Note too long." (note.c 785-789) counts the text as stock holds it,
   with "\\n\\r" after every line: two characters, where the port's text
   holds one ("\\n").
 """
