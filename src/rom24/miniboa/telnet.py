@@ -199,6 +199,7 @@ class TelnetClient(object):
         self.telnet_echo = False  # Echo input back to the client?
         self.telnet_echo_password = False  # Echo back '*' for passwords?
         self.telnet_sb_buffer = ""  # Buffer for sub-negotiations
+        self.telnet_sb_cut = False  # Did this subnegotiation pass SB_MAX?
 
     def get_command(self):
         """
@@ -562,14 +563,15 @@ class TelnetClient(object):
 
     def _sb_byte(self, byte):
         """One byte of a subnegotiation, an escaped 255 (IAC IAC) too. It
-        keeps at most SB_MAX bytes. Past that the subnegotiation is
-        dropped, so no client can grow it without end: the input cap does
-        not count it."""
+        keeps at most SB_MAX bytes, so no client can grow it without end:
+        the input cap does not count it. Past the cap the subnegotiation
+        stays open and drops each byte until IAC SE, which then drops the
+        whole cut-off subnegotiation (_two_byte_cmd). Ending it at the cap
+        made the rest of a long one typed input (final review Minor 1)."""
         if len(self.telnet_sb_buffer) < SB_MAX:
             self.telnet_sb_buffer += byte
         else:
-            self.telnet_got_sb = False
-            self.telnet_sb_buffer = ""
+            self.telnet_sb_cut = True
 
     def _warn_once(self, key, message):
         """Log a warning about this client's telnet input once per
@@ -590,11 +592,17 @@ class TelnetClient(object):
             ## Begin capturing a sub-negotiation string
             self.telnet_got_sb = True
             self.telnet_sb_buffer = ""
+            self.telnet_sb_cut = False
 
         elif cmd == SE:
             ## Stop capturing a sub-negotiation string
             self.telnet_got_sb = False
-            self._sb_decoder()
+            if self.telnet_sb_cut:
+                ## Cut at SB_MAX: its text is not whole, so drop it
+                self.telnet_sb_cut = False
+                self.telnet_sb_buffer = ""
+            else:
+                self._sb_decoder()
 
         elif cmd == NOP:
             pass

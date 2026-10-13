@@ -558,6 +558,85 @@ def test_an_endless_subnegotiation_is_cut_at_64_bytes(
         _gone(pc)
 
 
+SB_80 = b"\x18" + (b"pad" * 27)[:79]  # an 80-byte subnegotiation payload
+
+
+def test_a_long_subnegotiation_does_not_leak_into_the_command_line(
+    net, quiet_pulses, discord
+):
+    """Final review Minor 1. At the 64-byte cap the subnegotiation was
+    ended, so the rest of an 80-byte one became typed input:
+    "IAC SB <80 bytes> IAC SE look" queued 'dpadpadpadpadpadlook'. Past the
+    cap the port now stays in the subnegotiation and drops each byte until
+    IAC SE."""
+    assert len(SB_80) == 80
+    pc = make_pc(name="Netlongsb", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    try:
+        peer.sendall(b"\xff\xfa" + SB_80 + b"\xff\xf0look\r\n")
+        net.poll(lambda: d.cmd_ready)
+        assert d.command_list == ["look"]
+        assert d.recv_buffer == ""
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_capped_subnegotiation_ends_at_iac_se_and_the_next_one_parses(
+    net, quiet_pulses, discord
+):
+    """A subnegotiation cut at the cap still ends at IAC SE. Its cut-off
+    text is dropped, not decoded. The next subnegotiation after it is
+    decoded normally (here a terminal type)."""
+    pc = make_pc(name="Netnextsb", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    before = d.terminal_type
+    try:
+        peer.sendall(b"\xff\xfa\x18\x00" + b"z" * 78 + b"\xff\xf0")
+        net.poll(lambda: d.bytes_received >= 2 + 80 + 2)
+        assert d.telnet_got_sb is False
+        assert d.terminal_type == before  # the cut-off one is dropped
+        peer.sendall(b"\xff\xfa\x18\x00xterm\xff\xf0look\r\n")
+        net.poll(lambda: d.cmd_ready)
+        assert d.terminal_type == "xterm"
+        assert d.command_list == ["look"]
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_a_subnegotiation_that_never_ends_stays_at_the_cap(
+    net, quiet_pulses, discord, monkeypatch
+):
+    """An IAC SB with no IAC SE never grows its buffer past 64 bytes,
+    for plain bytes as for escaped 255s. Its bytes never become typed
+    input."""
+    pc = make_pc(name="Netopensb", room_vnum=ROOM)
+    peer, d = net.accept()
+    _play(d, pc)
+    most = 0
+    sniff = telnet.TelnetClient._iac_sniffer
+
+    def sniff_and_measure(self, byte):
+        nonlocal most
+        sniff(self, byte)
+        most = max(most, len(self.telnet_sb_buffer))
+
+    monkeypatch.setattr(telnet.TelnetClient, "_iac_sniffer", sniff_and_measure)
+    try:
+        body = b"x" * 600 + b"\xff\xff" * 2000 + b"say hi\r\n" * 20
+        peer.sendall(b"\xff\xfa\x18" + body)
+        net.poll(lambda: d.bytes_received >= 3 + len(body))
+        assert most == telnet.SB_MAX
+        assert d.telnet_got_sb is True
+        assert d.command_list == [] and d.recv_buffer == ""
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
 def test_a_client_cannot_turn_on_the_echo(net, quiet_pulses, discord):
     """An unasked IAC DO ECHO turned the server's echo on, and every byte
     read was then echoed into the output. The port echoes only when it
