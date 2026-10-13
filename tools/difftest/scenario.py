@@ -9,8 +9,17 @@ second step for the prompt, ``make_imp`` adds several):
   ``answers`` (regex -> line, checked first) and then the defaults below
   are matched against the last line the server sent. A new character
   takes the defaults: human, male, warrior, neutral, no customizing,
-  sword. Login ends at the game prompt. Then it sets ``prompt <<%h>>``,
-  the sentinel prompt that ``cmd`` waits for.
+  sword. An answer can be a list of lines, for a prompt that comes back
+  (a refused answer, the customize menu): the nth time its regex matches
+  on a server, the nth line goes to that server, and a used-up list no
+  longer matches. Login ends at the game prompt. Then it sets
+  ``prompt <<%h>>``, the sentinel prompt that ``cmd`` waits for.
+  ``closes=True`` is a login the server should refuse (wizlock, a wrong
+  password): it ends when the server closes the connection, and sets no
+  prompt. ``player=`` names the connection in the session (default: the
+  character's name), so one character can connect twice.
+- ``s.drop(who)`` hangs up: the player's sockets close on both servers,
+  and two passes run, so each server reads the end of file.
 - ``s.make_imp(name)`` makes an implementor the stock way (Task 6):
   create the character, ``quit``, set its level to 60 in each server's
   pfile, and log it in again. It is the imp for ``seed`` and ``rngcheck``.
@@ -27,6 +36,11 @@ second step for the prompt, ``make_imp`` adds several):
   state, before that player's next command (Global Constraints: "Sweep
   scenarios wait out lag").
 - ``s.step(n)`` runs n passes and records any output.
+- ``s.send(who, line, passes=1)`` sends a line to both servers and runs
+  exactly n passes, for a line after which no sentinel prompt comes
+  (``prompt`` with no argument turns the prompt off; ``prompt all`` sets
+  another one). Output and closes are compared pass by pass, as in
+  ``step``.
 - ``s.seed(n)`` sends ``rngseed n`` as the imp on both servers. If the
   two servers run it at different passes, the generators are not seeded
   in step, and that is a harness failure.
@@ -82,6 +96,7 @@ LOGIN_ROUNDS = 40  # nanny prompts in one login; a refused answer must not loop 
 SENTINEL_COMMAND = "prompt <<%h>>"
 IMP_LEVEL = 60
 READ_GRACE = 0.05  # seconds to wait for late bytes at the end of a step
+DROP_PASSES = 2  # a hang-up is read in the next pass's poll (stock: its select)
 
 LINE_END_RE = re.compile(r"\n\r|\r\n|\n|\r")
 SENTINEL_RE = re.compile(r"^<<-?\d+>>\s*$")
@@ -173,11 +188,22 @@ def login_rules(name, password, answers=()):
     return [(re.compile(pattern), answer) for pattern, answer in items + defaults]
 
 
-def answer_for(text, rules):
+def answer_for(text, rules, used=None):
+    """The answer to the last line, or None. A rule whose answer is a
+    list sends its lines in order: ``used`` (one dict per server) counts
+    each rule's matches, and a used-up list no longer matches."""
     line = last_line(text)
-    for regex, answer in rules:
-        if regex.search(line):
-            return answer
+    for index, (regex, answer) in enumerate(rules):
+        if not regex.search(line):
+            continue
+        if isinstance(answer, (list, tuple)):
+            used = {} if used is None else used
+            sent = used.get(index, 0)
+            if sent >= len(answer):
+                continue
+            used[index] = sent + 1
+            return answer[sent]
+        return answer
     return None
 
 
@@ -214,6 +240,7 @@ class Session:
         self._marks = {}  # (name, side) -> text length at the step's start
         self._iac_marks = {}  # (name, side) -> number of telnet sequences at the step's start
         self._reported_closed = set()
+        self._connections = 0  # each login's connection gets its own number
 
     # plumbing
 
@@ -291,8 +318,11 @@ class Session:
                 new_seqs = _sequences(client)[self._iac_marks.get((name, side), 0) :]
                 iac[side] = [_place(client.text, at, name_) for at, name_ in new_seqs]
                 text = normalize.normalize(client.text[start:], greeting=(name == greeting_for))
-                if client.closed and (name, side, id(client)) not in self._reported_closed:
-                    self._reported_closed.add((name, side, id(client)))
+                # Keyed by the login's connection number: a freed client's
+                # id() can come back for the next connection.
+                key = (name, side, getattr(client, "connection", None) or id(client))
+                if client.closed and key not in self._reported_closed:
+                    self._reported_closed.add(key)
                     text += CLOSED
                 out[side] = text
             if any(out.values()):
@@ -327,22 +357,27 @@ class Session:
 
     # the scenario API
 
-    def login(self, name, password=DEFAULT_PASSWORD, answers=()):
-        if name in self.players:
-            raise ScenarioError("%s is already logged in" % name)
-        step = self._begin("login %s" % name, "login", name)
-        self._greeting_for = name  # strip the greeting from this connection's first output
+    def login(self, name, password=DEFAULT_PASSWORD, answers=(), closes=False, player=None):
+        player = player or name
+        if player in self.players:
+            raise ScenarioError("%s is already logged in" % player)
+        label = "login %s" % name if player == name else "login %s as %s" % (name, player)
+        step = self._begin(label, "login", player)
+        self._greeting_for = player  # strip the greeting from this connection's first output
         pair = {}
-        self.players[name] = pair
+        self.players[player] = pair
         for side in SIDES:
             try:
                 pair[side] = Client(side, self.servers[side].port, self.timeout)
             except OSError as exc:
                 raise HarnessError(side, "could not connect a player: %s" % exc) from None
+        self._connections += 1
         for side in SIDES:
-            self._marks[(name, side)] = 0
-            self._iac_marks[(name, side)] = 0
+            pair[side].connection = self._connections
+            self._marks[(player, side)] = 0
+            self._iac_marks[(player, side)] = 0
         rules = login_rules(name, password, answers)
+        used = {side: {} for side in SIDES}  # list answers sent so far, per server
         nanny_mark = {side: 0 for side in SIDES}
         in_game = {side: None for side in SIDES}
 
@@ -361,10 +396,13 @@ class Session:
                     return True
                 client = pair[side]
                 new = client.text[nanny_mark[side] :]
+                if closes and client.closed:
+                    in_game[side] = step.total_passes  # the refusal this login expects
+                    return True
                 if at_game_prompt(new):
                     in_game[side] = step.total_passes
                     return True
-                answer = answer_for(new, rules)
+                answer = answer_for(new, rules, used[side])
                 if answer is not None:
                     pending[side] = answer
                     return True
@@ -379,7 +417,8 @@ class Session:
                 pair[side].send_line(answer)
                 nanny_mark[side] = len(pair[side].text)
         self._finish(step)
-        self.cmd(name, SENTINEL_COMMAND)
+        if not closes:
+            self.cmd(player, SENTINEL_COMMAND)
 
     def make_imp(self, name, password=DEFAULT_PASSWORD, answers=()):
         self.login(name, password, answers)
@@ -429,6 +468,37 @@ class Session:
         for _ in range(n):
             self._pass(step)
         step.passes = {side: n for side in SIDES}
+        self._finish(step)
+        return step
+
+    def send(self, who, line, passes=1):
+        """Send a line to both servers and run exactly ``passes`` passes:
+        for a line after which no sentinel prompt comes."""
+        pair = self._pair(who)
+        step = self._begin("%s: %s" % (who, line), "send", who)
+        for client in pair.values():
+            client.send_line(line)
+        for _ in range(passes):
+            self._pass(step)
+        step.passes = {side: passes for side in SIDES}
+        self._finish(step)
+        return step
+
+    def drop(self, who, passes=None):
+        """The player hangs up: its sockets close on both servers, and
+        DROP_PASSES passes run, so each server reads the end of file and
+        closes the connection (stock comm.c 739-746)."""
+        pair = self._pair(who)
+        step = self._begin("%s: drop" % who, "drop", who)
+        for client in pair.values():
+            client.close()
+        del self.players[who]
+        if self.imp == who:
+            self.imp = None
+        passes = DROP_PASSES if passes is None else passes
+        for _ in range(passes):
+            self._pass(step)
+        step.passes = {side: passes for side in SIDES}
         self._finish(step)
         return step
 

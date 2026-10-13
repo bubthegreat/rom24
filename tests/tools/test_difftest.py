@@ -588,6 +588,150 @@ def test_login_answers_match_only_the_last_line():
     assert scenario.answer_for("[Hit Return to continue]\n", rules) == ""
 
 
+def test_a_list_answer_sends_its_lines_in_order_per_server_then_stops_matching():
+    """Task 11: a nanny prompt that comes back (a refused answer, the
+    customize menu) gets the next line of its list each time, counted per
+    server; a used-up list falls through to the later rules."""
+    rules = scenario.login_rules("Harness", "pw12345", {r"What is your race": ["help", "xyz", "elf"]})
+    stock, port = {}, {}
+    prompt = "What is your race (help for more information)? "
+    assert [scenario.answer_for(prompt, rules, stock) for _ in range(3)] == ["help", "xyz", "elf"]
+    assert scenario.answer_for(prompt, rules, port) == "help", "each server keeps its own count"
+    assert scenario.answer_for(prompt, rules, stock) == "human", "a used-up list falls through to the default"
+    assert scenario.answer_for("Did I get that right, Harness (Y/N)? ", rules, stock) == "y"
+
+
+def test_login_answers_a_repeated_prompt_from_its_list(monkeypatch):
+    s, run = _session({}, {})
+    del s.players["Mort"]
+    replies = [
+        "What is your race (help for more information)? ",
+        "That is not a valid race.\nWhat is your race? (help for more information) ",
+        "Welcome.\n<20hp 100m 100mv> ",
+        "Prompt set to <<%h>>\n<<20>> ",
+    ]
+    clients = {}
+
+    def client(side, port, timeout):
+        clients[side] = _NannyClient(s.servers[side], 1, list(replies))
+        return clients[side]
+
+    monkeypatch.setattr(scenario, "Client", client)
+    s.login("Mort", answers={r"What is your race": ["xyz", "elf"]})
+    for side in ("stock", "port"):
+        assert clients[side].sent == ["Mort", "xyz", "elf", "prompt <<%h>>"]
+
+
+def _nanny_clients(s, monkeypatch, replies, closes_at=None):
+    clients = {}
+
+    def client(side, port, timeout):
+        clients.setdefault(side, []).append(_NannyClient(s.servers[side], s.servers[side].passes + 1, list(replies)))
+        if closes_at is not None:
+            clients[side][-1].closed_at = s.servers[side].passes + closes_at
+        return clients[side][-1]
+
+    monkeypatch.setattr(scenario, "Client", client)
+    return clients
+
+
+def test_a_login_that_should_be_refused_ends_at_the_close(monkeypatch):
+    """Task 11: ``closes=True`` is a login the server refuses (wizlock,
+    a wrong password): it ends when the server closes the connection,
+    sets no sentinel prompt, and the player is gone."""
+    s, run = _session({}, {})
+    del s.players["Mort"]
+    clients = _nanny_clients(s, monkeypatch, ["The game is wizlocked.\n\r"], closes_at=2)
+    s.login("Mort", closes=True)
+    assert len(run.steps) == 1, "no sentinel prompt step"
+    step = run.steps[0]
+    assert step.passes == {"stock": 2, "port": 2}
+    assert step.outputs["Mort"]["stock"].endswith("The game is wizlocked.\n[connection closed]\n")
+    assert "Mort" not in s.players
+    for side in ("stock", "port"):
+        assert clients[side][0].sent == ["Mort"]
+
+
+def test_a_login_that_closes_without_closes_is_a_harness_failure(monkeypatch):
+    s, run = _session({}, {})
+    del s.players["Mort"]
+    _nanny_clients(s, monkeypatch, ["The game is wizlocked.\n"], closes_at=2)
+    with pytest.raises(servers.HarnessError, match="closed during login"):
+        s.login("Mort")
+
+
+def test_a_second_connection_for_one_character_logs_in_under_its_own_player_name(monkeypatch):
+    """Task 11: ``player=`` names the connection in the session, so the
+    same character can connect twice (stock check_playing)."""
+    s, run = _session({}, {})
+    replies = ["Password: ", "Welcome.\n<20hp 100m 100mv> ", "Prompt set to <<%h>>\n<<20>> "]
+    clients = _nanny_clients(s, monkeypatch, replies)
+    s.login("Mort", player="Mort2")
+    assert set(s.players) == {"Mort", "Mort2"}
+    assert run.steps[0].label == "login Mort as Mort2"
+    assert clients["stock"][0].sent == ["Mort", scenario.DEFAULT_PASSWORD, "prompt <<%h>>"]
+    with pytest.raises(scenario.ScenarioError, match="already logged in"):
+        s.login("Other", player="Mort2")
+
+
+def test_drop_hangs_up_on_both_servers_and_runs_passes(monkeypatch):
+    """Task 11: ``drop`` closes the player's sockets, as a client that
+    hangs up, and runs passes so each server notices (stock comm.c
+    739-746: the read fails, close_socket)."""
+    s, run = _players_session(
+        {"Mort": ({}, {}), "Imp": ({1: "Mort has lost his link.\n\r"}, {1: "Mort has lost his link.\r\n"})}
+    )
+    closed = []
+    for client in s.players["Mort"].values():
+        client.close = lambda c=client: closed.append(c.server.name)
+    s.drop("Mort")
+    step = run.steps[-1]
+    assert step.label == "Mort: drop" and step.kind == "drop"
+    assert sorted(closed) == ["port", "stock"]
+    assert "Mort" not in s.players
+    assert step.outputs["Imp"]["stock"] == "Mort has lost his link.\n"
+    assert step.total_passes == scenario.DROP_PASSES
+
+
+def test_a_new_connections_close_is_reported_even_if_python_reuses_the_object_id(monkeypatch):
+    """Task 11: the close mark was keyed by id(client). A closed client's
+    object is freed, and the next connection's object may get its id, so
+    its close was never marked "[connection closed]". Each login now gives
+    its connection a number of its own."""
+    s, run = _session({}, {})
+    del s.players["Mort"]
+    replies = ["The game is wizlocked.\n\r"]
+    fakes = {side: _NannyClient(s.servers[side], 1, replies) for side in ("stock", "port")}
+
+    def same_object(side, port, timeout):  # what an id() reuse looks like to the session
+        fake = fakes[side]
+        fake.closed, fake.replies, fake.text = False, list(replies), ""
+        fake.script[s.servers[side].passes + 1] = "By what name do you wish to be known? "
+        fake.closed_at = s.servers[side].passes + 2
+        return fake
+
+    monkeypatch.setattr(scenario, "Client", same_object)
+    s.login("Mort", closes=True)
+    s.login("Mort", closes=True)
+    for step in run.steps:
+        assert step.outputs["Mort"]["stock"].endswith("[connection closed]\n"), step.label
+
+
+def test_send_runs_a_fixed_number_of_passes_and_compares_the_output():
+    """Task 11: ``prompt`` with no argument turns the prompt off, so no
+    sentinel ends the step; ``send`` runs n passes instead."""
+    s, run = _session({1: "You will no longer see prompts.\n\r\n\r"}, {2: "You will no longer see prompts.\r\n\r\n"})
+    s.send("Mort", "prompt", passes=3)
+    step = run.steps[-1]
+    assert step.label == "Mort: prompt" and step.kind == "send"
+    assert s.players["Mort"]["stock"].sent == ["prompt"] and s.players["Mort"]["port"].sent == ["prompt"]
+    assert step.total_passes == 3 and step.passes == {"stock": 3, "port": 3}
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", ["output at passes 2"], ["output at passes 1"])
+    ]
+
+
 def test_prompt_detectors():
     assert scenario.at_sentinel("You smile.\n\n<<20>> ")
     assert scenario.at_sentinel("<<-3>> ")

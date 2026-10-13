@@ -51,7 +51,7 @@ TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
 class StepRecord:
     index: int
     label: str
-    kind: str  # login, cmd, seed, rng, step, drain
+    kind: str  # login, cmd, seed, rng, wait, step, send, drop, drain
     who: str = None
     outputs: dict = field(default_factory=dict)  # player -> {"stock": text, "port": text}
     passes: dict = field(default_factory=dict)  # side -> passes until its end, None if never
