@@ -1158,14 +1158,18 @@ def test_a_snooper_walked_after_the_victim_gets_the_snoop_text_in_the_same_pass(
 def test_a_playing_client_that_hangs_up_is_saved_first(net, quiet_pulses, discord):
     """Stock comm.c 739-746: when a read fails (here, end of file), a
     playing character is saved, then the connection closes. The port's
-    poll drops the client, and on_disconnect saves it (close_lost_socket)."""
+    poll marks the client inactive, and the input pass saves it
+    (close_lost_socket; parity wave 5 Task 5)."""
     pc = make_pc(name="Nethangup", room_vnum=ROOM)
     peer, d = net.accept()
     _play(d, pc)
     assert not os.path.exists(_pfile("Nethangup"))
     try:
         peer.close()
-        net.poll(lambda: d not in merc.descriptor_list)
+        net.poll(lambda: not d.active)
+        assert not os.path.exists(_pfile("Nethangup"))
+        comm.game_pulse()
+        assert d not in merc.descriptor_list
         assert os.path.exists(_pfile("Nethangup"))
         assert pc.desc is None  # link-dead
         assert discord.drain() == []

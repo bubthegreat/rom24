@@ -26,8 +26,10 @@ def _gone(pc):
 # the reset runs before read_from_descriptor fails and the link closes
 # (739-746). A write that fails (795-800) closes the link with no reset.
 # Fix round 1: the port marks a client whose read failed (miniboa's poll
-# catches ConnectionLost) and resets the timer when it closes that link,
-# whether the input pass (lockstep) or the next poll (real time) closes it.
+# catches ConnectionLost) and resets the timer when it closes that link.
+# Since parity wave 5 Task 5 the input pass closes it in real time too:
+# the polls before that pass leave a listed descriptor alone
+# (pyom.on_disconnect).
 
 
 class _Sock:
@@ -111,15 +113,16 @@ def test_a_hang_up_resets_the_idle_timer_in_lockstep(wired, discord):
 
 
 def test_a_hang_up_resets_the_idle_timer_in_real_time(wired, discord):
-    """Real time: miniboa polls several times a pulse, so the next poll's
-    on_disconnect closes the link before any input pass runs."""
+    """Real time: miniboa polls several times a pulse. The next poll's
+    on_disconnect leaves the listed link alone, and the input pass closes
+    it, as stock does (comm.c 731-747; parity wave 5 Task 5)."""
     pc, d, server = wired("Hangerrt")
     pc.timer = 3
     server.poll()  # end of file: the client goes inactive
-    server.poll()  # on_disconnect: comm.close_lost_socket
+    server.poll()  # on_disconnect: the link waits for the input pass
+    assert pc.desc is d
+    comm.game_pulse()  # the input pass: comm.close_lost_socket
     assert pc.desc is None
-    assert pc.timer == 0
-    comm.game_pulse()
     assert pc.timer == 0
     assert discord.drain() == []
 
@@ -144,10 +147,10 @@ def test_every_failed_read_resets_the_idle_timer(wired, discord, loss, closer):
     assert d.input_lost
     if loss == "flood kick":
         assert b"PUT A LID ON IT" in b"".join(d.sock.sent)
-    if closer == "lockstep":
-        comm.game_pulse()
-    else:
-        server.poll()  # on_disconnect: comm.close_lost_socket
+    if closer == "real time":
+        server.poll()  # on_disconnect: the link waits for the input pass
+        assert pc.desc is d
+    comm.game_pulse()  # the input pass: comm.close_lost_socket
     assert pc.desc is None
     assert pc.timer == 0
     assert discord.drain() == []
@@ -162,10 +165,10 @@ def test_a_failed_write_keeps_the_idle_timer(wired, discord, closer):
     d.send("Some output.\n")
     d.socket_send()  # the write fails: miniboa marks the client inactive
     assert not d.active
-    if closer == "input pass":
-        comm.game_pulse()
-    else:
-        server.poll()
+    if closer == "next poll":
+        server.poll()  # on_disconnect: the link waits for the input pass
+        assert pc.desc is d
+    comm.game_pulse()  # the input pass: comm.close_lost_socket
     assert pc.desc is None
     assert pc.timer == 3
     assert discord.drain() == []

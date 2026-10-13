@@ -768,6 +768,9 @@ def test_disconnect_failure_is_reported_to_discord(monkeypatch, booted_world, di
     monkeypatch.setattr(merc, "descriptor_list", [])
     pc = make_pc(name="Reportdrop")
     d = _playing_client(pc, fileno=1)
+    # on_disconnect closes only a descriptor already off the list; a
+    # listed one waits for the input pass (parity wave 5 Task 5).
+    merc.descriptor_list.remove(d)
 
     def broken_act(*args, **kwargs):
         raise RuntimeError("act broke")
@@ -798,9 +801,11 @@ def test_drop_failure_in_playing_branch_still_lets_the_player_reconnect(
     the same instance id; con_read_motd then raised "Instance already
     present in room inventory" on every input until a reboot.
 
-    Here act raises once, on the real drop path (pyom.on_disconnect inside
-    a real poll()). The player then relogs through the real con_get_name and
-    con_get_old_password, and must get the original character back."""
+    Here act raises once, on the real drop path: a real poll() marks the
+    link lost, and the input pass closes it (comm.process_input, since
+    parity wave 5 Task 5). The player then relogs through the real
+    con_get_name and con_get_old_password, and must get the original
+    character back."""
     monkeypatch.setattr(merc, "descriptor_list", [])
     monkeypatch.setattr(settings, "ENCRYPT_PASSWORD", False)
     pc = make_pc(name="Lockedout", room_vnum=3001)
@@ -822,7 +827,9 @@ def test_drop_failure_in_playing_branch_still_lets_the_player_reconnect(
 
     d_old.active = False  # miniboa saw the socket die
     server, _ = _server(monkeypatch, d_old)
-    server.poll()  # on_disconnect(d_old): the guard contains the raise
+    server.poll()  # on_disconnect(d_old): it waits for the input pass
+    assert d_old in merc.descriptor_list
+    comm.process_input()  # close_lost_socket: the guard contains the raise
 
     assert broke == ["$n has lost $s link."]
     posts = discord.drain()

@@ -64,10 +64,14 @@ def process_input():
             # Stock comm.c 739-746: a read that fails (end of file, a read
             # error, the input flood kick) saves a playing character, drops
             # its output and closes the socket here, in the input pass, in
-            # list order. miniboa's poll found it this pass and
-            # deactivated the client; close it now, so the room hears "$n
-            # has lost $s link." in this pass's output, as in stock. The
-            # next poll's on_disconnect then finds nothing left to close.
+            # list order. A miniboa poll since the last pass deactivated
+            # the client; the polls left a listed descriptor to this pass
+            # (pyom.on_disconnect; parity wave 5 Task 5), and a poll
+            # after the first one dropped the client and closed its OS
+            # socket. Close it now, so the room hears "$n has lost $s
+            # link." in this pass's output, and a listener walked before
+            # it gets the message on a line of its own (fcommand reset,
+            # 733; write_to_buffer 1471-1476), as in stock.
             with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
                 close_lost_socket(d)
             continue
@@ -151,8 +155,7 @@ def process_output_pass(out_set=None):
     A failed write saves a playing character and closes the connection
     (795-800, close_lost_socket)."""
     # A descriptor deactivated but still listed lost its socket after the
-    # input pass; the poll's next on_disconnect closes it
-    # (close_lost_socket).
+    # input pass; the next input pass closes it (close_lost_socket).
     walk = [d for d in list(merc.descriptor_list) if d.active]
     if out_set is None:
         writable = {id(d) for d in _writable(walk)}
@@ -759,9 +762,11 @@ def close_lost_socket(d):
     (outtop = 0). Then close_socket.
 
     miniboa's poll hands every inactive client to on_disconnect (pyom),
-    also one that game code already closed. close_socket takes a
-    descriptor off descriptor_list, so such a one gets only close_socket
-    again, which is safe."""
+    also one that game code already closed. on_disconnect leaves a listed
+    descriptor to the input pass, and that close may run after the poll
+    closed the OS socket: the output is dropped first, so nothing is
+    written to it. close_socket takes a descriptor off descriptor_list,
+    so one already closed gets only close_socket again, which is safe."""
     try:
         if d in merc.descriptor_list:
             ch = d.character
@@ -769,8 +774,8 @@ def close_lost_socket(d):
             # readable: stock resets the idle timer first (comm.c 736-738),
             # then the read fails (739-746), so the link-dead body starts
             # its idle count from 0. A failed write (795-800) resets
-            # nothing. In real time the next poll's on_disconnect gets here
-            # before any input pass; in lockstep the input pass does.
+            # nothing. A failed read gets here from the input pass, in
+            # real time and in lockstep alike (pyom.on_disconnect).
             if getattr(d, "input_lost", False) and ch is not None and hasattr(ch, "timer"):
                 ch.timer = 0
             # Stock save_char_obj returns at once for an NPC (save.c

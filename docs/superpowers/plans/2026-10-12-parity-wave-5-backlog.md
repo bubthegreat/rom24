@@ -4,13 +4,6 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
 
 ## Robustness
 
-3. **In real time, a lost link closes between passes** (wave 4 whole-branch review, Minor 2; `src/rom24/pyom.py` `on_disconnect`, called from miniboa's `TelnetServer.poll`).
-   - What happens. miniboa polls several times a pulse. When a client hangs up, the next poll calls `on_disconnect`, and that closes the link at once, between two passes. `fcommand` is still set from the last pass, so write_to_buffer adds no leading line break. So anyone who typed a command in the last pulse sees the line on the prompt line: "<20hp 100m 100mv> Revb has lost his link."
-   - Repro (the review's, on a real-time server with real sockets): two players in one room. One types a command, then the other hangs up within the same pulse. The first player sees "Revb has lost his link." after the prompt, on the same line. The review saw it 6 times out of 6.
-   - Stock. Stock closes a failed read inside the input pass, in descriptor-list order (comm.c 739-746). The input pass resets each descriptor's `fcommand` as it reaches it (comm.c 733), and write_to_buffer adds the leading line break only when `fcommand` is false (comm.c 1471). So only a listener that comes after the closing descriptor in the list (its `fcommand` is not reset yet) and that typed a command in the last pass sees the line without a break.
-   - Suggested fix. Let `on_disconnect` leave a descriptor that is still in `merc.descriptor_list` to the next `process_input` pass, which already closes an inactive descriptor in list order (comm.py:62-72). `on_disconnect` would then close only a descriptor that is no longer listed.
-   - Size: about 10 lines, plus a real-socket test of the prompt line. The I2 timer-reset tests (tests/gameplay/test_diff_fight_events.py) cover both close paths and must still pass.
-
 4. **The prod log level is never applied, and the log files never rotate** (wave 4 final fix wave and its re-review; `src/rom24/__init__.py` 17 and 59-80).
    - The k8s ConfigMaps set `PYROM_LOG_LEVEL` (prod: WARNING). No code reads it. The code reads `ROM24_LOGGING_LEVEL`, and with that unset it logs at DEBUG. So every environment logs at DEBUG today.
    - The `info` and `error` handlers are `RotatingFileHandler`s with no `maxBytes`, so `~/.rom24/info.log` and the error log never rotate. At DEBUG, in a container, the file grows until the pod restarts.
