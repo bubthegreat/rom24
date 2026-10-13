@@ -791,6 +791,7 @@ def compare(stock, rep):
 
     # Helps and socials.
     from rom24 import merc as m
+    from rom24.miniboa import colors
 
     phelps = list(m.help_list)
     for ph in phelps[len(stock.helps):]:
@@ -801,7 +802,11 @@ def compare(stock, rep):
         if sh["keyword"] != ph.keyword or sh["level"] != ph.level:
             rep.add("help-keyword-level", w, (sh["level"], sh["keyword"]), (ph.level, ph.keyword))
             continue
-        rep.text(sh["text"], ph.text, "help-text", w)
+        # The port's help text is read by its colour pass, so a literal
+        # bracket that would read as a code is stored as "[[" or "]]"
+        # (wave 4 Task 12: "[Hit Return to continue]", "[God]"). Compare
+        # the text as the pass prints it (colors.stock_text).
+        rep.text(sh["text"], colors.stock_text(ph.text), "help-text", w)
     psoc = list(m.social_list)
     if [s["name"] for s in stock.socials] != [s.name for s in psoc]:
         rep.add("social-names", "socials", len(stock.socials), len(psoc))

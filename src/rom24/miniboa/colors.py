@@ -46,11 +46,28 @@ to make it easier to edit the actual terminal code
 """
 
 import logging
+import re
 from typing import *
 
 logger = logging.getLogger(__name__)
 
 from collections import namedtuple
+
+# Stock text (parity wave 4, Task 12). Stock ROM 2.4b6 has no colour codes:
+# send_to_char and page_to_char (comm.c) write text byte for byte, so "[H"
+# in a help ("[Hit Return to continue]") or in what a player types prints
+# as written. The port's own strings still write "[" and "]" as "[[" and
+# "]]" (the pyom escapes below), so with colour codes off
+# (settings.COLOR_CODES) only those two escapes are read. Left to right in
+# one pass, as the full map reads them: "[[[" gives "[[".
+STOCK_ESCAPES = {"[[": "[", "]]": "]"}
+_STOCK_ESCAPE_RE = re.compile(r"\[\[|\]\]")
+
+
+def stock_text(text: str) -> str:
+    """``text`` as stock prints it: the port's "[[" and "]]" escapes read
+    as "[" and "]", every other character as it is."""
+    return _STOCK_ESCAPE_RE.sub(lambda match: STOCK_ESCAPES[match.group(0)], text)
 
 TERMINAL_TYPES = (
     "unknown",

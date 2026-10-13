@@ -56,7 +56,8 @@ from typing import *
 logger = logging.getLogger(__name__)
 
 
-from rom24.miniboa.colors import TERMINAL_TYPES, COLOR_MAP
+from rom24 import settings
+from rom24.miniboa.colors import TERMINAL_TYPES, COLOR_MAP, stock_text
 
 _TTYPE_MAP = {"tinyfugue": "ansi"}
 
@@ -124,6 +125,10 @@ def color_convert(text: Optional[str] = None, input_type="pyom", output_type="an
         return text
     if input_type is None or input_type == "unknown" or input_type not in COLOR_MAP:
         return text
+    if input_type == "pyom" and not settings.COLOR_CODES:
+        # Stock text: no colour codes, only the port's "[[" and "]]"
+        # escapes (colors.stock_text; settings.COLOR_CODES).
+        return stock_text(text)
     if output_type is not None and output_type not in TERMINAL_TYPES:
         output_type = None
 
@@ -183,6 +188,19 @@ def escape(text: str, input_type="pyom"):
         text = text.replace("^", "^^")
         text = text.replace("`", "``")
     return text
+
+
+def as_typed(text):
+    """Text from a player (or any data) to put in port text, so that it
+    prints as written. The port writes its own literal brackets as "[["
+    and "]]", and the colour pass reads those escapes even with colour
+    codes off (settings.COLOR_CODES). Stock has no escapes, so with colour
+    codes off the data's brackets are doubled here and the pass gives them
+    back as typed. With colour codes on, the text is left as it is, so a
+    player's colour codes work."""
+    if settings.COLOR_CODES or not isinstance(text, str):
+        return text
+    return escape(text, "pyom")
 
 
 def remap_ttype(ttype: str):
