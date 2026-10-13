@@ -154,6 +154,24 @@ def test_an_allow_must_quote_its_ruling():
     allowlist.Allow("*", ["x"], ["y"], RULING)
 
 
+def test_an_allow_kind_must_name_a_real_hunk_kind():
+    for bad in (None, "port-only", "timeing"):
+        with pytest.raises(ValueError, match="kind"):
+            allowlist.Allow("*", ["x"], ["y"], RULING, kind=bad)
+    for good in ("*", "port only", "port*", "timing", "rng", "changed", "stock only"):
+        allowlist.Allow("*", ["x"], ["y"], RULING, kind=good)
+
+
+def test_a_line_regex_covers_a_lone_cr_only_when_it_names_it():
+    """A lone CR moves the cursor back on a real terminal; a trailing ".*"
+    must not quietly cover the text after it."""
+    hunk = normalize.Hunk("changed", ["Hello\rWorld"], ["Hello"])
+    loose = allowlist.Allow("*", [r"Hello.*"], [r"Hello"], RULING)
+    named = allowlist.Allow("*", [r"Hello\rWorld"], [r"Hello"], RULING)
+    assert allowlist.find("smoke", hunk, [loose]) is None
+    assert allowlist.find("smoke", hunk, [named]) is named
+
+
 def test_an_allow_matches_by_scenario_glob_kind_and_each_line_in_full():
     allow = allowlist.Allow("smoke*", [r"Port says \w+"], [r"Stock says \w+"], RULING)
     hunk = _hunk("Port says hi", "Stock says hi")
@@ -407,11 +425,39 @@ def test_steps_and_drains_with_output_at_the_same_passes_have_no_timing_hunk():
 def test_output_that_arrives_at_different_passes_in_a_step_or_drain_is_a_timing_hunk():
     for kind in ("step", "drain"):
         step = _step(1, "final drain", kind=kind, port="Boo\n", stock="Boo\n", passes=(60, 60))
-        step.arrivals = {"Mort": {"stock": [10, 10], "port": [12, 12]}}
+        step.arrivals = {"Mort": {"stock": [10], "port": [12]}}
         hunks = report.analyze(_run(step), allows=[]).hunks
         assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
-            ("timing", "Mort", ["output at passes 12 to 12"], ["output at passes 10 to 10"])
+            ("timing", "Mort", ["output at passes 12"], ["output at passes 10"])
         ], kind
+
+
+def test_output_at_different_middle_passes_is_a_timing_hunk():
+    step = _step(1, "step 12", kind="step", port="a\nb\nc\n", stock="a\nb\nc\n", passes=(12, 12))
+    step.arrivals = {"Mort": {"stock": [3, 7, 12], "port": [3, 9, 12]}}
+    hunks = report.analyze(_run(step), allows=[]).hunks
+    assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", ["output at passes 3 9 12"], ["output at passes 3 7 12"])
+    ]
+
+
+def test_arrival_passes_are_written_as_runs():
+    step = _step(1, "step 9", kind="step", passes=(9, 9))
+    step.arrivals = {"Mort": {"stock": [1, 2, 3, 5, 7, 8], "port": []}}
+    hunks = report.analyze(_run(step), allows=[]).hunks
+    assert [(h.hunk.port, h.hunk.stock) for h in hunks] == [(["no output"], ["output at passes 1-3 5 7-8"])]
+
+
+def test_a_seed_step_at_different_passes_is_a_timing_hunk_in_the_report():
+    """The session refuses such a seed (a harness failure); the failed
+    step still goes in the report, and must show the timing."""
+    step = _step(1, "Imp: rngseed 5", kind="seed", who="Imp", passes=(1, 3))
+    assert [h.hunk.kind for h in report.analyze(_run(step), allows=[]).hunks] == ["timing"]
+
+
+def test_a_seed_step_whose_prompt_came_at_pass_two_is_a_lag():
+    analysis = report.analyze(_run(_step(1, "Imp: rngseed 5", kind="seed", who="Imp", passes=(2, 2))), allows=[])
+    assert analysis.steps[0].lagged is True
 
 
 def test_a_command_whose_prompt_came_after_pass_one_is_flagged_lagged():
@@ -543,8 +589,11 @@ class _FakeClient:
         self.sent.append(line)
 
     closed_at = None
+    late = None  # pass -> text that only a waiting read (the end-of-step grace) picks up
 
     def pump(self, wait=0.0):
+        if wait and self.late and self.server.passes in self.late:
+            self.text += self.late.pop(self.server.passes)
         parts = self.script.pop(self.server.passes, "")
         for part in [parts] if isinstance(parts, str) else parts:
             if isinstance(part, str):
@@ -559,13 +608,20 @@ class _FakeClient:
 
 
 def _session(stock_script, port_script, cap=200):
+    return _players_session({"Mort": (stock_script, port_script)}, cap=cap)
+
+
+def _players_session(scripts, cap=200):
+    """A session with fake servers and one fake player per name:
+    ``scripts`` maps a name to its (stock script, port script)."""
     servers = {"stock": _FakeServer("stock"), "port": _FakeServer("port")}
     run = report.RunRecord(scenario="unit", seed=1, epoch=0)
     s = scenario.Session(servers, run, timeout=1, cap=cap)
-    s.players["Mort"] = {
-        "stock": _FakeClient(servers["stock"], stock_script),
-        "port": _FakeClient(servers["port"], port_script),
-    }
+    for name, (stock_script, port_script) in scripts.items():
+        s.players[name] = {
+            "stock": _FakeClient(servers["stock"], stock_script),
+            "port": _FakeClient(servers["port"], port_script),
+        }
     return s, run
 
 
@@ -668,20 +724,67 @@ def test_wait_out_sends_an_empty_line_and_compares_the_wait_length():
     assert analysis.steps[0].lagged is False, "waiting is what wait_out is for"
 
 
-def test_step_and_drain_record_when_each_servers_output_arrived():
-    s, run = _session({3: "Boo\n\r", 7: "Boo\n\r"}, {3: "Boo\r\n", 9: "Boo\r\n"})
-    s.step(10)
-    assert run.steps[-1].arrivals == {"Mort": {"stock": [3, 7], "port": [3, 9]}}
+def test_step_and_drain_record_every_pass_that_brought_output():
+    s, run = _session({3: "Boo\n\r", 7: "Boo\n\r", 12: "Boo\n\r"}, {3: "Boo\r\n", 9: "Boo\r\n", 12: "Boo\r\n"})
+    s.step(12)
+    assert run.steps[-1].arrivals == {"Mort": {"stock": [3, 7, 12], "port": [3, 9, 12]}}
+    assert [h.hunk.kind for h in report.analyze(run, allows=[]).hunks] == ["timing"]
     s, run = _session({12: "Late\n\r"}, {14: "Late\r\n"})
     s.drain()
-    assert run.steps[-1].arrivals == {"Mort": {"stock": [12, 12], "port": [14, 14]}}
+    assert run.steps[-1].arrivals == {"Mort": {"stock": [12], "port": [14]}}
     assert [h.hunk.kind for h in report.analyze(run, allows=[]).hunks] == ["timing"]
+
+
+def test_late_bytes_of_the_last_pass_count_as_arriving_in_it():
+    s, run = _session({}, {2: "x\r\n"})
+    s.players["Mort"]["stock"].late = {2: "x\n\r"}
+    s.step(2)
+    assert run.steps[-1].arrivals == {"Mort": {"stock": [2], "port": [2]}}
+
+
+def test_a_bystanders_output_at_different_passes_inside_wait_out_is_a_timing_hunk():
+    s, run = _players_session(
+        {
+            "Mort": ({3: "\n\r<<20>> "}, {3: "\r\n<<20>> "}),
+            "Imp": ({2: "The guard leaves north.\n\r"}, {3: "The guard leaves north.\r\n"}),
+        }
+    )
+    s.wait_out("Mort")
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", "Imp", ["output at passes 3"], ["output at passes 2"])
+    ]
+
+
+def test_a_bystanders_output_at_different_passes_inside_a_lagged_cmd_is_a_timing_hunk():
+    s, run = _players_session(
+        {
+            "Mort": ({4: "You look.\n\r<<20>> "}, {4: "You look.\r\n<<20>> "}),
+            "Imp": ({1: "Boo\n\r", 3: "Boo\n\r"}, {1: "Boo\r\n", 2: "Boo\r\n"}),
+        }
+    )
+    s.cmd("Mort", "look")
+    analysis = report.analyze(run, allows=[])
+    assert analysis.steps[0].lagged is True
+    assert [(h.hunk.kind, h.player, h.hunk.port, h.hunk.stock) for h in analysis.hunks] == [
+        ("timing", "Imp", ["output at passes 1-2"], ["output at passes 1 3"])
+    ]
+
+
+def test_the_step_players_own_arrivals_are_not_compared_twice_in_a_timed_step():
+    """Its end pass is compared already ("ended at pass N")."""
+    s, run = _session({1: "You smile.\n\r<<20>> "}, {2: "You smile.\r\n<<20>> "})
+    s.cmd("Mort", "smile")
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.hunk.kind, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("timing", ["ended at pass 2"], ["ended at pass 1"])
+    ]
 
 
 def test_a_pass_that_brings_only_a_telnet_sequence_counts_as_output():
     s, run = _session({2: [["GA"]]}, {})
     s.step(3)
-    assert run.steps[-1].arrivals == {"Mort": {"stock": [2, 2]}}
+    assert run.steps[-1].arrivals == {"Mort": {"stock": [2]}}
 
 
 def test_each_step_keeps_only_its_own_telnet_sequences_with_their_place():

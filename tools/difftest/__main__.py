@@ -25,6 +25,7 @@ from tools.difftest import allowlist, report, scenario, servers
 DEFAULT_SEED = 7
 DEFAULT_EPOCH = 1700000000
 REPO = pathlib.Path(__file__).resolve().parents[2]
+PORT_SOURCES = ("src/rom24", "src/packs", "src/areas", "src/area")
 
 
 def _git(*args):
@@ -40,9 +41,10 @@ def _port_version():
     if head is None or head.returncode != 0:
         return "unknown"
     text = "git %s" % head.stdout.strip()
-    dirty = _git("diff", "--quiet", "HEAD", "--", "src/rom24", "src/packs")
+    # Everything the port runs from: code, packs and area data.
+    dirty = _git("diff", "--quiet", "HEAD", "--", *PORT_SOURCES)
     if dirty is not None and dirty.returncode == 1:
-        text += " + uncommitted changes in src/rom24 or src/packs"
+        text += " + uncommitted changes in %s" % ", ".join(PORT_SOURCES)
     return text
 
 

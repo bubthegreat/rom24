@@ -30,7 +30,11 @@ from tools.difftest import allowlist, normalize
 SIDES = ("stock", "port")
 TIMED = ("cmd", "seed", "rng", "wait")  # steps that end at a prompt the step's own line asked for
 LAG_KINDS = ("cmd", "seed", "rng")  # a late prompt is a lag; for "wait" (wait_out) waiting is the point
-ARRIVAL_KINDS = ("step", "drain")  # steps that compare when each server's output came
+# Every step compares, for each player, the passes that brought output on
+# each server. In a timed step and a login, the step's own player is left
+# out: its end pass ("ended at pass N") or its nanny rounds are compared
+# already.
+OWN_TIMING_KINDS = TIMED + ("login",)
 RNG_RE = re.compile(r"RNG calls: \d+")
 TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
 
@@ -48,7 +52,7 @@ class StepRecord:
     seed: int = None
     rounds: dict = None  # login: side -> passes to each nanny prompt, round by round
     ends: dict = field(default_factory=dict)  # side -> how the step ended: "prompt", "pager" or "closed"
-    arrivals: dict = field(default_factory=dict)  # player -> side -> [first, last] pass with output
+    arrivals: dict = field(default_factory=dict)  # player -> side -> every pass that brought output
     iac: dict = field(default_factory=dict)  # player -> side -> telnet sequences, by name
     note: str = ""
 
@@ -158,11 +162,12 @@ def analyze(run, allows=None):
         timing = _timing_hunk(step)
         if timing is not None:
             add(step.who, timing)
-        if step.kind in ARRIVAL_KINDS:
-            for player, sides in step.arrivals.items():
-                stock, port = sides.get("stock"), sides.get("port")
-                if stock != port:
-                    add(player, normalize.Hunk("timing", [_arrival(port)], [_arrival(stock)]))
+        for player, sides in step.arrivals.items():
+            if player == step.who and step.kind in OWN_TIMING_KINDS:
+                continue
+            stock, port = list(sides.get("stock") or []), list(sides.get("port") or [])
+            if stock != port:
+                add(player, normalize.Hunk("timing", [_arrival(port)], [_arrival(stock)]))
 
         for player, out in step.outputs.items():
             port, stock = out.get("port", ""), out.get("stock", "")
@@ -188,8 +193,19 @@ def analyze(run, allows=None):
     return Analysis(steps, run.failure)
 
 
-def _arrival(span):
-    return "no output" if not span else "output at passes %d to %d" % (span[0], span[1])
+def _arrival(passes):
+    """ "output at passes 1-3 5 7-8": runs of passes, or "no output"."""
+    if not passes:
+        return "no output"
+    runs = []
+    start = prev = passes[0]
+    for cur in passes[1:]:
+        if cur != prev + 1:
+            runs.append((start, prev))
+            start = cur
+        prev = cur
+    runs.append((start, prev))
+    return "output at passes " + " ".join(str(a) if a == b else "%d-%d" % (a, b) for a, b in runs)
 
 
 def _timing_hunk(step):

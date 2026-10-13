@@ -5,12 +5,14 @@ covers one diff hunk when all of these match:
 
 - ``scenario_glob`` matches the scenario name (fnmatch);
 - ``kind`` matches the hunk kind ("changed", "port only", "stock only",
-  "rng", "timing"; fnmatch, so "*" is any kind);
+  "rng", "timing"; fnmatch, so "*" is any kind). A kind that matches none
+  of them is refused;
 - ``port_lines`` is a list of line regexes, one per line of the port's
   side of the hunk. The counts must be equal, and each regex must
   ``re.fullmatch`` its own line (no DOTALL). So no regex can reach into a
   neighbouring line, and ``[]`` (no lines) differs from ``[""]`` (one
-  blank line);
+  blank line). A line holding a lone CR matches only a regex that names
+  the CR (``\\r``);
 - ``stock_lines`` matches stock's side the same way.
 
 The per-line match matters: difflib merges neighbouring changed lines
@@ -67,9 +69,21 @@ def quotes(reason):
     return [a or b for a, b in QUOTE_RE.findall(reason)]
 
 
+HUNK_KINDS = ("changed", "port only", "stock only", "rng", "timing")
+
+
+def _line_match(regex, line):
+    """``regex`` matches all of ``line``. A line holding a lone CR (which
+    moves a real terminal's cursor back) matches only a regex that names
+    the CR, so a trailing ".*" cannot quietly cover text after it."""
+    if "\r" in line and "\\r" not in regex and "\r" not in regex:
+        return False
+    return re.fullmatch(regex, line) is not None
+
+
 def _lines_match(regexes, lines):
     """One regex per line, in order; each must match its whole line."""
-    return len(regexes) == len(lines) and all(re.fullmatch(rx, line) is not None for rx, line in zip(regexes, lines))
+    return len(regexes) == len(lines) and all(_line_match(rx, line) for rx, line in zip(regexes, lines))
 
 
 @dataclass(frozen=True)
@@ -86,6 +100,8 @@ class Allow:
             if not isinstance(side, (list, tuple)) or not all(isinstance(rx, str) for rx in side):
                 raise ValueError("%s must be a list of line regexes, one per line: %r" % (name, side))
             object.__setattr__(self, name, tuple(side))
+        if not isinstance(self.kind, str) or not any(fnmatch.fnmatchcase(k, self.kind) for k in HUNK_KINDS):
+            raise ValueError("Allow kind %r matches no hunk kind (%s)" % (self.kind, ", ".join(HUNK_KINDS)))
         rulings = ruling_text()
         if not any(len(_squash(q)) >= MIN_QUOTE and _squash(q) in rulings for q in quotes(self.reason)):
             raise ValueError(

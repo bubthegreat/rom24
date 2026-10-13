@@ -20,16 +20,19 @@ second step for the prompt, ``make_imp`` adds several):
   passes. Each server's pass count goes in the report; the text is what
   is compared.
 - ``s.wait_out(who)`` sends an empty line and waits for its prompt, as a
-  "wait" step. Stock turns the empty line into " " (comm.c 1344-1345) and
-  runs it only once the wait state is over (comm.c 724-726), so the
+  "wait" step. Stock turns the empty line into " " (comm.c 1153-1154) and
+  runs it only once the wait state is over (comm.c 753-757), so the
   step's pass count is the wait length on each server, and a different
   wait gives a timing hunk. Call it after any command that sets a wait
   state, before that player's next command (Global Constraints: "Sweep
   scenarios wait out lag").
-- ``s.step(n)`` runs n passes and records any output, with the first and
-  last pass at which each server's output came for each player. Output
-  that came at different passes gives a timing hunk. The final drain
-  records the same.
+- ``s.step(n)`` runs n passes and records any output.
+
+Every step records, for each player and each server, every pass that
+brought output (text or telnet). Output that came at different passes
+gives a timing hunk, in every kind of step. In a timed step (cmd, wait,
+seed, rng) and a login, the step's own player is left out: its end pass
+or its nanny rounds are compared already.
 - ``s.seed(n)`` sends ``rngseed n`` as the imp on both servers. If the
   two servers run it at different passes, the generators are not seeded
   in step, and that is a harness failure.
@@ -243,8 +246,9 @@ class Session:
 
     def _arrived(self, step, name, side):
         """Output for ``name`` came from ``side`` in the step's latest pass."""
-        span = step.arrivals.setdefault(name, {}).setdefault(side, [step.total_passes, step.total_passes])
-        span[1] = step.total_passes
+        passes = step.arrivals.setdefault(name, {}).setdefault(side, [])
+        if not passes or passes[-1] != step.total_passes:
+            passes.append(step.total_passes)
 
     def _until(self, step, done, what, record=True):
         """Run passes until ``done(side)`` holds for both servers. Returns
@@ -386,7 +390,7 @@ class Session:
 
     def wait_out(self, who):
         """Send an empty line and wait for its prompt: the step's passes
-        are the wait length (stock comm.c 1344-1345 and 724-726)."""
+        are the wait length (stock comm.c 1153-1154 and 753-757)."""
         return self._command(who, "", "wait", label="%s: wait_out" % who)
 
     def _command(self, who, line, kind, label=None):
