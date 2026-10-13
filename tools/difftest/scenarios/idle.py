@@ -1,7 +1,7 @@
 """The idle lockstep sweep of the update loops (parity wave 4, Task 10).
 
 One imp waits in a quiet room while both servers run 4,000 passes (about
-16 game hours: PULSE_TICK is 60 seconds of 4 passes), with an rngcheck
+16 game hours: PULSE_TICK is 240 passes, 60 seconds of 4), with an rngcheck
 every 4 passes (3 idle passes, then the rngstat pass). Nothing but the
 update loops draws in those passes: update.c update_handler runs
 area_update, song_update, mobile_update, violence_update, weather_update,
@@ -10,8 +10,7 @@ names the pulse whose update drew differently.
 
 The quiet room is Midgaard's Park Entrance (3105): outdoors, so the imp
 sees weather_update's messages, and ROOM_NO_MOB with no reset, so no mob
-walks in (act_move.c move_char refuses an NPC there; update.c
-mobile_update's wander checks it too).
+wanders in (update.c 447, mobile_update's wander test).
 
 Then the census: the imp visits each room that an 'M' reset fills, in
 stock area order, and `goto` shows it (act_wiz.c do_goto ends with

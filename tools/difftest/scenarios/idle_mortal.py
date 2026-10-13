@@ -2,7 +2,7 @@
 
 The ``idle`` scenario's imp reaches only part of the update loops: stock
 update.c char_update skips the light, the idle timer, the void and the
-conditions for an immortal (update.c 662-707: `ch->level <
+conditions for an immortal (update.c 662-705: `ch->level <
 LEVEL_IMMORTAL`), gain_condition returns at once for one (update.c
 337-338), and aggr_update skips one (update.c 1016-1020). So here a new
 mortal waits too, with no input at all for 4,000 passes, while the imp
@@ -12,19 +12,19 @@ of those paths draws or speaks within the 16 game hours:
 - hit_gain and mana_gain draw for a PC below its maximum (update.c
   147-285): `set char` raises the mortal's maximums far above its points;
 - conditions: low hunger, thirst and drunk give "You are hungry.",
-  "You are thirsty." and "You are sober." (update.c 333-368);
-- a torch with 7 hours left flickers and goes out (update.c 664-678);
+  "You are thirsty." and "You are sober." (update.c 333-366);
+- a torch with 7 hours left flickers and goes out (update.c 664-679);
 - affects with different durations tick down, draw number_range(0, 4)
-  each hour, and wear off with their messages (update.c 712-731); calm
+  each hour, and wear off with their messages (update.c 707-733); calm
   (on everyone in the room, the imp too) gives two affects of one type
   that end in the same hour, so the paf_next rule for the message runs
   (update.c 720-722);
 - objects with a timer decay, one carried and three on the floor; two
   of them end in the same hour, so the order of their messages is the
   order obj_update walks object_list (newest first: db.c create_object
-  prepends);
+  prepends; decay is update.c 903-981);
 - a fireproofed lantern on the floor: its affect ticks and draws in
-  obj_update too, and wears off with its message (update.c 861-893);
+  obj_update too, and wears off with its message (update.c 863-900);
 - after 12 hours with no input, the mortal goes to the void (update.c
   684-699), and returns when it types again (comm.c stop_idling);
 - aggr_update runs every pass for the mortal's room (update.c
@@ -36,7 +36,7 @@ of those paths draws or speaks within the 16 game hours:
 
 The quiet room is the same as ``idle``'s: Midgaard's Park Entrance
 (3105), outdoors, ROOM_NO_MOB, no reset. The imp casts at level 60 after
-`set skill` (a warrior imp knows no spells: magic.c do_cast 352-358) and
+`set skill` (a warrior imp knows no spells: magic.c do_cast 322-330) and
 waits out each cast's lag (Global Constraints: "Sweep scenarios wait
 out lag"). Stock has no mset or sset in its command table: it reaches
 them through `set char` and `set skill` (act_wiz.c do_set).
