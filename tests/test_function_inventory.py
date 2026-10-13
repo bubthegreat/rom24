@@ -16,8 +16,21 @@ import os
 import subprocess
 import sys
 
+import pytest
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(REPO, "tools", "stock_audit", "function_inventory.py")
+# The tool reads stock C from here (tools/stock_audit/audit_tables.py STOCK;
+# ROM_STOCK_SRC overrides it). The tree is git-ignored, so a clean checkout
+# has none, and every test here needs it (wave 4 final review Minor 5).
+STOCK_SRC = os.environ.get(
+    "ROM_STOCK_SRC", os.path.join(REPO, ".superpowers", "ref", "rom24b6", "src")
+)
+pytestmark = pytest.mark.skipif(
+    not os.path.isfile(os.path.join(STOCK_SRC, "merc.h")),
+    reason="needs the git-ignored stock C source: %s is missing"
+    " (ROM_STOCK_SRC overrides the path)" % os.path.join(STOCK_SRC, "merc.h"),
+)
 
 
 def run_tool(*args):
