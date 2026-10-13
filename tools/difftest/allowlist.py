@@ -621,3 +621,20 @@ ALLOWS += [
     # dump's mem.dmp (imm_world): the byte sizes and free counts.
     DumpSizesAllow("imm_world", _DUMP_SIZES, step="files: mem.dmp*"),
 ]
+
+# Task 15 fix round 1: the "Out-of-range sector" ruling (doors_moves, the
+# four moves into and out of immort.are 1221 and sewer.are 7426). The port
+# charges 1 move point (SECT_INSIDE); stock's out-of-bounds read gives -6 in
+# this build, so Walker gains 2. Only that one `report` line, exactly.
+ALLOWS += [
+    Allow(
+        "doors_moves",
+        [r"You say 'I have 562/562 hp 200/200 mana 199/200 mv 51000 xp\.'"],
+        [r"You say 'I have 562/562 hp 200/200 mana 202/200 mv 51000 xp\.'"],
+        'STOCK-BUILD. Out-of-range sector: "the port treats a negative sector as SECT_INSIDE (move cost 1)". '
+        "Stock move_char (act_move.c 168-169) reads movement_loss[-1] for immort.are 1221 and sewer.are 7426: "
+        "-6 in this build.",
+        kind="changed",
+        step="Walker: report",
+    ),
+]
