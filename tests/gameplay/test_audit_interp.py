@@ -207,7 +207,7 @@ def test_an_unknown_command_says_huh_with_detailed_invalid_commands_off(
     booted_world, discord, monkeypatch
 ):
     """The port's DETAILED_INVALID_COMMANDS toggle (an owner decision, wave-4
-    backlog). With it off, interp.c 457 "Huh?" is printed."""
+    backlog). With it off, interp.c 460 "Huh?" is printed."""
     from rom24 import settings
 
     monkeypatch.setattr(settings, "DETAILED_INVALID_COMMANDS", False)

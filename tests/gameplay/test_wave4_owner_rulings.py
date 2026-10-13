@@ -63,7 +63,7 @@ def test_damage_lines_show_a_number_when_the_toggle_is_on(booted_world, discord,
 
 
 def test_unknown_command_says_huh_by_default(booted_world, discord):
-    """interp.c 457: an unknown command gives "Huh?\\n".
+    """interp.c 460: an unknown command gives "Huh?\\n".
     DETAILED_INVALID_COMMANDS is a port extra, off by default."""
     pc = make_pc(name="Huhdefault", room_vnum=ROOM)
     try:
@@ -77,7 +77,7 @@ def test_unknown_command_names_itself_when_the_toggle_is_on(booted_world, discor
     """handler_pc.py interpret: with DETAILED_INVALID_COMMANDS on, a player
     (not a mob) gets "Huh? '<word>' is not a valid command." instead of
     stock's "Huh?". The line ends "\n", as stock's "Huh?\n" does
-    (interp.c 457). Without it the prompt ran onto that line (final review
+    (interp.c 460). Without it the prompt ran onto that line (final review
     Minor 7)."""
     monkeypatch.setattr(settings, "DETAILED_INVALID_COMMANDS", True)
     pc = make_pc(name="Huhon", room_vnum=ROOM)

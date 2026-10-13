@@ -1099,7 +1099,7 @@ class Pc(living.Living):
             if not Pc.check_social(self, command, argument):
                 # DETAILED_INVALID_COMMANDS is a port toggle (an owner
                 # decision, wave-4 backlog) for players only; stock's text
-                # is "Huh?\n" (interp.c 457), and this text ends "\n" too.
+                # is "Huh?\n" (interp.c 460), and this text ends "\n" too.
                 if settings.DETAILED_INVALID_COMMANDS and not self.is_npc():
                     # TODO: Levenshtein distance over cmd_table, also add a wait_state to prevent horrors
                     self.send("Huh? '%s' is not a valid command.\n" % command)

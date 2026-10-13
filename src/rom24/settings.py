@@ -95,7 +95,7 @@ def _env_on(name):
 # Backlog item 1: a damage line ends " (N)" (fight.c dam_message 1967-2079).
 SHOW_DAMAGE_NUMBERS = _env_on("PYROM_SHOW_DAMAGE_NUMBERS")
 # Backlog item 24: an unknown command names itself instead of stock's "Huh?"
-# (interp.c 457).
+# (interp.c 460).
 DETAILED_INVALID_COMMANDS = _env_on("PYROM_DETAILED_INVALID_COMMANDS")
 # Backlog item 6: a bare "look <container>" lists its contents like
 # "look in <container>" (act_info.c 1111-1198 does not).
