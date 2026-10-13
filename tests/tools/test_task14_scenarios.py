@@ -181,6 +181,9 @@ def test_the_charmed_casts_order_and_switch():
     fight_specs.charm_section(probe, fx.Arena(probe, 1))
     charms = [i for i, c in enumerate(probe.calls) if c[0] == "cmd" and c[2].startswith("cast 'charm person'")]
     adoring = "Magpie looks at you with adoring eyes.\n"
+    # The targets sleep first, so a failed charm angers no one.
+    assert ("cmd", fight_specs.MAGE, "sleep") in probe.calls
+    assert ("cmd", fx.IMP, "force foe sleep") in probe.calls
     s = Recorder({charms[0]: {fx.IMP: adoring}})
     fight_specs.charm_section(s, fx.Arena(s, 1))
     lines = [c for c in s.calls if c[0] in ("cmd", "wait")]
@@ -188,8 +191,9 @@ def test_the_charmed_casts_order_and_switch():
     assert lines[order + 1 : order + 3] == [("wait", fx.IMP), ("wait", fight_specs.MAGE)]
     assert ("cmd", fx.IMP, "order Magpie cast 'magic missile' Harnessimp") in lines
     switch = lines.index(("cmd", fx.IMP, "switch foe"))
-    assert lines[switch + 1 : switch + 6] == [
+    assert lines[switch + 1 : switch + 7] == [
         ("wait", fx.IMP),
+        ("cmd", fx.IMP, "wake"),
         ("cmd", fx.IMP, "cast 'magic missile' Harnessimp"),
         ("wait", fx.IMP),
         ("cmd", fx.IMP, "return"),
