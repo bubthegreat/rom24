@@ -84,6 +84,8 @@
     - The connection greeting art.
   - *Area progs:* the demo progs on the stock Midgaard wizard (3000) are removed. The prog hooks stay as extension points, and they draw no random number while no prog is registered (item 4).
   - *Telnet GA:* sent as stock does it: after the prompt in process_output, only for COMM_TELNET_GA (item 26).
+  - *Line ends:* the port sends every line end as "\r\n" (miniboa); stock's occasional bare "\n" (for example act_wiz.c 1448-1499) is not copied (ruled 2026-10-12, Task 8 fix round 1).
+  - *Sweep scenarios wait out lag:* after any command that sets a wait state, a scenario steps past the wait (`s.step(n)`) before that player's next command, so no reply is filed under the wrong step (ruled 2026-10-12, Task 8 fix round 1).
   - *Saved data, repaired once on load* (Task 3):
     - trust 1 on a character above level 1 becomes 0 (item 23);
     - condition [48, 48, 48, 0] becomes [0, 48, 48, 48] (item 36);
