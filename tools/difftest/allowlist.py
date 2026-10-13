@@ -338,6 +338,18 @@ ALLOWS += [
     Allow(
         "communication", ["output at passes 1"], ["no output"], _GUILD, kind="timing", step="Harnessimp: guild * rom"
     ),
+    # Task 13 (skills), "guild Pilfer rom": the thief joins a clan, since
+    # stock do_steal fails for a thief outside one (act_obj.c 2184-2187).
+    # The port tells the new member, with its prompt.
+    Allow(
+        "skills",
+        _exact("You are now a member of clan Rom.", "") + [_PROMPT],
+        [],
+        _GUILD,
+        kind="port only",
+        step="Harnessimp: guild Pilfer rom",
+    ),
+    Allow("skills", ["output at passes 1"], ["no output"], _GUILD, kind="timing", step="Harnessimp: guild Pilfer rom"),
     # help_keywords, the helps the port adds for immortal commands: its own
     # debug and sset, and stock's owhere (steps 668, 670 and 671).
     Allow(
