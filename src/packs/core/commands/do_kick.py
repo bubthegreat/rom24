@@ -17,8 +17,8 @@ def do_kick(ctx):
         return
 
     ctx.wait(ctx.skill_beats("kick"))
-    # Stock number_percent() returns 1..100 inclusive; rand(1, 99) is 1..99.
-    if ctx.skill("kick") > ctx.rand(1, 100):
+    # Stock fight.c 2958: `if ( get_skill(ch,gsn_kick) > number_percent())`.
+    if ctx.skill("kick") > ctx.percent():
         ctx.damage(victim, ctx.rand(1, ch.level), "kick", api.DAM_BASH, True)
         ctx.improve("kick", True, 1)
     else:

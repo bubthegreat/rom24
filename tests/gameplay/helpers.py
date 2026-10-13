@@ -124,7 +124,8 @@ def pin_range(monkeypatch, roll):
     that draws. The calls stock answers without a draw (0 and 0 gives 0;
     b <= a gives a, db.c 2959-2963) keep their stock answer, so roll only
     ever sees a < b. dice() rolls through number_range, so it is pinned
-    too."""
+    too. number_percent() draws exactly as number_range(1, 100) does
+    (db.c 2979-2986), so it is pinned as roll(1, 100)."""
 
     def number_range(a, b):
         if a == 0 and b == 0:
@@ -134,6 +135,7 @@ def pin_range(monkeypatch, roll):
         return roll(a, b)
 
     monkeypatch.setattr(game_utils, "number_range", number_range)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: roll(1, 100))
 
 
 def pin_bits(monkeypatch, roll):

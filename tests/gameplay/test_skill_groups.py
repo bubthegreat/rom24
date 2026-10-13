@@ -190,6 +190,7 @@ def test_one_check_improve_and_a_pc_dodge_uses_it(booted_world, monkeypatch, dis
     calls = []
     monkeypatch.setattr(pc, "check_improve", lambda *args: calls.append(args))
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
 
     assert fight.check_dodge(attacker, pc) is True
     assert calls == [("dodge", True, 6)]

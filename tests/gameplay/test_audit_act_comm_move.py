@@ -641,13 +641,12 @@ def test_pick_rolls_once_and_a_failed_roll_leaves_the_lock(monkeypatch, discord,
     skill prints "You failed." and leaves the lock (test gap)."""
     rolls = []
 
-    def roll(lo, hi):
-        if (lo, hi) == (1, 100):
-            rolls.append(1)
-            return 100
-        return lo
+    def roll():
+        rolls.append(1)
+        return 100
 
-    monkeypatch.setattr(game_utils, "number_range", roll)
+    monkeypatch.setattr(game_utils, "number_percent", roll)
+    monkeypatch.setattr(game_utils, "number_range", lambda lo, hi: lo)
     pc = make_pc(name="Pickroller", room_vnum=HQ, level=30)
     others = [make_pc(name="Pickwatch%d" % i, room_vnum=HQ) for i in range(3)]
     pc.learned["pick lock"] = 50

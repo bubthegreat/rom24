@@ -70,15 +70,10 @@ def test_lag_holds_for_wait_pulses_then_runs_the_next_pulse(
     sets wait to 12, so say runs in pass 25 + 12 + 1 = 38. The port ran
     kick in pass 24 and say in pass 36 (wave-4 backlog item 37).
 
-    The bash roll is forced (do_bash reads game_utils.number_range(1,
-    100); stock reads number_percent()), so the bash always lands (item
+    The bash roll is forced (do_bash reads game_utils.number_percent(),
+    as stock fight.c 2306 does), so the bash always lands (item
     38: the old test passed only by luck)."""
-    real_range = game_utils.number_range
-    monkeypatch.setattr(
-        game_utils,
-        "number_range",
-        lambda a, b: 1 if (a, b) == (1, 100) else real_range(a, b),
-    )
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     room = _room(ROOM)
     pc = make_pc(name="Pulselag", room_vnum=ROOM, level=10)
     pc.learned["bash"] = 100

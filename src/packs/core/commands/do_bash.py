@@ -70,7 +70,7 @@ def do_bash(ctx):
         chance -= 3 * (victim.get_skill("dodge") - chance)
 
     # the attack
-    if game_utils.number_range(1, 100) < chance:
+    if game_utils.number_percent() < chance:
         ctx.act("$n sends you sprawling with a powerful bash!", None, victim, to=api.TO_VICT)
         ctx.act("You slam into $N, and send $M flying!", None, victim, to=api.TO_CHAR)
         ctx.act("$n sends $N sprawling with a powerful bash.", None, victim, to=api.TO_NOTVICT)

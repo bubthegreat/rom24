@@ -96,7 +96,7 @@ def do_dirt(ctx):
         ch.send("There isn't any dirt to kick.\n")
         return
     # now the attack
-    if game_utils.number_range(1, 100) < chance:
+    if game_utils.number_percent() < chance:
         handler_game.act(
             "$n is blinded by the dirt in $s eyes!", victim, None, None, merc.TO_ROOM
         )

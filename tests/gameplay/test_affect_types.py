@@ -106,10 +106,7 @@ def test_recited_scroll_stores_spell_name(booted_world, discord, monkeypatch):
     # Stock do_recite fails when number_percent() >= 20 + skill * 4/5, so at
     # 100% a roll of 100 still fails. Pin the roll: the session RNG state
     # here depends on test order.
-    real = game_utils.number_range
-    monkeypatch.setattr(
-        game_utils, "number_range", lambda a, b: 1 if (a, b) == (1, 100) else real(a, b)
-    )
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     spawn_item(SCROLL_DETECT_EVIL, pc)
 
     run(pc, "recite scroll")

@@ -6,7 +6,8 @@ Each test pins one divergence the audit found, against the stock C under
 docs/superpowers/audits/2026-10-09-magic-audit.md (Part 1).
 
 RNG is pinned by monkeypatching handler_magic.saves_spell / saves_dispel
-or game_utils.number_range (stock number_range / number_percent).
+or game_utils.number_range and number_percent (the stock functions of the
+same names).
 """
 import pytest
 
@@ -305,14 +306,8 @@ def test_floating_disc_wears_with_the_wear_message(discord, booted_world):
 
 
 def _pin_percent(monkeypatch, value):
-    real = game_utils.number_range
-
-    def fake(a, b):
-        if (a, b) == (1, 100):
-            return value
-        return real(a, b)
-
-    monkeypatch.setattr(game_utils, "number_range", fake)
+    """Pin stock number_percent()."""
+    monkeypatch.setattr(game_utils, "number_percent", lambda: value)
 
 
 def _obj_affect(location, modifier):

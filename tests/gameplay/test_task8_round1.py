@@ -397,7 +397,8 @@ def test_do_kick_number_percent_uses_the_full_1_100_range(monkeypatch, booted_wo
     fight.set_fighting(victim, ch)
     # Always draw the requested upper bound. A skill of 100 beats every
     # possible roll from the old ctx.rand(1, 99) (max 99), so it always
-    # "hit"; the fixed ctx.rand(1, 100) can draw 100, and skill(100) >
+    # "hit"; the fixed roll, ctx.percent() (stock number_percent(), which
+    # pin_range pins as roll(1, 100)), can draw 100, and skill(100) >
     # roll(100) is False, so it must miss.
     pin_range(monkeypatch, lambda a, b: b)
 

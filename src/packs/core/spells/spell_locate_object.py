@@ -39,7 +39,7 @@ def spell_locate_object(ctx):
             not ch.can_see_item(item)
             or not game_utils.is_name(handler_magic.target_name, item.name)
             or item.flags.no_locate
-            or game_utils.number_range(1, 100) > 2 * level
+            or game_utils.number_percent() > 2 * level
             or ch.level < item.level
         ):
             continue

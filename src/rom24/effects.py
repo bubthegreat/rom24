@@ -103,7 +103,7 @@ def acid_effect(vo, level, dam, target):
 
         chance = max(5, min(chance, 95))
 
-        if game_utils.number_range(1, 100) > chance:
+        if game_utils.number_percent() > chance:
             return
         _act_item_effect(msg, item)
         if item.item_type == merc.ITEM_ARMOR:  # etch it */
@@ -211,7 +211,7 @@ def cold_effect(vo, level, dam, target):
 
         chance = max(5, min(chance, 95))
 
-        if game_utils.number_range(1, 100) > chance:
+        if game_utils.number_percent() > chance:
             return
 
         _act_item_effect(msg, item)
@@ -299,7 +299,7 @@ def fire_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if game_utils.number_range(1, 100) > chance:
+        if game_utils.number_percent() > chance:
             return
 
         _act_item_effect(msg, item)
@@ -375,7 +375,7 @@ def poison_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if game_utils.number_range(1, 100) > chance:
+        if game_utils.number_percent() > chance:
             return
 
         item.value[3] = 1
@@ -430,7 +430,7 @@ def shock_effect(vo, level, dam, target):
             return
         chance = max(5, min(chance, 95))
 
-        if game_utils.number_range(1, 100) > chance:
+        if game_utils.number_percent() > chance:
             return
 
         _act_item_effect(msg, item)

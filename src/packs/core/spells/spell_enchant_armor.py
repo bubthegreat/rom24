@@ -64,7 +64,7 @@ def spell_enchant_armor(ctx):
 
     fail = max(5, min(fail, 85))
 
-    result = game_utils.number_range(1, 100)
+    result = game_utils.number_percent()
 
     # the moment of truth */
     if result < game_utils.c_div(fail, 5):  # item destroyed */

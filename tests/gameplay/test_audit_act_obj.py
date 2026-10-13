@@ -977,7 +977,8 @@ def test_buy_haggles_and_unlimited_stock_stays(discord, booted_world, monkeypatc
     2 * roll / 100 and "You haggle with $N.". act_obj.c 2721-2722: an
     ITEM_INVENTORY object is never handed over; a new one is made. The
     grocer's lantern (cost 75, so 112 to buy) is unlimited stock."""
-    monkeypatch.setattr(game_utils, "number_range", lambda a, b: (a + b) // 2)  # roll 50
+    monkeypatch.setattr(game_utils, "number_range", lambda a, b: (a + b) // 2)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 50)  # roll 50
     keeper = _grocer()
     lantern = next(
         instance.items[i] for i in keeper.inventory

@@ -35,7 +35,7 @@ def do_recall(ctx):
     victim = ch.fighting
     if victim:
         skill = ch.get_skill("recall")
-        if game_utils.number_range(1, 100) < game_utils.c_div(80 * skill, 100):
+        if game_utils.number_percent() < game_utils.c_div(80 * skill, 100):
             if ch.is_pc:
                 ch.check_improve("recall", False, 6)
             state_checks.WAIT_STATE(ch, 4)

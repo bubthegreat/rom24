@@ -641,7 +641,7 @@ class Living(
             chance -= self.stat(merc.STAT_INT) * 2
             chance -= self.level - game_utils.c_div(victim.level * 3, 2)
 
-            if game_utils.number_range(1, 100) < chance:
+            if game_utils.number_percent() < chance:
                 return False
 
         if (

@@ -18,16 +18,17 @@ Two bugs in the port's acid_effect:
 
 Rolls are pinned via monkeypatch (helpers.pin_range) so these tests don't
 depend on the seed: the "is this immune/no-op" roll (``number_range(0, 4)``)
-is pinned away from 0, and the "does it hit" roll (``number_range(1, 100)``)
-is pinned to 1, which always clears the stock chance clamp (minimum 5).
+is pinned away from 0, and the "does it hit" roll (``number_percent()``,
+which pin_range pins as ``roll(1, 100)``) is pinned to 1, which always
+clears the stock chance clamp (minimum 5).
 """
 from helpers import _room, make_pc, pin_range, spawn_item
 from rom24 import effects, handler_magic, instance, merc
 
 
 def _pin_rolls(monkeypatch):
-    """Pin effects.py's two number_range call sites to deterministic
-    values."""
+    """Pin effects.py's two rolls (number_range(0, 4) and
+    number_percent(), pinned as (1, 100)) to deterministic values."""
 
     def fake_range(a, b):
         if (a, b) == (0, 4):

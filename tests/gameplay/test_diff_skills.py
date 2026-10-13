@@ -41,7 +41,9 @@ def _backstab_damage(monkeypatch, level, vnum):
     pc.equip(weapon, to_loc="main_hand")
     dealt = []
     monkeypatch.setattr(fight, "damage", lambda ch, victim, dam, dt, dtype, show: dealt.append(dam) or True)
-    monkeypatch.setattr(game_utils, "number_range", lambda low, high: 19 if (low, high) == (0, 19) else low)
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
+    monkeypatch.setattr(game_utils, "number_bits", lambda width: 19)  # the d20 (fight.c 499): a hit
     monkeypatch.setattr(state_checks, "GET_DAMROLL", lambda ch: 0)
     try:
         fight.one_hit(pc, mob, "backstab")

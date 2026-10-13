@@ -146,6 +146,10 @@ class BaseCtx:
     def rand(self, low, high):
         return game_utils.number_range(low, high)
 
+    def percent(self):
+        """Stock number_percent(): 1..100 (db.c 2979-2986)."""
+        return game_utils.number_percent()
+
     def dice(self, number, size):
         return game_utils.dice(number, size)
 

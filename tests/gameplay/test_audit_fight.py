@@ -124,11 +124,12 @@ def test_check_assist_npc_target_walks_char_list_from_room_head(monkeypatch, dis
 
     def fake_range(low, high):
         draws.append((low, high))
-        # First draw is number_bits(1): 1 means "assist". Every
-        # number_range(0, number) after it returns 0, so the last eligible
+        # Every number_range(0, number) returns 0, so the last eligible
         # character in the walk is the target.
-        return 1 if len(draws) == 1 else 0
+        return 0
 
+    # The first draw is number_bits(1) (fight.c 156): 1 means "assist".
+    monkeypatch.setattr(game_utils, "number_bits", lambda width: 1)
     monkeypatch.setattr(game_utils, "number_range", fake_range)
     victim.captured.clear()
     try:
@@ -238,7 +239,9 @@ def test_one_hit_weapon_flags_fire_without_poison(monkeypatch, discord, booted_w
     for name in ("fire_effect", "cold_effect", "shock_effect"):
         monkeypatch.setattr(effects, name, lambda *a, **k: None)
     # diceroll 19 always hits; every other draw takes its low end.
-    monkeypatch.setattr(game_utils, "number_range", lambda low, high: 19 if (low, high) == (0, 19) else low)
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
+    monkeypatch.setattr(game_utils, "number_bits", lambda width: 19)  # the d20 (fight.c 499): a hit
     try:
         fight.one_hit(pc, mob, merc.TYPE_UNDEFINED)
         assert dam_type in dealt

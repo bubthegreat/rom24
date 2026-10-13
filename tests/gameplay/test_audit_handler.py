@@ -9,8 +9,8 @@ handler.c has no commands, so there is no odd-input fuzz. These are unit
 tests of the helpers, plus a few that drive a real command through run()
 where a helper's output reaches a player.
 
-RNG is pinned by monkeypatching game_utils.number_range (stock
-number_range / number_percent).
+RNG is pinned by monkeypatching game_utils.number_range,
+number_percent and number_bits (the stock functions of the same names).
 """
 import pytest
 
@@ -158,7 +158,9 @@ def test_one_hit_with_an_exotic_or_spear_class_weapon(monkeypatch, discord, boot
     improved = []
     monkeypatch.setattr(type(pc), "check_improve", lambda self, sn, ok, mult: improved.append(sn))
     monkeypatch.setattr(fight, "damage", lambda *a, **k: False)
-    monkeypatch.setattr(game_utils, "number_range", lambda low, high: 19 if (low, high) == (0, 19) else low)
+    monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
+    monkeypatch.setattr(game_utils, "number_bits", lambda width: 19)  # the d20 (fight.c 499): a hit
     try:
         fight.one_hit(pc, mob, merc.TYPE_UNDEFINED)
         assert improved == improves
@@ -405,6 +407,7 @@ def test_an_enchanted_weapon_applies_its_bonuses_once(monkeypatch, discord, boot
     pc.learned["enchant weapon"] = 100
     broom = spawn_item(BROOM, pc)
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: 90)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 90)
     try:
         _cast("enchant weapon", 30, pc, broom, merc.TARGET_ITEM)
         assert broom.enchanted is True
@@ -900,6 +903,7 @@ def test_enchant_weapon_prepends_its_new_affect(monkeypatch, discord, booted_wor
     pc = make_pc(name="Enchantorder", guild="mage", room_vnum=ROOM, level=30)
     sword = spawn_item(SWORD, pc)
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: 90)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 90)
     try:
         assert [paf.location for paf in instance.item_templates[SWORD].affected] == [merc.APPLY_HITROLL]
         _cast("enchant weapon", 30, pc, sword, merc.TARGET_ITEM)
@@ -918,6 +922,7 @@ def test_acid_etch_prepends_its_new_armor_affect(monkeypatch, discord, booted_wo
     vest = spawn_item(merc.OBJ_VNUM_SCHOOL_VEST, room)
     monkeypatch.setattr(instance.item_templates[merc.OBJ_VNUM_SCHOOL_VEST], "affected", [])
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: 4 if (low, high) == (0, 4) else low)
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     try:
         vest.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
         effects.acid_effect(vest, 30, 50, merc.TARGET_ITEM)

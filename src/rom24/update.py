@@ -121,7 +121,7 @@ def hit_gain(ch):
     else:
         gain = max(3, ch.stat(merc.STAT_CON) - 3 + game_utils.c_div(ch.level, 2))
         gain += ch.guild.hp_max - 10
-        number = game_utils.number_range(1, 100)
+        number = game_utils.number_percent()
         if number < ch.get_skill("fast healing"):
             gain += game_utils.c_div(number * gain, 100)
             if ch.hit < ch.max_hit:
@@ -177,7 +177,7 @@ def mana_gain(ch):
             gain = game_utils.c_div(gain, 2)
     else:
         gain = game_utils.c_div(ch.stat(merc.STAT_WIS) + ch.stat(merc.STAT_INT) + ch.level, 2)
-        number = game_utils.number_range(1, 100)
+        number = game_utils.number_percent()
         if number < ch.get_skill("meditation"):
             gain += game_utils.c_div(number * gain, 100)
             if ch.mana < ch.max_mana:
@@ -513,7 +513,7 @@ def char_update():
                     and not ch.desc
                     and not ch.fighting
                     and not ch.is_affected(merc.AFF_CHARM)
-                    and game_utils.number_range(1, 100) < 5
+                    and game_utils.number_percent() < 5
                 ):
                     handler_game.act("$n wanders on home.", ch, None, None, merc.TO_ROOM)
                     ch.extract(True)
@@ -875,7 +875,7 @@ def aggr_update():
                     or not ch.is_awake()
                     or (ch.act.is_set(merc.ACT_WIMPY) and wch.is_awake())
                     or not ch.can_see(wch)
-                    or game_utils.number_range(0, 1) == 0
+                    or game_utils.number_bits(1) == 0  # update.c 1037
                 ):
                     continue
 

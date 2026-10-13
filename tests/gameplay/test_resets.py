@@ -525,9 +525,9 @@ def test_d_reset_sets_last(booted_world, monkeypatch, discord):
 
 # --- number_percent ---------------------------------------------------------------
 #
-# Stock number_percent() returns 1..100. The port inlines it as
-# number_range(1, 100); it rolled randint(1, 99), so a 100% chance could never
-# miss.
+# Stock number_percent() returns 1..100. The port once rolled randint(1, 99),
+# so a 100% chance could never miss. It calls number_percent() now (wave 5
+# Task 2), which pin_range pins as roll(1, 100).
 
 
 def test_number_percent_can_roll_100(monkeypatch):

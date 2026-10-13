@@ -438,7 +438,7 @@ def show_char_to_char_1(victim, ch):
     if (
         victim != ch
         and not ch.is_npc()
-        and game_utils.number_range(1, 100) < ch.get_skill("peek")
+        and game_utils.number_percent() < ch.get_skill("peek")
     ):
         ch.send("\nYou peek at the inventory:\n")
         if ch.is_pc:

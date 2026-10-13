@@ -50,7 +50,7 @@ def do_sell(ctx):
         return
     handler_game.act("$n sells $p.", ch, item, None, merc.TO_ROOM)
     # haggle
-    roll = game_utils.number_range(1, 100)
+    roll = game_utils.number_percent()
     if not item.flags.sell_extract and roll < ch.get_skill("haggle"):
         ch.send("You haggle with the shopkeeper.\n")
         cost += game_utils.c_div(game_utils.c_div(item.cost, 2) * roll, 100)

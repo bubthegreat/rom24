@@ -109,7 +109,7 @@ def saves_spell(level, victim, dam_type):
         save = game_utils.c_div(9 * save, 10)
     save = max(5, min(save, 95))
 
-    return game_utils.number_range(1, 100) < save
+    return game_utils.number_percent() < save
 
 
 def saves_dispel(dis_level, spell_level, duration):
@@ -119,7 +119,7 @@ def saves_dispel(dis_level, spell_level, duration):
 
     save = 50 + (spell_level - dis_level) * 5
     save = max(5, min(save, 95))
-    return game_utils.number_range(1, 100) < save
+    return game_utils.number_percent() < save
 
 
 def check_dispel(dis_level, victim, sn):

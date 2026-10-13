@@ -6,7 +6,8 @@ Each test pins one divergence the audit found, against the stock C under
 docs/superpowers/audits/2026-10-09-magic-audit.md (Part 2).
 
 RNG is pinned by monkeypatching handler_magic.saves_spell or
-game_utils.number_range (stock number_range / number_percent).
+game_utils.number_range and number_percent (the stock functions of the same
+names).
 """
 import pytest
 
@@ -63,15 +64,8 @@ def _never_saves(monkeypatch):
 
 
 def _percent(monkeypatch, value):
-    """Pin stock number_percent() (number_range(1, 100) in the port)."""
-    real = game_utils.number_range
-
-    def pinned(low, high):
-        if (low, high) == (1, 100):
-            return value
-        return real(low, high)
-
-    monkeypatch.setattr(game_utils, "number_range", pinned)
+    """Pin stock number_percent()."""
+    monkeypatch.setattr(game_utils, "number_percent", lambda: value)
 
 
 def _wand(holder, spell="magic missile", charges=2, max_charges=5):

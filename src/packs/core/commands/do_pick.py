@@ -44,7 +44,7 @@ def do_pick(ctx):
             )
             return
 
-    if not ch.is_npc() and game_utils.number_range(1, 100) > ch.get_skill("pick lock"):
+    if not ch.is_npc() and game_utils.number_percent() > ch.get_skill("pick lock"):
         ch.send("You failed.\n")
         if ch.is_pc:
             ch.check_improve("pick lock", False, 2)

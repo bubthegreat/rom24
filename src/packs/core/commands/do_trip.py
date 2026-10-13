@@ -80,7 +80,7 @@ def do_trip(ctx):
     # level */
     chance += (ch.level - victim.level) * 2
     # now the attack */
-    if game_utils.number_range(1, 100) < chance:
+    if game_utils.number_percent() < chance:
         handler_game.act(
             "$n trips you and you go down!", ch, None, victim, merc.TO_VICT
         )

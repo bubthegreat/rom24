@@ -70,7 +70,7 @@ def spell_enchant_weapon(ctx):
 
     fail = max(5, min(fail, 95))
 
-    result = game_utils.number_range(1, 100)
+    result = game_utils.number_percent()
 
     # the moment of truth */
     if result < game_utils.c_div(fail, 5):  # item destroyed */

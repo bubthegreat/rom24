@@ -962,13 +962,13 @@ class Pc(living.Living):
 
         if success:
             chance = max(5, min(100 - self.learned[sn.name], 95))
-            if game_utils.number_range(1, 100) < chance:
+            if game_utils.number_percent() < chance:
                 self.send("You have become better at %s!\n" % sn.name)
                 self.learned[sn.name] += 1
                 update.gain_exp(self, 2 * sn.rating[self.guild.name])
         else:
             chance = max(5, min(game_utils.c_div(self.learned[sn.name], 2), 30))
-            if game_utils.number_range(1, 100) < chance:
+            if game_utils.number_percent() < chance:
                 self.send(
                     "You learn from your mistakes, and your %s skill improves.\n"
                     % sn.name

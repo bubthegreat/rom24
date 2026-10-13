@@ -56,7 +56,7 @@ def do_zap(ctx):
             handler_game.act("You zap $P with $p.", ch, wand, obj, merc.TO_CHAR)
         if (
             ch.level < wand.level
-            or game_utils.number_range(1, 100) >= 20 + game_utils.c_div(ch.get_skill("wands") * 4, 5)
+            or game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("wands") * 4, 5)
         ):
             handler_game.act(
                 "Your efforts with $p produce only smoke and sparks.",

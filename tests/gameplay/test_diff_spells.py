@@ -39,14 +39,8 @@ def _caster(name, level=30, guild="mage", room_vnum=ROOM, spells=()):
 
 
 def _pin_percent(monkeypatch, value):
-    real = game_utils.number_range
-
-    def fake(a, b):
-        if (a, b) == (1, 100):
-            return value
-        return real(a, b)
-
-    monkeypatch.setattr(game_utils, "number_range", fake)
+    """Pin stock number_percent()."""
+    monkeypatch.setattr(game_utils, "number_percent", lambda: value)
 
 
 # --- spells_10: locate object, an object an unseen character carries -----------

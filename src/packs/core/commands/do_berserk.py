@@ -51,7 +51,7 @@ def do_berserk(ctx):
     # hp_percent can likewise be negative here; same c_div reasoning.
     chance += 25 - game_utils.c_div(hp_percent, 2)
 
-    if game_utils.number_range(1, 100) < chance:
+    if game_utils.number_percent() < chance:
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         ch.mana -= 50
         ch.move = game_utils.c_div(ch.move, 2)

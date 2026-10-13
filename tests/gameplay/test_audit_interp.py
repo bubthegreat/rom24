@@ -1310,18 +1310,13 @@ def test_a_lagged_players_next_line_waits_for_the_lag(
     (wave-4 backlog items 32 and 37). Each pass is one comm.game_pulse(),
     as the game loop runs it.
 
-    The bash roll is forced: do_bash reads game_utils.number_range(1, 100)
-    (stock: number_percent()). Unforced, bash landed only 79% of the time
+    The bash roll is forced: do_bash reads game_utils.number_percent()
+    (stock fight.c 2306). Unforced, bash landed only 79% of the time
     here (wave-4 backlog item 38)."""
     from rom24 import comm
 
     _quiet_pulses(monkeypatch)
-    real_range = game_utils.number_range
-    monkeypatch.setattr(
-        game_utils,
-        "number_range",
-        lambda a, b: 1 if (a, b) == (1, 100) else real_range(a, b),
-    )
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     room = _room(ROOM)
     pc = make_pc(name="Lagger", room_vnum=ROOM, level=10)
     pc.learned["bash"] = 100

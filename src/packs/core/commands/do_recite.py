@@ -43,7 +43,7 @@ def do_recite(ctx):
     handler_game.act("$n recites $p.", ch, scroll, None, merc.TO_ROOM)
     handler_game.act("You recite $p.", ch, scroll, None, merc.TO_CHAR)
 
-    if game_utils.number_range(1, 100) >= 20 + game_utils.c_div(ch.get_skill("scrolls") * 4, 5):
+    if game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("scrolls") * 4, 5):
         ch.send("You mispronounce a syllable.\n")
         if ch.is_pc:
             ch.check_improve("scrolls", False, 2)

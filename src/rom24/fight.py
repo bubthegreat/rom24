@@ -132,8 +132,7 @@ def check_assist(ch, victim):
                     and rch.off_flags.is_set(ASSIST_VNUM)
                 )
             ):
-                # number_bits(1) == 0
-                if game_utils.number_range(0, 1) == 0:
+                if game_utils.number_bits(1) == 0:  # fight.c 156
                     continue
 
                 target = None
@@ -197,7 +196,7 @@ def multi_hit(ch, victim, dt):
     if ch.is_affected(AFF_SLOW):
         chance = game_utils.c_div(chance, 2)
 
-    if game_utils.number_range(1, 100) < chance:
+    if game_utils.number_percent() < chance:
         one_hit(ch, victim, dt)
         if ch.is_pc:
             ch.check_improve("second attack", True, 5)
@@ -209,7 +208,7 @@ def multi_hit(ch, victim, dt):
     if ch.is_affected(AFF_SLOW):
         chance = 0
 
-    if game_utils.number_range(1, 100) < chance:
+    if game_utils.number_percent() < chance:
         one_hit(ch, victim, dt)
         if ch.is_pc:
             ch.check_improve("third attack", True, 6)
@@ -249,7 +248,7 @@ def mob_hit(ch, victim, dt):
     if ch.is_affected(AFF_SLOW) and not ch.off_flags.is_set(OFF_FAST):
         chance = game_utils.c_div(chance, 2)
 
-    if game_utils.number_range(1, 100) < chance:
+    if game_utils.number_percent() < chance:
         one_hit(ch, victim, dt)
         if ch.fighting != victim:
             return
@@ -258,7 +257,7 @@ def mob_hit(ch, victim, dt):
     if ch.is_affected(AFF_SLOW) and not ch.off_flags.is_set(OFF_FAST):
         chance = 0
 
-    if game_utils.number_range(1, 100) < chance:
+    if game_utils.number_percent() < chance:
         one_hit(ch, victim, dt)
         if ch.fighting != victim:
             return
@@ -417,8 +416,10 @@ def one_hit(ch, victim, dt):
     if victim.position < POS_RESTING:
         victim_ac += 6
 
-    # * The moment of excitement!
-    diceroll = game_utils.number_range(0, 19)
+    # * The moment of excitement! Stock fight.c 499:
+    # `while ( ( diceroll = number_bits( 5 ) ) >= 20 ) ;`
+    while (diceroll := game_utils.number_bits(5)) >= 20:
+        pass
     if diceroll == 0 or (diceroll != 19 and diceroll < thac0 - victim_ac):
         # Miss. */
         damage(ch, victim, 0, dt, dam_type, True)
@@ -448,7 +449,7 @@ def one_hit(ch, victim, dt):
                 dam = game_utils.c_div(dam * 11, 10)
             # sharpness! */
             if wield.flags.sharp:
-                percent = game_utils.number_range(1, 100)
+                percent = game_utils.number_percent()
                 if percent <= game_utils.c_div(skill, 8):
                     dam = 2 * dam + game_utils.c_div(dam * 2 * percent, 100)
         else:
@@ -461,7 +462,7 @@ def one_hit(ch, victim, dt):
     #
     # * Bonuses.
     if ch.get_skill("enhanced damage") > 0:
-        diceroll = game_utils.number_range(1, 100)
+        diceroll = game_utils.number_percent()
         if diceroll <= ch.get_skill("enhanced damage"):
             if ch.is_pc:
                 ch.check_improve("enhanced damage", True, 6)
@@ -1023,7 +1024,7 @@ def check_parry(ch, victim):
     if not ch.can_see(victim):
         chance = game_utils.c_div(chance, 2)
 
-    if game_utils.number_range(1, 100) >= chance + victim.level - ch.level:
+    if game_utils.number_percent() >= chance + victim.level - ch.level:
         return False
 
     handler_game.act("You parry $n's attack.", ch, None, victim, TO_VICT)
@@ -1040,7 +1041,7 @@ def check_shield_block(ch, victim):
     chance = game_utils.c_div(victim.get_skill("shield block"), 5) + 3
     if not victim.get_eq("off_hand"):
         return False
-    if game_utils.number_range(1, 100) >= chance + victim.level - ch.level:
+    if game_utils.number_percent() >= chance + victim.level - ch.level:
         return False
     handler_game.act(
         "You block $n's attack with your shield.", ch, None, victim, TO_VICT
@@ -1058,7 +1059,7 @@ def check_dodge(ch, victim):
     chance = game_utils.c_div(victim.get_skill("dodge"), 2)
     if not victim.can_see(ch):
         chance = game_utils.c_div(chance, 2)
-    if game_utils.number_range(1, 100) >= chance + victim.level - ch.level:
+    if game_utils.number_percent() >= chance + victim.level - ch.level:
         return False
     handler_game.act("You dodge $n's attack.", ch, None, victim, TO_VICT)
     handler_game.act("$N dodges your attack.", ch, None, victim, TO_CHAR)
