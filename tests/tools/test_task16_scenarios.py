@@ -224,3 +224,23 @@ def test_lines_typed_while_a_prefix_is_set_go_with_send():
     start = calls.index(("send", imm_info.IMP, "prefix say"))
     end = calls.index(("cmd", imm_info.IMP, "prefix"), start)
     assert all(c[0] == "send" for c in calls[start:end])
+
+
+DIRECTIONS = ("north", "east", "south", "west", "up", "down")
+
+
+def test_moves_and_kills_are_waited_out():
+    """Stock act_move.c move_char 188 sets WAIT_STATE(ch, 1) and
+    fight.c do_kill sets WAIT_STATE(ch, PULSE_VIOLENCE); the player's
+    next line waits it out (Global Constraints "Sweep scenarios wait out
+    lag")."""
+    for module in IMM_SCENARIOS:
+        calls = _recorded(module)
+        for index, call in enumerate(calls):
+            if call[0] != "cmd":
+                continue
+            words = call[2].split()
+            moved = words[0] in DIRECTIONS or (words[0] == "at" and words[-1] in DIRECTIONS)
+            if moved or words[0] == "kill":
+                later = [c for c in calls[index + 1 :] if len(c) > 1 and c[1] == call[1]]
+                assert later[:1] in ([], [("wait", call[1])]), "%s: %s" % (module.__name__, call)

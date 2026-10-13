@@ -59,7 +59,9 @@ def steps(s):
     for who in (LOWGOD, VIEWER, NEARBY, FARER):
         s.login(who)
     s.cmd(NEARBY, "north")
+    s.wait_out(NEARBY)  # act_move.c move_char: WAIT_STATE(ch, 1)
     s.cmd(FARER, "down")
+    s.wait_out(FARER)
     s.cmd(IMP, "advance lowgod 58")
     s.cmd(IMP, "scroll 0")
     s.rngcheck()

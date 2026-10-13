@@ -220,6 +220,7 @@ def steps(s):
         "transfer victim nosuchplace",
         "transfer monster %d" % TEMPLE,
         "at %d transfer monster" % TEMPLE,
+        "transfer monster",
         "teleport bystander %d" % TEMPLE,
         "transfer all %d" % TEMPLE,
         "transfer all",
@@ -241,6 +242,7 @@ def steps(s):
     s.cmd(IMP, "stat mob aggressive")
     s.cmd(VICTIM, "kill monster")
     s.cmd(IMP, "transfer victim %d" % TEMPLE)
+    s.wait_out(VICTIM)
     s.cmd(VICTIM, "look")
     s.cmd(IMP, "transfer victim")
     s.cmd(IMP, "purge aggressive")

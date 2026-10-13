@@ -57,6 +57,7 @@ def steps(s):
     for who in (LOWGOD, TALKER, HEARER, FARER):
         s.login(who)
     s.cmd(FARER, "down")
+    s.wait_out(FARER)  # act_move.c move_char: WAIT_STATE(ch, 1)
     s.cmd(IMP, "advance lowgod 58")
     s.cmd(IMP, "advance talker 5")
     s.cmd(IMP, "load mob %d" % MONSTER)
