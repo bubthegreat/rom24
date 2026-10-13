@@ -29,6 +29,8 @@ act_comm.c):
   left has no link: do_tell 837-845), and `replay` after `return` shows
   it;
 - immtalk, yell and shout from the body;
+- casts from the body (magic.c do_cast: an NPC with a link may cast, at
+  an NPC's skill and mana), each seeded, waited out and rngchecked;
 - return, and return again.
 
 Each section starts with its own seed and ends with an rngcheck.
@@ -102,6 +104,28 @@ def steps(s):
     s.cmd(TALKER, "shout A shout to the monster.")
     s.wait_out(TALKER)
     s.rngcheck()
+
+    # casts by the switched body: an NPC with a link casts (magic.c do_cast
+    # 311: only an NPC with no link is refused), at an NPC's skill
+    # (handler.c get_skill: 40 + 2 * level for a spell) and mana
+    for n, line in enumerate(
+        (
+            "cast armor",
+            "cast bless talker",
+            "cast 'cure light' hearer",
+            "cast 'detect invis'",
+            "cast armor",
+            "cast bless talker",
+            "cast 'magic missile' nosuchone",
+        )
+    ):
+        s.seed(SEED + 20 + n)
+        s.cmd(IMP, line)
+        s.wait_out(IMP)
+        s.rngcheck()
+    s.cmd(IMP, "affects")
+    s.cmd(IMP, "score")
+    s.cmd(TALKER, "affects")
 
     # tells to and from the body
     _section(s, 3)
