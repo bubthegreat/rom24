@@ -338,3 +338,38 @@ def test_a_playing_character_is_found_by_a_name_in_another_case(new_login, disco
         assert discord.drain() == []
     finally:
         _gone(d.character)
+
+
+# --- WIZ_SITES: the site is d->host --------------------------------------------
+
+
+def _sites(monkeypatch):
+    from rom24 import handler_game
+
+    heard = []
+    real = handler_game.wiznet
+
+    def spy(text, ch, obj, flag, flag_skip, min_level):
+        if flag == merc.WIZ_SITES:
+            heard.append(text)
+        return real(text, ch, obj, flag, flag_skip, min_level)
+
+    monkeypatch.setattr(handler_game, "wiznet", spy)
+    return heard
+
+
+def test_the_sites_lines_name_the_host_without_the_client_port(new_login, monkeypatch, discord):
+    """Stock comm.c 1908 ("%s@%s new player.") and 1667 ("%s@%s has
+    connected.") print d->host. The port printed addrport(): the address
+    and the client's port number."""
+    heard = _sites(monkeypatch)
+    d = new_login
+    try:
+        _to(d, _creation("Sitenew"))
+        _type(d, "quit")
+        d = _connect()
+        _to(d, ["Sitenew", PASSWORD])
+        assert heard == ["Sitenew@127.0.0.1 new player.", "Sitenew@127.0.0.1 has connected."]
+        assert discord.drain() == []
+    finally:
+        _gone(d.character)

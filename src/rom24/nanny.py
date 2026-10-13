@@ -362,7 +362,7 @@ def con_get_new_class(self):
 
     ch.guild = guild
 
-    log_buf = "%s@%s new player." % (ch.name, self.addrport())
+    log_buf = "%s@%s new player." % (ch.name, self.host)  # stock comm.c 1908: d->host
     logger.info(log_buf)
     handler_game.wiznet("Newbie alert!  $N sighted.", ch, None, merc.WIZ_NEWBIE, 0, 0)
     handler_game.wiznet(log_buf, None, None, merc.WIZ_SITES, 0, ch.trust)
@@ -574,7 +574,7 @@ def _password_accepted(self, ch_dummy):
     ch.send = self.send
     ch.desc = self
     self.character = ch
-    log_buf = "%s@%s has connected." % (ch.name, self.addrport())
+    log_buf = "%s@%s has connected." % (ch.name, self.host)  # stock comm.c 1667: d->host
     logger.info(log_buf)
     handler_game.wiznet(log_buf, None, None, merc.WIZ_SITES, 0, ch.trust)
     if ch.is_immortal():
