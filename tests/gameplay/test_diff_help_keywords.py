@@ -125,4 +125,4 @@ def test_the_help_audit_reads_help_text_with_colour_codes_on_too(booted_world, m
     flagged = audit_areas.Report()
     audit_areas.compare(stock, flagged)
     assert "help-text" not in flagged.classes  # colour codes off: "[God]" prints as written
-    assert [row[0] for row in flagged.classes["help-text-colour-codes"]] == ["help 'DIKU'"]
+    assert [row[0] for row in flagged.classes.get("help-text-colour-codes", [])] == ["help 'DIKU'"]
