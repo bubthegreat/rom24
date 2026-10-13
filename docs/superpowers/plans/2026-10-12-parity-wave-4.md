@@ -85,6 +85,8 @@
   - *Area progs:* the demo progs on the stock Midgaard wizard (3000) are removed. The prog hooks stay as extension points, and they draw no random number while no prog is registered (item 4).
   - *Telnet GA:* sent as stock does it: after the prompt in process_output, only for COMM_TELNET_GA (item 26).
   - *Hosts are IP addresses:* the port shows a connection's host as the client's IP address and does no reverse DNS lookup (stock new_descriptor's blocking gethostbyaddr would stall the game loop), so sites, wiznet and users lines name the IP (ruled 2026-10-13, Task 11).
+  - *Colour codes:* off by default (stock ROM 2.4b6 has none); `settings.COLOR_CODES` turns the port's codes back on, and if it is on, text a player types must never produce a line break or a cursor move (ruled 2026-10-13, Task 12).
+  - *Port-only helps:* help entries the port adds for its own or stock immortal commands (for example DEBUG, SSET, OWHERE) are kept as port design; a help for a command that does not exist (DOAT) is removed (ruled 2026-10-13, Task 12).
   - *Line ends:* the port sends every line end as "\r\n" (miniboa); stock's occasional bare "\n" (for example act_wiz.c 1448-1499) is not copied (ruled 2026-10-12, Task 8 fix round 1).
   - *Sweep scenarios wait out lag:* after any command that sets a wait state, a scenario calls `s.wait_out(who)` (an empty line; stock answers it with a prompt once the wait ends: reference comm.c 1153-1154 turns an empty line into " ", and the wait check is game_loop_unix 753-757) before that player's next command, so no reply is filed under the wrong step and the wait length itself is compared (ruled 2026-10-12, Task 8 fix rounds 1-2).
   - *Saved data, repaired once on load* (Task 3):
