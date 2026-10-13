@@ -6,22 +6,22 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git bd43239 |
+| Port | git 4c57175 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 8 hunks not allowed (1 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
-| Steps | 1554, 1631 passes |
+| Steps | 1554, 1630 passes |
 
 ## Summary
 
 | Step | Command | Passes stock / port | RNG stock / port | Result |
 |---|---|---|---|---|
-| 1 | login Harnessimp | 13 / 13 |  | 4 hunks, telnet |
+| 1 | login Harnessimp | 13 / 13 |  | telnet |
 | 2 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 3 | Harnessimp: quit | 1 (closed) / 2 (closed) |  | 1 hunk, timing |
-| 4 | login Harnessimp | 6 / 6 |  | 3 hunks, telnet |
+| 3 | Harnessimp: quit | 1 (closed) / 1 (closed) |  | same |
+| 4 | login Harnessimp | 6 / 6 |  | telnet |
 | 5 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 6 | Harnessimp: rngseed 104 | 1 (prompt) / 1 (prompt) |  | same |
 | 7 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
@@ -263,7 +263,7 @@
 | 243 | Harnessimp: stat room | 1 (prompt) / 1 (prompt) |  | same |
 | 244 | Harnessimp: look drow | 1 (prompt) / 1 (prompt) |  | same |
 | 245 | Harnessimp: stat mob drow | 1 (prompt) / 1 (prompt) |  | same |
-| 246 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 326 / 326 | same |
+| 246 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 334 / 334 | same |
 | 247 | Harnessimp: rngseed 9016 | 1 (prompt) / 1 (prompt) |  | same |
 | 248 | Harnessimp: goto 5200 | 1 (prompt) / 1 (prompt) |  | same |
 | 249 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
@@ -1335,7 +1335,7 @@
 | 1315 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
 | 1316 | Harnessimp: exits | 1 (prompt) / 1 (prompt) |  | same |
 | 1317 | Harnessimp: stat room | 1 (prompt) / 1 (prompt) |  | same |
-| 1318 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 2983 / 2983 | same |
+| 1318 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3040 / 3040 | same |
 | 1319 | Harnessimp: rngseed 9019 | 1 (prompt) / 1 (prompt) |  | same |
 | 1320 | Harnessimp: goto 5001 | 1 (prompt) / 1 (prompt) |  | same |
 | 1321 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
@@ -1579,14 +1579,18 @@
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WILL ECHO after 'Give me a password for Harnessimp: Please retype password: ', WONT ECHO after 'Give me a password for Harnessimp: Please retype password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp:␠
-Please retype password:␠
+Same on both (44 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
+Give me a password for Harnessimp:
+Please retype password:
 The following races are available:
   human elf dwarf giant
 What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
@@ -1627,69 +1631,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp: Please retype password: The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 1.1 (changed) NOT ALLOWED @@
--Give me a password for Harnessimp:␠
--Please retype password:␠
--The following races are available:
-+Give me a password for Harnessimp: Please retype password: The following races are available:
-@@ hunk 1.2 (changed) NOT ALLOWED @@
--What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-@@ hunk 1.3 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 1.4 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 2: `Harnessimp: prompt <<%h>>`
 
@@ -1711,9 +1656,7 @@ Prompt set to <<%h>>
 
 ### Step 3: `Harnessimp: quit`
 
-Passes: stock 1 (closed), port 2 (closed) (ran 2).
-
-Timing hunk 3.1 (Harnessimp): stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
+Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
 #### Harnessimp
 
@@ -1733,12 +1676,16 @@ Alas, all good things must come to an end.
 
 Passes: stock 6, port 6 (ran 6).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after 'By what name do you wish to be known? Password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (31 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 Welcome Immortal!
 
 You are responsible for following the laws of immortal behavior. These can
@@ -1768,53 +1715,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-Welcome Immortal!
-
-You are responsible for following the laws of immortal behavior. These can
-be found by typing 'help laws' or 'help commandments'.
-
-* Excessive loading is not allowed, and is grounds for deletion.
-
-* Asking for promotion is grounds for instant deletion.
-
-* Type 'help jobs' to get some idea of what you should be doing.
-
- it Return to continue]
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 4.1 (changed) NOT ALLOWED @@
-- [Hit Return to continue]
-+ it Return to continue]
-@@ hunk 4.2 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 4.3 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<<20>>
 ```
+
+</details>
 
 ### Step 5: `Harnessimp: prompt <<%h>>`
 
@@ -7587,7 +7491,7 @@ Long  description: The drow weapons master is here shadow boxing.
 ### Step 246: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 326, port 326.
+RNG calls stock 334, port 334.
 
 #### Harnessimp
 
@@ -13483,7 +13387,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (10 lines).
+Same on both (11 lines).
 
 <details><summary>output</summary>
 
@@ -13496,6 +13400,7 @@ The stone golem is using:
 <worn on arms>      some mithril sleeves
 <wielded>           a two-handed sword
 <held>              an engraved ivory seal
+The lamia has arrived.
 
 <<20>>
 ```
@@ -20859,7 +20764,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -20870,7 +20775,6 @@ get dizzy from going around and around and around and around and
 around.  The stairs continue up and down.
 An unwanted daughter is here.  You feel sorry for her.
 An unwanted son is here.  You feel sorry for the guy.
-The unwanted son leaves down.
 
 <<20>>
 ```
@@ -20883,7 +20787,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -20893,6 +20797,8 @@ Stairs [Room 6529]
 get dizzy from going around and around and around and around and
 around.  The stairs continue up and down.
 An unwanted daughter is here.  You feel sorry for her.
+An unwanted son is here.  You feel sorry for the guy.
+The unwanted son leaves down.
 
 <<20>>
 ```
@@ -25695,7 +25601,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -25704,7 +25610,6 @@ Treacherous Cliff. [Room 9119]
   The cliff is rocky and difficult to negotiate.  One wrong slip and
 you could fall and break a leg or impale yourself or something else
 nasty.
-The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 
@@ -25719,7 +25624,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -25728,7 +25633,6 @@ Treacherous Cliff. [Room 9119]
   The cliff is rocky and difficult to negotiate.  One wrong slip and
 you could fall and break a leg or impale yourself or something else
 nasty.
-The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 
@@ -25776,7 +25680,7 @@ Description:
 The cliff is rocky and difficult to negotiate.  One wrong slip and
 you could fall and break a leg or impale yourself or something else
 nasty.
-Characters: harnessimp oldstyle oldstyle oldstyle.
+Characters: harnessimp oldstyle oldstyle.
 Objects:   .
 Door: 3.  To: 9118.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -25853,7 +25757,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -25862,6 +25766,7 @@ Cliff Face. [Room 9120]
   You are more than a little nervous climbing on this almost vertical
 cliff face.  You miraculously find places to grab onto and little
 ledges to rest on.  You see a small cave here.
+The screaming, filthy harpy claws madly at your face!
 
 <<20>>
 ```
@@ -25874,7 +25779,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -25883,6 +25788,7 @@ Cliff Face. [Room 9120]
   You are more than a little nervous climbing on this almost vertical
 cliff face.  You miraculously find places to grab onto and little
 ledges to rest on.  You see a small cave here.
+The screaming, filthy harpy claws madly at your face!
 
 <<20>>
 ```
@@ -25929,7 +25835,7 @@ Description:
 You are more than a little nervous climbing on this almost vertical
 cliff face.  You miraculously find places to grab onto and little
 ledges to rest on.  You see a small cave here.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 1.  To: 9121.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: A dank, dark, smelly hole.
@@ -26751,7 +26657,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -26760,7 +26666,6 @@ A fluffy white cloud. [Room 9127]
   You find yourself standing on a small cloud.  The cloud feels kind
 of spongy beneath your feet.  You find it hard to see anything in
 the distance as wisps of cloud blow over your face.
-The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 
@@ -26775,7 +26680,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -26784,7 +26689,6 @@ A fluffy white cloud. [Room 9127]
   You find yourself standing on a small cloud.  The cloud feels kind
 of spongy beneath your feet.  You find it hard to see anything in
 the distance as wisps of cloud blow over your face.
-The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 
@@ -26833,7 +26737,7 @@ Description:
 You find yourself standing on a small cloud.  The cloud feels kind
 of spongy beneath your feet.  You find it hard to see anything in
 the distance as wisps of cloud blow over your face.
-Characters: harnessimp oldstyle oldstyle oldstyle.
+Characters: harnessimp oldstyle oldstyle.
 Objects:   .
 Door: 0.  To: 9130.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: To the north you see an angry cloud lashing out.
@@ -26911,7 +26815,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -26920,6 +26824,7 @@ A fluffy white cloud. [Room 9128]
   You find yourself standing on a small cloud.  The cloud feels kind
 of spongy beneath your feet.  You find it hard to see anything in
 the distance as wisps of cloud blow over your face.
+The screaming, filthy harpy claws madly at your face!
 
 <<20>>
 ```
@@ -26932,7 +26837,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -26941,6 +26846,7 @@ A fluffy white cloud. [Room 9128]
   You find yourself standing on a small cloud.  The cloud feels kind
 of spongy beneath your feet.  You find it hard to see anything in
 the distance as wisps of cloud blow over your face.
+The screaming, filthy harpy claws madly at your face!
 
 <<20>>
 ```
@@ -26986,7 +26892,7 @@ Description:
 You find yourself standing on a small cloud.  The cloud feels kind
 of spongy beneath your feet.  You find it hard to see anything in
 the distance as wisps of cloud blow over your face.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 2.  To: 9103.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: You see a cloud somewhere south of you.
@@ -28923,7 +28829,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -28932,7 +28838,6 @@ Raging hurricane. [Room 9145]
   You are buffeted and knocked about by the almost godlike strength
 of the raging hurricane.  It is hard to see and hear anything.
 Your only thought is to seek refuge from the storm.
-The screaming, filthy harpy claws madly at your face!
 
 <<20>>
 ```
@@ -28945,7 +28850,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -28954,7 +28859,6 @@ Raging hurricane. [Room 9145]
   You are buffeted and knocked about by the almost godlike strength
 of the raging hurricane.  It is hard to see and hear anything.
 Your only thought is to seek refuge from the storm.
-The screaming, filthy harpy claws madly at your face!
 
 <<20>>
 ```
@@ -29001,7 +28905,7 @@ Description:
 You are buffeted and knocked about by the almost godlike strength
 of the raging hurricane.  It is hard to see and hear anything.
 Your only thought is to seek refuge from the storm.
-Characters: harnessimp oldstyle.
+Characters: harnessimp.
 Objects:   .
 Door: 2.  To: 9133.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: You see a sneezy little cloud.
@@ -29021,15 +28925,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-The harpy looks at you with blood in her eyes.  Her entire body is
-caked in filth and grime and she stinks to high heaven.  Her razor-
-sharp talons flex as she considers you for her dinner.
-The screaming, filthy harpy is in excellent condition.
+You do not see that here.
 
 <<20>>
 ```
@@ -29047,26 +28948,26 @@ Same on both (22 lines).
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle harpy
-Vnum: 9101  Format: new  Race: human  Group: 0  Sex: female  Room: 9145
-Count: 35  Killed: 0
+Name: oldstyle harpy leader
+Vnum: 9102  Format: new  Race: human  Group: 0  Sex: female  Room: 9124
+Count: 2  Killed: 0
 Str: 16(16)  Int: 16(16)  Wis: 16(16)  Dex: 16(16)  Con: 16(16)
-Hp: 348/348  Mana: 151/151  Move: 100/100  Practices: 0
-Lv: 20  Class: mobile  Align: -500  Gold: 10  Silver: 409  Exp: 0
-Armor: pierce: -55  bash: -55  slash: -55  magic: 55
-Hit: 1  Dam: 7  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 2d8  Message:  pierce
+Hp: 493/493  Mana: 151/151  Move: 100/100  Practices: 0
+Lv: 23  Class: mobile  Align: -750  Gold: 17  Silver: 1020  Exp: 0
+Armor: pierce: -75  bash: -75  slash: -75  magic: 45
+Hit: 1  Dam: 8  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 3d6  Message:  pound
 Fighting: (none)
-Carry number: 0  Carry weight: 4
-Act: npc scavenger aggressive
+Carry number: 1  Carry weight: 15
+Act: npc sentinel scavenger aggressive
 Comm: no_shout no_tell no_channels
 Offense: disarm dodge trip assist_vnum
 Form: edible sentient biped mammal
 Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Affected by detect_invis detect_hidden sneak
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the screaming, filthy harpy
-Long  description: The screaming, filthy harpy claws madly at your face!
+Short description: the screaming harpy leader
+Long  description: The screaming harpy leader tries to scratch your eyes out!
 
 <<20>>
 ```
@@ -29668,13 +29569,13 @@ Name: oldstyle harpy
 Vnum: 9101  Format: new  Race: human  Group: 0  Sex: female  Room: 9149
 Count: 35  Killed: 0
 Str: 16(16)  Int: 16(16)  Wis: 16(16)  Dex: 16(16)  Con: 16(16)
-Hp: 350/350  Mana: 151/151  Move: 100/100  Practices: 0
-Lv: 20  Class: mobile  Align: -500  Gold: 11  Silver: 248  Exp: 0
+Hp: 351/351  Mana: 154/154  Move: 100/100  Practices: 0
+Lv: 20  Class: mobile  Align: -500  Gold: 4  Silver: 524  Exp: 0
 Armor: pierce: -55  bash: -55  slash: -55  magic: 55
 Hit: 1  Dam: 7  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 2d8  Message:  slash
+Damage: 2d8  Message:  pound
 Fighting: (none)
-Carry number: 0  Carry weight: 2
+Carry number: 0  Carry weight: 5
 Act: npc scavenger aggressive
 Comm: no_shout no_tell no_channels
 Offense: disarm dodge trip assist_vnum
@@ -29824,13 +29725,13 @@ Name: oldstyle harpy
 Vnum: 9101  Format: new  Race: human  Group: 0  Sex: female  Room: 9150
 Count: 35  Killed: 0
 Str: 16(16)  Int: 16(16)  Wis: 16(16)  Dex: 16(16)  Con: 16(16)
-Hp: 351/351  Mana: 154/154  Move: 100/100  Practices: 0
-Lv: 20  Class: mobile  Align: -500  Gold: 4  Silver: 524  Exp: 0
+Hp: 348/348  Mana: 151/151  Move: 100/100  Practices: 0
+Lv: 20  Class: mobile  Align: -500  Gold: 10  Silver: 409  Exp: 0
 Armor: pierce: -55  bash: -55  slash: -55  magic: 55
 Hit: 1  Dam: 7  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 2d8  Message:  pound
+Damage: 2d8  Message:  pierce
 Fighting: (none)
-Carry number: 0  Carry weight: 5
+Carry number: 0  Carry weight: 4
 Act: npc scavenger aggressive
 Comm: no_shout no_tell no_channels
 Offense: disarm dodge trip assist_vnum
@@ -30005,7 +29906,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -30014,6 +29915,7 @@ Raging hurricane. [Room 9152]
   You are buffeted and knocked about by the almost godlike strength
 of the raging hurricane.  It is hard to see and hear anything.
 Your only thought is to seek refuge from the storm.
+The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 
 <<20>>
@@ -30027,7 +29929,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -30036,6 +29938,7 @@ Raging hurricane. [Room 9152]
   You are buffeted and knocked about by the almost godlike strength
 of the raging hurricane.  It is hard to see and hear anything.
 Your only thought is to seek refuge from the storm.
+The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 
 <<20>>
@@ -30082,7 +29985,7 @@ Description:
 You are buffeted and knocked about by the almost godlike strength
 of the raging hurricane.  It is hard to see and hear anything.
 Your only thought is to seek refuge from the storm.
-Characters: harnessimp oldstyle.
+Characters: harnessimp oldstyle oldstyle.
 Objects:   .
 Door: 1.  To: 9151.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -30130,13 +30033,13 @@ Name: oldstyle harpy
 Vnum: 9101  Format: new  Race: human  Group: 0  Sex: female  Room: 9152
 Count: 35  Killed: 0
 Str: 16(16)  Int: 16(16)  Wis: 16(16)  Dex: 16(16)  Con: 16(16)
-Hp: 352/352  Mana: 157/157  Move: 100/100  Practices: 0
-Lv: 20  Class: mobile  Align: -500  Gold: 4  Silver: 433  Exp: 0
+Hp: 350/350  Mana: 151/151  Move: 100/100  Practices: 0
+Lv: 20  Class: mobile  Align: -500  Gold: 11  Silver: 248  Exp: 0
 Armor: pierce: -55  bash: -55  slash: -55  magic: 55
 Hit: 1  Dam: 7  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 2d8  Message:  pierce
+Damage: 2d8  Message:  slash
 Fighting: (none)
-Carry number: 0  Carry weight: 4
+Carry number: 0  Carry weight: 2
 Act: npc scavenger aggressive
 Comm: no_shout no_tell no_channels
 Offense: disarm dodge trip assist_vnum
@@ -30756,7 +30659,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -30765,7 +30668,6 @@ Dark hidden cloud. [Room 9158]
   This cloud looks like the perfect place to hide.
 The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
-The rain stopped.
 
 <<20>>
 ```
@@ -30778,13 +30680,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 Obvious exits from room 9158:
 East  - Cumulative nimbus cloud. (room 9157)
+The rain stopped.
 
 <<20>>
 ```
@@ -31065,7 +30968,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -31074,7 +30977,6 @@ Lawn [Room 9161]
   The lawn seems to stretch and stretch to the south and to the west.
 North of you is a gate.  The grass is emerald green and luscious,
 obviously well cared for.
-The screaming, filthy harpy claws madly at your face!
 
 <<20>>
 ```
@@ -31087,7 +30989,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -31096,7 +30998,6 @@ Lawn [Room 9161]
   The lawn seems to stretch and stretch to the south and to the west.
 North of you is a gate.  The grass is emerald green and luscious,
 obviously well cared for.
-The screaming, filthy harpy claws madly at your face!
 
 <<20>>
 ```
@@ -31143,7 +31044,7 @@ Description:
 The lawn seems to stretch and stretch to the south and to the west.
 North of you is a gate.  The grass is emerald green and luscious,
 obviously well cared for.
-Characters: harnessimp oldstyle.
+Characters: harnessimp.
 Objects:   .
 Door: 0.  To: 9160.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -31163,7 +31064,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -31172,6 +31073,7 @@ Croquet game [Room 9162]
   A croquet game has been set up and carelessly left out.  Who ever
 was playing blue was in the lead before they quit.  Benches have
 been set up for spectators and players to enjoy themselves.
+The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 
 <<20>>
@@ -31185,7 +31087,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -31194,6 +31096,7 @@ Croquet game [Room 9162]
   A croquet game has been set up and carelessly left out.  Who ever
 was playing blue was in the lead before they quit.  Benches have
 been set up for spectators and players to enjoy themselves.
+The screaming, filthy harpy claws madly at your face!
 The screaming, filthy harpy claws madly at your face!
 
 <<20>>
@@ -31240,7 +31143,7 @@ Description:
 A croquet game has been set up and carelessly left out.  Who ever
 was playing blue was in the lead before they quit.  Benches have
 been set up for spectators and players to enjoy themselves.
-Characters: harnessimp oldstyle.
+Characters: harnessimp oldstyle oldstyle.
 Objects:   .
 Door: 1.  To: 9161.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -32572,7 +32475,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -32581,7 +32484,6 @@ Bottom of the stairs. [Room 9176]
   You stand at the bottom of a long staircase leading up to the main
 house.  To the south you can barely make out the accumulated
 clutter gathered throughout the years.
-(Hide) The ghostly air elemental.
 
 <<20>>
 ```
@@ -32594,7 +32496,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -32603,7 +32505,6 @@ Bottom of the stairs. [Room 9176]
   You stand at the bottom of a long staircase leading up to the main
 house.  To the south you can barely make out the accumulated
 clutter gathered throughout the years.
-(Hide) The ghostly air elemental.
 
 <<20>>
 ```
@@ -32649,7 +32550,7 @@ Description:
 You stand at the bottom of a long staircase leading up to the main
 house.  To the south you can barely make out the accumulated
 clutter gathered throughout the years.
-Characters: harnessimp oldstyle.
+Characters: harnessimp.
 Objects:   .
 Door: 2.  To: 9175.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -32667,7 +32568,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -32679,6 +32580,7 @@ wealth.  Paintings and tapestries line the walls depicting scenes
 from throughout history.  Antiques furnitures and oriental rugs are
 tastefully placed in ideal spots.  The door is at least 10 feet
 high and is made of oak.
+(Hide) The ghostly air elemental.
 
 <<20>>
 ```
@@ -32691,7 +32593,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -32703,6 +32605,7 @@ wealth.  Paintings and tapestries line the walls depicting scenes
 from throughout history.  Antiques furnitures and oriental rugs are
 tastefully placed in ideal spots.  The door is at least 10 feet
 high and is made of oak.
+(Hide) The ghostly air elemental.
 
 <<20>>
 ```
@@ -32753,7 +32656,7 @@ wealth.  Paintings and tapestries line the walls depicting scenes
 from throughout history.  Antiques furnitures and oriental rugs are
 tastefully placed in ideal spots.  The door is at least 10 feet
 high and is made of oak.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 9166.  Key: -1.  Exit flags: 33.
 Keyword: 'oak door'.  Description: You see an ornate oak door.
@@ -32775,12 +32678,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+The air elemental is hard to see.  You know that it is there
+because objects behind it seem to waver and are slightly blurred.
+The ghostly air elemental is in excellent condition.
 
 <<20>>
 ```
@@ -32799,7 +32704,7 @@ Same on both (22 lines).
 
 ```text
 Name: oldstyle air elemental
-Vnum: 9103  Format: new  Race: human  Group: 0  Sex: none  Room: 9176
+Vnum: 9103  Format: new  Race: human  Group: 0  Sex: none  Room: 9177
 Count: 5  Killed: 0
 Str: 17(17)  Int: 17(17)  Wis: 17(17)  Dex: 17(17)  Con: 17(17)
 Hp: 584/584  Mana: 158/158  Move: 100/100  Practices: 0
@@ -33998,7 +33903,7 @@ Objects:   .
 ### Step 1318: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 2983, port 2983.
+RNG calls stock 3040, port 3040.
 
 #### Harnessimp
 
@@ -39687,20 +39592,17 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 1.1 | login Harnessimp | changed | Give me a password for Harnessimp:␠ / Please retype passwor… | Give me a password for Harnessimp: Please retype password: … | DIVERGENCE | Task 11 | The imp's new-password prompt and its retype get no \n\r after the typed line (stock comm.c 1751-1753 and 1782-1784). Smoke hunk 1.1; not fixed here. |
-| 1.2 | login Harnessimp | changed | What is your race (help for more information)? What is your… | What is your race (help for more information)? What is your… | DIVERGENCE | Task 11 | The class list ends "warrior ]:" in the port; stock joins the names with single spaces (comm.c 1884-1891). Smoke hunk 1.2. |
-| 1.3 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H" to the port's color codes. Smoke hunk 1.3. |
-| 1.4 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The port prints "Terminal Type is ANSI ..." after the motd; stock CON_READ_MOTD (comm.c 2062-2130) does not. Smoke hunk 1.4. |
-| 3.1 | Harnessimp: quit | timing | ended at pass 1 | ended at pass 2 | DIVERGENCE | Task 11 | The imp's `quit` closes the socket one pass late in the port (stock act_comm.c 1428 closes it in the same pass). Smoke hunk 3.1. |
-| 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | The imotd's "[Hit Return to continue]" loses "[H" (the second login, as an immortal). Smoke hunk 4.1. |
-| 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd after the imotd loses "[H" the same way. Smoke hunk 4.2. |
-| 4.3 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The terminal-type line again, at the imp's second login. Smoke hunk 4.3. |
+| - | - | - | - | - | none | | |
 
 ### Triage notes
 
 - **No DRIFT START.** 6 rngcheck steps, and stock and port agree in every one.
 - **Coverage.** 318 rooms in 5 areas (drow.are, thalos.are, dwarven.are, dylan.are, eastern.are), in area.lst order, with a reseed before each area: goto, look, exits, stat room. Then each mob that an 'M' reset puts in the room gets `look` (its 'E' equipment) and `stat mob` (its rolled stats, carry count and weight); a shop keeper's room gets `list` (its 'G' wares); a container that an 'O' reset puts there gets `look in`. The rngcheck after each area counts every draw of the visit, ticks and area resets included.
-- A reset mob that has wandered off, or died, gives the same "not here" line on both servers (0 such lines per server).
-- **The 8 hunks not allowed are smoke's login hunks.** The census makes its imp the same way smoke does (create, quit, Levl 60, log in again), so smoke hunks 1.1-1.4, 3.1 and 4.1-4.3 show up here unchanged. Tasks 11 and 12 own them (smoke report triage). They do not block the census, so no temporary Allow was added.
-- **Timing.** The run uses the round-4 runner (bd43239). It compares every pass that brought output and the pass at which each socket closed, for every player and step. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches. On the round-3 runner (42f63a0) the report was the same apart from its Port line.
-- 1554 steps, 1631 passes on each server.
+- A reset mob that has wandered off, or died, gives the same "You do not see that here." line on both servers. In this run 1 `look <mob>` step answers so (counted by script; the last report's figure was not counted the same way).
+- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
+  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
+  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
+  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
+- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts and some tick-driven lines (a weather line that lands in another step; a mob that wandered in or out of a room before the visit, seen in `goto`, `look` and `stat room`; a mob's rolled stats in `stat mob`) differ from the last committed report. They changed the same way on both servers.
+- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
+- 1554 steps, 1630 passes on each server.

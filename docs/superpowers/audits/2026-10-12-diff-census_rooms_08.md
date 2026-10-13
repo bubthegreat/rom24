@@ -6,22 +6,22 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git bd43239 |
+| Port | git 4c57175 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 8 hunks not allowed (1 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
-| Steps | 1344, 1421 passes |
+| Steps | 1344, 1420 passes |
 
 ## Summary
 
 | Step | Command | Passes stock / port | RNG stock / port | Result |
 |---|---|---|---|---|
-| 1 | login Harnessimp | 13 / 13 |  | 4 hunks, telnet |
+| 1 | login Harnessimp | 13 / 13 |  | telnet |
 | 2 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 3 | Harnessimp: quit | 1 (closed) / 2 (closed) |  | 1 hunk, timing |
-| 4 | login Harnessimp | 6 / 6 |  | 3 hunks, telnet |
+| 3 | Harnessimp: quit | 1 (closed) / 1 (closed) |  | same |
+| 4 | login Harnessimp | 6 / 6 |  | telnet |
 | 5 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 6 | Harnessimp: rngseed 108 | 1 (prompt) / 1 (prompt) |  | same |
 | 7 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
@@ -1360,7 +1360,7 @@
 | 1340 | Harnessimp: stat room | 1 (prompt) / 1 (prompt) |  | same |
 | 1341 | Harnessimp: look ixitxachitl | 1 (prompt) / 1 (prompt) |  | same |
 | 1342 | Harnessimp: stat mob ixitxachitl | 1 (prompt) / 1 (prompt) |  | same |
-| 1343 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 13697 / 13697 | same |
+| 1343 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 13678 / 13678 | same |
 | 1344 | final drain | 60 / 60 |  | same |
 
 ## Steps
@@ -1369,14 +1369,18 @@
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WILL ECHO after 'Give me a password for Harnessimp: Please retype password: ', WONT ECHO after 'Give me a password for Harnessimp: Please retype password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp:␠
-Please retype password:␠
+Same on both (44 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
+Give me a password for Harnessimp:
+Please retype password:
 The following races are available:
   human elf dwarf giant
 What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
@@ -1417,69 +1421,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp: Please retype password: The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 1.1 (changed) NOT ALLOWED @@
--Give me a password for Harnessimp:␠
--Please retype password:␠
--The following races are available:
-+Give me a password for Harnessimp: Please retype password: The following races are available:
-@@ hunk 1.2 (changed) NOT ALLOWED @@
--What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-@@ hunk 1.3 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 1.4 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 2: `Harnessimp: prompt <<%h>>`
 
@@ -1501,9 +1446,7 @@ Prompt set to <<%h>>
 
 ### Step 3: `Harnessimp: quit`
 
-Passes: stock 1 (closed), port 2 (closed) (ran 2).
-
-Timing hunk 3.1 (Harnessimp): stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
+Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
 #### Harnessimp
 
@@ -1523,12 +1466,16 @@ Alas, all good things must come to an end.
 
 Passes: stock 6, port 6 (ran 6).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after 'By what name do you wish to be known? Password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (31 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 Welcome Immortal!
 
 You are responsible for following the laws of immortal behavior. These can
@@ -1558,53 +1505,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-Welcome Immortal!
-
-You are responsible for following the laws of immortal behavior. These can
-be found by typing 'help laws' or 'help commandments'.
-
-* Excessive loading is not allowed, and is grounds for deletion.
-
-* Asking for promotion is grounds for instant deletion.
-
-* Type 'help jobs' to get some idea of what you should be doing.
-
- it Return to continue]
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 4.1 (changed) NOT ALLOWED @@
-- [Hit Return to continue]
-+ it Return to continue]
-@@ hunk 4.2 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 4.3 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<<20>>
 ```
+
+</details>
 
 ### Step 5: `Harnessimp: prompt <<%h>>`
 
@@ -4831,7 +4735,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -4841,7 +4745,6 @@ North - The Northeastern Market Square (room 9516)
 East  - East Main Street (room 9527)
 South - The Southeastern Market Square (room 9507)
 West  - The Center of Market Square (room 9506)
-A nomad merchant leaves south.
 
 <<20>>
 ```
@@ -4854,7 +4757,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (21 lines).
+Same on both (22 lines).
 
 <details><summary>output</summary>
 
@@ -4868,7 +4771,7 @@ You stand in the market of New Thalos, the gem of the desert. The
 market is the hub of the city; all trade and commerce of any significance is
 carried on here. The market spreads out in all directions save east; here
 Main Street heads for the eastern gate.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle oldstyle oldstyle.
 Objects:   .
 Door: 0.  To: 9516.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -4878,6 +4781,7 @@ Door: 2.  To: 9507.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
 Door: 3.  To: 9506.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
+A nomad merchant leaves south.
 
 <<20>>
 ```
@@ -7806,7 +7710,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (22 lines).
+Same on both (21 lines).
 
 <details><summary>output</summary>
 
@@ -7830,7 +7734,6 @@ Parts: head arms legs heart brains guts
 Master: (none)  Leader: (none)  Pet: (none)
 Short description: the dockworker
 Long  description: A strong dockworker walks by moving crates.
-The dockworker has arrived.
 
 <<20>>
 ```
@@ -19314,7 +19217,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -19322,7 +19225,6 @@ Same on both (6 lines).
 Entrance to the Guild of Warriors' [Room 9626]
   This small hall is merely a check point to keep the unwanted out.
 The Guard for the Guild of Warriors stands here.
-A nomad merchant looks you over.
 
 <<20>>
 ```
@@ -19335,7 +19237,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -19343,7 +19245,6 @@ Same on both (6 lines).
 Entrance to the Guild of Warriors' [Room 9626]
   This small hall is merely a check point to keep the unwanted out.
 The Guard for the Guild of Warriors stands here.
-A nomad merchant looks you over.
 
 <<20>>
 ```
@@ -19387,7 +19288,7 @@ Vnum: 9626  Sector: 0  Light: 1  Healing: 100  Mana: 100
 Room flags: 8.
 Description:
 This small hall is merely a check point to keep the unwanted out.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 9523.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -19405,14 +19306,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-This robust fellow returns your gaze with a smile, but something inside
-tells you not to trust him very far.
-A nomad merchant is in excellent condition.
+You do not see that here.
 
 <<20>>
 ```
@@ -19431,14 +19330,14 @@ Same on both (21 lines).
 
 ```text
 Name: oldstyle nomad merchant
-Vnum: 9533  Format: new  Race: human  Group: 0  Sex: male  Room: 9626
+Vnum: 9533  Format: new  Race: human  Group: 0  Sex: male  Room: 9672
 Count: 6  Killed: 0
 Str: 14(14)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 14(14)
-Hp: 127/127  Mana: 126/126  Move: 100/100  Practices: 0
-Lv: 10  Class: mobile  Align: -100  Gold: 0  Silver: 67  Exp: 0
+Hp: 128/128  Mana: 117/117  Move: 100/100  Practices: 0
+Lv: 10  Class: mobile  Align: -100  Gold: 0  Silver: 59  Exp: 0
 Armor: pierce: 10  bash: 10  slash: 10  magic: 80
 Hit: 0  Dam: 3  Saves: 0  Size: tiny  Position: standing  Wimpy: 0
-Damage: 2d4  Message:  pound
+Damage: 2d4  Message:  pierce
 Fighting: (none)
 Carry number: 0  Carry weight: 0
 Act: npc scavenger aggressive wimpy warrior
@@ -20410,7 +20309,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -20421,6 +20320,7 @@ thing in this room is BIG. The large round tables are scuffed and nicked from
 the numerous bar brawls that have sprung up. It might be a good idea to hold
 your tounge for a while as you soak up the atmosphere. There is an exit to
 the east where the master swordsman awaits pupils to train with.
+A nomad merchant looks you over.
 
 <<20>>
 ```
@@ -20433,7 +20333,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -20444,6 +20344,7 @@ thing in this room is BIG. The large round tables are scuffed and nicked from
 the numerous bar brawls that have sprung up. It might be a good idea to hold
 your tounge for a while as you soak up the atmosphere. There is an exit to
 the east where the master swordsman awaits pupils to train with.
+A nomad merchant looks you over.
 
 <<20>>
 ```
@@ -20491,7 +20392,7 @@ thing in this room is BIG. The large round tables are scuffed and nicked from
 the numerous bar brawls that have sprung up. It might be a good idea to hold
 your tounge for a while as you soak up the atmosphere. There is an exit to
 the east where the master swordsman awaits pupils to train with.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 9626.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -20951,7 +20852,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (22 lines).
+Same on both (21 lines).
 
 <details><summary>output</summary>
 
@@ -20975,7 +20876,6 @@ Parts: head arms legs heart brains guts
 Master: (none)  Leader: (none)  Pet: (none)
 Short description: A nomad merchant
 Long  description: A nomad merchant looks you over.
-The bodyguard has arrived.
 
 <<20>>
 ```
@@ -22171,7 +22071,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (12 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -22181,8 +22081,6 @@ The Royal Stables [Room 9645]
 choice Arabian Stallions, and each has its own trough for drinking.
 A small boy wanders in sometimes with a shovel to remove the offensive
 by-product of such beasts.
-A horse stands here.
-A horse stands here.
 A horse stands here.
 A horse stands here.
 A horse stands here.
@@ -22198,7 +22096,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (12 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -22208,8 +22106,6 @@ The Royal Stables [Room 9645]
 choice Arabian Stallions, and each has its own trough for drinking.
 A small boy wanders in sometimes with a shovel to remove the offensive
 by-product of such beasts.
-A horse stands here.
-A horse stands here.
 A horse stands here.
 A horse stands here.
 A horse stands here.
@@ -22259,7 +22155,7 @@ Nothing you wouldn't expect is here. Several stalls hold the Sultan's
 choice Arabian Stallions, and each has its own trough for drinking.
 A small boy wanders in sometimes with a shovel to remove the offensive
 by-product of such beasts.
-Characters: harnessimp oldstyle oldstyle oldstyle oldstyle oldstyle.
+Characters: harnessimp oldstyle oldstyle oldstyle.
 Objects:   .
 Door: 1.  To: 9649.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -22729,7 +22625,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -22739,6 +22635,7 @@ The Hay Loft [Room 9649]
 serves as a storage area for the horses in the stables. The young boy
 you saw with the shovel seems to have taken up residence on the second
 story.
+A horse stands here.
 A horse stands here.
 A vulture circles above you.
 
@@ -22753,7 +22650,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -22763,6 +22660,7 @@ The Hay Loft [Room 9649]
 serves as a storage area for the horses in the stables. The young boy
 you saw with the shovel seems to have taken up residence on the second
 story.
+A horse stands here.
 A horse stands here.
 A vulture circles above you.
 
@@ -22810,7 +22708,7 @@ Not as big as the ones you see on farms in the country, this hay loft
 serves as a storage area for the horses in the stables. The young boy
 you saw with the shovel seems to have taken up residence on the second
 story.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle oldstyle oldstyle.
 Objects:   .
 Door: 3.  To: 9645.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -24950,7 +24848,7 @@ Same on both (6 lines).
 Outside the Eastern Gate of New Thalos [Room 9668]
   You stand outside the protective walls of the city. The massive iron gate
 sits to the west and the unknown awaits you eastward.
-A bodyguard stands here.
+A vulture circles above you.
 
 <<20>>
 ```
@@ -24971,7 +24869,7 @@ Same on both (6 lines).
 Outside the Eastern Gate of New Thalos [Room 9668]
   You stand outside the protective walls of the city. The massive iron gate
 sits to the west and the unknown awaits you eastward.
-A bodyguard stands here.
+A vulture circles above you.
 
 <<20>>
 ```
@@ -25037,12 +24935,13 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+As you look up at this bird, you see the only thing it wants is a corpse.
+The vulture is in excellent condition.
 
 <<20>>
 ```
@@ -25061,7 +24960,7 @@ Same on both (22 lines).
 
 ```text
 Name: oldstyle vulture
-Vnum: 9544  Format: new  Race: human  Group: 0  Sex: male  Room: 9790
+Vnum: 9544  Format: new  Race: human  Group: 0  Sex: male  Room: 9668
 Count: 13  Killed: 0
 Str: 9(9)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 10(10)
 Hp: 26/26  Mana: 106/106  Move: 100/100  Practices: 0
@@ -25092,13 +24991,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-A big, strong, helpful, trustworthy guard.
-The bodyguard is in excellent condition.
+You do not see that here.
 
 <<20>>
 ```
@@ -25116,26 +25014,26 @@ Same on both (22 lines).
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle guard bodyguard
-Vnum: 9592  Format: new  Race: human  Group: 0  Sex: male  Room: 9668
-Count: 9  Killed: 0
-Str: 14(14)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 14(14)
-Hp: 144/144  Mana: 124/124  Move: 100/100  Practices: 0
-Lv: 10  Class: mobile  Align: 1000  Gold: 0  Silver: 25  Exp: 0
+Name: oldstyle centaur guard
+Vnum: 1715  Format: new  Race: human  Group: 0  Sex: male  Room: 1716
+Count: 2  Killed: 0
+Str: 13(13)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
+Hp: 125/125  Mana: 116/116  Move: 100/100  Practices: 0
+Lv: 10  Class: mobile  Align: 200  Gold: 0  Silver: 0  Exp: 0
 Armor: pierce: 10  bash: 10  slash: 10  magic: 80
-Hit: 0  Dam: 3  Saves: 0  Size: tiny  Position: standing  Wimpy: 0
-Damage: 2d4  Message:  pierce
+Hit: 1  Dam: 3  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 2d4  Message:  pound
 Fighting: (none)
-Carry number: 0  Carry weight: 0
-Act: npc warrior
+Carry number: 1  Carry weight: 12
+Act: npc sentinel
 Comm: no_shout no_tell no_channels
-Offense: bash berserk disarm kick parry rescue assist_vnum
+Offense: disarm dodge trip assist_vnum
 Form: edible sentient biped mammal
-Parts: head arms legs heart brains guts
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Affected by invisible
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the bodyguard
-Long  description: A bodyguard stands here.
-Mobile has special procedure spec_guard.
+Short description: a centaur guard
+Long  description: A strong centaur is standing guard here.
 
 <<20>>
 ```
@@ -25295,7 +25193,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -25304,6 +25202,7 @@ Outside the wall [Room 9670]
   You are in a small clearing outside the east wall of the city. The
 ground seems well trodden but you can see no apparent exit save that
 north.
+A bodyguard stands here.
 
 <<20>>
 ```
@@ -25316,7 +25215,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -25325,6 +25224,7 @@ Outside the wall [Room 9670]
   You are in a small clearing outside the east wall of the city. The
 ground seems well trodden but you can see no apparent exit save that
 north.
+A bodyguard stands here.
 
 <<20>>
 ```
@@ -25356,7 +25256,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (14 lines).
+Same on both (15 lines).
 
 <details><summary>output</summary>
 
@@ -25369,10 +25269,11 @@ Description:
 You are in a small clearing outside the east wall of the city. The
 ground seems well trodden but you can see no apparent exit save that
 north.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 9668.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
+The rain stopped.
 
 <<20>>
 ```
@@ -25606,7 +25507,7 @@ Same on both (22 lines).
 
 ```text
 Name: oldstyle sultans guard
-Vnum: 9561  Format: new  Race: human  Group: 0  Sex: male  Room: 9689
+Vnum: 9561  Format: new  Race: human  Group: 0  Sex: male  Room: 9688
 Count: 12  Killed: 0
 Str: 14(14)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 14(14)
 Hp: 146/146  Mana: 135/135  Move: 100/100  Practices: 0
@@ -27671,7 +27572,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -27679,6 +27580,7 @@ Same on both (5 lines).
 Small room [Room 9688]
   This is secret chamber allowing the Sultan direct access to his harem
 at any time he chooses.
+A guard stands here, protecting the innocent.
 
 <<20>>
 ```
@@ -27691,7 +27593,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -27699,6 +27601,7 @@ Same on both (5 lines).
 Small room [Room 9688]
   This is secret chamber allowing the Sultan direct access to his harem
 at any time he chooses.
+A guard stands here, protecting the innocent.
 
 <<20>>
 ```
@@ -27743,7 +27646,7 @@ Room flags: 8.
 Description:
 This is secret chamber allowing the Sultan direct access to his harem
 at any time he chooses.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 9689.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -27761,12 +27664,13 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+You see a trained fighter, ready to help those in need.
+The sultan's guard is in excellent condition.
 
 <<20>>
 ```
@@ -27785,7 +27689,7 @@ Same on both (22 lines).
 
 ```text
 Name: oldstyle sultans guard
-Vnum: 9561  Format: new  Race: human  Group: 0  Sex: male  Room: 9689
+Vnum: 9561  Format: new  Race: human  Group: 0  Sex: male  Room: 9688
 Count: 12  Killed: 0
 Str: 14(14)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 14(14)
 Hp: 146/146  Mana: 135/135  Move: 100/100  Practices: 0
@@ -27816,7 +27720,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -27826,7 +27730,6 @@ Throne Room [Room 9689]
 stand at attention near his side ready to make the ultimate sacrifice for
 their beloved leader. The gold inlaid throne studded with jewels stands
 upon a mable dias. The Sultan is not a man to be trifled with.
-A guard stands here, protecting the innocent.
 The Sultan rests here on his throne.
 
 <<20>>
@@ -27840,7 +27743,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -27850,7 +27753,6 @@ Throne Room [Room 9689]
 stand at attention near his side ready to make the ultimate sacrifice for
 their beloved leader. The gold inlaid throne studded with jewels stands
 upon a mable dias. The Sultan is not a man to be trifled with.
-A guard stands here, protecting the innocent.
 The Sultan rests here on his throne.
 
 <<20>>
@@ -27899,7 +27801,7 @@ You stand in the throne room of the mighty Sultan of New Thalos. Guards
 stand at attention near his side ready to make the ultimate sacrifice for
 their beloved leader. The gold inlaid throne studded with jewels stands
 upon a mable dias. The Sultan is not a man to be trifled with.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 9690.  Key: 9600.  Exit flags: 33.
 Keyword: 'secret throne'.  Description: (none).
@@ -27925,8 +27827,8 @@ Same on both (4 lines).
 <details><summary>output</summary>
 
 ```text
-You see a trained fighter, ready to help those in need.
-The sultan's guard is in excellent condition.
+You see a large wealthy man in red robes smiling at you.
+The Sultan is in excellent condition.
 
 <<20>>
 ```
@@ -27944,26 +27846,26 @@ Same on both (22 lines).
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle sultans guard
-Vnum: 9561  Format: new  Race: human  Group: 0  Sex: male  Room: 9689
-Count: 12  Killed: 0
-Str: 14(14)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 14(14)
-Hp: 146/146  Mana: 135/135  Move: 100/100  Practices: 0
-Lv: 10  Class: mobile  Align: 1000  Gold: 0  Silver: 40  Exp: 0
-Armor: pierce: 10  bash: 10  slash: 10  magic: 80
-Hit: 0  Dam: 3  Saves: 0  Size: tiny  Position: standing  Wimpy: 0
-Damage: 2d4  Message:  pound
+Name: oldstyle sultan
+Vnum: 9550  Format: new  Race: human  Group: 0  Sex: male  Room: 9689
+Count: 1  Killed: 0
+Str: 20(20)  Int: 18(18)  Wis: 19(19)  Dex: 19(19)  Con: 20(20)
+Hp: 1363/1363  Mana: 179/179  Move: 100/100  Practices: 0
+Lv: 35  Class: mobile  Align: 200  Gold: 15  Silver: 922  Exp: 0
+Armor: pierce: -150  bash: -150  slash: -150  magic: 10
+Hit: 3  Dam: 16  Saves: 0  Size: tiny  Position: resting  Wimpy: 0
+Damage: 4d7  Message:  slash
 Fighting: (none)
-Carry number: 0  Carry weight: 0
-Act: npc stay_area wimpy warrior
+Carry number: 0  Carry weight: 9
+Act: npc sentinel warrior
 Comm: no_shout no_tell no_channels
-Offense: bash berserk disarm kick parry rescue assist_vnum
+Offense: disarm dodge trip assist_vnum
 Form: edible sentient biped mammal
 Parts: head arms legs heart brains guts
+Affected by detect_invis
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the sultan's guard
-Long  description: A guard stands here, protecting the innocent.
-Mobile has special procedure spec_guard.
+Short description: The Sultan
+Long  description: The Sultan rests here on his throne.
 
 <<20>>
 ```
@@ -31248,7 +31150,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -31256,7 +31158,6 @@ Same on both (6 lines).
 Obvious exits from room 9735:
 North - Too dark to tell (room 9734)
 South - Too dark to tell (room 9736)
-The rain stopped.
 
 <<20>>
 ```
@@ -33975,7 +33876,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -33986,7 +33887,6 @@ city may provide. One of these services is the construction crews
 that go to great lengths to keep all the roads in order. Although
 the taxes in New Thalos are higher than other cities in the realm
 most of the money is used for the good of the people.
-A vulture circles above you.
 
 <<20>>
 ```
@@ -33999,7 +33899,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -34010,7 +33910,6 @@ city may provide. One of these services is the construction crews
 that go to great lengths to keep all the roads in order. Although
 the taxes in New Thalos are higher than other cities in the realm
 most of the money is used for the good of the people.
-A vulture circles above you.
 
 <<20>>
 ```
@@ -34058,7 +33957,7 @@ city may provide. One of these services is the construction crews
 that go to great lengths to keep all the roads in order. Although
 the taxes in New Thalos are higher than other cities in the realm
 most of the money is used for the good of the people.
-Characters: harnessimp oldstyle.
+Characters: harnessimp.
 Objects:   .
 Door: 1.  To: 9791.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -34989,7 +34888,7 @@ Long  description: A very large ray with a wicked looking tail swims here.
 ### Step 1343: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 13697, port 13697.
+RNG calls stock 13678, port 13678.
 
 #### Harnessimp
 
@@ -35018,21 +34917,18 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 1.1 | login Harnessimp | changed | Give me a password for Harnessimp:␠ / Please retype passwor… | Give me a password for Harnessimp: Please retype password: … | DIVERGENCE | Task 11 | The imp's new-password prompt and its retype get no \n\r after the typed line (stock comm.c 1751-1753 and 1782-1784). Smoke hunk 1.1; not fixed here. |
-| 1.2 | login Harnessimp | changed | What is your race (help for more information)? What is your… | What is your race (help for more information)? What is your… | DIVERGENCE | Task 11 | The class list ends "warrior ]:" in the port; stock joins the names with single spaces (comm.c 1884-1891). Smoke hunk 1.2. |
-| 1.3 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H" to the port's color codes. Smoke hunk 1.3. |
-| 1.4 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The port prints "Terminal Type is ANSI ..." after the motd; stock CON_READ_MOTD (comm.c 2062-2130) does not. Smoke hunk 1.4. |
-| 3.1 | Harnessimp: quit | timing | ended at pass 1 | ended at pass 2 | DIVERGENCE | Task 11 | The imp's `quit` closes the socket one pass late in the port (stock act_comm.c 1428 closes it in the same pass). Smoke hunk 3.1. |
-| 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | The imotd's "[Hit Return to continue]" loses "[H" (the second login, as an immortal). Smoke hunk 4.1. |
-| 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd after the imotd loses "[H" the same way. Smoke hunk 4.2. |
-| 4.3 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The terminal-type line again, at the imp's second login. Smoke hunk 4.3. |
+| - | - | - | - | - | none | | |
 
 ### Triage notes
 
 - **No DRIFT START.** 2 rngcheck steps, and stock and port agree in every one.
 - **Coverage.** 257 rooms in 1 areas (newthalos.are), in area.lst order, with a reseed before each area: goto, look, exits, stat room. Then each mob that an 'M' reset puts in the room gets `look` (its 'E' equipment) and `stat mob` (its rolled stats, carry count and weight); a shop keeper's room gets `list` (its 'G' wares); a container that an 'O' reset puts there gets `look in`. The rngcheck after each area counts every draw of the visit, ticks and area resets included.
-- A reset mob that has wandered off, or died, gives the same "not here" line on both servers (4 such lines per server).
+- A reset mob that has wandered off, or died, gives the same "You do not see that here." line on both servers. In this run 8 `look <mob>` steps answer so (counted by script; the last report's figure was not counted the same way).
 - **Fixed on the first run (commit 520bb6c).** `stat room` in rooms 9689, 9703 and 9704 showed an extra blank line in an exit keyword ("secret door", "cell cell"). Same bare-CR cause as the black gyvel in census_rooms_02. Now the same on both.
-- **The 8 hunks not allowed are smoke's login hunks.** The census makes its imp the same way smoke does (create, quit, Levl 60, log in again), so smoke hunks 1.1-1.4, 3.1 and 4.1-4.3 show up here unchanged. Tasks 11 and 12 own them (smoke report triage). They do not block the census, so no temporary Allow was added.
-- **Timing.** The run uses the round-4 runner (bd43239). It compares every pass that brought output and the pass at which each socket closed, for every player and step. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches. On the round-3 runner (42f63a0) the report was the same apart from its Port line.
-- 1344 steps, 1421 passes on each server.
+- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
+  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
+  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
+  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
+- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts and some tick-driven lines (a weather line that lands in another step; a mob that wandered in or out of a room before the visit, seen in `goto`, `look` and `stat room`; a mob's rolled stats in `stat mob`) differ from the last committed report. They changed the same way on both servers.
+- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
+- 1344 steps, 1420 passes on each server.

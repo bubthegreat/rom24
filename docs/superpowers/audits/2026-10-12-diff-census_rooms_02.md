@@ -6,10 +6,10 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git bd43239 |
+| Port | git 4c57175 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 8 hunks not allowed (1 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
 | Steps | 1386, 1501 passes |
@@ -18,10 +18,10 @@
 
 | Step | Command | Passes stock / port | RNG stock / port | Result |
 |---|---|---|---|---|
-| 1 | login Harnessimp | 13 / 13 |  | 4 hunks, telnet |
+| 1 | login Harnessimp | 13 / 13 |  | telnet |
 | 2 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 3 | Harnessimp: quit | 1 (closed) / 2 (closed) |  | 1 hunk, timing |
-| 4 | login Harnessimp | 6 / 6 |  | 3 hunks, telnet |
+| 3 | Harnessimp: quit | 1 (closed) / 1 (closed) |  | same |
+| 4 | login Harnessimp | 6 / 6 |  | telnet |
 | 5 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 6 | Harnessimp: rngseed 102 | 1 (prompt) / 1 (prompt) |  | same |
 | 7 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
@@ -215,7 +215,7 @@
 | 195 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
 | 196 | Harnessimp: exits | 1 (prompt) / 1 (prompt) |  | same |
 | 197 | Harnessimp: stat room | 1 (prompt) / 1 (prompt) |  | same |
-| 198 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 284 / 284 | same |
+| 198 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 281 / 281 | same |
 | 199 | Harnessimp: rngseed 9005 | 1 (prompt) / 1 (prompt) |  | same |
 | 200 | Harnessimp: goto 6000 | 1 (prompt) / 1 (prompt) |  | same |
 | 201 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
@@ -1403,7 +1403,7 @@
 | 1383 | Harnessimp: look lord | 1 (prompt) / 1 (prompt) |  | same |
 | 1384 | Harnessimp: stat mob lord | 1 (prompt) / 1 (prompt) |  | same |
 | 1385 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3092 / 3092 | same |
-| 1386 | final drain | 98 / 98 |  | same |
+| 1386 | final drain | 99 / 99 |  | same |
 
 ## Steps
 
@@ -1411,14 +1411,18 @@
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WILL ECHO after 'Give me a password for Harnessimp: Please retype password: ', WONT ECHO after 'Give me a password for Harnessimp: Please retype password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp:␠
-Please retype password:␠
+Same on both (44 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
+Give me a password for Harnessimp:
+Please retype password:
 The following races are available:
   human elf dwarf giant
 What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
@@ -1459,69 +1463,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp: Please retype password: The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 1.1 (changed) NOT ALLOWED @@
--Give me a password for Harnessimp:␠
--Please retype password:␠
--The following races are available:
-+Give me a password for Harnessimp: Please retype password: The following races are available:
-@@ hunk 1.2 (changed) NOT ALLOWED @@
--What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-@@ hunk 1.3 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 1.4 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 2: `Harnessimp: prompt <<%h>>`
 
@@ -1543,9 +1488,7 @@ Prompt set to <<%h>>
 
 ### Step 3: `Harnessimp: quit`
 
-Passes: stock 1 (closed), port 2 (closed) (ran 2).
-
-Timing hunk 3.1 (Harnessimp): stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
+Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
 #### Harnessimp
 
@@ -1565,12 +1508,16 @@ Alas, all good things must come to an end.
 
 Passes: stock 6, port 6 (ran 6).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after 'By what name do you wish to be known? Password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (31 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 Welcome Immortal!
 
 You are responsible for following the laws of immortal behavior. These can
@@ -1600,53 +1547,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-Welcome Immortal!
-
-You are responsible for following the laws of immortal behavior. These can
-be found by typing 'help laws' or 'help commandments'.
-
-* Excessive loading is not allowed, and is grounds for deletion.
-
-* Asking for promotion is grounds for instant deletion.
-
-* Type 'help jobs' to get some idea of what you should be doing.
-
- it Return to continue]
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 4.1 (changed) NOT ALLOWED @@
-- [Hit Return to continue]
-+ it Return to continue]
-@@ hunk 4.2 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 4.3 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<<20>>
 ```
+
+</details>
 
 ### Step 5: `Harnessimp: prompt <<%h>>`
 
@@ -6304,7 +6208,7 @@ Objects:   .
 ### Step 198: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 284, port 284.
+RNG calls stock 281, port 281.
 
 #### Harnessimp
 
@@ -24539,7 +24443,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -24548,7 +24452,6 @@ Mahatma's Inescapable Trap [Room 6380]
   Mahatma, that silly thief, is here, and he steals everything you
 have.  He says, 'Here, have a quick trip to the Temple of Midgaard.'
 He plunges a black dagger into your back ...
-The lightning has stopped.
 
 <<20>>
 ```
@@ -24561,7 +24464,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -24570,6 +24473,7 @@ Mahatma's Inescapable Trap [Room 6380]
   Mahatma, that silly thief, is here, and he steals everything you
 have.  He says, 'Here, have a quick trip to the Temple of Midgaard.'
 He plunges a black dagger into your back ...
+The lightning has stopped.
 
 <<20>>
 ```
@@ -36314,7 +36218,7 @@ RNG calls: N
 
 ### Step 1386: `final drain`
 
-Passes: stock 98, port 98 (ran 98).
+Passes: stock 99, port 99 (ran 99).
 The drain ended after 60 passes with no output.
 
 #### Harnessimp
@@ -36338,21 +36242,18 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 1.1 | login Harnessimp | changed | Give me a password for Harnessimp:␠ / Please retype passwor… | Give me a password for Harnessimp: Please retype password: … | DIVERGENCE | Task 11 | The imp's new-password prompt and its retype get no \n\r after the typed line (stock comm.c 1751-1753 and 1782-1784). Smoke hunk 1.1; not fixed here. |
-| 1.2 | login Harnessimp | changed | What is your race (help for more information)? What is your… | What is your race (help for more information)? What is your… | DIVERGENCE | Task 11 | The class list ends "warrior ]:" in the port; stock joins the names with single spaces (comm.c 1884-1891). Smoke hunk 1.2. |
-| 1.3 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H" to the port's color codes. Smoke hunk 1.3. |
-| 1.4 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The port prints "Terminal Type is ANSI ..." after the motd; stock CON_READ_MOTD (comm.c 2062-2130) does not. Smoke hunk 1.4. |
-| 3.1 | Harnessimp: quit | timing | ended at pass 1 | ended at pass 2 | DIVERGENCE | Task 11 | The imp's `quit` closes the socket one pass late in the port (stock act_comm.c 1428 closes it in the same pass). Smoke hunk 3.1. |
-| 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | The imotd's "[Hit Return to continue]" loses "[H" (the second login, as an immortal). Smoke hunk 4.1. |
-| 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd after the imotd loses "[H" the same way. Smoke hunk 4.2. |
-| 4.3 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The terminal-type line again, at the imp's second login. Smoke hunk 4.3. |
+| - | - | - | - | - | none | | |
 
 ### Triage notes
 
 - **No DRIFT START.** 6 rngcheck steps, and stock and port agree in every one.
 - **Coverage.** 291 rooms in 5 areas (plains.are, haon.are, air.are, arachnos.are, astral.are), in area.lst order, with a reseed before each area: goto, look, exits, stat room. Then each mob that an 'M' reset puts in the room gets `look` (its 'E' equipment) and `stat mob` (its rolled stats, carry count and weight); a shop keeper's room gets `list` (its 'G' wares); a container that an 'O' reset puts there gets `look in`. The rngcheck after each area counts every draw of the visit, ticks and area resets included.
-- A reset mob that has wandered off, or died, gives the same "not here" line on both servers (5 such lines per server).
+- A reset mob that has wandered off, or died, gives the same "You do not see that here." line on both servers. In this run 11 `look <mob>` steps answer so (counted by script; the last report's figure was not counted the same way).
 - **Fixed on the first run (commit 520bb6c).** Room 319's object "black gyvel" (plains.are #301) showed an extra blank line in `goto` and `look`. The stock file has a bare CR at the start of the description's second line; stock fread_string skips it (db.c 2344), but the old conversion read the file with universal newlines and made it a second line end. Now the same on both.
-- **The 8 hunks not allowed are smoke's login hunks.** The census makes its imp the same way smoke does (create, quit, Levl 60, log in again), so smoke hunks 1.1-1.4, 3.1 and 4.1-4.3 show up here unchanged. Tasks 11 and 12 own them (smoke report triage). They do not block the census, so no temporary Allow was added.
-- **Timing.** The run uses the round-4 runner (bd43239). It compares every pass that brought output and the pass at which each socket closed, for every player and step. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches. On the round-3 runner (42f63a0) the report was the same apart from its Port line.
+- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
+  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
+  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
+  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
+- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts and some tick-driven lines (a weather line that lands in another step) differ from the last committed report. They changed the same way on both servers.
+- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
 - 1386 steps, 1501 passes on each server.

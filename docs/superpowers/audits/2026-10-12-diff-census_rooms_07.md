@@ -6,22 +6,22 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git bd43239 |
+| Port | git 4c57175 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
-| Result | exit 1: 8 hunks not allowed (1 timing), 0 allowed |
+| Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
 | Lagged steps | none |
 | Telnet differs | 1, 4 |
-| Steps | 1291, 1368 passes |
+| Steps | 1291, 1367 passes |
 
 ## Summary
 
 | Step | Command | Passes stock / port | RNG stock / port | Result |
 |---|---|---|---|---|
-| 1 | login Harnessimp | 13 / 13 |  | 4 hunks, telnet |
+| 1 | login Harnessimp | 13 / 13 |  | telnet |
 | 2 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
-| 3 | Harnessimp: quit | 1 (closed) / 2 (closed) |  | 1 hunk, timing |
-| 4 | login Harnessimp | 6 / 6 |  | 3 hunks, telnet |
+| 3 | Harnessimp: quit | 1 (closed) / 1 (closed) |  | same |
+| 4 | login Harnessimp | 6 / 6 |  | telnet |
 | 5 | Harnessimp: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
 | 6 | Harnessimp: rngseed 107 | 1 (prompt) / 1 (prompt) |  | same |
 | 7 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 0 / 0 | same |
@@ -547,7 +547,7 @@
 | 527 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
 | 528 | Harnessimp: exits | 1 (prompt) / 1 (prompt) |  | same |
 | 529 | Harnessimp: stat room | 1 (prompt) / 1 (prompt) |  | same |
-| 530 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3875 / 3875 | same |
+| 530 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 3894 / 3894 | same |
 | 531 | Harnessimp: rngseed 9033 | 1 (prompt) / 1 (prompt) |  | same |
 | 532 | Harnessimp: goto 9400 | 1 (prompt) / 1 (prompt) |  | same |
 | 533 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
@@ -713,7 +713,7 @@
 | 693 | Harnessimp: stat mob worker | 1 (prompt) / 1 (prompt) |  | same |
 | 694 | Harnessimp: look toxic | 1 (prompt) / 1 (prompt) |  | same |
 | 695 | Harnessimp: stat mob toxic | 1 (prompt) / 1 (prompt) |  | same |
-| 696 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1459 / 1459 | same |
+| 696 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 1462 / 1462 | same |
 | 697 | Harnessimp: rngseed 9034 | 1 (prompt) / 1 (prompt) |  | same |
 | 698 | Harnessimp: goto 3900 | 1 (prompt) / 1 (prompt) |  | same |
 | 699 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
@@ -1307,7 +1307,7 @@
 | 1287 | Harnessimp: look | 1 (prompt) / 1 (prompt) |  | same |
 | 1288 | Harnessimp: exits | 1 (prompt) / 1 (prompt) |  | same |
 | 1289 | Harnessimp: stat room | 1 (prompt) / 1 (prompt) |  | same |
-| 1290 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6701 / 6701 | same |
+| 1290 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 6710 / 6710 | same |
 | 1291 | final drain | 60 / 60 |  | same |
 
 ## Steps
@@ -1316,14 +1316,18 @@
 
 Passes: stock 13, port 13 (ran 13).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WILL ECHO after 'Give me a password for Harnessimp: Please retype password: ', WONT ECHO after 'Give me a password for Harnessimp: Please retype password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'Give me a password for Harnessimp: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp:␠
-Please retype password:␠
+Same on both (44 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
+Give me a password for Harnessimp:
+Please retype password:
 The following races are available:
   human elf dwarf giant
 What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
@@ -1364,69 +1368,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;20hp 100m 100mv&gt;</pre></td><td><pre>By what name do you wish to be known? Did I get that right, Harnessimp (Y/N)? New character.
-Give me a password for Harnessimp: Please retype password: The following races are available:
-  human elf dwarf giant
-What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-You may be good, neutral, or evil.
-Which alignment (G/N/E)?
-Do you wish to customize this character?
-Customization takes time, but allows a wider range of skills and abilities.
-Customize (Y/N)?
-
-Please pick a weapon from the following choices:
-sword mace dagger axe staff flail whip polearm
-Your choice?
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-You have been equipped by Mota.
-
-Ah! Another mortal, seeking adventure.  You should go through mudschool first,
-to gain experience to face the trials outside.  Be sure to practice a weapon
-in the guild room, or your stay with us shall be very short indeed.  Type
-'equipment' to see what your are wielding, 'spells' to see your spells,
-'skills' to see your skills, and 'commands' for a list of commands. Help is
-available on most commands and abilities.
-
-Please type 'help rules' to see the Rules of ROM.
-
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;20hp 100m 100mv&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 1.1 (changed) NOT ALLOWED @@
--Give me a password for Harnessimp:␠
--Please retype password:␠
--The following races are available:
-+Give me a password for Harnessimp: Please retype password: The following races are available:
-@@ hunk 1.2 (changed) NOT ALLOWED @@
--What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior]:
-+What is your race (help for more information)? What is your sex (M/F)? Select a class [mage cleric thief warrior ]:
-@@ hunk 1.3 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 1.4 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<20hp 100m 100mv>
 ```
+
+</details>
 
 ### Step 2: `Harnessimp: prompt <<%h>>`
 
@@ -1448,9 +1393,7 @@ Prompt set to <<%h>>
 
 ### Step 3: `Harnessimp: quit`
 
-Passes: stock 1 (closed), port 2 (closed) (ran 2).
-
-Timing hunk 3.1 (Harnessimp): stock `ended at pass 1`, port `ended at pass 2`: NOT ALLOWED
+Passes: stock 1 (closed), port 1 (closed) (ran 1).
 
 #### Harnessimp
 
@@ -1470,12 +1413,16 @@ Alas, all good things must come to an end.
 
 Passes: stock 6, port 6 (ran 6).
 
-Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after 'By what name do you wish to be known? Password: '.
+Telnet differs for Harnessimp: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''.
 
 #### Harnessimp
 
-<table><tr><th>stock</th><th>port</th></tr>
-<tr><td><pre>By what name do you wish to be known? Password:
+Same on both (31 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
 Welcome Immortal!
 
 You are responsible for following the laws of immortal behavior. These can
@@ -1505,53 +1452,10 @@ go south.
 A sign warns 'You may not pass these doors once you have passed level 5.'
 You have no unread notes.
 
-&lt;&lt;20&gt;&gt;</pre></td><td><pre>By what name do you wish to be known? Password:
-Welcome Immortal!
-
-You are responsible for following the laws of immortal behavior. These can
-be found by typing 'help laws' or 'help commandments'.
-
-* Excessive loading is not allowed, and is grounds for deletion.
-
-* Asking for promotion is grounds for instant deletion.
-
-* Type 'help jobs' to get some idea of what you should be doing.
-
- it Return to continue]
-
-* You are responsible for knowing the rules (type 'rules').  Ignorance of
-  the rules is no excuse.
-* Important commands: help, commands, news, notes
-* Use the delete command to erase unwanted characters
-
-it Return to continue]
-
-Welcome to ROM 2.4.  Please do not feed the mobiles.
-Entrance to Mud School
-  This is the entrance to the Merc Mud School.  Go north to go through mud
-school.  If you have been here before and want to go directly to the arena,
-go south.
-
-A sign warns 'You may not pass these doors once you have passed level 5.'
-
-
-Terminal Type is ANSI (80 columns, 24 rows)
-You have no unread notes.
-
-&lt;&lt;20&gt;&gt;</pre></td></tr></table>
-
-```diff
-@@ hunk 4.1 (changed) NOT ALLOWED @@
-- [Hit Return to continue]
-+ it Return to continue]
-@@ hunk 4.2 (changed) NOT ALLOWED @@
--[Hit Return to continue]
-+it Return to continue]
-@@ hunk 4.3 (port only) NOT ALLOWED @@
-+
-+
-+Terminal Type is ANSI (80 columns, 24 rows)
+<<20>>
 ```
+
+</details>
 
 ### Step 5: `Harnessimp: prompt <<%h>>`
 
@@ -9469,7 +9373,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -9479,6 +9383,7 @@ The north-west watchtower [Room 5346]
 from here and you can see all the way to the western mountains.  You are
 confident nothing can touch this tower.
 In the corner you see a large, stone golem faithfully standing watch.
+A pet lamia stands here waiting for her next command.
 
 <<20>>
 ```
@@ -9491,7 +9396,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -9501,6 +9406,7 @@ The north-west watchtower [Room 5346]
 from here and you can see all the way to the western mountains.  You are
 confident nothing can touch this tower.
 In the corner you see a large, stone golem faithfully standing watch.
+A pet lamia stands here waiting for her next command.
 
 <<20>>
 ```
@@ -9545,7 +9451,7 @@ Description:
 You stand atop one of the city watchtowers. The view is magnificent
 from here and you can see all the way to the western mountains.  You are
 confident nothing can touch this tower.
-Characters: harnessimp oldstyle.
+Characters: harnessimp oldstyle oldstyle.
 Objects:   .
 Door: 5.  To: 5324.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: The city lies below.
@@ -9561,12 +9467,17 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+This is a creature with the upper torso of a beautiful woman, but the lower
+body of a four-legged beast.
+The pet lamia is in excellent condition.
+
+The pet lamia is using:
+<worn around neck>  a lamia collar
 
 <<20>>
 ```
@@ -9579,31 +9490,30 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (22 lines).
+Same on both (21 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle lamia
-Vnum: 9548  Format: new  Race: human  Group: 0  Sex: female  Room: 9511
-Count: 1  Killed: 0
-Str: 13(13)  Int: 15(15)  Wis: 13(13)  Dex: 14(14)  Con: 14(14)
-Hp: 93/93  Mana: 144/144  Move: 100/100  Practices: 0
-Lv: 8  Class: mobile  Align: -500  Gold: 0  Silver: 10  Exp: 0
-Armor: pierce: 40  bash: 40  slash: 40  magic: 70
-Hit: 0  Dam: 1  Saves: 0  Size: tiny  Position: standing  Wimpy: 0
-Damage: 1d6  Message:  slash
+Name: oldstyle lamia pet
+Vnum: 5301  Format: new  Race: human  Group: 0  Sex: female  Room: 5346
+Count: 20  Killed: 0
+Str: 12(12)  Int: 12(12)  Wis: 12(12)  Dex: 12(12)  Con: 12(12)
+Hp: 56/56  Mana: 110/110  Move: 100/100  Practices: 0
+Lv: 4  Class: mobile  Align: 500  Gold: 0  Silver: 3  Exp: 0
+Armor: pierce: 57  bash: 57  slash: 57  magic: 90
+Hit: 0  Dam: 1  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 1d5  Message:  slash
 Fighting: (none)
-Carry number: 0  Carry weight: 0
-Act: npc scavenger aggressive mage warrior
+Carry number: 1  Carry weight: 5
+Act: npc scavenger wimpy
 Comm: no_shout no_tell no_channels
-Offense: dodge assist_vnum
+Offense: disarm dodge trip assist_vnum
 Form: edible sentient biped mammal
-Parts: head arms legs heart brains guts
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the lamia
-Long  description: A lamia stands here.
-Mobile has special procedure spec_cast_mage.
+Short description: the pet lamia
+Long  description: A pet lamia stands here waiting for her next command.
 
 <<20>>
 ```
@@ -10464,7 +10374,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -10472,6 +10382,7 @@ Same on both (5 lines).
 A back alley [Room 5351]
   A narrow alley leads east to a wider street and west to one of
 the city watchtowers.  Little kids play tag around you.
+A pet lamia stands here waiting for her next command.
 
 <<20>>
 ```
@@ -10484,7 +10395,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -10492,6 +10403,7 @@ Same on both (5 lines).
 A back alley [Room 5351]
   A narrow alley leads east to a wider street and west to one of
 the city watchtowers.  Little kids play tag around you.
+A pet lamia stands here waiting for her next command.
 
 <<20>>
 ```
@@ -10536,7 +10448,7 @@ Room flags: 0.
 Description:
 A narrow alley leads east to a wider street and west to one of
 the city watchtowers.  Little kids play tag around you.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 1.  To: 5352.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: A tall watchtower stands a silent vigil over the city.
@@ -10554,7 +10466,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -10562,7 +10474,6 @@ Same on both (7 lines).
 Under a watchtower [Room 5352]
   You stand at the base of a tall watchtower built to protect the city
 from invaders.  From the looks of things, its doing a great job.
-(White Aura) An imperial cityguard is here, keeping the peace of Thalos.
 A pet lamia stands here waiting for her next command.
 
 <<20>>
@@ -10576,7 +10487,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -10584,7 +10495,6 @@ Same on both (7 lines).
 Under a watchtower [Room 5352]
   You stand at the base of a tall watchtower built to protect the city
 from invaders.  From the looks of things, its doing a great job.
-(White Aura) An imperial cityguard is here, keeping the peace of Thalos.
 A pet lamia stands here waiting for her next command.
 
 <<20>>
@@ -10631,7 +10541,7 @@ Room flags: 0.
 Description:
 You stand at the base of a tall watchtower built to protect the city
 from invaders.  From the looks of things, its doing a great job.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 5353.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -10710,21 +10620,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (12 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-He is dressed in plate, and he looks quite formidable.  At the moment, though,
-he is just giggling with a kid running about.
-An imperial cityguard is in excellent condition.
-
-An imperial cityguard is using:
-<worn on finger>    an imperial city guard signet ring
-<worn on torso>     an imperial chest plate
-<worn about body>   an imperial cape
-<worn about waist>  an imperial belt
-<wielded>           an imperial mace
+You do not see that here.
 
 <<20>>
 ```
@@ -10737,33 +10638,31 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (24 lines).
+Same on both (22 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle guard imperial cityguard
-Vnum: 5303  Format: new  Race: human  Group: 0  Sex: male  Room: 5352
-Count: 11  Killed: 0
-Str: 18(18)  Int: 14(14)  Wis: 15(15)  Dex: 15(15)  Con: 17(17)
-Hp: 298/298  Mana: 134/134  Move: 100/100  Practices: 0
-Lv: 17  Class: mobile  Align: 1000  Gold: 0  Silver: 63  Exp: 0
-Armor: pierce: -74  bash: -74  slash: -74  magic: 56
-Hit: 4  Dam: 9  Saves: -1  Size: medium  Position: standing  Wimpy: 0
-Damage: 3d4  Message:  pierce
+Name: oldstyle centaur guard
+Vnum: 1715  Format: new  Race: human  Group: 0  Sex: male  Room: 1716
+Count: 2  Killed: 0
+Str: 13(13)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
+Hp: 125/125  Mana: 116/116  Move: 100/100  Practices: 0
+Lv: 10  Class: mobile  Align: 200  Gold: 0  Silver: 0  Exp: 0
+Armor: pierce: 10  bash: 10  slash: 10  magic: 80
+Hit: 1  Dam: 3  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 2d4  Message:  pound
 Fighting: (none)
-Carry number: 4  Carry weight: 21
-Act: npc scavenger stay_area warrior
+Carry number: 1  Carry weight: 12
+Act: npc sentinel
 Comm: no_shout no_tell no_channels
-Offense: bash berserk disarm kick parry rescue assist_vnum
+Offense: disarm dodge trip assist_vnum
 Form: edible sentient biped mammal
 Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Affected by sanctuary
+Affected by invisible
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: an imperial cityguard
-Long  description: An imperial cityguard is here, keeping the peace of Thalos.
-Mobile has special procedure spec_guard.
-Spell: 'sanctuary' modifies none by 0 for -1 hours with bits sanctuary, level 17.
+Short description: a centaur guard
+Long  description: A strong centaur is standing guard here.
 
 <<20>>
 ```
@@ -10776,13 +10675,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 A back alley [Room 5353]
   A narrow alley leads south to one of the city watchtowers.
+(White Aura) An imperial cityguard is here, keeping the peace of Thalos.
 
 <<20>>
 ```
@@ -10795,13 +10695,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 A back alley [Room 5353]
   A narrow alley leads south to one of the city watchtowers.
+(White Aura) An imperial cityguard is here, keeping the peace of Thalos.
 
 <<20>>
 ```
@@ -10845,7 +10746,7 @@ Vnum: 5353  Sector: 1  Light: 1  Healing: 100  Mana: 100
 Room flags: 0.
 Description:
 A narrow alley leads south to one of the city watchtowers.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 5355.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: The alley continues to the north.
@@ -10863,7 +10764,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -10873,7 +10774,6 @@ The south-east watchtower [Room 5354]
 from here and you can see all the way to the western mountains. To the
 south the you see the bay.  You're confident nothing can touch this tower.
 In the corner you see a large, stone golem faithfully standing watch.
-A pet lamia stands here waiting for her next command.
 
 <<20>>
 ```
@@ -10886,7 +10786,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -10896,7 +10796,6 @@ The south-east watchtower [Room 5354]
 from here and you can see all the way to the western mountains. To the
 south the you see the bay.  You're confident nothing can touch this tower.
 In the corner you see a large, stone golem faithfully standing watch.
-A pet lamia stands here waiting for her next command.
 
 <<20>>
 ```
@@ -10941,7 +10840,7 @@ Description:
 You stand atop one of the city watchtowers. The view is magnificent
 from here and you can see all the way to the western mountains. To the
 south the you see the bay.  You're confident nothing can touch this tower.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 5.  To: 5352.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: The city lies below.
@@ -10957,17 +10856,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-This is a creature with the upper torso of a beautiful woman, but the lower
-body of a four-legged beast.
-The pet lamia is in excellent condition.
-
-The pet lamia is using:
-<worn around neck>  a lamia collar
+You do not see that here.
 
 <<20>>
 ```
@@ -10980,30 +10874,31 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (21 lines).
+Same on both (22 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle lamia pet
-Vnum: 5301  Format: new  Race: human  Group: 0  Sex: female  Room: 5354
-Count: 20  Killed: 0
-Str: 12(12)  Int: 12(12)  Wis: 12(12)  Dex: 12(12)  Con: 12(12)
-Hp: 52/52  Mana: 110/110  Move: 100/100  Practices: 0
-Lv: 4  Class: mobile  Align: 500  Gold: 0  Silver: 1  Exp: 0
-Armor: pierce: 57  bash: 57  slash: 57  magic: 90
-Hit: 0  Dam: 1  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 1d5  Message:  pound
+Name: oldstyle lamia
+Vnum: 9548  Format: new  Race: human  Group: 0  Sex: female  Room: 9511
+Count: 1  Killed: 0
+Str: 13(13)  Int: 15(15)  Wis: 13(13)  Dex: 14(14)  Con: 14(14)
+Hp: 93/93  Mana: 144/144  Move: 100/100  Practices: 0
+Lv: 8  Class: mobile  Align: -500  Gold: 0  Silver: 10  Exp: 0
+Armor: pierce: 40  bash: 40  slash: 40  magic: 70
+Hit: 0  Dam: 1  Saves: 0  Size: tiny  Position: standing  Wimpy: 0
+Damage: 1d6  Message:  slash
 Fighting: (none)
-Carry number: 1  Carry weight: 5
-Act: npc scavenger wimpy
+Carry number: 0  Carry weight: 0
+Act: npc scavenger aggressive mage warrior
 Comm: no_shout no_tell no_channels
-Offense: disarm dodge trip assist_vnum
+Offense: dodge assist_vnum
 Form: edible sentient biped mammal
-Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Parts: head arms legs heart brains guts
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the pet lamia
-Long  description: A pet lamia stands here waiting for her next command.
+Short description: the lamia
+Long  description: A lamia stands here.
+Mobile has special procedure spec_cast_mage.
 
 <<20>>
 ```
@@ -12749,7 +12644,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -12760,6 +12655,7 @@ feel calm and relaxed here, as if great burdens have been lifted from Your
 shoulders. From here, pleasant-looking paths lead east, north and south. To
 the west, through the trees, You can see the road to Midgaard's construction
 site.
+A large deer stag protects his territory.
 
 <<20>>
 ```
@@ -12772,7 +12668,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -12783,6 +12679,7 @@ feel calm and relaxed here, as if great burdens have been lifted from Your
 shoulders. From here, pleasant-looking paths lead east, north and south. To
 the west, through the trees, You can see the road to Midgaard's construction
 site.
+A large deer stag protects his territory.
 
 <<20>>
 ```
@@ -12832,7 +12729,7 @@ feel calm and relaxed here, as if great burdens have been lifted from Your
 shoulders. From here, pleasant-looking paths lead east, north and south. To
 the west, through the trees, You can see the road to Midgaard's construction
 site.
-Characters: harnessimp.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 5366.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: The path wind its way through the tall trees, disappearing out of sight.
@@ -12855,12 +12752,13 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+He eyes you with contained anger.  You'd better leave him alone!
+A stag is in excellent condition.
 
 <<20>>
 ```
@@ -12879,7 +12777,7 @@ Same on both (21 lines).
 
 ```text
 Name: oldstyle stag deer
-Vnum: 5324  Format: new  Race: human  Group: 0  Sex: male  Room: 5362
+Vnum: 5324  Format: new  Race: human  Group: 0  Sex: male  Room: 5369
 Count: 1  Killed: 0
 Str: 13(13)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
 Hp: 106/106  Mana: 123/123  Move: 100/100  Practices: 0
@@ -12909,7 +12807,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (11 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -12922,7 +12820,6 @@ remembered happiness and joy taking Your sorrows and worries away from You,
 leaving You calm and invigorate, ready for the world. Paths lead into the
 holy grove to the east, north and west, while to the south a wide, sunny field
 slopes down to a sparkling lake.
-A deer stares back at you.
 
 <<20>>
 ```
@@ -12935,7 +12832,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (11 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -12948,7 +12845,6 @@ remembered happiness and joy taking Your sorrows and worries away from You,
 leaving You calm and invigorate, ready for the world. Paths lead into the
 holy grove to the east, north and west, while to the south a wide, sunny field
 slopes down to a sparkling lake.
-A deer stares back at you.
 
 <<20>>
 ```
@@ -13000,7 +12896,7 @@ remembered happiness and joy taking Your sorrows and worries away from You,
 leaving You calm and invigorate, ready for the world. Paths lead into the
 holy grove to the east, north and west, while to the south a wide, sunny field
 slopes down to a sparkling lake.
-Characters: harnessimp oldstyle.
+Characters: harnessimp.
 Objects:   .
 Door: 0.  To: 5367.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: The path wind its way north, disappearing through the tall trees.
@@ -13023,14 +12919,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-The deer looks angered at your intrusion.  He butts his head against you,
-albeit ineffectively.
-A deer is in excellent condition.
+You do not see that here.
 
 <<20>>
 ```
@@ -13049,10 +12943,10 @@ Same on both (21 lines).
 
 ```text
 Name: oldstyle deer
-Vnum: 5323  Format: new  Race: human  Group: 0  Sex: male  Room: 5370
+Vnum: 5323  Format: new  Race: human  Group: 0  Sex: male  Room: 5358
 Count: 2  Killed: 0
 Str: 12(12)  Int: 12(12)  Wis: 12(12)  Dex: 12(12)  Con: 12(12)
-Hp: 76/76  Mana: 115/115  Move: 100/100  Practices: 0
+Hp: 82/82  Mana: 116/116  Move: 100/100  Practices: 0
 Lv: 6  Class: mobile  Align: 0  Gold: 0  Silver: 0  Exp: 0
 Armor: pierce: 40  bash: 40  slash: 40  magic: 90
 Hit: 0  Dam: 1  Saves: 0  Size: medium  Position: standing  Wimpy: 0
@@ -13079,7 +12973,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -13089,6 +12983,7 @@ The holy grove [Room 5371]
 can feel a strange sensation of joy and calm seeping through You, as if great
 burdens have been lifted from Your shoulders. To the south, You glimpse an open
 area through the trees, while paths lead away north and west.
+A deer stares back at you.
 A druidess peers at you.
 A druid is here in meditation.
 
@@ -13103,7 +12998,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
@@ -13113,6 +13008,7 @@ The holy grove [Room 5371]
 can feel a strange sensation of joy and calm seeping through You, as if great
 burdens have been lifted from Your shoulders. To the south, You glimpse an open
 area through the trees, while paths lead away north and west.
+A deer stares back at you.
 A druidess peers at you.
 A druid is here in meditation.
 
@@ -13163,7 +13059,7 @@ can feel a strange sensation of joy and calm seeping through You, as if great
 burdens have been lifted from Your shoulders. To the south, You glimpse an open
 area through the trees, while paths lead away north and west.
 Extra description keywords: 'foundation'.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle oldstyle oldstyle.
 Objects:   .
 Door: 0.  To: 5368.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: The path wind its way through the tall trees, disappearing out of sight.
@@ -14334,7 +14230,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -14344,8 +14240,6 @@ The Temple Square [Room 5380]
 temple gate.  The ground is just dirt but there are plans to make the road
 cobble stone.  Just south of here you see a blooming market square, the
 center of Midgaard.
-A cityguard stands here.
-A janitor is walking around, cleaning up.
 
 <<20>>
 ```
@@ -14358,7 +14252,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (9 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -14368,8 +14262,6 @@ The Temple Square [Room 5380]
 temple gate.  The ground is just dirt but there are plans to make the road
 cobble stone.  Just south of here you see a blooming market square, the
 center of Midgaard.
-A cityguard stands here.
-A janitor is walking around, cleaning up.
 
 <<20>>
 ```
@@ -14409,14 +14301,14 @@ Same on both (17 lines).
 ```text
 Name: 'The Temple Square'
 Area: 'Old Thalos'
-Vnum: 5380  Sector: 1  Light: 2  Healing: 100  Mana: 100
+Vnum: 5380  Sector: 1  Light: 1  Healing: 100  Mana: 100
 Room flags: 0.
 Description:
 You are standing on the temple square.  Huge marble steps lead up to the
 temple gate.  The ground is just dirt but there are plans to make the road
 cobble stone.  Just south of here you see a blooming market square, the
 center of Midgaard.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp.
 Objects:   .
 Door: 0.  To: 5379.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: You see the temple.
@@ -14434,13 +14326,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-You see nothing special about him.
-The janitor is in excellent condition.
+You do not see that here.
 
 <<20>>
 ```
@@ -14459,7 +14350,7 @@ Same on both (22 lines).
 
 ```text
 Name: oldstyle janitor
-Vnum: 5332  Format: new  Race: human  Group: 0  Sex: male  Room: 5380
+Vnum: 5332  Format: new  Race: human  Group: 0  Sex: male  Room: 5381
 Count: 1  Killed: 0
 Str: 11(11)  Int: 11(11)  Wis: 11(11)  Dex: 11(11)  Con: 11(11)
 Hp: 14/14  Mana: 100/100  Move: 100/100  Practices: 0
@@ -14490,7 +14381,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -14500,6 +14391,8 @@ Market Square [Room 5381]
 that a large, peculiar looking statue is being built here in the middle of
 the square.  Roads lead to the north and east, north to the temple square,
 east is the main street.
+A janitor is walking around, cleaning up.
+A cityguard stands here.
 
 <<20>>
 ```
@@ -14512,7 +14405,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -14522,6 +14415,8 @@ Market Square [Room 5381]
 that a large, peculiar looking statue is being built here in the middle of
 the square.  Roads lead to the north and east, north to the temple square,
 east is the main street.
+A janitor is walking around, cleaning up.
+A cityguard stands here.
 
 <<20>>
 ```
@@ -14561,7 +14456,7 @@ Same on both (18 lines).
 ```text
 Name: 'Market Square'
 Area: 'Old Thalos'
-Vnum: 5381  Sector: 1  Light: 1  Healing: 100  Mana: 100
+Vnum: 5381  Sector: 1  Light: 2  Healing: 100  Mana: 100
 Room flags: 0.
 Description:
 You are standing on the market square, the Square of Midgaard.  It seems
@@ -14569,7 +14464,7 @@ that a large, peculiar looking statue is being built here in the middle of
 the square.  Roads lead to the north and east, north to the temple square,
 east is the main street.
 Extra description keywords: 'statue'.
-Characters: harnessimp.
+Characters: harnessimp oldstyle oldstyle.
 Objects:   .
 Door: 0.  To: 5380.  Key: -1.  Exit flags: 0.
 Keyword: ''.  Description: You see the temple square.
@@ -14587,12 +14482,19 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (10 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+A big, strong, helpful, trustworthy guard.
+The cityguard is in excellent condition.
+
+The cityguard is using:
+<used as light>     (Glowing) a war banner
+<worn on finger>    a city guard signet ring
+<worn around neck>  a standard issue cloak
+<wielded>           a standard issue sword
 
 <<20>>
 ```
@@ -14610,26 +14512,26 @@ Same on both (22 lines).
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle cityguard guard head
-Vnum: 9403  Format: new  Race: unique  Group: 0  Sex: none  Room: 9424
-Count: 7  Killed: 0
-Str: 13(13)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: 118/118  Mana: 119/119  Move: 100/100  Practices: 0
-Lv: 9  Class: mobile  Align: 0  Gold: 0  Silver: 0  Exp: 0
-Armor: pierce: 20  bash: 20  slash: 20  magic: 80
-Hit: 0  Dam: 2  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 1d8  Message:  pound
+Name: oldstyle cityguard guard
+Vnum: 5331  Format: new  Race: human  Group: 0  Sex: male  Room: 5381
+Count: 1  Killed: 0
+Str: 17(17)  Int: 13(13)  Wis: 14(14)  Dex: 14(14)  Con: 16(16)
+Hp: 252/252  Mana: 135/135  Move: 100/100  Practices: 0
+Lv: 15  Class: mobile  Align: 1000  Gold: 0  Silver: 25  Exp: 0
+Armor: pierce: -29  bash: -31  slash: -30  magic: 63
+Hit: 3  Dam: 7  Saves: -2  Size: medium  Position: standing  Wimpy: 0
+Damage: 2d6  Message:  pierce
 Fighting: (none)
-Carry number: 0  Carry weight: 0
-Act: npc stay_area
+Carry number: 4  Carry weight: 11
+Act: npc scavenger stay_area warrior
 Comm: no_shout no_tell no_channels
-Offense: disarm dodge trip assist_vnum
-Form: edible sentient mammal
-Parts: head brains ears eyes
-Affected by flying
+Offense: bash berserk disarm kick parry rescue assist_vnum
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: The Cityguard head
-Long  description: The Cityguard head floats around aimlessly.
+Short description: the cityguard
+Long  description: A cityguard stands here.
+Mobile has special procedure spec_guard.
 
 <<20>>
 ```
@@ -15219,7 +15121,7 @@ Keyword: ''.  Description: You see the southern end of the temple.
 ### Step 530: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 3875, port 3875.
+RNG calls stock 3894, port 3894.
 
 #### Harnessimp
 
@@ -18769,7 +18671,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (10 lines).
+Same on both (11 lines).
 
 <details><summary>output</summary>
 
@@ -18780,6 +18682,7 @@ surprised to see cityguard heads come floating on the conveyor belt!
 The very sight is sickening, but the workers seem to be quite
 cheerful about their work. Exits are north and south to the secondary
 assembly line and west to the primary assembly line.
+The mutant beastly fido is here, his eyes glowing green!
 The Cityguard head floats around aimlessly.
 A pool of toxic slime lies on  the floor.
 
@@ -18794,7 +18697,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (10 lines).
+Same on both (11 lines).
 
 <details><summary>output</summary>
 
@@ -18805,6 +18708,7 @@ surprised to see cityguard heads come floating on the conveyor belt!
 The very sight is sickening, but the workers seem to be quite
 cheerful about their work. Exits are north and south to the secondary
 assembly line and west to the primary assembly line.
+The mutant beastly fido is here, his eyes glowing green!
 The Cityguard head floats around aimlessly.
 A pool of toxic slime lies on  the floor.
 
@@ -18855,7 +18759,7 @@ surprised to see cityguard heads come floating on the conveyor belt!
 The very sight is sickening, but the workers seem to be quite
 cheerful about their work. Exits are north and south to the secondary
 assembly line and west to the primary assembly line.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle oldstyle oldstyle.
 Objects:   .
 Door: 0.  To: 9420.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -18989,7 +18893,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (10 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -19001,7 +18905,6 @@ The very sight is sickening, but the workers seem to be quite
 cheerful about their work. Exits are north and south to the secondary
 assembly line and west to the primary assembly line.
 The Cityguard head floats around aimlessly.
-The mutant beastly fido is here, his eyes glowing green!
 
 <<20>>
 ```
@@ -19014,7 +18917,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (10 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -19026,7 +18929,6 @@ The very sight is sickening, but the workers seem to be quite
 cheerful about their work. Exits are north and south to the secondary
 assembly line and west to the primary assembly line.
 The Cityguard head floats around aimlessly.
-The mutant beastly fido is here, his eyes glowing green!
 
 <<20>>
 ```
@@ -19075,7 +18977,7 @@ surprised to see cityguard heads come floating on the conveyor belt!
 The very sight is sickening, but the workers seem to be quite
 cheerful about their work. Exits are north and south to the secondary
 assembly line and west to the primary assembly line.
-Characters: harnessimp oldstyle oldstyle.
+Characters: harnessimp oldstyle.
 Objects:   .
 Door: 0.  To: 9421.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -19095,14 +18997,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-You see a mutant beastly fido, glaring at you with green eyes!  You wonder if
-this factory meets ASPCA guidlines....
-The mutant beastly fido is in excellent condition.
+You do not see that here.
 
 <<20>>
 ```
@@ -19121,7 +19021,7 @@ Same on both (23 lines).
 
 ```text
 Name: oldstyle fido mutant dog
-Vnum: 9401  Format: new  Race: fido  Group: 0  Sex: male  Room: 9422
+Vnum: 9401  Format: new  Race: fido  Group: 0  Sex: male  Room: 9421
 Count: 5  Killed: 0
 Str: 12(12)  Int: 12(12)  Wis: 12(12)  Dex: 12(12)  Con: 12(12)
 Hp: 75/75  Mana: 117/117  Move: 100/100  Practices: 0
@@ -19703,7 +19603,7 @@ Long  description: A pool of toxic slime lies on  the floor.
 ### Step 696: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 1459, port 1459.
+RNG calls stock 1462, port 1462.
 
 #### Harnessimp
 
@@ -23838,7 +23738,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -23847,6 +23747,7 @@ The grassy area of the foothills [Room 4034]
   The grass here is unusually high.  You notice several areas where
 someone or something large has crushed spots of the grass down.  Several very
 large rocks litter this area.  You can go north, west or south.
+A mountain lion bears its teeth at the sight of more food.
 
 <<20>>
 ```
@@ -23859,7 +23760,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -23868,6 +23769,7 @@ The grassy area of the foothills [Room 4034]
   The grass here is unusually high.  You notice several areas where
 someone or something large has crushed spots of the grass down.  Several very
 large rocks litter this area.  You can go north, west or south.
+A mountain lion bears its teeth at the sight of more food.
 
 <<20>>
 ```
@@ -23914,7 +23816,7 @@ Description:
 The grass here is unusually high.  You notice several areas where
 someone or something large has crushed spots of the grass down.  Several very
 large rocks litter this area.  You can go north, west or south.
-Characters: harnessimp.
+Characters: harnessimp lion.
 Objects:   .
 Door: 0.  To: 4035.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -24546,14 +24448,13 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 The level foothills [Room 4042]
   Exits are east and west.
-A mountain lion bears its teeth at the sight of more food.
 
 <<20>>
 ```
@@ -24566,14 +24467,13 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
 The level foothills [Room 4042]
   Exits are east and west.
-A mountain lion bears its teeth at the sight of more food.
 
 <<20>>
 ```
@@ -24617,7 +24517,7 @@ Vnum: 4042  Sector: 2  Light: 1  Healing: 100  Mana: 100
 Room flags: 0.
 Description:
 Exits are east and west.
-Characters: harnessimp lion.
+Characters: harnessimp.
 Objects:   .
 Door: 1.  To: 4034.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -24635,14 +24535,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-Huge claws and big teeth make quite a fearsome opponent for
-the weary.  Are you next?
-The mountain lion is in excellent condition.
+You do not see that here.
 
 <<20>>
 ```
@@ -24655,32 +24553,30 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (23 lines).
+Same on both (21 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: lion mountain
-Vnum: 4057  Format: new  Race: cat  Group: 0  Sex: female  Room: 4042
+Name: oldstyle lion spotted
+Vnum: 9573  Format: new  Race: human  Group: 0  Sex: none  Room: 9703
 Count: 1  Killed: 0
-Str: 14(14)  Int: 13(13)  Wis: 13(13)  Dex: 15(15)  Con: 13(13)
-Hp: 132/132  Mana: 100/100  Move: 100/100  Practices: 0
-Lv: 9  Class: mobile  Align: -100  Gold: 0  Silver: 0  Exp: 0
-Armor: pierce: -10  bash: -10  slash: -10  magic: 30
-Hit: 2  Dam: 2  Saves: 0  Size: large  Position: standing  Wimpy: 0
-Damage: 2d6  Message:  claw
+Str: 11(11)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 12(12)
+Hp: 103/103  Mana: 118/118  Move: 100/100  Practices: 0
+Lv: 8  Class: mobile  Align: 0  Gold: 0  Silver: 10  Exp: 0
+Armor: pierce: 30  bash: 30  slash: 30  magic: 90
+Hit: 0  Dam: 2  Saves: 0  Size: tiny  Position: standing  Wimpy: 0
+Damage: 1d7  Message:  pierce
 Fighting: (none)
 Carry number: 0  Carry weight: 0
-Act: npc aggressive stay_area
+Act: npc aggressive stay_area no_align
 Comm: no_shout no_tell no_channels
-Offense: disarm dodge fast assist_race
-Resist: blunt
-Form: edible animal mammal
-Parts: head legs heart brains guts feet ears eyes tail claws fangs
-Affected by dark_vision
+Offense: disarm dodge trip assist_vnum
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the mountain lion
-Long  description: A mountain lion bears its teeth at the sight of more food.
+Short description: the spotted lion
+Long  description: The spotted lion stands here.
 
 <<20>>
 ```
@@ -25460,7 +25356,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -25468,7 +25364,6 @@ Same on both (6 lines).
 The light cave [Room 4054]
   You are in a cave, to south from you there is a large fire that lights
 the entire cave, to the east and west tunnels leads off.
-This veteran warrior is old enough to be your father.
 
 <<20>>
 ```
@@ -25481,7 +25376,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -25489,7 +25384,6 @@ Same on both (6 lines).
 The light cave [Room 4054]
   You are in a cave, to south from you there is a large fire that lights
 the entire cave, to the east and west tunnels leads off.
-This veteran warrior is old enough to be your father.
 
 <<20>>
 ```
@@ -25535,7 +25429,7 @@ Room flags: 8.
 Description:
 You are in a cave, to south from you there is a large fire that lights
 the entire cave, to the east and west tunnels leads off.
-Characters: harnessimp warrior.
+Characters: harnessimp.
 Objects:   .
 Door: 1.  To: 4055.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -25555,13 +25449,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 The maze [Room 4055]
   You are in a maze of small damp tunnels.  The only exit is west.
+This veteran warrior is old enough to be your father.
 
 <<20>>
 ```
@@ -25574,13 +25469,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 The maze [Room 4055]
   You are in a maze of small damp tunnels.  The only exit is west.
+This veteran warrior is old enough to be your father.
 
 <<20>>
 ```
@@ -25623,7 +25519,7 @@ Vnum: 4055  Sector: 3  Light: 1  Healing: 100  Mana: 100
 Room flags: 9.
 Description:
 You are in a maze of small damp tunnels.  The only exit is west.
-Characters: harnessimp.
+Characters: harnessimp warrior.
 Objects:   .
 Door: 3.  To: 4054.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -25639,12 +25535,18 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+He seems to know his way with weapons.  And he wants
+to show you what he can do!
+The warrior is in excellent condition.
+
+The warrior is using:
+<worn on legs>      a long scale mail skirt
+<wielded>           a heavy iron mace
 
 <<20>>
 ```
@@ -25657,32 +25559,31 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (23 lines).
+Same on both (22 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle skeletal warrior
-Vnum: 10413  Format: new  Race: human  Group: 0  Sex: none  Room: 10428
-Count: 2  Killed: 0
-Str: 19(19)  Int: 19(19)  Wis: 19(19)  Dex: 19(23)  Con: 19(19)
-Hp: 1364/1364  Mana: 198/198  Move: 100/100  Practices: 0
-Lv: 35  Class: mobile  Align: -743  Gold: 43  Silver: 718  Exp: 0
-Armor: pierce: -224  bash: -224  slash: -224  magic: -40
-Hit: 3  Dam: 19  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 4d7  Message:  slash
+Name: warrior
+Vnum: 4051  Format: new  Race: human  Group: 0  Sex: male  Room: 4055
+Count: 4  Killed: 0
+Str: 15(15)  Int: 11(11)  Wis: 12(12)  Dex: 12(12)  Con: 14(14)
+Hp: 99/99  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 7  Class: mobile  Align: -400  Gold: 0  Silver: 82  Exp: 0
+Armor: pierce: 34  bash: 42  slash: 32  magic: 80
+Hit: 3  Dam: 4  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 1d7  Message:  punch
 Fighting: (none)
-Carry number: 2  Carry weight: 17
-Act: npc
+Carry number: 2  Carry weight: 18
+Act: npc scavenger aggressive warrior
 Comm: no_shout no_tell no_channels
-Offense: disarm dodge trip assist_vnum
+Offense: bash kick assist_align assist_race
+Vulnerable: magic
 Form: edible sentient biped mammal
 Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Affected by infrared haste
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: skeletal warrior
-Long  description: A skeletal warrior wanders the planes of Hell.
-Spell: 'haste' modifies dexterity by 4 for -1 hours with bits haste, level 35.
+Short description: the warrior
+Long  description: This veteran warrior is old enough to be your father.
 
 <<20>>
 ```
@@ -25850,13 +25751,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 The maze [Room 4057]
   You are in a maze of small damp tunnels.
+An orc is here, looking for something (or perhaps someone) to eat.
 
 <<20>>
 ```
@@ -25869,13 +25771,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 The maze [Room 4057]
   You are in a maze of small damp tunnels.
+An orc is here, looking for something (or perhaps someone) to eat.
 
 <<20>>
 ```
@@ -25919,7 +25822,7 @@ Vnum: 4057  Sector: 3  Light: 1  Healing: 100  Mana: 100
 Room flags: 9.
 Description:
 You are in a maze of small damp tunnels.
-Characters: harnessimp.
+Characters: harnessimp orc.
 Objects:   .
 Door: 1.  To: 4058.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -25937,12 +25840,17 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+As you already know, orcs have quite a ravenous appetite.
+Care to be dinner?
+The orc is in excellent condition.
+
+The orc is using:
+<wielded>           a battle axe
 
 <<20>>
 ```
@@ -25961,19 +25869,19 @@ Same on both (24 lines).
 
 ```text
 Name: orc
-Vnum: 4160  Format: new  Race: orc  Group: 0  Sex: female  Room: 4161
+Vnum: 4056  Format: new  Race: orc  Group: 0  Sex: male  Room: 4057
 Count: 2  Killed: 0
 Str: 16(16)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 15(15)
-Hp: 118/118  Mana: 100/100  Move: 100/100  Practices: 0
-Lv: 9  Class: mobile  Align: -200  Gold: 1  Silver: 93  Exp: 0
-Armor: pierce: 5  bash: 8  slash: -5  magic: 50
+Hp: 97/97  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 8  Class: mobile  Align: -800  Gold: 0  Silver: 77  Exp: 0
+Armor: pierce: 30  bash: 30  slash: 20  magic: 50
 Hit: 2  Dam: 4  Saves: 0  Size: medium  Position: standing  Wimpy: 0
 Damage: 1d8  Message:  beating
 Fighting: (none)
-Carry number: 2  Carry weight: 27
+Carry number: 1  Carry weight: 9
 Act: npc scavenger aggressive stay_area warrior
 Comm: no_shout no_tell no_channels
-Offense: bash kick_dirt trip assist_race
+Offense: bash trip assist_race
 Resist: disease
 Vulnerable: light
 Form: edible sentient biped mammal
@@ -25981,7 +25889,7 @@ Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Affected by infrared
 Master: (none)  Leader: (none)  Pet: (none)
 Short description: the orc
-Long  description: A large orc growls in your face.
+Long  description: An orc is here, looking for something (or perhaps someone) to eat.
 
 <<20>>
 ```
@@ -26533,14 +26441,13 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 The maze [Room 4062]
   You are in a maze of small damp tunnels.
-An orc is here, looking for something (or perhaps someone) to eat.
 This tall warrior has more scars than even you!
 
 <<20>>
@@ -26554,14 +26461,13 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 The maze [Room 4062]
   You are in a maze of small damp tunnels.
-An orc is here, looking for something (or perhaps someone) to eat.
 This tall warrior has more scars than even you!
 
 <<20>>
@@ -26606,7 +26512,7 @@ Vnum: 4062  Sector: 3  Light: 1  Healing: 100  Mana: 100
 Room flags: 9.
 Description:
 You are in a maze of small damp tunnels.
-Characters: harnessimp orc warrior.
+Characters: harnessimp warrior.
 Objects:   .
 Door: 0.  To: 4057.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -27163,13 +27069,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 The maze [Room 4067]
   You are in a maze of small damp tunnels.
+An orc is here, looking for something (or perhaps someone) to eat.
 
 <<20>>
 ```
@@ -27182,13 +27089,14 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
 ```text
 The maze [Room 4067]
   You are in a maze of small damp tunnels.
+An orc is here, looking for something (or perhaps someone) to eat.
 
 <<20>>
 ```
@@ -27231,7 +27139,7 @@ Vnum: 4067  Sector: 3  Light: 1  Healing: 100  Mana: 100
 Room flags: 9.
 Description:
 You are in a maze of small damp tunnels.
-Characters: harnessimp.
+Characters: harnessimp orc.
 Objects:   .
 Door: 3.  To: 4066.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -27247,12 +27155,18 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+As you already know, orcs have quite a ravenous appetite.
+Care to be dinner?
+The orc is in excellent condition.
+
+The orc is using:
+<worn as shield>    a small metal shield
+<wielded>           a bullwhip
 
 <<20>>
 ```
@@ -27271,19 +27185,19 @@ Same on both (24 lines).
 
 ```text
 Name: orc
-Vnum: 4160  Format: new  Race: orc  Group: 0  Sex: female  Room: 4161
+Vnum: 4056  Format: new  Race: orc  Group: 0  Sex: male  Room: 4067
 Count: 2  Killed: 0
 Str: 16(16)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 15(15)
-Hp: 118/118  Mana: 100/100  Move: 100/100  Practices: 0
-Lv: 9  Class: mobile  Align: -200  Gold: 1  Silver: 93  Exp: 0
-Armor: pierce: 5  bash: 8  slash: -5  magic: 50
-Hit: 2  Dam: 4  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Hp: 111/111  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 8  Class: mobile  Align: -800  Gold: 0  Silver: 56  Exp: 0
+Armor: pierce: 26  bash: 26  slash: 16  magic: 49
+Hit: 3  Dam: 4  Saves: 0  Size: medium  Position: standing  Wimpy: 0
 Damage: 1d8  Message:  beating
 Fighting: (none)
-Carry number: 2  Carry weight: 27
+Carry number: 2  Carry weight: 6
 Act: npc scavenger aggressive stay_area warrior
 Comm: no_shout no_tell no_channels
-Offense: bash kick_dirt trip assist_race
+Offense: bash trip assist_race
 Resist: disease
 Vulnerable: light
 Form: edible sentient biped mammal
@@ -27291,7 +27205,7 @@ Parts: head arms legs heart brains guts hands feet fingers ears eyes
 Affected by infrared
 Master: (none)  Leader: (none)  Pet: (none)
 Short description: the orc
-Long  description: A large orc growls in your face.
+Long  description: An orc is here, looking for something (or perhaps someone) to eat.
 
 <<20>>
 ```
@@ -27304,7 +27218,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -27312,7 +27226,6 @@ Same on both (7 lines).
 The large cave [Room 4068]
   You are in the northwest end of a large cave.
      A small mushroom is here.
-This veteran warrior is old enough to be your father.
 A sickly brown snake watches you with caution.
 
 <<20>>
@@ -27326,7 +27239,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -27334,7 +27247,6 @@ Same on both (7 lines).
 The large cave [Room 4068]
   You are in the northwest end of a large cave.
      A small mushroom is here.
-This veteran warrior is old enough to be your father.
 A sickly brown snake watches you with caution.
 
 <<20>>
@@ -27379,7 +27291,7 @@ Vnum: 4068  Sector: 2  Light: 1  Healing: 100  Mana: 100
 Room flags: 9.
 Description:
 You are in the northwest end of a large cave.
-Characters: harnessimp warrior snake.
+Characters: harnessimp snake.
 Objects:    mushroom.
 Door: 1.  To: 4069.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -27455,7 +27367,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -27464,7 +27376,6 @@ The large cave [Room 4069]
   You are in the northeast end of a large cave. To the north the
 is a small damp tunnel.
      A small mushroom is here.
-An orc is here, looking for something (or perhaps someone) to eat.
 
 <<20>>
 ```
@@ -27477,7 +27388,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -27486,7 +27397,6 @@ The large cave [Room 4069]
   You are in the northeast end of a large cave. To the north the
 is a small damp tunnel.
      A small mushroom is here.
-An orc is here, looking for something (or perhaps someone) to eat.
 
 <<20>>
 ```
@@ -27532,7 +27442,7 @@ Room flags: 9.
 Description:
 You are in the northeast end of a large cave. To the north the
 is a small damp tunnel.
-Characters: harnessimp orc.
+Characters: harnessimp.
 Objects:    mushroom.
 Door: 0.  To: 4066.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -27552,7 +27462,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -27560,6 +27470,8 @@ Same on both (5 lines).
 The large cave [Room 4070]
   You are in the southwest end of a large cave.
      A small mushroom is here.
+A large hobgoblin is here wondering if he should tear you apart.
+This veteran warrior is old enough to be your father.
 
 <<20>>
 ```
@@ -27572,7 +27484,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -27580,7 +27492,8 @@ Same on both (6 lines).
 The large cave [Room 4070]
   You are in the southwest end of a large cave.
      A small mushroom is here.
-The large hobgoblin has arrived.
+A large hobgoblin is here wondering if he should tear you apart.
+This veteran warrior is old enough to be your father.
 
 <<20>>
 ```
@@ -27624,7 +27537,7 @@ Vnum: 4070  Sector: 2  Light: 1  Healing: 100  Mana: 100
 Room flags: 9.
 Description:
 You are in the southwest end of a large cave.
-Characters: hobgoblin harnessimp.
+Characters: harnessimp hobgoblin warrior.
 Objects:    mushroom.
 Door: 0.  To: 4068.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -27642,12 +27555,18 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+He seems to know his way with weapons.  And he wants
+to show you what he can do!
+The warrior is in excellent condition.
+
+The warrior is using:
+<worn on head>      a scale mail jerkin
+<wielded>           a spear
 
 <<20>>
 ```
@@ -27660,32 +27579,31 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (23 lines).
+Same on both (22 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle skeletal warrior
-Vnum: 10413  Format: new  Race: human  Group: 0  Sex: none  Room: 10428
-Count: 2  Killed: 0
-Str: 19(19)  Int: 19(19)  Wis: 19(19)  Dex: 19(23)  Con: 19(19)
-Hp: 1364/1364  Mana: 198/198  Move: 100/100  Practices: 0
-Lv: 35  Class: mobile  Align: -743  Gold: 43  Silver: 718  Exp: 0
-Armor: pierce: -224  bash: -224  slash: -224  magic: -40
-Hit: 3  Dam: 19  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 4d7  Message:  slash
+Name: warrior
+Vnum: 4051  Format: new  Race: human  Group: 0  Sex: male  Room: 4070
+Count: 4  Killed: 0
+Str: 15(15)  Int: 11(11)  Wis: 12(12)  Dex: 12(12)  Con: 14(14)
+Hp: 103/103  Mana: 100/100  Move: 100/100  Practices: 0
+Lv: 7  Class: mobile  Align: -400  Gold: 2  Silver: 9  Exp: 0
+Armor: pierce: 34  bash: 42  slash: 32  magic: 80
+Hit: 3  Dam: 3  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 1d7  Message:  punch
 Fighting: (none)
-Carry number: 2  Carry weight: 17
-Act: npc
+Carry number: 2  Carry weight: 19
+Act: npc scavenger aggressive warrior
 Comm: no_shout no_tell no_channels
-Offense: disarm dodge trip assist_vnum
+Offense: bash kick assist_align assist_race
+Vulnerable: magic
 Form: edible sentient biped mammal
 Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Affected by infrared haste
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: skeletal warrior
-Long  description: A skeletal warrior wanders the planes of Hell.
-Spell: 'haste' modifies dexterity by 4 for -1 hours with bits haste, level 35.
+Short description: the warrior
+Long  description: This veteran warrior is old enough to be your father.
 
 <<20>>
 ```
@@ -28449,7 +28367,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -28457,7 +28375,6 @@ Same on both (7 lines).
 The long tunnel [Room 4103]
   You are in a long east-west leading tunnel. The tunnel is quite
 narrow at this point. You notice a small hole leading south.
-(Hide) A thief, all dressed in black.
 A large green snake is guardian for something.
 
 <<20>>
@@ -28471,7 +28388,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -28479,7 +28396,6 @@ Same on both (7 lines).
 The long tunnel [Room 4103]
   You are in a long east-west leading tunnel. The tunnel is quite
 narrow at this point. You notice a small hole leading south.
-(Hide) A thief, all dressed in black.
 A large green snake is guardian for something.
 
 <<20>>
@@ -28526,7 +28442,7 @@ Room flags: 9.
 Description:
 You are in a long east-west leading tunnel. The tunnel is quite
 narrow at this point. You notice a small hole leading south.
-Characters: harnessimp thief guardian.
+Characters: harnessimp guardian.
 Objects:   .
 Door: 1.  To: 4102.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -28605,19 +28521,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (10 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-Well COUNT your money!
-The thief is in excellent condition.
-
-The thief is using:
-<worn on torso>     a hard leather jerkin
-<worn on legs>      a pair of hard leather pants
-<worn on feet>      a pair of hard leather boots
-<wielded>           a thieves dirk
+You do not see that here.
 
 <<20>>
 ```
@@ -28630,31 +28539,32 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (22 lines).
+Same on both (23 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: thief
-Vnum: 4103  Format: new  Race: human  Group: 0  Sex: male  Room: 4103
+Name: oldstyle ali baba thief
+Vnum: 8705  Format: new  Race: human  Group: 0  Sex: male  Room: 8743
 Count: 1  Killed: 0
-Str: 13(13)  Int: 14(14)  Wis: 12(12)  Dex: 16(16)  Con: 13(13)
-Hp: 109/109  Mana: 100/100  Move: 100/100  Practices: 0
-Lv: 8  Class: mobile  Align: -100  Gold: 0  Silver: 95  Exp: 0
-Armor: pierce: -1  bash: 7  slash: -3  magic: 55
-Hit: 2  Dam: 2  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 1d5  Message:  punch
+Str: 15(15)  Int: 16(16)  Wis: 14(14)  Dex: 18(19)  Con: 15(15)
+Hp: 288/288  Mana: 158/158  Move: 100/100  Practices: 0
+Lv: 18  Class: mobile  Align: -300  Gold: 0  Silver: 41  Exp: 0
+Armor: pierce: -80  bash: -80  slash: -80  magic: 20
+Hit: 2  Dam: 5  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 3d4  Message:  pierce
 Fighting: (none)
-Carry number: 4  Carry weight: 21
-Act: npc scavenger wimpy thief
+Carry number: 2  Carry weight: 11
+Act: npc scavenger stay_area thief
 Comm: no_shout no_tell no_channels
-Offense: disarm dodge kick_dirt trip
+Offense: backstab disarm dodge kick_dirt trip assist_vnum
 Form: edible sentient biped mammal
 Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Affected by sneak hide
+Affected by detect_invis detect_hidden sneak
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the thief
-Long  description: A thief, all dressed in black.
+Short description: Ali Baba
+Long  description: Ali Baba is here, hunting for the pharoah's tomb.
+Mobile has special procedure spec_thief.
 
 <<20>>
 ```
@@ -28847,7 +28757,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -28856,6 +28766,7 @@ The golden cave [Room 4106]
   You are in a giant cave, all the walls are shining with a soft golden
 light. The cave continues to the south and east, to the north is a narrow
 tunnel.
+(Hide) A thief, all dressed in black.
 
 <<20>>
 ```
@@ -28868,7 +28779,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (7 lines).
 
 <details><summary>output</summary>
 
@@ -28877,6 +28788,7 @@ The golden cave [Room 4106]
   You are in a giant cave, all the walls are shining with a soft golden
 light. The cave continues to the south and east, to the north is a narrow
 tunnel.
+(Hide) A thief, all dressed in black.
 
 <<20>>
 ```
@@ -28923,7 +28835,7 @@ Description:
 You are in a giant cave, all the walls are shining with a soft golden
 light. The cave continues to the south and east, to the north is a narrow
 tunnel.
-Characters: harnessimp.
+Characters: harnessimp thief.
 Objects:   .
 Door: 0.  To: 4103.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -28943,7 +28855,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -28951,6 +28863,7 @@ Same on both (5 lines).
 The passage [Room 4107]
   You are in a small passage, it leads south, to the west is a golden
 cave.
+A human warrior grins an evil grin in your face.
 
 <<20>>
 ```
@@ -28963,7 +28876,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -28971,6 +28884,7 @@ Same on both (5 lines).
 The passage [Room 4107]
   You are in a small passage, it leads south, to the west is a golden
 cave.
+A human warrior grins an evil grin in your face.
 
 <<20>>
 ```
@@ -29015,7 +28929,7 @@ Room flags: 9.
 Description:
 You are in a small passage, it leads south, to the west is a golden
 cave.
-Characters: harnessimp.
+Characters: harnessimp warrior.
 Objects:   .
 Door: 2.  To: 4113.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -29604,7 +29518,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -29612,7 +29526,6 @@ Same on both (6 lines).
 The passage [Room 4113]
   You are in a passage that leads towards the south. To the east
 you see a tunnel.
-A human warrior grins an evil grin in your face.
 
 <<20>>
 ```
@@ -29625,7 +29538,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -29633,7 +29546,6 @@ Same on both (6 lines).
 The passage [Room 4113]
   You are in a passage that leads towards the south. To the east
 you see a tunnel.
-A human warrior grins an evil grin in your face.
 
 <<20>>
 ```
@@ -29679,7 +29591,7 @@ Room flags: 9.
 Description:
 You are in a passage that leads towards the south. To the east
 you see a tunnel.
-Characters: harnessimp warrior.
+Characters: harnessimp.
 Objects:   .
 Door: 0.  To: 4107.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -29699,17 +29611,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-He doesn't look friendly at all...  He is no Mr. Rogers!
-The Warrior is in excellent condition.
-
-The Warrior is using:
-<worn on hands>     swordsman's gloves
-<wielded>           an iron-shod staff
+You do not see that here.
 
 <<20>>
 ```
@@ -29722,30 +29629,32 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (21 lines).
+Same on both (23 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: warrior
-Vnum: 4106  Format: new  Race: human  Group: 0  Sex: male  Room: 4113
-Count: 1  Killed: 0
-Str: 16(16)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 15(15)
-Hp: 145/145  Mana: 100/100  Move: 100/100  Practices: 0
-Lv: 9  Class: mobile  Align: -300  Gold: 2  Silver: 63  Exp: 0
-Armor: pierce: 27  bash: 15  slash: 35  magic: 57
-Hit: 4  Dam: 6  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 1d8  Message:  punch
+Name: oldstyle skeletal warrior
+Vnum: 10413  Format: new  Race: human  Group: 0  Sex: none  Room: 10428
+Count: 2  Killed: 0
+Str: 19(19)  Int: 19(19)  Wis: 19(19)  Dex: 19(23)  Con: 19(19)
+Hp: 1364/1364  Mana: 198/198  Move: 100/100  Practices: 0
+Lv: 35  Class: mobile  Align: -743  Gold: 43  Silver: 718  Exp: 0
+Armor: pierce: -224  bash: -224  slash: -224  magic: -40
+Hit: 3  Dam: 19  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 4d7  Message:  slash
 Fighting: (none)
-Carry number: 2  Carry weight: 7
-Act: npc scavenger aggressive stay_area warrior
+Carry number: 2  Carry weight: 17
+Act: npc
 Comm: no_shout no_tell no_channels
-Offense: bash kick_dirt assist_align assist_vnum
+Offense: disarm dodge trip assist_vnum
 Form: edible sentient biped mammal
 Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Affected by infrared haste
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the Warrior
-Long  description: A human warrior grins an evil grin in your face.
+Short description: skeletal warrior
+Long  description: A skeletal warrior wanders the planes of Hell.
+Spell: 'haste' modifies dexterity by 4 for -1 hours with bits haste, level 35.
 
 <<20>>
 ```
@@ -30274,7 +30183,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -30282,7 +30191,6 @@ Same on both (6 lines).
 The cave [Room 4119]
   You are in a light cave, from torches several feet above your
 head fire lights the room. The cave continues to the east and south.
-A green kobold hobbles along the cave walls puking periodically.
 
 <<20>>
 ```
@@ -30295,7 +30203,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -30303,7 +30211,6 @@ Same on both (6 lines).
 The cave [Room 4119]
   You are in a light cave, from torches several feet above your
 head fire lights the room. The cave continues to the east and south.
-A green kobold hobbles along the cave walls puking periodically.
 
 <<20>>
 ```
@@ -30349,7 +30256,7 @@ Room flags: 8.
 Description:
 You are in a light cave, from torches several feet above your
 head fire lights the room. The cave continues to the east and south.
-Characters: harnessimp kobold.
+Characters: harnessimp.
 Objects:   .
 Door: 1.  To: 4118.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -30369,16 +30276,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-It looks a little sick.  Something he ate maybe?
-The green kobold is in excellent condition.
-
-The green kobold is using:
-<wielded>           a club
+You do not see that here.
 
 <<20>>
 ```
@@ -30397,7 +30300,7 @@ Same on both (24 lines).
 
 ```text
 Name: kobold
-Vnum: 4107  Format: new  Race: kobold  Group: 0  Sex: female  Room: 4119
+Vnum: 4107  Format: new  Race: kobold  Group: 0  Sex: female  Room: 4124
 Count: 1  Killed: 0
 Str: 14(14)  Int: 11(11)  Wis: 12(12)  Dex: 12(12)  Con: 14(14)
 Hp: 67/67  Mana: 100/100  Move: 100/100  Practices: 0
@@ -30851,7 +30754,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -30860,6 +30763,7 @@ The cave [Room 4124]
   You are in a light cave, from torches several feet above your
 head fire lights the room. The cave continues to the east and north.
 To the west a passage leads north.
+A green kobold hobbles along the cave walls puking periodically.
 An ugly orc is standing here waiting for someone to practice on.
 
 <<20>>
@@ -30873,7 +30777,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -30882,6 +30786,7 @@ The cave [Room 4124]
   You are in a light cave, from torches several feet above your
 head fire lights the room. The cave continues to the east and north.
 To the west a passage leads north.
+A green kobold hobbles along the cave walls puking periodically.
 An ugly orc is standing here waiting for someone to practice on.
 
 <<20>>
@@ -30929,7 +30834,7 @@ Description:
 You are in a light cave, from torches several feet above your
 head fire lights the room. The cave continues to the east and north.
 To the west a passage leads north.
-Characters: harnessimp orc.
+Characters: harnessimp kobold orc.
 Objects:   .
 Door: 0.  To: 4119.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -31442,7 +31347,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -31450,7 +31355,6 @@ Same on both (6 lines).
 The large tunnel [Room 4153]
   You are in a large tunnel leading from the south to the east. The
 air is damp in the area.
-A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 
 <<20>>
 ```
@@ -31463,7 +31367,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -31471,7 +31375,6 @@ Same on both (6 lines).
 The large tunnel [Room 4153]
   You are in a large tunnel leading from the south to the east. The
 air is damp in the area.
-A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 
 <<20>>
 ```
@@ -31517,7 +31420,7 @@ Room flags: 9.
 Description:
 You are in a large tunnel leading from the south to the east. The
 air is damp in the area.
-Characters: harnessimp troll.
+Characters: harnessimp.
 Objects:   .
 Door: 0.  To: 4152.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -31537,13 +31440,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (4 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-He is so happy, you are disgusted.  Kill him now!
-The small troll is in excellent condition.
+You do not see that here.
 
 <<20>>
 ```
@@ -31556,33 +31458,31 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (24 lines).
+Same on both (22 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: troll
-Vnum: 4159  Format: new  Race: troll  Group: 0  Sex: male  Room: 4153
-Count: 2  Killed: 0
-Str: 17(17)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 15(15)
-Hp: 100/100  Mana: 120/120  Move: 100/100  Practices: 0
-Lv: 8  Class: mobile  Align: -300  Gold: 0  Silver: 139  Exp: 0
-Armor: pierce: 30  bash: 10  slash: 30  magic: 60
-Hit: 4  Dam: 5  Saves: 0  Size: large  Position: standing  Wimpy: 0
-Damage: 2d5  Message:  bite
+Name: oldstyle medium troll
+Vnum: 2808  Format: new  Race: human  Group: 0  Sex: male  Room: 2803
+Count: 1  Killed: 0
+Str: 13(13)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
+Hp: 103/103  Mana: 126/126  Move: 100/100  Practices: 0
+Lv: 8  Class: mobile  Align: -500  Gold: 0  Silver: 90  Exp: 0
+Armor: pierce: 30  bash: 30  slash: 30  magic: 90
+Hit: 0  Dam: 2  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 1d7  Message:  pound
 Fighting: (none)
-Carry number: 0  Carry weight: 1
-Act: npc scavenger aggressive stay_area warrior
+Carry number: 0  Carry weight: 0
+Act: npc scavenger aggressive stay_area
 Comm: no_shout no_tell no_channels
-Offense: berserk disarm kick_dirt assist_race
-Resist: charm blunt
-Vulnerable: fire acid
-Form: poison sentient biped mammal
-Parts: head arms legs heart brains guts hands feet fingers ears eyes claws fangs
-Affected by detect_hidden infrared
+Offense: disarm dodge trip assist_vnum
+Form: edible sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes
+Affected by sneak
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the small troll
-Long  description: A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
+Short description: the medium troll
+Long  description: A troll is wandering around, attending to his duties.
 
 <<20>>
 ```
@@ -31595,7 +31495,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -31603,6 +31503,7 @@ Same on both (5 lines).
 The large tunnel [Room 4154]
   You are in a large east-west leading tunnel, the air is damp and
 the floor is wet.
+A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 
 <<20>>
 ```
@@ -31615,7 +31516,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -31623,6 +31524,7 @@ Same on both (5 lines).
 The large tunnel [Room 4154]
   You are in a large east-west leading tunnel, the air is damp and
 the floor is wet.
+A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 
 <<20>>
 ```
@@ -31667,7 +31569,7 @@ Room flags: 9.
 Description:
 You are in a large east-west leading tunnel, the air is damp and
 the floor is wet.
-Characters: harnessimp.
+Characters: harnessimp troll.
 Objects:   .
 Door: 1.  To: 4155.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -32081,7 +31983,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -32089,7 +31991,6 @@ Same on both (6 lines).
 The small maze [Room 4158]
   You are in a small maze, exits leads off to the east,  south
 and west. The floor is partly covered by water.
-(Invis) (Hide) A sneaky thief appears and disappears within the shadows.
 
 <<20>>
 ```
@@ -32102,7 +32003,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (6 lines).
+Same on both (5 lines).
 
 <details><summary>output</summary>
 
@@ -32110,7 +32011,6 @@ Same on both (6 lines).
 The small maze [Room 4158]
   You are in a small maze, exits leads off to the east,  south
 and west. The floor is partly covered by water.
-(Invis) (Hide) A sneaky thief appears and disappears within the shadows.
 
 <<20>>
 ```
@@ -32156,7 +32056,7 @@ Room flags: 9.
 Description:
 You are in a small maze, exits leads off to the east,  south
 and west. The floor is partly covered by water.
-Characters: harnessimp thief.
+Characters: harnessimp.
 Objects:   .
 Door: 1.  To: 4159.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -32176,16 +32076,12 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (3 lines).
 
 <details><summary>output</summary>
 
 ```text
-He definitely knows what he's doing.  Trust him.
-The thief is in excellent condition.
-
-The thief is using:
-<wielded>           a light silver dagger
+You do not see that here.
 
 <<20>>
 ```
@@ -32203,26 +32099,26 @@ Same on both (23 lines).
 <details><summary>output</summary>
 
 ```text
-Name: thief
-Vnum: 4155  Format: new  Race: human  Group: 0  Sex: male  Room: 4158
+Name: oldstyle ali baba thief
+Vnum: 8705  Format: new  Race: human  Group: 0  Sex: male  Room: 8743
 Count: 1  Killed: 0
-Str: 14(14)  Int: 15(15)  Wis: 13(13)  Dex: 17(17)  Con: 14(14)
-Hp: 157/157  Mana: 100/100  Move: 100/100  Practices: 0
-Lv: 12  Class: mobile  Align: 400  Gold: 3  Silver: 142  Exp: 0
-Armor: pierce: -1  bash: -21  slash: -21  magic: 39
-Hit: 3  Dam: 4  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 2d4  Message:  punch
+Str: 15(15)  Int: 16(16)  Wis: 14(14)  Dex: 18(19)  Con: 15(15)
+Hp: 288/288  Mana: 158/158  Move: 100/100  Practices: 0
+Lv: 18  Class: mobile  Align: -300  Gold: 0  Silver: 41  Exp: 0
+Armor: pierce: -80  bash: -80  slash: -80  magic: 20
+Hit: 2  Dam: 5  Saves: 0  Size: medium  Position: standing  Wimpy: 0
+Damage: 3d4  Message:  pierce
 Fighting: (none)
-Carry number: 1  Carry weight: 3
+Carry number: 2  Carry weight: 11
 Act: npc scavenger stay_area thief
 Comm: no_shout no_tell no_channels
-Offense: backstab dodge kick_dirt trip assist_align assist_vnum
+Offense: backstab disarm dodge kick_dirt trip assist_vnum
 Form: edible sentient biped mammal
 Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Affected by invisible hide
+Affected by detect_invis detect_hidden sneak
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the thief
-Long  description: A sneaky thief appears and disappears within the shadows.
+Short description: Ali Baba
+Long  description: Ali Baba is here, hunting for the pharoah's tomb.
 Mobile has special procedure spec_thief.
 
 <<20>>
@@ -32236,7 +32132,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -32244,6 +32140,7 @@ Same on both (7 lines).
 The small maze [Room 4159]
   You are in a small maze, exits leads off only to the south
 and west. The air is damp in this maze.
+(Invis) (Hide) A sneaky thief appears and disappears within the shadows.
 A green bat flies from wall to wall leaving an awful smell.
 A red bat hangs upside down from the ceiling, glowing.
 
@@ -32258,7 +32155,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (8 lines).
 
 <details><summary>output</summary>
 
@@ -32266,6 +32163,7 @@ Same on both (7 lines).
 The small maze [Room 4159]
   You are in a small maze, exits leads off only to the south
 and west. The air is damp in this maze.
+(Invis) (Hide) A sneaky thief appears and disappears within the shadows.
 A green bat flies from wall to wall leaving an awful smell.
 A red bat hangs upside down from the ceiling, glowing.
 
@@ -32312,7 +32210,7 @@ Room flags: 9.
 Description:
 You are in a small maze, exits leads off only to the south
 and west. The air is damp in this maze.
-Characters: harnessimp bat bat.
+Characters: harnessimp thief bat bat.
 Objects:   .
 Door: 2.  To: 4163.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -33191,7 +33089,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -33199,6 +33097,7 @@ Same on both (5 lines).
 The wet maze [Room 4166]
   You are in a part of the maze where the floor is fully covered
 by water. The maze continues to the north, east and south.
+A small man is here researching magical incantations.
 
 <<20>>
 ```
@@ -33211,7 +33110,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (5 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -33219,6 +33118,7 @@ Same on both (5 lines).
 The wet maze [Room 4166]
   You are in a part of the maze where the floor is fully covered
 by water. The maze continues to the north, east and south.
+A small man is here researching magical incantations.
 
 <<20>>
 ```
@@ -33264,7 +33164,7 @@ Room flags: 9.
 Description:
 You are in a part of the maze where the floor is fully covered
 by water. The maze continues to the north, east and south.
-Characters: harnessimp.
+Characters: harnessimp mage.
 Objects:   .
 Door: 0.  To: 4162.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -33284,7 +33184,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -33292,7 +33192,6 @@ Same on both (7 lines).
 The wet maze [Room 4167]
   You are in a small maze, the floor is covered by water, the
 maze continues east, west and south.
-A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 A small man is here researching magical incantations.
 
 <<20>>
@@ -33306,7 +33205,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (7 lines).
+Same on both (6 lines).
 
 <details><summary>output</summary>
 
@@ -33314,7 +33213,6 @@ Same on both (7 lines).
 The wet maze [Room 4167]
   You are in a small maze, the floor is covered by water, the
 maze continues east, west and south.
-A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 A small man is here researching magical incantations.
 
 <<20>>
@@ -33361,7 +33259,7 @@ Room flags: 9.
 Description:
 You are in a small maze, the floor is covered by water, the
 maze continues east, west and south.
-Characters: harnessimp troll mage.
+Characters: harnessimp mage.
 Objects:   .
 Door: 1.  To: 4168.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -33381,7 +33279,7 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (8 lines).
+Same on both (9 lines).
 
 <details><summary>output</summary>
 
@@ -33392,6 +33290,7 @@ The Mage is in excellent condition.
 
 The Mage is using:
 <wielded>           a standard issue dagger
+<held>              a heavy oak staff
 
 <<20>>
 ```
@@ -33413,13 +33312,13 @@ Name: mage
 Vnum: 4157  Format: new  Race: human  Group: 0  Sex: male  Room: 4167
 Count: 2  Killed: 0
 Str: 12(12)  Int: 16(16)  Wis: 13(13)  Dex: 14(14)  Con: 13(13)
-Hp: 122/122  Mana: 167/167  Move: 100/100  Practices: 0
-Lv: 11  Class: mobile  Align: -200  Gold: 2  Silver: 50  Exp: 0
+Hp: 126/126  Mana: 164/164  Move: 100/100  Practices: 0
+Lv: 11  Class: mobile  Align: -200  Gold: 1  Silver: 144  Exp: 0
 Armor: pierce: 0  bash: 0  slash: 0  magic: 20
 Hit: 1  Dam: 2  Saves: 0  Size: medium  Position: standing  Wimpy: 0
 Damage: 1d6  Message:  beating
 Fighting: (none)
-Carry number: 1  Carry weight: 2
+Carry number: 2  Carry weight: 8
 Act: npc scavenger aggressive stay_area mage
 Comm: no_shout no_tell no_channels
 Offense: assist_align assist_vnum
@@ -33450,7 +33349,7 @@ Same on both (6 lines).
 The end of the tunnel [Room 4168]
   The tunnel suddenly stops here, only exit is to the west.
 The air is damp here.
-A small man is here researching magical incantations.
+A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 
 <<20>>
 ```
@@ -33471,7 +33370,7 @@ Same on both (6 lines).
 The end of the tunnel [Room 4168]
   The tunnel suddenly stops here, only exit is to the west.
 The air is damp here.
-A small man is here researching magical incantations.
+A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 
 <<20>>
 ```
@@ -33516,7 +33415,7 @@ Room flags: 9.
 Description:
 The tunnel suddenly stops here, only exit is to the west.
 The air is damp here.
-Characters: harnessimp mage.
+Characters: harnessimp troll.
 Objects:   .
 Door: 0.  To: 4164.  Key: 0.  Exit flags: 0.
 Keyword: ''.  Description: (none).
@@ -33534,12 +33433,13 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (3 lines).
+Same on both (4 lines).
 
 <details><summary>output</summary>
 
 ```text
-You do not see that here.
+He is so happy, you are disgusted.  Kill him now!
+The small troll is in excellent condition.
 
 <<20>>
 ```
@@ -33552,31 +33452,33 @@ Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
 #### Harnessimp
 
-Same on both (22 lines).
+Same on both (24 lines).
 
 <details><summary>output</summary>
 
 ```text
-Name: oldstyle medium troll
-Vnum: 2808  Format: new  Race: human  Group: 0  Sex: male  Room: 2803
-Count: 1  Killed: 0
-Str: 13(13)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)
-Hp: 103/103  Mana: 126/126  Move: 100/100  Practices: 0
-Lv: 8  Class: mobile  Align: -500  Gold: 0  Silver: 90  Exp: 0
-Armor: pierce: 30  bash: 30  slash: 30  magic: 90
-Hit: 0  Dam: 2  Saves: 0  Size: medium  Position: standing  Wimpy: 0
-Damage: 1d7  Message:  pound
+Name: troll
+Vnum: 4159  Format: new  Race: troll  Group: 0  Sex: male  Room: 4168
+Count: 2  Killed: 0
+Str: 17(17)  Int: 12(12)  Wis: 13(13)  Dex: 13(13)  Con: 15(15)
+Hp: 97/97  Mana: 118/118  Move: 100/100  Practices: 0
+Lv: 8  Class: mobile  Align: -300  Gold: 0  Silver: 76  Exp: 0
+Armor: pierce: 30  bash: 10  slash: 30  magic: 60
+Hit: 4  Dam: 5  Saves: 0  Size: large  Position: standing  Wimpy: 0
+Damage: 2d5  Message:  bite
 Fighting: (none)
 Carry number: 0  Carry weight: 0
-Act: npc scavenger aggressive stay_area
+Act: npc scavenger aggressive stay_area warrior
 Comm: no_shout no_tell no_channels
-Offense: disarm dodge trip assist_vnum
-Form: edible sentient biped mammal
-Parts: head arms legs heart brains guts hands feet fingers ears eyes
-Affected by sneak
+Offense: berserk disarm kick_dirt assist_race
+Resist: charm blunt
+Vulnerable: fire acid
+Form: poison sentient biped mammal
+Parts: head arms legs heart brains guts hands feet fingers ears eyes claws fangs
+Affected by detect_hidden infrared
 Master: (none)  Leader: (none)  Pet: (none)
-Short description: the medium troll
-Long  description: A troll is wandering around, attending to his duties.
+Short description: the small troll
+Long  description: A 'small' troll is here happily dancing.  Trala-la-la.  La-la.
 
 <<20>>
 ```
@@ -34061,7 +33963,7 @@ Keyword: ''.  Description: (none).
 ### Step 1290: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 6701, port 6701.
+RNG calls stock 6710, port 6710.
 
 #### Harnessimp
 
@@ -34090,20 +33992,17 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 
 | Hunk | Step | Kind | Stock | Port | Class | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| 1.1 | login Harnessimp | changed | Give me a password for Harnessimp:␠ / Please retype passwor… | Give me a password for Harnessimp: Please retype password: … | DIVERGENCE | Task 11 | The imp's new-password prompt and its retype get no \n\r after the typed line (stock comm.c 1751-1753 and 1782-1784). Smoke hunk 1.1; not fixed here. |
-| 1.2 | login Harnessimp | changed | What is your race (help for more information)? What is your… | What is your race (help for more information)? What is your… | DIVERGENCE | Task 11 | The class list ends "warrior ]:" in the port; stock joins the names with single spaces (comm.c 1884-1891). Smoke hunk 1.2. |
-| 1.3 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd's "[Hit Return to continue]" loses "[H" to the port's color codes. Smoke hunk 1.3. |
-| 1.4 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The port prints "Terminal Type is ANSI ..." after the motd; stock CON_READ_MOTD (comm.c 2062-2130) does not. Smoke hunk 1.4. |
-| 3.1 | Harnessimp: quit | timing | ended at pass 1 | ended at pass 2 | DIVERGENCE | Task 11 | The imp's `quit` closes the socket one pass late in the port (stock act_comm.c 1428 closes it in the same pass). Smoke hunk 3.1. |
-| 4.1 | login Harnessimp | changed |  [Hit Return to continue] |  it Return to continue] | DIVERGENCE | Task 12 | The imotd's "[Hit Return to continue]" loses "[H" (the second login, as an immortal). Smoke hunk 4.1. |
-| 4.2 | login Harnessimp | changed | [Hit Return to continue] | it Return to continue] | DIVERGENCE | Task 12 | The motd after the imotd loses "[H" the same way. Smoke hunk 4.2. |
-| 4.3 | login Harnessimp | port only | (none) |  /  / Terminal Type is ANSI (80 columns, 24 rows) | DIVERGENCE | Task 11 | The terminal-type line again, at the imp's second login. Smoke hunk 4.3. |
+| - | - | - | - | - | none | | |
 
 ### Triage notes
 
 - **No DRIFT START.** 4 rngcheck steps, and stock and port agree in every one.
 - **Coverage.** 232 rooms in 3 areas (mirror.are, mobfact.are, moria.are), in area.lst order, with a reseed before each area: goto, look, exits, stat room. Then each mob that an 'M' reset puts in the room gets `look` (its 'E' equipment) and `stat mob` (its rolled stats, carry count and weight); a shop keeper's room gets `list` (its 'G' wares); a container that an 'O' reset puts there gets `look in`. The rngcheck after each area counts every draw of the visit, ticks and area resets included.
-- A reset mob that has wandered off, or died, gives the same "not here" line on both servers (6 such lines per server).
-- **The 8 hunks not allowed are smoke's login hunks.** The census makes its imp the same way smoke does (create, quit, Levl 60, log in again), so smoke hunks 1.1-1.4, 3.1 and 4.1-4.3 show up here unchanged. Tasks 11 and 12 own them (smoke report triage). They do not block the census, so no temporary Allow was added.
-- **Timing.** The run uses the round-4 runner (bd43239). It compares every pass that brought output and the pass at which each socket closed, for every player and step. The only timing hunk is smoke's 3.1 (`quit`). No step is lagged, and the final drain matches. On the round-3 runner (42f63a0) the report was the same apart from its Port line.
-- 1291 steps, 1368 passes on each server.
+- A reset mob that has wandered off, or died, gives the same "You do not see that here." line on both servers. In this run 16 `look <mob>` steps answer so (counted by script; the last report's figure was not counted the same way).
+- **Final re-run (port and runner at git 4c57175, the finished wave-4 code).** No hunk is left to triage. The 8 login hunks of the last run (smoke hunks 1.1-1.4, 3.1 and 4.1-4.3) are gone:
+  - Task 11 (f1de7d3) fixed 1.1, 1.2, 1.4, 3.1 and 4.3. The new-password prompt and its retype now write "\n\r" first (comm.c 1751-1753, 1782-1784). The class list joins with single spaces (comm.c 1884-1891). CON_READ_MOTD prints no "Terminal Type" line (comm.c 2062-2130). `quit` closes the socket in its own pass (close_socket, comm.c 1022).
+  - Task 12 (9074168) fixed 1.3, 4.1 and 4.2. Colour codes are off by default, so the motd and the imotd keep "[Hit Return to continue]".
+  - The telnet note at the two logins changed with them: the echo commands now come at the same places on both servers. Only the port's IAC DO TTYPE and DO NAWS after the greeting still differ (port extras kept: `term`).
+- **One pass earlier.** `quit` (step 3) now ends at pass 1 on both servers, not at pass 2. So every later step starts one pass earlier on the virtual clock, on both servers, and the ticks and pulses fall at other points of the sweep than in the last run. As a result, some rngcheck counts and some tick-driven lines (a mob that wandered in or out of a room before the visit, seen in `goto`, `look` and `stat room`; a mob's rolled stats in `stat mob`) differ from the last committed report. They changed the same way on both servers.
+- **Timing.** The runner compares every pass that brought output and the pass at which each socket closed, for every player and step. There is no timing hunk. No step is lagged, and the final drain matches.
+- 1291 steps, 1367 passes on each server.
