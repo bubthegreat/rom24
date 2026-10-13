@@ -233,16 +233,17 @@ ALLOWS = [
         "cmd_table), `term` and `authenticator`\".",
         kind="changed",
     ),
-    # Task 11 (idle_reset): the WIZ_SITES lines at login. Stock d->host is
-    # the client's reverse-DNS name (comm.c new_descriptor,
-    # gethostbyaddr), "localhost" here; the port keeps the address only,
-    # as its bans do (comm.init_descriptor: d.host = d.address).
+    # Task 11 (idle_reset): the WIZ_SITES lines at the mortal's logins.
+    # Stock d->host is the client's reverse-DNS name (comm.c
+    # new_descriptor, gethostbyaddr), "localhost" here; the port's d.host
+    # is the IP address (comm.init_descriptor: d.host = d.address). The
+    # character's name is pinned on both sides.
     Allow(
         "idle_reset",
-        [r"[A-Z][a-z]+@127\.0\.0\.1 (new player|has connected)\."],
-        [r"[A-Z][a-z]+@localhost (new player|has connected)\."],
-        'PORT-DESIGN. Owner-approved deliberate differences: "Bans are by IP only." The port names a site by '
-        "its address, never by a looked-up host name.",
+        [r"Autoquitter@127\.0\.0\.1 (new player|has connected)\."],
+        [r"Autoquitter@localhost (new player|has connected)\."],
+        'PORT-DESIGN. Hosts are IP addresses: "the port shows a connection\'s host as the client\'s IP address '
+        'and does no reverse DNS lookup".',
         kind="changed",
     ),
 ]

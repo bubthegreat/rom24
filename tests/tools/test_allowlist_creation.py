@@ -49,6 +49,18 @@ def test_the_address_for_the_host_name_in_a_sites_line_is_covered():
         assert allowlist.find("idle_reset", hunk) is _sites_allow()
 
 
+def test_a_sites_line_for_another_character_is_not_covered():
+    """The name is pinned on both sides (fix round 1, I1)."""
+    for port, stock in [("Foo", "Bar"), ("Foo", "Autoquitter"), ("Autoquitter", "Bar")]:
+        hunk = Hunk("changed", ["%s@127.0.0.1 new player." % port], ["%s@localhost new player." % stock])
+        assert allowlist.find("idle_reset", hunk) is None, (port, stock)
+
+
+def test_the_sites_allow_quotes_the_hosts_are_ip_addresses_ruling():
+    assert "does no reverse DNS lookup" in _sites_allow().reason
+    assert "Bans are by IP only" not in _sites_allow().reason
+
+
 def test_a_sites_line_with_the_client_port_is_not_covered():
     hunk = Hunk("changed", ["Autoquitter@127.0.0.1:57332 new player."], ["Autoquitter@localhost new player."])
     assert allowlist.find("idle_reset", hunk) is None
