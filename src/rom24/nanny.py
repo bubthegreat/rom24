@@ -243,7 +243,7 @@ def con_get_new_password(self):
     ch_dummy.pwd = pwdnew
 
     # Stock sends no echo_off_str here: the echo is still off from
-    # CON_CONFIRM_NEW_NAME (comm.c 1722-1724, 1774-1776).
+    # CON_CONFIRM_NEW_NAME (comm.c 1731-1733).
     ch_dummy.send("Please retype password: ")
     self.set_connected(con_confirm_new_password)
 
@@ -259,7 +259,7 @@ def con_confirm_new_password(self):
         argument = hashlib.sha512(argument).hexdigest()
 
     if argument != ch_dummy.pwd:
-        # The echo stays off (stock 1786-1791 sends no echo_off_str).
+        # The echo stays off (stock 1787-1792 sends no echo_off_str).
         ch_dummy.send("Passwords don't match.\nRetype password: ")
         self.set_connected(con_get_new_password)
         return
@@ -498,8 +498,8 @@ def _password_hash(text):
 def con_get_old_password(self):
     argument = self.get_command() or ""
     ch_dummy = self.character
-    # Stock comm.c 1652-1654: "\n\r" first (the typed password was not
-    # echoed); echo_on_str only after a right password (1663).
+    # Stock comm.c 1648-1650: "\n\r" first (the typed password was not
+    # echoed); echo_on_str only after a right password (1659).
     ch_dummy.send("\n")
     # ch_dummy.pwd is the pfile's password, or the one check_reconnect
     # handed over from the character already in the game. The line as

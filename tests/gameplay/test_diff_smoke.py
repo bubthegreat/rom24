@@ -76,7 +76,7 @@ def test_a_banned_site_is_closed_in_the_accept_pass(net, quiet_pulses, monkeypat
 def test_closing_a_paging_player_with_output_waiting_sends_the_pager_line(net, quiet_pulses, discord):
     """Stock close_socket (comm.c 966-967) runs process_output(dclose,
     FALSE) when output waits: with paged text pending, that writes
-    "[Hit Return to continue]" (1218-1220) before the write, but no
+    "[Hit Return to continue]" (1224-1225) before the write, but no
     prompt."""
     pc = make_pc(name="Netpager", room_vnum=ROOM)
     peer, d = net.accept()

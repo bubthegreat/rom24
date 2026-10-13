@@ -63,7 +63,7 @@ def test_a_short_new_password_gets_a_line_end_first(new_login, discord):
 
 def test_the_echo_stays_off_until_the_password_is_retyped_right(new_login, discord):
     """Stock turns the echo off once, with "Give me a password" (comm.c
-    1722-1724), and on again only after a right retype, after its "\n\r"
+    1731-1733), and on again only after a right retype, after its "\n\r"
     (1782-1795). The port sent IAC WILL ECHO again with each password
     prompt."""
     d = new_login
@@ -242,8 +242,8 @@ def test_newlock_refuses_a_new_name_with_stock_text(new_login, monkeypatch, disc
 
 
 def test_the_old_password_line_end_comes_before_the_echo_turns_on(new_login, discord):
-    """Stock CON_GET_OLD_PASSWORD writes "\\n\\r" first (comm.c 1652-1654),
-    and echo_on_str only after a right password (1663). A wrong one gets
+    """Stock CON_GET_OLD_PASSWORD writes "\\n\\r" first (comm.c 1648-1650),
+    and echo_on_str only after a right password (1659). A wrong one gets
     "Wrong password." with the echo still off, and the close."""
     d = new_login
     try:
@@ -306,7 +306,7 @@ def test_an_old_name_typed_in_another_case_gets_the_pfile_name(new_login, discor
 
 
 def test_a_link_dead_character_reconnects_by_a_name_in_another_case(new_login, discord):
-    """Stock check_reconnect (comm.c 2263-2266) matches with str_cmp: a
+    """Stock check_reconnect (comm.c 2251-2255) matches with str_cmp: a
     link-dead level-1 character with no pfile yet is found by "mcwaddle"."""
     d = new_login
     ch = None

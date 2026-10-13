@@ -671,7 +671,7 @@ def check_reconnect(d, name, fConn):
         if (
             not ch.is_npc()
             and (not fConn or not ch.desc)
-            and d.character.name.lower() == ch.name.lower()  # stock str_cmp (comm.c 2263-2266)
+            and d.character.name.lower() == ch.name.lower()  # stock str_cmp (comm.c 2251-2255)
         ):
             if not fConn:
                 d.character.pwd = ch.pwd

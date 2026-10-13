@@ -2378,7 +2378,7 @@ One row per hunk that is not allowed. Class: DIVERGENCE, PORT-DESIGN, STOCK-BUIL
 - **Found and fixed by this sweep (Task 11, test-first, tests/gameplay/test_diff_creation.py):**
   - "You are denied access.", "The game is wizlocked." and "The game is newlocked." are stock's texts now (comm.c 1585-1629). The port had "You have been denied access.", "Game is Wizlocked. Try again later." and "Game is newlocked".
   - A new name keeps its case past the first letter (comm.c 1573: `argument[0] = UPPER(argument[0])`). The port title-cased the whole name, so "mcDuck" became "Mcduck", and "LOginmort" was legal. An old name typed in another case gets the pfile's name, and check_playing, check_reconnect and CON_BREAK_CONNECT compare names with str_cmp.
-  - CON_GET_OLD_PASSWORD writes "\n\r" before it turns the echo on (comm.c 1652-1663); a wrong password gets "Wrong password." with no echo change.
+  - CON_GET_OLD_PASSWORD writes "\n\r" before it turns the echo on (comm.c 1648-1659); a wrong password gets "Wrong password." with no echo change.
 - **Paths that match stock** (text, passes, closes and RNG):
   - check_parse_name refuses a reserved word, a clan name, an "Alan" name, a short name, a long one, a digit, only i and l, two capitals in a row, and a mob keyword.
   - A wrong password closes the connection.
