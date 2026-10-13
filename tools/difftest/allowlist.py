@@ -718,4 +718,6 @@ for _step in ("login Regulara as Exact from 127.0.0.2", "login Regulara as Middl
             step=_step,
         ),
         Allow("bans", ["prompts at passes 1 0"], ["prompts at passes 2 1"], _BAN_MATCHING, kind="timing", step=_step),
+        Allow("bans", ["output at passes 1"], ["output at passes 2-3"], _BAN_MATCHING, kind="timing", step=_step),
+        Allow("bans", ["closed at pass 1"], ["closed at pass 3"], _BAN_MATCHING, kind="timing", step=_step),
     ]
