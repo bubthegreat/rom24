@@ -148,17 +148,119 @@ Data is automatically initialized from the Docker image on first deployment via 
 
 Environment-specific settings are managed via ConfigMaps:
 
-- **PYROM_PORT**: Server port (default: 1337)
-- **PYROM_LOG_LEVEL**: Logging verbosity
-  - Production: WARNING (minimal logging)
-  - Staging: INFO (standard logging)
-  - Development: DEBUG (verbose logging)
+- **PYROM_PORT**: Server port (default: 1337). It must be a number: an empty value stops the server at start.
+- **PYROM_LOG_LEVEL**: Set in each ConfigMap (prod: WARNING, staging: INFO, dev: DEBUG), but no code reads it today. The level the code reads is **ROM24_LOGGING_LEVEL** (a level name such as `INFO` or `WARNING`). When it is unset, the server logs at DEBUG. So every environment logs at DEBUG now.
+  <!-- Source: src/rom24/__init__.py, LOGGING_LEVEL = os.environ.get("ROM24_LOGGING_LEVEL", logging.DEBUG); nothing under src/ reads PYROM_LOG_LEVEL. -->
+- **Port extras, off by default** (wave 4). Each one is read the same way as `PYROM_PROXY_PROTOCOL`: `1`, `true` or `yes` turns it on, and anything else, or unset, leaves it off. Off gives stock ROM 2.4b6 text. See "Wave 4 upgrade" below.
+  - **PYROM_SHOW_DAMAGE_NUMBERS**: a damage line ends with the damage, for example " (10)".
+  - **PYROM_DETAILED_INVALID_COMMANDS**: an unknown command says "Huh? '<word>' is not a valid command." instead of "Huh?".
+  - **PYROM_LOOK_CONTAINER_SHOWS_CONTENTS**: a bare `look <container>` lists what is inside, like `look in <container>`.
+  - **PYROM_REMOVE_ALL**: `remove all` takes off every worn item at once.
+  - **PYROM_COLOR_CODES**: the port's colour codes (such as `[R`) turn into colours.
+  <!-- Source: src/rom24/settings.py (_env_on and the five settings); tests/test_settings_toggles.py. -->
 - **PYROM_PROXY_PROTOCOL**: Read a PROXY protocol header (v1 or v2) at the start of each new connection, so the game sees each player's real address. Bans, the logs and `sockets` use that address. Default: off. Accepted values: `1`, `true`, `yes`.
   - Never set the variable before the route sends headers. While it is on, the game closes any connection that sends no well-formed header within 5 seconds, so every player would be locked out.
   - Turn it on with PROXY v1 (the text header) at the route. First turn on v1 at the TCP route (the proxy in front of the game). Then set `PYROM_PROXY_PROTOCOL=1` and restart the game. Until the restart, the header reaches the name prompt as a bad name ("Illegal name, try another."), and the player types the name again. Once the setting is on, the route may move to v2.
   - Do not start with v2 at the route while the setting is off. A v2 header begins with an empty line, and an empty first line ends the connection at the name prompt (stock does the same), so every player is locked out. If the route can only send v2, switch the route and the setting together, in one short window.
   - While the setting is on, only the proxy may reach the game port. Any client that connects to the game directly can send its own header and claim any address, so block direct access (for example, with a network policy).
   - To turn it off with v1 at the route: unset the variable and restart, then turn PROXY off at the route. With v2 at the route, first move the route to v1 (the setting accepts v1 too), then follow the v1 steps. That path has no lockout window.
+
+## Wave 4 upgrade
+
+Read this before you roll out the first build with the stock-parity wave 4 (the `parity/wave-4` branch). It changes how pfiles are saved, it repairs old pfiles once, and it changes what players see.
+
+### 1. Back up first
+
+- Before the rollout, take a snapshot of all three volumes: `pyrom-player-pvc` (the pfiles), `pyrom-world-pvc` and `pyrom-system-pvc`.
+- Keep the snapshots until you are sure you will not roll back.
+
+### 2. Never roll back the image alone
+
+- This build saves carried objects in a shorter form. It leaves out each object field that equals the area file: the name, the short and long descriptions, the item type, the weight, the level and the values. On load, it fills those fields from the area file again.
+- An older build does not fill them. It loads such an object blank: name '', item_type 0, value [0, 0, 0, 0, 0]. Its next save then writes the blanks for good.
+- So a rollback must restore the players snapshot together with the old image. Never roll back the image alone. Play since the snapshot is lost either way.
+
+<!-- Source: src/rom24/handler_item.py, _drop_index_fields (fields in _INDEX_FIELDS), called when an item is saved. The whole-branch review loaded such a pfile with master 6df7696 and got every object blank. -->
+
+### 3. Log lines to look for
+
+- `Pc.__init__: <name>'s wave4 repair: ...`: one line for each repair, on a character's first login with this build.
+- `The pfiles hold instance ids up to N; counting on from there.`: once at boot, when a pfile holds a higher instance id than the id tracker. The id counter then jumps to N.
+- Both are INFO lines. You see them only when the log level is INFO or DEBUG.
+- The setting the code reads is `ROM24_LOGGING_LEVEL`. When it is unset, the level is DEBUG, so these lines show. Do not set it to `WARNING` during the rollout, or these lines are hidden.
+- `PYROM_LOG_LEVEL` (WARNING in the prod ConfigMap) does nothing today. No code reads it.
+- The lines go to the container's console (`kubectl logs`) and to `.rom24/info.log` in the home directory of the user that runs the server.
+
+<!-- Source: src/rom24/__init__.py (ROM24_LOGGING_LEVEL, default DEBUG; console and info.log handlers); src/rom24/handler_pc.py, _repair_wave4; src/rom24/db.py (the instance id walk at boot). -->
+
+### 4. One-time pfile repairs
+
+On a character's first login with this build, the game fixes old saved data once. Then it saves the marker `"repairs": ["wave4"]` in the pfile, so the fixes never run again. The four fixes:
+
+- Trust 1 on a character above level 1 becomes 0.
+- Condition `[48, 48, 48, 0]` becomes `[0, 48, 48, 48]` (an old bug swapped two values).
+- Played time 0 on a character above level 1 becomes level × 3 × 3600 seconds. So `score` shows a higher age, and xp gains change.
+- An old pet gets its stock armor (ten times the old value) and loses a leaked ACT_CLERIC flag.
+
+Each fix logs one "wave4 repair" line, and only when it changes something.
+
+<!-- Source: src/rom24/handler_pc.py, REPAIRS and _repair_wave4; src/rom24/pet_persist.py, repair_old_pet. -->
+
+### 5. Behaviour that is now off by default
+
+The live server had these on before. Now each one is off by default, which gives stock text. Each one has an environment switch (see "Configuration" above). Set it to `1` to keep the old behaviour.
+
+| Behaviour | Switch |
+|---|---|
+| Damage numbers at the end of a damage line | `PYROM_SHOW_DAMAGE_NUMBERS` |
+| The detailed "Huh? '<word>' is not a valid command." | `PYROM_DETAILED_INVALID_COMMANDS` |
+| A bare `look <container>` lists its contents | `PYROM_LOOK_CONTAINER_SHOWS_CONTENTS` |
+| `remove all` | `PYROM_REMOVE_ALL` |
+| Colour codes | `PYROM_COLOR_CODES` |
+
+- With colour codes off, a colour code prints as typed. This includes codes in live titles, descriptions, prompts and notes, for example `[R`. Only the escapes `[[` and `]]` still print as `[` and `]`.
+- Before the rollout, you can scan the live pfiles (read-only) for colour codes. Or set `PYROM_COLOR_CODES=1`.
+
+<!-- Source: src/rom24/settings.py (the five settings); src/rom24/miniboa/terminal.py, color_convert (codes off: stock_text). -->
+
+### 6. Telnet GA
+
+- The game now sends telnet GA (go ahead) after the prompt only for a character with the COMM_TELNET_GA flag, as stock does. Before, it sent GA after every prompt built from a prompt string (a player's `prompt` setting).
+- No player command turns the flag on. A client that finds the prompt by GA will see a change.
+
+<!-- Source: src/rom24/comm.py, process_output (stock comm.c 1277-1278); master's comm.py bust_a_prompt sent IAC GA after each prompt string. -->
+
+### 7. Stock pacing
+
+- Each player runs one line of input per pulse. There are 4 pulses a second. Lines typed ahead wait in order, and none are dropped.
+- A wait state (WAIT_STATE, the lag after a command such as `bash` or `save`) holds the player's next line until the lag ends.
+- Scripts and triggers that send bursts of commands run slower than before.
+- The flood kick: if 1014 bytes of a player's input are still waiting when a pass ends, and more input comes, the server sends `*** PUT A LID ON IT!!! ***` and closes the connection, as stock does. In practice, this hits one line longer than 1014 bytes, or a large paste sent while the player is lagged.
+
+<!-- Source: src/rom24/comm.py, process_input (stock comm.c 750-757) and game_loop; src/rom24/miniboa/telnet.py, INPUT_CAP and socket_recv (stock comm.c 1040-1049). -->
+
+### 8. Environment checks
+
+- `PYROM_PORT` must be a number. An empty value stops the server at start.
+- The Docker HEALTHCHECK and the Kubernetes probes check port 1337. Change them too if you change `PYROM_PORT`.
+- `PYROM_HARNESS` must stay unset. It is for the differential test harness only. It adds test commands, and with `PYROM_LOCKSTEP_PORT` also set, the server waits for a test controller and never runs the game.
+
+<!-- Source: src/rom24/settings.py (PORT = int(...); harness_on); src/rom24/comm.py, harness_init, lockstep_open and lockstep_accept; Dockerfile HEALTHCHECK; k8s/base/pyrom-deployment.yaml probes. -->
+
+### 9. Mount the players volume before the port opens
+
+- If the players directory is empty, the first character created becomes an implementor (level 60). This is a port convenience for a new install.
+- So the players volume must be mounted, and restored if needed, before players can connect. An empty or missing volume hands the first visitor full control.
+
+<!-- Source: src/rom24/nanny.py, the first-player promotion (os.listdir(settings.PLAYER_DIR) is empty). -->
+
+### 10. No save on shutdown
+
+- On SIGTERM (a rollout or a pod restart), the game loop stops. It does not save the players first. A circuit-breaker halt does not save them either.
+- Each playing character is saved on `save`, on `quit`, when its link is lost, and by the autosave about once every 30 minutes (once every 30 ticks of 60 seconds).
+- So a rollout loses each player's progress since that player's last save.
+
+<!-- Source: src/rom24/pyom.py, on_signal (sets comm.done only); src/rom24/update.py, char_update autosave (descriptor % 30 == save_number); merc.PULSE_TICK. -->
 
 ## Accessing the MUD
 
