@@ -403,3 +403,81 @@ ALLOWS += [
         step="Harnessimp: help sset",
     ),
 ]
+
+# Task 16 (imm_info): the immortal-command sweep.
+_PORT_TOOLS = (
+    'PORT-DESIGN. Port extras kept: "The immortal tools `apickle`, `debug`, `freset`, `mfind`, `mload`, `mset`, '
+    "`mstat`, `ofind`, `oload`, `omni` (with PLR_OMNI; item 7), `oset`, `ostat`, `reload`, `rstat`, `slookup`, "
+    '`sset`, `tabledump` and `tableload`". Stock interp.c do_wizhelp 772-794 lists cmd_table in order, six to a '
+    "line; the harness commands rngseed and rngstat end stock's list, and the port's tools join that last line."
+)
+_PREFIX = (
+    'PORT-DESIGN. Stock bugs the port fixes: "`prefix` confirms the new prefix". Stock act_wiz.c do_prefix 
+    "4367-4377 builds the 'Prefix set to' or 'Prefix changed to' line and never sends it."
+)
+_SMOTE = (
+    'PORT-DESIGN. Stock bugs the port fixes: "`smote` resets its match count for each listener". Stock '
+    "act_wiz.c do_smote declares matches once (348), so a name cut short at the end of the text for one "
+    "listener starts the next listener's match part way: Viewer became youwer."
+)
+_HOSTS = (
+    'PORT-DESIGN. Hosts are IP addresses: "the port shows a connection\'s host as the client\'s IP address '
+    'and does no reverse DNS lookup".'
+)
+
+
+def _padded(*lines):
+    """Exact lines that may end in the spaces only one server sent."""
+    return [re.escape(line) + " *" for line in lines]
+
+
+ALLOWS += [
+    # wizhelp (step 17): the port's immortal tools on the last lines.
+    Allow(
+        "imm_info",
+        _padded(
+            "apickle     debug       freset      mfind       mload       mset",
+            "mstat       ofind       oload       omni        oset        ostat",
+            "reload      rngseed     rngstat     rstat       slookup     sset",
+            "tabledump   tableload",
+        ),
+        _padded("rngseed     rngstat"),
+        _PORT_TOOLS,
+        kind="changed",
+        step="Harnessimp: wizhelp",
+    ),
+    # memory (step 62): the help count holds the port's DEBUG, OWHERE and
+    # SSET helps (db.c do_memory 2768, top_help).
+    Allow(
+        "imm_info",
+        _exact("Helps     251"),
+        _exact("Helps     248"),
+        _PORT_HELPS,
+        kind="changed",
+        step="Harnessimp: memory",
+    ),
+    # Otherone's second login (step 80): the WIZ_SITES line names the host.
+    Allow(
+        "imm_info",
+        _exact("--> Otherone@127.0.0.1 has connected."),
+        _exact("--> Otherone@localhost has connected."),
+        _HOSTS,
+        kind="changed",
+        step="login Otherone",
+    ),
+    # prefix (steps 164 and 166).
+    Allow("imm_info", _exact("Prefix set to say."), [], _PREFIX, kind="port only", step="Harnessimp: prefix say"),
+    Allow(
+        "imm_info", _exact("Prefix changed to emote."), [], _PREFIX, kind="port only", step="Harnessimp: prefix emote"
+    ),
+    # smote with a name cut short at the end (step 174): Otherone hears it
+    # first, then Viewer.
+    Allow(
+        "imm_info",
+        _exact("Harnessimp sees you and Otherone near Oth"),
+        _exact("Harnessimp sees youwer and Otherone near Oth"),
+        _SMOTE,
+        kind="changed",
+        step="Harnessimp: smote Harnessimp sees Viewer and Otherone near Oth",
+    ),
+]
