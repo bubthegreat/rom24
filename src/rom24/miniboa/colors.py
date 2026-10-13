@@ -2543,3 +2543,20 @@ COLOR_MAP["imc2"] = {
         '<FONT COLOR=BLINK><COLOR FORE="#ff55ff">',
     ),
 }
+
+
+# Codes no text may send, even with colour codes on (Global Constraints,
+# "Colour codes", ruled 2026-10-13: text a player types must never produce
+# a line break or a cursor move). "[/" is a line break, so a player could
+# start a fake line ("Harnessimp tells you ...") on every listener's screen;
+# "[H", "[^", "[v", "[>" and "[<" move the cursor; "[_" and "[@" clear the
+# line or the screen; "[*" rings the bell. No port string or area text uses
+# any of them. Left out of the active map, they print as written.
+PLAYER_UNSAFE_CODES = ("[/", "[H", "[^", "[v", "[>", "[<", "[_", "[@", "[*")
+_ACTIVE_PYOM = {key: token for key, token in COLOR_MAP["pyom"].items() if key not in PLAYER_UNSAFE_CODES}
+
+
+def active_codes() -> Dict[str, Any]:
+    """The pyom codes the colour pass reads when colour codes are on: the
+    colours, the text styles and the "[[" / "]]" escapes."""
+    return _ACTIVE_PYOM

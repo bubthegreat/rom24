@@ -94,13 +94,16 @@ LOOK_CONTAINER_SHOWS_CONTENTS = False
 # Backlog item 10: "remove all" takes off every worn item in one command
 # (act_obj.c do_remove, 1713-1734, has no "all" keyword).
 REMOVE_ALL = False
-# Wave 4 Task 12: the colour pass reads "[x" codes in sent text (miniboa
-# colors.py: "[R" bold red, "[H" cursor home, "[*" bell, "[/" a line
-# break ...) and turns them into ANSI codes. Stock ROM 2.4b6 has no colour
-# codes: send_to_char writes text byte for byte, so a stock help's
-# "[Hit Return to continue]" and a player's "say [Hello]" print as written.
-# Off, the pass only reads the port's own escapes "[[" and "]]" as "[" and
-# "]" (terminal.color_convert).
+# Wave 4 Task 12, ruled 2026-10-13 (Global Constraints, "Colour codes"):
+# colour codes are off by default. Stock ROM 2.4b6 has none: send_to_char
+# writes text byte for byte, so a stock help's "[Hit Return to continue]"
+# and a player's "say [Hello]" print as written. Off, the colour pass only
+# reads the port's own escapes "[[" and "]]" as "[" and "]"
+# (terminal.color_convert). On, it turns the port's "[x" codes (miniboa
+# colors.py: "[R" bold red, "[x" reset ...) into ANSI colours, but text a
+# player types must never produce a line break or a cursor move, so the
+# line break, cursor, clear and bell codes stay out of the active map
+# (colors.PLAYER_UNSAFE_CODES) and print as written.
 COLOR_CODES = False
 # Wave-3 backlog item 2: read a PROXY protocol header (v1 or v2) at accept,
 # before the greeting, so d.host is the real client behind a TCP proxy.

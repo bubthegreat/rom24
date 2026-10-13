@@ -17,55 +17,44 @@ it on (settings.COLOR_CODES). Off, it reads only the port's own "[[" and
 These tests read the bytes a real TelnetClient would put on the wire.
 """
 
+import re
+import time
+
 import pytest
 
-from rom24 import comm, instance, nanny, settings
+from rom24 import merc, settings
 from rom24.miniboa import terminal
-from rom24.miniboa.telnet import TelnetClient
 
 from tests.gameplay.helpers import make_pc
-
-
-class _FakeSock:
-    def __init__(self, fileno=-1):
-        self.sent = []
-        self._fileno = fileno
-
-    def fileno(self):
-        return self._fileno
-
-    def send(self, data):
-        self.sent.append(data)
-        return len(data)
-
-    def close(self):
-        pass
-
-
-def _on_the_wire(pc, fileno):
-    d = TelnetClient(_FakeSock(fileno), ("127.0.0.1", 4000 + fileno))
-    comm.init_descriptor(d)
-    d.send_buffer = ""
-    d.character = pc
-    pc.desc = d
-    pc.send = d.send
-    d.set_connected(nanny.con_playing)
-    return d
+from tests.gameplay.wire import on_the_wire
 
 
 @pytest.fixture
-def talker_and_hearer(booted_world):
+def talker_and_hearer(booted_world, monkeypatch):
+    """Two level-10 players in mud school's entrance, each on a real
+    TelnetClient, in a descriptor list of their own (tests/gameplay/wire.py)."""
     talker = make_pc(name="Wiretalker", level=10)
     hearer = make_pc(name="Wirehearer", level=10)
-    d_talker = _on_the_wire(talker, fileno=41)
-    d_hearer = _on_the_wire(hearer, fileno=42)
-    try:
+    with on_the_wire(monkeypatch, talker, hearer, first_fileno=41) as (d_talker, d_hearer):
         yield talker, d_talker, hearer, d_hearer
-    finally:
-        for pc in (talker, hearer):
-            pc.desc = None
-            if pc.instance_id in instance.characters:
-                pc.extract(True)
+
+
+def test_the_wire_leaves_the_descriptor_list_as_it_was(booted_world):
+    """comm.init_descriptor adds each client to merc.descriptor_list. The
+    wire helper must leave the shared list exactly as it found it, or later
+    tests see ghost players (Task 12 review, finding I3: 44 were left)."""
+    real = merc.descriptor_list
+    before = list(real)
+    talker = make_pc(name="Wiretalker", level=10)
+    hearer = make_pc(name="Wirehearer", level=10)
+    with pytest.MonkeyPatch.context() as mp:
+        with on_the_wire(mp, talker, hearer) as descriptors:
+            # A new connection goes to the front of the list (comm.c
+            # init_descriptor), so compare as a set.
+            assert len(merc.descriptor_list) == 2 and set(merc.descriptor_list) == set(descriptors)
+            talker.interpret("gossip Only two hear this.")
+    assert merc.descriptor_list is real
+    assert merc.descriptor_list == before
 
 
 TYPED = "[Hello] [*bell [/break [Rred"
@@ -188,3 +177,137 @@ def test_colour_codes_on_still_give_colour(monkeypatch):
     is bold red and "[x" resets, as before."""
     monkeypatch.setattr(settings, "COLOR_CODES", True)
     assert terminal.color_convert("[Rred[x [[x]]", "pyom", "ansi") == "\x1b[1;31mred\x1b[0m [x]"
+
+
+# --- colour codes on: what a player types never moves the cursor ----------
+#
+# Global Constraints, "Colour codes" (ruled 2026-10-13): with
+# settings.COLOR_CODES on, text a player types must never produce a line
+# break or a cursor move. Stock has no codes at all, so its listeners see
+# every one of these as written.
+
+DANGEROUS = (
+    "[/",  # a line break
+    "[H",  # cursor home
+    "[^",  # cursor up
+    "[v",  # cursor down
+    "[>",  # cursor right
+    "[<",  # cursor left
+    "[_",  # clear to the end of the line
+    "[@",  # clear to the end of the screen
+    "[*",  # the bell
+    "[[/",
+    "[[[/",
+    "][/",
+)
+_SGR = re.compile(r"\x1b\[[0-9;]*m")  # a colour code (Select Graphic Rendition)
+
+
+def _say(talker, hearer, text):
+    talker.interpret("say " + text)
+
+
+def _tell(talker, hearer, text):
+    talker.interpret("tell wirehearer " + text)
+
+
+def _emote(talker, hearer, text):
+    talker.interpret("emote " + text)
+
+
+def _pmote(talker, hearer, text):
+    talker.interpret("pmote " + text)
+
+
+def _gossip(talker, hearer, text):
+    talker.interpret("gossip " + text)
+
+
+def _gtell(talker, hearer, text):
+    hearer.interpret("follow wiretalker")
+    talker.interpret("group wirehearer")
+    talker.interpret("gtell " + text)
+
+
+def _title_in_who(talker, hearer, text):
+    talker.interpret("title " + text)
+    hearer.interpret("who")
+
+
+def _title_in_the_room(talker, hearer, text):
+    talker.interpret("title " + text)
+    hearer.interpret("look")
+
+
+def _description(talker, hearer, text):
+    talker.interpret("description +" + text)
+    hearer.interpret("look wiretalker")
+
+
+def _note(talker, hearer, text):
+    for line in ("note to all", "note subject " + text, "note + " + text, "note post"):
+        talker.interpret(line)
+    hearer.interpret("note read")
+
+
+PATHS = {
+    "say": _say,
+    "tell": _tell,
+    "emote": _emote,
+    "pmote": _pmote,
+    "gossip": _gossip,
+    "gtell": _gtell,
+    "title in who": _title_in_who,
+    "title in the room": _title_in_the_room,
+    "description": _description,
+    "note read": _note,
+}
+
+
+def _assert_inert(out, code):
+    """Every "Q1<code>Q2" reached the reader on one line, with no control
+    byte: no bell, and no escape sequence but a colour code."""
+    assert "Q1" in out, repr(out)
+    assert "\x07" not in out, repr(out)
+    assert "\x1b" not in _SGR.sub("", out), repr(out)
+    for between in re.findall(r"Q1(.*?)Q2", out, re.S):
+        assert "\r" not in between and "\n" not in between, repr(out)
+
+
+@pytest.mark.parametrize("code", DANGEROUS)
+@pytest.mark.parametrize("path", list(PATHS))
+def test_colour_codes_on_typed_text_moves_no_cursor(talker_and_hearer, monkeypatch, path, code):
+    talker, d_talker, hearer, d_hearer = talker_and_hearer
+    monkeypatch.setattr(settings, "COLOR_CODES", True)
+    # A note stamped at the clock's default 0 reads as already read
+    # (notes.hide_note), so start the clock as the game loop does.
+    monkeypatch.setattr(merc, "current_time", int(time.time()))
+    d_hearer.send_buffer = ""
+    PATHS[path](talker, hearer, "Q1%sQ2" % code)
+    _assert_inert(d_hearer.send_buffer, code)
+
+
+@pytest.mark.parametrize("code", DANGEROUS)
+def test_colour_codes_on_a_prompt_moves_no_cursor(talker_and_hearer, monkeypatch, code):
+    """The player's own prompt (comm.c bust_a_prompt) is text they typed."""
+    from rom24 import comm
+
+    talker, d_talker, hearer, d_hearer = talker_and_hearer
+    monkeypatch.setattr(settings, "COLOR_CODES", True)
+    talker.interpret("prompt Q1%sQ2 %%h" % code)
+    d_talker.send_buffer = ""
+    comm.bust_a_prompt(talker)
+    _assert_inert(d_talker.send_buffer, code)
+
+
+def test_colour_codes_on_every_kept_code_is_a_colour_code(monkeypatch):
+    """What the active map can still send: colour codes (ESC [ ... m) and
+    the two bracket escapes, nothing else."""
+    from rom24.miniboa import colors
+
+    monkeypatch.setattr(settings, "COLOR_CODES", True)
+    ansi = colors.TERMINAL_TYPES.index("ansi")
+    codes = colors.active_codes()
+    assert set(codes) == set(colors.COLOR_MAP["pyom"]) - set(colors.PLAYER_UNSAFE_CODES)
+    for key, token in codes.items():
+        assert key in ("[[", "]]") or _SGR.fullmatch(token[ansi]) is not None, (key, token[ansi])

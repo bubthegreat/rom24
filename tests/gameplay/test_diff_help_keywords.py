@@ -15,44 +15,10 @@ These tests read the bytes a real TelnetClient would put on the wire.
 
 import pytest
 
-from rom24 import comm, instance, nanny, settings
-from rom24.miniboa.telnet import TelnetClient
+from rom24 import settings
 
-from tests.gameplay.helpers import make_pc, run
-
-
-class _FakeSock:
-    def __init__(self, fileno=-1):
-        self.sent = []
-        self._fileno = fileno
-
-    def fileno(self):
-        return self._fileno
-
-    def send(self, data):
-        self.sent.append(data)
-        return len(data)
-
-    def close(self):
-        pass
-
-
-def _on_the_wire(pc, fileno):
-    """Bind pc to a real TelnetClient, so its output takes the colour pass."""
-    d = TelnetClient(_FakeSock(fileno), ("127.0.0.1", 4000 + fileno))
-    comm.init_descriptor(d)
-    d.send_buffer = ""
-    d.character = pc
-    pc.desc = d
-    pc.send = d.send
-    d.set_connected(nanny.con_playing)
-    return d
-
-
-def _wire_text(d, pc, command):
-    d.send_buffer = ""
-    pc.interpret(command)
-    return d.send_buffer
+from tests.gameplay.helpers import make_pc
+from tests.gameplay.wire import on_the_wire, wire_text
 
 
 @pytest.mark.parametrize("colour_codes", [False, True], ids=["stock-text", "colour-codes"])
@@ -77,15 +43,10 @@ def test_help_text_reaches_the_client_as_stock_wrote_it(
     must send the same line, with no escape code in it."""
     monkeypatch.setattr(settings, "COLOR_CODES", colour_codes, raising=False)
     pc = make_pc(name="Helpwire", level=60)
-    d = _on_the_wire(pc, fileno=31)
-    try:
-        text = _wire_text(d, pc, command)
-        assert "\x1b" not in text, repr(text)
-        assert stock_line + "\r\n" in text, repr(text)
-    finally:
-        pc.desc = None
-        if pc.instance_id in instance.characters:
-            pc.extract(True)
+    with on_the_wire(monkeypatch, pc, first_fileno=31) as (d,):
+        text = wire_text(d, pc, command)
+    assert "\x1b" not in text, repr(text)
+    assert stock_line + "\r\n" in text, repr(text)
 
 
 def test_colour_codes_are_off_by_default():

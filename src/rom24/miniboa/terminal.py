@@ -57,7 +57,7 @@ logger = logging.getLogger(__name__)
 
 
 from rom24 import settings
-from rom24.miniboa.colors import TERMINAL_TYPES, COLOR_MAP, stock_text
+from rom24.miniboa.colors import TERMINAL_TYPES, COLOR_MAP, active_codes, stock_text
 
 _TTYPE_MAP = {"tinyfugue": "ansi"}
 
@@ -150,7 +150,9 @@ def color_convert(text: Optional[str] = None, input_type="pyom", output_type="an
         if output_type is None:
             output_type = "unknown"
         o = TERMINAL_TYPES.index(output_type)
-        xl = Xlator(COLOR_MAP[input_type])
+        # pyom: only the codes no text may abuse (colors.active_codes;
+        # a line break, a cursor move, a clear or the bell prints as written).
+        xl = Xlator(active_codes() if input_type == "pyom" else COLOR_MAP[input_type])
         return xl.xlat(text, o)
 
         # for k in COLOR_MAP[input_type].keys():
