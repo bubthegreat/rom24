@@ -246,3 +246,91 @@ ALLOWS = [
         kind="changed",
     ),
 ]
+
+# Task 12 (help_keywords, socials, communication). Each line regex is the
+# exact text (re.escape) unless it is a prompt.
+_PROMPT = r"<<\d+>> "  # the sentinel prompt; stock do_prompt adds the space (act_info.c 889-890)
+_STROKE_CONSPIRE = (
+    'PORT-DESIGN. Stock bugs the port fixes: "The `stroke` and `conspire` socials get corrected strings". '
+    "Stock social.are (844-852, 2067-2075) ends each after seven lines with a '# ' line; the space keeps "
+    "it from ending the social, so stock reads it as the last message (db2.c load_socials 150-171)."
+)
+_AUCTION = (
+    'PORT-DESIGN. Stock bugs the port fixes: "An empty `auction` only toggles the channel". Stock '
+    "act_comm.c do_auction 276-285 toggles, then falls through to 304-317, which send You auction '' to all."
+)
+_GUILD = (
+    'PORT-DESIGN. Stock bugs the port fixes: "`guild` tells the new member". Stock act_wiz.c do_guild '
+    "224-225 builds the new member's message but never sends it."
+)
+_IMM_TOOLS = (
+    'PORT-DESIGN. Port extras kept: "The immortal tools `apickle`, `debug`, `freset`" ... "`sset`". The '
+    "help entry documents the kept tool; stock has no such help."
+)
+
+
+def _exact(*lines):
+    return [re.escape(line) for line in lines]
+
+
+ALLOWS += [
+    # socials, "stroke self": stock's others_auto is "# ", the port's is
+    # empty, so the room hears nothing (step 292).
+    Allow("socials", [], _exact("# ", "") + [_PROMPT], _STROKE_CONSPIRE, kind="stock only"),
+    Allow("socials", ["no output"], ["output at passes 1"], _STROKE_CONSPIRE, kind="timing"),
+    # socials, "conspire self": stock reads the lines one off (step 717).
+    Allow(
+        "socials",
+        _exact("Socactor is paranoid enough to distrust even himself."),
+        _exact("# "),
+        _STROKE_CONSPIRE,
+        kind="changed",
+    ),
+    Allow(
+        "socials",
+        _exact("Even you conspire against yourself."),
+        _exact("Socactor is paranoid enough to distrust even himself. "),
+        _STROKE_CONSPIRE,
+        kind="changed",
+    ),
+    # communication, an empty "auction" (steps 122 and 125): stock also
+    # sends "You auction ''" and "<name> auctions ''" with its prompt.
+    Allow("communication", [], _exact("Hearer auctions ''", "") + [_PROMPT], _AUCTION, kind="stock only"),
+    Allow("communication", [], _exact("Hearer auctions ''"), _AUCTION, kind="stock only"),
+    Allow("communication", [], [_PROMPT], _AUCTION, kind="stock only"),
+    Allow("communication", [], _exact("You auction ''"), _AUCTION, kind="stock only"),
+    Allow("communication", ["no output"], ["output at passes 1"], _AUCTION, kind="timing"),
+    # communication, "guild <name> rom" (steps 175 and 176): the port tells
+    # the new member, with its prompt.
+    Allow("communication", _exact("You are now a member of clan Rom.", "") + [_PROMPT], [], _GUILD, kind="port only"),
+    Allow("communication", ["output at passes 1"], ["no output"], _GUILD, kind="timing"),
+    # help_keywords, the port-only helps for two kept immortal tools
+    # (steps 668 and 671).
+    Allow(
+        "help_keywords",
+        _exact(
+            "DEBUG",
+            "Syntax: debug <command> <arguments>",
+            "",
+            "Safely execute commands and get valuable debugging information.",
+        ),
+        _exact("No help on that word."),
+        _IMM_TOOLS,
+        kind="changed",
+    ),
+    Allow(
+        "help_keywords",
+        _exact(
+            "SSET",
+            "Syntax: sset mob   <mobile> <field> <value>",
+            "\tsset <char> <name> <rating>",
+            "\tsset <char> all <rating>",
+            "",
+            "The sset command is a shortcut for `set skill`.",
+            "(see also set)",
+        ),
+        _exact("No help on that word."),
+        _IMM_TOOLS,
+        kind="changed",
+    ),
+]
