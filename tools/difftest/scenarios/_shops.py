@@ -4,11 +4,11 @@ Task 15). Not a scenario itself (no ``steps``): ``shops`` uses it.
 Stock is the authority, so the list comes from the area files the stock
 server boots (``.superpowers/stock_c/area``, in ``area.lst`` order):
 
-- each ``#SHOPS`` line (db.c load_shops 1040-1080): the keeper's vnum, five
+- each ``#SHOPS`` line (db.c load_shops 1020-1054): the keeper's vnum, five
   buy types, the buy and sell profit, and the open and close hours;
-- the keeper's room: its ``M`` reset (db.c reset_room 1488-1567);
+- the keeper's room: its ``M`` reset (db.c reset_area, case 'M' 1240-1294);
 - its wares: the ``G`` resets that follow that ``M`` reset. reset_room gives
-  each one to a shop keeper with ITEM_INVENTORY set (db.c 1680-1690), so
+  each one to a shop keeper with ITEM_INVENTORY set (db.c 1366-1420), so
   `list` shows them with "--" and they never run out.
 """
 

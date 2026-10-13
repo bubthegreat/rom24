@@ -14,9 +14,9 @@ each shop, in area.lst order, one block (act_obj.c, stock line numbers):
     value <first>   sell <first>
     list   rngstat   stat mob <keeper>   worth
 
-so do_list (2648-2740), do_buy (2483-2646, with mult_argument and the
-haggle roll), do_sell (2744-2830, its haggle roll and number_range timer),
-do_value (2834-2880), get_cost (2446-2481: profit, the 3/4 and 1/2 rules
+so do_list (2742-2839), do_buy (2502-2738, with mult_argument and the
+haggle roll), do_sell (2843-2931, its haggle roll and number_range timer),
+do_value (2935-2987), get_cost (2450-2498: profit, the 3/4 and 1/2 rules
 for stock the keeper holds, and the wand and staff charge rule),
 obj_to_keeper (2378-2418) and find_keeper (2312-2375, the hours) run in
 every shop. `stat mob` compares the keeper's gold and silver before and
@@ -113,7 +113,7 @@ def shop_block(s, shop, obj_names, seed):
         s.cmd(SHOPPER, "buy %s" % first)
         s.cmd(SHOPPER, "buy 2*%s" % second)
         # The newest object of that name is a bought one: its cost is the
-        # price paid, its timer cleared (do_buy 2632-2640).
+        # price paid, its timer cleared (do_buy 2730-2736).
         s.cmd(IMP, "stat obj %s" % second)
         s.cmd(SHOPPER, "value %s" % first)
         s.cmd(SHOPPER, "sell %s" % first)
@@ -149,7 +149,7 @@ def refusals(s):
     s.rngcheck()
 
     # Money: Pauper has no gold, then little, then enough; then too many
-    # items at once. (A keeper takes no gifts, act_obj.c do_give 790-795,
+    # items at once. (A keeper takes no gifts, act_obj.c do_give 784-789,
     # so the level refusal is at the wizard below.)
     s.seed(SEED + 2)
     s.cmd(IMP, "set char %s gold 0" % PAUPER)
@@ -226,7 +226,7 @@ def refusals(s):
     s.cmd(PAUPER, "drop all")
     s.cmd(IMP, "purge")
 
-    # The charge rule (get_cost 2474-2480): a wand with fewer charges, and
+    # The charge rule (get_cost 2489-2495): a wand with fewer charges, and
     # with none, at the wizard (3033) who buys wands; the haggle cap.
     s.seed(SEED + 5)
     s.cmd(IMP, "transfer %s 3033" % SHOPPER)
@@ -279,7 +279,7 @@ def steps(s):
         shop_block(s, shop, obj_names, SEED + 100 + index)
 
     # The morning: run the clock on to ten o'clock, then visit the shops
-    # with short hours again (find_keeper 2346-2356).
+    # with short hours again (find_keeper 2353-2363).
     hour = hour_of(s.cmd(SHOPPER, "time"))
     if hour is not None:
         passes = ((10 - hour) % 24) * PULSE_TICK

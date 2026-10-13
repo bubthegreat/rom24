@@ -157,7 +157,7 @@ def section_money(s):
     run(s, TAKER, "worth")
     room_obj(s, 3136, "coins")  # midgaard "a small pile of coins" (money, 20)
     run(s, HOLDER, "get coins")
-    # Money picked up in a group with autosplit on (get_obj 166-187).
+    # Money picked up in a group with autosplit on (get_obj 164-187).
     run(s, TAKER, "follow %s" % HOLDER)
     run(s, HOLDER, "group %s" % TAKER)
     run(s, HOLDER, "autosplit")
@@ -227,7 +227,7 @@ def section_containers(s):
     ):
         run(s, HOLDER, line)
     s.cmd(IMP, "stat char %s" % HOLDER)
-    # Weight multipliers (value[4], handler.c get_obj_weight 2273-2283):
+    # Weight multipliers (value[4], handler.c get_obj_weight 2328-2338):
     # a leather pouch (1364: 20%) and a girdle of many pouches (2319: 25%)
     # with heavy things inside, and the pouch inside the girdle ("leather":
     # "pouch" also names the girdle, the newer and so the first found).
@@ -354,7 +354,7 @@ def section_wear(s):
         "equipment",
     ):
         run(s, HOLDER, line)
-    # Too heavy to wield (wear_obj 1640-1645: str_app wield * 10).
+    # Too heavy to wield (wear_obj 1598-1604: str_app wield * 10).
     s.cmd(IMP, "load obj 3025")  # "a hand axe"
     s.cmd(IMP, "set obj hand weight 500")
     s.cmd(IMP, "give hand %s" % HOLDER)
@@ -572,8 +572,8 @@ def section_magic_items(s):
         run(s, HOLDER, line)
     s.cmd(IMP, "peace")
     s.wait_out(HOLDER)
-    # The same at 100% in each skill (do_recite 1918, do_brandish 1984,
-    # do_zap 2101: number_percent against 20 + skill * 4/5).
+    # The same at 100% in each skill (do_recite 1931, do_brandish 1985,
+    # do_zap 2106: number_percent against 20 + skill * 4/5).
     for skill in ("scrolls", "staves", "wands"):
         s.cmd(IMP, "set skill %s %s 100" % (HOLDER, skill))
     for line in ("recite identify", "recite identify skin", "zap beggar"):

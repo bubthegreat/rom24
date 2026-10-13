@@ -12,12 +12,12 @@ Sections (act_comm.c unless named):
   follower's own group, someone who does not follow;
 - split (1787-1905): every refusal, silver, gold and both, the remainders,
   a charmed member left out, alone;
-- pets (act_obj.c do_list and do_buy 2483-2575, the pet-shop branch) in
+- pets (act_obj.c do_list and do_buy 2502-2614, the pet-shop branches) in
   Midgaard (3031, kennel 3032) and New Thalos (9621, kennel 9706): list,
   buy with a name, haggle, too poor, too low a level, a second pet;
 - order (1609-1694): every refusal, one pet, `all`, the wait state;
   a pet in the group list, following its master, recalling with it
-  (act_move.c do_recall 1460-1461);
+  (act_move.c do_recall 1463-1464);
 - the pet across save, quit and a new login: stock save.c fwrite_pet and
   fread_pet (the port's pet_persist), then `stat mob` of the pet,
   `group` and an order;
@@ -144,7 +144,7 @@ def section_pets(s):
     run(s, LEADER, "buy puppy")
     run(s, LEADER, "worth")
     run(s, LEADER, "look")
-    run(s, LEADER, "look rover")  # do_buy's neck tag (2564-2568)
+    run(s, LEADER, "look rover")  # do_buy's neck tag (2597-2601)
     run(s, LEADER, "list")
     s.cmd(IMP, "stat mob rover")
     s.rngcheck()
@@ -172,7 +172,7 @@ def section_pets(s):
     run(s, LEADER, "group %s" % FRIEND)
     run(s, LEADER, "split 9")
     run(s, LEADER, "group %s" % FRIEND)
-    # The pet follows its master; it recalls with it (do_recall 1460-1461).
+    # The pet follows its master; it recalls with it (do_recall 1463-1464).
     run(s, LEADER, "south")  # the pet shop's only exit
     everyone_waits(s)
     run(s, LEADER, "look")

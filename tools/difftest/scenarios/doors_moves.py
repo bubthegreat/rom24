@@ -14,16 +14,16 @@ Sections (act_move.c unless named):
   one, a pickproof one (and by an immortal), and with a guard more than
   five levels above the picker; walking into a closed door; a private
   room (handler.c room_is_private);
-- movement costs (move_char 63-237): one move for every pair of sector
+- movement costs (move_char 65-235): one move for every pair of sector
   types the stock world links (from the area files: no door, no dark,
   private or level-locked room), each from full points, with `report`
   (act_comm.c do_report) for the move points left; the rooms of sector -1
   (stock reads movement_loss[-1], outside the array); water without and
   with a boat, the air without and with flying, too exhausted, resting,
-  sleeping, a guild room of another class, no exit;
+  sleeping, a guild room of another class (move_char 115-125), no exit;
 - recall (1402-1469): from the city, from a no-recall room, `/`, and a
   mob (do_recall refuses NPCs);
-- portals (act_enter.c do_enter 63-224): no argument, nothing, not a
+- portals (act_enter.c do_enter 64-214): no argument, nothing, not a
   portal, charges running out with a follower, a door on the gate (open,
   close, lock, unlock, pick), the normal-exit, go-with and random gate
   flags, a gate to its own room, a no-recall room and GATE_NOCURSE.
@@ -296,7 +296,7 @@ def section_moves(s):
     move_check(s, 3005, "south")  # city to city (3014): 2
     s.cmd(IMP, "set char %s move 200" % WALKER)
     # Resting, sleeping; no exit; a guild of another class (move_char
-    # 120-132: the mage guild, 3018, for a warrior).
+    # 115-125: the mage guild, 3018, for a warrior).
     put(s, WALKER, 3017)
     s.cmd(IMP, "restore %s" % WALKER)
     for line in ("rest", "south", "sleep", "south", "wake", "stand", "east", "south", "north", "report"):
@@ -347,7 +347,7 @@ def portal(s, v0, v1, v2, v3, v4=0):
 
 
 def section_portals(s):
-    """act_enter.c do_enter (63-224) and the portal branches of do_open,
+    """act_enter.c do_enter (64-214) and the portal branches of do_open,
     do_close, do_lock, do_unlock and do_pick (act_move.c)."""
     s.seed(SEED + 9)
     s.cmd(IMP, "set char %s move 200" % WALKER)
@@ -423,7 +423,7 @@ def section_portals(s):
     run(s, DOORMAN, "follow self")
     put(s, WALKER, 3005)
     s.cmd(IMP, "goto 3005")
-    portal(s, 0, 0, 16, ALTAR)  # GATE_RANDOM: get_random_room (act_enter.c 33-59)
+    portal(s, 0, 0, 16, ALTAR)  # GATE_RANDOM: get_random_room (act_enter.c 42-61)
     run(s, WALKER, "enter gate")
     s.rngcheck()
     put(s, WALKER, 3014)

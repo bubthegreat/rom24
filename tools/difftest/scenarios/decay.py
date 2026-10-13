@@ -115,8 +115,8 @@ def section_decay(s):
     s.cmd(IMP, "put bread pit")
     s.cmd(IMP, "look in pit")
     # The grocer's ring: a keeper takes no gifts ("Sorry, you'll have to
-    # sell that.", act_obj.c do_give 790-795), so Owner sells it. do_sell
-    # keeps a timer the object already has (2822-2825). Not a lantern: the
+    # sell that.", act_obj.c do_give 784-789), so Owner sells it. do_sell
+    # keeps a timer the object already has (2923-2926). Not a lantern: the
     # grocer stocks those, and obj_to_keeper destroys a sold copy of an
     # ITEM_INVENTORY ware (2390-2394).
     s.cmd(IMP, "goto %d" % GROCER)
