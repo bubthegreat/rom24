@@ -282,7 +282,7 @@ def _run_loop(monkeypatch, passes, pass_ms):
         if len(polls) > 10 * passes:
             monkeypatch.setattr(comm, "done", True)  # a runaway loop ends the test
 
-    def pulse():
+    def pulse(out_set=None):
         starts.append(clock["now"])
         clock["now"] += pass_ms(len(starts) - 1)
         if len(starts) == passes:

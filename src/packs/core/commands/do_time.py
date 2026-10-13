@@ -67,15 +67,16 @@ def do_time(ctx):
             month_name[handler_game.time_info.month],
         )
     )
-    from rom24 import pyom
-
     # Stock act_info.c 1706-1709: str_boot_time and ctime() both end in a
     # newline, so stock prints a blank line after the boot time and the
-    # closing period on a line of its own. The time is current_time.
+    # closing period on a line of its own. The time is current_time; the
+    # boot time is current_time as main() stamped it before boot
+    # (merc.boot_time, set in comm.game_loop: the virtual epoch under the
+    # harness clock). time.ctime has C ctime's format.
     ch.send(
         "ROM started up at %s\nThe system time is %s.\n"
         % (
-            time.ctime(pyom.startup_time) + "\n",
+            time.ctime(merc.boot_time) + "\n",
             time.ctime(merc.current_time) + "\n",
         )
     )

@@ -249,6 +249,12 @@ class TelnetServer(object):
         ## Dictionary of active clients,
         ## key = file descriptor, value = TelnetClient instance
         self.clients = {}
+        ## The clients whose socket could take output at the last poll,
+        ## before its accept: stock's out_set (see poll).
+        self.out_set = set()
+        ## Whether poll writes waiting output itself. Lockstep mode turns
+        ## this off: stock writes only in the output pass.
+        self.poll_sends = True
         ## Connections waiting for their PROXY header, by file descriptor
         self.proxy_pending = {}
 
@@ -327,11 +333,14 @@ class TelnetServer(object):
         for client in del_list:
             del self.clients[client]
 
-        ## Build a list of connections that need to send data
+        ## Build a list of connections that need to send data. Lockstep
+        ## mode (poll_sends off) sends nothing here: stock writes only in
+        ## the output pass (comm.c 785-803).
         send_list = []
-        for client in self.clients.values():
-            if client.send_pending:
-                send_list.append(client.fileno)
+        if getattr(self, "poll_sends", True):
+            for client in self.clients.values():
+                if client.send_pending:
+                    send_list.append(client.fileno)
 
         ## Get active socket file descriptors from select.select()
         try:
@@ -340,6 +349,14 @@ class TelnetServer(object):
             ## If we can't even use select(), game over man, game over
             logger.critical("SELECT socket error '{}'".format(str(err)))
             raise
+
+        # Stock game_loop_unix takes out_set from the select at the top of
+        # the pass (comm.c 683-698), before the accept (707-708), and the
+        # output pass writes only to sockets in it (788-793). So a new
+        # connection is greeted in the next pass, and a socket full now
+        # keeps its output for a later pass. The main select above is the
+        # real-time loop's sleep, so this is its own zero-timeout select.
+        self.out_set = self._out_set()
 
         ## Process socket file descriptors with data to receive
         for sock_fileno in rlist:
@@ -387,6 +404,21 @@ class TelnetServer(object):
         for sock_fileno in slist:
             ## Call the connection's send method
             self.clients[sock_fileno].socket_send()
+
+    def _out_set(self):
+        """The active clients whose socket can take output now, as client
+        objects (a file descriptor number can be reused). Only real
+        sockets are selected: the output pass counts a test double, which
+        cannot block, as writable on its own."""
+        socks = {}
+        for client in self.clients.values():
+            sock = getattr(client, "sock", None)
+            if client.active and isinstance(sock, socket.socket) and sock.fileno() >= 0:
+                socks[sock] = client
+        if not socks:
+            return set()
+        _, out, _ = select.select([], list(socks), [], 0)
+        return {socks[sock] for sock in out}
 
     def _add_client(self, sock, addr_tup):
         """Make the client, add it to our dictionary, and call the handler

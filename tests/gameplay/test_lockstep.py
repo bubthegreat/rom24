@@ -18,6 +18,7 @@ is the contract the port must match:
 import contextlib
 import logging
 import os
+import select
 import socket
 import subprocess
 import sys
@@ -29,7 +30,21 @@ from types import SimpleNamespace
 import pytest
 
 from helpers import make_pc, run
-from rom24 import comm, game_utils, interp, living, merc, packs, settings, stock_rng, update
+from rom24 import (
+    comm,
+    game_utils,
+    hotfix,
+    interp,
+    living,
+    merc,
+    nanny,
+    packs,
+    pyom,
+    settings,
+    stock_rng,
+    update,
+)
+from rom24.miniboa import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
@@ -91,7 +106,9 @@ def _loop(monkeypatch, env):
         comm.lifecycle, "on_shutdown", lambda *a, **k: events.append(("shutdown", a[1]))
     )
     monkeypatch.setattr(comm, "tick_clock", _recording(comm.tick_clock, events, "tick"))
-    monkeypatch.setattr(comm, "game_pulse", lambda: events.append(("pass", merc.current_time)))
+    monkeypatch.setattr(
+        comm, "game_pulse", lambda out_set=None: events.append(("pass", merc.current_time))
+    )
     monkeypatch.setattr(update, "previous_pulse", -1)
     server = SimpleNamespace(port=4000, timeout=0.05)
 
@@ -377,3 +394,256 @@ def test_the_port_reads_its_game_port_from_the_environment(tmp_path):
 
     assert port("4123") == "4123"
     assert port(None) == "1337"
+
+
+# --- Boot time under the virtual clock ---------------------------------------
+
+
+def test_time_shows_the_virtual_boot_time(booted_world, discord, monkeypatch):
+    """Stock main() sets str_boot_time = ctime(&current_time) before boot,
+    after the harness patch's harness_init has set current_time to
+    ROM_EPOCH. So `time` shows the epoch as the start-up time. The port
+    showed the wall clock (pyom.startup_time)."""
+    monkeypatch.setattr(merc, "boot_time", merc.boot_time)
+    env = {
+        "PYROM_HARNESS": "1",
+        "PYROM_EPOCH": str(EPOCH),
+        "PYROM_LOCKSTEP_PORT": str(_free_port()),
+    }
+    with _loop(monkeypatch, env) as (events, controller, thread):
+        controller.sendall(b"x")
+        assert _recv_exactly(controller, 1) == b"x"
+    # stock ctime(): "%a %b %e %H:%M:%S %Y", the day padded with a space
+    started = time.strftime("%a %b %e %H:%M:%S %Y", time.localtime(EPOCH))
+    assert started == time.ctime(EPOCH)
+    pc = make_pc(name="Harnesstime", room_vnum=ROOM)
+    try:
+        out = run(pc, "time")
+        assert "ROM started up at %s\n\nThe system time is " % started in out
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+# --- Real sockets, one lockstep pass at a time -------------------------------
+#
+# Stock game_loop_unix makes one select at the top of each pass (comm.c
+# 683-698). Its out_set decides who gets output in the output pass
+# (788-793), and the accept runs after it (707-708). So:
+# - a new connection gets its greeting in the pass after its accept;
+# - a socket that was full at the top of the pass keeps its output, even
+#   if it drains before the output pass;
+# - output goes out only in the output pass, never in the poll.
+# The port's poll keeps that select's result as server.out_set.
+
+
+@pytest.fixture
+def lockstep(booted_world, monkeypatch):
+    """A real TelnetServer on a free localhost port, wired as pyom wires
+    it, with an empty descriptor list, the pulse counters pinned (no area,
+    mob, violence, tick or music update), and a lockstep controller on a
+    socketpair. step() runs one comm.lockstep_step and reads its ack."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    for counter in ("pulse_area", "pulse_npc", "pulse_violence", "pulse_point", "pulse_music"):
+        monkeypatch.setattr(update, counter, 10**6)
+    monkeypatch.setattr(hotfix, "poll_files", lambda: None)
+    monkeypatch.setattr(update, "aggr_update", lambda: None)
+    monkeypatch.setattr(merc, "current_time", merc.current_time)
+    for name in ("harness_epoch", "harness_passes", "lockstep_sock"):
+        monkeypatch.setattr(comm, name, getattr(comm, name))
+    server = TelnetServer(port=0, address="127.0.0.1")
+    server.on_connect = comm.init_descriptor
+    server.on_disconnect = pyom.on_disconnect
+    controller, game_side = socket.socketpair()
+    controller.settimeout(5)
+    comm.lockstep_sock = game_side
+    peers = []
+
+    def connect(rcvbuf=None):
+        peer = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        if rcvbuf:
+            peer.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, rcvbuf)
+        peer.connect(server.server_socket.getsockname())
+        peers.append(peer)
+        return peer
+
+    def step():
+        controller.sendall(b"s")
+        assert comm.lockstep_step(server) is True
+        assert controller.recv(1) == b"s"
+
+    try:
+        yield SimpleNamespace(server=server, connect=connect, step=step)
+    finally:
+        for peer in peers:
+            peer.close()
+        server.stop()
+        controller.close()
+        game_side.close()
+
+
+def _read(peer, wait=0.3):
+    """What the peer can read within `wait` seconds of quiet."""
+    out = b""
+    while select.select([peer], [], [], wait)[0]:
+        chunk = peer.recv(65536)
+        if not chunk:
+            break
+        out += chunk
+    return out
+
+
+def _player(lockstep, name):
+    """A playing character on a real connection: connect, accept (one
+    pass), and bind a Pc to the new descriptor the way login does."""
+    peer = lockstep.connect()
+    before = list(merc.descriptor_list)
+    lockstep.step()
+    [d] = [d for d in merc.descriptor_list if d not in before]
+    pc = make_pc(name=name, room_vnum=ROOM)
+    d.character = pc
+    pc.desc = d
+    pc.send = d.send
+    d.set_connected(nanny.con_playing)
+    pc.prompt = "<P> "
+    pc.comm.set_bit(merc.COMM_PROMPT)
+    pc.comm.rem_bit(merc.COMM_COMPACT)
+    d.send_buffer = ""  # drop the greeting
+    d.send_pending = False
+    return peer, d, pc
+
+
+def test_a_new_connection_is_greeted_in_the_pass_after_its_accept(lockstep, discord):
+    """The pass that accepts a socket made its out_set before the accept,
+    so the greeting waits for the next pass (README "Stock timing to
+    expect"). Then all of the pass's output leaves the server before the
+    ack: nothing is left in the descriptor's buffer when the ack comes."""
+    peer = lockstep.connect()
+    lockstep.step()  # pass 1: the accept
+    [d] = merc.descriptor_list
+    assert "By what name" in d.send_buffer  # made, not sent
+    assert _read(peer) == b""
+
+    lockstep.step()  # pass 2: the greeting
+    assert d.send_buffer == ""
+    assert b"By what name" in _read(peer)
+    assert peer.getsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY) == 0  # the client's own
+    assert d.sock.getsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY) != 0
+    assert discord.drain() == []
+
+
+def test_a_socket_full_at_the_poll_keeps_its_output_until_the_next_pass(lockstep, discord):
+    """The output pass uses the poll's snapshot, not a fresh select: a
+    socket that could take nothing at the top of the pass gets nothing
+    this pass, even if its client drained it before the output pass."""
+    peer = lockstep.connect(rcvbuf=4096)
+    lockstep.step()
+    [d] = merc.descriptor_list
+    d.sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 4096)
+    lockstep.step()
+    _read(peer)
+    server = lockstep.server
+    try:
+        d.sock.send(b"x" * 10_000_000)  # fill it (non-blocking: a part goes)
+    except BlockingIOError:
+        pass
+    while select.select([], [d.sock], [], 0)[1]:
+        try:
+            d.sock.send(b"x" * 65536)
+        except BlockingIOError:
+            break
+    d.send("Held for a pass.\n")
+
+    # One pass, split open: the poll, the client drains, then game_pulse.
+    server.timeout = 0
+    server.poll_sends = False
+    server.poll()
+    assert d not in server.out_set
+    deadline = time.monotonic() + 5
+    while not select.select([], [d.sock], [], 0)[1]:
+        peer.recv(1 << 20)
+        assert time.monotonic() < deadline
+    comm.game_pulse(server.out_set)
+    assert "Held for a pass." in d.send_buffer
+
+    lockstep.step()  # the next pass: now it is in the snapshot
+    assert d.send_buffer == ""
+    assert b"Held for a pass." in _read(peer)
+    assert discord.drain() == []
+
+
+def test_a_snooper_walked_after_its_victim_gets_the_snoop_in_the_same_pass(
+    lockstep, discord
+):
+    """The output pass decides who is due as it walks (comm.c 789-791):
+    the victim's process_output gives its snooper the snoop text, and the
+    snooper, walked later, sends it in the same pass, as its socket was
+    in the poll's out_set."""
+    s_peer, s_d, snooper = _player(lockstep, "Lockspy")
+    v_peer, v_d, victim = _player(lockstep, "Lockvictim")
+    try:
+        assert merc.descriptor_list == [v_d, s_d]  # newest first: the victim is walked first
+        v_d.snoop_by = s_d
+        v_peer.sendall(b"say watched\r\n")
+        time.sleep(0.05)
+        lockstep.step()
+        assert b"You say 'watched'" in _read(v_peer)
+        seen = _read(s_peer)
+        assert b"Lockvictim> " in seen
+        assert b"You say 'watched'" in seen
+        assert discord.drain() == []
+    finally:
+        v_d.snoop_by = None
+        _gone(victim, snooper)
+
+
+def test_a_lost_link_shows_in_the_pass_its_socket_closed_with_one_prompt(lockstep, discord):
+    """Stock reads a closed socket in the input pass of the pass whose
+    select saw it, closes it there (comm.c 739-746: save, outtop = 0,
+    close_socket), and the room's "$n has lost $s link." goes out in that
+    pass's output pass with one prompt. The port's poll wrote it itself,
+    with a prompt of its own, a pass late."""
+    a_peer, a_d, alpha = _player(lockstep, "Locklost")
+    b_peer, b_d, bravo = _player(lockstep, "Lockstays")
+    try:
+        _read(b_peer)
+        a_peer.close()
+        b_peer.sendall(b"say still here\r\n")
+        time.sleep(0.05)
+        lockstep.step()  # the pass whose poll sees the closed socket
+
+        seen = _read(b_peer).decode("latin-1")
+        assert "Locklost has lost its link." in seen  # make_pc: neuter
+        assert "You say 'still here'" in seen
+        assert seen.count("<P> ") == 1
+        assert a_d not in merc.descriptor_list
+        assert alpha.desc is None
+        assert discord.drain() == []
+
+        lockstep.step()  # the next poll closes the socket, and sends nothing
+        assert _read(b_peer) == b""
+        assert a_d.fileno not in lockstep.server.clients
+    finally:
+        _gone(alpha, bravo)
+
+
+def test_the_poll_sends_output_only_outside_lockstep(lockstep, discord):
+    """Real time keeps miniboa's poll writing waiting output between
+    passes; lockstep turns that off, so output goes out only in the
+    output pass."""
+    peer = lockstep.connect()
+    lockstep.step()
+    lockstep.step()
+    _read(peer)
+    [d] = merc.descriptor_list
+    server = lockstep.server
+
+    d.send("Between passes.\n")
+    server.timeout = 0
+    server.poll_sends = False
+    server.poll()
+    assert _read(peer, 0.1) == b""
+    server.poll_sends = True
+    server.poll()
+    assert b"Between passes." in _read(peer)
+    assert discord.drain() == []

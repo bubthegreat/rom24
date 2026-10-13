@@ -525,11 +525,10 @@ def test_switched_npc_score_does_not_crash(booted_world, discord):
 def test_time_keeps_stocks_ctime_newlines(booted_world, monkeypatch):
     """Stock 1706-1709: str_boot_time and ctime() both end in a newline, so
     stock prints a blank line after the boot time and the period on a line
-    of its own. The time is the game clock (current_time)."""
-    from rom24 import pyom
-
+    of its own. The time is the game clock (current_time), and the boot
+    time is the clock as boot stamped it (merc.boot_time)."""
     monkeypatch.setattr(merc, "current_time", 1_000_000)
-    monkeypatch.setattr(pyom, "startup_time", 999_000)
+    monkeypatch.setattr(merc, "boot_time", 999_000)
     pc = make_pc(name="Audittime", room_vnum=ROOM)
     try:
         out = run(pc, "time")

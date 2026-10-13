@@ -57,7 +57,18 @@ def process_input():
     # skip any descriptor this same pass already closed or removed -
     # equivalent coverage without needing a lookahead pointer.
     for d in list(merc.descriptor_list):
-        if not d.active or d not in merc.descriptor_list:
+        if d not in merc.descriptor_list:
+            continue
+        if not d.active:
+            # Stock comm.c 739-746: a read that fails (end of file, a read
+            # error, the input flood kick) saves a playing character, drops
+            # its output and closes the socket here, in the input pass, in
+            # list order. miniboa's poll found it this pass and
+            # deactivated the client; close it now, so the room hears "$n
+            # has lost $s link." in this pass's output, as in stock. The
+            # next poll's on_disconnect then finds nothing left to close.
+            with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
+                close_lost_socket(d)
             continue
         # Stock clears fcommand for every descriptor at the start of each
         # input pass; _process_descriptor sets it again for a line read now.
@@ -97,25 +108,36 @@ def process_input():
             d.full_at_pass = unread() >= INPUT_CAP
 
 
-def process_output_pass():
+def process_output_pass(out_set=None):
     """Stock comm.c game_loop_unix's output pass (785-803): process_output
     for each descriptor that read a line this pass or has output waiting,
-    if select() says its socket can take output now (792-793). Each one
-    runs under its own guard, so one broken descriptor costs no one else
-    their output.
+    if its socket is in out_set (792-793). Each one runs under its own
+    guard, so one broken descriptor costs no one else their output.
 
-    One select covers every descriptor, as stock's out_set does. The due
-    test (fcommand or output waiting) is made for each descriptor as the
-    walk reaches it (789-791): an earlier descriptor's process_output may
-    have just given it output (the snoop text).
+    out_set is the poll's snapshot (TelnetServer.out_set): the clients
+    whose socket could take output at the top of the pass, before its
+    accept, as stock's select makes it (683-698). A descriptor with no OS
+    socket (a test double) cannot block, so it counts as in it. With no
+    out_set (a direct call), one select now stands in for it (_writable).
+
+    The due test (fcommand or output waiting) is made for each descriptor
+    as the walk reaches it (789-791): an earlier descriptor's
+    process_output may have just given it output (the snoop text).
 
     A failed write saves a playing character and closes the connection
     (795-800, close_lost_socket)."""
-    # A descriptor deactivated but still listed lost its socket in
-    # miniboa's poll; the poll's next on_disconnect closes it
+    # A descriptor deactivated but still listed lost its socket after the
+    # input pass; the poll's next on_disconnect closes it
     # (close_lost_socket).
     walk = [d for d in list(merc.descriptor_list) if d.active]
-    writable = {id(d) for d in _writable(walk)}
+    if out_set is None:
+        writable = {id(d) for d in _writable(walk)}
+    else:
+        writable = {
+            id(d)
+            for d in walk
+            if not isinstance(getattr(d, "sock", None), socket.socket) or d in out_set
+        }
     for d in walk:
         if not d.active or d not in merc.descriptor_list:
             continue  # an earlier descriptor's output closed this one
@@ -156,14 +178,16 @@ def _writable(ds):
     return writable
 
 
-def game_pulse():
+def game_pulse(out_set=None):
     """One stock game-loop pass (comm.c game_loop_unix 727-803): the input
     pass, update_handler (update.pulse_once), then the output pass.
 
-    It reads no clock, so a caller may run it once per pulse by the wall
-    clock (game_loop) or on demand. Every phase runs under its own
-    boundary guard, so a failure in one still lets the pass's output go
-    out. update.pulse_once guards each subsystem too."""
+    out_set is the pass's poll snapshot (TelnetServer.out_set), which the
+    output pass writes to (process_output_pass). It reads no clock, so a
+    caller may run it once per pulse by the wall clock (game_loop) or on
+    demand. Every phase runs under its own boundary guard, so a failure
+    in one still lets the pass's output go out. update.pulse_once guards
+    each subsystem too."""
     from rom24 import update
 
     with boundary.guard("input_pass"):
@@ -171,7 +195,7 @@ def game_pulse():
     with boundary.guard("update_pass"):
         update.pulse_once()
     with boundary.guard("output_pass"):
-        process_output_pass()
+        process_output_pass(out_set)
 
 
 def read_from_buffer(d, line):
@@ -1112,6 +1136,10 @@ def game_loop(server):
     # after the game port, before boot_db.
     harness_init()
     tick_clock()
+    # Stock main(): strcpy(str_boot_time, ctime(&current_time)), after the
+    # harness patch's harness_init, so `time` shows the virtual epoch
+    # under the harness clock (act_info.c 1706-1709).
+    merc.boot_time = merc.current_time
     lockstep_open()
     db.boot_db()
 
@@ -1160,7 +1188,7 @@ def game_loop(server):
                 # The next pass is due one pulse after this one starts; a
                 # late pass is not made up (missed pulses are dropped).
                 update.previous_pulse = now
-                game_pulse()
+                game_pulse(getattr(server, "out_set", None))
                 _count_pass()
         check_breaker()
 
@@ -1180,8 +1208,10 @@ def lockstep_step(server):
     sleep (accept one connection, read input), run game_pulse (input,
     update, output: process_output writes each socket's output to the
     end, and TCP_NODELAY sends it at once), then ack with the same byte.
-    No pass runs without a byte. False when the controller has closed:
-    the game then shuts down, and the server exits with status 0."""
+    No pass runs without a byte. The poll sends nothing in lockstep
+    (poll_sends off): stock writes only in the output pass. False when
+    the controller has closed: the game then shuts down, and the server
+    exits with status 0."""
     global done, shutdown_reason
     byte = lockstep_wait()
     if byte is None:
@@ -1192,8 +1222,9 @@ def lockstep_step(server):
     with boundary.guard("game_loop"):
         tick_clock()
         server.timeout = 0
+        server.poll_sends = False
         server.poll()
-        game_pulse()
+        game_pulse(getattr(server, "out_set", None))
     _count_pass()
     lockstep_ack(byte)
     check_breaker()
