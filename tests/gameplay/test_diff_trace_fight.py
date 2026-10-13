@@ -93,11 +93,15 @@ def test_aggr_update_rolls_number_bits_1_for_an_aggressor(room, trace, monkeypat
     mob = spawn_mob(MOB_VNUM, room, level=10)
     mob.act.set_bit(merc.ACT_AGGRESSIVE)
     mob.act.rem_bit(merc.ACT_WIMPY)
-    monkeypatch.setattr(instance, "characters", {mob.instance_id: mob, pc.instance_id: pc})
-    monkeypatch.setattr(instance, "players", {pc.instance_id: pc}, raising=False)
     try:
-        stock_rng.srandom(2)
-        update.aggr_update()
+        # Only these two in char_list for the update. The patch is undone
+        # before the cleanup, so the player is extracted from the real
+        # registries, while it is still in its room.
+        with monkeypatch.context() as m:
+            m.setattr(instance, "characters", {mob.instance_id: mob, pc.instance_id: pc})
+            m.setattr(instance, "players", {pc.instance_id: pc}, raising=False)
+            stock_rng.srandom(2)
+            update.aggr_update()
     finally:
         pc.extract(True)
     lines = own(trace, "aggr_update")
