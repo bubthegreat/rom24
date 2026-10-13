@@ -129,7 +129,7 @@ def test_a_hang_up_resets_the_idle_timer_in_real_time(wired, discord):
 def test_every_failed_read_resets_the_idle_timer(wired, discord, loss, closer):
     """Stock game_loop_unix resets the timer for a readable socket (comm.c
     736-738), then read_from_descriptor fails (739-746) on end of file, on
-    a read error (1086-1090) or on the input overflow kick (1040-1049).
+    a read error (1088-1092) or on the input overflow kick (1040-1049).
     The end of file is tested above; these are the other two (wave 4
     parked minor 4). The flood kick: the input cap was full when the last
     input pass ended, and more input came."""
