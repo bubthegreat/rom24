@@ -6,7 +6,7 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git 331fa2b |
+| Port | git 6b13bba |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing), 0 allowed |
@@ -43337,6 +43337,8 @@ Earlier runs of this sweep found these hunks.
 | Hunk then | Step | Stock | Port | Class | Fix |
 |---|---|---|---|---|---|
 | 832.1 (run at 5a126ff) | Harnessimp: stat char Pardner (after Pardner's link dropped in the knight's fight) | Age: 17  Played: 0  Last Level: 0  Timer: 0 | Age: 17  Played: 0  Last Level: 0  Timer: 1 | DIVERGENCE | Stock resets the idle timer for a readable socket (comm.c 736-738) before the read fails (739-746). Commit b74fed3; fix round 1 (506a426) moves the reset to close_lost_socket for a client whose read raised ConnectionLost, so it holds in real time too, and not after a failed write. tests/gameplay/test_diff_fight_events.py. |
-| 1334.1, 1356.1, 1356.2 (fix round 1 run) | step 23 | The heart of Brawlo decomposes. an hour later | The heart of Brawlo decomposes. an hour earlier | stock bug, for a ruling | The vagabond's corpse held its dagger. Stock obj_update keeps obj->next from before an object decays (update.c 855-858); extract_obj frees the contents with it (handler.c 1882-1886), and free_obj points a freed object's next at the free list (recycle.c 290-291). So stock walked the free list for the rest of that hour and skipped the carried heart's timer; the port walks on. The decaying corpse now holds nothing. Reported for a ruling (Task 14 report, fix round 1). |
+| 1334.1, 1356.1, 1356.2 (fix round 1 run) | step 23 | The heart of Brawlo decomposes. an hour later | The heart of Brawlo decomposes. an hour earlier | STOCK-BUILD | The vagabond's corpse held its dagger. Stock obj_update keeps obj->next from before an object decays (update.c 855-858); extract_obj frees the contents with it (handler.c 1882-1886), and free_obj points a freed object's next at the free list (recycle.c 290-291). So stock walked the free list for the rest of that hour and skipped the carried heart's timer; the port walks on. The decaying corpse now holds nothing. Global Constraints ruling "obj_update use-after-free not copied" (2026-10-13, Task 14): stock's walk is undefined behavior, so these hunks are STOCK-BUILD. |
+
+Re-run at 6b13bba in the wave-4 final fix wave, after a comment-only change to the scenario (it now names the ruling). Every step is byte for byte the same as in the run at 331fa2b. The class of the second row above is now STOCK-BUILD, by that ruling.
 
 tests/tools/test_task14_reports.py checks that each claimed branch's own text is in this report, and the Task 14 report lists the counts and the planted divergences the sweeps caught.
