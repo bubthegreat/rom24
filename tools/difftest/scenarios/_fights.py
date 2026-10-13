@@ -16,7 +16,9 @@ A fight is one block:
   compares the RNG count (rngcheck every round).
 - The fight runs until stock's transcript shows a death ("is DEAD!!",
   "You have been KILLED!!") or a flight ("You flee from combat!", "has
-  fled!"), or for at most ``max_rounds`` rounds. The scenario reads
+  fled!"), or for at most ``max_rounds`` rounds (60 in the level
+  sweeps). The load's own steps count: an aggressive mob can kill the
+  player before `kill foe`, and then the block skips to the aftermath. The scenario reads
   stock's text, so both servers always get the same commands; a port
   that differs shows as a diff.
 - The aftermath: the imp's `peace`; the fighter comes back with
@@ -90,14 +92,22 @@ class Arena:
         self.seed += 1
         return self.seed
 
-    def load_foe(self, vnum, keyword, setup=()):
+    def load_foe(self, vnum, keyword, setup=(), fight=None):
         """Load the mob in the imp's room and name it `foe`. ``setup`` are
-        imp lines run after the rename ({foe} is the mob's name)."""
+        imp lines run after the rename ({foe} is the mob's name). Returns
+        the steps; with ``fight``, their text goes into it too: an
+        aggressive mob attacks from aggr_update in these passes (update.c
+        1003-1071), and can kill the player before the fight block's
+        first line (Task 14 fix round 1, I1)."""
         s = self.s
-        s.cmd(IMP, "load mob %d" % vnum)
-        s.cmd(IMP, "string char %s name %s %s" % (keyword, FOE, keyword))
+        steps = [s.cmd(IMP, "load mob %d" % vnum)]
+        steps.append(s.cmd(IMP, "string char %s name %s %s" % (keyword, FOE, keyword)))
         for line in setup:
-            s.cmd(IMP, line.format(foe=FOE))
+            steps.append(s.cmd(IMP, line.format(foe=FOE)))
+        if fight is not None:
+            for step in steps:
+                fight.add(step, self.players)
+        return steps
 
     def rounds(self, max_rounds, fight=None, players=None, until=None):
         """Run combat rounds until stock shows a death or a flight (or
@@ -123,13 +133,14 @@ class Arena:
         # Seed first: create_mobile draws (db.c), and an aggressive mob
         # attacks from aggr_update in the passes that follow its load.
         s.seed(self.next_seed())
-        self.load_foe(vnum, keyword, setup)
         fight = Fight()
-        if start is None:
-            fight.add(s.cmd(who, "kill %s" % FOE), self.players)
-        else:
-            starter, line = start
-            fight.add(s.cmd(starter, line), self.players)
+        self.load_foe(vnum, keyword, setup, fight=fight)
+        if not fight.over(self.players):
+            if start is None:
+                fight.add(s.cmd(who, "kill %s" % FOE), self.players)
+            else:
+                starter, line = start
+                fight.add(s.cmd(starter, line), self.players)
         if not fight.over(self.players):
             self.rounds(max_rounds, fight)
         self.aftermath(fight, who, loot=loot)
@@ -266,7 +277,7 @@ def give(s, vnum, keyword, who=FIGHTER):
     s.cmd(IMP, "give %s %s" % (keyword, who))
 
 
-def level_sweep(s, level, seed, roster=ROSTER, max_rounds=30):
+def level_sweep(s, level, seed, roster=ROSTER, max_rounds=60):
     """A level-``level`` warrior fights each mob of ``roster`` in turn."""
     s.make_imp(IMP)
     s.login(FIGHTER)

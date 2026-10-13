@@ -27,7 +27,7 @@ Stock line numbers are from .superpowers/ref/rom24b6/src.
   (ASSIST_RACE) and a second cityguard (ASSIST_VNUM) join the fight on
   number_bits(1) and pick a target among the group; the mayor
   (ASSIST_PLAYERS) takes the mortals' side against a beggar.
-- Wimpy and flee (fight.c damage 965-985, do_flee 2802-2859): Brawlo
+- Wimpy and flee (fight.c damage 967-984, do_flee 2802-2859): Brawlo
   with `wimpy` flees the cityguard on his own; Pardner (level 40) types
   `flee` (a thief may sneak away: "You snuck away safely."), and from Limbo a
   flight can fail ("PANIC! You couldn't escape!": its one exit is up).
@@ -49,8 +49,8 @@ Stock line numbers are from .superpowers/ref/rom24b6/src.
   (3054), the experience lost, the PC corpse with his gear; Pardner
   may not loot it (act_obj.c can_loot 58-86); the corpse decays with
   its timer set to 1 and spills what it holds on the floor (update.c
-  obj_update 910-911 and 953-978). An NPC corpse and a death cry's body
-  part decay on their own timers (fight.c 1439 and 1614).
+  obj_update 910-911 and 953-978). An empty NPC corpse and a death
+  cry's body part decay on their own timers (fight.c 1439 and 1614).
 - NPCs out of their zone wander home (update.c char_update 633-641):
   eight mobs that a reset placed are moved to The Void (room 1); each
   hour each one draws number_percent() < 5.
@@ -81,7 +81,7 @@ BEGGAR = 3065  # midgaard.are "the beggar": level 1, 1d5 beating
 CAT = 3066  # midgaard.are "an alley cat": OFF_ASSIST_RACE
 # The wimpy monster at 100 of 1000 hit points: below a fifth of its
 # maximum from the first blow, so every blow it lives through rolls
-# number_bits(2) for a flight (fight.c damage 965-975). `set char hp`
+# number_bits(2) for a flight (fight.c damage 967-976). `set char hp`
 # sets only the maximum (act_wiz.c do_mset 3515-3526), so the restore comes between.
 WIMPY_SETUP = ["set char {foe} hp 100", "restore {foe}", "set char {foe} hp 1000"]
 MAYOR = 3143  # midgaard.are "the mayor": level 23, OFF_ASSIST_PLAYERS, spec_mayor
@@ -203,8 +203,8 @@ def group_section(s, arena):
     # 5: Nabil is immune to weapons: "is unaffected by" (fight.c
     # dam_message 2040-2047). A few rounds.
     s.seed(arena.next_seed())
-    arena.load_foe(NABIL, "nabil")
     fight = fx.Fight()
+    arena.load_foe(NABIL, "nabil", fight=fight)
     fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
     arena.rounds(4, fight)
     s.cmd(IMP, "purge %s" % fx.FOE)
@@ -223,8 +223,8 @@ def assist_section(s, arena):
     for vnum, keyword in ((CAT, "cat"), (GUARD, "cityguard")):
         s.seed(arena.next_seed())
         s.cmd(IMP, "load mob %d" % vnum)
-        arena.load_foe(vnum, keyword)
         fight = fx.Fight()
+        arena.load_foe(vnum, keyword, fight=fight)
         fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
         rounds_until(arena, 15, fight, fx.DIED)
         s.cmd(IMP, "purge")
@@ -234,8 +234,8 @@ def assist_section(s, arena):
         s.cmd(IMP, "purge")
     s.seed(arena.next_seed())
     s.cmd(IMP, "load mob %d" % MAYOR)
-    arena.load_foe(BEGGAR, "beggar", ["set char {foe} hp 200", "restore {foe}"])
     fight = fx.Fight()
+    arena.load_foe(BEGGAR, "beggar", ["set char {foe} hp 200", "restore {foe}"], fight=fight)
     fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
     rounds_until(arena, 6, fight, fx.DIED, fx.MOB_DIED)
     s.cmd(IMP, "purge")
@@ -248,8 +248,8 @@ def flee_section(s, arena):
     # Brawlo flees the cityguard on his own (wimpy is a fifth of his hit points).
     s.cmd(BRAWLO, "wimpy")
     s.seed(arena.next_seed())
-    arena.load_foe(GUARD, "cityguard", fx.wields(*MACE))
     fight = fx.Fight()
+    arena.load_foe(GUARD, "cityguard", fx.wields(*MACE), fight=fight)
     fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
     rounds_until(arena, 30, fight, fx.FLED, fx.DIED, fx.MOB_DIED)
     s.cmd(IMP, "purge %s" % fx.FOE)
@@ -280,8 +280,8 @@ def flee_section(s, arena):
     # blows, each a number_bits(2) chance to flee.
     s.cmd(BRAWLO, "remove sword")
     s.seed(arena.next_seed())
-    arena.load_foe(WIMPY, "monster", WIMPY_SETUP)
     fight = fx.Fight()
+    arena.load_foe(WIMPY, "monster", WIMPY_SETUP, fight=fight)
     fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
     rounds_until(arena, 40, fight, fx.MOB_DIED, fx.MOB_FLED)
     s.cmd(IMP, "purge")
@@ -292,8 +292,8 @@ def flee_section(s, arena):
     for _ in range(3):
         s.cmd(IMP, "transfer %s" % BRAWLO)
         s.seed(arena.next_seed())
-        arena.load_foe(WIMPY, "monster", WIMPY_SETUP)
         fight = fx.Fight()
+        arena.load_foe(WIMPY, "monster", WIMPY_SETUP, fight=fight)
         fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
         rounds_until(arena, 40, fight, fx.MOB_DIED, fx.MOB_FLED)
         s.cmd(IMP, "peace")
@@ -344,9 +344,13 @@ def positions_section(s, arena):
         s.cmd(IMP, "force %s kill %s" % (fx.FOE, BRAWLO))
         fight = fx.Fight()
         rounds_until(arena, 30, fight, stop, fx.DIED)
+        # Before peace: a fighter that is not awake stops fighting (fight.c
+        # damage 858-859, violence_update 80-83), while the beggar still
+        # fights him: "Fighting: (none)" against "Fighting: Brawlo".
+        s.cmd(IMP, "stat char %s" % BRAWLO)
+        s.cmd(IMP, "stat char %s" % fx.FOE)
         s.cmd(IMP, "peace")
         s.cmd(IMP, "purge %s" % fx.FOE)
-        s.cmd(IMP, "stat char %s" % BRAWLO)
         idle(s, ticks)
         s.cmd(IMP, "stat char %s" % BRAWLO)
         s.cmd(IMP, "set char %s hp 100" % BRAWLO)
@@ -366,8 +370,8 @@ def death_section(s, arena):
     s.cmd(IMP, "restore %s" % BRAWLO)
     s.cmd(IMP, "stat char %s" % BRAWLO)
     s.seed(arena.next_seed())
-    arena.load_foe(HASSAN, "hassan")
     fight = fx.Fight()
+    arena.load_foe(HASSAN, "hassan", fight=fight)
     fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
     rounds_until(arena, 10, fight, fx.DIED)
     s.cmd(IMP, "peace")
@@ -388,14 +392,22 @@ def death_section(s, arena):
     s.cmd(BRAWLO, "get all")
     s.cmd(BRAWLO, "wear all")
     s.cmd(BRAWLO, "wield sword")
-    # An NPC corpse (with a dagger in it) and the death cry's body part
-    # decay on their own timers (number_range(3, 6) and (4, 7) hours:
-    # fight.c make_corpse 1439, death_cry 1614).
+    # An NPC corpse and the death cry's body part decay on their own
+    # timers (number_range(3, 6) and (4, 7) hours: fight.c make_corpse
+    # 1439, death_cry 1614). The corpse holds nothing: stock obj_update
+    # (update.c 855-858) keeps obj->next from before an object decays,
+    # and extract_obj frees the object's contents with it (handler.c
+    # 1882-1886), and free_obj points a freed object's next at the free
+    # list (recycle.c 290-291). So when an object's first content is next
+    # in object_list, stock walks the free list for the rest of that hour
+    # and skips every older object's timer. The port walks on: a stock
+    # bug reported for a ruling (Task 14 fix round 1), kept out of this
+    # sweep.
     s.cmd(IMP, "advance %s 20" % BRAWLO)
     s.cmd(IMP, "restore %s" % BRAWLO)
     s.seed(arena.next_seed())
-    arena.load_foe(VAGABOND, "vagabond", fx.wields(*DAGGER))
     fight = fx.Fight()
+    arena.load_foe(VAGABOND, "vagabond", fight=fight)
     fight.add(s.cmd(BRAWLO, "kill %s" % fx.FOE), BOTH)
     rounds_until(arena, 20, fight, fx.MOB_DIED, fx.DIED)
     s.cmd(IMP, "peace")

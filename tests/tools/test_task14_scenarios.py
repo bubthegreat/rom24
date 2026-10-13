@@ -148,6 +148,56 @@ def test_a_disarm_picks_the_weapon_up_and_a_kill_loots_the_corpse():
     assert ("cmd", fx.IMP, "transfer %s" % fx.FIGHTER) not in after
 
 
+def test_a_death_during_the_load_skips_the_kill_and_is_handled():
+    """Task 14 fix round 1, I1: an aggressive mob can kill the fighter in
+    the load's own steps (aggr_update); the block must see that death."""
+    probe = Recorder()
+    fx.Arena(probe, 1).fight(fx.FIGHTER, 9011, "primus")
+    load = _index(probe.calls, ("cmd", fx.IMP, "load mob 9011"))
+    s = Recorder({load: {fx.FIGHTER: "Primus's wrath DISEMBOWELS you!\nYou have been KILLED!!\n"}})
+    fx.Arena(s, 1).fight(fx.FIGHTER, 9011, "primus")
+    assert ("cmd", fx.FIGHTER, "kill foe") not in s.calls
+    assert ("step", fx.ROUND - 1) not in s.calls
+    for call in (
+        ("cmd", fx.IMP, "transfer %s" % fx.FIGHTER),
+        ("cmd", fx.FIGHTER, "stand"),
+        ("cmd", fx.FIGHTER, "get all corpse"),
+    ):
+        assert call in s.calls
+
+
+def test_the_casters_fight_until_a_cast_shows():
+    probe = Recorder()
+    fight_specs.fight(probe, fx.Arena(probe, 1), 7201, "senior", rounds=10, marks=fight_specs.CAST_MARKS)
+    rounds = [i for i, c in enumerate(probe.calls) if c == ("step", fx.ROUND - 1)]
+    assert len(rounds) == 10
+    s = Recorder({rounds[2]: {fx.FIGHTER: "The senior mindflayer's chilling touch grazes you.\n"}})
+    fight_specs.fight(s, fx.Arena(s, 1), 7201, "senior", rounds=10, marks=fight_specs.CAST_MARKS)
+    assert s.calls.count(("step", fx.ROUND - 1)) == 3
+
+
+def test_the_charmed_casts_order_and_switch():
+    probe = Recorder()
+    fight_specs.charm_section(probe, fx.Arena(probe, 1))
+    charms = [i for i, c in enumerate(probe.calls) if c[0] == "cmd" and c[2].startswith("cast 'charm person'")]
+    adoring = "Magpie looks at you with adoring eyes.\n"
+    s = Recorder({charms[0]: {fx.IMP: adoring}})
+    fight_specs.charm_section(s, fx.Arena(s, 1))
+    lines = [c for c in s.calls if c[0] in ("cmd", "wait")]
+    order = lines.index(("cmd", fx.IMP, "order Magpie cast 'magic missile' foe"))
+    assert lines[order + 1 : order + 3] == [("wait", fx.IMP), ("wait", fight_specs.MAGE)]
+    assert ("cmd", fx.IMP, "order Magpie cast 'magic missile' Harnessimp") in lines
+    switch = lines.index(("cmd", fx.IMP, "switch foe"))
+    assert lines[switch + 1 : switch + 6] == [
+        ("wait", fx.IMP),
+        ("cmd", fx.IMP, "cast 'magic missile' Harnessimp"),
+        ("wait", fx.IMP),
+        ("cmd", fx.IMP, "return"),
+        ("wait", fx.IMP),
+    ]
+    assert lines[-1] == ("cmd", fight_specs.MAGE, "quit")
+
+
 def test_the_mob_is_renamed_foe_before_its_setup():
     s = Recorder()
     fx.Arena(s, 1).load_foe(3063, "vagabond", fx.wields(3020, "dagger"))
@@ -264,7 +314,7 @@ def test_the_spec_fights_are_started_by_the_mob():
     # The warrior starts only the two fights a guard walks in on.
     assert s.calls.count(("cmd", fx.FIGHTER, "kill foe")) == 2
     starts = [c for c in s.calls if c[0] == "cmd" and c[2] == "force foe kill %s" % fx.FIGHTER]
-    assert len(starts) == len(fight_specs.CASTERS) + 1  # and the teleport fight
+    assert len(starts) == len(fight_specs.CASTERS) + 2  # and the teleport and dirt fights
     assert ("cmd", fx.IMP, "holylight") in s.calls
 
 
@@ -273,10 +323,12 @@ def test_the_switched_sorcerer_teleports_and_the_imp_returns():
     fight_specs.elsewhere_section(s, fx.Arena(s, 1))
     lines = [c for c in s.calls if c[0] in ("cmd", "wait")]
     switch = lines.index(("cmd", fx.IMP, "switch foe"))
-    assert lines[switch + 1 : switch + 4] == [
+    assert lines[switch + 1 : switch + 6] == [
+        ("wait", fx.IMP),
         ("cmd", fx.IMP, "cast teleport"),
         ("wait", fx.IMP),
         ("cmd", fx.IMP, "return"),
+        ("wait", fx.IMP),
     ]
 
 
