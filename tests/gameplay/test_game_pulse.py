@@ -319,6 +319,60 @@ def test_game_loop_after_a_slow_pass_waits_a_pulse_from_the_next_start(
     _assert_stock_sync(starts, polls)
 
 
+def test_a_wall_clock_step_back_does_not_stall_the_pulse(booted_world, monkeypatch):
+    """Final review Minor 4. The pulse sleep read the wall clock
+    (time.time), so a clock stepped back one hour made the loop sleep an
+    hour, and with input held for the pulse the whole game froze. The
+    pulse now runs on time.monotonic. current_time, the game's clock
+    (what stock reads from gettimeofday), stays on the wall clock."""
+    wall = {"now": 1_700_000_000.0}
+    mono = {"now": 5_000.0}
+    starts, timeouts, game_times = [], [], []
+    passes = 4
+
+    def poll():
+        timeouts.append(server.timeout)
+        wall["now"] += server.timeout  # select sleeps out its timeout
+        mono["now"] += server.timeout
+        if len(timeouts) > 10 * passes:
+            monkeypatch.setattr(comm, "done", True)  # a runaway loop ends the test
+
+    def pulse(out_set=None):
+        starts.append(round(mono["now"] * 1000))
+        game_times.append(merc.current_time)
+        wall["now"] += 0.01
+        mono["now"] += 0.01
+        if len(starts) == 1:
+            wall["now"] -= 3600  # the system clock steps back an hour
+        if len(starts) == passes:
+            monkeypatch.setattr(comm, "done", True)
+
+    server = SimpleNamespace(port=4000, poll=poll, timeout=0.05)
+    monkeypatch.setattr(time, "time", lambda: wall["now"])
+    monkeypatch.setattr(time, "monotonic", lambda: mono["now"])
+    monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(comm, "harness_epoch", None)
+    monkeypatch.setattr(comm, "harness_passes", 0)
+    monkeypatch.setattr(merc, "current_time", merc.current_time)  # tick_clock moves it
+    monkeypatch.setattr(merc, "boot_time", merc.boot_time)
+    monkeypatch.setattr(comm.db, "boot_db", lambda: None)
+    monkeypatch.setattr(comm.instance, "save", lambda: None)
+    monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: None)
+    monkeypatch.setattr(comm.lifecycle, "on_shutdown", lambda *a, **k: None)
+    monkeypatch.setattr(update, "previous_pulse", -1)
+    monkeypatch.setattr(comm, "game_pulse", pulse)
+
+    comm.game_loop(server)
+
+    assert len(starts) == passes
+    pulse_s = merc.MILLISECONDS_PER_PULSE / 1000
+    assert max(timeouts) <= pulse_s, timeouts
+    gaps = [b - a for a, b in zip(starts, starts[1:])]
+    assert gaps == [merc.MILLISECONDS_PER_PULSE] * (passes - 1), gaps
+    # The game's clock follows the wall clock, step and all.
+    assert game_times[1] <= game_times[0] - 3599
+
+
 # --- comm.c 792-793 and 879: no client can freeze the output pass -----------
 
 

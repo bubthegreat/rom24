@@ -932,7 +932,8 @@ pulse_music = 0
 
 
 def update_handler():
-    """Run pulse_once() once for each pulse due by the wall clock.
+    """Run pulse_once() once for each pulse due by the pulse clock
+    (get_precise_time).
 
     The live loop no longer calls this: comm.game_loop runs one
     comm.game_pulse() per due pulse, and game_pulse calls pulse_once()
@@ -1004,4 +1005,11 @@ def pulse_once():
 
 
 def get_precise_time():
-    return int(round(time.time() * 1000))
+    """The pulse clock, in milliseconds: time.monotonic, so a system clock
+    stepped back cannot stall the pulse (final review Minor 4). Stock
+    times its pulse sleep with gettimeofday (comm.c game_loop_unix
+    807-847), so a clock stepped back made it sleep until the clock caught
+    up; with input held for the pulse, the whole game froze. The game's
+    own clock, merc.current_time, stays on the wall clock
+    (comm.tick_clock), as stock's current_time does."""
+    return int(round(time.monotonic() * 1000))
