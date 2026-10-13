@@ -17,6 +17,17 @@ def CH(d):
     return d.original if d.original else d.character
 
 
+def _sector_loss(sector):
+    """Stock act_move.c move_char 168-169 indexes movement_loss[UMIN(SECT_MAX-1,
+    sector)]. UMIN clamps a sector above the table to the last entry, but does
+    not stop sector -1 (immort.are 1221, sewer.are 7426): an out-of-bounds read.
+    Global Constraints "Out-of-range sector": a negative sector counts as
+    SECT_INSIDE (move cost 1)."""
+    if sector < 0:
+        sector = merc.SECT_INSIDE
+    return merc.movement_loss[min(merc.SECT_MAX - 1, sector)]
+
+
 def move_char(ch, door, follow):
     if door < 0 or door > 5:
         logger.error("BUG: Do_move: bad door %d." % door)
@@ -75,10 +86,7 @@ def move_char(ch, door, follow):
             if not boats and not ch.is_immortal():
                 ch.send("You need a boat to go there.\n")
                 return
-        move = (
-            merc.movement_loss[min(merc.SECT_MAX - 1, in_room.sector_type)]
-            + merc.movement_loss[min(merc.SECT_MAX - 1, to_room.sector_type)]
-        )
+        move = _sector_loss(in_room.sector_type) + _sector_loss(to_room.sector_type)
         move = game_utils.c_div(move, 2)  # i.e. the average */ (movement_loss entries are non-negative)
         # conditional effects */
         if ch.is_affected(merc.AFF_FLYING) or ch.is_affected(merc.AFF_HASTE):
