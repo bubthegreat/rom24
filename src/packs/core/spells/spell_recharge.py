@@ -46,7 +46,8 @@ def spell_recharge(ctx):
         return
 
     # Stock magic.c spell_recharge (3984, 3998) compares and subtracts
-    # value[3], the spell's sn.
+    # value[3], the spell's sn. Kept on purpose: Global Constraints,
+    # "Stock quirks kept as stock" (ruled 2026-10-13, Task 13).
     spell_sn = _stock_sn(obj.value[3])
     if spell_sn >= game_utils.c_div(3 * level, 2):
         ch.send("Your skills are not great enough for that.\n")

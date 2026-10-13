@@ -27,6 +27,9 @@ def spell_ventriloquate(ctx):
     # left behind), not vo/target -- ventriloquate is TAR_IGNORE, so ctx has
     # no real victim/target to offer.
     target_name, speaker = game_utils.read_word(handler_magic.target_name)
+    # With no argument, stock prints "Someone makes  say ''." (magic.c
+    # 4389-4399). Kept on purpose: Global Constraints, "Stock quirks kept
+    # as stock" (ruled 2026-10-13, Task 13).
     buf1 = "%s says '%s'.\n" % (speaker, target_name)
     buf2 = "Someone makes %s say '%s'.\n" % (speaker, target_name)
     buf1 = buf1[:1].upper() + buf1[1:]  # stock: buf1[0] = UPPER(buf1[0])
