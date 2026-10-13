@@ -92,3 +92,56 @@ def test_locate_object_in_a_container_on_the_floor_names_the_room(monkeypatch, d
         assert discord.drain() == []
     finally:
         _gone(thing, bag, pc)
+
+
+# --- spells_10 and skills: the idle timer of a lagged line -----------------------
+#
+# Stock resets the idle timer only when the socket has new input in this
+# pass (comm.c game_loop_unix 736-738: `if (FD_ISSET(d->descriptor,
+# &in_set)) { if (d->character != NULL) d->character->timer = 0; ...`),
+# and stop_idling (2315-2330) and a reconnect (2267). A line that waits
+# out a lag is not new input, and running it resets nothing. So a tick
+# during the lag leaves the timer at 1 (update.c char_update 684). The
+# port reset the timer in every pass a line waited, and again after the
+# line ran, so `stat char` showed "Timer: 0" where stock showed
+# "Timer: 1" (spells_10 steps 513 and 642, skills steps 110, 242, ...).
+
+from test_game_pulse import connect, quiet_pulses  # noqa: E402,F401
+from rom24 import comm  # noqa: E402
+
+
+def test_a_line_waiting_out_a_lag_does_not_reset_the_idle_timer(booted_world, discord, connect, quiet_pulses):
+    """comm.c 736-738: the timer resets in the pass the bytes come, not
+    while the line waits, and not when it runs."""
+    pc = make_pc(name="Idlelagger", room_vnum=ROOM)
+    d = connect(pc)
+    try:
+        pc.wait = 3
+        pc.timer = 5
+        d.receive(b"say waited\r\n")
+        comm.game_pulse()  # the bytes came: reset; the lag holds the line
+        assert pc.timer == 0
+        pc.timer = 1  # a tick during the lag (update.c 684)
+        for _ in range(3):
+            comm.game_pulse()  # two more lag passes, then the line runs
+        assert "You say 'waited'" in b"".join(d.sock.sent).decode("cp1252")
+        assert pc.timer == 1
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
+
+
+def test_new_input_resets_the_idle_timer_even_in_a_lag(booted_world, discord, connect, quiet_pulses):
+    """comm.c 736-738 run before the wait check (753-757): bytes that come
+    during a lag still reset the timer."""
+    pc = make_pc(name="Idletyper", room_vnum=ROOM)
+    d = connect(pc)
+    try:
+        pc.wait = 5
+        pc.timer = 4
+        d.receive(b"\r\n")
+        comm.game_pulse()
+        assert pc.timer == 0
+        assert discord.drain() == []
+    finally:
+        _gone(pc)

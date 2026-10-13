@@ -74,12 +74,18 @@ def process_input():
         # input pass; _process_descriptor sets it again for a line read now.
         d.fcommand = False
         ready = d.cmd_ready and d.connected
-        # Stock comm.c:737-738: `if (d->character != NULL)
-        # d->character->timer = 0;` -- reset as soon as input arrives, at
-        # ANY connection state, not only CON_PLAYING. A nanny.CharDummy
+        # Stock comm.c:736-738: `if (FD_ISSET(d->descriptor, &in_set)) { if
+        # (d->character != NULL) d->character->timer = 0; ...` -- reset in
+        # the pass new input arrives, at ANY connection state, not only
+        # CON_PLAYING, and lagged or not. Only then: a line that waits out
+        # a lag, or runs, is not new input. miniboa's poll read the bytes
+        # before this pass; bytes_received counts them. A nanny.CharDummy
         # (password/authenticator/break-connect prompt) has no timer field
         # to reset.
-        if ready and d.character is not None and hasattr(d.character, "timer"):
+        received = getattr(d, "bytes_received", 0)
+        arrived = received != getattr(d, "bytes_at_input_pass", 0)
+        d.bytes_at_input_pass = received
+        if arrived and d.character is not None and hasattr(d.character, "timer"):
             d.character.timer = 0
         # Stock comm.c game_loop_unix 750-757, for every descriptor with a
         # character (one still in the nanny too), input or not:
@@ -380,13 +386,9 @@ def _process_descriptor(d):
                 # skips them for a playing character.)
                 d.command_list[0] = d.command_list[0].lstrip(_C_SPACE)
             d.connected()
-        if d.is_connected(nanny.con_playing):
-            # Stock comm.c game_loop: d->character->timer = 0, not CH(d).
-            # While switched, d->character is the controlled mob; CH(d)
-            # would reset the original immortal's timer instead, leaving
-            # the puppeted mob free to idle out.
-            if d.character:
-                d.character.timer = 0
+        # Running the line resets no idle timer: stock resets it only when
+        # input arrives (process_input, comm.c 736-738), on d->character,
+        # the controlled mob while switched.
     if g.failed:
         if paging:
             # Drop the page that broke the pager, or every later line would

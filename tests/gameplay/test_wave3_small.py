@@ -175,7 +175,10 @@ def test_timer_resets_for_any_connection_state_on_input(discord, booted_world, m
     ch = d.character
     ch.timer = 7
 
-    _type(d, "human")  # input arrives at con_get_new_race
+    # Input arrives at con_get_new_race. Task 13: the reset comes from the
+    # bytes arriving (comm.c 736-738), so they go in through receive().
+    d.receive(b"human\r\n")
+    comm.process_input()
 
     assert d.is_connected(nanny.con_get_new_sex)  # still mid-creation, not playing
     assert ch.timer == 0
@@ -211,12 +214,13 @@ class _SwitchDesc:
         self.sent.append(text)
 
 
-def test_process_descriptor_resets_switched_mobs_timer(discord, booted_world):
+def test_process_descriptor_resets_switched_mobs_timer(discord, booted_world, monkeypatch):
     """comm.c game_loop resets d->character->timer = 0 (lines ~550, 738),
     not CH(d) (d->original while switched). The port used handler_ch.CH(d),
     so a switched immortal typing kept resetting the ORIGINAL's timer
     instead of the controlled mob's -- the mob it is actually puppeting
-    could still idle out."""
+    could still idle out. (Task 13: the reset is in the input pass, when
+    bytes arrive, so the test drives comm.process_input.)"""
     room = _room(merc.ROOM_VNUM_SCHOOL)
     imm = make_pc(name="Switcherimm", guild="mage", room_vnum=merc.ROOM_VNUM_SCHOOL)
     imm.trust = merc.MAX_LEVEL
@@ -229,8 +233,10 @@ def test_process_descriptor_resets_switched_mobs_timer(discord, booted_world):
 
     mob.timer = 5
     imm.timer = 7
+    d.bytes_received = len("look\r\n")  # the line's bytes came this pass
+    monkeypatch.setattr(merc, "descriptor_list", [d])
 
-    comm._process_descriptor(d)
+    comm.process_input()
 
     assert mob.timer == 0
     assert imm.timer == 7
