@@ -1,5 +1,6 @@
 from collections import OrderedDict
 from types import MethodType
+import os
 import random
 import select
 import socket
@@ -19,11 +20,24 @@ from rom24 import interp
 from rom24 import instance
 from rom24 import boundary
 from rom24 import lifecycle
+from rom24 import settings
 from rom24.miniboa.telnet import GA, IAC, INPUT_CAP
 
 
 done = False
 shutdown_reason = None
+
+# The differential harness (parity wave 4 Task 7; tools/stock_c/README.md
+# and the C side, tools/stock_c/patches/0002-harness.patch). harness_init
+# and lockstep_open change these only under PYROM_HARNESS=1. Otherwise
+# harness_epoch stays None and both lockstep sockets stay None, so
+# tick_clock, init_descriptor and game_loop act exactly as before.
+EPOCH_ENV = "PYROM_EPOCH"
+LOCKSTEP_PORT_ENV = "PYROM_LOCKSTEP_PORT"
+harness_epoch = None  # PYROM_EPOCH: the virtual clock is on
+harness_passes = 0  # game-loop passes completed
+lockstep_listen = None  # the lockstep listener, until the controller comes
+lockstep_sock = None  # the lockstep controller's connection
 
 # The characters C's isspace() is true for (the "C" locale).
 _C_SPACE = " \t\n\v\f\r"
@@ -522,6 +536,15 @@ def init_descriptor(d):
     setblocking = getattr(getattr(d, "sock", None), "setblocking", None)
     if setblocking is not None:
         setblocking(False)
+    # Harness lockstep (0002-harness.patch, comm.c init_descriptor): each
+    # player socket gets TCP_NODELAY, so all output from a pass is on the
+    # wire before that pass's ack (README "Lockstep protocol" 7). Like C,
+    # a failed setsockopt is ignored.
+    if lockstep_sock is not None and isinstance(getattr(d, "sock", None), socket.socket):
+        try:
+            d.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        except OSError:
+            pass
     d.set_connected = MethodType(set_connected, d)
     d.is_connected = MethodType(is_connected, d)
     d.set_connected(nanny.con_get_name)
@@ -970,9 +993,108 @@ def tick_clock():
     (db.boot_db() is not idempotent), so this is pulled out as its own
     function: the loop calls it once per iteration, and tests call it (or
     set merc.current_time directly) without booting the game loop.
+
+    Under the harness's virtual clock (PYROM_EPOCH) it is instead
+    `epoch + passes / PULSE_PER_SECOND`, where passes counts completed
+    passes, as the harness patch sets it (README "Virtual clock").
     """
-    merc.current_time = int(time.time())
+    if harness_epoch is not None:
+        merc.current_time = harness_epoch + harness_passes // merc.PULSE_PER_SECOND
+    else:
+        merc.current_time = int(time.time())
     return merc.current_time
+
+
+def harness_init():
+    """The harness patch's harness_init (comm.c, run from main before
+    boot_db, only when ROM_HARNESS is set). Under PYROM_HARNESS=1, a
+    non-empty PYROM_EPOCH turns on the virtual clock (C atol). The
+    rngseed and rngstat commands register themselves at load
+    (do_rngseed.py, do_rngstat.py); PYROM_RNG_SEED is read at boot
+    (db.init_mm)."""
+    global harness_epoch, harness_passes
+    harness_epoch = None
+    harness_passes = 0
+    if not settings.harness_on():
+        return
+    epoch = os.environ.get(EPOCH_ENV, "")
+    if epoch:
+        harness_epoch = game_utils.atoi(epoch)
+    logger.info("Harness: PYROM_HARNESS is set.")
+
+
+def lockstep_open():
+    """The harness patch's init_lockstep_socket: under PYROM_HARNESS=1 with
+    PYROM_LOCKSTEP_PORT set, listen on 127.0.0.1:<port>. game_loop opens it
+    before boot_db, as C does, so a controller can connect at once."""
+    global lockstep_listen
+    port = os.environ.get(LOCKSTEP_PORT_ENV)
+    if not settings.harness_on() or port is None:
+        return
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    sock.bind(("127.0.0.1", game_utils.atoi(port)))
+    sock.listen(1)
+    lockstep_listen = sock
+
+
+def _lockstep_ready(sock):
+    """Wait until sock can be read. False if the game is shutting down
+    first (a signal sets done), so SIGTERM still stops a waiting server."""
+    while not done:
+        ready, _, _ = select.select([sock], [], [], 0.25)
+        if ready:
+            return True
+    return False
+
+
+def lockstep_accept():
+    """The harness patch's lockstep_accept: after boot, before the first
+    pass, accept exactly one controller (README "Lockstep protocol" 2),
+    then close the listener."""
+    global lockstep_listen, lockstep_sock
+    logger.info("Lockstep: waiting for the controller.")
+    listener, lockstep_listen = lockstep_listen, None
+    try:
+        if not _lockstep_ready(listener):
+            return
+        conn, _ = listener.accept()
+    finally:
+        listener.close()
+    conn.setblocking(True)
+    conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    lockstep_sock = conn
+    logger.info("Lockstep: controller connected.")
+
+
+def lockstep_wait():
+    """The harness patch's lockstep_wait: block until the next control
+    byte (README "Lockstep protocol" 3). None when the controller is gone
+    (or the game is shutting down); the socket is closed then."""
+    global lockstep_sock
+    byte = b""
+    try:
+        if _lockstep_ready(lockstep_sock):
+            byte = lockstep_sock.recv(1)
+    except OSError:
+        byte = b""
+    if byte:
+        return byte
+    if not done:
+        logger.info("Lockstep: controller closed; shutting down.")
+    lockstep_sock.close()
+    lockstep_sock = None
+    return None
+
+
+def lockstep_ack(byte):
+    """The harness patch's lockstep_ack: after the output pass, write back
+    the byte that ran it (README "Lockstep protocol" 4). A controller that
+    is gone is found by the next lockstep_wait."""
+    try:
+        lockstep_sock.sendall(byte)
+    except OSError:
+        pass
 
 
 def game_loop(server):
@@ -984,8 +1106,13 @@ def game_loop(server):
 
     # Stock main() stamps current_time before boot_db (comm.c: gettimeofday,
     # current_time = now_time.tv_sec, then boot_db). Boot reads the clock:
-    # load_notes prunes expired notes against it.
+    # load_notes prunes expired notes against it, and the boot time and
+    # weather come from it. The harness patch's main() runs harness_init
+    # first (the virtual clock), and opens the lockstep listener right
+    # after the game port, before boot_db.
+    harness_init()
     tick_clock()
+    lockstep_open()
     db.boot_db()
 
     boot_time = time.time()
@@ -1005,7 +1132,15 @@ def game_loop(server):
         boot_seconds=boot_time - startup_time,
     )
 
+    # Harness lockstep: accept the one controller before the first pass.
+    if lockstep_listen is not None:
+        lockstep_accept()
+
     while not done:
+        if lockstep_sock is not None:
+            if not lockstep_step(server):
+                break
+            continue
         with boundary.guard("game_loop"):
             tick_clock()
             now = update.get_precise_time()
@@ -1026,6 +1161,40 @@ def game_loop(server):
                 # late pass is not made up (missed pulses are dropped).
                 update.previous_pulse = now
                 game_pulse()
+                _count_pass()
         check_breaker()
 
     lifecycle.on_shutdown(lifecycle.marker_path(), shutdown_reason or "game loop exited")
+
+
+def _count_pass():
+    """A pass is complete: the virtual clock counts it (the harness
+    patch's harness_passes++ at the end of each pass)."""
+    global harness_passes
+    harness_passes += 1
+
+
+def lockstep_step(server):
+    """One lockstep pass for one control byte (README "Lockstep protocol"
+    3-6): wait for the byte, stamp the clock, poll every socket with no
+    sleep (accept one connection, read input), run game_pulse (input,
+    update, output: process_output writes each socket's output to the
+    end, and TCP_NODELAY sends it at once), then ack with the same byte.
+    No pass runs without a byte. False when the controller has closed:
+    the game then shuts down, and the server exits with status 0."""
+    global done, shutdown_reason
+    byte = lockstep_wait()
+    if byte is None:
+        if not done:
+            done = True
+            shutdown_reason = "lockstep controller closed"
+        return False
+    with boundary.guard("game_loop"):
+        tick_clock()
+        server.timeout = 0
+        server.poll()
+        game_pulse()
+    _count_pass()
+    lockstep_ack(byte)
+    check_breaker()
+    return True

@@ -1,0 +1,379 @@
+"""Wave 4 Task 7: lockstep mode, the virtual clock and the harness commands.
+
+The differential harness steps the stock C server and the port side by
+side, one game-loop pass at a time, with the same random numbers. The C
+half is tools/stock_c/patches/0002-harness.patch; tools/stock_c/README.md
+is the contract the port must match:
+
+- PYROM_HARNESS=1 turns the harness on. Unset, the command table and the
+  game loop are exactly as before.
+- PYROM_LOCKSTEP_PORT: listen on 127.0.0.1:<port> before boot, accept one
+  controller after boot, then run one pass per control byte and echo the
+  byte back after the pass's output. When the controller closes, stop.
+- PYROM_EPOCH: current_time = epoch + passes / PULSE_PER_SECOND, where
+  passes counts completed passes. Boot sees the epoch itself.
+- rngseed <n> and rngstat: level 60, POS_DEAD, LOG_NORMAL, shown.
+  rngseed prints nothing; rngstat prints "RNG calls: <count>\\n\\r".
+"""
+import contextlib
+import logging
+import os
+import socket
+import subprocess
+import sys
+import threading
+import time
+from collections import OrderedDict
+from types import SimpleNamespace
+
+import pytest
+
+from helpers import make_pc, run
+from rom24 import comm, game_utils, interp, living, merc, packs, settings, stock_rng, update
+from rom24.miniboa.telnet import TelnetClient
+
+ROOM = 3008  # The Defunct Reception: empty, lit, not safe
+EPOCH = 1_700_000_000
+COMMANDS = os.path.join(settings.PACKS_DIR, "core", "commands")
+
+
+def _free_port():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def _connect(port, deadline=5.0):
+    """The controller: connect as soon as the server listens."""
+    end = time.monotonic() + deadline
+    while True:
+        try:
+            sock = socket.create_connection(("127.0.0.1", port), timeout=deadline)
+            sock.settimeout(deadline)
+            return sock
+        except ConnectionRefusedError:
+            if time.monotonic() > end:
+                raise
+            time.sleep(0.01)
+
+
+def _recv_exactly(sock, n):
+    data = b""
+    while len(data) < n:
+        chunk = sock.recv(n - len(data))
+        if not chunk:
+            break
+        data += chunk
+    return data
+
+
+@contextlib.contextmanager
+def _loop(monkeypatch, env):
+    """Run comm.game_loop in a thread, with boot, the save and Discord
+    stubbed out and game_pulse recording each pass and the clock it saw.
+    Yields (events, controller or None, thread). On the way out the loop
+    is told to stop and joined, before monkeypatch puts the real game
+    back."""
+    for name in ("PYROM_HARNESS", "PYROM_EPOCH", "PYROM_LOCKSTEP_PORT"):
+        monkeypatch.delenv(name, raising=False)
+    for name, value in env.items():
+        monkeypatch.setenv(name, value)
+    for name in ("harness_epoch", "harness_passes", "lockstep_listen", "lockstep_sock"):
+        monkeypatch.setattr(comm, name, getattr(comm, name))
+    monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(comm, "shutdown_reason", None)
+    monkeypatch.setattr(merc, "current_time", merc.current_time)
+    events = []
+    monkeypatch.setattr(comm.db, "boot_db", lambda: events.append(("boot", merc.current_time)))
+    monkeypatch.setattr(comm.instance, "save", lambda: None)
+    monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: None)
+    monkeypatch.setattr(
+        comm.lifecycle, "on_shutdown", lambda *a, **k: events.append(("shutdown", a[1]))
+    )
+    monkeypatch.setattr(comm, "tick_clock", _recording(comm.tick_clock, events, "tick"))
+    monkeypatch.setattr(comm, "game_pulse", lambda: events.append(("pass", merc.current_time)))
+    monkeypatch.setattr(update, "previous_pulse", -1)
+    server = SimpleNamespace(port=4000, timeout=0.05)
+
+    def poll():
+        events.append(("poll", server.timeout))
+        time.sleep(server.timeout)  # miniboa's select sleeps out its timeout
+
+    server.poll = poll
+    errors = []
+
+    def target():
+        try:
+            comm.game_loop(server)
+        except BaseException as err:  # reported by the test, not lost in the thread
+            errors.append(err)
+
+    thread = threading.Thread(target=target, daemon=True)
+    thread.start()
+    controller = None
+    try:
+        if env.get("PYROM_HARNESS") == "1" and "PYROM_LOCKSTEP_PORT" in env:
+            controller = _connect(int(env["PYROM_LOCKSTEP_PORT"]))
+        yield events, controller, thread
+    finally:
+        if controller is not None:
+            controller.close()
+        comm.done = True
+        thread.join(5)
+        assert not thread.is_alive(), "the game loop did not stop"
+        assert errors == []
+
+
+def _recording(func, events, tag):
+    def wrapper():
+        events.append((tag,))
+        return func()
+
+    return wrapper
+
+
+def _passes(events):
+    return [e for e in events if e[0] == "pass"]
+
+
+def _wait_for(predicate, deadline=5.0):
+    end = time.monotonic() + deadline
+    while not predicate():
+        assert time.monotonic() < end, "timed out"
+        time.sleep(0.005)
+
+
+def test_one_pass_per_control_byte(booted_world, monkeypatch, caplog):
+    """README "Lockstep protocol": no pass runs until a byte comes. Each
+    byte runs one pass (the clock, then the socket poll with no sleep,
+    then game_pulse), and the same byte comes back after it. Bytes sent
+    together run that many passes and come back in order. When the
+    controller closes, the loop ends cleanly."""
+    env = {"PYROM_HARNESS": "1", "PYROM_LOCKSTEP_PORT": str(_free_port())}
+    with caplog.at_level(logging.INFO, logger="rom24.comm"):
+        with _loop(monkeypatch, env) as (events, controller, thread):
+            time.sleep(0.2)
+            assert _passes(events) == []  # no byte, no pass
+
+            controller.sendall(b"\x07")
+            assert _recv_exactly(controller, 1) == b"\x07"
+            assert len(_passes(events)) == 1  # the pass ran before the ack
+            boot = [e[0] for e in events].index("boot")
+            assert [e[0] for e in events[boot + 1 :]] == ["tick", "poll", "pass"]
+            assert ("poll", 0) in events  # the poll does not sleep
+
+            controller.sendall(b"abc")
+            assert _recv_exactly(controller, 3) == b"abc"
+            assert len(_passes(events)) == 4
+
+            controller.close()
+            thread.join(5)
+            assert not thread.is_alive()
+            assert comm.done is True
+            assert events[-1] == ("shutdown", "lockstep controller closed")
+            assert len(_passes(events)) == 4
+    assert "Lockstep: controller connected." in caplog.text
+    assert "Lockstep: controller closed; shutting down." in caplog.text
+
+
+def test_virtual_clock_advances_a_second_per_four_passes(booted_world, monkeypatch):
+    """README "Virtual clock": boot sees current_time = PYROM_EPOCH, and
+    the pass the k-th byte runs sees EPOCH + (k - 1) / 4."""
+    env = {
+        "PYROM_HARNESS": "1",
+        "PYROM_EPOCH": str(EPOCH),
+        "PYROM_LOCKSTEP_PORT": str(_free_port()),
+    }
+    with _loop(monkeypatch, env) as (events, controller, thread):
+        controller.sendall(bytes(range(9)))
+        assert _recv_exactly(controller, 9) == bytes(range(9))
+        assert events[0] == ("tick",)
+        assert ("boot", EPOCH) in events
+        clocks = [clock for _, clock in _passes(events)]
+        assert clocks == [EPOCH] * 4 + [EPOCH + 1] * 4 + [EPOCH + 2]
+
+
+def test_virtual_clock_runs_in_real_time_without_lockstep(booted_world, monkeypatch):
+    """README: the virtual clock works without lockstep too, with passes
+    in real time. Each completed pass counts."""
+    env = {"PYROM_HARNESS": "1", "PYROM_EPOCH": str(EPOCH)}
+    with _loop(monkeypatch, env) as (events, controller, thread):
+        _wait_for(lambda: len(_passes(events)) >= 6)
+        comm.done = True
+    clocks = [clock for _, clock in _passes(events)]
+    assert clocks[:6] == [EPOCH] * 4 + [EPOCH + 1] * 2
+    assert ("boot", EPOCH) in events
+
+
+def test_without_the_harness_switch_the_loop_is_real_time_and_the_clock_is_real(
+    booted_world, monkeypatch
+):
+    """PYROM_EPOCH and PYROM_LOCKSTEP_PORT do nothing without
+    PYROM_HARNESS=1: no listener, passes by the wall clock, and
+    current_time from time.time()."""
+    port = _free_port()
+    env = {"PYROM_EPOCH": str(EPOCH), "PYROM_LOCKSTEP_PORT": str(port)}
+    with _loop(monkeypatch, env) as (events, controller, thread):
+        _wait_for(lambda: len(_passes(events)) >= 2)
+        with pytest.raises(ConnectionRefusedError):
+            socket.create_connection(("127.0.0.1", port), timeout=1).close()
+        comm.done = True
+    now = int(time.time())
+    assert all(abs(clock - now) < 60 for _, clock in _passes(events))
+    assert comm.lockstep_sock is None
+
+
+def test_tcp_nodelay_on_player_sockets_only_in_lockstep(booted_world, monkeypatch):
+    """README "Lockstep protocol" 7: in lockstep mode each player socket
+    gets TCP_NODELAY, so a pass's output is sent before its ack. Not
+    otherwise."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    with socket.create_server(("127.0.0.1", 0)) as listener:
+        port = listener.getsockname()[1]
+
+        def accept():
+            peer = socket.create_connection(("127.0.0.1", port))
+            sock, addr = listener.accept()
+            return peer, sock, addr
+
+        def nodelay(lockstep):
+            monkeypatch.setattr(comm, "lockstep_sock", lockstep)
+            peer, sock, addr = accept()
+            with peer, sock:
+                comm.init_descriptor(TelnetClient(sock, addr))
+                return sock.getsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY)
+
+        assert nodelay(None) == 0
+        assert nodelay(object()) != 0
+
+
+# --- rngseed and rngstat -----------------------------------------------------
+
+
+def _load_harness_commands(monkeypatch):
+    """Import the two command files the way packs.load_pack_code does,
+    into a copy of cmd_table that monkeypatch puts back afterward."""
+    monkeypatch.setattr(interp, "cmd_table", OrderedDict(interp.cmd_table))
+    for name in ("do_rngseed", "do_rngstat"):
+        monkeypatch.setattr(living.Living, name, None, raising=False)
+        packs._import_file(os.path.join(COMMANDS, name + ".py"), "test_harness_" + name)
+
+
+def _gone(*chars):
+    for ch in chars:
+        ch.extract(True)
+
+
+def test_rngseed_and_rngstat_exist_only_with_the_harness_env(booted_world, discord, monkeypatch):
+    """README "Harness commands". With PYROM_HARNESS unset the commands do
+    not exist, so "rngseed" is no command. With PYROM_HARNESS=1 both are
+    level 60, POS_DEAD, LOG_NORMAL and shown, ranked after every stock
+    command. rngseed <n> is srandom(atoi(n)) and zeroes the count, and
+    prints nothing; rngstat prints "RNG calls: <count>"."""
+    monkeypatch.delenv("PYROM_HARNESS", raising=False)
+    assert "rngseed" not in interp.cmd_table
+    assert "rngstat" not in interp.cmd_table
+    _load_harness_commands(monkeypatch)
+    assert "rngseed" not in interp.cmd_table  # importing them without the switch adds nothing
+    assert "rngstat" not in interp.cmd_table
+
+    monkeypatch.setenv("PYROM_HARNESS", "1")
+    _load_harness_commands(monkeypatch)
+    for name in ("rngseed", "rngstat"):
+        cmd = interp.cmd_table[name]
+        assert (cmd.level, cmd.position, cmd.log, cmd.show) == (
+            merc.ML,
+            merc.POS_DEAD,
+            merc.LOG_NORMAL,
+            1,
+        )
+        assert name not in interp.COMMAND_ORDER  # after every stock command
+    assert interp.find_command("rngs", merc.ML).name == "rngseed"
+    assert interp.find_command("r", merc.ML).name == "rest"
+    assert interp.find_command("rngseed", merc.ML - 1) is None
+
+    imp = make_pc(name="Rngimp", room_vnum=ROOM, level=merc.ML)
+    try:
+        assert run(imp, "rngseed 5") == ""
+        assert stock_rng.calls == 0
+        got = [stock_rng.random() for _ in range(3)]
+        stock_rng.srandom(5)
+        assert got == [stock_rng.random() for _ in range(3)]
+
+        game_utils.number_range(1, 100)
+        game_utils.number_bits(3)
+        count = stock_rng.calls
+        assert count >= 2
+        assert run(imp, "rngstat") == "RNG calls: %d\n" % count
+        assert run(imp, "rngseed 0") == ""
+        assert run(imp, "rngstat") == "RNG calls: 0\n"
+        assert discord.drain() == []
+    finally:
+        _gone(imp)
+
+
+def test_rngseed_seeds_like_srandom_of_atoi(booted_world, discord, monkeypatch):
+    """Stock do_rngseed: one_argument, then srandom(atoi(arg)). The stream
+    after "rngseed 77" is glibc's stream for seed 77, and the counter
+    starts again at 0."""
+    monkeypatch.setenv("PYROM_HARNESS", "1")
+    _load_harness_commands(monkeypatch)
+    imp = make_pc(name="Rngseeder", room_vnum=ROOM, level=merc.ML)
+    try:
+        stock_rng.srandom(77)
+        want = [stock_rng.random() for _ in range(5)]
+        for line in ("rngseed 77", "rngseed  77abc", "rngseed '77'"):
+            game_utils.number_mm()
+            run(imp, line)
+            assert stock_rng.calls == 0
+            assert [stock_rng.random() for _ in range(5)] == want, line
+        assert discord.drain() == []
+    finally:
+        _gone(imp)
+
+
+def test_harness_commands_log_and_snoop_like_normal_commands(
+    booted_world, discord, monkeypatch, caplog
+):
+    """README "Harness commands": they are LOG_NORMAL, so under log all
+    the line is logged ("Log <name>: rngstat") and a snooper gets
+    "% rngstat"."""
+    monkeypatch.setenv("PYROM_HARNESS", "1")
+    _load_harness_commands(monkeypatch)
+    monkeypatch.setattr(settings, "LOGALL", True)
+    imp = make_pc(name="Harnessimp", room_vnum=ROOM, level=merc.ML)
+    snooped = []
+    imp.desc.snoop_by = SimpleNamespace(send=snooped.append)
+    try:
+        with caplog.at_level(logging.INFO):
+            run(imp, "rngstat")
+            run(imp, "rngseed 5")
+        assert "Log Harnessimp: rngstat" in caplog.text
+        assert "Log Harnessimp: rngseed 5" in caplog.text
+        assert "".join(snooped) == "% rngstat\n% rngseed 5\n"
+        assert discord.drain() == []
+    finally:
+        imp.desc.snoop_by = None
+        _gone(imp)
+
+
+def test_the_port_reads_its_game_port_from_the_environment(tmp_path):
+    """The differential runner (Task 8) starts the port on a free port
+    with PYROM_PORT. Unset, the port is 1337 as before. A fresh process
+    imports settings, so this test's own settings stay as they are."""
+    env = dict(os.environ)
+    for name in ("PYROM_WORLD_DIR", "PYROM_PLAYER_DIR", "PYROM_SYSTEM_DIR"):
+        env[name] = str(tmp_path / name)
+    code = "from rom24 import settings; print(settings.PORT)"
+
+    def port(value):
+        env.pop("PYROM_PORT", None)
+        if value is not None:
+            env["PYROM_PORT"] = value
+        out = subprocess.run(
+            [sys.executable, "-c", code], env=env, check=True, capture_output=True, text=True
+        )
+        return out.stdout.strip()
+
+    assert port("4123") == "4123"
+    assert port(None) == "1337"
