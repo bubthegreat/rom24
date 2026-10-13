@@ -193,3 +193,152 @@ def test_a_client_with_a_source_connects_from_that_address():
     finally:
         listener.close()
     assert address[0] == "127.0.0.2"
+
+
+# --- the Task 17 scenarios -------------------------------------------------------
+
+from tools.difftest.scenarios import bans, music, notes, persist, weather  # noqa: E402
+
+# Commands that set a wait state in stock (act_move.c move_char 188,
+# do_recall 1441; act_comm.c do_save 1456; magic.c do_cast).
+LAG_WORDS = {"north", "south", "east", "west", "up", "down", "recall", "save", "cast"}
+
+
+class _Step:
+    outputs = {}
+
+
+class Recorder:
+    def __init__(self):
+        self.calls = []
+
+    def make_imp(self, name):
+        self.calls.append(("make_imp", name))
+
+    def login(self, name, password=None, answers=(), closes=False, player=None, source=None, imp=False):
+        self.calls.append(("login", name, closes, source, imp))
+
+    def cmd(self, who, line):
+        self.calls.append(("cmd", who, line))
+        return _Step()
+
+    def wait_out(self, who):
+        self.calls.append(("wait", who))
+
+    def step(self, n=1):
+        self.calls.append(("step", n))
+        return _Step()
+
+    def seed(self, n):
+        self.calls.append(("seed", n))
+
+    def rngcheck(self):
+        self.calls.append(("rng",))
+
+    def final(self, who, line):
+        self.calls.append(("final", who, line))
+
+    def restart(self, epoch=None, seed=None):
+        self.calls.append(("restart", epoch, seed))
+
+
+def _record(module):
+    rec = Recorder()
+    module.steps(rec)
+    return rec.calls
+
+
+SCENARIOS = (notes, bans, music, persist, weather)
+
+
+@pytest.mark.parametrize("module", SCENARIOS, ids=lambda m: m.__name__.rsplit(".", 1)[-1])
+def test_every_lagging_command_is_waited_out(module):
+    """Global Constraints, "Sweep scenarios wait out lag"."""
+    calls = _record(module)
+    for index, call in enumerate(calls):
+        if call[0] != "cmd" or call[2].split(" ", 1)[0] not in LAG_WORDS:
+            continue
+        assert calls[index + 1] == ("wait", call[1]), (index, call, calls[index + 1])
+
+
+@pytest.mark.parametrize("module", SCENARIOS, ids=lambda m: m.__name__.rsplit(".", 1)[-1])
+def test_each_boot_logs_the_imp_in_and_seeds_before_its_checks(module):
+    """Diff Protocol step 1, for every boot: the imp first, then a seed
+    before any rngcheck; each section reseeds."""
+    calls = _record(module)
+    kinds = [call[0] for call in calls]
+    assert kinds[0] == "make_imp"
+    boots = [0] + [i for i, kind in enumerate(kinds) if kind == "restart"]
+    for start, end in zip(boots, boots[1:] + [len(kinds)]):
+        part = kinds[start:end]
+        if "rng" not in part:
+            continue
+        assert part.index("seed") < part.index("rng")
+        if start:
+            imp_logins = [c for c in calls[start:end] if c[0] == "login" and c[4]]
+            assert imp_logins, "the imp logs in again after the restart at %d" % start
+    assert kinds.count("seed") >= 5
+
+
+def test_the_notes_sweep_types_every_board_and_subcommand():
+    lines = [call[2] for call in _record(notes) if call[0] == "cmd"]
+    for board in ("note", "idea", "news", "changes", "penalty"):
+        used = {line.split(" ", 2)[1] if " " in line else "" for line in lines if line.split(" ")[0] == board}
+        for sub in ("list", "read", "to", "subject", "+", "post"):
+            assert sub in used, (board, sub)
+    note_subs = {line.split(" ", 2)[1] for line in lines if line.startswith("note ")}
+    for sub in ("-", "format", "show", "clear", "remove", "delete", "catchup", "send", "forward"):
+        assert sub in note_subs, sub
+    assert "unread" in lines
+
+
+def test_the_notes_sweep_reboots_to_each_expiry():
+    restarts = [call for call in _record(notes) if call[0] == "restart"]
+    assert [r[1] for r in restarts] == [None, notes.EPOCH + 15 * notes.DAY, notes.EPOCH + 29 * notes.DAY]
+
+
+def test_the_bans_sweep_logs_in_from_the_banned_addresses():
+    logins = [call for call in _record(bans) if call[0] == "login"]
+    sources = {call[3] for call in logins}
+    assert {bans.HOST, bans.MIDDLE} <= sources
+    refused = [call for call in logins if call[2]]
+    assert len(refused) >= 10
+
+
+def _game_clock(epoch):
+    """Stock db.c boot_db 260-269: the hour and month an epoch boots at."""
+    lhour = (epoch - 650336715) // 60
+    lday = lhour // 24
+    return lhour % 24, (lday // 35) % 17
+
+
+def test_the_weather_boots_at_hour_17_in_a_wet_and_a_dry_month():
+    hour, month = _game_clock(weather.WET_EPOCH)
+    assert hour == 17 and 9 <= month <= 16  # update.c 503-506: pressure pulled toward 985
+    hour, month = _game_clock(weather.DRY_EPOCH)
+    assert hour == 17 and month < 7  # range 1-80 at boot, pressure pulled toward 1015
+    restarts = [call for call in _record(weather) if call[0] == "restart"]
+    assert restarts == [
+        ("restart", weather.WET_EPOCH, weather.WET_SEED),
+        ("restart", weather.DRY_EPOCH, weather.DRY_SEED),
+    ]
+    steps = [call for call in _record(weather) if call[0] == "step"]
+    assert sum(n for _, n in steps) >= 31 * 480  # PULSE_AREA: an empty area resets at age 31
+
+
+def test_the_weather_seeds_give_the_stated_boot_skies():
+    """Stock db.c boot_db 274-288: the first draw after the seed sets the
+    pressure; <= 980 is lightning, > 1020 cloudless."""
+    from rom24 import game_utils, stock_rng
+
+    stock_rng.srandom(weather.WET_SEED)
+    assert 960 + game_utils.number_range(1, 50) <= 980
+    stock_rng.srandom(weather.DRY_SEED)
+    assert 960 + game_utils.number_range(1, 80) > 1020
+
+
+def test_the_persist_sweep_snapshots_three_times():
+    calls = _record(persist)
+    scores = [call for call in calls if call == ("cmd", persist.KEEPER, "score")]
+    assert len(scores) == 3
+    assert ("final", persist.IMP, "reboot") in calls
