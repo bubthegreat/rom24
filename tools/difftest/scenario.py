@@ -53,7 +53,17 @@ second step for the prompt, ``make_imp`` adds several):
   two servers run it at different passes, the generators are not seeded
   in step, and that is a harness failure.
 - ``s.rngcheck()`` runs ``rngstat`` as the imp on both and records both
-  counts. Counts that differ are a diff.
+  counts. Counts that differ are a diff. It also compares the two RNG
+  draw traces (tools/stock_c/README.md, "RNG trace") from the last check
+  up to now: every draw since the boot at the first check, then every
+  draw since the check before. Each line's op, arguments, result and
+  number_mm count must agree (``compare_traces``); the callers are never
+  compared. The first draw that differs gives an ``RNG TRACE`` hunk, with
+  up to five draws on each side of it, the step and pass that made it on
+  each server, and stock's callers resolved with addr2line. No Allow
+  covers it. A run with ``--no-trace`` compares the counts only. Draws
+  after the last rngcheck are never compared, and a restart starts each
+  server's trace again in a new file.
 - ``s.final(who, line)`` is the last step of a scenario, for a command
   that ends the server (``shutdown``, ``reboot``: stock act_wiz.c
   2005-2062 set merc_down and close every socket, and game_loop_unix
@@ -121,6 +131,7 @@ when nothing followed it in the step. The report notes any difference.
 
 import importlib
 import importlib.util
+import os
 import pathlib
 import re
 
@@ -146,6 +157,8 @@ SENTINEL_RE = re.compile(r"^<<-?\d+>>\s*$")
 GAME_PROMPT_RE = re.compile(r"^<-?\d+hp -?\d+m -?\d+mv>\s*$")
 PAGER_RE = re.compile(r"^\[Hit Return to continue\]\s*$")
 RNG_COUNT_RE = re.compile(r"RNG calls: (\d+)")
+TRACE_FIELDS = 5  # op a b result n: the caller (the 6th field) is never compared
+TRACE_CONTEXT = 5  # draws shown on each side of the first difference
 CLOSED = "[connection closed]\n"
 
 SCENARIO_PACKAGE = "tools.difftest.scenarios"
@@ -254,6 +267,66 @@ def _sequences(client):
     return getattr(client, "sequences", [])
 
 
+# --- the RNG trace ---------------------------------------------------------------
+
+
+def compare_traces(stock_lines, port_lines):
+    """None when the two traces have the same length and agree on the
+    first five fields (op a b result n) of every line. Otherwise
+    ``{"index": i, "stock": [...], "port": [...]}``: ``i`` is the first
+    line that differs (or the first line one side lacks), and each side
+    holds its lines from up to TRACE_CONTEXT before ``i`` to up to
+    TRACE_CONTEXT after it."""
+    shared = min(len(stock_lines), len(port_lines))
+    index = None
+    for i in range(shared):
+        if stock_lines[i].split()[:TRACE_FIELDS] != port_lines[i].split()[:TRACE_FIELDS]:
+            index = i
+            break
+    if index is None:
+        if len(stock_lines) == len(port_lines):
+            return None
+        index = shared
+    lo, hi = max(0, index - TRACE_CONTEXT), index + TRACE_CONTEXT + 1
+    return {"index": index, "stock": stock_lines[lo:hi], "port": port_lines[lo:hi]}
+
+
+def trace_draws(line):
+    """A trace line's n (its number_mm count); 0 for a malformed line."""
+    fields = line.split()
+    try:
+        return int(fields[4])
+    except (IndexError, ValueError):
+        return 0
+
+
+def _file_size(path):
+    try:
+        return os.path.getsize(path)
+    except OSError:
+        return 0
+
+
+def _read_trace(path, offset):
+    """The complete lines of the trace file from ``offset``, each with its
+    byte offset, and the offset after the last complete line. A line still
+    being written waits for the next check."""
+    try:
+        with open(path, "rb") as trace:
+            trace.seek(offset)
+            data = trace.read()
+    except OSError:
+        return [], [], offset
+    data = data[: data.rfind(b"\n") + 1]
+    lines, starts = [], []
+    at = offset
+    for raw in data.split(b"\n")[:-1]:
+        lines.append(raw.decode("latin-1"))
+        starts.append(at)
+        at += len(raw) + 1
+    return lines, starts, offset + len(data)
+
+
 def _size(client):
     """Text and telnet sequences received so far: it grows with any output."""
     return len(client.text) + len(_sequences(client))
@@ -285,6 +358,11 @@ class Session:
         self._reported_closed = set()
         self._connections = 0  # each login's connection gets its own number
         self.ended = None  # the index of the s.final step that ended both servers
+        # The RNG trace: each server's read offset (the end of the last
+        # check), and the trace size at the start of each pass since then,
+        # with the pass's name, so a draw can be traced back to its pass.
+        self._trace_read = {side: 0 for side in SIDES}
+        self._trace_marks = {side: [] for side in SIDES}
 
     # plumbing
 
@@ -306,8 +384,66 @@ class Session:
     def _clients(self):
         return [client for pair in self.players.values() for client in pair.values()]
 
+    def _trace_paths(self):
+        """Each server's trace file, or None unless both have one."""
+        paths = {side: getattr(self.servers[side], "trace_path", None) for side in SIDES}
+        return paths if all(paths.values()) else None
+
+    def _mark_pass(self, step, sides=SIDES):
+        """Note where each trace stands as a pass starts: every line from
+        here up to the next mark is a draw of this pass."""
+        paths = self._trace_paths()
+        if paths is None:
+            return
+        name = "step %d (`%s`) pass %d" % (step.index, step.label.replace("`", "'"), step.total_passes + 1)
+        for side in sides:
+            self._trace_marks[side].append((_file_size(paths[side]), name))
+
+    def _trace_where(self, side, offset):
+        """The step and pass that wrote the trace line at ``offset``."""
+        name = "boot"
+        for start, pass_name in self._trace_marks[side]:
+            if start > offset:
+                break
+            name = pass_name
+        return name
+
+    def _check_traces(self):
+        """Compare the traces from the last check up to now (rngcheck)."""
+        paths = self._trace_paths()
+        if paths is None:
+            return None
+        lines, starts = {}, {}
+        for side in SIDES:
+            lines[side], starts[side], self._trace_read[side] = _read_trace(paths[side], self._trace_read[side])
+        found = compare_traces(lines["stock"], lines["port"])
+        where, callers = None, {}
+        if found is not None:
+            index = found["index"]
+            where = {
+                side: (
+                    self._trace_where(side, starts[side][index])
+                    if index < len(lines[side])
+                    else "no draw: the trace ends after %d draws" % len(lines[side])
+                )
+                for side in SIDES
+            }
+            resolve = getattr(self.servers["stock"], "resolve_callers", None)
+            addresses = [line.split()[5] for line in found["stock"] if len(line.split()) > 5]
+            if resolve is not None and addresses:
+                callers = resolve(addresses)
+        self._trace_marks = {side: [] for side in SIDES}
+        return {
+            "lines": {side: len(lines[side]) for side in SIDES},
+            "draws": {side: sum(trace_draws(line) for line in lines[side]) for side in SIDES},
+            "diff": found,
+            "where": where,
+            "callers": callers,
+        }
+
     def _pass(self, step):
         servers = [self.servers[side] for side in SIDES]
+        self._mark_pass(step)
         for server in servers:
             server.send_steps(1)
         for server in servers:
@@ -605,6 +741,7 @@ class Session:
                 raise HarnessError(side, "rngstat printed no count: %r" % last_line(text))
             counts[side] = int(found.group(1))
         step.rng = counts
+        step.trace = self._check_traces()
         return step
 
     def final(self, who, line):
@@ -630,6 +767,7 @@ class Session:
                     raise HarnessError(
                         side, "the server exited (status %s) before it closed every player connection" % code
                     )
+            self._mark_pass(step, live)
             for side in live:
                 self.servers[side].send_steps(1)
             for side in live:
@@ -686,6 +824,9 @@ class Session:
             server.seed = int(self.run.seed if seed is None else seed)
             server.passes = 0  # the new boot's clock counts from its own first pass
             server.start()
+        # Each server writes the new boot's trace to a new file.
+        self._trace_read = {side: 0 for side in SIDES}
+        self._trace_marks = {side: [] for side in SIDES}
         step.passes = {side: 0 for side in SIDES}
         step.note = "Both servers booted again on the data the last run left, with epoch %d and seed %d." % (
             epoch,

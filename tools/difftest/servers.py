@@ -15,6 +15,13 @@ PYROM_PLAYER_DIR, PYROM_SYSTEM_DIR and PYROM_WORLD_DIR (settings.py), HOME
 (bug.txt, typo.txt, shutdown.txt and mem.dmp are cwd-relative). The real
 src/data/players is never used. The port's player dir holds one marker
 file, so its first-player promotion (a port extra) never fires.
+
+Unless ``trace=False`` (the runner's ``--no-trace``), each server writes
+its RNG draw trace to ``rngtrace.txt`` in its workdir: stock through
+ROM_RNGTRACE (tools/stock_c/patches/0003-rngtrace.patch), the port
+through PYROM_RNG_TRACE (rom24.rng_trace). A server started again (after
+``s.final``) writes ``rngtrace.2.txt``, then ``rngtrace.3.txt``, so a
+boot never overwrites the last one.
 """
 
 import json
@@ -34,6 +41,8 @@ PORT_TRIES = 5
 READY = "Lockstep: waiting for the controller."
 PORT_TAKEN = "Address already in use"
 LOG_TAIL = 3000
+TRACE_NAME = "rngtrace"
+ADDR2LINE_TIMEOUT = 30.0
 
 
 class HarnessError(Exception):
@@ -55,19 +64,31 @@ class Server:
     name = ""
     log_name = ""
 
-    def __init__(self, workdir, seed, epoch, timeout=STEP_TIMEOUT, boot_timeout=BOOT_TIMEOUT):
+    def __init__(self, workdir, seed, epoch, timeout=STEP_TIMEOUT, boot_timeout=BOOT_TIMEOUT, trace=True):
         self.workdir = pathlib.Path(workdir)
         self.workdir.mkdir(parents=True, exist_ok=True)
         self.seed = seed
         self.epoch = epoch
         self.timeout = timeout
         self.boot_timeout = boot_timeout
+        self.trace = trace
+        self.boots = 0  # starts so far; each boot writes its own trace file
         self.proc = None
         self.ctl = None
         self.port = None
         self.lock_port = None
         self.passes = 0
         self.exit_code = None
+
+    @property
+    def trace_path(self):
+        """The RNG draw trace of the current (or next) boot, or None when
+        the trace is off: rngtrace.txt, then rngtrace.2.txt after a
+        restart."""
+        if not self.trace:
+            return None
+        boot = max(self.boots, 1)
+        return self.workdir / ("%s.txt" % TRACE_NAME if boot == 1 else "%s.%d.txt" % (TRACE_NAME, boot))
 
     # subclasses
 
@@ -97,6 +118,7 @@ class Server:
     def start(self):
         """Start the process and connect the lockstep controller. A port
         taken between free_port() and the bind is retried on new ports."""
+        self.boots += 1
         try:
             for _ in range(PORT_TRIES):
                 self.port, self.lock_port = free_port(), free_port()
@@ -249,7 +271,44 @@ class StockServer(Server):
         return self.workdir / "area"
 
     def _launch(self):
-        return stock_run.start(self.port, self.workdir, self.seed, self.epoch, self.lock_port)
+        return stock_run.start(
+            self.port, self.workdir, self.seed, self.epoch, self.lock_port, rng_trace=self.trace_path
+        )
+
+    @property
+    def binary(self):
+        """The copy of the stock binary that this server runs (run.start)."""
+        return self.workdir / "src" / "rom"
+
+    def resolve_callers(self, addresses):
+        """{address: "function file:line"} for the trace's return
+        addresses, from one ``addr2line -f -e <binary>`` call. The build
+        is -no-pie (tools/stock_c/build.py), so an address in the trace
+        is an address in the file. An address addr2line cannot place is
+        left out."""
+        addresses = list(dict.fromkeys(addresses))
+        if not addresses:
+            return {}
+        try:
+            done = subprocess.run(
+                ["addr2line", "-f", "-e", str(self.binary), *addresses],
+                capture_output=True,
+                text=True,
+                timeout=ADDR2LINE_TIMEOUT,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return {}
+        lines = done.stdout.splitlines()
+        if done.returncode != 0 or len(lines) != 2 * len(addresses):
+            return {}
+        found = {}
+        for i, address in enumerate(addresses):
+            function, place = lines[2 * i], lines[2 * i + 1]
+            if function == "??":
+                continue
+            place = place.split(" (")[0]  # drop "(discriminator N)"
+            found[address] = "%s %s" % (function, pathlib.PurePath(place).name)
+        return found
 
     def pfile_path(self, name):
         return self.workdir / "player" / name.capitalize()
@@ -309,6 +368,8 @@ class PortServer(Server):
             TZ="UTC",
             PYTHONHASHSEED="0",
         )
+        if self.trace_path is not None:
+            env["PYROM_RNG_TRACE"] = str(self.trace_path.resolve())
         with open(self.log_path, "ab") as log:
             return subprocess.Popen(
                 [sys.executable, "-m", "rom24.pyom"],

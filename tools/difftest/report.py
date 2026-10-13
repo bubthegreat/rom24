@@ -25,6 +25,12 @@ may hold other output, and its own reply may land in a later step.
 Telnet sequences that differ get a note; they never change the exit
 code.
 
+An rngcheck also compares the two RNG draw traces (scenario.compare_traces).
+A difference is an "RNG TRACE" hunk (kind ``TRACE_KIND``): the report
+shows the draws around the first difference on each side, next to each
+other, with the step and pass that made it. No Allow ever covers a trace
+hunk (allowlist.NEVER_ALLOWED), so it always makes the exit code 1.
+
 Exit codes: 0 when every hunk is allowed, 1 when any is not, 2 when the
 harness failed (a server crashed, hung or never prompted).
 """
@@ -46,6 +52,8 @@ LAG_KINDS = ("cmd", "seed", "rng")  # a late prompt is a lag; for "wait" (wait_o
 # left out, so the same difference is not reported twice.
 OWN_TIMING_KINDS = TIMED + ("login",)
 RNG_RE = re.compile(r"RNG calls: \d+")
+TRACE_KIND = "rng trace"  # a hunk from the RNG draw traces; never allowed
+TRACE_CONTEXT = 5  # scenario.TRACE_CONTEXT: draws shown before the first difference
 TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
 
 
@@ -59,6 +67,7 @@ class StepRecord:
     passes: dict = field(default_factory=dict)  # side -> passes until its end, None if never
     total_passes: int = 0
     rng: dict = None  # side -> RNG count, for rngcheck
+    trace: dict = None  # rngcheck: the trace comparison (scenario.Session._check_traces), None when off
     seed: int = None
     rounds: dict = None  # login: side -> passes to each nanny prompt, round by round
     ends: dict = field(default_factory=dict)  # side -> how the step ended: "prompt", "pager" or "closed"
@@ -170,6 +179,10 @@ def analyze(run, allows=None):
             in_drift = True
         elif step.rng is not None:
             in_drift = False
+
+        found = (step.trace or {}).get("diff")
+        if found is not None:
+            add(step.who, normalize.Hunk(TRACE_KIND, list(found["port"]), list(found["stock"])))
 
         timing = _timing_hunk(step)
         if timing is not None:
@@ -320,11 +333,13 @@ def _header(run, analysis):
     rows += [(key, str(value)) for key, value in run.info.items()]
     drift = analysis.drift_starts
     timing = sum(1 for h in analysis.unallowed if h.hunk.kind == "timing")
-    result = "exit %d: %d hunk%s not allowed (%d timing), %d allowed" % (
+    trace = sum(1 for h in analysis.unallowed if h.hunk.kind == TRACE_KIND)
+    result = "exit %d: %d hunk%s not allowed (%d timing, %d trace), %d allowed" % (
         analysis.exit_code,
         len(analysis.unallowed),
         "" if len(analysis.unallowed) == 1 else "s",
         timing,
+        trace,
         len(analysis.allowed),
     )
     if drift:
@@ -374,6 +389,8 @@ def _step_section(item):
         if item.drift_start:
             line += " **DRIFT START**"
         out.append(line)
+    if step.trace is not None:
+        out.append(_trace_counts(step.trace))
     if step.note:
         out.append(step.note)
     out.append("")
@@ -398,6 +415,9 @@ def _step_section(item):
                 ),
                 "",
             ]
+    for h in item.hunks:
+        if h.hunk.kind == TRACE_KIND:
+            out += _trace_section(h, step.trace)
     for player, sides in item.telnet.items():
         out += [
             "Telnet differs for %s: stock %s; port %s."
@@ -408,7 +428,7 @@ def _step_section(item):
         return out + ["No output.", ""]
     for player, comparison in item.comparisons.items():
         out += ["#### %s" % player, ""]
-        hunks = [h for h in item.hunks if h.player == player and h.hunk.kind not in ("rng", "timing")]
+        hunks = [h for h in item.hunks if h.player == player and h.hunk.kind not in ("rng", "timing", TRACE_KIND)]
         if not hunks:
             lines = comparison.port_lines
             out += [
@@ -435,6 +455,60 @@ def _step_section(item):
             diff += ["+" + _visible(line) for line in h.hunk.port]
         out += [_fence(diff, "diff"), ""]
     return out
+
+
+def _trace_counts(trace):
+    """One line: how many draws (the sum of n) in how many lines each
+    trace held since the last check."""
+    lines, draws = trace["lines"], trace["draws"]
+    if lines["stock"] == lines["port"] and draws["stock"] == draws["port"]:
+        same = "the same" if trace.get("diff") is None else "but they differ"
+        return "RNG trace: %d draws in %d lines on both, %s." % (draws["stock"], lines["stock"], same)
+    return "RNG trace: stock %d draws in %d lines, port %d draws in %d lines." % (
+        draws["stock"],
+        lines["stock"],
+        draws["port"],
+        lines["port"],
+    )
+
+
+def _trace_section(h, trace):
+    """An RNG TRACE hunk: where the first different draw came from, and
+    the draws around it on each side, next to each other. Stock's return
+    addresses get the function addr2line names; the callers are context
+    only and never compared."""
+    found = trace["diff"]
+    index = found["index"]
+    first = max(0, index - TRACE_CONTEXT)
+    callers = trace.get("callers") or {}
+    where = trace.get("where") or {}
+
+    def numbered(lines, resolve):
+        out = []
+        for offset, line in enumerate(lines):
+            at = first + offset
+            fields = line.split()
+            if resolve and len(fields) > 5 and fields[5] in callers:
+                line = "%s (%s)" % (line, callers[fields[5]])
+            out.append("%s %d %s" % (">" if at == index else " ", at + 1, line))
+        return out or ["(no draws)"]
+
+    return [
+        "RNG TRACE hunk %s%s: NOT ALLOWED. The first draw that differs is draw %d since the last check. "
+        "It came from %s on stock and %s on the port. Only op, arguments, result and n are compared."
+        % (
+            h.id,
+            " (%s)" % h.player if h.player else "",
+            index + 1,
+            where.get("stock", "?"),
+            where.get("port", "?"),
+        ),
+        "",
+        "<table><tr><th>stock</th><th>port</th></tr>",
+        "<tr><td>%s</td><td>%s</td></tr></table>"
+        % (_pre(numbered(found["stock"], True)), _pre(numbered(found["port"], False))),
+        "",
+    ]
 
 
 def _triage(analysis):

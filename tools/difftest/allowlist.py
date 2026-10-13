@@ -96,6 +96,10 @@ def quotes(reason):
 
 
 HUNK_KINDS = ("changed", "port only", "stock only", "rng", "timing")
+# Hunk kinds that no Allow ever covers, whatever its kind glob says. An RNG
+# TRACE hunk (report.TRACE_KIND) is fixed by making the port draw as stock
+# does (wave-5 Global Constraints: "Trace hunks are never allowed").
+NEVER_ALLOWED = ("rng trace",)
 
 
 CR_STAND_INS = string.printable.replace("\r", "")  # what a wildcard could match in place of a CR
@@ -328,7 +332,9 @@ class DumpSizesAllow:
 
 def find(scenario, hunk, allows=None, step=None):
     """The first Allow that covers ``hunk`` (in the step labelled
-    ``step``), or None."""
+    ``step``), or None. A hunk of a NEVER_ALLOWED kind is never covered."""
+    if hunk.kind in NEVER_ALLOWED:
+        return None
     for allow in ALLOWS if allows is None else allows:
         if allow.covers(scenario, hunk, step):
             return allow

@@ -1,7 +1,7 @@
 """The difftest command line::
 
     uv run python -m tools.difftest run <scenario> [--seed N] [--report PATH]
-        [--epoch N] [--timeout SECONDS] [--keep-temp]
+        [--epoch N] [--timeout SECONDS] [--keep-temp] [--no-trace]
 
 ``<scenario>`` is a name in tools/difftest/scenarios or a path to a
 scenario file. Both servers run in one temp dir, which is removed at the
@@ -9,6 +9,10 @@ end (unless --keep-temp). Every server is stopped on every path. After
 the scenario's steps, the final drain runs (scenario.Session.drain),
 unless the scenario's last step ended both servers (s.final).
 Without --report, the report is a new file in the temp dir.
+
+Each server writes its RNG draw trace, and every rngcheck compares the
+two (scenario.Session.rngcheck). ``--no-trace`` turns the traces off, and
+an rngcheck then compares the counts only.
 """
 
 import argparse
@@ -63,7 +67,14 @@ def _raise_interrupt(signum, frame):
 
 
 def run_scenario(
-    spec, seed=DEFAULT_SEED, report_path=None, *, epoch=DEFAULT_EPOCH, timeout=servers.STEP_TIMEOUT, keep_temp=False
+    spec,
+    seed=DEFAULT_SEED,
+    report_path=None,
+    *,
+    epoch=DEFAULT_EPOCH,
+    timeout=servers.STEP_TIMEOUT,
+    keep_temp=False,
+    trace=True,
 ):
     """Run one scenario and write its report. Returns the exit code."""
     name = scenario.scenario_name(spec)
@@ -72,6 +83,11 @@ def run_scenario(
     run.info["Stock"] = "ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1)"
     run.info["Port"] = _port_version()
     run.info["Rules"] = "same seed and epoch; both servers run the same passes; step cap %d" % scenario.STEP_CAP
+    run.info["RNG trace"] = (
+        "on: each rngcheck compares every draw since the last check (op, arguments, result, n)"
+        if trace
+        else "off (--no-trace): each rngcheck compares the counts only"
+    )
     run.info["Client"] = (
         "raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and "
         "each server's sequences compared per step with their place (a note, not a hunk)"
@@ -89,7 +105,7 @@ def run_scenario(
     graceful = False
     try:
         for cls in (servers.StockServer, servers.PortServer):
-            server = cls(tmp / cls.name, seed, epoch, timeout=timeout)
+            server = cls(tmp / cls.name, seed, epoch, timeout=timeout, trace=trace)
             started[cls.name] = server
             server.start()
         session = scenario.Session(started, run, timeout=timeout)
@@ -128,10 +144,11 @@ def run_scenario(
     analysis = report.analyze(run, allowlist.ALLOWS)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(report.render(run, analysis))
-    summary = "difftest %s: exit %d: %d hunks not allowed, %d allowed" % (
+    summary = "difftest %s: exit %d: %d hunks not allowed (%d RNG TRACE), %d allowed" % (
         name,
         analysis.exit_code,
         len(analysis.unallowed),
+        sum(1 for h in analysis.unallowed if h.hunk.kind == report.TRACE_KIND),
         len(analysis.allowed),
     )
     if analysis.drift_starts:
@@ -164,10 +181,19 @@ def main(argv=None):
         "--timeout", type=float, default=servers.STEP_TIMEOUT, help="seconds to wait for each ack or read"
     )
     run_p.add_argument("--keep-temp", action="store_true", help="keep the servers' temp dir")
+    run_p.add_argument(
+        "--no-trace", action="store_true", help="no RNG draw traces: each rngcheck compares the counts only"
+    )
     args = parser.parse_args(argv)
     signal.signal(signal.SIGTERM, _raise_interrupt)
     return run_scenario(
-        args.scenario, args.seed, args.report, epoch=args.epoch, timeout=args.timeout, keep_temp=args.keep_temp
+        args.scenario,
+        args.seed,
+        args.report,
+        epoch=args.epoch,
+        timeout=args.timeout,
+        keep_temp=args.keep_temp,
+        trace=not args.no_trace,
     )
 
 
