@@ -17,7 +17,7 @@ import io
 import pytest
 
 from helpers import _room, make_pc, spawn_item, spawn_mob
-from rom24 import fight, instance, merc, rng_trace, stock_rng, update
+from rom24 import fight, game_utils, instance, merc, rng_trace, stock_rng, update
 
 ROOM = 3008
 MOB_VNUM = 3068
@@ -102,3 +102,31 @@ def test_aggr_update_rolls_number_bits_1_for_an_aggressor(room, trace, monkeypat
         pc.extract(True)
     lines = own(trace, "aggr_update")
     assert lines and lines[0][:3] == ["bits", "1", "-"]
+
+
+def test_one_hit_unarmed_draws_number_range_even_when_its_bounds_cross(room, trace, monkeypatch):
+    """fight.c 550: an unarmed hit is `number_range( 1 + 4 * skill/100,
+    2 * ch->level/3 * skill/100)`, called even when the top is below the
+    bottom (a level 1 fighter): number_range then returns the bottom with
+    no draw, and the trace still has its line, "range 4 0 4 0". The port
+    skipped the call (fight_events step 772)."""
+    monkeypatch.setattr(fight, "damage", lambda *args, **kwargs: True)
+    real_bits = game_utils.number_bits
+    monkeypatch.setattr(game_utils, "number_bits", lambda width: 19 if width == 5 else real_bits(width))
+    pc = make_pc(name="Fister", room_vnum=ROOM, level=1)
+    pc.learned["hand to hand"] = 75
+    mob = spawn_mob(MOB_VNUM, room, level=1)
+    pc.fighting, mob.fighting = mob, pc
+    pc.position = mob.position = merc.POS_FIGHTING
+    try:
+        stock_rng.srandom(1)
+        fight.one_hit(pc, mob, merc.TYPE_UNDEFINED)
+    finally:
+        pc.fighting = mob.fighting = None
+        pc.extract(True)
+    # the bottom is 1 + 4 * skill / 100 (skill is 20 + the weapon skill);
+    # the top, 2 * 1 / 3 * skill / 100, is 0
+    crossed = [line for line in own(trace, "one_hit") if line[0] == "range" and line[2] == "0"]
+    assert len(crossed) == 1
+    op, low, high, result, n = crossed[0]
+    assert int(low) > 0 and result == low and n == "0"

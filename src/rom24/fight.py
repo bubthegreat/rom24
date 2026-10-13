@@ -453,12 +453,12 @@ def one_hit(ch, victim, dt):
                 if percent <= game_utils.c_div(skill, 8):
                     dam = 2 * dam + game_utils.c_div(dam * 2 * percent, 100)
         else:
-            low = 1 + game_utils.c_div(4 * skill, 100)
-            high = game_utils.c_div(game_utils.c_div(2 * ch.level, 3) * skill, 100)
-            if low <= high:
-                dam = game_utils.number_range(low, high)
-            else:
-                dam = low
+            # Stock fight.c 550 calls number_range even when the top is
+            # below the bottom: it then returns the bottom with no draw.
+            dam = game_utils.number_range(
+                1 + game_utils.c_div(4 * skill, 100),
+                game_utils.c_div(game_utils.c_div(2 * ch.level, 3) * skill, 100),
+            )
     #
     # * Bonuses.
     if ch.get_skill("enhanced damage") > 0:
