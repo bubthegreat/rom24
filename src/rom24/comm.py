@@ -114,11 +114,14 @@ def process_output_pass(out_set=None):
     if its socket is in out_set (792-793). Each one runs under its own
     guard, so one broken descriptor costs no one else their output.
 
-    out_set is the poll's snapshot (TelnetServer.out_set): the clients
-    whose socket could take output at the top of the pass, before its
-    accept, as stock's select makes it (683-698). A descriptor with no OS
-    socket (a test double) cannot block, so it counts as in it. With no
-    out_set (a direct call), one select now stands in for it (_writable).
+    In lockstep, out_set is the poll's snapshot (TelnetServer.out_set):
+    the clients whose socket could take output at the top of the pass,
+    before its accept, as stock's select makes it (683-698). That is for
+    lockstep fidelity only. A descriptor with no OS socket (a test double)
+    cannot block, so it counts as in it. With no out_set (real time and
+    direct calls), one select now stands in for it (_writable): the real-
+    time poll writes output itself, so a snapshot taken before that would
+    be stale.
 
     The due test (fcommand or output waiting) is made for each descriptor
     as the walk reaches it (789-791): an earlier descriptor's
@@ -183,11 +186,13 @@ def game_pulse(out_set=None):
     pass, update_handler (update.pulse_once), then the output pass.
 
     out_set is the pass's poll snapshot (TelnetServer.out_set), which the
-    output pass writes to (process_output_pass). It reads no clock, so a
-    caller may run it once per pulse by the wall clock (game_loop) or on
-    demand. Every phase runs under its own boundary guard, so a failure
-    in one still lets the pass's output go out. update.pulse_once guards
-    each subsystem too."""
+    output pass writes to (process_output_pass); only lockstep passes it.
+    Real time passes none, so the output pass takes a fresh select.
+
+    It reads no clock, so a caller may run it once per pulse by the wall
+    clock (game_loop) or on demand. Every phase runs under its own
+    boundary guard, so a failure in one still lets the pass's output go
+    out. update.pulse_once guards each subsystem too."""
     from rom24 import update
 
     with boundary.guard("input_pass"):
@@ -1188,7 +1193,10 @@ def game_loop(server):
                 # The next pass is due one pulse after this one starts; a
                 # late pass is not made up (missed pulses are dropped).
                 update.previous_pulse = now
-                game_pulse(getattr(server, "out_set", None))
+                # No snapshot: this poll wrote output itself, so its
+                # out_set could be stale. The output pass takes a fresh
+                # select (only lockstep uses the snapshot).
+                game_pulse()
                 _count_pass()
         check_breaker()
 
@@ -1209,7 +1217,9 @@ def lockstep_step(server):
     update, output: process_output writes each socket's output to the
     end, and TCP_NODELAY sends it at once), then ack with the same byte.
     No pass runs without a byte. The poll sends nothing in lockstep
-    (poll_sends off): stock writes only in the output pass. False when
+    (poll_sends off): stock writes only in the output pass. So the poll's
+    snapshot (out_set) stays true, and the output pass writes only to the
+    sockets in it, as stock's out_set (comm.c 683-698, 788-793). False when
     the controller has closed: the game then shuts down, and the server
     exits with status 0."""
     global done, shutdown_reason

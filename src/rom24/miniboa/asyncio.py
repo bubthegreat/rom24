@@ -249,9 +249,10 @@ class TelnetServer(object):
         ## Dictionary of active clients,
         ## key = file descriptor, value = TelnetClient instance
         self.clients = {}
-        ## The clients whose socket could take output at the last poll,
-        ## before its accept: stock's out_set (see poll).
-        self.out_set = set()
+        ## Lockstep only: the clients whose socket could take output at
+        ## the last poll, before its accept (stock's out_set; see poll).
+        ## None when the poll writes output itself (real time).
+        self.out_set = None
         ## Whether poll writes waiting output itself. Lockstep mode turns
         ## this off: stock writes only in the output pass.
         self.poll_sends = True
@@ -350,13 +351,19 @@ class TelnetServer(object):
             logger.critical("SELECT socket error '{}'".format(str(err)))
             raise
 
-        # Stock game_loop_unix takes out_set from the select at the top of
-        # the pass (comm.c 683-698), before the accept (707-708), and the
-        # output pass writes only to sockets in it (788-793). So a new
-        # connection is greeted in the next pass, and a socket full now
-        # keeps its output for a later pass. The main select above is the
-        # real-time loop's sleep, so this is its own zero-timeout select.
-        self.out_set = self._out_set()
+        # Lockstep fidelity only. Stock game_loop_unix takes out_set from
+        # the select at the top of the pass (comm.c 683-698), before the
+        # accept (707-708), and the output pass writes only to sockets in
+        # it (788-793). So a new connection is greeted in the next pass,
+        # and a socket full now keeps its output for a later pass. The
+        # snapshot holds only while nothing writes between it and the
+        # output pass, which is exactly when this poll sends nothing
+        # (lockstep). In real time the poll's own sends below would make
+        # it stale (a socket they fill would still look writable, and the
+        # output pass would drop that player on EAGAIN), so there is none:
+        # the real-time output pass takes a fresh select. A separate
+        # zero-timeout select, as the main select is real time's sleep.
+        self.out_set = None if getattr(self, "poll_sends", True) else self._out_set()
 
         ## Process socket file descriptors with data to receive
         for sock_fileno in rlist:

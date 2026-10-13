@@ -276,9 +276,11 @@ def _is_random_module(name):
 
 def _random_uses(source, rel):
     """Every way the source of the file at rel (relative to src/) reaches
-    Python's random module: each import of it, each dynamic import, and,
-    in the two exempt files, each use of the module name that is not the
-    one allowed there. Returns "line: what" strings."""
+    Python's random module: each import of it, each dynamic import, each
+    reach through another module that imported it (`from rom24.comm
+    import random`, `comm.random.randint(...)`), and, in the two exempt
+    files, each use of the module name that is not the one allowed there.
+    Returns "line: what" strings."""
     tree = ast.parse(source)
     parents = {}
     for node in ast.walk(tree):
@@ -305,6 +307,15 @@ def _random_uses(source, rel):
                     found.append("%d: import %s" % (node.lineno, ast.unparse(alias)))
         elif isinstance(node, ast.ImportFrom):
             if node.module and _is_random_module(node.module):
+                found.append("%d: %s" % (node.lineno, ast.unparse(node)))
+            elif any(alias.name == "random" for alias in node.names):
+                # random, taken from a module that imported it
+                found.append("%d: %s" % (node.lineno, ast.unparse(node)))
+        elif isinstance(node, ast.Attribute):
+            owner = node.value
+            if isinstance(owner, ast.Attribute) and owner.attr == "random":
+                # <module>.random.<attr>: random through a module that
+                # imported it
                 found.append("%d: %s" % (node.lineno, ast.unparse(node)))
         elif isinstance(node, ast.Call):
             func = node.func
@@ -384,6 +395,14 @@ _GREETING = "def init_descriptor(d):\n    greeting = random.choice(merc.greeting
         ("rom24/auth.py", "import random\nrandom.random()\n"),
         ("rom24/auth.py", "import random\nrandom.Random(7)\n"),
         ("rom24/auth.py", "from random import SystemRandom\n"),
+        # A reach through another module that imported it
+        ("rom24/fight.py", "from rom24 import comm\ncomm.random.randint(1, 2)\n"),
+        ("rom24/fight.py", "from rom24.comm import random\nrandom.randint(1, 2)\n"),
+        ("rom24/fight.py", "from rom24.comm import random as r\nr.random()\n"),
+        ("rom24/fight.py", "from .comm import random\nrandom.choice([1])\n"),
+        ("rom24/fight.py", "import rom24.comm\nrom24.comm.random.random()\n"),
+        ("rom24/fight.py", "from rom24 import comm\npick = comm.random.choice\n"),
+        ("packs/core/commands/do_x.py", "from rom24 import auth\nauth.random.SystemRandom()\n"),
     ],
 )
 def test_the_scan_flags_every_way_to_draw_from_random(rel, source):

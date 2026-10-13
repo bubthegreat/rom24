@@ -29,7 +29,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from helpers import make_pc, run
+from helpers import _room, make_pc, run
 from rom24 import (
     comm,
     game_utils,
@@ -48,6 +48,7 @@ from rom24.miniboa import TelnetServer
 from rom24.miniboa.telnet import TelnetClient
 
 ROOM = 3008  # The Defunct Reception: empty, lit, not safe
+FAR_ROOM = 3005  # The Temple Square
 EPOCH = 1_700_000_000
 COMMANDS = os.path.join(settings.PACKS_DIR, "core", "commands")
 
@@ -578,23 +579,29 @@ def test_a_snooper_walked_after_its_victim_gets_the_snoop_in_the_same_pass(
     """The output pass decides who is due as it walks (comm.c 789-791):
     the victim's process_output gives its snooper the snoop text, and the
     snooper, walked later, sends it in the same pass, as its socket was
-    in the poll's out_set."""
+    in the poll's out_set. The snooper is in another room and the victim
+    types nothing, so the snooper has no output of its own before the
+    output pass: only a due test made during the walk sends it."""
     s_peer, s_d, snooper = _player(lockstep, "Lockspy")
     v_peer, v_d, victim = _player(lockstep, "Lockvictim")
+    t_peer, t_d, talker = _player(lockstep, "Locktalker")
     try:
-        assert merc.descriptor_list == [v_d, s_d]  # newest first: the victim is walked first
+        snooper.in_room.get(snooper)
+        _room(FAR_ROOM).put(snooper)
+        # newest first: the talker, then the victim, then the snooper
+        assert merc.descriptor_list == [t_d, v_d, s_d]
         v_d.snoop_by = s_d
-        v_peer.sendall(b"say watched\r\n")
+        t_peer.sendall(b"say watched\r\n")
         time.sleep(0.05)
         lockstep.step()
-        assert b"You say 'watched'" in _read(v_peer)
+        assert b"Locktalker says 'watched'" in _read(v_peer)
         seen = _read(s_peer)
         assert b"Lockvictim> " in seen
-        assert b"You say 'watched'" in seen
+        assert b"Locktalker says 'watched'" in seen
         assert discord.drain() == []
     finally:
         v_d.snoop_by = None
-        _gone(victim, snooper)
+        _gone(victim, snooper, talker)
 
 
 def test_a_lost_link_shows_in_the_pass_its_socket_closed_with_one_prompt(lockstep, discord):
@@ -643,7 +650,89 @@ def test_the_poll_sends_output_only_outside_lockstep(lockstep, discord):
     server.poll_sends = False
     server.poll()
     assert _read(peer, 0.1) == b""
+    assert server.out_set == {d}  # lockstep: the pass's snapshot
     server.poll_sends = True
     server.poll()
     assert b"Between passes." in _read(peer)
+    # Real time: the poll's own writes would make a snapshot stale, so it
+    # keeps none, and the output pass takes a fresh select.
+    assert server.out_set is None
+    assert discord.drain() == []
+
+
+def _fill(sock):
+    """Send until the socket can take no more."""
+    try:
+        while True:
+            sock.send(b"x" * 65536)
+    except BlockingIOError:
+        pass
+
+
+def test_real_time_keeps_a_client_whose_socket_the_poll_left_full(
+    lockstep, discord, monkeypatch
+):
+    """One real-time comm.game_loop iteration (no harness). miniboa's poll
+    writes waiting output itself (poll_sends on), after its select. A
+    snapshot of writable sockets taken before those writes is stale, so
+    the real-time output pass takes a fresh select (game_pulse() with no
+    out_set), as before Task 7. A socket the poll left full keeps its
+    client and the pass's new output for a later pass. Writing to it
+    would fail with EAGAIN and drop the player (stock's failed
+    write_to_descriptor). Stock never writes between its select and its
+    output pass; only lockstep, where the poll sends nothing, uses the
+    poll's snapshot."""
+    server = lockstep.server
+    peer = lockstep.connect(rcvbuf=4096)
+    lockstep.step()
+    [d] = merc.descriptor_list
+    d.sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 4096)
+    lockstep.step()  # greeted
+    _read(peer)
+
+    monkeypatch.setattr(comm, "lockstep_sock", None)  # real time
+    for name in ("PYROM_HARNESS", "PYROM_EPOCH", "PYROM_LOCKSTEP_PORT"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(comm, "done", False)
+    monkeypatch.setattr(comm, "shutdown_reason", None)
+    monkeypatch.setattr(merc, "boot_time", merc.boot_time)
+    monkeypatch.setattr(comm.db, "boot_db", lambda: None)
+    monkeypatch.setattr(comm.instance, "save", lambda: None)
+    monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: None)
+    monkeypatch.setattr(comm.lifecycle, "on_shutdown", lambda *a, **k: None)
+    monkeypatch.setattr(update, "previous_pulse", 0)
+    monkeypatch.setattr(update, "get_precise_time", lambda: 10_000)  # a pass is due now
+    server.poll_sends = True
+
+    d.send("Held output.\n")  # waiting: the real-time poll writes it
+    real_poll = server.poll
+
+    def poll():
+        real_poll()
+        # The poll's writes can leave the socket full. Fill it here, after
+        # the poll's select, so that is certain.
+        _fill(d.sock)
+        d.send("After the poll.\n")  # this pass's new output
+
+    real_pulse = comm.game_pulse
+    passes = []
+
+    def pulse(*args, **kwargs):
+        passes.append((args, kwargs))
+        real_pulse(*args, **kwargs)
+        comm.done = True  # one iteration
+
+    monkeypatch.setattr(server, "poll", poll)
+    monkeypatch.setattr(comm, "game_pulse", pulse)
+
+    comm.game_loop(server)
+
+    assert len(passes) == 1
+    assert d.active and d in merc.descriptor_list
+    assert "After the poll." in d.send_buffer
+    assert b"Held output." in _read(peer)  # the poll's write, then the fill
+
+    comm.game_pulse()  # drained: the next pass sends it
+    assert d.send_buffer == ""
+    assert b"After the poll." in _read(peer)
     assert discord.drain() == []
