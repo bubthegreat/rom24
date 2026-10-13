@@ -363,3 +363,73 @@ def test_a_give_up_is_noted_on_the_last_step():
     session = Noted({line: ["Spell failed."]})
     step = _spells.Sweep(session, 30, 1000).cast(_spells.CLERIC, "cure blindness", _spells.casts("cure blindness", 30)[0])
     assert step.note.startswith("Task 13: GAVE UP after %d tries" % _spells.TRIES)
+
+
+class _TickSession(_Scripted):
+    """A scripted session for tick_section. Every step has a note. The
+    cast lines answer from the script; each tick step's stock text is
+    ``tick_text`` (the same for every step)."""
+
+    def __init__(self, answers, tick_text=""):
+        super().__init__(answers)
+        self.tick_text = tick_text
+        self.last = {}  # line -> the last step made for it
+        self.steps = []
+
+    def cmd(self, who, line):
+        step = super().cmd(who, line)
+        step.note = ""
+        self.last[line] = step
+        return step
+
+    def step(self, n=1):
+        Recorder.step(self, n)
+        step = _Step(self.tick_text)
+        step.note = ""
+        self.steps.append(step)
+        return step
+
+
+PLAGUE = "cast plague %s" % _spells.MOB_KW
+PLAGUE_LANDS = "The kitten screams in agony as plague sores erupt from its skin."
+POISON_LANDS = "You feel very sick."
+EVERY_TICK_TEXT = "\n".join(_spells.TICK_TEXTS)
+
+
+def test_the_tick_section_notes_a_cast_that_never_lands():
+    """Wave 4 parked minor 6: the for/else in tick_section. A cast whose
+    landing text stock never shows runs TRIES times, and its last step
+    gets the GAVE UP note. A cast that lands at once gets no note."""
+    session = _TickSession({PLAGUE: ["Spell failed."], "cast poison self": [POISON_LANDS]}, EVERY_TICK_TEXT)
+    _spells.tick_section(_spells.Sweep(session, 30, 1000))
+    assert session.seen[PLAGUE] == _spells.TRIES
+    assert session.last[PLAGUE].note == (
+        "Task 13: GAVE UP after %d tries; stock never showed %r."
+        % (_spells.TRIES, "screams in agony as plague sores erupt")
+    )
+    assert session.seen["cast poison self"] == 1
+    assert session.last["cast poison self"].note == ""
+
+
+def test_the_tick_section_notes_the_tick_cap():
+    """Wave 4 parked minor 6: the tick cap. When stock never shows every
+    TICK_TEXTS line, the ticks stop at TICK_CAP, and the last tick step
+    names the lines that never came."""
+    session = _TickSession({PLAGUE: [PLAGUE_LANDS], "cast poison self": [POISON_LANDS]}, "")
+    _spells.tick_section(_spells.Sweep(session, 30, 1000))
+    per_tick = _spells.TICK // _spells.TICK_STEP
+    assert len(session.steps) == _spells.TICK_CAP * per_tick
+    assert session.steps[-1].note == "Task 13: the ticks stopped at TICK_CAP without %s." % sorted(
+        _spells.TICK_TEXTS
+    )
+    assert all(step.note == "" for step in session.steps[:-1])
+
+
+def test_the_tick_section_stops_after_ticks_once_every_line_came():
+    """With every TICK_TEXTS line seen, the ticks stop after TICKS ticks,
+    and no step gets a note."""
+    session = _TickSession({PLAGUE: [PLAGUE_LANDS], "cast poison self": [POISON_LANDS]}, EVERY_TICK_TEXT)
+    _spells.tick_section(_spells.Sweep(session, 30, 1000))
+    assert len(session.steps) == _spells.TICKS * (_spells.TICK // _spells.TICK_STEP)
+    assert all(step.note == "" for step in session.steps)
+    assert session.last[PLAGUE].note == "" and session.seen[PLAGUE] == 1
