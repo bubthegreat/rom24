@@ -1,9 +1,14 @@
 """Diffs that are allowed, each for a stated reason.
 
-``Allow(scenario_glob, port_lines, stock_lines, reason, kind="*")``
-covers one diff hunk when all of these match:
+``Allow(scenario_glob, port_lines, stock_lines, reason, kind="*",
+step="*")`` covers one diff hunk when all of these match:
 
 - ``scenario_glob`` matches the scenario name (fnmatch);
+- ``step`` matches the label of the step the hunk is in (fnmatch; a
+  command step's label is "<player>: <line>", for example
+  "Hearer: auction"). The default "*" is any step. Use it to keep an Allow
+  whose lines could also appear elsewhere (a lone prompt, a timing line)
+  to the step that the ruling is about;
 - ``kind`` matches the hunk kind ("changed", "port only", "stock only",
   "rng", "timing"; fnmatch, so "*" is any kind). A kind that matches none
   of them is refused;
@@ -130,8 +135,11 @@ class Allow:
     stock_lines: tuple
     reason: str
     kind: str = "*"
+    step: str = "*"
 
     def __post_init__(self):
+        if not isinstance(self.step, str) or not self.step:
+            raise ValueError("Allow step must be a step-label glob (\"*\" for any step): %r" % (self.step,))
         for name in ("port_lines", "stock_lines"):
             side = getattr(self, name)
             if not isinstance(side, (list, tuple)) or not all(isinstance(rx, str) for rx in side):
@@ -151,7 +159,11 @@ class Allow:
             except re.error as exc:
                 raise ValueError("bad regex %r in Allow: %s" % (pattern, exc)) from None
 
-    def covers(self, scenario, hunk):
+    def covers(self, scenario, hunk, step=None):
+        """``step`` is the label of the hunk's step (StepRecord.label); an
+        Allow with a step glob other than "*" covers no hunk without one."""
+        if self.step != "*" and (step is None or not fnmatch.fnmatchcase(step, self.step)):
+            return False
         return (
             fnmatch.fnmatchcase(scenario, self.scenario_glob)
             and fnmatch.fnmatchcase(hunk.kind, self.kind)
@@ -194,7 +206,7 @@ class LineEndAllow:
                 '"Line ends" ruling: %r' % (MIN_QUOTE, self.reason)
             )
 
-    def covers(self, scenario, hunk):
+    def covers(self, scenario, hunk, step=None):
         if not fnmatch.fnmatchcase(scenario, self.scenario_glob) or hunk.kind != self.kind:
             return False
         if not hunk.port or len(hunk.port) != len(hunk.stock):
@@ -205,10 +217,11 @@ class LineEndAllow:
         )
 
 
-def find(scenario, hunk, allows=None):
-    """The first Allow that covers ``hunk``, or None."""
+def find(scenario, hunk, allows=None, step=None):
+    """The first Allow that covers ``hunk`` (in the step labelled
+    ``step``), or None."""
     for allow in ALLOWS if allows is None else allows:
-        if allow.covers(scenario, hunk):
+        if allow.covers(scenario, hunk, step):
             return allow
     return None
 
@@ -264,9 +277,9 @@ _GUILD = (
     'PORT-DESIGN. Stock bugs the port fixes: "`guild` tells the new member". Stock act_wiz.c do_guild '
     "224-225 builds the new member's message but never sends it."
 )
-_IMM_TOOLS = (
-    'PORT-DESIGN. Port extras kept: "The immortal tools `apickle`, `debug`, `freset`" ... "`sset`". The '
-    "help entry documents the kept tool; stock has no such help."
+_PORT_HELPS = (
+    'PORT-DESIGN. The "Port-only helps" ruling: "help entries the port adds for its own or stock immortal '
+    'commands (for example DEBUG, SSET, OWHERE) are kept as port design". Stock has no such help.'
 )
 
 
@@ -277,8 +290,10 @@ def _exact(*lines):
 ALLOWS += [
     # socials, "stroke self": stock's others_auto is "# ", the port's is
     # empty, so the room hears nothing (step 292).
-    Allow("socials", [], _exact("# ", "") + [_PROMPT], _STROKE_CONSPIRE, kind="stock only"),
-    Allow("socials", ["no output"], ["output at passes 1"], _STROKE_CONSPIRE, kind="timing"),
+    Allow("socials", [], _exact("# ", "") + [_PROMPT], _STROKE_CONSPIRE, kind="stock only", step="Socactor: stroke self"),
+    Allow(
+        "socials", ["no output"], ["output at passes 1"], _STROKE_CONSPIRE, kind="timing", step="Socactor: stroke self"
+    ),
     # socials, "conspire self": stock reads the lines one off (step 717).
     Allow(
         "socials",
@@ -286,6 +301,7 @@ ALLOWS += [
         _exact("# "),
         _STROKE_CONSPIRE,
         kind="changed",
+        step="Socactor: conspire self",
     ),
     Allow(
         "socials",
@@ -293,20 +309,37 @@ ALLOWS += [
         _exact("Socactor is paranoid enough to distrust even himself. "),
         _STROKE_CONSPIRE,
         kind="changed",
+        step="Socactor: conspire self",
     ),
     # communication, an empty "auction" (steps 122 and 125): stock also
     # sends "You auction ''" and "<name> auctions ''" with its prompt.
-    Allow("communication", [], _exact("Hearer auctions ''", "") + [_PROMPT], _AUCTION, kind="stock only"),
-    Allow("communication", [], _exact("Hearer auctions ''"), _AUCTION, kind="stock only"),
-    Allow("communication", [], [_PROMPT], _AUCTION, kind="stock only"),
-    Allow("communication", [], _exact("You auction ''"), _AUCTION, kind="stock only"),
-    Allow("communication", ["no output"], ["output at passes 1"], _AUCTION, kind="timing"),
+    Allow(
+        "communication",
+        [],
+        _exact("Hearer auctions ''", "") + [_PROMPT],
+        _AUCTION,
+        kind="stock only",
+        step="Hearer: auction",
+    ),
+    Allow("communication", [], _exact("Hearer auctions ''"), _AUCTION, kind="stock only", step="Hearer: auction"),
+    Allow("communication", [], [_PROMPT], _AUCTION, kind="stock only", step="Hearer: auction"),
+    Allow("communication", [], _exact("You auction ''"), _AUCTION, kind="stock only", step="Hearer: auction"),
+    Allow("communication", ["no output"], ["output at passes 1"], _AUCTION, kind="timing", step="Hearer: auction"),
     # communication, "guild <name> rom" (steps 175 and 176): the port tells
     # the new member, with its prompt.
-    Allow("communication", _exact("You are now a member of clan Rom.", "") + [_PROMPT], [], _GUILD, kind="port only"),
-    Allow("communication", ["output at passes 1"], ["no output"], _GUILD, kind="timing"),
-    # help_keywords, the port-only helps for two kept immortal tools
-    # (steps 668 and 671).
+    Allow(
+        "communication",
+        _exact("You are now a member of clan Rom.", "") + [_PROMPT],
+        [],
+        _GUILD,
+        kind="port only",
+        step="Harnessimp: guild * rom",
+    ),
+    Allow(
+        "communication", ["output at passes 1"], ["no output"], _GUILD, kind="timing", step="Harnessimp: guild * rom"
+    ),
+    # help_keywords, the helps the port adds for immortal commands: its own
+    # debug and sset, and stock's owhere (steps 668, 670 and 671).
     Allow(
         "help_keywords",
         _exact(
@@ -316,8 +349,30 @@ ALLOWS += [
             "Safely execute commands and get valuable debugging information.",
         ),
         _exact("No help on that word."),
-        _IMM_TOOLS,
+        _PORT_HELPS,
         kind="changed",
+        step="Harnessimp: help debug",
+    ),
+    Allow(
+        "help_keywords",
+        _exact(
+            "OWHERE",
+            "Syntax: owhere <key word>",
+            "",
+            "owhere command will allow you to find the vnum and location of keywords.  The",
+            "result is the short description, vnum, and then the room or mob that carries It",
+            "along with the room vnum.",
+            "",
+            "<551hp 218m 454mv> owhere vorpal",
+            "  1) the Vorpal Blade (10407) is carried by skeletal warrior [Room 10426]",
+            "  2) the Vorpal Blade (10407) is carried by skeletal warrior [Room 10428]",
+            "",
+            "see also: OLOAD",
+        ),
+        _exact("No help on that word."),
+        _PORT_HELPS,
+        kind="changed",
+        step="Harnessimp: help owhere",
     ),
     Allow(
         "help_keywords",
@@ -331,7 +386,8 @@ ALLOWS += [
             "(see also set)",
         ),
         _exact("No help on that word."),
-        _IMM_TOOLS,
+        _PORT_HELPS,
         kind="changed",
+        step="Harnessimp: help sset",
     ),
 ]

@@ -153,7 +153,8 @@ def analyze(run, allows=None):
 
         def add(player, hunk):
             hunk_id = "%d.%d" % (step.index, len(results) + 1)
-            results.append(HunkResult(hunk_id, step, player, hunk, allowlist.find(run.scenario, hunk, allows)))
+            allow = allowlist.find(run.scenario, hunk, allows, step=step.label)
+            results.append(HunkResult(hunk_id, step, player, hunk, allow))
 
         drift_start = False
         if step.rng is not None and step.rng.get("stock") != step.rng.get("port"):
