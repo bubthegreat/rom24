@@ -240,7 +240,7 @@ The live server had these on before. Now each one is off by default, which gives
 - Player-set text now prints exactly as typed (parity wave 5). This covers titles, descriptions, prompts, notes, aliases, `smote`, echoes, names set with `string` and the ban list. The escapes `[[` and `]]` in that text no longer print as `[` and `]`.
 - So text saved with the old escapes shows the brackets doubled. A title saved as `[[Hero]]` used to print `[Hero]`. Now it prints `[[Hero]]`.
 - `PYROM_COLOR_CODES=1` keeps the old reading. With it on, `[[` prints as `[`, `]]` prints as `]`, and colour codes turn into colours.
-- Before the rollout, you can scan a copy of the players volume (read-only) for colour codes and for the old escapes. This lists each pfile that holds `[[` or `]]`:
+- Before the rollout, you can scan a copy of the players volume (read-only) for the old escapes. This lists each pfile that holds `[[` or `]]` (it does not look for colour codes):
 
   ```bash
   grep -rlF -e '[[' -e ']]' <copy of the players volume>
@@ -322,7 +322,7 @@ The live server had these on before. Now each one is off by default, which gives
 
 - **A shared object id becomes two objects.** Two pfiles can hold the same object id (for example, a dupe left by a crash). Each character now gets its own object, as in stock: stock's fread_obj makes a new object for each pfile (save.c). The second character to log in gets a copy with a new id. So a crash dupe becomes two real items. Look for the INFO copy lines in section 3.
 - **Player-set text prints as typed.** See section 5. Old `[[` and `]]` escapes show doubled.
-- **`sockets` hides waiting characters it should not see.** A character at the password or break-connect prompt is now checked with stock's can_see, read from that character's saved pfile (act_wiz.c do_sockets 4059-4061). So a waiting character who is wizinvis or incognito above the viewer's level, or invisible, hidden or sneaking when the viewer cannot see that, is left out of the list.
+- **`sockets` hides waiting characters it should not see.** A character at the password or break-connect prompt is now checked with stock's can_see, read from that character's saved pfile (act_wiz.c do_sockets 4059-4061). So a waiting character can be left out of the list: one who is wizinvis above the viewer's level; one who is incognito above it while in another room than the viewer; one who is invisible or hidden when the viewer cannot see that; or, on a chance roll, one who is sneaking.
 - **Some mob containers refill less often.** A P reset (put an object in a container) is now skipped when the reset before it failed and the container is not lying in a room, for example one a mob carries. Stock does the same (db.c 1340-1348).
 - **The lost-link line lands on its own line.** When a player's link drops, others in the room see "<name> has lost <his/her> link." on a new line, as in stock (comm.c 733 and 1471-1476). Before, it could be glued to the end of their prompt.
 - **Output for a stalled client has no cap.** A client that stops reading keeps its queued output in memory until it disconnects (by ruling; stock closes such a link at 32000 bytes, comm.c 1485). Each queued message can take about twice its size in memory. Other players' commands still run each pulse.

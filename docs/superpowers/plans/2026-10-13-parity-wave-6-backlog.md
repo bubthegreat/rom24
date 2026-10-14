@@ -78,7 +78,7 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 12. **The worn-only case is not checked across save and reload** (Task 7; `tests/gameplay/test_wave5_pfile_ids.py` 489).
     - Stability round 1 runs the A-first order only. After the first load it becomes the "worn" case, which is tested in both orders.
     - Fix: add the reload and the B-first order.
-13. **The pfile_scan fixtures share key constants with the tool** (Task 8; `tests/tools/test_pfile_scan.py` 47-48, `_ED_KEY` and `_ITEMS_KEY`).
+13. **The pfile_scan fixtures share key constants with the tool** (Task 8; `tests/tools/test_pfile_scan.py` 49-50, `_ED_KEY` and `_ITEMS_KEY`).
     - The fixtures are hand-built JSON. None comes from the real save code.
     - Fix: build one fixture with the real save.
 14. **pfile_scan's child answers over stdout** (Task 8; `tools/pfile_scan.py` scan, `json.loads(proc.stdout)`).
