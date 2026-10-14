@@ -21,8 +21,10 @@ def do_score(ctx):
     ch.send(
         "You are %s%s, level %d, %d years old (%d hours).\n"
         % (
-            ch.name,
-            # Stock act_info.c 1410 copies the title as it is.
+            # Stock act_info.c 1407-1408 copies the name and the title as
+            # they are. A switched immortal's ch is the mob, whose name
+            # `string` can set.
+            terminal.as_typed(ch.name),
             "" if ch.is_npc() else terminal.as_typed(ch.title),
             ch.level,
             17 + game_utils.c_div(played + merc.current_time - logon, 72000),

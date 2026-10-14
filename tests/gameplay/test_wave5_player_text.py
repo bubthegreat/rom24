@@ -769,6 +769,17 @@ def snoop_o_rama_switched(w):
         w.mob.interpret("return")
 
 
+def score_switched(w):
+    """act_info.c do_score 1405-1411: "You are %s%s" names ch->name as it
+    is. Switched into a mob, ch is the mob, and `string` can set its name."""
+    w.mob.name = "]]n[[ wiremob"
+    w.imp.interpret("switch wiremob")
+    try:
+        return wire_text(w.d_imp, w.mob, "score"), "You are ]]n[[ wiremob, level "
+    finally:
+        w.mob.interpret("return")
+
+
 # --- ban sites (ban.c ban_site 205-218, 284; do_allow 297) ------------------
 
 
@@ -892,6 +903,7 @@ PATHS = [
     rstat_characters,
     rstat_objects,
     snoop_o_rama_switched,
+    score_switched,
 ]
 
 
