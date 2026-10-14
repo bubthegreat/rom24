@@ -273,18 +273,19 @@ The live server had these on before. Now each one is off by default, which gives
 ### 11. Scan for stale extra descriptions before deploying
 
 - An area change to an object's extra-description keywords can leave a stale copy on a carried object (wave 4 Task 5 fix rounds 2 and 3; parity wave 5, Task 8). An old build saved, with each carried object, a copy of its area index's extra descriptions at the end of the object's list. The current build saves only the object's own entries and marks the file `"ed_own_only": true`. A load of a marked file always adds the index's current list back, so marked files are never at risk. Only an unmarked file (not yet saved by this build) can go stale.
-- Before the rollout, and again after any area change to extra-description keywords that ships before every pfile has been saved by this build, scan the live pfiles, read only, against the current areas:
+- Before the rollout, and again after any area change to extra-description keywords that ships before every pfile has been saved by this build, scan the live pfiles, read only, against the current areas. Run it from a checkout of the build you are about to deploy (it reads that checkout's own `src/areas` and `src/packs`, never an inherited `PYROM_AREAS_DIR`/`PYROM_PACKS_DIR`), and point it at a copy of the players volume, never the live volume directly:
 
   ```bash
   uv run python -m tools.pfile_scan <copy of the players volume>
   ```
 
-  Run it against a copy of the players volume, never the live volume directly. It writes nothing either way.
+  It writes nothing outside one temporary directory it makes and deletes itself, inside and out: nothing in the checkout, nothing in the scanned copy, and nothing in the account that runs it (not even that account's own `~/.rom24` logs or `~/rom24`), even if that account's environment already points `PYROM_PLAYER_DIR`, `PYROM_WORLD_DIR` or `PYROM_SYSTEM_DIR` at the real, live paths. A directory that does not exist is an error (exit 2), not a silent, falsely clean report.
 
-- The scan lists three kinds of unmarked object file (`tools/pfile_scan.py`; the tool's docstring explains how each is found):
+- The scan lists three kinds of unmarked object file (an object file is unmarked when `"ed_own_only"` is not `true` inside its `"__class__/rom24.handler_item.Items"` object; a marker anywhere else in the file, or set to `false`, also reads as unmarked, the same as the load):
   - **OWN ENTRIES BEFORE A COPY**: the index has extra descriptions, and the file's list has entries before a tail whose keywords match the index's. These are objects with own entries, and also how a stale entry left by a removed keyword looks. They warn in the log on load only when the copy's text differs from the index's current text; otherwise they load silently. Check each by hand.
   - **NO INDEX COPY AT THE END**: the file's list does not end in the index's keywords at all. These warn in the log on every load, and the load keeps the stale copy.
   - **INDEX HAS NONE**: the index has no extra descriptions, but the file's list is not empty. This is how "every keyword removed" looks. It does not warn in the log.
+  After the three sections, the scan also prints how many object files it read and how many it skipped, naming each skipped file and why ("no Items object", or "no index for vnum V" -- the load drops such an object for good, so these need the same look as a flagged file), before the final flagged count.
 - **Hand fix**, for one object the scan lists:
   - Edit only while the character is offline. A saving character overwrites the file.
   - The file is `<PLAYER_DIR>/<first letter>/<Name>/inventory/<id>-item.json`.
