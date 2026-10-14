@@ -46,16 +46,18 @@ def do_sockets(ctx):
     count = 0
     lines = []
     for d in merc.descriptor_list:
-        # Stock act_wiz.c do_sockets: d->character != NULL && can_see(ch,
-        # d->character) && name filter. Stock's d->character is always the
-        # fully loaded CHAR_DATA (load_char_obj runs at CON_GET_NAME), so
-        # can_see() always applies. The port loads the pfile only after the
-        # password; before then d.character is a nanny.CharDummy with a
-        # name but no visibility fields (no invis_level, no is_npc()). It
-        # still has a name at any connected state, so it is listed like any
-        # other character; only the can_see() test is skipped for it.
-        is_dummy = isinstance(d.character, nanny.CharDummy)
-        if d.character is not None and (is_dummy or ch.can_see(d.character)) and (
+        # Stock act_wiz.c do_sockets 4059-4061: d->character != NULL &&
+        # can_see(ch, d->character) && the name filter, in that order, so
+        # can_see (and its sneak roll) runs before the name is checked.
+        # Stock's d->character is the loaded character from CON_GET_NAME on
+        # (comm.c 1581). The port loads the pfile only after the password:
+        # d.character is a nanny.CharDummy at the password and break-connect
+        # prompts, and can_see reads the saved character through its
+        # pfile_view (no view: the pfile cannot be read; listed).
+        seen = d.character
+        if isinstance(seen, nanny.CharDummy):
+            seen = seen.pfile_view()
+        if d.character is not None and (seen is None or ch.can_see(seen)) and (
             not arg
             or game_utils.is_name(arg, d.character.name)
             or (d.original and game_utils.is_name(arg, d.original.name))

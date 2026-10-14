@@ -13,9 +13,11 @@ the CharDummy (AttributeError) with any connection at the password prompt.
 Wave 3 task 3 item 2: stock do_sockets lists every descriptor with a
 character, by name, at any connected state -- that includes a CharDummy at
 the password prompt, since stock's d->character is always a real loaded
-CHAR_DATA there. Only the can_see() test is skipped for it (it has no
-visibility fields). do_restore ("restore all") is unrelated behavior
-(spec item 2 names only do_sockets), so it still skips the CharDummy.
+CHAR_DATA there. Wave 5 Task 11: can_see() now runs on the saved
+character too, read from the pfile (nanny.CharDummy.pfile_view;
+tests/gameplay/test_diff_connections.py). do_restore ("restore all") is
+unrelated behavior (spec item 2 names only do_sockets), so it still skips
+the CharDummy.
 """
 from helpers import make_pc, run
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)

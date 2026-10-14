@@ -1,4 +1,5 @@
 import hashlib
+import json
 import os
 import string
 import logging
@@ -38,9 +39,95 @@ class CharDummy:
         self.desc = None
         self.stub = None
         self.failed_attempts = 0
+        self._view = None
 
     def send(self, pstr):
         pass
+
+    def pfile_view(self):
+        """The saved character, as stock's d->character holds it here, for
+        can_see (act_wiz.c do_sockets 4059). Read from player.json at the
+        first call and kept; None when the pfile cannot be read."""
+        if self._view is None:
+            self._view = PfileView.read(self.name)
+        return self._view
+
+
+def _decoded(value):
+    """One pfile field, decoded the way Pc.load decodes the whole file."""
+    return json.loads(json.dumps(value), object_hook=instance.from_json)
+
+
+class PfileView(handler_pc.Pc):
+    """Stock's d->character at the password and break-connect prompts, as
+    can_see reads it.
+
+    Stock CON_GET_NAME calls load_char_obj (comm.c 1581), so from then on
+    d->character is the saved character, and do_sockets asks can_see of it
+    (act_wiz.c 4059). can_see (handler.c 2440-2488) reads the victim's
+    invis and incog levels, its room (fread_char "Room", save.c 1036-1043,
+    sets in_room though no room lists the character), its affect bits
+    (AfBy), and for the sneak roll its sneak skill, dexterity and level.
+    The port reads the pfile only after the password (a CharDummy holds
+    the login stub), so this view reads just those fields from
+    player.json, and the real Pc methods (get_skill, stat, is_affected)
+    work on them. It skips Pc.__init__: it is on no list, holds no object,
+    has no descriptor and is never saved. Stock reads the pfile at the
+    name; the view reads it at the first sockets, so a save in between
+    (the same character playing on another connection) is seen.
+    """
+
+    def __init__(self, name, fields):  # Pc.__init__ is skipped on purpose (see above)
+        self.name = fields.get("name") or name
+        self.instance_id = None  # registered nowhere
+        self.desc = None
+        self.act = _decoded(fields.get("act")) or bit.Bit(
+            merc.PLR_NOSUMMON, [tables.act_flags, tables.plr_flags]
+        )
+        self.affected_by = _decoded(fields.get("affected_by")) or bit.Bit(flags=tables.affect_flags)
+        self.affected = []
+        self._trust = fields.get("_trust") or 0
+        self.level = fields.get("level") or 0
+        self.invis_level = fields.get("invis_level") or 0
+        self.incog_level = fields.get("incog_level") or 0
+        self._race = fields.get("_race") or "human"
+        self._guild = fields.get("_guild") or "mage"  # stock fread_char leaves new_char's class 0
+        self.perm_stat = list(fields.get("perm_stat") or [13] * merc.MAX_STATS)
+        self.mod_stat = list(fields.get("mod_stat") or [0] * merc.MAX_STATS)
+        self.condition = list(fields.get("condition") or [0, 48, 48, 48])
+        self.learned = dict(fields.get("learned") or {})
+        self._read_learned()
+        self.daze = 0  # stock fread_char never reads daze: new_char's 0
+        self._fighting = None  # stock saves no fight (save.c 225-226)
+        self._view_room = None
+        vnum = fields.get("_room_vnum")
+        if vnum is not None:
+            ids = instance.instances_by_room.get(vnum) or instance.instances_by_room.get(merc.ROOM_VNUM_LIMBO)
+            self._view_room = instance.rooms.get(ids[0]) if ids else None
+
+    @property
+    def in_room(self):
+        return self._view_room
+
+    def __del__(self):
+        # Pc.__del__ unregisters a Pc by its instance id. A view has none,
+        # and the character it shows may be playing on another connection.
+        pass
+
+    def __repr__(self):
+        return "<PfileView: %s>" % self.name
+
+    @classmethod
+    def read(cls, name):
+        path = os.path.join(handler_pc.pfile_dir(name), "player.json")
+        try:
+            with open(path, "r") as fp:
+                raw = json.load(fp)
+            (fields,) = raw.values()
+            return cls(name, fields)
+        except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
+            logger.error("Could not read the pfile of %s for sockets: %s", name, exc)
+            return None
 
 
 def check_parse_name(name):
