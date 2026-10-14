@@ -8,6 +8,7 @@ from rom24 import api
 from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 def do_rstat(ctx):
@@ -57,11 +58,13 @@ def do_rstat(ctx):
     for rch_id in location.people:
         rch = instance.characters[rch_id]
         if ch.can_see(rch):
-            ch.send(" " + game_utils.read_word(rch.name)[1])
+            # Stock act_wiz.c 1165-1166 and 1174-1175 copy the first word
+            # of each name as it is; `string` can set it: as typed.
+            ch.send(" " + terminal.as_typed(game_utils.read_word(rch.name)[1]))
     ch.send(".\nObjects:   ")
     for obj_id in location.items:
         obj = instance.items[obj_id]
-        ch.send(" " + game_utils.read_word(obj.name)[1])
+        ch.send(" " + terminal.as_typed(game_utils.read_word(obj.name)[1]))
     ch.send(".\n")
     for door, pexit in enumerate(location.exit):
         if pexit:

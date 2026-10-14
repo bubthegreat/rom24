@@ -563,7 +563,10 @@ def _snoop_output(d):
     d.snoop_text = []
     if snooped and _queued_output(d) and d.snoop_by is not None:
         if d.character is not None:
-            d.snoop_by.send(d.character.name)
+            # Stock 1293-1294 copy the name as it is. A switched
+            # immortal's character is the mob, whose name `string` can
+            # set: as typed.
+            d.snoop_by.send(terminal.as_typed(d.character.name))
         d.snoop_by.send("> ")
         d.snoop_by.send(snooped)
 

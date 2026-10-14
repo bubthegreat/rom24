@@ -652,6 +652,48 @@ def locate_object_carrier(w):
     return _imp_sees(w, "cast 'locate object' wireitem"), "One is carried by %s\r\n" % TEXT
 
 
+def act_d_container(w):
+    """comm.c act_new 2533-2541: $d is one_argument(arg2), the first word
+    of a container's name (which `string` can set), copied as it is."""
+    bag = spawn_item(BAG, w.mort.in_room)
+    bag.name = "]]b[[ wirebag"
+    bag.value[1] = merc.CONT_CLOSED
+    w.mort.interpret("get wireitem")
+    return _mort_sees(w, "put wireitem wirebag"), "The ]]b[[ is closed.\r\n"
+
+
+def rstat_characters(w):
+    """act_wiz.c do_rstat 1158-1170: the first word of each character's
+    name in the room, copied as it is."""
+    w.mob.name = "]]n[[ wiremob"
+    return _imp_sees(w, "stat room"), " ]]n[["
+
+
+def rstat_objects(w):
+    """act_wiz.c do_rstat 1171-1177: the first word of each object's name
+    in the room, copied as it is."""
+    w.item.name = "]]o[[ wireitem"
+    return _imp_sees(w, "stat room"), " ]]o[["
+
+
+def snoop_o_rama_switched(w):
+    """comm.c process_output 1290-1296: the snooper gets d->character's
+    name, which is the mob's while an immortal is switched into it."""
+    w.mob.name = "]]n[[ wiremob"
+    w.imp.interpret("switch wiremob")
+    d = w.d_imp
+    try:
+        d.snoop_by = w.d_wiz
+        w.mob.send("hello\n")
+        w.d_wiz.send_buffer = ""
+        d.fcommand = True
+        comm.process_output(d)
+        return w.d_wiz.send_buffer, "]]n[[ wiremob> "
+    finally:
+        d.snoop_by = None
+        w.mob.interpret("return")
+
+
 # --- ban sites (ban.c ban_site 205-218, 284; do_allow 297) ------------------
 
 
@@ -766,6 +808,10 @@ PATHS = [
     jukebox_list,
     identify_name,
     locate_object_carrier,
+    act_d_container,
+    rstat_characters,
+    rstat_objects,
+    snoop_o_rama_switched,
 ]
 
 

@@ -199,11 +199,13 @@ def _act_code(code, ch, arg1, arg2, to):
         if isinstance(item, handler_item.Items):
             return terminal.as_typed(state_checks.OPERS(to, item))
     elif code == "d":
-        # Stock: "door" for a NULL or empty arg2, else one_argument(arg2).
+        # Stock: "door" for a NULL or empty arg2, else one_argument(arg2)
+        # (comm.c act_new 2533-2541), copied as it is: a container's name
+        # (do_put, do_get) is what `string` set, so it goes in as typed.
         if not arg2:
             return "door"
         if isinstance(arg2, str):
-            return game_utils.read_word(arg2)[1]
+            return terminal.as_typed(game_utils.read_word(arg2)[1])
     logger.error("BUG: Act: bad code $%s, or a bad argument for it.", code)
     return _ACT_BAD
 
