@@ -6,6 +6,7 @@ from rom24 import api
 from rom24 import merc
 from rom24 import interp
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 def do_smote(ctx):
@@ -23,7 +24,8 @@ def do_smote(ctx):
     if ch.name not in argument:
         ch.send("You must include your name in an smote.\n")
         return
-    ch.send(argument + "\n")
+    # Stock act_wiz.c 368, 378 and 432 send the text as typed.
+    ch.send(terminal.as_typed(argument) + "\n")
     for vch_id in ch.in_room.people:
         vch = instance.characters[vch_id]
         if vch.desc is None or vch == ch:
@@ -36,7 +38,7 @@ def do_smote(ctx):
         matches = 0
         start = argument.find(vch.name)
         if start < 0:
-            vch.send(argument + "\n")
+            vch.send(terminal.as_typed(argument) + "\n")
             continue
         # temp is the text before the name; `name` walks vch->name.
         temp = argument[:start]
@@ -67,7 +69,7 @@ def do_smote(ctx):
             temp += last + letter
             last = ""
             name = 0
-        vch.send(temp + "\n")
+        vch.send(terminal.as_typed(temp) + "\n")
     return
 
 

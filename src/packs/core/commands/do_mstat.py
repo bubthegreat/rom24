@@ -11,6 +11,7 @@ from rom24 import db
 from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 def do_mstat(ctx):
@@ -25,7 +26,9 @@ def do_mstat(ctx):
     if not victim:
         ch.send("They aren't here.\n")
         return
-    ch.send("Name: %s\n" % victim.name)
+    # Stock act_wiz.c 1545-1697 copies the names and descriptions as they
+    # are; `string` can set a mob's, so they go in as typed.
+    ch.send("Name: %s\n" % terminal.as_typed(victim.name))
     # Stock pIndexData->new_format. Every JSON area mob is new format.
     new_format = victim.is_npc() and getattr(
         instance.npc_templates.get(victim.vnum), "new_format", True
@@ -118,7 +121,7 @@ def do_mstat(ctx):
                 const.attack_table[victim.dam_type].noun,
             )
         )
-    ch.send("Fighting: %s\n" % (victim.fighting.name if victim.fighting else "(none)"))
+    ch.send("Fighting: %s\n" % (terminal.as_typed(victim.fighting.name) if victim.fighting else "(none)"))
     if not victim.is_npc():
         ch.send(
             "Thirst: %d  Hunger: %d  Full: %d  Drunk: %d\n"
@@ -167,9 +170,9 @@ def do_mstat(ctx):
     ch.send(
         "Master: %s  Leader: %s  Pet: %s\n"
         % (
-            instance.characters[victim.master].name if victim.master else "(none)",
-            instance.characters[victim.leader].name if victim.leader else "(none)",
-            instance.characters[victim.pet].name if victim.pet else "(none)",
+            terminal.as_typed(instance.characters[victim.master].name) if victim.master else "(none)",
+            terminal.as_typed(instance.characters[victim.leader].name) if victim.leader else "(none)",
+            terminal.as_typed(instance.characters[victim.pet].name) if victim.pet else "(none)",
         )
     )
     # Stock act_wiz.c 1695-1697 prints the long description as it is: in a
@@ -177,7 +180,7 @@ def do_mstat(ctx):
     long_descr = victim.long_descr
     ch.send(
         "Short description: %s\nLong  description: %s"
-        % (victim.short_descr, long_descr if long_descr else "(none)\n")
+        % (terminal.as_typed(victim.short_descr), terminal.as_typed(long_descr) if long_descr else "(none)\n")
     )
     if victim.is_npc() and victim.spec_fun is not None:
         ch.send("Mobile has special procedure %s.\n" % victim.spec_fun.__name__)

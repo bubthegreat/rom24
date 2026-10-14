@@ -43,7 +43,7 @@ def do_tell(ctx):
             victim,
             merc.TO_CHAR,
         )
-        buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), terminal.as_typed(argument))
+        buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(argument))
         # Stock act_comm.c do_tell: buf[0] = UPPER(buf[0]) ("Someone").
         victim.buffer.append(buf[:1].upper() + buf[1:])
         return
@@ -74,7 +74,7 @@ def do_tell(ctx):
             victim,
             merc.TO_CHAR,
         )
-        buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), terminal.as_typed(argument))
+        buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(argument))
         # Stock act_comm.c do_tell: buf[0] = UPPER(buf[0]) ("Someone").
         victim.buffer.append(buf[:1].upper() + buf[1:])
         return

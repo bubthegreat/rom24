@@ -9,6 +9,7 @@ from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import handler_game
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 def do_group(ctx):
@@ -17,18 +18,21 @@ def do_group(ctx):
     argument, arg = game_utils.read_word(argument)
     if not arg:
         leader = instance.characters.get(ch.leader, ch) if ch.leader else ch
-        ch.send("%s's group:\n" % state_checks.PERS(leader, ch))
+        # Stock act_comm.c 1710 and 1718-1727 copy the names as they are; a
+        # mob's short description (which `string` can set) goes in as
+        # typed, padded first, so its width stays stock's.
+        ch.send("%s's group:\n" % terminal.as_typed(state_checks.PERS(leader, ch)))
 
         # Stock act_comm.c do_group (1713-1727) walks char_list, newest
         # first, and prints capitalize(PERS(gch, ch)).
         for gch in reversed(list(instance.characters.values())):
             if gch.is_same_group(ch):
                 ch.send(
-                    "[[%2d %s]] %-16s %4d/%4d hp %4d/%4d mana %4d/%4d mv %5d xp\n"
+                    "[[%2d %s]] %s %4d/%4d hp %4d/%4d mana %4d/%4d mv %5d xp\n"
                     % (
                         gch.level,
                         "Mob" if state_checks.IS_NPC(gch) else gch.guild.who_name,
-                        state_checks.PERS(gch, ch).capitalize(),
+                        terminal.as_typed("%-16s" % state_checks.PERS(gch, ch).capitalize()),
                         gch.hit,
                         gch.max_hit,
                         gch.mana,

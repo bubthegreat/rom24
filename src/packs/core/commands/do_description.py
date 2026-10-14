@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
+from rom24.miniboa import terminal
 
 
 def do_description(ctx):
@@ -29,7 +30,7 @@ def do_description(ctx):
             if cut >= 0:
                 ch.description = desc[: cut + 1]
                 ch.send("Your description is:\n")
-                ch.send(ch.description)
+                ch.send(terminal.as_typed(ch.description))
                 return
             ch.description = ""
             ch.send("Description cleared.\n")
@@ -47,8 +48,9 @@ def do_description(ctx):
 
     # Stock 2484: the description is never NULL, so an empty one prints
     # nothing (the "(None)." branch never runs).
+    # Stock 2483-2484 (and 2449-2450 above): the description as typed.
     ch.send("Your description is:\n")
-    ch.send(desc)
+    ch.send(terminal.as_typed(desc))
     return
 
 api.register("description", do_description, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

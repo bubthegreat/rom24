@@ -182,19 +182,22 @@ def _act_code(code, ch, arg1, arg2, to):
             # pass reads "[[" and "]]" in sent text, so the text goes in
             # escaped (terminal.as_typed) and prints as written.
             return terminal.as_typed(text)
+    # $n, $N, $p and $P: stock copies the name or short description as it
+    # is (comm.c act_new 2512-2531). `string` can set a mob's or an
+    # object's, so they go in as typed too.
     elif code == "n":
-        return state_checks.PERS(ch, to)
+        return terminal.as_typed(state_checks.PERS(ch, to))
     elif code in ("e", "m", "s"):
         return _pronoun(code, ch)
     elif code in ("N", "E", "M", "S"):
         if isinstance(arg2, living.Living):
             if code == "N":
-                return state_checks.PERS(arg2, to)
+                return terminal.as_typed(state_checks.PERS(arg2, to))
             return _pronoun(code.lower(), arg2)
     elif code in ("p", "P"):
         item = arg1 if code == "p" else arg2
         if isinstance(item, handler_item.Items):
-            return state_checks.OPERS(to, item)
+            return terminal.as_typed(state_checks.OPERS(to, item))
     elif code == "d":
         # Stock: "door" for a NULL or empty arg2, else one_argument(arg2).
         if not arg2:

@@ -7,6 +7,7 @@ from rom24 import state_checks
 from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
+from rom24.miniboa import terminal
 
 
 def do_score(ctx):
@@ -21,7 +22,8 @@ def do_score(ctx):
         "You are %s%s, level %d, %d years old (%d hours).\n"
         % (
             ch.name,
-            "" if ch.is_npc() else ch.title,
+            # Stock act_info.c 1410 copies the title as it is.
+            "" if ch.is_npc() else terminal.as_typed(ch.title),
             ch.level,
             17 + game_utils.c_div(played + merc.current_time - logon, 72000),
             game_utils.c_div(played + (merc.current_time - logon), 3600),

@@ -11,6 +11,7 @@ from rom24 import handler_item
 from rom24 import object_creator
 from rom24 import state_checks
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 # command that is similar to load
@@ -93,7 +94,9 @@ def do_clone(ctx):
         handler_game.act("$n has created $N.", ch, None, clone, merc.TO_ROOM)
         handler_game.act("You clone $N.", ch, None, clone, merc.TO_CHAR)
         handler_game.wiznet(
-            "$N clones %s." % clone.short_descr,
+            # Stock act_wiz.c 2423: the short description goes
+            # into the act format as typed.
+            "$N clones %s." % terminal.as_typed(clone.short_descr),
             ch,
             None,
             merc.WIZ_LOAD,

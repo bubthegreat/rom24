@@ -26,6 +26,7 @@ from rom24 import handler_item
 from rom24 import tables
 from rom24 import bit
 from rom24 import pet_persist
+from rom24.miniboa import terminal
 
 # The order the pfile's item lists are saved in. Stock char_to_room and
 # obj_to_char/obj_to_obj prepend, so every list is newest-first (Task 2).
@@ -1145,12 +1146,18 @@ class Pc(living.Living):
             or settings.LOGALL
             or log == merc.LOG_ALWAYS
         ):
+            # Stock interp.c 442-444: the line is wiznet's act format (its
+            # "$" codes still work there, and its brackets print as typed)
+            # and the log line, which has no colour pass and keeps it raw.
             log_buf = "Log %s: %s" % (self.name, logline)
-            handler_game.wiznet(log_buf, self, None, merc.WIZ_SECURE, 0, self.trust)
+            handler_game.wiznet(
+                "Log %s: %s" % (self.name, terminal.as_typed(logline)), self, None, merc.WIZ_SECURE, 0, self.trust
+            )
             logger.info(log_buf)
         if self.desc and self.desc.snoop_by:
+            # Stock interp.c 449-451: the snooper gets the line as typed.
             self.desc.snoop_by.send("% ")
-            self.desc.snoop_by.send(logline)
+            self.desc.snoop_by.send(terminal.as_typed(logline))
             self.desc.snoop_by.send("\n")
         if not cmd:
             # * Look for command in socials table.
@@ -1160,7 +1167,7 @@ class Pc(living.Living):
                 # is "Huh?\n" (interp.c 460), and this text ends "\n" too.
                 if settings.DETAILED_INVALID_COMMANDS and not self.is_npc():
                     # TODO: Levenshtein distance over cmd_table, also add a wait_state to prevent horrors
-                    self.send("Huh? '%s' is not a valid command.\n" % command)
+                    self.send("Huh? '%s' is not a valid command.\n" % terminal.as_typed(command))
                 else:
                     self.send("Huh?\n")
             return

@@ -12,6 +12,7 @@ from rom24 import api
 from rom24 import const
 from rom24 import instance
 from rom24 import settings
+from rom24.miniboa import terminal
 
 
 def _show_container(ch, item):
@@ -153,17 +154,20 @@ def do_look(ctx):
             # Stock tests `pdesc != NULL` (act_info.c 1122 and 1131 for a
             # carried object, 1154 and 1162 for one in the room): an empty
             # text still matches (sewer.are object 7209 has one).
+            # `string obj ... ed` and `string obj ... long` set these texts;
+            # stock sends them as they are (1125-1172), so they go out as
+            # typed.
             if pdesc is not None:
                 count += 1
                 if count == number:
-                    ch.send(pdesc)
+                    ch.send(terminal.as_typed(pdesc))
                     return
                 if carried:
                     continue
             if game_utils.is_name(arg3, item.name.lower()):
                 count += 1
                 if count == number:
-                    ch.send("%s\n" % item.description)
+                    ch.send("%s\n" % terminal.as_typed(item.description))
                     return
     pdesc = game_utils.get_extra_descr(arg3, room.extra_descr)
     if pdesc is not None:  # stock act_info.c 1180
@@ -173,7 +177,8 @@ def do_look(ctx):
             return
     if count > 0 and count != number:
         if count == 1:
-            ch.send("You only see one %s here.\n" % arg3)
+            # Stock 1192: the word the player typed, as typed.
+            ch.send("You only see one %s here.\n" % terminal.as_typed(arg3))
         else:
             ch.send("You only see %d of those here.\n" % count)
         return

@@ -8,6 +8,7 @@ from rom24 import game_utils
 from rom24 import instance
 from rom24 import music
 from rom24 import api
+from rom24.miniboa import terminal
 
 
 def _find_juke(ch):
@@ -26,7 +27,8 @@ def _do_list(ch, juke, remainder):
     artist = word == "artist"
     match = remainder != ""
 
-    header = "%s has the following songs available:\n" % juke.short_descr
+    # Stock music.c 260-261: the short description as typed.
+    header = "%s has the following songs available:\n" % terminal.as_typed(juke.short_descr)
     out = header[:1].upper() + header[1:]
     if artist:
         for song in music.song_table:

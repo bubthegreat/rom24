@@ -6,6 +6,7 @@ from rom24 import api
 from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
+from rom24.miniboa import terminal
 
 
 def do_pecho(ctx):
@@ -22,7 +23,8 @@ def do_pecho(ctx):
     if victim.trust >= ch.trust != merc.MAX_LEVEL:
         victim.send("personal> ")
 
-    argument = argument.strip()
+    # Stock act_wiz.c 753 and 756 send the text as typed.
+    argument = terminal.as_typed(argument.strip())
     victim.send(argument)
     victim.send("\n")
     ch.send("personal> ")

@@ -9,6 +9,7 @@ from rom24 import instance
 from rom24 import merc
 from rom24 import const
 from rom24 import interp
+from rom24.miniboa import terminal
 
 
 # Stock's weapon-type switch (act_wiz.c 1332-1365). The port stores the
@@ -72,7 +73,10 @@ def do_ostat(ctx):
         ch.send("Nothing like that in hell, earth, or heaven.\n")
         return
 
-    ch.send("Name(s): %s\n" % obj.name)
+    # Stock act_wiz.c 1225-1258 and 1410-1430 copy the names and
+    # descriptions as they are; `string` can set them, so they go in as
+    # typed.
+    ch.send("Name(s): %s\n" % terminal.as_typed(obj.name))
     ch.send(
         "Vnum: %d  Format: %s  Type: %s  Resets: %d\n"
         % (
@@ -85,7 +89,7 @@ def do_ostat(ctx):
     )
     ch.send(
         "Short description: %s\nLong description: %s\n"
-        % (obj.short_descr, obj.description)
+        % (terminal.as_typed(obj.short_descr), terminal.as_typed(obj.description))
     )
     ch.send(
         "Wear bits: %s\nExtra bits: %s\n"
@@ -119,10 +123,10 @@ def do_ostat(ctx):
         "In room: %d  In object: %s  Carried by: %s  Wear_loc: %d\n"
         % (
             0 if in_room is None else in_room.vnum,
-            "(none)" if in_obj is None else in_obj.short_descr,
+            "(none)" if in_obj is None else terminal.as_typed(in_obj.short_descr),
             "(none)"
             if carried_by is None
-            else carried_by.name
+            else terminal.as_typed(carried_by.name)
             if ch.can_see(carried_by)
             else "someone",
             wear_loc,
@@ -204,8 +208,8 @@ def do_ostat(ctx):
         ch.send(
             "Extra description keywords: '%s%s'\n"
             % (
-                " ".join(ed.keyword for ed in own_eds),
-                " ".join(ed.keyword for ed in index_eds),
+                terminal.as_typed(" ".join(ed.keyword for ed in own_eds)),
+                terminal.as_typed(" ".join(ed.keyword for ed in index_eds)),
             )
         )
 

@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import nanny
 from rom24 import api
+from rom24.miniboa import terminal
 
 
 def do_zecho(ctx):
@@ -23,7 +24,8 @@ def do_zecho(ctx):
         ):
             if d.character.trust >= ch.trust:
                 d.send("zone> ")
-            d.send(argument + "\n")
+            # Stock act_wiz.c 725 sends the text as typed.
+            d.send(terminal.as_typed(argument) + "\n")
 
 
 api.register("zecho", do_zecho, pos=merc.POS_DEAD, level=merc.L4, log=merc.LOG_ALWAYS, show=1)

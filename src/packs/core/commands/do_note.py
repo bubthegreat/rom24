@@ -20,6 +20,7 @@ from rom24 import comm
 from rom24 import game_utils
 from rom24 import merc
 from rom24 import notes
+from rom24.miniboa import terminal
 
 
 def _prefix(abbrev, full):
@@ -39,10 +40,13 @@ def _no_notes_message(type):
 
 
 def _send_note(ch, note, index):
+    # Stock note.c 601-608 and 636-644 show the subject, the recipients and
+    # the text as typed.
     ch.send(
-        "[%3d] %s: %s\n%s\nTo: %s\n" % (index, note.sender, note.subject, note.date, note.to_list)
+        "[%3d] %s: %s\n%s\nTo: %s\n"
+        % (index, note.sender, terminal.as_typed(note.subject), note.date, terminal.as_typed(note.to_list))
     )
-    comm.page_to_char(note.text, ch)
+    comm.page_to_char(terminal.as_typed(note.text), ch)
 
 
 def _attach(ch, type):
@@ -100,7 +104,8 @@ def _do_list(ch, type, name):
     for note in notes.boards[type]:
         if notes.is_note_to(ch, note):
             marker = " " if notes.hide_note(ch, note) else "N"
-            out += "[%3d%s] %s: %s\n" % (pos, marker, note.sender, note.subject)
+            # Stock note.c 662: the subject as typed.
+            out += "[%3d%s] %s: %s\n" % (pos, marker, note.sender, terminal.as_typed(note.subject))
             pos += 1
     if pos == 0:
         ch.send(_no_notes_message(type))
@@ -225,8 +230,12 @@ def _parse_note(ch, argument, type):
         if ch.pnote.type != type:
             ch.send("You aren't working on that kind of note.\n")
             return
-        ch.send("%s: %s\nTo: %s\n" % (ch.pnote.sender, ch.pnote.subject, ch.pnote.to_list))
-        ch.send(ch.pnote.text)
+        # Stock note.c 906-912: the note in progress, as typed.
+        ch.send(
+            "%s: %s\nTo: %s\n"
+            % (ch.pnote.sender, terminal.as_typed(ch.pnote.subject), terminal.as_typed(ch.pnote.to_list))
+        )
+        ch.send(terminal.as_typed(ch.pnote.text))
         return
 
     if _prefix(arg, "post") or _prefix(arg, "send"):

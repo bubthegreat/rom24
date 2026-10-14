@@ -9,6 +9,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.miniboa import terminal
 
 
 def do_switch(ctx):
@@ -47,7 +48,8 @@ def do_switch(ctx):
         return
 
     handler_game.wiznet(
-        "$N switches into %s" % victim.short_descr,
+        # Stock act_wiz.c 2231: the short description as typed.
+        "$N switches into %s" % terminal.as_typed(victim.short_descr),
         ch,
         None,
         merc.WIZ_SWITCHES,

@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import api
 from rom24 import handler_game
+from rom24.miniboa import terminal
 
 def do_return(ctx):
     ch = ctx.ch
@@ -22,7 +23,8 @@ def do_return(ctx):
     if getattr(ch, "prompt", None):
         ch.prompt = ""
     handler_game.wiznet(
-        "$N returns from %s." % ch.short_descr,
+        # Stock act_wiz.c 2271: the short description as typed.
+        "$N returns from %s." % terminal.as_typed(ch.short_descr),
         ch.desc.original,
         0,
         merc.WIZ_SWITCHES,

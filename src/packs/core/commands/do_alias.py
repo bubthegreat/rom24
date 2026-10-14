@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
+from rom24.miniboa import terminal
 
 
 def do_alias(ctx):
@@ -29,10 +30,12 @@ def do_alias(ctx):
         if not rch.alias:
             ch.send("You have no aliases defined.\n")
             return
+        # Stock alias.c 139-140, 162-163, 188 and 203 show the alias and its
+        # text as typed.
         ch.send("Your current aliases are:\n")
 
         for alias, sub in rch.alias.items():
-            ch.send("    %s:  %s\n" % (alias, sub))
+            ch.send("    %s:  %s\n" % (terminal.as_typed(alias), terminal.as_typed(sub)))
         return
 
     # Stock: !str_prefix("una",arg) || !str_cmp("alias",arg)
@@ -44,7 +47,7 @@ def do_alias(ctx):
         if arg not in rch.alias:
             ch.send("That alias is not defined.\n")
             return
-        ch.send("%s aliases to '%s'.\n" % (arg, rch.alias[arg]))
+        ch.send("%s aliases to '%s'.\n" % (terminal.as_typed(arg), terminal.as_typed(rch.alias[arg])))
         return
 
     # Stock: !str_prefix(argument,"delete") || !str_prefix(argument,"prefix")
@@ -56,13 +59,13 @@ def do_alias(ctx):
 
     if arg in rch.alias:
         rch.alias[arg] = argument
-        ch.send("%s is now realiased to '%s'.\n" % (arg, argument))
+        ch.send("%s is now realiased to '%s'.\n" % (terminal.as_typed(arg), terminal.as_typed(argument)))
         return
     if len(rch.alias) >= merc.MAX_ALIAS:
         ch.send("Sorry, you have reached the alias limit.\n")
         return
     rch.alias[arg] = argument
-    ch.send("%s is now aliased to '%s'.\n" % (arg, argument))
+    ch.send("%s is now aliased to '%s'.\n" % (terminal.as_typed(arg), terminal.as_typed(argument)))
     return
 
 

@@ -5,6 +5,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24.miniboa import terminal
 
 
 def do_prefix(ctx):
@@ -20,11 +21,12 @@ def do_prefix(ctx):
         ch.send("Prefix removed.\n")
         ch.prefix = ""
         return
+    # Stock act_wiz.c 4369 and 4374 show the prefix as typed.
     if prefix:
-        ch.send("Prefix changed to %s.\n" % argument)
+        ch.send("Prefix changed to %s.\n" % terminal.as_typed(argument))
         ch.prefix = ""
     else:
-        ch.send("Prefix set to %s.\n" % argument)
+        ch.send("Prefix set to %s.\n" % terminal.as_typed(argument))
     ch.prefix = argument
 
 

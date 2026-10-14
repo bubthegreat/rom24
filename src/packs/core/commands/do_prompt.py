@@ -7,6 +7,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import api
 from rom24 import game_utils
+from rom24.miniboa import terminal
 
 
 def do_prompt(ctx):
@@ -36,7 +37,8 @@ def do_prompt(ctx):
         if not buf.lower().endswith("%c"):
             buf += " "
     ch.prompt = buf
-    ch.send("Prompt set to %s\n" % ch.prompt)
+    # Stock act_info.c 896 shows the prompt as typed.
+    ch.send("Prompt set to %s\n" % terminal.as_typed(ch.prompt))
     return
 
 

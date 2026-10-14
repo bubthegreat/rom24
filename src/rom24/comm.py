@@ -21,6 +21,7 @@ from rom24 import boundary
 from rom24 import lifecycle
 from rom24 import settings
 from rom24 import rng_trace
+from rom24.miniboa import terminal
 from rom24.miniboa.asyncio import wait_fds
 from rom24.miniboa.telnet import GA, IAC, INPUT_CAP
 
@@ -1056,9 +1057,13 @@ def bust_a_prompt(ch):
     the string's end, and the port stops.
 
     Every stock CHAR_DATA has a prompt and a prefix (a mob's are empty);
-    the port's Npc has neither unless do_switch copied the prompt."""
+    the port's Npc has neither unless do_switch copied the prompt.
+
+    The prompt's own text and the prefix are what the player typed; stock
+    copies them as they are (1350, 1335, 1450-1451), so they go out as
+    typed (terminal.as_typed). The "%" codes give port text."""
     pstr = getattr(ch, "prompt", None)
-    prefix = getattr(ch, "prefix", None) or ""
+    prefix = terminal.as_typed(getattr(ch, "prefix", None) or "")
     if not pstr:
         ch.send("<%dhp %dm %dmv> %s" % (ch.hit, ch.mana, ch.move, prefix))
         return
@@ -1069,7 +1074,7 @@ def bust_a_prompt(ch):
     i = 0
     while i < len(pstr):
         if pstr[i] != "%":
-            out.append(pstr[i])
+            out.append(terminal.as_typed(pstr[i]))
             i += 1
             continue
         code = pstr[i + 1] if i + 1 < len(pstr) else ""

@@ -10,6 +10,7 @@ from rom24 import handler_room
 from rom24 import interp
 from rom24 import api
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 def do_list(ctx):
@@ -36,8 +37,9 @@ def do_list(ctx):
                     found = True
                     ch.send("Pets for sale:\n")
                 ch.send(
+                    # Stock act_obj.c 2775-2776: the short description as typed.
                     "[[%2d]] %8d - %s\n"
-                    % (pet.level, 10 * pet.level * pet.level, pet.short_descr)
+                    % (pet.level, 10 * pet.level * pet.level, terminal.as_typed(pet.short_descr))
                 )
         if not found:
             ch.send("Sorry, we're out of pets right now.\n")
@@ -80,7 +82,8 @@ def do_list(ctx):
                     item = instance.items[carrying[index]]
                     index += 1
                     count += 1
-            ch.send("[[%2d %5d %2s ]] %s" % (item.level, cost, count, item.short_descr))
+            # Stock act_obj.c 2828-2829: the short description as typed.
+            ch.send("[[%2d %5d %2s ]] %s" % (item.level, cost, count, terminal.as_typed(item.short_descr)))
             if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):  # ACT_GAIN on a mob
                 ch.send("(%d)" % item.vnum)
             ch.send("\n")

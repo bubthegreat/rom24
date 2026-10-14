@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import nanny
 from rom24 import api
+from rom24.miniboa import terminal
 
 
 def do_echo(ctx):
@@ -14,11 +15,12 @@ def do_echo(ctx):
     if not argument:
         ch.send("Global echo what?\n")
         return
+    # Stock act_wiz.c 671 sends the text as typed.
     for d in merc.descriptor_list:
         if d.is_connected(nanny.con_playing):
             if d.character.trust >= ch.trust:
                 d.send("global> ")
-            d.send(argument + "\n")
+            d.send(terminal.as_typed(argument) + "\n")
     return
 
 

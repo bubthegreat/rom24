@@ -9,6 +9,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 def do_order(ctx):
@@ -60,8 +61,10 @@ def do_order(ctx):
             and (fAll or och == victim)
         ):
             found = True
+            # Stock act_comm.c 1678 puts the line into act's format: its
+            # "$" codes still work there, and its brackets print as typed.
             handler_game.act(
-                "$n orders you to '%s'." % argument, ch, None, och, merc.TO_VICT
+                "$n orders you to '%s'." % terminal.as_typed(argument), ch, None, och, merc.TO_VICT
             )
             och.interpret(argument)
 

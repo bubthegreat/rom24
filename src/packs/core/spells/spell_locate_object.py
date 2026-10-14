@@ -6,6 +6,7 @@ from rom24 import handler_magic
 from rom24 import merc
 from rom24 import state_checks
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 @api.spell(
@@ -56,7 +57,8 @@ def spell_locate_object(ctx):
         holder = in_item.environment
         room = holder if holder is not None and holder.is_room else None
         if in_item.in_living and ch.can_see(in_item.in_living):
-            buf = "one is carried by %s\n" % state_checks.PERS(in_item.in_living, ch)
+            # Stock magic.c 3614-3615: the name as typed.
+            buf = "one is carried by %s\n" % terminal.as_typed(state_checks.PERS(in_item.in_living, ch))
         else:
             # Stock prints in_room->vnum ("[[" / "]]" are the port's colour
             # escapes for "[" / "]").

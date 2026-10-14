@@ -49,6 +49,7 @@ from rom24 import atomic_file
 from rom24 import game_utils
 from rom24 import merc
 from rom24 import settings
+from rom24.miniboa import terminal
 
 BAN_ALL = "all"
 BAN_NEWBIES = "newbies"
@@ -160,7 +161,9 @@ def list_bans():
             else ""
         )
         status = "perm" if "permanent" in ban.flags else "temp"
-        out += "%-12s    %-3d  %-7s  %s\n" % (site, ban.level, kind, status)
+        # Stock ban.c 164 pads the site as typed; it is padded first and
+        # then escaped, so its width stays stock's.
+        out += "%s    %-3d  %-7s  %s\n" % (terminal.as_typed("%-12s" % site), ban.level, kind, status)
     return out
 
 
@@ -225,7 +228,8 @@ def ban_site(ch, argument, perm):
 
     ban_list.insert(0, new_ban)
     save_bans()
-    ch.send("%s has been banned.\n" % name)
+    # Stock ban.c 250: the site as typed.
+    ch.send("%s has been banned.\n" % terminal.as_typed(name))
     _warn_shared_addresses(ch, new_ban)
 
 
@@ -255,7 +259,8 @@ def allow(ch, argument):
                 ch.send("You are not powerful enough to lift that ban.\n")
                 return
             ban_list.remove(existing)
-            ch.send("Ban on %s lifted.\n" % arg)
+            # Stock ban.c 297: the site as typed.
+            ch.send("Ban on %s lifted.\n" % terminal.as_typed(arg))
             save_bans()
             return
 

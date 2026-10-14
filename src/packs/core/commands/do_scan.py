@@ -9,6 +9,7 @@ from rom24 import game_utils
 from rom24 import instance
 from rom24 import interp
 from rom24 import state_checks
+from rom24.miniboa import terminal
 
 
 distance = [
@@ -86,7 +87,7 @@ def scan_list(scan_room, ch, depth, door):
 
 
 def scan_ch(victim, ch, depth, door):
-    buf = state_checks.PERS(victim, ch)
+    buf = terminal.as_typed(state_checks.PERS(victim, ch))
     buf = buf + ", "
     if door != -1:
         buf2 = distance[depth] % (merc.dir_name[door])

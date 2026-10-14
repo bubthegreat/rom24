@@ -10,6 +10,7 @@ from rom24 import interp
 from rom24 import nanny
 from rom24 import instance
 from rom24 import game_utils
+from rom24.miniboa import terminal
 
 
 def do_mwhere(ctx):
@@ -39,7 +40,7 @@ def do_mwhere(ctx):
                         % (
                             count,
                             d.original.name,
-                            victim.short_descr,
+                            terminal.as_typed(victim.short_descr),
                             victim.in_room.name,
                             victim.in_room.vnum,
                         )
@@ -59,11 +60,13 @@ def do_mwhere(ctx):
             found = True
             count += 1
             output += (
-                "%3d) [[%5d]] %-28s [[%5d]] %s\n"
+                # Stock act_wiz.c 1976-1980 pads the short description as it
+                # is; padded first, then escaped, so its width stays stock's.
+                "%3d) [[%5d]] %s [[%5d]] %s\n"
                 % (
                     count,
                     0 if not victim.is_npc() else victim.vnum,
-                    victim.short_descr if victim.is_npc() else victim.name,
+                    terminal.as_typed("%-28s" % (victim.short_descr if victim.is_npc() else victim.name)),
                     victim.in_room.vnum,
                     victim.in_room.name,
                 )

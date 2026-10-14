@@ -11,6 +11,7 @@ from rom24.merc import (
     weapon_bit_name,
     cont_bit_name,
 )
+from rom24.miniboa import terminal
 
 # The port keeps an item's stock extra_flags and weapon value[4] bits as
 # flag names. Rebuild the stock bit vectors for the stock *_bit_name text.
@@ -124,7 +125,8 @@ def spell_identify(ctx):
         "Object '%s' is type %s, extra flags %s.\n"
         "Weight is %d, value is %d, level is %d.\n"
         % (
-            item.name,
+            # Stock magic.c 3234-3237: the object's name as typed.
+            terminal.as_typed(item.name),
             item.item_type,
             extra_bit_name(extra),
             game_utils.c_div(item.weight, 10),

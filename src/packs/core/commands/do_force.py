@@ -9,6 +9,7 @@ from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 def _char_list():
@@ -33,7 +34,9 @@ def do_force(ctx):
     if arg2 == "delete":
         ch.send("That will NOT be done.\n")
         return
-    buf = "$n forces you to '%s'." % argument
+    # Stock act_wiz.c 4112 puts the line into act's format: its "$" codes
+    # still work there, and its brackets print as typed.
+    buf = "$n forces you to '%s'." % terminal.as_typed(argument)
     if arg == "all":
         if ch.trust < merc.MAX_LEVEL - 3:
             ch.send("Not at your level!\n")

@@ -8,6 +8,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
+from rom24.miniboa import terminal
 
 
 def do_snoop(ctx):
@@ -60,7 +61,8 @@ def do_snoop(ctx):
                 return
             d = d.snoop_by
     victim.desc.snoop_by = ch.desc
-    buf = "$N starts snooping on %s" % (
+    # Stock act_wiz.c 2169-2170: the name as typed.
+    buf = "$N starts snooping on %s" % terminal.as_typed(
         victim.short_descr if ch.is_npc() else victim.name
     )
     handler_game.wiznet(buf, ch, None, merc.WIZ_SNOOPS, merc.WIZ_SECURE, ch.trust)

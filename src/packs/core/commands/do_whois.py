@@ -10,6 +10,7 @@ from rom24 import interp
 from rom24 import nanny
 from rom24 import handler_ch
 from rom24 import api
+from rom24.miniboa import terminal
 
 
 def do_whois(ctx):
@@ -68,7 +69,8 @@ def do_whois(ctx):
                     ("(KILLER) " if wch.act.is_set(merc.PLR_KILLER) else ""),
                     ("(THIEF) " if wch.act.is_set(merc.PLR_THIEF) else ""),
                     wch.name,
-                    ("" if wch.is_npc() else wch.title),
+                    # Stock act_info.c 1873 copies the title as it is.
+                    ("" if wch.is_npc() else terminal.as_typed(wch.title)),
                 )
             )
 

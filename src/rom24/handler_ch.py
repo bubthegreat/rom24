@@ -9,6 +9,7 @@ from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import handler_item
 from rom24 import instance
+from rom24.miniboa import terminal
 
 depth = 0
 
@@ -295,25 +296,28 @@ def show_char_to_char_0(victim, ch):
     if victim.is_npc() and victim.position == victim.start_pos and victim.long_descr:
         # Stock 265-270 sends the long description as it is: area text
         # ends in a newline (db.c fread_string keeps it), and stock adds
-        # none.
-        buf += victim.long_descr
+        # none. `string` can set it, so it goes in as typed.
+        buf += terminal.as_typed(victim.long_descr)
         # PLR_OMNI is ACT_GAIN's bit: a player's only.
         if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI) and buf.endswith("\n"):
             buf = buf[:-1] + "(%d)\n" % victim.vnum
         ch.send(buf)
         return
 
-    buf += state_checks.PERS(victim, ch)
+    # Stock 272-275 copies the name (a mob's short description, which
+    # `string` can set) and the title as they are; both go in as typed.
+    buf += terminal.as_typed(state_checks.PERS(victim, ch))
     if (
         not victim.is_npc()
         and not ch.comm.is_set(merc.COMM_BRIEF)
         and victim.position == merc.POS_STANDING
         and not ch.on
     ):
-        buf += victim.title
+        buf += terminal.as_typed(victim.title)
 
     # A missing furniture id reads as no furniture (stock never has one).
     on_item = instance.items.get(victim.on) if victim.on else None
+    on_short = terminal.as_typed(on_item.short_descr) if on_item else ""
     if victim.position == merc.POS_DEAD:
         buf += " is DEAD!!"
     elif victim.position == merc.POS_MORTAL:
@@ -325,41 +329,41 @@ def show_char_to_char_0(victim, ch):
     elif victim.position == merc.POS_SLEEPING:
         if on_item:
             if state_checks.IS_SET(on_item.value[2], merc.SLEEP_AT):
-                buf += " is sleeping at %s." % on_item.short_descr
+                buf += " is sleeping at %s." % on_short
             elif state_checks.IS_SET(on_item.value[2], merc.SLEEP_ON):
-                buf += " is sleeping on %s." % on_item.short_descr
+                buf += " is sleeping on %s." % on_short
             else:
-                buf += " is sleeping in %s." % on_item.short_descr
+                buf += " is sleeping in %s." % on_short
         else:
             buf += " is sleeping here."
     elif victim.position == merc.POS_RESTING:
         if on_item:
             if state_checks.IS_SET(on_item.value[2], merc.REST_AT):
-                buf += " is resting at %s." % on_item.short_descr
+                buf += " is resting at %s." % on_short
             elif state_checks.IS_SET(on_item.value[2], merc.REST_ON):
-                buf += " is resting on %s." % on_item.short_descr
+                buf += " is resting on %s." % on_short
             else:
-                buf += " is resting in %s." % on_item.short_descr
+                buf += " is resting in %s." % on_short
         else:
             buf += " is resting here."
     elif victim.position == merc.POS_SITTING:
         if on_item:
             if state_checks.IS_SET(on_item.value[2], merc.SIT_AT):
-                buf += " is sitting at %s." % on_item.short_descr
+                buf += " is sitting at %s." % on_short
             elif state_checks.IS_SET(on_item.value[2], merc.SIT_ON):
-                buf += " is sitting on %s." % on_item.short_descr
+                buf += " is sitting on %s." % on_short
             else:
-                buf += " is sitting in %s." % on_item.short_descr
+                buf += " is sitting in %s." % on_short
         else:
             buf += " is sitting here."
     elif victim.position == merc.POS_STANDING:
         if on_item:
             if state_checks.IS_SET(on_item.value[2], merc.STAND_AT):
-                buf += " is standing at %s." % on_item.short_descr
+                buf += " is standing at %s." % on_short
             elif state_checks.IS_SET(on_item.value[2], merc.STAND_ON):
-                buf += " is standing on %s." % on_item.short_descr
+                buf += " is standing on %s." % on_short
             else:
-                buf += " is standing in %s." % on_item.short_descr
+                buf += " is standing in %s." % on_short
         else:
             buf += " is here."
     elif victim.position == merc.POS_FIGHTING:
@@ -369,7 +373,7 @@ def show_char_to_char_0(victim, ch):
         elif victim.fighting == ch:
             buf += "YOU!"
         elif victim.in_room == victim.fighting.in_room:
-            buf += "%s." % state_checks.PERS(victim.fighting, ch)
+            buf += "%s." % terminal.as_typed(state_checks.PERS(victim.fighting, ch))
         else:
             buf += "someone who left??"
     # Stock 399-401: add the line end, then raise only the first letter
@@ -391,8 +395,8 @@ def show_char_to_char_1(victim, ch):
     if victim.description:
         # Stock 426-429 sends the description as it is; it ends in a
         # newline (do_description adds one, and db.c fread_string keeps
-        # an area's).
-        ch.send(victim.description)
+        # an area's). A player's own text (or `string`'s): as typed.
+        ch.send(terminal.as_typed(victim.description))
     else:
         handler_game.act(
             "You see nothing special about $M.", ch, None, victim, merc.TO_CHAR
@@ -403,7 +407,7 @@ def show_char_to_char_1(victim, ch):
         percent = game_utils.c_div(100 * victim.hit, victim.max_hit)
     else:
         percent = -1
-    buf = state_checks.PERS(victim, ch)
+    buf = terminal.as_typed(state_checks.PERS(victim, ch))
     if percent >= 100:
         buf += " is in excellent condition.\n"
     elif percent >= 90:

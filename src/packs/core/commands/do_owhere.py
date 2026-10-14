@@ -9,6 +9,7 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import state_checks
 from rom24 import instance
+from rom24.miniboa import terminal
 
 
 def do_owhere(ctx):
@@ -46,21 +47,23 @@ def do_owhere(ctx):
             and ch.can_see(carried_by)
             and carried_by.in_room is not None
         ):
+            # Stock act_wiz.c 1901-1909 copies the short descriptions and
+            # the name as they are: as typed.
             buf = "%3d) %s is carried by %s [[Room %d]]\n" % (
                 number,
-                item.short_descr,
-                state_checks.PERS(carried_by, ch),
+                terminal.as_typed(item.short_descr),
+                terminal.as_typed(state_checks.PERS(carried_by, ch)),
                 carried_by.in_room.vnum,
             )
         elif in_room is not None and ch.can_see_room(in_room.instance_id):
             buf = "%3d) %s is in %s [[Room %d]]\n" % (
                 number,
-                item.short_descr,
+                terminal.as_typed(item.short_descr),
                 in_room.name,
                 in_room.vnum,
             )
         else:
-            buf = "%3d) %s is somewhere\n" % (number, item.short_descr)
+            buf = "%3d) %s is somewhere\n" % (number, terminal.as_typed(item.short_descr))
         output += buf[0].upper() + buf[1:]
         if number >= max_found:
             break

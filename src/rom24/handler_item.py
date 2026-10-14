@@ -23,6 +23,7 @@ from rom24 import environment
 from rom24 import handler_game
 from rom24 import object_creator
 from rom24 import merc
+from rom24.miniboa import terminal
 from rom24 import state_checks
 from rom24 import item_flags
 
@@ -1623,12 +1624,14 @@ def format_item_to_char(item, ch, fShort):
     if item.flags.hum:
         buf += "(Humming) "
 
+    # Stock act_info.c format_obj_to_char 109-116 copies the description as
+    # it is; `string` can set it, so it goes in as typed.
     if fShort:
         if item.short_descr:
-            buf += item.short_descr
+            buf += terminal.as_typed(item.short_descr)
     else:
         if item.description:
-            buf += item.description
+            buf += terminal.as_typed(item.description)
     # PLR_OMNI is ACT_GAIN's bit: a player's only.
     if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
         buf += "(%d)" % item.instance_id

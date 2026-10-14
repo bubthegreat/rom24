@@ -17,6 +17,7 @@ from rom24 import state_checks
 from rom24 import settings
 from rom24 import instance
 from rom24 import boundary
+from rom24.miniboa import terminal
 
 
 def _char_list_ids():
@@ -719,9 +720,11 @@ def damage(ch, victim, dam, dt, dam_type, show):
                     + 50,
                 )
 
+        # Stock fight.c 886-889: the names go into wiznet's act format as
+        # typed.
         log_buf = "%s got toasted by %s at %s [[room %d]]" % (
-            victim.short_descr if victim.is_npc() else victim.name,
-            ch.short_descr if ch.is_npc() else ch.name,
+            terminal.as_typed(victim.short_descr if victim.is_npc() else victim.name),
+            terminal.as_typed(ch.short_descr if ch.is_npc() else ch.name),
             ch.in_room.name,
             ch.in_room.vnum,
         )

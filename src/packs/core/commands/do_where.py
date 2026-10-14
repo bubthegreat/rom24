@@ -11,6 +11,7 @@ from rom24 import handler_ch
 from rom24 import handler_game
 from rom24 import instance
 from rom24 import api
+from rom24.miniboa import terminal
 
 
 def do_where(ctx):
@@ -57,8 +58,10 @@ def do_where(ctx):
                 and game_utils.is_name(arg, victim.name)
             ):
                 found = True
+                # Stock act_info.c 2305-2306 pads the name as it is; padded
+                # first, then escaped, so its width stays stock's.
                 ch.send(
-                    "%-28s %s\n" % (state_checks.PERS(victim, ch), victim.in_room.name)
+                    "%s %s\n" % (terminal.as_typed("%-28s" % state_checks.PERS(victim, ch)), victim.in_room.name)
                 )
                 break
         if not found:
