@@ -156,7 +156,7 @@ def test_every_failed_read_resets_the_idle_timer(wired, discord, loss, closer):
     assert discord.drain() == []
 
 
-@pytest.mark.parametrize("closer", ["input pass", "next poll"])
+@pytest.mark.parametrize("closer", ["input pass", "poll then pass"])
 def test_a_failed_write_keeps_the_idle_timer(wired, discord, closer):
     """comm.c 795-800: a failed write saves the character and closes the
     link; the socket was not readable, so the timer is not reset."""
@@ -165,7 +165,7 @@ def test_a_failed_write_keeps_the_idle_timer(wired, discord, closer):
     d.send("Some output.\n")
     d.socket_send()  # the write fails: miniboa marks the client inactive
     assert not d.active
-    if closer == "next poll":
+    if closer == "poll then pass":
         server.poll()  # on_disconnect: the link waits for the input pass
         assert pc.desc is d
     comm.game_pulse()  # the input pass: comm.close_lost_socket

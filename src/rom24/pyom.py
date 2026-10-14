@@ -45,9 +45,9 @@ def on_disconnect(d):
 
     A descriptor already gone from the list (quit, an old session a new
     login took over, a banned site) cannot reach the input pass, so it is
-    closed now. A
-    failure is reported (Discord) and contained to this one connection;
-    miniboa's own try/except in poll() stays as the last resort."""
+    closed now. A failure is reported (Discord) and contained to this one
+    connection; miniboa's own try/except in poll() stays as the last
+    resort."""
     if d in merc.descriptor_list:
         return
     with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
