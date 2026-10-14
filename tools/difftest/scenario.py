@@ -105,7 +105,11 @@ second step for the prompt, ``make_imp`` adds several):
   directories (stock's area dir, the port's cwd), such as ``dump``'s
   mem.dmp, mob.dmp and obj.dmp (stock db.c do_dump 2806-2926 opens them
   by bare name). It runs no pass. Each file is compared as one output,
-  named by the file; a missing file reads as "[no file <name>]".
+  named by the file; a missing file reads as "[no file <name>]". A name
+  can be a (stock name, port name) pair, for a file the port names
+  otherwise: ``s.files(("bugs.txt", "bug.txt"))`` (wave-5 ruling "bug
+  and typo file names stay"); its output is named "bugs.txt (port
+  bug.txt)".
 
 Every step records, for each player and each server, every pass that
 brought output (text or telnet), and the pass at which the server closed
@@ -892,16 +896,19 @@ class Session:
 
     def files(self, *names):
         """Compare files the servers wrote in their working directories
-        (see the module docstring). No pass runs."""
-        step = self._begin("files: %s" % " ".join(names), "files")
-        for name in names:
+        (see the module docstring). A name is a file name, or a (stock
+        name, port name) pair. No pass runs."""
+        pairs = [name if isinstance(name, tuple) else (name, name) for name in names]
+        keys = [stock if stock == port else "%s (port %s)" % (stock, port) for stock, port in pairs]
+        step = self._begin("files: %s" % " ".join(keys), "files")
+        for key, (stock_name, port_name) in zip(keys, pairs):
             out = {}
-            for side in SIDES:
+            for side, name in (("stock", stock_name), ("port", port_name)):
                 path = self.servers[side].game_dir / name
                 try:
                     out[side] = path.read_text(encoding="latin-1")
                 except OSError:
                     out[side] = "[no file %s]\n" % name
-            step.outputs[name] = out
+            step.outputs[key] = out
         step.passes = {side: 0 for side in SIDES}
         return step

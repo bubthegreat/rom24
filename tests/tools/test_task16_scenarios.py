@@ -177,6 +177,47 @@ def test_files_compares_what_each_server_wrote_in_its_game_directory(tmp_path):
     assert step.outputs["obj.dmp"]["stock"] == step.outputs["obj.dmp"]["port"] == "[no file obj.dmp]\n"
 
 
+def test_files_compares_a_file_that_has_another_name_on_the_port(tmp_path):
+    """Wave 5 Task 12, the wave-5 ruling "bug and typo file names stay":
+    stock writes bugs.txt and typos.txt (merc.h 2050-2051), the port
+    bug.txt and typo.txt; a sweep compares the contents across the two
+    names."""
+    s, run = _session({"Imp": (({}, None), ({}, None))})
+    for side in ("stock", "port"):
+        (tmp_path / side).mkdir()
+        s.servers[side].game_dir = tmp_path / side
+    (tmp_path / "stock" / "bugs.txt").write_text("[    2] Pilgrim: a bug\n")
+    (tmp_path / "port" / "bug.txt").write_text("[    2] Pilgrim: a bug\n")
+    (tmp_path / "stock" / "typos.txt").write_text("[    2] Pilgrim: a typo\n")
+    (tmp_path / "port" / "typo.txt").write_text("[    2] Pilgrim: another\n")
+    step = s.files(("bugs.txt", "bug.txt"), ("typos.txt", "typo.txt"))
+    assert step.kind == "files"
+    assert step.label == "files: bugs.txt (port bug.txt) typos.txt (port typo.txt)"
+    assert s.servers["stock"].passes == 0, "no pass runs"
+    assert step.outputs["bugs.txt (port bug.txt)"] == {
+        "stock": "[    2] Pilgrim: a bug\n",
+        "port": "[    2] Pilgrim: a bug\n",
+    }
+    hunks = report.analyze(run, allows=[]).hunks
+    assert [(h.player, h.hunk.port, h.hunk.stock) for h in hunks] == [
+        ("typos.txt (port typo.txt)", ["[    2] Pilgrim: another"], ["[    2] Pilgrim: a typo"])
+    ]
+
+
+def test_files_reads_each_name_on_its_own_server_only(tmp_path):
+    s, run = _session({"Imp": (({}, None), ({}, None))})
+    for side in ("stock", "port"):
+        (tmp_path / side).mkdir()
+        s.servers[side].game_dir = tmp_path / side
+    (tmp_path / "stock" / "bug.txt").write_text("stock's file of the port's name\n")
+    (tmp_path / "port" / "bugs.txt").write_text("port's file of stock's name\n")
+    step = s.files(("bugs.txt", "bug.txt"))
+    assert step.outputs["bugs.txt (port bug.txt)"] == {
+        "stock": "[no file bugs.txt]\n",
+        "port": "[no file bug.txt]\n",
+    }
+
+
 def test_a_server_that_never_closes_its_connections_is_a_harness_failure():
     s, run = _session({"Imp": (({}, 1), ({}, None))}, cap=4)
     with pytest.raises(servers.HarnessError) as caught:
