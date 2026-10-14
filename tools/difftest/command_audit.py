@@ -26,9 +26,23 @@ name bound by an assignment, by a ``for`` loop over a literal sequence
 (also through ``enumerate`` and a dict's ``items``), or by a parameter,
 whose callers it then reads; a module constant, also from another
 scenario module; and a list that a function builds with ``append`` and
-returns. A line it cannot follow gives no word, so it never counts a
-command that is not typed. Text in docstrings and comments, login
-answers, and any string that never reaches a step are never read.
+returns. Text in docstrings and comments, login answers, and any string
+that never reaches a step are never read.
+
+A line it cannot follow gives no word. That can only make the gate fail.
+But a line it does read can still count a command that no step types,
+so the gate can pass falsely. These shapes do that:
+
+- A glued line: ``"murde" + "r"`` types "murder", but the reader takes
+  the left part and counts `murde`.
+- Dead code: a step call in a branch that never runs, or in a function
+  nothing calls, still counts.
+- Any receiver: every ``.cmd``, ``.send`` or ``.final`` call with a line
+  counts, not only a Session's.
+- An if-expression: both branches count, though a run types only one.
+
+No scenario uses these shapes today. Hardening the reader is a wave-6
+item (docs/superpowers/plans/2026-10-13-parity-wave-6-backlog.md).
 """
 
 import ast
