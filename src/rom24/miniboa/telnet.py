@@ -79,7 +79,8 @@ from rom24.miniboa.terminal import word_wrap
 # --[ Global Constants ]--------------------------------------------------------
 UNKNOWN = -1
 ## Cap sockets to 500 on Windows because winsock can only process 512 at time
-## Cap sockets to 1000 on Linux because you can only have 1024 file descriptors
+## Cap connections to 1000 on Linux. This counts clients, not descriptor
+## numbers: asyncio.wait_fds polls past select's 1024 limit.
 MAX_CONNECTIONS = 500 if sys.platform == "win32" else 1000
 
 # Stock comm.c read_from_descriptor (1031-1098): input waits in a 1024-byte

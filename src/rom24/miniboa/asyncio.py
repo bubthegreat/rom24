@@ -41,10 +41,14 @@ from rom24.miniboa.telnet import TelnetClient
 from rom24.miniboa.telnet import ConnectionLost
 
 # select.select raises ValueError for any file descriptor of 1024 or above
-# (FD_SETSIZE). Stock comm.c uses select too, with the same 1024 limit, but
-# has no MAX_CONNECTIONS-style cap, so stock never reaches it. The port's
-# MAX_CONNECTIONS is 1000, so it can (parity wave 5 Task 4, backlog
-# Robustness 1).
+# (FD_SETSIZE). Stock game_loop_unix uses select too, with the same limit
+# (comm.c 698), and has no connection cap of its own. It relies on the soft
+# RLIMIT_NOFILE, which is usually 1024: accept fails with EMFILE first
+# (comm.c 869-871, "New_descriptor: accept"), so no descriptor reaches 1024.
+# The port cannot rely on that. The soft limit depends on how the server is
+# started, and it may be far above 1024. MAX_CONNECTIONS counts clients,
+# not descriptor numbers, so a client's descriptor can reach 1024. From
+# there, wait_fds uses poll (parity wave 5 Task 4, backlog Robustness 1).
 _SELECT_LIMIT = 1024
 
 
@@ -80,7 +84,9 @@ def wait_fds(rlist, wlist, timeout):
 ## Cap sockets to 512 on Windows because winsock can only process 512 at time
 if sys.platform == "win32":
     MAX_CONNECTIONS = 500
-## Cap sockets to 1000 on Linux because you can only have 1024 file descriptors
+## Cap connections to 1000 on Linux. This counts clients, not descriptor
+## numbers: wait_fds polls past select's 1024 limit, so a client's
+## descriptor may be 1024 or more.
 else:
     MAX_CONNECTIONS = 1000
 
