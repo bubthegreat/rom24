@@ -270,6 +270,30 @@ The live server had these on before. Now each one is off by default, which gives
 
 <!-- Source: src/rom24/pyom.py, on_signal (sets comm.done only); src/rom24/update.py, char_update autosave (descriptor % 30 == save_number); merc.PULSE_TICK. -->
 
+### 11. Scan for stale extra descriptions before deploying
+
+- An area change to an object's extra-description keywords can leave a stale copy on a carried object (wave 4 Task 5 fix rounds 2 and 3; parity wave 5, Task 8). An old build saved, with each carried object, a copy of its area index's extra descriptions at the end of the object's list. The current build saves only the object's own entries and marks the file `"ed_own_only": true`. A load of a marked file always adds the index's current list back, so marked files are never at risk. Only an unmarked file (not yet saved by this build) can go stale.
+- Before the rollout, and again after any area change to extra-description keywords that ships before every pfile has been saved by this build, scan the live pfiles, read only, against the current areas:
+
+  ```bash
+  uv run python -m tools.pfile_scan <copy of the players volume>
+  ```
+
+  Run it against a copy of the players volume, never the live volume directly. It writes nothing either way.
+
+- The scan lists three kinds of unmarked object file (`tools/pfile_scan.py`; the tool's docstring explains how each is found):
+  - **OWN ENTRIES BEFORE A COPY**: the index has extra descriptions, and the file's list has entries before a tail whose keywords match the index's. These are objects with own entries, and also how a stale entry left by a removed keyword looks. They warn in the log on load only when the copy's text differs from the index's current text; otherwise they load silently. Check each by hand.
+  - **NO INDEX COPY AT THE END**: the file's list does not end in the index's keywords at all. These warn in the log on every load, and the load keeps the stale copy.
+  - **INDEX HAS NONE**: the index has no extra descriptions, but the file's list is not empty. This is how "every keyword removed" looks. It does not warn in the log.
+- **Hand fix**, for one object the scan lists:
+  - Edit only while the character is offline. A saving character overwrites the file.
+  - The file is `<PLAYER_DIR>/<first letter>/<Name>/inventory/<id>-item.json`.
+  - Inside the `"__class__/rom24.handler_item.Items"` object, next to `extra_descr`, keep only the object's own entries in `extra_descr` and add `"ed_own_only": true`. The next load then adds the index's current list.
+  - Put the marker inside that object. A marker at the top level of the JSON is ignored. The file then reads as unmarked, and an own entry that carries the index's keyword is taken for the copy and its text replaced.
+- **Residual risk the scan cannot find.** A list made only of own entries that carry the index's keywords, in order, with no index copy (an object created before its index gained those entries) is taken for the copy on its first load, and its own text is replaced. Copies can also differ from today's index by more than whitespace: an object with only the copy still refreshes, but one with own entries before such a copy warns and keeps the old text.
+
+<!-- Source: src/rom24/handler_item.py, split_index_tail and Items._read_from_pfile; tools/pfile_scan.py. -->
+
 ## Accessing the MUD
 
 ### Telnet Access

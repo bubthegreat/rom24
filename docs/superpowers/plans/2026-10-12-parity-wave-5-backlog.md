@@ -9,32 +9,6 @@ Items found during wave 4 (`docs/superpowers/plans/2026-10-12-parity-wave-4.md`)
    - Fix: read `PYROM_LOG_LEVEL` as a fallback for `ROM24_LOGGING_LEVEL`. This changes prod to WARNING and hides the wave-4 INFO repair lines, so the owner decides when. The k8s side is the owner's.
    - Not a parity item: stock writes its log to stderr only. Size: about 5 lines plus a test.
 
-## Data
-
-1. **An area change to an object's extra-description keywords can leave a stale copy on carried objects** (wave 4 Task 5 fix rounds 2 and 3; `handler_item.split_index_tail` and `Items._read_from_pfile`).
-   - **Background.** Every port version before wave 4 saved, with each object in a pfile, a copy of its index's extra descriptions at the end of the object's list. These are "old" (unmarked) object files. Wave 4 saves only the object's own entries and marks the file with `"ed_own_only": true`. A load of a marked file always adds the index's current list, so marked files are never affected. The hazard is only for unmarked files: those not yet saved by wave-4 code, and those the load could not split (below), which stay unmarked.
-   - **How a load splits an unmarked list.** The last N entries (N = the index's count) are the index's copy when their keywords equal the index's, in order. When other entries come before them, the copy's text must also equal the index's current text, ignoring trailing whitespace. A split list loads as its own entries (reversed, as stock does) plus a fresh copy of the index's list, and its next save is marked. A list that cannot be split is kept whole, in the file's order, gets no copy, logs a warning, and is saved whole and unmarked; so it warns on every load.
-   - **What each area change does to an unmarked object** (checked with in-memory index changes on vnum 3702):
-     - *Renamed keyword* (index `[sword]` becomes `[blade]`): no split. Warning on each load. The stale "sword" copy stays, shown as if it were the object's own; "blade" never shows.
-     - *Added keyword* (`[sword]` becomes `[sword, hilt]`): no split. Warning on each load. "hilt" never shows.
-     - *Reordered keywords* (`[sword, blade]` becomes `[blade, sword]`): no split. Warning on each load.
-     - *Removed keyword, not the last* (`[blade, sword]` becomes `[sword]`): the copy "sword" still splits off when its text is unchanged. NO warning. The stale "blade" is kept as the object's own and saved in a marked file, so it stays for good. (If the "sword" text changed too, there is no split and a warning.)
-     - *Removed last keyword* (`[sword, blade]` becomes `[sword]`): no split. Warning on each load.
-     - *Every keyword removed* (`[sword]` becomes `[]`): NO warning. The stale copy is kept as the object's own and saved in a marked file, for good.
-     - *Text changed, keyword kept*: an object with no own entries is refreshed with the new text (no warning; this is the common case). An object with own entries before the copy cannot be split: warning on each load, and the old text stays.
-   - **Which objects warn.** Only those whose list cannot be split. The log line is "Fread_obj: object <id> (vnum <vnum>) has extra descriptions [...] that do not end in a copy of its index's [...] ...; keeping them and adding no index copy." Objects hit by a removed keyword (not the last) or by removing every keyword do NOT warn, so searching the log does not find them all.
-   - **Hand fix**, for one object:
-     - Edit only while the character is offline. A saving character overwrites the file.
-     - The file is `<PLAYER_DIR>/<first letter>/<Name>/inventory/<id>-item.json`.
-     - Inside the `"__class__/rom24.handler_item.Items"` object, next to `extra_descr`, keep only the object's own entries in `extra_descr` and add `"ed_own_only": true`. The next load then adds the index's current list.
-     - Put the marker inside that object. A marker at the top level of the JSON is ignored. The file then reads as unmarked, and an own entry that carries the index's keyword is taken for the copy and its text replaced.
-   - **What was checked.** "No current pfile triggers this" was checked only against the repo's pfiles (`src/data/players`: all 10 objects with extra descriptions split cleanly, and `test_audit_save_fuzz.py` asserts no warning). The live server's pfiles were not checked.
-   - **Recommendation.** Before deploying wave 4, and again after any area change to extra-description keywords that ships before every pfile has been saved by wave-4 code, scan the live pfiles (read only) against the current areas:
-     - unmarked object files (no `"ed_own_only"` inside the Items object) whose index has extra descriptions and that have entries before a tail whose keywords match the index. These are objects with own entries, and also how a stale entry left by a removed keyword looks. They warn only when the copy's text differs from the index's current text; otherwise they load silently. Check each by hand.
-     - unmarked object files whose list does not end in the index's keywords at all. These warn on each load and keep the stale copy.
-     - unmarked object files whose index has NO extra descriptions but whose list is not empty. This is how "every keyword removed" looks; it does not warn.
-   - **Residual risk the scan cannot find.** A list made only of own entries that carry the index's keywords, in order, with no index copy (an object created before its index gained those entries) is taken for the copy on its first load, and its own text is replaced. Copies can also differ from today's index by more than whitespace (the 3162 map in Bub and Ztestchar does): an object with only the copy still refreshes, but one with own entries before such a copy warns and keeps the old text.
-
 ## Text
 
 1. **Doubled brackets in player text outside act's $t / $T still print as one** (wave 4 Task 12; `src/rom24/miniboa/terminal.py` `as_typed`, `src/rom24/miniboa/colors.py` `stock_text`).
