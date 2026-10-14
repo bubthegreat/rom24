@@ -6,14 +6,14 @@
 | Seed | 7 |
 | Epoch | 1700000000 |
 | Stock | ROM 2.4b6 with tools/stock_c/patches (lockstep, ROM_HARNESS=1) |
-| Port | git d237398 |
+| Port | git dde90d3 |
 | Rules | same seed and epoch; both servers run the same passes; step cap 200 |
 | RNG trace | on: each rngcheck compares every draw since the last check (op, arguments, result, n) |
 | Client | raw telnet that answers no negotiation; IAC sequences and ANSI escapes stripped from the text, and each server's sequences compared per step with their place (a note, not a hunk) |
 | Result | exit 0: 0 hunks not allowed (0 timing, 0 trace), 3 allowed |
 | Lagged steps | none |
-| Telnet differs | 1, 4, 8, 10, 12 |
-| Steps | 286, 511 passes |
+| Telnet differs | 1, 4, 8, 10, 12, 241 |
+| Steps | 300, 528 passes |
 
 ## Summary
 
@@ -249,62 +249,76 @@
 | 228 | Harnessimp: return | 1 (prompt) / 1 (prompt) |  | same |
 | 229 | Typer: afk | 1 / 1 |  | same |
 | 230 | Typer: replay | 1 (prompt) / 1 (prompt) |  | same |
-| 231 | Harnessimp: string char typer short x [y] z | 1 (prompt) / 1 (prompt) |  | same |
-| 232 | Harnessimp: switch monster | 1 (prompt) / 1 (prompt) |  | same |
-| 233 | Harnessimp: snoop typer | 1 (prompt) / 1 (prompt) |  | same |
-| 234 | Seer: wiznet secure | 1 (prompt) / 1 (prompt) |  | same |
-| 235 | Harnessimp: snoop self | 1 (prompt) / 1 (prompt) |  | same |
-| 236 | Harnessimp: return | 1 (prompt) / 1 (prompt) |  | same |
-| 237 | Harnessimp: stat char typer | 1 (prompt) / 1 (prompt) |  | same |
-| 238 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 89 / 89 | same |
-| 239 | Harnessimp: rngseed 9115 | 1 (prompt) / 1 (prompt) |  | same |
-| 240 | Harnessimp: kill monster | 1 (prompt) / 1 (prompt) |  | same |
-| 241 | Harnessimp: wait_out | 2 (prompt) / 2 (prompt) |  | same |
-| 242 | Harnessimp: wait_out | 11 (prompt) / 11 (prompt) |  | same |
-| 243 | Harnessimp: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 244 | Harnessimp: wait_out | 1 (prompt) / 1 (prompt) |  | same |
-| 245 | Observa: look | 1 (prompt) / 1 (prompt) |  | same |
-| 246 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 124 / 124 | same |
-| 247 | Harnessimp: rngseed 9116 | 1 (prompt) / 1 (prompt) |  | same |
-| 248 | Harnessimp: load mob 3150 | 1 (prompt) / 1 (prompt) |  | same |
-| 249 | Harnessimp: load obj 3022 | 1 (prompt) / 1 (prompt) |  | same |
-| 250 | Harnessimp: string obj sword name sword shopsword | 1 (prompt) / 1 (prompt) |  | same |
-| 251 | Harnessimp: string obj shopsword short a ]]b[[ c | 1 (prompt) / 1 (prompt) |  | same |
-| 252 | Harnessimp: drop shopsword | 1 (prompt) / 1 (prompt) |  | same |
-| 253 | Harnessimp: force esme get shopsword | 1 (prompt) / 1 (prompt) |  | same |
-| 254 | Observa: list | 1 (prompt) / 1 (prompt) |  | same |
-| 255 | Harnessimp: load obj 3200 | 1 (prompt) / 1 (prompt) |  | same |
-| 256 | Harnessimp: string obj juke short x [y] z | 1 (prompt) / 1 (prompt) |  | same |
-| 257 | Observa: play list | 1 (prompt) / 1 (prompt) |  | same |
-| 258 | Harnessimp: goto 3032 | 1 (prompt) / 1 (prompt) |  | same |
-| 259 | Harnessimp: string mob kitten short [[[ ]]] | 1 (prompt) / 1 (prompt) |  | same |
-| 260 | Harnessimp: goto 3031 | 1 (prompt) / 1 (prompt) |  | same |
-| 261 | Harnessimp: list | 1 (prompt) / 1 (prompt) |  | same |
-| 262 | Harnessimp: goto 3700 | 1 (prompt) / 1 (prompt) |  | same |
-| 263 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 98 / 98 | same |
-| 264 | Harnessimp: rngseed 9117 | 1 (prompt) / 1 (prompt) |  | same |
-| 265 | Harnessimp: set skill self all 100 | 1 (prompt) / 1 (prompt) |  | same |
-| 266 | Harnessimp: load obj 3022 | 1 (prompt) / 1 (prompt) |  | same |
-| 267 | Harnessimp: string obj sword name sword idsword a ]]b[[ c | 1 (prompt) / 1 (prompt) |  | same |
-| 268 | Harnessimp: cast identify idsword | 1 (prompt) / 1 (prompt) |  | same |
-| 269 | Harnessimp: wait_out | 25 (prompt) / 25 (prompt) |  | same |
-| 270 | Harnessimp: load mob 3702 | 1 (prompt) / 1 (prompt) |  | same |
-| 271 | Harnessimp: string mob monster short x [y] z | 1 (prompt) / 1 (prompt) |  | same |
-| 272 | Harnessimp: give idsword monster | 1 (prompt) / 1 (prompt) |  | same |
-| 273 | Harnessimp: cast 'locate object' idsword | 1 (prompt) / 1 (prompt) |  | same |
-| 274 | Harnessimp: wait_out | 19 (prompt) / 19 (prompt) |  | same |
-| 275 | Harnessimp: cast 'locate object' idsword | 1 (prompt) / 1 (prompt) |  | same |
-| 276 | Harnessimp: wait_out | 19 (prompt) / 19 (prompt) |  | same |
-| 277 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 384 / 384 | same |
-| 278 | Harnessimp: rngseed 9118 | 1 (prompt) / 1 (prompt) |  | same |
-| 279 | Harnessimp: ban x]]y[[z all | 1 (prompt) / 1 (prompt) |  | same |
-| 280 | Harnessimp: ban [a]b newbies | 1 (prompt) / 1 (prompt) |  | same |
-| 281 | Harnessimp: ban | 1 (prompt) / 1 (prompt) |  | same |
-| 282 | Harnessimp: allow x]]y[[z | 1 (prompt) / 1 (prompt) |  | same |
-| 283 | Harnessimp: allow [a]b | 1 (prompt) / 1 (prompt) |  | same |
-| 284 | Harnessimp: ban | 1 (prompt) / 1 (prompt) |  | same |
-| 285 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 90 / 90 | same |
-| 286 | final drain | 60 / 60 |  | same |
+| 231 | Harnessimp: switch monster | 1 (prompt) / 1 (prompt) |  | same |
+| 232 | Typer: tell monster A tell to the body. | 1 (prompt) / 1 (prompt) |  | same |
+| 233 | Typer: afk | 1 / 1 |  | same |
+| 234 | Harnessimp: reply A reply from the body. | 1 (prompt) / 1 (prompt) |  | same |
+| 235 | Typer: afk | 1 / 1 |  | same |
+| 236 | Typer: replay | 1 (prompt) / 1 (prompt) |  | same |
+| 237 | Typer: drop | 2 / 2 |  | same |
+| 238 | Harnessimp: tell typer A tell while you are gone. | 1 (prompt) / 1 (prompt) |  | same |
+| 239 | Harnessimp: reply A reply while you are gone. | 1 (prompt) / 1 (prompt) |  | same |
+| 240 | Harnessimp: return | 1 (prompt) / 1 (prompt) |  | same |
+| 241 | login Typer | 4 / 4 |  | telnet |
+| 242 | Typer: prompt <<%h>> | 1 (prompt) / 1 (prompt) |  | same |
+| 243 | Typer: replay | 1 (prompt) / 1 (prompt) |  | same |
+| 244 | Harnessimp: string char typer short x [y] z | 1 (prompt) / 1 (prompt) |  | same |
+| 245 | Harnessimp: switch monster | 1 (prompt) / 1 (prompt) |  | same |
+| 246 | Harnessimp: snoop typer | 1 (prompt) / 1 (prompt) |  | same |
+| 247 | Seer: wiznet secure | 1 (prompt) / 1 (prompt) |  | same |
+| 248 | Harnessimp: snoop self | 1 (prompt) / 1 (prompt) |  | same |
+| 249 | Harnessimp: return | 1 (prompt) / 1 (prompt) |  | same |
+| 250 | Harnessimp: stat char typer | 1 (prompt) / 1 (prompt) |  | same |
+| 251 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 182 / 182 | same |
+| 252 | Harnessimp: rngseed 9115 | 1 (prompt) / 1 (prompt) |  | same |
+| 253 | Harnessimp: kill monster | 1 (prompt) / 1 (prompt) |  | same |
+| 254 | Observa: look | 1 (prompt) / 1 (prompt) |  | same |
+| 255 | Harnessimp: wait_out | 8 (prompt) / 8 (prompt) |  | same |
+| 256 | Harnessimp: wait_out | 4 (prompt) / 4 (prompt) |  | same |
+| 257 | Harnessimp: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 258 | Harnessimp: wait_out | 1 (prompt) / 1 (prompt) |  | same |
+| 259 | Observa: look | 1 (prompt) / 1 (prompt) |  | same |
+| 260 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 124 / 124 | same |
+| 261 | Harnessimp: rngseed 9116 | 1 (prompt) / 1 (prompt) |  | same |
+| 262 | Harnessimp: load mob 3150 | 1 (prompt) / 1 (prompt) |  | same |
+| 263 | Harnessimp: load obj 3022 | 1 (prompt) / 1 (prompt) |  | same |
+| 264 | Harnessimp: string obj sword name sword shopsword | 1 (prompt) / 1 (prompt) |  | same |
+| 265 | Harnessimp: string obj shopsword short a ]]b[[ c | 1 (prompt) / 1 (prompt) |  | same |
+| 266 | Harnessimp: drop shopsword | 1 (prompt) / 1 (prompt) |  | same |
+| 267 | Harnessimp: force esme get shopsword | 1 (prompt) / 1 (prompt) |  | same |
+| 268 | Observa: list | 1 (prompt) / 1 (prompt) |  | same |
+| 269 | Harnessimp: load obj 3200 | 1 (prompt) / 1 (prompt) |  | same |
+| 270 | Harnessimp: string obj juke short x [y] z | 1 (prompt) / 1 (prompt) |  | same |
+| 271 | Observa: play list | 1 (prompt) / 1 (prompt) |  | same |
+| 272 | Harnessimp: goto 3032 | 1 (prompt) / 1 (prompt) |  | same |
+| 273 | Harnessimp: string mob kitten short [[[ ]]] | 1 (prompt) / 1 (prompt) |  | same |
+| 274 | Harnessimp: goto 3031 | 1 (prompt) / 1 (prompt) |  | same |
+| 275 | Harnessimp: list | 1 (prompt) / 1 (prompt) |  | same |
+| 276 | Harnessimp: goto 3700 | 1 (prompt) / 1 (prompt) |  | same |
+| 277 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 98 / 98 | same |
+| 278 | Harnessimp: rngseed 9117 | 1 (prompt) / 1 (prompt) |  | same |
+| 279 | Harnessimp: set skill self all 100 | 1 (prompt) / 1 (prompt) |  | same |
+| 280 | Harnessimp: load obj 3022 | 1 (prompt) / 1 (prompt) |  | same |
+| 281 | Harnessimp: string obj sword name sword idsword a ]]b[[ c | 1 (prompt) / 1 (prompt) |  | same |
+| 282 | Harnessimp: cast identify idsword | 1 (prompt) / 1 (prompt) |  | same |
+| 283 | Harnessimp: wait_out | 25 (prompt) / 25 (prompt) |  | same |
+| 284 | Harnessimp: load mob 3702 | 1 (prompt) / 1 (prompt) |  | same |
+| 285 | Harnessimp: string mob monster short x [y] z | 1 (prompt) / 1 (prompt) |  | same |
+| 286 | Harnessimp: give idsword monster | 1 (prompt) / 1 (prompt) |  | same |
+| 287 | Harnessimp: cast 'locate object' idsword | 1 (prompt) / 1 (prompt) |  | same |
+| 288 | Harnessimp: wait_out | 19 (prompt) / 19 (prompt) |  | same |
+| 289 | Harnessimp: cast 'locate object' idsword | 1 (prompt) / 1 (prompt) |  | same |
+| 290 | Harnessimp: wait_out | 19 (prompt) / 19 (prompt) |  | same |
+| 291 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 390 / 390 | same |
+| 292 | Harnessimp: rngseed 9118 | 1 (prompt) / 1 (prompt) |  | same |
+| 293 | Harnessimp: ban x]]y[[z all | 1 (prompt) / 1 (prompt) |  | same |
+| 294 | Harnessimp: ban [a]b newbies | 1 (prompt) / 1 (prompt) |  | same |
+| 295 | Harnessimp: ban | 1 (prompt) / 1 (prompt) |  | same |
+| 296 | Harnessimp: allow x]]y[[z | 1 (prompt) / 1 (prompt) |  | same |
+| 297 | Harnessimp: allow [a]b | 1 (prompt) / 1 (prompt) |  | same |
+| 298 | Harnessimp: ban | 1 (prompt) / 1 (prompt) |  | same |
+| 299 | Harnessimp: rngstat | 1 (prompt) / 1 (prompt) | 94 / 94 | same |
+| 300 | final drain | 60 / 60 |  | same |
 
 ## Steps
 
@@ -7812,24 +7826,7 @@ A ]]b[[ c tells you 'A tell from the body.'
 
 </details>
 
-### Step 231: `Harnessimp: string char typer short x [y] z`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 232: `Harnessimp: switch monster`
+### Step 231: `Harnessimp: switch monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7862,7 +7859,382 @@ Harnessimp switches into a ]]b[[ c
 
 </details>
 
-### Step 233: `Harnessimp: snoop typer`
+### Step 232: `Typer: tell monster A tell to the body.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Typer tells you 'A tell to the body.'
+
+<<8>>
+```
+
+</details>
+
+#### Typer
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You tell a ]]b[[ c 'A tell to the body.'
+
+<<20>>
+```
+
+</details>
+
+### Step 233: `Typer: afk`
+
+Passes: stock 1, port 1 (ran 1).
+
+#### Typer
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You are now in AFK mode.
+
+<AFK>
+```
+
+</details>
+
+### Step 234: `Harnessimp: reply A reply from the body.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+He is AFK, but your tell will go through when he returns.
+
+<<8>>
+```
+
+</details>
+
+### Step 235: `Typer: afk`
+
+Passes: stock 1, port 1 (ran 1).
+
+#### Typer
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+AFK mode removed. Type 'replay' to see tells.
+
+<<20>>
+```
+
+</details>
+
+### Step 236: `Typer: replay`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Typer
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+A ]]b[[ c tells you 'A reply from the body.'
+
+<<20>>
+```
+
+</details>
+
+### Step 237: `Typer: drop`
+
+Passes: stock 2, port 2 (ran 2).
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Typer has lost his link.
+
+<<8>>
+```
+
+</details>
+
+#### Seer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Typer has lost his link.
+
+<<31>>
+```
+
+</details>
+
+#### Observa
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Typer has lost his link.
+
+<<20>>
+```
+
+</details>
+
+### Step 238: `Harnessimp: tell typer A tell while you are gone.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Typer seems to have misplaced his link...try again later.
+
+<<8>>
+```
+
+</details>
+
+### Step 239: `Harnessimp: reply A reply while you are gone.`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Typer seems to have misplaced his link...try again later.
+
+<<8>>
+```
+
+</details>
+
+### Step 240: `Harnessimp: return`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+You return to your original body. Type replay to see any missed tells.
+
+<<20>>
+```
+
+</details>
+
+#### Seer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp returns from a ]]b[[ c.
+
+<<31>>
+```
+
+</details>
+
+### Step 241: `login Typer`
+
+Passes: stock 4, port 4 (ran 4).
+
+Telnet differs for Typer: stock WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''; port DO TTYPE after 'By what name do you wish to be known? ', DO NAWS after 'By what name do you wish to be known? ', WILL ECHO after 'By what name do you wish to be known? Password: ', WONT ECHO after ''.
+
+#### Harnessimp
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Typer has reconnected.
+
+<<20>>
+```
+
+</details>
+
+#### Seer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Typer has reconnected.
+
+<<31>>
+```
+
+</details>
+
+#### Observa
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Typer has reconnected.
+
+<<20>>
+```
+
+</details>
+
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+By what name do you wish to be known? Password:
+Reconnecting. Type replay to see missed tells.
+
+<<20>>
+```
+
+</details>
+
+### Step 242: `Typer: prompt <<%h>>`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Typer
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Prompt set to <<%h>>
+
+<<20>>
+```
+
+</details>
+
+### Step 243: `Typer: replay`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+A ]]b[[ c tells you 'A tell while you are gone.'
+A ]]b[[ c tells you 'A reply while you are gone.'
+
+<<20>>
+```
+
+</details>
+
+### Step 244: `Harnessimp: string char typer short x [y] z`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 245: `Harnessimp: switch monster`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+Ok.
+
+<<8>>
+```
+
+</details>
+
+#### Seer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp switches into a ]]b[[ c
+
+<<31>>
+```
+
+</details>
+
+### Step 246: `Harnessimp: snoop typer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7895,7 +8267,7 @@ A ]]b[[ c starts snooping on x [y] z
 
 </details>
 
-### Step 234: `Seer: wiznet secure`
+### Step 247: `Seer: wiznet secure`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7913,7 +8285,7 @@ You will now see secure on wiznet.
 
 </details>
 
-### Step 235: `Harnessimp: snoop self`
+### Step 248: `Harnessimp: snoop self`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7946,7 +8318,7 @@ Log ]]n[[ monster wiremon: snoop self
 
 </details>
 
-### Step 236: `Harnessimp: return`
+### Step 249: `Harnessimp: return`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7964,7 +8336,7 @@ You return to your original body. Type replay to see any missed tells.
 
 </details>
 
-### Step 237: `Harnessimp: stat char typer`
+### Step 250: `Harnessimp: stat char typer`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -7999,11 +8371,11 @@ Long  description: (none)
 
 </details>
 
-### Step 238: `Harnessimp: rngstat`
+### Step 251: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 89, port 89.
-RNG trace: 89 draws in 81 lines on both, the same.
+RNG calls stock 182, port 182.
+RNG trace: 182 draws in 156 lines on both, the same.
 
 #### Harnessimp
 
@@ -8019,7 +8391,7 @@ RNG calls: N
 
 </details>
 
-### Step 239: `Harnessimp: rngseed 9115`
+### Step 252: `Harnessimp: rngseed 9115`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9115.
@@ -8037,7 +8409,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 240: `Harnessimp: kill monster`
+### Step 253: `Harnessimp: kill monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8071,21 +8443,6 @@ Harnessimp's slash scratches a ]]b[[ c.
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp's slash scratches a ]]b[[ c.
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -8101,9 +8458,54 @@ Harnessimp's slash scratches a ]]b[[ c.
 
 </details>
 
-### Step 241: `Harnessimp: wait_out`
+#### Typer
 
-Passes: stock 2 (prompt), port 2 (prompt) (ran 2).
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp's slash scratches a ]]b[[ c.
+
+<<20>>
+```
+
+</details>
+
+### Step 254: `Observa: look`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Observa
+
+Same on both (15 lines).
+
+<details><summary>output</summary>
+
+```text
+Entrance to Mud School
+  This is the entrance to the Merc Mud School.  Go north to go through mud
+school.  If you have been here before and want to go directly to the arena,
+go south.
+
+A sign warns 'You may not pass these doors once you have passed level 5.'
+     A white-painted wooden bench is standing here.
+     A small bag.
+A ]]b[[ c is here, fighting Harnessimp.
+a ]]b[[ c
+Harnessimp is here, fighting a ]]b[[ c.
+Typer [[[ ]]] is here.
+Seer the Implementor is here.
+
+<<20>>
+```
+
+</details>
+
+### Step 255: `Harnessimp: wait_out`
+
+Passes: stock 8 (prompt), port 8 (prompt) (ran 8).
 
 #### Harnessimp
 
@@ -8142,23 +8544,6 @@ A ]]b[[ c's heart is torn from its chest.
 
 </details>
 
-#### Typer
-
-Same on both (6 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp's slash scratches a ]]b[[ c.
-A ]]b[[ c is DEAD!!
-A ]]b[[ c's heart is torn from its chest.
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (6 lines).
@@ -8176,9 +8561,26 @@ A ]]b[[ c's heart is torn from its chest.
 
 </details>
 
-### Step 242: `Harnessimp: wait_out`
+#### Typer
 
-Passes: stock 11 (prompt), port 11 (prompt) (ran 11).
+Same on both (6 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp's slash scratches a ]]b[[ c.
+A ]]b[[ c is DEAD!!
+A ]]b[[ c's heart is torn from its chest.
+
+<<20>>
+```
+
+</details>
+
+### Step 256: `Harnessimp: wait_out`
+
+Passes: stock 4 (prompt), port 4 (prompt) (ran 4).
 
 #### Harnessimp
 
@@ -8193,7 +8595,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 243: `Harnessimp: wait_out`
+### Step 257: `Harnessimp: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8210,7 +8612,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 244: `Harnessimp: wait_out`
+### Step 258: `Harnessimp: wait_out`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8227,7 +8629,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 245: `Observa: look`
+### Step 259: `Observa: look`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8258,11 +8660,11 @@ Seer the Implementor is here.
 
 </details>
 
-### Step 246: `Harnessimp: rngstat`
+### Step 260: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 124, port 124.
-RNG trace: 124 draws in 106 lines on both, the same.
+RNG trace: 217 draws in 181 lines on both, the same.
 
 #### Harnessimp
 
@@ -8278,7 +8680,7 @@ RNG calls: N
 
 </details>
 
-### Step 247: `Harnessimp: rngseed 9116`
+### Step 261: `Harnessimp: rngseed 9116`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9116.
@@ -8296,7 +8698,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 248: `Harnessimp: load mob 3150`
+### Step 262: `Harnessimp: load mob 3150`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8330,21 +8732,6 @@ Harnessimp has created Esme!
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created Esme!
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -8360,7 +8747,22 @@ Harnessimp has created Esme!
 
 </details>
 
-### Step 249: `Harnessimp: load obj 3022`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created Esme!
+
+<<20>>
+```
+
+</details>
+
+### Step 263: `Harnessimp: load obj 3022`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8394,21 +8796,6 @@ Harnessimp has created a long sword!
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created a long sword!
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -8424,7 +8811,22 @@ Harnessimp has created a long sword!
 
 </details>
 
-### Step 250: `Harnessimp: string obj sword name sword shopsword`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a long sword!
+
+<<20>>
+```
+
+</details>
+
+### Step 264: `Harnessimp: string obj sword name sword shopsword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8456,7 +8858,7 @@ Log Harnessimp: string obj sword name sword shopsword
 
 </details>
 
-### Step 251: `Harnessimp: string obj shopsword short a ]]b[[ c`
+### Step 265: `Harnessimp: string obj shopsword short a ]]b[[ c`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8488,7 +8890,7 @@ Log Harnessimp: string obj shopsword short a ]]b[[ c
 
 </details>
 
-### Step 252: `Harnessimp: drop shopsword`
+### Step 266: `Harnessimp: drop shopsword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8521,21 +8923,6 @@ Harnessimp drops a ]]b[[ c.
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp drops a ]]b[[ c.
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -8551,7 +8938,22 @@ Harnessimp drops a ]]b[[ c.
 
 </details>
 
-### Step 253: `Harnessimp: force esme get shopsword`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp drops a ]]b[[ c.
+
+<<20>>
+```
+
+</details>
+
+### Step 267: `Harnessimp: force esme get shopsword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8586,21 +8988,6 @@ Esme gets a ]]b[[ c.
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Esme gets a ]]b[[ c.
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -8616,7 +9003,22 @@ Esme gets a ]]b[[ c.
 
 </details>
 
-### Step 254: `Observa: list`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Esme gets a ]]b[[ c.
+
+<<20>>
+```
+
+</details>
+
+### Step 268: `Observa: list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8635,7 +9037,7 @@ Same on both (4 lines).
 
 </details>
 
-### Step 255: `Harnessimp: load obj 3200`
+### Step 269: `Harnessimp: load obj 3200`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8669,21 +9071,6 @@ Harnessimp has created the juke!
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created the juke!
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -8699,7 +9086,22 @@ Harnessimp has created the juke!
 
 </details>
 
-### Step 256: `Harnessimp: string obj juke short x [y] z`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created the juke!
+
+<<20>>
+```
+
+</details>
+
+### Step 270: `Harnessimp: string obj juke short x [y] z`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8731,7 +9133,7 @@ Log Harnessimp: string obj juke short x [y] z
 
 </details>
 
-### Step 257: `Observa: play list`
+### Step 271: `Observa: play list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8757,7 +9159,7 @@ Where the Streets Have No Name      With or Without You
 
 </details>
 
-### Step 258: `Harnessimp: goto 3032`
+### Step 272: `Harnessimp: goto 3032`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8797,21 +9199,6 @@ Harnessimp leaves x [y] z
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp leaves x [y] z
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -8827,7 +9214,22 @@ Harnessimp leaves x [y] z
 
 </details>
 
-### Step 259: `Harnessimp: string mob kitten short [[[ ]]]`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp leaves x [y] z
+
+<<20>>
+```
+
+</details>
+
+### Step 273: `Harnessimp: string mob kitten short [[[ ]]]`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8859,7 +9261,7 @@ Log Harnessimp: string mob kitten short [[[ ]]]
 
 </details>
 
-### Step 260: `Harnessimp: goto 3031`
+### Step 274: `Harnessimp: goto 3031`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8880,7 +9282,7 @@ A pet shop boy is here, humming gently.
 
 </details>
 
-### Step 261: `Harnessimp: list`
+### Step 275: `Harnessimp: list`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8903,7 +9305,7 @@ Pets for sale:
 
 </details>
 
-### Step 262: `Harnessimp: goto 3700`
+### Step 276: `Harnessimp: goto 3700`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -8951,21 +9353,6 @@ Harnessimp [[[ ]]]
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp [[[ ]]]
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -8981,11 +9368,26 @@ Harnessimp [[[ ]]]
 
 </details>
 
-### Step 263: `Harnessimp: rngstat`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp [[[ ]]]
+
+<<20>>
+```
+
+</details>
+
+### Step 277: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 RNG calls stock 98, port 98.
-RNG trace: 183 draws in 158 lines on both, the same.
+RNG trace: 98 draws in 82 lines on both, the same.
 
 #### Harnessimp
 
@@ -9001,7 +9403,7 @@ RNG calls: N
 
 </details>
 
-### Step 264: `Harnessimp: rngseed 9117`
+### Step 278: `Harnessimp: rngseed 9117`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9117.
@@ -9019,7 +9421,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 265: `Harnessimp: set skill self all 100`
+### Step 279: `Harnessimp: set skill self all 100`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9051,7 +9453,7 @@ Log Harnessimp: set skill self all 100
 
 </details>
 
-### Step 266: `Harnessimp: load obj 3022`
+### Step 280: `Harnessimp: load obj 3022`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9085,21 +9487,6 @@ Harnessimp has created a long sword!
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created a long sword!
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -9115,7 +9502,22 @@ Harnessimp has created a long sword!
 
 </details>
 
-### Step 267: `Harnessimp: string obj sword name sword idsword a ]]b[[ c`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created a long sword!
+
+<<20>>
+```
+
+</details>
+
+### Step 281: `Harnessimp: string obj sword name sword idsword a ]]b[[ c`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9147,7 +9549,7 @@ Log Harnessimp: string obj sword name sword idsword a ]]b[[ c
 
 </details>
 
-### Step 268: `Harnessimp: cast identify idsword`
+### Step 282: `Harnessimp: cast identify idsword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9183,21 +9585,6 @@ Harnessimp utters the words, 'identify'.
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp utters the words, 'identify'.
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -9213,7 +9600,22 @@ Harnessimp utters the words, 'uoculoihuyl'.
 
 </details>
 
-### Step 269: `Harnessimp: wait_out`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp utters the words, 'identify'.
+
+<<20>>
+```
+
+</details>
+
+### Step 283: `Harnessimp: wait_out`
 
 Passes: stock 25 (prompt), port 25 (prompt) (ran 25).
 
@@ -9230,7 +9632,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 270: `Harnessimp: load mob 3702`
+### Step 284: `Harnessimp: load mob 3702`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9264,21 +9666,6 @@ Harnessimp has created the monster!
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp has created the monster!
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -9294,7 +9681,22 @@ Harnessimp has created the monster!
 
 </details>
 
-### Step 271: `Harnessimp: string mob monster short x [y] z`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp has created the monster!
+
+<<20>>
+```
+
+</details>
+
+### Step 285: `Harnessimp: string mob monster short x [y] z`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9326,7 +9728,7 @@ Log Harnessimp: string mob monster short x [y] z
 
 </details>
 
-### Step 272: `Harnessimp: give idsword monster`
+### Step 286: `Harnessimp: give idsword monster`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9359,21 +9761,6 @@ Harnessimp gives a long sword to x [y] z.
 
 </details>
 
-#### Typer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp gives a long sword to x [y] z.
-
-<<20>>
-```
-
-</details>
-
 #### Observa
 
 Same on both (4 lines).
@@ -9389,39 +9776,6 @@ Harnessimp gives a long sword to x [y] z.
 
 </details>
 
-### Step 273: `Harnessimp: cast 'locate object' idsword`
-
-Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-
-#### Harnessimp
-
-Same on both (3 lines).
-
-<details><summary>output</summary>
-
-```text
-Nothing like that in heaven or earth.
-
-<<20>>
-```
-
-</details>
-
-#### Seer
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp utters the words, 'locate object'.
-
-<<31>>
-```
-
-</details>
-
 #### Typer
 
 Same on both (4 lines).
@@ -9430,46 +9784,14 @@ Same on both (4 lines).
 
 ```text
 
-Harnessimp utters the words, 'locate object'.
+Harnessimp gives a long sword to x [y] z.
 
 <<20>>
 ```
 
 </details>
 
-#### Observa
-
-Same on both (4 lines).
-
-<details><summary>output</summary>
-
-```text
-
-Harnessimp utters the words, 'hiqahz abyzqh'.
-
-<<20>>
-```
-
-</details>
-
-### Step 274: `Harnessimp: wait_out`
-
-Passes: stock 19 (prompt), port 19 (prompt) (ran 19).
-
-#### Harnessimp
-
-Same on both (2 lines).
-
-<details><summary>output</summary>
-
-```text
-
-<<20>>
-```
-
-</details>
-
-### Step 275: `Harnessimp: cast 'locate object' idsword`
+### Step 287: `Harnessimp: cast 'locate object' idsword`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9502,6 +9824,21 @@ Harnessimp utters the words, 'locate object'.
 
 </details>
 
+#### Observa
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp utters the words, 'hiqahz abyzqh'.
+
+<<20>>
+```
+
+</details>
+
 #### Typer
 
 Same on both (4 lines).
@@ -9513,6 +9850,56 @@ Same on both (4 lines).
 Harnessimp utters the words, 'locate object'.
 
 <<20>>
+```
+
+</details>
+
+### Step 288: `Harnessimp: wait_out`
+
+Passes: stock 19 (prompt), port 19 (prompt) (ran 19).
+
+#### Harnessimp
+
+Same on both (2 lines).
+
+<details><summary>output</summary>
+
+```text
+
+<<20>>
+```
+
+</details>
+
+### Step 289: `Harnessimp: cast 'locate object' idsword`
+
+Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
+
+#### Harnessimp
+
+Same on both (3 lines).
+
+<details><summary>output</summary>
+
+```text
+One is carried by x [y] z
+
+<<20>>
+```
+
+</details>
+
+#### Seer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp utters the words, 'locate object'.
+
+<<31>>
 ```
 
 </details>
@@ -9532,7 +9919,22 @@ Harnessimp utters the words, 'hiqahz abyzqh'.
 
 </details>
 
-### Step 276: `Harnessimp: wait_out`
+#### Typer
+
+Same on both (4 lines).
+
+<details><summary>output</summary>
+
+```text
+
+Harnessimp utters the words, 'locate object'.
+
+<<20>>
+```
+
+</details>
+
+### Step 290: `Harnessimp: wait_out`
 
 Passes: stock 19 (prompt), port 19 (prompt) (ran 19).
 
@@ -9549,11 +9951,11 @@ Same on both (2 lines).
 
 </details>
 
-### Step 277: `Harnessimp: rngstat`
+### Step 291: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 384, port 384.
-RNG trace: 384 draws in 315 lines on both, the same.
+RNG calls stock 390, port 390.
+RNG trace: 390 draws in 323 lines on both, the same.
 
 #### Harnessimp
 
@@ -9569,7 +9971,7 @@ RNG calls: N
 
 </details>
 
-### Step 278: `Harnessimp: rngseed 9118`
+### Step 292: `Harnessimp: rngseed 9118`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 Seeded both servers with 9118.
@@ -9587,7 +9989,7 @@ Same on both (2 lines).
 
 </details>
 
-### Step 279: `Harnessimp: ban x]]y[[z all`
+### Step 293: `Harnessimp: ban x]]y[[z all`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9620,7 +10022,7 @@ Log Harnessimp: ban x]]y[[z all
 
 </details>
 
-### Step 280: `Harnessimp: ban [a]b newbies`
+### Step 294: `Harnessimp: ban [a]b newbies`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9653,7 +10055,7 @@ Log Harnessimp: ban [a]b newbies
 
 </details>
 
-### Step 281: `Harnessimp: ban`
+### Step 295: `Harnessimp: ban`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9688,7 +10090,7 @@ Log Harnessimp: ban
 
 </details>
 
-### Step 282: `Harnessimp: allow x]]y[[z`
+### Step 296: `Harnessimp: allow x]]y[[z`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9721,7 +10123,7 @@ Log Harnessimp: allow x]]y[[z
 
 </details>
 
-### Step 283: `Harnessimp: allow [a]b`
+### Step 297: `Harnessimp: allow [a]b`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9754,7 +10156,7 @@ Log Harnessimp: allow [a]b
 
 </details>
 
-### Step 284: `Harnessimp: ban`
+### Step 298: `Harnessimp: ban`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
 
@@ -9787,11 +10189,11 @@ Log Harnessimp: ban
 
 </details>
 
-### Step 285: `Harnessimp: rngstat`
+### Step 299: `Harnessimp: rngstat`
 
 Passes: stock 1 (prompt), port 1 (prompt) (ran 1).
-RNG calls stock 90, port 90.
-RNG trace: 90 draws in 73 lines on both, the same.
+RNG calls stock 94, port 94.
+RNG trace: 94 draws in 76 lines on both, the same.
 
 #### Harnessimp
 
@@ -9807,10 +10209,10 @@ RNG calls: N
 
 </details>
 
-### Step 286: `final drain`
+### Step 300: `final drain`
 
 Passes: stock 60, port 60 (ran 60).
-RNG trace: 295 draws in 237 lines on both, the same.
+RNG trace: 297 draws in 241 lines on both, the same.
 The drain ended after 60 passes with no output.
 
 No output.

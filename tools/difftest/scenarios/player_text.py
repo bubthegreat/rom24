@@ -53,8 +53,9 @@ The sections:
   room, owhere, mwhere, where; group led by the mob; the battle prompt
   (comm.c process_output 1262-1263); the clone, restore, switch,
   return, snoop and death wiznet lines; the switched body's logged line
-  (interp.c 442 names the mob); a tell from the switched mob kept for
-  an AFK player and replayed; mwhere while switched;
+  (interp.c 442 names the mob); a tell and replies from the switched
+  mob kept for an AFK player and for one with no link, and replayed;
+  mwhere while switched; the "is here, fighting" line;
 - a shop's list (act_obj.c 2828), the pet shop's list (2775), the
   jukebox's list (music.c 260), identify (magic.c 3234) and locate
   object (magic.c 3614);
@@ -311,6 +312,21 @@ def section_wiznet(s):
     s.cmd(IMP, "return")
     s.send(TYPER, "afk")
     s.cmd(TYPER, "replay")
+    # Replies from the switched body, and a tell, kept for an AFK player
+    # and for a player with no link (act_comm.c do_tell 855-858, do_reply
+    # 920-923 and 958).
+    s.cmd(IMP, "switch monster")
+    s.cmd(TYPER, "tell monster A tell to the body.")
+    s.send(TYPER, "afk")
+    s.cmd(IMP, "reply A reply from the body.")
+    s.send(TYPER, "afk")
+    s.cmd(TYPER, "replay")
+    s.drop(TYPER)
+    s.cmd(IMP, "tell typer A tell while you are gone.")
+    s.cmd(IMP, "reply A reply while you are gone.")
+    s.cmd(IMP, "return")
+    s.login(TYPER)
+    s.cmd(TYPER, "replay")
     s.cmd(IMP, "string char typer short " + SINGLE)
     s.cmd(IMP, "switch monster")
     s.cmd(IMP, "snoop typer")
@@ -326,6 +342,7 @@ def section_wiznet(s):
 def section_death(s):
     _section(s, 15)
     s.cmd(IMP, "kill monster")
+    s.cmd(WATCHER, "look")  # "is here, fighting" (show_char_to_char_0 391-392)
     for _ in range(4):
         s.wait_out(IMP)
     s.cmd(WATCHER, "look")

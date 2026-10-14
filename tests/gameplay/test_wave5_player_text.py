@@ -652,6 +652,75 @@ def locate_object_carrier(w):
     return _imp_sees(w, "cast 'locate object' wireitem"), "One is carried by %s\r\n" % TEXT
 
 
+def fighting_target_in_the_room(w):
+    """act_info.c show_char_to_char_0 391-392: PERS(victim->fighting, ch)
+    in the "is here, fighting" line."""
+    w.imp.interpret("string mob wiremob short " + TEXT)
+    w.mort.fighting = w.mob
+    w.mort.position = merc.POS_FIGHTING
+    try:
+        return _imp_sees(w, "look"), "Wiremort is here, fighting %s.\r\n" % TEXT
+    finally:
+        w.mort.fighting = None
+        w.mort.position = merc.POS_STANDING
+
+
+def owhere_somewhere(w):
+    """act_wiz.c do_owhere 1909: an object in no room and no holder."""
+    w.imp.interpret("string obj wireitem short " + TEXT)
+    room = w.item.environment
+    room.get(w.item)
+    try:
+        return _imp_sees(w, "owhere wireitem"), "1) %s is somewhere\r\n" % TEXT
+    finally:
+        room.put(w.item)
+
+
+def tell_kept_link_dead(w):
+    """act_comm.c do_tell 855-858: a tell to a player with no link is kept,
+    with the teller's name (a switched mob's short description)."""
+    w.imp.interpret("string mob wiremob short " + TEXT)
+    w.imp.interpret("switch wiremob")
+    d = w.mort.desc
+    w.mort.desc = None
+    try:
+        w.mob.interpret("tell wiremort hello")
+    finally:
+        w.mort.desc = d
+        w.mob.interpret("return")
+    return _mort_sees(w, "replay"), "A ]]b[[ c tells you 'hello'\r\n"
+
+
+def reply_kept_afk(w):
+    """act_comm.c do_reply 958: a reply to an AFK player is kept."""
+    w.imp.interpret("string mob wiremob short " + TEXT)
+    w.mort.interpret("afk")
+    w.imp.interpret("switch wiremob")
+    w.mob.reply = w.mort
+    try:
+        w.mob.interpret("reply hello")
+    finally:
+        w.mob.interpret("return")
+    w.mort.interpret("afk")
+    return _mort_sees(w, "replay"), "A ]]b[[ c tells you 'hello'\r\n"
+
+
+def reply_kept_link_dead(w):
+    """act_comm.c do_reply 920-923: a reply to a player with no link is
+    kept."""
+    w.imp.interpret("string mob wiremob short " + TEXT)
+    w.imp.interpret("switch wiremob")
+    w.mob.reply = w.mort
+    d = w.mort.desc
+    w.mort.desc = None
+    try:
+        w.mob.interpret("reply hello")
+    finally:
+        w.mort.desc = d
+        w.mob.interpret("return")
+    return _mort_sees(w, "replay"), "A ]]b[[ c tells you 'hello'\r\n"
+
+
 def act_d_container(w):
     """comm.c act_new 2533-2541: $d is one_argument(arg2), the first word
     of a container's name (which `string` can set), copied as it is."""
@@ -808,6 +877,11 @@ PATHS = [
     jukebox_list,
     identify_name,
     locate_object_carrier,
+    fighting_target_in_the_room,
+    owhere_somewhere,
+    tell_kept_link_dead,
+    reply_kept_afk,
+    reply_kept_link_dead,
     act_d_container,
     rstat_characters,
     rstat_objects,
