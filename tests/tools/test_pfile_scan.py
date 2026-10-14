@@ -32,6 +32,7 @@ actual `git clone` of this repo to catch exactly that."""
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -316,6 +317,15 @@ def _run_scan_from(repo_dir, player_dir):
     )
 
 
+# The clone tests need the git command and a checkout with its .git (a
+# directory, or a file in a worktree); a source tarball has neither. They
+# skip then, as test_difftest.py's needs_stock_c skips without the build.
+needs_git_checkout = pytest.mark.skipif(
+    shutil.which("git") is None or not (pfile_scan._REPO_ROOT / ".git").exists(),
+    reason="needs the git command and a git checkout to clone",
+)
+
+
 @pytest.fixture
 def fresh_clone(tmp_path_factory):
     clone_dir = tmp_path_factory.mktemp("pfile_scan_clone") / "rom24"
@@ -323,6 +333,7 @@ def fresh_clone(tmp_path_factory):
     return clone_dir
 
 
+@needs_git_checkout
 def test_fresh_clone_gains_nothing_a_scan_can_leave(fresh_clone, tmp_path):
     """Fix round 2 (task review): a fresh `git clone` does not track
     src/data/docs or src/data/system (`git ls-files` is empty for both),
@@ -346,6 +357,7 @@ def test_fresh_clone_gains_nothing_a_scan_can_leave(fresh_clone, tmp_path):
     assert status.stdout == ""
 
 
+@needs_git_checkout
 def test_the_scan_still_runs_from_a_read_only_checkout(fresh_clone, tmp_path):
     """Fix round 2 (task review): in a checkout the scan cannot write
     into at all (an image, or a read-only mount), the old, unredirected
