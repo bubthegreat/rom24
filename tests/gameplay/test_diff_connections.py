@@ -232,3 +232,31 @@ def test_a_view_of_a_character_playing_elsewhere_leaves_it_registered(new_login,
     finally:
         _play(d, "quit")
         imp.extract(True)
+
+
+def test_sockets_hides_a_character_saved_hidden_until_detect_hidden(new_login, discord):
+    """handler.c can_see 2482-2485: the saved AFF_HIDE bit hides the
+    waiting character from an imp without AFF_DETECT_HIDDEN (no roll).
+    Typing `quit` would clear the bit first (interp.c interpret: "No
+    hiding."), so the character quits the way autoquit makes it quit
+    (update.c 833-834: do_function(ch, &do_quit, "")), which keeps it."""
+    d = new_login
+    for line in _creation("Cxhide"):
+        _type(d, line)
+    ch = d.character
+    ch.affected_by.set_bit(merc.AFF_HIDE)
+    ch.do_quit("")
+    waiting = _connect()
+    _type(waiting, "Cxhide")
+    assert isinstance(waiting.character, nanny.CharDummy)
+    imp = _imp("Cxhideimp", LIT_ROOM)
+    try:
+        out = run(imp, "sockets")
+        assert "Cxhide@" not in out, out
+        imp.affected_by.set_bit(merc.AFF_DETECT_HIDDEN)
+        out = run(imp, "sockets")
+        assert "[  1  2] Cxhide@" in out, out
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(waiting)
+        imp.extract(True)
