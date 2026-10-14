@@ -1149,9 +1149,16 @@ class Pc(living.Living):
             # Stock interp.c 442-444: the line is wiznet's act format (its
             # "$" codes still work there, and its brackets print as typed)
             # and the log line, which has no colour pass and keeps it raw.
+            # A mob's name (a switched immortal's body) is what `string`
+            # set, so it goes in as typed too.
             log_buf = "Log %s: %s" % (self.name, logline)
             handler_game.wiznet(
-                "Log %s: %s" % (self.name, terminal.as_typed(logline)), self, None, merc.WIZ_SECURE, 0, self.trust
+                "Log %s: %s" % (terminal.as_typed(self.name), terminal.as_typed(logline)),
+                self,
+                None,
+                merc.WIZ_SECURE,
+                0,
+                self.trust,
             )
             logger.info(log_buf)
         if self.desc and self.desc.snoop_by:

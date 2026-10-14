@@ -534,7 +534,9 @@ def process_output(self):
                     # could disagree with the gate and show "someone" even
                     # though the gate just confirmed victim is visible.
                     subject = victim.short_descr if victim.is_npc() else victim.name
-                    wound = "%s %s \n" % (subject, wound)
+                    # Stock 1262-1263 copies the name as it is; `string` can set
+                    # a mob's short description, so it goes in as typed.
+                    wound = "%s %s \n" % (terminal.as_typed(subject), wound)
                     # Stock buf[0] = UPPER(buf[0]): the first letter only
                     # (str.capitalize lowercased the rest).
                     wound = wound[:1].upper() + wound[1:]
