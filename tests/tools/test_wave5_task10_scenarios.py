@@ -8,6 +8,7 @@ build is not there."""
 
 import pytest
 
+from tools.difftest.scenario import ScenarioError
 from tools.difftest.scenarios import _census, _shops, moves_more, objects_more
 
 AREA_LST = _census.AREA_DIR / "area.lst"
@@ -26,13 +27,15 @@ class _Step:
 
 
 class Recorder:
-    """Records the calls. ``stock(who, line)`` gives, for one command,
-    {player: text the stock server seems to send that player}, or None."""
+    """Records the calls. ``stock(who, line, seed)`` gives, for one
+    command, {player: text the stock server seems to send that player},
+    or None; ``seed`` is the last seed the scenario set."""
 
     def __init__(self, stock=None):
         self.calls = []
         self.steps = []
-        self.stock = stock or (lambda who, line: None)
+        self.last_seed = None
+        self.stock = stock or (lambda who, line, seed: None)
 
     def make_imp(self, name):
         self.calls.append(("make_imp", name))
@@ -42,7 +45,7 @@ class Recorder:
 
     def cmd(self, who, line, label=None):
         self.calls.append(("cmd", who, line))
-        texts = self.stock(who, line)
+        texts = self.stock(who, line, self.last_seed)
         step = _Step({player: {"stock": text} for player, text in texts.items()} if texts else None)
         self.steps.append(step)
         return step
@@ -52,13 +55,48 @@ class Recorder:
 
     def seed(self, n):
         self.calls.append(("seed", n))
+        self.last_seed = n
 
     def rngcheck(self):
         self.calls.append(("rng",))
 
 
+ENTER = (moves_more.WALKER, "enter gate")
+CURSE = (moves_more.IMP, "cast curse %s" % moves_more.WATCHER)
+ALTAR_LOOK = "You walk through a shimmering gate and find yourself somewhere else...\nBy the Temple Altar\n"
+ELSEWHERE = "You walk through a shimmering gate and find yourself somewhere else...\nThe end of the guarded hall\n"
+FOLLOW = "Walker steps into a shimmering gate.\nYou follow Walker.\n"
+CURSED = "Harnessimp utters the words, 'curse'.\nYou feel unclean.\n"
+SAVED = "Harnessimp utters the words, 'curse'.\n"
+
+
+def _stock(leader_at=0, follower_at=0, cursed_at=0, imp_only=()):
+    """Stock text for the GATE_BUGGY tries and the curse tries, by try
+    (0-based; None for never): on try ``leader_at`` Walker lands
+    elsewhere, on try ``follower_at`` Sneaker does on his own roll, and
+    on try ``cursed_at`` the curse lands. On a try in ``imp_only`` the
+    cast sends text to the imp alone (as "You don't have enough mana."
+    does). The defaults let every loop end at its first try."""
+
+    def stock(who, line, seed):
+        if (who, line) == ENTER and seed is not None and 0 <= seed - moves_more.BUGGY_SEED < moves_more.BUGGY_TRIES:
+            n = seed - moves_more.BUGGY_SEED
+            return {
+                moves_more.WALKER: ELSEWHERE if n == leader_at else ALTAR_LOOK,
+                moves_more.SNEAKER: FOLLOW + (ELSEWHERE if n == follower_at else ALTAR_LOOK),
+            }
+        if (who, line) == CURSE:
+            n = seed - moves_more.CURSE_SEED
+            if n in imp_only:
+                return {moves_more.IMP: "You don't have enough mana.\n"}
+            return {moves_more.WATCHER: CURSED if n == cursed_at else SAVED}
+        return None
+
+    return stock
+
+
 def _record(module, stock=None):
-    rec = Recorder(stock)
+    rec = Recorder(stock or _stock())
     module.steps(rec)
     return rec
 
@@ -81,67 +119,85 @@ def test_each_scenario_seeds_after_its_logins_and_checks_the_rng(module):
     assert "rng" in kinds[last_seed:]  # the last section checks the RNG too
 
 
-ENTER = (moves_more.WALKER, "enter gate")
-CURSE = (moves_more.IMP, "cast curse %s" % moves_more.WATCHER)
-ALTAR_LOOK = "You walk through a shimmering gate and find yourself somewhere else...\nBy the Temple Altar\n"
-ELSEWHERE = "You walk through a shimmering gate and find yourself somewhere else...\nA Gravel Path on the Graveyard\n"
-CURSED = "Harnessimp utters the words, 'curse'.\nYou feel unclean.\n"
-SAVED = "Harnessimp utters the words, 'curse'.\n"
-
-
-def _stock(buggy_at=None, cursed_at=1):
-    """Stock text for Walker's enters (the try ``buggy_at`` lands
-    elsewhere) and for the imp's curses at Onlooka (the try ``cursed_at``
-    lands). Only the first enters belong to the GATE_BUGGY section."""
-    count = {"enter": 0, "curse": 0}
-
-    def stock(who, line):
-        if (who, line) == ENTER:
-            count["enter"] += 1
-            return {who: ELSEWHERE if count["enter"] == buggy_at else ALTAR_LOOK}
-        if (who, line) == CURSE:
-            count["curse"] += 1
-            return {moves_more.WATCHER: CURSED if count["curse"] == cursed_at else SAVED}
-        return None
-
-    return stock
-
-
-def _enters_after_law(rec):
-    """The calls of Walker's enters in the GATE_BUGGY section: they follow
-    the law section's one enter."""
-    enters = [i for i, c in enumerate(rec.calls) if c == ("cmd",) + ENTER]
-    return enters[1:]
-
-
-def test_the_buggy_gate_is_entered_until_stock_lands_elsewhere():
-    """The GATE_BUGGY loop reads only the stock server's text: it stops at
-    the first try where Walker did not reach 3054, and names the seed."""
-    rec = _record(moves_more, _stock(buggy_at=4))  # the law section's enter is the first
-    buggy = _enters_after_law(rec)[:3]
-    assert [rec.calls[i - 1] for i in buggy] == [("seed", moves_more.BUGGY_SEED + n) for n in range(3)]
-    assert rec.calls[buggy[2] + 1] == ("cmd", moves_more.WALKER, "look")
-    noted = [step.note for step in rec.steps if "GATE_BUGGY" in step.note]
-    assert noted == [
-        "Task 10: GATE_BUGGY's 5%% branch (act_enter.c 108-109): with seed %d (try 3) "
-        "stock sent Walker to get_random_room, not to 3054." % (moves_more.BUGGY_SEED + 2)
+def _buggy_enters(rec):
+    """The indexes of Walker's enters right after a GATE_BUGGY seed."""
+    return [
+        i
+        for i, c in enumerate(rec.calls)
+        if c == ("cmd",) + ENTER
+        and rec.calls[i - 1][0] == "seed"
+        and moves_more.BUGGY_SEED <= rec.calls[i - 1][1] < moves_more.BUGGY_SEED + moves_more.BUGGY_TRIES
     ]
 
 
-def test_the_buggy_gate_gives_up_with_a_note():
-    rec = _record(moves_more, _stock(buggy_at=None))
-    seeds = [c[1] for c in rec.calls if c[0] == "seed"]
-    buggy = [n for n in seeds if moves_more.BUGGY_SEED <= n < moves_more.BUGGY_SEED + moves_more.BUGGY_TRIES]
-    assert buggy == list(range(moves_more.BUGGY_SEED, moves_more.BUGGY_SEED + moves_more.BUGGY_TRIES))
+LEADER_NOTE = (
+    "Task 10: GATE_BUGGY's 5%% branch (act_enter.c 108-109): with seed %d (try %d) "
+    "stock sent Walker to get_random_room, not to 3054."
+)
+FOLLOWER_NOTE = (
+    "Task 10: GATE_BUGGY's 5%% branch on the follower's own roll (act_enter.c 108-109, by 190-191): "
+    "with seed %d (try %d) stock sent Sneaker to get_random_room, not to 3054."
+)
+
+
+def test_the_buggy_gate_is_entered_until_stock_shows_both_rolls():
+    """The GATE_BUGGY loop reads only the stock server's text: it goes on
+    until Walker has landed elsewhere on one try and Sneaker on his own
+    roll on one try, and names each seed in a note."""
+    rec = _record(moves_more, _stock(leader_at=2, follower_at=4))
+    buggy = _buggy_enters(rec)
+    assert [rec.calls[i - 1] for i in buggy] == [("seed", moves_more.BUGGY_SEED + n) for n in range(5)]
+    assert rec.calls[buggy[-1] + 1] == ("cmd", moves_more.WALKER, "look")
+    noted = [step.note for step in rec.steps if "GATE_BUGGY" in step.note]
+    assert noted == [
+        LEADER_NOTE % (moves_more.BUGGY_SEED + 2, 3),
+        FOLLOWER_NOTE % (moves_more.BUGGY_SEED + 4, 5),
+    ]
+
+
+def test_the_buggy_gate_notes_both_rolls_in_one_step():
+    rec = _record(moves_more, _stock(leader_at=1, follower_at=1))
+    assert len(_buggy_enters(rec)) == 2
+    noted = [step.note for step in rec.steps if "GATE_BUGGY" in step.note]
+    assert noted == [
+        LEADER_NOTE % (moves_more.BUGGY_SEED + 1, 2) + " " + FOLLOWER_NOTE % (moves_more.BUGGY_SEED + 1, 2)
+    ]
+
+
+@pytest.mark.parametrize("leader_at, follower_at", [(None, 0), (0, None)], ids=["leader", "follower"])
+def test_the_buggy_gate_fails_the_run_when_a_roll_never_shows(leader_at, follower_at):
+    """A sweep that never shows the 5% branch has failed: the scenario
+    raises ScenarioError (tools/difftest/__main__.py records it as a run
+    failure) after BUGGY_TRIES tries."""
+    rec = Recorder(_stock(leader_at=leader_at, follower_at=follower_at))
+    with pytest.raises(ScenarioError, match="GATE_BUGGY"):
+        moves_more.steps(rec)
+    assert len(_buggy_enters(rec)) == moves_more.BUGGY_TRIES
     assert moves_more.BUGGY_SEED + moves_more.BUGGY_TRIES <= moves_more.CURSE_SEED  # the seed ranges do not meet
-    assert any("GAVE UP after %d tries" % moves_more.BUGGY_TRIES in step.note for step in rec.steps)
+
+
+def _casts(rec):
+    return [i for i, c in enumerate(rec.calls) if c == ("cmd",) + CURSE]
 
 
 def test_the_curse_is_cast_until_stock_shows_it_landed():
-    rec = _record(moves_more, _stock(buggy_at=2, cursed_at=3))
-    casts = [i for i, c in enumerate(rec.calls) if c == ("cmd",) + CURSE]
-    assert len(casts) == 3
+    rec = _record(moves_more, _stock(cursed_at=2))
+    casts = _casts(rec)
     assert [rec.calls[i - 1] for i in casts] == [("seed", moves_more.CURSE_SEED + n) for n in range(3)]
+
+
+def test_a_cast_that_sends_onlooka_nothing_is_not_a_landed_curse():
+    """A reply only the imp sees ("You don't have enough mana.") does not
+    end the loop."""
+    rec = _record(moves_more, _stock(cursed_at=2, imp_only=(0, 1)))
+    assert len(_casts(rec)) == 3
+
+
+def test_the_curse_fails_the_run_when_it_never_lands():
+    rec = Recorder(_stock(cursed_at=None))
+    with pytest.raises(ScenarioError, match="curse"):
+        moves_more.steps(rec)
+    assert len(_casts(rec)) == moves_more.CURSE_TRIES
 
 
 def _area_entries(section_name):
@@ -212,6 +268,9 @@ def test_the_rooms_have_the_flags_the_scenario_names():
     assert "S" not in rooms[moves_more.LIMBO][0]
     assert "J" in rooms[moves_more.PRIVATE][0]  # ROOM_PRIVATE
     assert "L" in rooms[moves_more.SOLITARY][0]  # ROOM_SOLITARY
+    # Limbo is not ROOM_NO_RECALL: else do_enter 95-97 would print the
+    # curse's "Something prevents you from leaving..." to anyone there.
+    assert "N" not in rooms[moves_more.LIMBO][0]
 
 
 @needs_areas
@@ -229,6 +288,46 @@ def test_no_stock_exit_has_ex_nopass():
     exit uses them, so pass door's NOPASS half cannot be reached."""
     locks = {lock for _flags, exits, _owner in _rooms().values() for lock in exits}
     assert locks <= {0, 1, 2}
+
+
+def _flag_value(field):
+    """db.c fread_flag: a number, or letters A-Z (bits 0-25) and a-z
+    (bits 26 on)."""
+    if field.lstrip("-").isdigit():
+        return int(field)
+    value = 0
+    for letter in field:
+        value |= 1 << (ord(letter) - ord("A") if letter.isupper() else 26 + ord(letter) - ord("a"))
+    return value
+
+
+def _furniture_values():
+    """vnum -> the five values of each stock furniture object (db.c
+    load_objects reads them with fread_flag: letters or a number)."""
+    out = {}
+    for vnum, entry in _area_entries("OBJECTS"):
+        reader = _census._Reader(entry)
+        for _ in range(4):
+            reader.string()
+        if reader.word() != "furniture":
+            continue
+        reader.word()
+        reader.word()
+        out[vnum] = [_flag_value(reader.word()) for _ in range(5)]
+    return out
+
+
+@needs_areas
+def test_no_stock_furniture_can_be_sat_on_as_shipped():
+    """No stock furniture has a flag in value[2] (SIT_ON and the rest), so
+    do_sit, do_rest and do_sleep refuse it (act_move.c 1134-1141), and
+    the saddle needs the imp's `set obj`. One has a nonzero v0 (sewer.are
+    7306: 9)."""
+    values = _furniture_values()
+    assert len(values) == 13
+    assert all(v[2] == 0 for v in values.values())
+    assert values[objects_more.SADDLE] == [0, 0, 0, 0, 0]
+    assert {vnum for vnum, v in values.items() if any(v)} == {7306}
 
 
 @needs_areas

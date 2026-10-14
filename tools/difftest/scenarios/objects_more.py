@@ -9,9 +9,10 @@ Objects and mobs (stock areas):
 
 - midgaard.are 3011 "a bread" (weight 10), 3050 "a raft" (weight 750),
   3032 "a bag" (a container: get_obj_number counts it 0);
-- newthalos.are 9588 "a saddle" (furniture that can be taken; every stock
-  furniture has its values at 0, so the imp sets v0, the number of users,
-  and v2, SIT_ON | REST_ON | SLEEP_ON);
+- newthalos.are 9588 "a saddle" (furniture that can be taken; no stock
+  furniture has a flag in value[2], so none can be sat, rested or slept
+  on as stock ships it: the imp sets the saddle's v0, the number of
+  users, and v2, SIT_ON | REST_ON | SLEEP_ON);
 - shire.are 1107 "a chicken" (ACT_PET: handler.c can_carry_n and
   can_carry_w give a pet 0).
 

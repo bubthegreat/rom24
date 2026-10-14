@@ -48,8 +48,9 @@ Sections (act_move.c move_char 65-235 and act_enter.c do_enter 64-214):
 - GATE_BUGGY (do_enter 108-109): a gate to 3054 with GATE_BUGGY is
   entered with a new seed each try, until the stock server's text shows
   that Walker did not reach 3054 (number_percent() < 5 sent him to
-  get_random_room). The seed that did it is in that step's note. Sneaker
-  follows Walker each time and rolls for himself;
+  get_random_room), and also that Sneaker, who follows him each time and
+  rolls for himself, did not. A note names each seed. A run that never
+  shows one of them raises ScenarioError;
 - a gate to a private room (do_enter 113-120, handler.c room_is_private):
   3161 with one occupant (Walker goes in) and with two (refused); the imp
   goes in anyway (IS_TRUSTED IMPLEMENTOR); a gate to the solitary 8699,
@@ -67,6 +68,8 @@ Sections (act_move.c move_char 65-235 and act_enter.c do_enter 64-214):
 Each section reseeds and ends with an rngcheck. Every move is waited out
 (WAIT_STATE: move_char 188).
 """
+
+from tools.difftest.scenario import ScenarioError
 
 IMP = "Harnessimp"
 WALKER = "Walker"
@@ -93,9 +96,9 @@ BULL = 1108  # shire.are "a bull": level 6, ACT_SENTINEL | ACT_AGGRESSIVE
 GATE_NOCURSE = 2  # merc.h (B)
 GATE_BUGGY = 8  # merc.h (D)
 BUGGY_SEED = SEED + 300  # the GATE_BUGGY tries reseed with BUGGY_SEED + try
-BUGGY_TRIES = 150  # 0.95 ** 150 < 0.001: a run that never sees the 5% branch is a failed sweep
+BUGGY_TRIES = 150  # 0.95 ** 150 < 0.001 for each roll: a run that never sees it raises ScenarioError
 CURSE_SEED = SEED + 600  # the curse tries reseed with CURSE_SEED + try
-CURSE_TRIES = 10  # Onlooka saves 5% of the time (section_curse)
+CURSE_TRIES = 10  # Onlooka saves 5% of the time (section_curse); none landing raises ScenarioError
 KEEPALIVE_EVERY = 25  # tries between keepalives (stock resets the idle timer on input, comm.c 736-739)
 
 
@@ -113,6 +116,12 @@ def put(s, who, room):
 def gate(s, v0=0, v1=0, v2=0, v3=ALTAR):
     for n, value in enumerate((v0, v1, v2, v3)):
         s.cmd(IMP, "set obj gate v%d %d" % (n, value))
+
+
+def landed_elsewhere(said):
+    """Stock's text shows a walk through the gate to a room that is not
+    the altar (3054), the gate's destination."""
+    return "find yourself somewhere else" in said and ALTAR_NAME not in said
 
 
 def stock_said(step, who):
@@ -213,15 +222,18 @@ def section_law(s):
 
 
 def section_buggy(s):
-    """Walker enters a GATE_BUGGY gate to 3054, with a new seed each try,
-    until the stock server's text shows he landed elsewhere. Sneaker
-    follows him each time, and enters with a roll of his own (do_enter
-    190-191 calls do_enter for the follower)."""
+    """Walker enters a GATE_BUGGY gate to 3054, with a new seed each try.
+    Sneaker follows him each time, and enters with a roll of his own
+    (do_enter 190-191 calls do_enter for the follower). The tries go on
+    until the stock server's text has shown both rolls take the 5%
+    branch: Walker landing elsewhere on one try, and Sneaker on one try.
+    A note names each seed. A run that never shows one of them has
+    failed: ScenarioError."""
     s.cmd(IMP, "goto %d" % LIMBO)
     gate(s, v2=GATE_BUGGY)
     put(s, SNEAKER, LIMBO)
     run(s, SNEAKER, "follow %s" % WALKER)
-    found = None
+    leader = follower = None
     for tries in range(BUGGY_TRIES):
         if tries and tries % KEEPALIVE_EVERY == 0:
             for who in (SNEAKER, WATCHER, OWNER):
@@ -231,17 +243,29 @@ def section_buggy(s):
         seed = BUGGY_SEED + tries
         s.seed(seed)
         step = run(s, WALKER, "enter gate")
-        said = stock_said(step, WALKER)
-        if said and ALTAR_NAME not in said and "find yourself somewhere else" in said:
-            found = seed
-            if hasattr(step, "note"):
-                step.note = (
-                    "Task 10: GATE_BUGGY's 5%% branch (act_enter.c 108-109): with seed %d (try %d) "
-                    "stock sent Walker to get_random_room, not to %d." % (seed, tries + 1, ALTAR)
-                )
+        notes = []
+        if leader is None and landed_elsewhere(stock_said(step, WALKER)):
+            leader = seed
+            notes.append(
+                "Task 10: GATE_BUGGY's 5%% branch (act_enter.c 108-109): with seed %d (try %d) "
+                "stock sent Walker to get_random_room, not to %d." % (seed, tries + 1, ALTAR)
+            )
+        said = stock_said(step, SNEAKER)
+        if follower is None and "You follow %s." % WALKER in said and landed_elsewhere(said):
+            follower = seed
+            notes.append(
+                "Task 10: GATE_BUGGY's 5%% branch on the follower's own roll (act_enter.c 108-109, by 190-191): "
+                "with seed %d (try %d) stock sent Sneaker to get_random_room, not to %d." % (seed, tries + 1, ALTAR)
+            )
+        if notes and hasattr(step, "note"):
+            step.note = " ".join(notes)
+        if leader is not None and follower is not None:
             break
-    if found is None and hasattr(step, "note"):
-        step.note = "Task 10: GAVE UP after %d tries; stock never took GATE_BUGGY's 5%% branch." % BUGGY_TRIES
+    else:
+        raise ScenarioError(
+            "GATE_BUGGY: after %d tries stock never sent %s to get_random_room (act_enter.c 108-109)"
+            % (BUGGY_TRIES, " or ".join(who for who, seed in ((WALKER, leader), (SNEAKER, follower)) if seed is None))
+        )
     run(s, WALKER, "look")
     s.rngcheck()
     put(s, WALKER, LIMBO)
@@ -297,12 +321,17 @@ def section_curse(s):
     s.cmd(IMP, "set char %s mana 1000" % IMP)
     s.cmd(IMP, "restore %s" % IMP)
     run(s, WATCHER, "follow %s" % IMP)
-    # Each try reseeds, until stock shows that the curse landed.
+    # Each try reseeds, until stock shows that the curse landed. A run in
+    # which it never lands has failed: ScenarioError.
     for tries in range(CURSE_TRIES):
         s.seed(CURSE_SEED + tries)
         step = run(s, IMP, "cast curse %s" % WATCHER)
-        if not stock_said(step, WATCHER) or "You feel unclean." in stock_said(step, WATCHER):
+        if "You feel unclean." in stock_said(step, WATCHER):
             break
+    else:
+        raise ScenarioError(
+            'the curse: after %d tries stock never showed %s "You feel unclean."' % (CURSE_TRIES, WATCHER)
+        )
     run(s, WATCHER, "follow self")
     run(s, WATCHER, "affects")
     run(s, WATCHER, "enter gate")  # cursed: "Something prevents you from leaving..."
