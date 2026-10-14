@@ -58,9 +58,10 @@ V" (no area ships that vnum; the load itself drops such an object for
 good -- handler_item.py's ``_read_from_pfile``, "BUG: Fread_obj: bad
 vnum"). Nothing is silently dropped.
 
-Usage::
+Usage, from the checkout's root, with an interpreter that already has the
+project's packages (DEPLOYMENT.md section 11 says why not ``uv run``)::
 
-    uv run python -m tools.pfile_scan <player_dir>
+    PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src <python> -m tools.pfile_scan <player_dir>
 """
 import argparse
 import json

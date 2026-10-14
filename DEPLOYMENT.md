@@ -153,7 +153,7 @@ Environment-specific settings are managed via ConfigMaps:
 - **PYROM_PORT**: Server port (default: 1337). It must be a number: an empty value stops the server at start.
 - **PYROM_LOG_LEVEL**: Set in each ConfigMap (prod: WARNING, staging: INFO, dev: DEBUG), but no code reads it today. The level the code reads is **ROM24_LOGGING_LEVEL** (a level name such as `INFO` or `WARNING`). When it is unset, the server logs at DEBUG. So every environment logs at DEBUG now.
   <!-- Source: src/rom24/__init__.py, LOGGING_LEVEL = os.environ.get("ROM24_LOGGING_LEVEL", logging.DEBUG); nothing under src/ reads PYROM_LOG_LEVEL. -->
-- **Port extras, off by default** (wave 4). Each one is read the same way as `PYROM_PROXY_PROTOCOL`: `1`, `true` or `yes` turns it on, and anything else, or unset, leaves it off. Off gives stock ROM 2.4b6 text. See "Wave 4 upgrade" below.
+- **Port extras, off by default** (wave 4). Each one is read the same way as `PYROM_PROXY_PROTOCOL`: `1`, `true` or `yes` turns it on, and anything else, or unset, leaves it off. Off gives stock ROM 2.4b6 text. See "Wave 4 and wave 5 upgrade" below.
   - **PYROM_SHOW_DAMAGE_NUMBERS**: a damage line ends with the damage, for example " (10)".
   - **PYROM_DETAILED_INVALID_COMMANDS**: an unknown command says "Huh? '<word>' is not a valid command." instead of "Huh?".
   - **PYROM_LOOK_CONTAINER_SHOWS_CONTENTS**: a bare `look <container>` lists what is inside, like `look in <container>`.
@@ -166,10 +166,16 @@ Environment-specific settings are managed via ConfigMaps:
   - Do not start with v2 at the route while the setting is off. A v2 header begins with an empty line, and an empty first line ends the connection at the name prompt (stock does the same), so every player is locked out. If the route can only send v2, switch the route and the setting together, in one short window.
   - While the setting is on, only the proxy may reach the game port. Any client that connects to the game directly can send its own header and claim any address, so block direct access (for example, with a network policy).
   - To turn it off with v1 at the route: unset the variable and restart, then turn PROXY off at the route. With v2 at the route, first move the route to v1 (the setting accepts v1 too), then follow the v1 steps. That path has no lockout window.
+- **PYROM_DOC_DIR** and **PYROM_AREA_DIR** (wave 5, optional): the server's docs folder and its legacy area folder. Unset, they stay `src/data/docs` and `src/area`, as before. The server creates each one at start when it is missing. Set them only when the server must not write under `src` (for example, a read-only checkout). Most installs leave them unset.
+  <!-- Source: src/rom24/settings.py, DOC_DIR and AREA_DIR (os.environ.get with the old defaults). -->
 
-## Wave 4 upgrade
+## Wave 4 and wave 5 upgrade
 
-Read this before you roll out the first build with the stock-parity wave 4 (the `parity/wave-4` branch). It changes how pfiles are saved, it repairs old pfiles once, and it changes what players see.
+Read this before you roll out the first build with the stock-parity wave 4 (the `parity/wave-4` branch) or wave 5 (the `parity/wave-5` branch).
+
+- Wave 4 changes how pfiles are saved. It repairs old pfiles once, and it changes what players see.
+- Wave 5 saves pfiles in the same format as wave 4. It changes more of what players and immortals see (sections 5 and 12).
+- The backup and rollback rules in sections 1 and 2 cover both waves. A rollback from wave 5 to wave 4 reads wave-5 pfiles. A rollback past wave 4 must restore the players snapshot (section 2).
 
 ### 1. Back up first
 
@@ -192,14 +198,18 @@ Read this before you roll out the first build with the stock-parity wave 4 (the 
 
 - `Pc.__init__: <name>'s wave4 repair: ...`: one line for each repair, on a character's first login with this build.
 - `The pfiles hold instance ids up to N; counting on from there.`: once at boot, when a pfile holds a higher instance id than the id tracker. The id counter then jumps to N.
-- `Pc.__init__: <name>'s item <old> is also <holder>'s; loaded as <new>.` (or `Items.load_inventory: ...` for an object in a container): two pfiles held one object id, so this character got its own copy with a new id, and its next save drops the old id's file.
+- `Pc.__init__: <name>'s item <old> is also <holder>'s; loaded as <new>.` (or `Items.load_inventory: <name>'s item <old> in container <id> is also <holder>'s; loaded as <new>.` for an object in a container): two pfiles held one object id, so this character got its own copy with a new id, and its next save drops the old id's file (wave 5; see section 12).
 - All three are INFO lines. You see them only when the log level is INFO or DEBUG.
-- The setting the code reads is `ROM24_LOGGING_LEVEL`. When it is unset, the level is DEBUG, so these lines show. Do not set it to `WARNING` during the rollout, or these lines are hidden.
+- Two WARNING lines can show once at boot (wave 5). The boot walk that finds the highest id skips an id above 999999999999999999 (10^18 - 1), so the id counter never jumps past it. Only a hand edit or a corrupt disk makes such an id. Look at the named file by hand.
+  - `Ignoring item file <path>: its id is above 999999999999999999.`: an object file whose name holds such an id.
+  - `Ignoring <path>: its instance id is above 999999999999999999.`: a `login.json` whose `instance_id` is such an id.
+- The setting the code reads is `ROM24_LOGGING_LEVEL`. When it is unset, the level is DEBUG, so these lines show. Do not set it to `WARNING` during the rollout, or the INFO lines are hidden.
 - `PYROM_LOG_LEVEL` (WARNING in the prod ConfigMap) does nothing today. No code reads it.
 - The log files rotate at 10 MB and keep 5 old files (10 MB each).
+- Retention is short. At DEBUG, the server logs every line a player types ("Char <name> ran <line>"). So `info.log` and its 5 old files (6 x 10 MB) may hold only hours of play on a busy server. Grep for the one-time repair lines (`wave4 repair`) and the copy lines (`loaded as`) soon after each player's first login with the new build, before rotation drops them.
 - The lines go to the container's console (`kubectl logs`) and to `.rom24/info.log` in the home directory of the user that runs the server.
 
-<!-- Source: src/rom24/__init__.py (ROM24_LOGGING_LEVEL, default DEBUG; console and info.log handlers); src/rom24/handler_pc.py, _repair_wave4 and _load_pfile_object; src/rom24/handler_item.py, Items.load_inventory; src/rom24/db.py (the instance id walk at boot). -->
+<!-- Source: src/rom24/__init__.py (ROM24_LOGGING_LEVEL, default DEBUG; console and info.log handlers; RotatingFileHandler maxBytes 10 MB, backupCount 5); src/rom24/handler_pc.py, Pc.interpret (logger.debug "Char %s ran %s"), _repair_wave4 and _load_pfile_object; src/rom24/handler_item.py, Items.load_inventory; src/rom24/db.py, MAX_PFILE_ID and _max_pfile_instance_id (the instance id walk at boot). -->
 
 ### 4. One-time pfile repairs
 
@@ -260,9 +270,9 @@ The live server had these on before. Now each one is off by default, which gives
 
 - `PYROM_PORT` must be a number. An empty value stops the server at start.
 - The Docker HEALTHCHECK and the Kubernetes probes check port 1337. Change them too if you change `PYROM_PORT`.
-- `PYROM_HARNESS` must stay unset. It is for the differential test harness only. It adds test commands, and with `PYROM_LOCKSTEP_PORT` also set, the server waits for a test controller and never runs the game.
+- `PYROM_HARNESS` must stay unset. It is for the differential test harness only. It adds test commands, and with `PYROM_LOCKSTEP_PORT` also set, the server waits for a test controller and never runs the game. With `PYROM_RNG_TRACE` also set (wave 5), it writes every random draw to a file.
 
-<!-- Source: src/rom24/settings.py (PORT = int(...); harness_on); src/rom24/comm.py, harness_init, lockstep_open and lockstep_accept; Dockerfile HEALTHCHECK; k8s/base/pyrom-deployment.yaml probes. -->
+<!-- Source: src/rom24/settings.py (PORT = int(...); harness_on); src/rom24/comm.py, harness_init, lockstep_open and lockstep_accept; src/rom24/rng_trace.py (on only when PYROM_HARNESS and PYROM_RNG_TRACE are both set at boot); Dockerfile HEALTHCHECK; k8s/base/pyrom-deployment.yaml probes. -->
 
 ### 9. Mount the players volume before the port opens
 
@@ -282,13 +292,17 @@ The live server had these on before. Now each one is off by default, which gives
 ### 11. Scan for stale extra descriptions before deploying
 
 - An area change to an object's extra-description keywords can leave a stale copy on a carried object (wave 4 Task 5 fix rounds 2 and 3; parity wave 5, Task 8). An old build saved, with each carried object, a copy of its area index's extra descriptions at the end of the object's list. The current build saves only the object's own entries and marks the file `"ed_own_only": true`. A load of a marked file always adds the index's current list back, so marked files are never at risk. Only an unmarked file (not yet saved by this build) can go stale.
-- Before the rollout, and again after any area change to extra-description keywords that ships before every pfile has been saved by this build, scan the live pfiles, read only, against the current areas. Run it from a checkout of the build you are about to deploy (it reads that checkout's own `src/areas` and `src/packs`, never an inherited `PYROM_AREAS_DIR`/`PYROM_PACKS_DIR`), and point it at a copy of the players volume, never the live volume directly:
+- Before the rollout, and again after any area change to extra-description keywords that ships before every pfile has been saved by this build, scan the live pfiles, read only, against the current areas. Run it from a checkout of the build you are about to deploy (it reads that checkout's own `src/areas` and `src/packs`, never an inherited `PYROM_AREAS_DIR`/`PYROM_PACKS_DIR`), and point it at a copy of the players volume, never the live volume directly. The Docker image has no `tools/`, so the scan cannot run inside the pod. Run it from the root of that checkout, with an interpreter that already exists:
 
   ```bash
-  uv run python -m tools.pfile_scan <copy of the players volume>
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src <python> -m tools.pfile_scan <copy of the players volume>
   ```
 
-  It writes nothing outside one temporary directory it makes and deletes itself, inside and out: nothing in the checkout, nothing in the scanned copy, and nothing in the account that runs it (not even that account's own `~/.rom24` logs or `~/rom24`), even if that account's environment already points `PYROM_PLAYER_DIR`, `PYROM_WORLD_DIR`, `PYROM_SYSTEM_DIR`, `PYROM_DOC_DIR` or `PYROM_AREA_DIR` at the real, live paths. This holds for a fresh checkout (not every checkout tracks an empty `src/data/docs` or `src/data/system`) and for a read-only one: the scan runs, and finishes, either way. A directory that does not exist is an error (exit 2), not a silent, falsely clean report.
+  - `<python>` is Python 3.12 or newer with the project's packages installed (the scan imports `jsonschema`). One choice is `.venv/bin/python` from a working checkout where `uv sync` already ran. `PYTHONPATH=src` makes it run this checkout's own code.
+  - `PYTHONDONTWRITEBYTECODE=1` keeps Python from writing `tools/__pycache__/` into the checkout.
+  - Do not use `uv run` here. In a fresh checkout, `uv run` first creates `.venv/` in the checkout and installs the packages into it. In a read-only checkout with no `.venv/`, `uv run` fails ("failed to create directory ... .venv ... Permission denied") before the scan starts.
+
+  Run this way, it writes nothing outside one temporary directory it makes and deletes itself, inside and out: nothing in the checkout, nothing in the scanned copy, and nothing in the account that runs it (not even that account's own `~/.rom24` logs or `~/rom24`), even if that account's environment already points `PYROM_PLAYER_DIR`, `PYROM_WORLD_DIR`, `PYROM_SYSTEM_DIR`, `PYROM_DOC_DIR` or `PYROM_AREA_DIR` at the real, live paths. This holds for a fresh checkout (not every checkout tracks an empty `src/data/docs` or `src/data/system`) and for a read-only one: the scan runs, and finishes, either way. A directory that does not exist is an error (exit 2), not a silent, falsely clean report.
 
 - The scan lists three kinds of unmarked object file (an object file is unmarked when `"ed_own_only"` is not `true` inside its `"__class__/rom24.handler_item.Items"` object; a marker anywhere else in the file, or set to `false`, also reads as unmarked, the same as the load):
   - **OWN ENTRIES BEFORE A COPY**: the index has extra descriptions, and the file's list has entries before a tail whose keywords match the index's. These are objects with own entries, and also how a stale entry left by a removed keyword looks. They warn in the log on load only when the copy's text differs from the index's current text; otherwise they load silently. Check each by hand.
@@ -302,7 +316,20 @@ The live server had these on before. Now each one is off by default, which gives
   - Put the marker inside that object. A marker at the top level of the JSON is ignored. The file then reads as unmarked, and an own entry that carries the index's keyword is taken for the copy and its text replaced.
 - **Residual risk the scan cannot find.** A list made only of own entries that carry the index's keywords, in order, with no index copy (an object created before its index gained those entries) is taken for the copy on its first load, and its own text is replaced. Copies can also differ from today's index by more than whitespace: an object with only the copy still refreshes, but one with own entries before such a copy warns and keeps the old text.
 
-<!-- Source: src/rom24/handler_item.py, split_index_tail and Items._read_from_pfile; tools/pfile_scan.py. -->
+<!-- Source: src/rom24/handler_item.py, split_index_tail and Items._read_from_pfile; tools/pfile_scan.py; tests/tools/test_pfile_scan.py (_run_scan_from runs sys.executable with PYTHONPATH and PYTHONDONTWRITEBYTECODE=1); Dockerfile (copies src/ only). Checked in the wave-5 fix wave: from a fresh clone, an existing interpreter scanned and left `git status --porcelain --ignored` empty; without PYTHONDONTWRITEBYTECODE it left tools/__pycache__/; `uv run` left .venv/, and failed in a read-only clone. -->
+
+### 12. Wave 5 changes players and immortals can see
+
+- **A shared object id becomes two objects.** Two pfiles can hold the same object id (for example, a dupe left by a crash). Each character now gets its own object, as in stock: stock's fread_obj makes a new object for each pfile (save.c). The second character to log in gets a copy with a new id. So a crash dupe becomes two real items. Look for the INFO copy lines in section 3.
+- **Player-set text prints as typed.** See section 5. Old `[[` and `]]` escapes show doubled.
+- **`sockets` hides waiting characters it should not see.** A character at the password or break-connect prompt is now checked with stock's can_see, read from that character's saved pfile (act_wiz.c do_sockets 4059-4061). So a waiting character who is wizinvis or incognito above the viewer's level, or invisible, hidden or sneaking when the viewer cannot see that, is left out of the list.
+- **Some mob containers refill less often.** A P reset (put an object in a container) is now skipped when the reset before it failed and the container is not lying in a room, for example one a mob carries. Stock does the same (db.c 1340-1348).
+- **The lost-link line lands on its own line.** When a player's link drops, others in the room see "<name> has lost <his/her> link." on a new line, as in stock (comm.c 733 and 1471-1476). Before, it could be glued to the end of their prompt.
+- **Output for a stalled client has no cap.** A client that stops reading keeps its queued output in memory until it disconnects (by ruling; stock closes such a link at 32000 bytes, comm.c 1485). Each queued message can take about twice its size in memory. Other players' commands still run each pulse.
+- **High descriptor numbers work.** The server keeps accepting, reading and writing when a connection's descriptor number is 1024 or more.
+- No configuration change is needed. `PYROM_DOC_DIR` and `PYROM_AREA_DIR` are new and optional (see "Configuration").
+
+<!-- Source: src/rom24/handler_pc.py, _load_pfile_object; src/rom24/handler_item.py, Items.load_inventory; src/packs/core/commands/do_sockets.py (CharDummy.pfile_view and can_see); src/rom24/db.py, p_reset (the direct holder, not in_room); src/rom24/comm.py, close_lost_socket (the input pass) and pyom.on_disconnect; src/rom24/miniboa/telnet.py (the send queue); src/rom24/miniboa/asyncio.py, wait_fds. -->
 
 ## Accessing the MUD
 
