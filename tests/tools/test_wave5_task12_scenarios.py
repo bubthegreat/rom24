@@ -215,6 +215,7 @@ PRESENT = [
     ("Pilgrim: areas all", "No argument is used with this command."),
     ("Pilgrim: socials", "gack        kiss"),
     ("Pilgrim: show", "Affects will now be shown in score."),
+    ("Pilgrim: score", "You are not affected by any spells."),  # do_score shows do_affects
     ("Pilgrim: show", "Affects will no longer be shown in score."),
     ("Pilgrim: brief", "Short descriptions activated."),
     ("Pilgrim: look", "Rival is here."),
