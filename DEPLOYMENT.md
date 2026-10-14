@@ -226,10 +226,19 @@ The live server had these on before. Now each one is off by default, which gives
 | `remove all` | `PYROM_REMOVE_ALL` |
 | Colour codes | `PYROM_COLOR_CODES` |
 
-- With colour codes off, a colour code prints as typed. This includes codes in live titles, descriptions, prompts and notes, for example `[R`. Only the escapes `[[` and `]]` still print as `[` and `]`.
-- Before the rollout, you can scan the live pfiles (read-only) for colour codes. Or set `PYROM_COLOR_CODES=1`.
+- With colour codes off, a colour code prints as typed. This includes codes in live titles, descriptions, prompts and notes, for example `[R`.
+- Player-set text now prints exactly as typed (parity wave 5). This covers titles, descriptions, prompts, notes, aliases, `smote`, echoes, names set with `string` and the ban list. The escapes `[[` and `]]` in that text no longer print as `[` and `]`.
+- So text saved with the old escapes shows the brackets doubled. A title saved as `[[Hero]]` used to print `[Hero]`. Now it prints `[[Hero]]`.
+- `PYROM_COLOR_CODES=1` keeps the old reading. With it on, `[[` prints as `[`, `]]` prints as `]`, and colour codes turn into colours.
+- Before the rollout, you can scan a copy of the players volume (read-only) for colour codes and for the old escapes. This lists each pfile that holds `[[` or `]]`:
 
-<!-- Source: src/rom24/settings.py (the five settings); src/rom24/miniboa/terminal.py, color_convert (codes off: stock_text). -->
+  ```bash
+  grep -rlF -e '[[' -e ']]' <copy of the players volume>
+  ```
+
+  A pfile is pretty-printed JSON, so its own nested lists never put two brackets together. A match is in a text field. Notes are saved on the system volume, under `notes/`. Scan a copy of that folder the same way. Fix such text by hand while the character is offline, or set `PYROM_COLOR_CODES=1`.
+
+<!-- Source: src/rom24/settings.py (the five settings); src/rom24/miniboa/terminal.py, color_convert (codes off: stock_text) and as_typed (codes off: escape, so "[[Hero]]" reaches the reader as "[[Hero]]"; codes on: the text as it is). tests/gameplay/test_wave5_player_text.py pins both readings. -->
 
 ### 6. Telnet GA
 
