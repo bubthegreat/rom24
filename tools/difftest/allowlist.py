@@ -731,3 +731,24 @@ for _step in ("login Regulara as Exact from 127.0.0.2", "login Regulara as Middl
         Allow("bans", ["output at passes 1"], ["output at passes 2-3"], _BAN_MATCHING, kind="timing", step=_step),
         Allow("bans", ["closed at pass 1"], ["closed at pass 3"], _BAN_MATCHING, kind="timing", step=_step),
     ]
+
+
+# Wave 5 Task 9 (player_text): the prefix confirmations, which stock builds
+# and never sends; the port's line shows the player's prefix as typed.
+def _step_glob(label):
+    """A step label as an fnmatch pattern that matches only itself: the
+    player's "[" and "]" are not a character class."""
+    return re.sub(r"([\[\]*?])", r"[\1]", label)
+
+
+ALLOWS += [
+    Allow(
+        "player_text",
+        _exact("Prefix %s to %s." % (verb, text)),
+        [],
+        _PREFIX,
+        kind="port only",
+        step=_step_glob("Harnessimp: prefix " + text),
+    )
+    for verb, text in (("set", "a ]]b[[ c"), ("changed", "x [y] z"), ("changed", "[[[ ]]]"))
+]
