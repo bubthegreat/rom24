@@ -782,7 +782,9 @@ def test_disconnect_failure_is_reported_to_discord(monkeypatch, booted_world, di
     assert len(posts) == 1, posts
     assert "RuntimeError" in posts[0]
     assert "close_socket" in posts[0]
-    assert d not in merc.descriptor_list
+    # close_socket ran up to the broken act: it unbound pc first, so the
+    # player can reconnect (the test took d off the list itself above).
+    assert pc.desc is None
     assert d.active is False
 
 
