@@ -276,27 +276,27 @@ class TelnetClient(object):
             self.cmd_ready = False
         return cmd
 
+    def encode_for_queue(self, text: str, wrap: int = None, terminal: str = "ansi") -> str:
+        """The exact text send(text) queues (the line-end, wrap and colour
+        conversions), without queuing it. comm.write_to_buffer measures it
+        against stock's 32000-byte cap before it is queued (parity wave 6
+        Task 1)."""
+        text = text.replace("\n\r", "\n")  # DikuMUD got their line endings backwards
+        # This is correct for TELNET, but we need to ensure that "\r\n"
+        # doesn't become "\r\n\n" later.
+        text = text.replace("\r\n", "\n")
+        if wrap:
+            text = "\n".join(word_wrap(text, wrap))  # Note self.columns is negotiated
+        if terminal:
+            text = color_convert(text, "pyom", terminal)  # Note self.terminal_type is negotiated
+        return text.replace("\n", "\r\n")
+
     def send(self, text: str, wrap: int = None, terminal: str = "ansi"):
         """
         Send raw text to the distant end.
         """
         if text and isinstance(text, str):
-            text = text.replace(
-                "\n\r", "\n"
-            )  # DikuMUD got their line endings backwards
-            text = text.replace(
-                "\r\n", "\n"
-            )  # This is correct for TELNET, but we need to ensure
-            # that "\r\n" doesn't become "\r\n\n" later.
-            if wrap:
-                text = "\n".join(
-                    word_wrap(text, wrap)
-                )  # Note self.columns is negotiated
-            if terminal:
-                text = color_convert(
-                    text, "pyom", terminal
-                )  # Note self.terminal_type is negotiated
-            self.queue_output(text.replace("\n", "\r\n"))
+            self.queue_output(self.encode_for_queue(text, wrap, terminal))
             self.send_pending = True
 
     # def send_cc(self, text):

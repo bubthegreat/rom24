@@ -1,5 +1,6 @@
 from collections import OrderedDict
 from types import MethodType
+import contextlib
 import os
 import random
 import socket
@@ -108,7 +109,10 @@ def process_input():
                 d.character.wait -= 1
                 continue
         if ready:
-            _process_descriptor(d)
+            # An overflow in this line closes its descriptor once the line
+            # is done (_overflow).
+            with _hold_overflow_closes():
+                _process_descriptor(d)
     # Stock checks a full inbuf at the next pass's read (comm.c 1040-1049),
     # after this pass ran a line or skipped it for lag. miniboa reads in
     # its poll, several times a pulse, so note here, once a pass, which
@@ -222,7 +226,9 @@ def game_pulse(out_set=None):
 
     with boundary.guard("input_pass"):
         process_input()
-    with boundary.guard("update_pass"):
+    # An overflow in the update pass closes its descriptor when the pass
+    # ends (_overflow).
+    with boundary.guard("update_pass"), _hold_overflow_closes():
         update.pulse_once()
     with boundary.guard("output_pass"):
         process_output_pass(out_set)
@@ -322,13 +328,31 @@ def _write_to_descriptor(d, txt):
     (raw if raw is not None else d.send)(txt)
 
 
+OUTPUT_CAP = 32000  # stock comm.c write_to_buffer 1484: outsize stops at 32000
+
+# Above 0 while a line runs in the input pass or the update pass runs
+# (_hold_overflow_closes): an overflow then closes its descriptor when that
+# line or pass ends, not at the write.
+_overflow_hold = 0
+
+
 def write_to_buffer(d, txt, *args, **kwargs):
     """Stock comm.c write_to_buffer (1460-1508), installed as d.send.
 
     The first text into an empty buffer of a descriptor that read no line
     this pass gets a line break first, so it does not run on after the
     prompt (1471-1476). The text is also kept for a snooper
-    (process_output). Telnet commands (IAC ...) go out as they are."""
+    (process_output). Telnet commands (IAC ...) go out as they are: they
+    are never measured and never refused.
+
+    Stock closes the descriptor when the text would make its buffer reach
+    32000 characters (1481-1489), and never adds that text. The port
+    measures its whole pending queue (the unsent backlog and this pass's
+    text; owner, 2026-10-14) and the text as it will be queued: a "\\n"
+    is queued as "\\r\\n", 2 characters, as stock's "\\n\\r" counts 2.
+    Nothing more goes to a descriptor once it overflows (_overflow)."""
+    if getattr(d, "overflowed", False):
+        return  # stock freed it (close_socket, free_descriptor): nothing more goes to it
     if not isinstance(txt, str) or not txt or txt.startswith(IAC):
         d.raw_send(txt, *args, **kwargs)
         return
@@ -337,8 +361,92 @@ def write_to_buffer(d, txt, *args, **kwargs):
         d.snoop_text = []
         if not getattr(d, "fcommand", False):
             txt = "\n" + txt
+    # A real TelnetClient converts the text once, here; it is measured and
+    # queued as the same string. A test double has no conversion.
+    encode = getattr(d, "encode_for_queue", None)
+    queued = encode(txt, *args, **kwargs) if encode is not None else txt
+    if _queued_output(d) + len(queued) >= OUTPUT_CAP:
+        _overflow(d)
+        return
     d.snoop_text.append(txt)
-    d.raw_send(txt, *args, **kwargs)
+    if encode is not None:
+        d.queue_output(queued)  # TelnetClient.send's own two steps
+        d.send_pending = True
+    else:
+        d.raw_send(txt, *args, **kwargs)
+
+
+def _overflow(d):
+    """Stock comm.c write_to_buffer 1484-1489: bug("Buffer overflow.
+    Closing.") and close_socket(d).
+
+    - A descriptor that close_socket is closing already (its flush writes
+      the pager line, comm.c 966-967 and 1223-1224) only loses the text.
+      Stock's close_socket would call itself again there.
+    - While a line runs in the input pass, or the update pass runs, the
+      close waits until that line or pass ends (_hold_overflow_closes).
+      Stock closes at once, and then its nanny goes on with the character
+      close_socket freed (CON_READ_MOTD places it in the world;
+      check_reconnect's "Reconnecting." frees the character that is in
+      the world), and a loop over descriptor_list follows the freed
+      descriptor's next pointer into the free list (recycle.c
+      free_descriptor). The port's step finishes, and the character goes
+      link-dead after it, as for any dropped link.
+    - Either way, nothing more is written to the descriptor."""
+    if getattr(d, "closing", False):
+        return
+    d.overflowed = True
+    logger.error("Buffer overflow. Closing.")  # stock bug(), comm.c 1487
+    if not _overflow_hold:
+        _overflow_close(d)
+
+
+def _overflow_close(d):
+    """close_socket for a descriptor whose output overflowed. A failure is
+    reported (Discord) and stays with this one descriptor. Then the queue
+    is dropped: stock's free_descriptor frees outbuf (recycle.c 137), and
+    a caller still in process_output must not write to the closed
+    socket."""
+    with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
+        close_socket(d)
+    _drop_output(d)
+
+
+@contextlib.contextmanager
+def _hold_overflow_closes():
+    """Hold overflow closes until the block ends, then close each
+    descriptor that overflowed in it, in descriptor-list order. The hold
+    stays on while they close: a close that fills another listener (its
+    "$n has lost $s link.") holds that one for the next round, so no close
+    ever runs inside another. Each round closes at least one listed
+    descriptor, so the rounds end."""
+    global _overflow_hold
+    _overflow_hold += 1
+    try:
+        yield
+    finally:
+        if _overflow_hold == 1:
+            try:
+                while True:
+                    due = [d for d in merc.descriptor_list if getattr(d, "overflowed", False)]
+                    if not due:
+                        break
+                    for d in due:
+                        _overflow_close(d)
+            finally:
+                _overflow_hold = 0
+        else:
+            _overflow_hold -= 1
+
+
+def _drop_output(d):
+    """Stock outtop = 0: drop the output waiting. The send_buffer setter
+    clears a TelnetClient's queue without reading it. Reading that
+    property joins every chunk (backlog Tests 6), so this never asks
+    hasattr(d, "send_buffer") of one. A test double with no queue keeps a
+    plain send_buffer, if any."""
+    if callable(getattr(d, "queued_output", None)) or "send_buffer" in getattr(d, "__dict__", {}):
+        d.send_buffer = ""
 
 
 def stop_idling(ch):
@@ -561,14 +669,20 @@ def _snoop_output(d):
     character's name, "> ", and all the output about to go out."""
     snooped = "".join(getattr(d, "snoop_text", []))
     d.snoop_text = []
-    if snooped and _queued_output(d) and d.snoop_by is not None:
+    # One snooper for all three writes. A write that fills the snooper's
+    # queue closes it (_overflow), and close_socket clears d.snoop_by
+    # (comm.c 974-982); stock's next write_to_buffer(d->snoop_by) reads a
+    # NULL there. The port's next writes go to the closed snooper and do
+    # nothing.
+    snooper = getattr(d, "snoop_by", None)
+    if snooped and _queued_output(d) and snooper is not None:
         if d.character is not None:
             # Stock 1293-1294 copy the name as it is. A switched
             # immortal's character is the mob, whose name `string` can
             # set: as typed.
-            d.snoop_by.send(terminal.as_typed(d.character.name))
-        d.snoop_by.send("> ")
-        d.snoop_by.send(snooped)
+            snooper.send(terminal.as_typed(d.character.name))
+        snooper.send("> ")
+        snooper.send(snooped)
 
 
 def _flush(d):
@@ -788,8 +902,7 @@ def close_lost_socket(d):
             # 111-112), so a switched immortal's drop saves nothing.
             if ch is not None and not ch.is_npc() and d.is_connected(nanny.con_playing):
                 ch.save(force=True)
-            if hasattr(d, "send_buffer"):
-                d.send_buffer = ""
+            _drop_output(d)
     finally:
         close_socket(d)
 
@@ -810,6 +923,9 @@ def close_socket(d):
     pass later (parity wave 4, Task 11).
     """
     try:
+        # A write that overflows from here on only loses its text
+        # (_overflow): this close is already under way.
+        d.closing = True
         # Stock comm.c 966-967: `if (dclose->outtop > 0) process_output(
         # dclose, FALSE)`, so anything queued right before a disconnect
         # (deny, wizlock, quit, ...) still reaches the client: the pager

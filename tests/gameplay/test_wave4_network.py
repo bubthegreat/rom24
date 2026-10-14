@@ -720,8 +720,8 @@ def test_a_reply_flood_to_a_client_that_never_reads_stops_at_the_output_hold(net
     client that never reads grew send_buffer without end (2 MB of
     requests: 66 s of CPU). The server now stops reading a client while
     its waiting output is over OUTPUT_HOLD (64 KB). That only slows its
-    input: nothing is closed (backlog item 31 keeps the port's unlimited
-    output)."""
+    input: nothing is closed (telnet replies go out raw, and the
+    32000-character close measures only game text, comm.c 1484)."""
     d, data = _flood_a_full_socket(net)
     most, idle, last = 0, 0, -1
     with _deadline(2.0):
@@ -781,8 +781,10 @@ def test_a_big_queue_to_a_fast_reader_does_not_freeze_the_loop(net, quiet_pulses
     peer, d = net.accept()
     _play(d, pc)
     d.sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 16384)
-    line = "x" * 78 + "\n"
-    d.send(line * (16 * 1024 * 1024 // len(line)))
+    line = "x" * 78 + "\r\n"
+    # write_to_buffer closes at 32000 (stock comm.c 1484); 16 MB goes in raw, as telnet replies do.
+    d.queue_output(line * (16 * 1024 * 1024 // len(line)))
+    d.send_pending = True
     stop = threading.Event()
     reader = threading.Thread(target=_read_fast, args=(peer, stop), daemon=True)
     reader.start()

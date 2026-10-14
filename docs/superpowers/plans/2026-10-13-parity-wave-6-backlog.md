@@ -5,15 +5,11 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 ## Owner decisions
 
 1. **The prod log level is never applied** (wave-5 backlog Robustness 4; wave 4 final fix wave and its re-review; `src/rom24/__init__.py` 17).
+   - Closed by owner ruling 2026-10-14: keep DEBUG.
    - The k8s ConfigMaps set `PYROM_LOG_LEVEL` (prod: WARNING). No code reads it. The code reads `ROM24_LOGGING_LEVEL`, and with that unset it logs at DEBUG. So every environment logs at DEBUG today.
    - At DEBUG every typed line is logged, so the rotated logs (6 x 10 MB) may hold only hours of play (DEPLOYMENT.md section 3).
    - Fix: read `PYROM_LOG_LEVEL` as a fallback for `ROM24_LOGGING_LEVEL`. This changes prod to WARNING and hides the INFO repair and copy lines, so the owner decides when. The k8s side is the owner's.
    - Not a parity item: stock writes its log to stderr only. Size: about 5 lines plus a test.
-2. **The output queue has no cap** (Task 3; ruling "no 32000-byte output close", wave-4 items 22 and 31; `src/rom24/miniboa/telnet.py` send queue).
-   - A client that stops reading keeps all its queued output in memory until it disconnects. Stock closes such a link at 32000 bytes (comm.c write_to_buffer 1485).
-   - The queue holds one string per message, so a stuck client's queue takes about 2x the memory of its text.
-   - Other players are not slowed: an append costs time in proportion to the appended text (Task 3 tests).
-   - Fix, if wanted: a byte cap that closes the link, as stock does. The ruling keeps no cap today.
 3. **The descriptor-number reuse window** (Task 5; `src/rom24/pyom.py` on_disconnect, `src/rom24/miniboa/asyncio.py` TelnetServer.poll).
    - A lost link now waits for the input pass, but miniboa's poll drops the client and closes its OS socket at once. For under one pulse, a new connection can get the same descriptor number while the old descriptor is still listed.
    - Only `sockets` and `disconnect <n>` can see this. Stock has none: it holds the socket until close_socket.
@@ -59,14 +55,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
    - `tests/gameplay/test_task8_round1.py` 220-229 is unguarded. `tests/gameplay/test_audit_fight.py` 303 and `tests/gameplay/test_fight_division_parity.py` 48-56 are guarded.
    - A change in draw order can make a pin hit the wrong draw.
    - Fix: assert the pinned draw's width and place, as the guarded ones do.
-6. **A close joins the whole send queue once** (Task 3; `src/rom24/comm.py` 791, `hasattr(d, "send_buffer")` in close_lost_socket).
-   - It costs about 5 ms at 16 MB, once per close.
-   - Fix: drop the queue without joining it.
-7. **No test guards the per-pass path against a send_buffer join** (Task 3; `tests/gameplay/test_wave5_send_queue.py`).
-   - Fix: a test that makes the send_buffer getter raise during a game_pulse.
-8. **The partial-send test never splits a "\r\n"** (Task 3; `tests/gameplay/test_wave5_send_queue.py` 52).
-   - TCP does not care where a send ends.
-   - Fix: add a case whose send boundary falls between "\r" and "\n".
 9. **The poll path's ready lists** (Task 4; `src/rom24/miniboa/asyncio.py` wait_fds, the poll branch). Wave 6 or no action.
    - They come back in registration order, and a descriptor listed twice comes back once. select keeps list order and duplicates.
    - Fix, if wanted: keep the caller's order.
