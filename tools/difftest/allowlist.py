@@ -798,3 +798,18 @@ ALLOWS += [
     # sockets: each server's own descriptor numbers, and the host.
     SocketsAllow("connections", _ENVIRONMENT + " " + _HOSTS, step="Harnessimp: *sockets*"),
 ]
+
+ALLOWS += [
+    # mortal_more (wave 5, Task 12): Pilgrim, Rival and Quester join clan
+    # Rom for the player paths of murder and consider (fight.c is_safe
+    # 1063-1088). The port tells the new member, with its prompt.
+    Allow(
+        "mortal_more",
+        _exact("You are now a member of clan Rom.", "") + [_PROMPT],
+        [],
+        _GUILD,
+        kind="port only",
+        step="Harnessimp: guild * rom",
+    ),
+    Allow("mortal_more", ["output at passes 1"], ["no output"], _GUILD, kind="timing", step="Harnessimp: guild * rom"),
+]
