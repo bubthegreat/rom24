@@ -47,8 +47,14 @@ PET_SHOP = 3031  # Midgaard's pet shop; its pets wait in 3032
 def w(booted_world, monkeypatch):
     """An implementor and a mortal in mud school's entrance, each on a real
     TelnetClient, with a rabbit and a sword in the room. A second
-    implementor in Midgaard's temple listens on wiznet."""
-    imp = make_pc(name="Wireimp", level=60)
+    implementor in Midgaard's temple listens on wiznet.
+
+    The implementor is a mage, so a spell runs at his full level (60). A
+    warrior casts at 3/4 level (magic.c do_cast 548-552: 45), and
+    locate object then skips an object whenever number_percent() > 90
+    (magic.c 3602), which made locate_object_carrier pass only by seed
+    luck."""
+    imp = make_pc(name="Wireimp", guild="mage", level=60)
     mort = make_pc(name="Wiremort", level=10)
     wiz = make_pc(name="Wirewiz", level=60, room_vnum=merc.ROOM_VNUM_TEMPLE)
     # A note stamped at the clock's default 0 reads as already read
