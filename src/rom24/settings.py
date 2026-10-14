@@ -53,8 +53,18 @@ WORLD_DIR = os.environ.get("PYROM_WORLD_DIR", os.path.join(DATA_DIR, "world"))
 PLAYER_DIR = os.environ.get("PYROM_PLAYER_DIR", os.path.join(DATA_DIR, "players"))
 SYSTEM_DIR = os.environ.get("PYROM_SYSTEM_DIR", os.path.join(DATA_DIR, "system"))
 
-DOC_DIR = os.path.join(DATA_DIR, "docs")
-AREA_DIR = LEGACY_AREA_DIR
+# DOC_DIR and AREA_DIR are overridable for the same reason WORLD_DIR,
+# PLAYER_DIR and SYSTEM_DIR are: a caller that must not create anything
+# under SOURCE_DIR (a read-only checkout, or an image, or
+# tools/pfile_scan.py's isolated worker -- parity wave 5, Task 8, fix
+# round 2) points each at a directory it is allowed to write, instead.
+# Neither is tracked by every checkout (`git ls-files src/data/docs` is
+# empty; `src/area` is tracked, but only by the two files it happens to
+# hold today), so a fresh clone or a stripped-down image can be missing
+# either one, and the makedirs/touch below would try to create it for
+# real, under SOURCE_DIR, unless this is set.
+DOC_DIR = os.environ.get("PYROM_DOC_DIR", os.path.join(DATA_DIR, "docs"))
+AREA_DIR = os.environ.get("PYROM_AREA_DIR", LEGACY_AREA_DIR)
 AREA_LIST_FILE = os.path.join(AREA_DIR, AREA_LIST)
 INSTANCE_DIR = os.path.join(WORLD_DIR, "instances")
 INSTANCE_NUM_FILE = os.path.join(INSTANCE_DIR, "instance_tracker.txt")

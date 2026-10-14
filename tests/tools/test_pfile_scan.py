@@ -19,10 +19,21 @@ Fix round 1 (task review) adds:
 - the child process that reads the real area indexes never writes
   outside its own temporary directory, even when the caller's own
   environment points PYROM_PLAYER_DIR/WORLD_DIR/SYSTEM_DIR or HOME
-  somewhere real."""
+  somewhere real.
+
+Fix round 2 (task review) closes the rest of that last point: a fresh
+checkout does not track src/data/docs or src/data/system (`git ls-files`
+is empty for both), so settings.py's import-time makedirs created a real
+directory inside a fresh clone, or crashed outright inside a read-only
+one. `test_fresh_clone_gains_nothing_a_scan_can_leave` and
+`test_the_scan_still_runs_from_a_read_only_checkout` run the scan from an
+actual `git clone` of this repo to catch exactly that."""
 
 import hashlib
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -271,3 +282,86 @@ def test_child_writes_nothing_outside_its_own_scratch_directory(
     assert list(fake_home.iterdir()) == []
     assert listing(watched_dirs) == before
     assert pycaches() == pycache_before
+
+
+def _git_clone_of_head(dest):
+    """A real, local `git clone` of the checkout `tools.pfile_scan` was
+    imported from, at its current HEAD -- not a copy of the working
+    tree. Fast (a local clone; seconds, not network-bound)."""
+    subprocess.run(
+        ["git", "clone", "--quiet", str(pfile_scan._REPO_ROOT), str(dest)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
+def _run_scan_from(repo_dir, player_dir):
+    """Runs `python -m tools.pfile_scan <player_dir>` as its own process,
+    with `repo_dir` as both its cwd and the source of its own `rom24` and
+    `tools` packages (PYTHONPATH's `<repo_dir>/src` comes before this
+    dev checkout's own install), so this exercises *that* checkout's
+    settings.py and pfile_scan.py -- not the one running the test."""
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(Path(repo_dir) / "src"), env.get("PYTHONPATH", "")]
+    )
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    return subprocess.run(
+        [sys.executable, "-m", "tools.pfile_scan", str(player_dir)],
+        cwd=str(repo_dir),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+
+
+@pytest.fixture
+def fresh_clone(tmp_path_factory):
+    clone_dir = tmp_path_factory.mktemp("pfile_scan_clone") / "rom24"
+    _git_clone_of_head(clone_dir)
+    return clone_dir
+
+
+def test_fresh_clone_gains_nothing_a_scan_can_leave(fresh_clone, tmp_path):
+    """Fix round 2 (task review): a fresh `git clone` does not track
+    src/data/docs or src/data/system (`git ls-files` is empty for both),
+    so settings.py's import-time makedirs used to create a real,
+    untracked directory inside the clone. `git status --porcelain
+    --ignored` must show nothing new -- not even a file the clone's own
+    .gitignore would otherwise hide."""
+    empty_player_dir = tmp_path / "players"
+    empty_player_dir.mkdir(exist_ok=True)
+
+    proc = _run_scan_from(fresh_clone, empty_player_dir)
+
+    assert proc.returncode == 0, proc.stderr
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--ignored"],
+        cwd=str(fresh_clone),
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert status.stdout == ""
+
+
+def test_the_scan_still_runs_from_a_read_only_checkout(fresh_clone, tmp_path):
+    """Fix round 2 (task review): in a checkout the scan cannot write
+    into at all (an image, or a read-only mount), the old, unredirected
+    `os.makedirs(DOC_DIR, ...)` raised PermissionError and crashed the
+    scan outright, before it ever got to read a single pfile."""
+    empty_player_dir = tmp_path / "players"
+    empty_player_dir.mkdir(exist_ok=True)
+
+    subprocess.run(["chmod", "-R", "a-w", str(fresh_clone)], check=True)
+    try:
+        proc = _run_scan_from(fresh_clone, empty_player_dir)
+    finally:
+        # Restore write access so the clone's own tmp_path cleanup can
+        # remove it afterward.
+        subprocess.run(["chmod", "-R", "u+w", str(fresh_clone)], check=True)
+
+    assert proc.returncode == 0, proc.stderr
+    assert "0 object file(s) read, 0 skipped" in proc.stdout
+    assert "0 object file(s) flagged" in proc.stdout

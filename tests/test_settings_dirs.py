@@ -67,3 +67,46 @@ def test_the_log_dir_made_by_another_boot_after_the_check_does_not_raise(tmp_pat
     monkeypatch.setattr(logging.config, "dictConfig", lambda config: None)
     runpy.run_path(rom24.__file__, run_name="rom24_race_check")
     assert (home / ".rom24").is_dir()
+
+
+def _isolated_settings(tmp_path, monkeypatch, **env):
+    """settings.py's values with the required dirs pointed into tmp_path
+    (so this run makes nothing in the repo), plus any extra env given."""
+    root = tmp_path / "isolated"
+    monkeypatch.setenv("HOME", str(root / "home"))
+    monkeypatch.setenv("PYROM_WORLD_DIR", str(root / "world"))
+    monkeypatch.setenv("PYROM_PLAYER_DIR", str(root / "players"))
+    monkeypatch.setenv("PYROM_SYSTEM_DIR", str(root / "system"))
+    for name in ("PYROM_DOC_DIR", "PYROM_AREA_DIR"):
+        monkeypatch.delenv(name, raising=False)
+    for name, value in env.items():
+        monkeypatch.setenv(name, value)
+    return runpy.run_path(settings.__file__, run_name="settings_override_check")
+
+
+def test_doc_dir_and_area_dir_default_when_their_overrides_are_unset(tmp_path, monkeypatch):
+    """Fix round 2 (task review, Important 1's open part): DOC_DIR and
+    AREA_DIR are not tracked by every checkout (`git ls-files
+    src/data/docs` is empty), so a fresh clone's import-time makedirs
+    would create them for real -- or crash, in a read-only checkout --
+    unless something points them elsewhere. Each is now overridable the
+    same way WORLD_DIR/PLAYER_DIR/SYSTEM_DIR are; left unset, each keeps
+    today's default formula."""
+    values = _isolated_settings(tmp_path, monkeypatch)
+    assert values["DOC_DIR"] == os.path.join(values["DATA_DIR"], "docs")
+    assert values["AREA_DIR"] == values["LEGACY_AREA_DIR"]
+
+
+def test_doc_dir_and_area_dir_use_their_override_when_set(tmp_path, monkeypatch):
+    doc_dir = tmp_path / "somewhere" / "docs"
+    area_dir = tmp_path / "somewhere" / "area"
+    values = _isolated_settings(
+        tmp_path,
+        monkeypatch,
+        PYROM_DOC_DIR=str(doc_dir),
+        PYROM_AREA_DIR=str(area_dir),
+    )
+    assert values["DOC_DIR"] == str(doc_dir)
+    assert values["AREA_DIR"] == str(area_dir)
+    assert doc_dir.is_dir()
+    assert area_dir.is_dir()

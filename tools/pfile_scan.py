@@ -19,10 +19,13 @@ This tool reads the live area indexes from the checkout it is run from
 (its own ``src/areas``), so run it from a checkout of the build you are
 about to deploy. It never boots the world. It writes nothing anywhere,
 outside one temporary directory it makes and deletes itself, and it
-touches no file in the checkout or in the scanned copy either way, even
-when the caller's own environment already points ``PYROM_PLAYER_DIR``,
-``PYROM_WORLD_DIR``, ``PYROM_SYSTEM_DIR`` or ``HOME`` at something real
-(fix round 1, task review Important 1 -- see `scan`).
+touches no directory or file in the checkout or in the scanned copy
+either way -- a fresh, read-only or stripped-down checkout included --
+even when the caller's own environment already points
+``PYROM_PLAYER_DIR``, ``PYROM_WORLD_DIR``, ``PYROM_SYSTEM_DIR`` or
+``HOME`` at something real (fix round 1, task review Important 1; fix
+round 2 closed the rest of it, ``PYROM_DOC_DIR`` and ``PYROM_AREA_DIR``
+-- see `scan`).
 
 It loads the object indexes the same way ``db.boot_db`` does --
 ``read_tables.read_tables()`` then ``area_loader_json.load_areas_json()``
@@ -231,15 +234,24 @@ def scan(player_dir):
     ``RotatingFileHandler`` on ``~/.rom24/info.log`` and ``error.log``
     (``rom24/__init__.py``), and ``rom24.settings`` makes ``~/rom24``
     (``BASE_DIR``) and, when they are not already there, the world,
-    player and system directories (``settings.py``, about lines 61-80).
-    Run as the live server's own user, with no override, that is the
-    live server's own log files and, if a players-volume path in the
-    environment is not yet mounted, a fresh empty directory at the real
-    path -- exactly the false all-clear this fix round also closes
-    (Important 2). ``PYROM_AREAS_DIR`` and ``PYROM_PACKS_DIR`` are pinned
-    to this checkout's own ``src/areas`` and ``src/packs`` instead, so
-    the scan always reads the areas of the checkout it runs from, never
-    some other path an inherited environment variable names.
+    player, system, doc and (legacy) area directories (``settings.py``,
+    about lines 61-85). Run as the live server's own user, with no
+    override, that is the live server's own log files and, if a
+    players-volume path in the environment is not yet mounted, a fresh
+    empty directory at the real path -- exactly the false all-clear this
+    fix round also closes (Important 2). Run from a fresh checkout or a
+    read-only one -- a real deploy, which is what DEPLOYMENT.md tells the
+    owner to scan from -- ``src/data/docs`` and ``src/data/system`` are
+    not tracked by every checkout (fix round 2, task review), so without
+    an override ``os.makedirs`` either creates a real, untracked
+    directory inside that checkout, or, if it cannot write there, crashes
+    the scan outright. Every one of those is pointed into this function's
+    own scratch directory instead: ``PYROM_WORLD_DIR``,
+    ``PYROM_PLAYER_DIR``, ``PYROM_SYSTEM_DIR``, ``PYROM_DOC_DIR`` and
+    ``PYROM_AREA_DIR``. ``PYROM_AREAS_DIR`` and ``PYROM_PACKS_DIR`` are
+    pinned to this checkout's own ``src/areas`` and ``src/packs``
+    instead, so the scan always reads the areas of the checkout it runs
+    from, never some other path an inherited environment variable names.
     ``PYTHONDONTWRITEBYTECODE=1`` keeps the child from writing a stray
     ``.pyc`` into the checkout, too. The whole directory -- everything
     the child wrote -- is deleted when this function returns."""
@@ -249,6 +261,8 @@ def scan(player_dir):
         env["PYROM_WORLD_DIR"] = os.path.join(scratch, "world")
         env["PYROM_PLAYER_DIR"] = os.path.join(scratch, "players")
         env["PYROM_SYSTEM_DIR"] = os.path.join(scratch, "system")
+        env["PYROM_DOC_DIR"] = os.path.join(scratch, "docs")
+        env["PYROM_AREA_DIR"] = os.path.join(scratch, "area")
         env["PYROM_AREAS_DIR"] = str(_REPO_ROOT / "src" / "areas")
         env["PYROM_PACKS_DIR"] = str(_REPO_ROOT / "src" / "packs")
         env["PYTHONDONTWRITEBYTECODE"] = "1"

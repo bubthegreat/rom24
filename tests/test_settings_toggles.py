@@ -31,6 +31,8 @@ def _fresh_settings(tmp_path, monkeypatch, **env):
     monkeypatch.setenv("PYROM_WORLD_DIR", str(root / "world"))
     monkeypatch.setenv("PYROM_PLAYER_DIR", str(root / "players"))
     monkeypatch.setenv("PYROM_SYSTEM_DIR", str(root / "system"))
+    monkeypatch.setenv("PYROM_DOC_DIR", str(root / "docs"))
+    monkeypatch.setenv("PYROM_AREA_DIR", str(root / "area"))
     for name in SWITCHES:
         monkeypatch.delenv(name, raising=False)
     for name, value in env.items():
