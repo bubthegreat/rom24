@@ -660,6 +660,45 @@ def test_a_login_that_closes_without_closes_is_a_harness_failure(monkeypatch):
         s.login("Mort")
 
 
+def test_a_login_with_until_stops_at_that_nanny_prompt(monkeypatch):
+    """Wave 5 Task 11: ``until=`` ends the login at the first nanny prompt
+    its regex matches, on each server. The connection stays open at that
+    prompt, so ``send`` can answer it later and ``sockets`` can list it.
+    No sentinel prompt is set (there is no game prompt yet)."""
+    s, run = _session({}, {})
+    del s.players["Mort"]
+    clients = _nanny_clients(s, monkeypatch, ["Password: ", "Welcome.\n<20hp 100m 100mv> "])
+    s.login("Mort", player="AtPassword", until=r"^Password: *$")
+    assert len(run.steps) == 1, "no sentinel prompt step"
+    step = run.steps[0]
+    assert step.label == "login Mort as AtPassword, up to /^Password: *$/"
+    assert step.passes == {"stock": 2, "port": 2}
+    assert step.outputs["AtPassword"]["stock"] == "By what name do you wish to be known? Password: "
+    assert "AtPassword" in s.players
+    for side in ("stock", "port"):
+        assert clients[side][0].sent == ["Mort"], "nothing is sent at the prompt it stops at"
+
+
+def test_a_login_with_until_can_stop_at_the_name_prompt(monkeypatch):
+    s, run = _session({}, {})
+    del s.players["Mort"]
+    clients = _nanny_clients(s, monkeypatch, [])
+    s.login("Mort", player="AtName", until=r"^By what name")
+    assert run.steps[0].label == "login Mort as AtName, up to /^By what name/"
+    assert "AtName" in s.players
+    for side in ("stock", "port"):
+        assert clients[side][0].sent == []
+
+
+def test_a_login_with_until_refuses_closes_and_imp(monkeypatch):
+    s, run = _session({}, {})
+    del s.players["Mort"]
+    for extra in ({"closes": True}, {"imp": True}):
+        with pytest.raises(scenario.ScenarioError, match="until"):
+            s.login("Mort", until=r"^Password", **extra)
+    assert run.steps == []
+
+
 def test_a_second_connection_for_one_character_logs_in_under_its_own_player_name(monkeypatch):
     """Task 11: ``player=`` names the connection in the session, so the
     same character can connect twice (stock check_playing)."""

@@ -25,7 +25,12 @@ second step for the prompt, ``make_imp`` adds several):
   same as the port's (Global Constraints: "Hosts are IP addresses"). A
   ban then matches the same host on both servers. ``imp=True`` makes
   this login the session's imp (an implementor made earlier, for
-  example logging in again after ``s.restart``).
+  example logging in again after ``s.restart``). ``until=<regex>`` ends
+  the login at the first nanny prompt whose last line the regex matches
+  (wave 5 Task 11): the connection stays open at that prompt, nothing is
+  sent to it, and no sentinel prompt is set. ``s.send`` answers it later,
+  ``s.drop`` hangs it up, and ``sockets`` can list it meanwhile. It
+  cannot be combined with ``closes`` or ``imp``.
 - ``s.drop(who)`` hangs up: the player's sockets close on both servers,
   and two passes run, so each server reads the end of file.
 - ``s.make_imp(name)`` makes an implementor the stock way (Task 6):
@@ -557,13 +562,20 @@ class Session:
 
     # the scenario API
 
-    def login(self, name, password=DEFAULT_PASSWORD, answers=(), closes=False, player=None, source=None, imp=False):
+    def login(
+        self, name, password=DEFAULT_PASSWORD, answers=(), closes=False, player=None, source=None, imp=False, until=None
+    ):
         player = player or name
         if player in self.players:
             raise ScenarioError("%s is already logged in" % player)
+        if until is not None and (closes or imp):
+            raise ScenarioError("a login with until= stops at a nanny prompt: it cannot be closes= or imp=")
+        stop = re.compile(until) if until is not None else None
         label = "login %s" % name if player == name else "login %s as %s" % (name, player)
         if source:
             label += " from %s" % source
+        if stop is not None:
+            label += ", up to /%s/" % until
         step = self._begin(label, "login", player)
         self._greeting_for = player  # strip the greeting from this connection's first output
         pair = {}
@@ -604,6 +616,9 @@ class Session:
                 if closes and client.closed:
                     in_game[side] = step.total_passes  # the refusal this login expects
                     return True
+                if stop is not None and stop.search(last_line(new)):
+                    in_game[side] = step.total_passes  # the nanny prompt this login stops at
+                    return True
                 if at_game_prompt(new):
                     in_game[side] = step.total_passes
                     return True
@@ -622,7 +637,7 @@ class Session:
                 pair[side].send_line(answer)
                 nanny_mark[side] = len(pair[side].text)
         self._finish(step)
-        if not closes:
+        if not closes and stop is None:
             if imp:
                 self.imp = player
             self.cmd(player, SENTINEL_COMMAND)
