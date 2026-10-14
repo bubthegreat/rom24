@@ -39,7 +39,7 @@ class CharDummy:
         self.desc = None
         self.stub = None
         self.failed_attempts = 0
-        self._view = None
+        self._view = _UNREAD
 
     def send(self, pstr):
         pass
@@ -47,15 +47,32 @@ class CharDummy:
     def pfile_view(self):
         """The saved character, as stock's d->character holds it here, for
         can_see (act_wiz.c do_sockets 4059). Read from player.json at the
-        first call and kept; None when the pfile cannot be read."""
-        if self._view is None:
+        first call and kept; None when the pfile cannot be read, and that
+        is kept too, so a broken pfile is read and logged once."""
+        if self._view is _UNREAD:
             self._view = PfileView.read(self.name)
         return self._view
+
+
+_UNREAD = object()  # CharDummy._view before the first pfile_view()
 
 
 def _decoded(value):
     """One pfile field, decoded the way Pc.load decodes the whole file."""
     return json.loads(json.dumps(value), object_hook=instance.from_json)
+
+
+def _number(value, field):
+    """A pfile number can_see reads; anything else makes the pfile unreadable."""
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise ValueError("%s is not a number: %r" % (field, value))
+    return value
+
+
+def _numbers(value, field, length):
+    if not isinstance(value, list) or len(value) < length:
+        raise ValueError("%s is not a list of %d numbers: %r" % (field, length, value))
+    return [_number(item, field) for item in value]
 
 
 class PfileView(handler_pc.Pc):
@@ -78,27 +95,49 @@ class PfileView(handler_pc.Pc):
     """
 
     def __init__(self, name, fields):  # Pc.__init__ is skipped on purpose (see above)
-        self.name = fields.get("name") or name
+        """Every field can_see's path reads is checked here. A pfile that
+        holds a field it cannot use (a class not in guild_table, a race
+        with no pc_race_table entry, a level that is not a number, too
+        few stats) raises ValueError, and read() returns None: get_skill
+        and stat would raise inside can_see, where nothing guards them."""
+        name_field = fields.get("name")
+        self.name = name_field if isinstance(name_field, str) and name_field else name
         self.instance_id = None  # registered nowhere
         self.desc = None
         self.act = _decoded(fields.get("act")) or bit.Bit(
             merc.PLR_NOSUMMON, [tables.act_flags, tables.plr_flags]
         )
         self.affected_by = _decoded(fields.get("affected_by")) or bit.Bit(flags=tables.affect_flags)
+        if not isinstance(self.act, bit.Bit) or not isinstance(self.affected_by, bit.Bit):
+            raise ValueError("act or affected_by is not a flag set")
         self.affected = []
-        self._trust = fields.get("_trust") or 0
-        self.level = fields.get("level") or 0
-        self.invis_level = fields.get("invis_level") or 0
-        self.incog_level = fields.get("incog_level") or 0
+        self._trust = _number(fields.get("_trust") or 0, "_trust")
+        self.level = _number(fields.get("level") or 0, "level")
+        self.invis_level = _number(fields.get("invis_level") or 0, "invis_level")
+        self.incog_level = _number(fields.get("incog_level") or 0, "incog_level")
         self._race = fields.get("_race") or "human"
+        if not isinstance(self._race, str) or self._race not in const.pc_race_table or self._race not in const.race_table:
+            raise ValueError("no player race %r" % (self._race,))
         self._guild = fields.get("_guild") or "mage"  # stock fread_char leaves new_char's class 0
-        self.perm_stat = list(fields.get("perm_stat") or [13] * merc.MAX_STATS)
-        self.mod_stat = list(fields.get("mod_stat") or [0] * merc.MAX_STATS)
-        self.condition = list(fields.get("condition") or [0, 48, 48, 48])
-        self.learned = dict(fields.get("learned") or {})
+        if not isinstance(self._guild, str) or self._guild not in const.guild_table:
+            raise ValueError("no class %r" % (self._guild,))
+        self.perm_stat = _numbers(fields.get("perm_stat") or [13] * merc.MAX_STATS, "perm_stat", merc.MAX_STATS)
+        self.mod_stat = _numbers(fields.get("mod_stat") or [0] * merc.MAX_STATS, "mod_stat", merc.MAX_STATS)
+        self.condition = _numbers(fields.get("condition") or [0, 48, 48, 48], "condition", 4)
+        learned = fields.get("learned") or {}
+        if not isinstance(learned, dict):
+            raise ValueError("learned is not a table: %r" % (learned,))
+        self.learned = dict(learned)
         self._read_learned()
+        for skill, value in self.learned.items():
+            _number(value, "learned %s" % skill)
         self.daze = 0  # stock fread_char never reads daze: new_char's 0
         self._fighting = None  # stock saves no fight (save.c 225-226)
+        # The room Pc.load reads: a pfile saved in limbo by older port code
+        # holds the room it left (handler_pc._room_left_in_the_void; stock
+        # fwrite_char, save.c 197-201, writes was_in_room's vnum).
+        fields = dict(fields)
+        handler_pc._room_left_in_the_void(fields)
         self._view_room = None
         vnum = fields.get("_room_vnum")
         if vnum is not None:
@@ -119,13 +158,18 @@ class PfileView(handler_pc.Pc):
 
     @classmethod
     def read(cls, name):
-        path = os.path.join(handler_pc.pfile_dir(name), "player.json")
+        """The view of ``name``'s pfile, or None when it cannot be read.
+        sockets runs on the live server: a missing, broken or deeply nested
+        file (json raises RecursionError; the boot walk guards login.json
+        the same way, db.py), or a name pfile_dir refuses, is logged and
+        leaves the connection listed as before."""
         try:
+            path = os.path.join(handler_pc.pfile_dir(name), "player.json")
             with open(path, "r") as fp:
                 raw = json.load(fp)
             (fields,) = raw.values()
             return cls(name, fields)
-        except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
+        except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError, RecursionError) as exc:
             logger.error("Could not read the pfile of %s for sockets: %s", name, exc)
             return None
 

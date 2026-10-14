@@ -17,11 +17,15 @@ showed it: the port listed such a connection in a dark room, and drew no
 sneak roll (an RNG TRACE hunk).
 """
 import gc
+import json
+import os
 
+import pytest
 from helpers import make_pc, run
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _connect,
     _creation,
+    _pfile_dir,
     _play,
     _type,
     new_login,
@@ -260,3 +264,140 @@ def test_sockets_hides_a_character_saved_hidden_until_detect_hidden(new_login, d
     finally:
         comm.close_socket(waiting)
         imp.extract(True)
+
+
+# --- fix round 1: a pfile sockets cannot read --------------------------------
+#
+# `sockets` runs on the live server. A pfile the view cannot read (or that
+# names a race or class can_see cannot use) must not break the listing:
+# the connection is listed as it was before the view existed, the other
+# connections are listed as usual, and nothing reaches Discord.
+
+
+def _player_json(name):
+    return os.path.join(_pfile_dir(name), "player.json")
+
+
+def _edit_pfile(name, change):
+    path = _player_json(name)
+    with open(path) as fp:
+        raw = json.load(fp)
+    (fields,) = raw.values()
+    change(fields)
+    with open(path, "w") as fp:
+        json.dump(raw, fp)
+
+
+def _sneaking(ch):
+    ch.affected_by.set_bit(merc.AFF_SNEAK)
+
+
+def test_a_deeply_nested_pfile_leaves_sockets_listing(new_login, discord):
+    """json.load raises RecursionError on a file nested this deep (the
+    boot walk guards login.json the same way, db.py). sockets lists the
+    waiting connection as before and the others as usual."""
+    broken = _saved_then_waiting(new_login, "Cxdeep")
+    with open(_player_json("Cxdeep"), "w") as fp:
+        fp.write("[" * 100000 + "]" * 100000)
+    fine = _saved_then_waiting(_connect(), "Cxshallow")
+    imp = _imp("Cxdeepimp", LIT_ROOM)
+    try:
+        out = run(imp, "sockets")
+        assert "[  1  2] Cxdeep@" in out, out
+        assert "[  1  2] Cxshallow@" in out, out
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(broken)
+        comm.close_socket(fine)
+        imp.extract(True)
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [("_guild", "bard"), ("_race", "dragon"), ("_race", "nosuchrace"), ("level", "ten"), ("perm_stat", [13])],
+    ids=["unknown class", "an npc race", "unknown race", "level not a number", "too few stats"],
+)
+def test_a_pfile_with_a_field_can_see_cannot_use_leaves_sockets_listing(new_login, discord, field, value):
+    """A view whose class is not in guild_table (guild None) or whose race
+    has no pc_race_table entry would raise in get_skill or stat, inside
+    can_see's sneak branch (handler.c 2468-2480), where no guard catches
+    it. The view refuses such a pfile, and the connection is listed."""
+    broken = _saved_then_waiting(new_login, "Cxbadfield", _sneaking)
+    _edit_pfile("Cxbadfield", lambda fields: fields.__setitem__(field, value))
+    fine = _saved_then_waiting(_connect(), "Cxgoodfield")
+    imp = _imp("Cxbadfieldimp", LIT_ROOM)
+    try:
+        out = run(imp, "sockets")
+        assert "[  1  2] Cxbadfield@" in out, out
+        assert "[  1  2] Cxgoodfield@" in out, out
+        assert broken.character.pfile_view() is None
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(broken)
+        comm.close_socket(fine)
+        imp.extract(True)
+
+
+def test_a_bad_name_is_handled_like_an_unreadable_pfile(new_login, discord, caplog):
+    """handler_pc.pfile_dir raises ValueError for a name that would leave
+    the players folder. PfileView.read handles it as an unreadable pfile."""
+    assert nanny.PfileView.read("../escape") is None
+    assert "Could not read the pfile" in caplog.text
+    assert discord.drain() == []
+
+
+def test_a_failed_read_is_kept_and_logged_once(new_login, monkeypatch, discord, caplog):
+    """A pfile that cannot be read is read once: every later sockets uses
+    the kept failure, and the error is logged once."""
+    broken = _saved_then_waiting(new_login, "Cxonce")
+    with open(_player_json("Cxonce"), "w") as fp:
+        fp.write("not json")
+    reads = []
+    real = nanny.PfileView.read.__func__
+
+    def counted(cls, name):
+        reads.append(name)
+        return real(cls, name)
+
+    monkeypatch.setattr(nanny.PfileView, "read", classmethod(counted))
+    imp = _imp("Cxonceimp", LIT_ROOM)
+    try:
+        caplog.clear()
+        for _ in range(2):
+            out = run(imp, "sockets")
+            assert "[  1  2] Cxonce@" in out, out
+        assert reads == ["Cxonce"]
+        assert caplog.text.count("Could not read the pfile of Cxonce") == 1
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(broken)
+        imp.extract(True)
+
+
+def test_the_view_reads_the_room_left_for_the_void(new_login, discord):
+    """A pfile saved in Limbo by older port code holds _room_vnum 2 and the
+    room it left inlined as was_in_room. Pc.load reads the room left
+    (handler_pc._room_left_in_the_void; stock fwrite_char, save.c 197-201,
+    writes was_in_room's vnum). The view reads the same room, so the
+    incog check (handler.c can_see 2450-2451) compares the right one."""
+
+    def incog(ch):
+        ch.incog_level = 59
+
+    def saved_in_limbo(fields):
+        fields["_room_vnum"] = merc.ROOM_VNUM_LIMBO
+        fields["was_in_room"] = {"__class__/rom24.handler_room.Room": {"vnum": LIT_ROOM}}
+
+    waiting = _saved_then_waiting(new_login, "Cxvoid", incog)
+    _edit_pfile("Cxvoid", saved_in_limbo)
+    low = make_pc(name="Cxvoidimm", level=58, room_vnum=LIT_ROOM)
+    low.trust = 58
+    try:
+        view = waiting.character.pfile_view()
+        assert view.in_room is low.in_room
+        out = run(low, "sockets")
+        assert "Cxvoid@" in out, out  # the same room: incog does not hide it
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(waiting)
+        low.extract(True)
