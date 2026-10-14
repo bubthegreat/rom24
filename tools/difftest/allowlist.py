@@ -752,3 +752,49 @@ ALLOWS += [
     )
     for verb, text in (("set", "a ]]b[[ c"), ("changed", "x [y] z"), ("changed", "[[[ ]]]"))
 ]
+
+
+# Wave 5 Task 11 (connections): the pager. Stock show_string (comm.c
+# 2370-2420) ends a full page between a line's "\n" and its "\r", so the
+# next page starts with that lone "\r" and counts it as a line (N, N-1, N,
+# ...: backlog item 27). The port keeps even pages by ruling, so a second
+# page starts with no "\r" and, when it is not the last, holds one more
+# line.
+_EVEN_PAGES = (
+    'PORT-DESIGN. Owner-approved deliberate differences: "Paged text keeps even pages (backlog item 27)." '
+    "Stock show_string (comm.c 2395-2402) stops a full page between the \\n and the \\r of its last line; "
+    "the next page starts with that \\r and counts it as a line."
+)
+
+ALLOWS += [
+    # 12-line FLEE at scroll 10 (8 lines a page): the last page.
+    Allow(
+        "connections",
+        _exact("If you lose your link during a fight, then your character will keep"),
+        ["\\r" + re.escape("If you lose your link during a fight, then your character will keep")],
+        _EVEN_PAGES,
+        kind="changed",
+        step="Pagemort: (empty line, the last page)",
+    ),
+    # 64-line ROM at scroll 10: page 2 is 7 lines and the \r on stock, 8 on the port.
+    Allow(
+        "connections",
+        _exact("The following people contributed to the ROM flavor of the merc base code:"),
+        ["\\r" + re.escape("The following people contributed to the ROM flavor of the merc base code:")],
+        _EVEN_PAGES,
+        kind="changed",
+        step="Pagemort: (empty line, page 2)",
+    ),
+    Allow("connections", _exact("    Liralen"), [], _EVEN_PAGES, kind="port only", step="Pagemort: (empty line, page 2)"),
+    # 31-line PROMPT at the race prompt (22 lines a page): the last page.
+    Allow(
+        "connections",
+        _exact("\t%e :  Display the exits from the room in NESWDU style"),
+        ["\\r" + re.escape("\t%e :  Display the exits from the room in NESWDU style")],
+        _EVEN_PAGES,
+        kind="changed",
+        step="Pagenew: ",
+    ),
+    # sockets: each server's own descriptor numbers, and the host.
+    SocketsAllow("connections", _ENVIRONMENT + " " + _HOSTS, step="Harnessimp: *sockets*"),
+]

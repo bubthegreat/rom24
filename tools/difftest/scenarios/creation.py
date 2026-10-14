@@ -13,7 +13,12 @@ staff, flail, whip, polearm) at CON_PICK_WEAPON. Some of them also give the nann
 race help, a race, sex, class, alignment, customize answer and weapon
 that do not exist, and the customize menu's list, learned, premise,
 info, help, add, drop and an early "done" (stock comm.c nanny
-1560-2110 and skills.c parse_gen_groups).
+1560-2110 and skills.c parse_gen_groups). Help at the creation prompts
+(wave 5, Task 11): at the race prompt, the races' help, one race's and
+an unknown word (nanny 1809-1821; do_help shows only the first match
+there, act_info.c 1795-1798); at the customize menu, the menu's own
+help, a group's, a word two helps match (both are shown there), a help
+longer than a page and an unknown word (parse_gen_groups' "help").
 
 For each character, after its creation: the information commands of the
 brief (`score`, `inventory`, `equipment`, `skills`, `spells`, `groups`,
@@ -74,6 +79,17 @@ CHARACTERS = [
             "premise",
             "info weaponsmaster",
             "help bash",
+            # Help at the customize menu (Task 11, wave 5): every help that
+            # matches (act_info.c do_help 1795-1798 stops at the first only
+            # outside CON_PLAYING and CON_GEN_GROUPS), a group's help, the
+            # menu's own help, a help longer than a page (page_to_char,
+            # then "menu choice" replaces the rest: comm.c nanny 2053) and
+            # a word with no help.
+            "help",
+            "help combat",
+            "help giant",
+            "help prompt",
+            "help frobnicate",
             "frobnicate",
             "add weaponsmaster",
             "add lore",
@@ -105,7 +121,10 @@ CHARACTERS = [
             r"Give me a password for": ["abc", "harnesspw"],
             r"Please retype password": ["wrongpw", "harnesspw"],
             r"Retype password: *$": "harnesspw",
-            r"What is your race": ["help", "help giant", "frog", "giant"],
+            # Help at the race prompt: the races' help, a race's (only the
+            # first match: GIANT, not 'GIANT STRENGTH'), and a word with no
+            # help (Task 11, wave 5).
+            r"What is your race": ["help", "help giant", "help frobnicate", "frog", "giant"],
             r"What IS your sex": "m",
             r"What is your sex": ["x", "m"],
             r"What IS your class": "warrior",
