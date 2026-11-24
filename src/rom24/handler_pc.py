@@ -568,7 +568,8 @@ class Pc(living.Living):
         stock free_char) that raised partway left it live. It is kept as
         it is, with its contents, and returned; a copy would leave it
         live, pointing at this character, held by no one (wave-6 backlog
-        Robustness 3)."""
+        Robustness 3). It leaves the earlier login's Pc
+        (_take_from_earlier_login)."""
         live = instance.items.get(item_id)
         if (
             live is not None
@@ -581,6 +582,7 @@ class Pc(living.Living):
                 self.name,
                 item_id,
             )
+            self._take_from_earlier_login(item_id)
             return live
         fresh = (
             item_id in live_before
@@ -608,6 +610,31 @@ class Pc(living.Living):
             )
         return obj
 
+    def _take_from_earlier_login(self, item_id: int) -> None:
+        """A kept object (_load_pfile_object) passes to this Pc. The Pc of
+        the earlier login that left it live can still be registered under
+        this same instance id, with the object in its inventory: a closed
+        descriptor still holds it when its free raised partway. A second
+        free of it (close_socket again, from miniboa's on_disconnect) would
+        extract the objects this Pc now holds, then take this Pc off the
+        char list and out of global_instances, as both Pcs use one id
+        (wave-7 backlog Robustness 7). So the object leaves the old Pc's
+        inventory, and the old Pc is made inert: it lists nothing and has
+        no id, so comm._free_unplaced_character finds nothing to free.
+        Stock has no ids: a character who logs in again gets their own
+        objects (save.c fread_obj 1375), and a dropped login's free_char
+        (recycle.c 342-381) frees only that login's own character.
+
+        This runs before instance_setup registers this Pc, so the entry
+        under this id is still the earlier login's Pc, if any."""
+        old = instance.global_instances.get(self.instance_id)
+        if old is self or not isinstance(old, Pc):
+            return
+        if item_id in old.inventory:
+            old.inventory.remove(item_id)
+        old.inventory = []
+        old.instance_id = None
+
     def _follow_copy(self, old_id, new_id):
         """Put a copy's id in place of the id it was copied from, in the
         carried list and in each worn slot."""
@@ -634,7 +661,11 @@ class Pc(living.Living):
             logger.trace("Freeing %s" % str(self))
             if self.instance_id:
                 Pc.instance_count -= 1
-                if instance.players.get(self.instance_id, None):
+                # Only this Pc's own entry. An earlier login's Pc with the
+                # same id, collected after the character logged in again,
+                # must not take the new Pc off the char list (wave-7
+                # backlog Robustness 7).
+                if instance.players.get(self.instance_id) is self:
                     self.instance_destructor()
             else:
                 Pc.template_count -= 1
