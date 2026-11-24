@@ -12,7 +12,7 @@ import textwrap
 
 import pytest
 
-from tools.difftest import command_audit
+from tools.difftest import command_audit, step_lines
 
 INTERP_C = command_audit.STOCK_SRC / "interp.c"
 needs_ref = pytest.mark.skipif(not INTERP_C.is_file(), reason="stock ROM 2.4b6 reference source not present")
@@ -47,7 +47,7 @@ def test_the_table_has_stock_entries_and_levels():
 
 def test_the_command_word_is_stock_interprets():
     """interp.c 400-413: punctuation is a one-character word."""
-    word = command_audit.command_word
+    word = step_lines.command_word
     assert word("'hello there") == "'"
     assert word(",grins.") == ","
     assert word("  Murde bob") == "murde"
@@ -370,8 +370,8 @@ def test_the_reader_stops_with_an_error_when_its_rounds_run_out(tmp_path, monkey
     def steps(s):
         helper(s)
     """
-    monkeypatch.setattr(command_audit, "MAX_ROUNDS", 1)
+    monkeypatch.setattr(step_lines, "MAX_ROUNDS", 1)
     with pytest.raises(command_audit.AuditError, match="did not settle in 1 rounds"):
         _audit(tmp_path, a=source)
-    monkeypatch.setattr(command_audit, "MAX_ROUNDS", 2)
+    monkeypatch.setattr(step_lines, "MAX_ROUNDS", 2)
     assert _audit(tmp_path, a=source) == {"look"}

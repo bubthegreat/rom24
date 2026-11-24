@@ -50,7 +50,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 7: a punctuation head glued to an unknown piece gives no word (stock interp.c 400-413 makes it a one-char word); false fail only.
 - Task 7: docstring says %s and %d; _percent also takes %i.
 - Task 7: _instances/heads path search has no memo (exponential in principle; 0.9 s today).
-- Task 7: command_audit.py grew 550 → 1039 lines; StepLines could be its own module.
 - Task 7: backlog item numbered 24 while Robustness shows 1-8 (numbering is per-section, continuing wave-5 numbers).
 
 ## Found in wave 7
