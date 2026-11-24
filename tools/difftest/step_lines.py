@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Literal, TypeGuard, cast
 
 if TYPE_CHECKING:
     import pathlib
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Callable, Iterable, Iterator
 
 STEP_METHODS = ("cmd", "send", "final")  # tools/difftest/scenario.py Session: (who, line)
 SESSION = "s"  # the name a scenario's steps(s) gives the session
@@ -26,6 +26,7 @@ MAX_ROUNDS = 100  # _reach rounds; the shipped scenarios settle in 7
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 UNITS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)  # what runs when it is called
 ENDS_BLOCK = (ast.Return, ast.Raise, ast.Break, ast.Continue)
+COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)
 PERCENT_RE = re.compile(r"%(\(\w+\))?([-#0 +]*)(\*|\d+)?(?:\.(\*|\d+))?[hlL]?([a-zA-Z%])")
 
 type Function = ast.FunctionDef | ast.AsyncFunctionDef
@@ -34,6 +35,11 @@ type Def = ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef
 type Scope = ast.FunctionDef | ast.AsyncFunctionDef | ast.Lambda | ast.Module
 type Head = tuple[str, bool]
 type Part = tuple[Literal["text"], str] | tuple[Literal["expr"], ast.expr] | tuple[Literal["bad"], ast.AST]
+# What can hold a name's value at a point: ("bind", the node that binds it),
+# ("param", the function whose parameter it is), or ("last", a loop whose
+# target it is, read after the loop).
+type Binding = tuple[Literal["bind", "param", "last"], ast.AST]
+type State = frozenset[Binding]
 
 
 class AuditError(Exception):
@@ -100,7 +106,8 @@ class StepLines:
         self._busy: set[int] = set()
         self._busy_instances: set[int] = set()
         self._import_maps: dict[str, dict[str, tuple[str, str | None]]] = {}
-        self._binding_maps: dict[ast.AST, dict[str, list[ast.AST]]] = {}
+        self._flows: dict[tuple[ast.AST, str], _Flow] = {}
+        self._name_sets: dict[ast.AST, set[str]] = {}
         self._def_maps: dict[ast.AST, dict[str, Def]] = {}
         self._unit_lists: dict[ast.AST, list[ast.AST]] = {}
         self._module_names: dict[int, str] = {id(tree): name for name, tree in self.modules.items()}
@@ -346,11 +353,12 @@ class StepLines:
             node = self._defs(scope).get(name.id)
             if node is not None:
                 return self._run(node)
+            reaching = self._reaching(scope, name.id, name)
             bound: list[Unit] = [
                 lam
-                for n in self._bindings(scope).get(name.id, [])
-                if _assigns(n, name.id) and self._live(n)
-                for lam in _lambdas(n.value)
+                for _kind, node in _ordered(reaching or frozenset())
+                if _assigns(node, name.id) and self._live(node)
+                for lam in _lambdas(node.value)
             ]
             if bound:
                 return bound
@@ -479,26 +487,23 @@ class StepLines:
                     return self._receivers(func)
             return set()
         for scope in self._scopes(expr):
-            binding = self._bindings(scope).get(expr.id, [])
-            values = [n.value for n in binding if _assigns(n, expr.id) and self._live(n)]
-            if isinstance(scope, ast.Module):
-                # set() holds no element, so the union holds only classes.
-                return (
-                    cast("set[ast.ClassDef]", set().union(*(self._instances(v) for v in values))) if values else set()
-                )
-            found = set()
-            bound = False
-            if expr.id in self._params(scope):
-                bound = True
-                arguments, _missing = self._arguments(scope, expr.id)
-                for arg in arguments:
-                    found |= self._instances(arg)
-            for value in values:
-                bound = True
-                found |= self._instances(value)
-            if bound:
-                return found
+            reaching = self._reaching(scope, expr.id, expr)
+            if reaching is not None:
+                return _meet([self._binding_instances(binding, expr.id) for binding in _ordered(reaching)])
         return set()
+
+    def _binding_instances(self, binding: Binding, name: str) -> set[ast.ClassDef]:
+        """The classes one binding gives ``name``: a parameter's from its
+        callers' arguments, an assignment's from its value."""
+        kind, node = binding
+        found: set[ast.ClassDef] = set()
+        if kind == "param":
+            arguments, _missing = self._arguments(cast("Unit", node), name)  # a "param" binding holds its function
+            for arg in arguments:
+                found |= self._instances(arg)
+        elif kind == "bind" and _assigns(node, name):
+            found = self._instances(node.value)
+        return found
 
     # -- step lines -------------------------------------------------------
     def step_lines(self) -> Iterator[ast.expr]:
@@ -553,7 +558,7 @@ class StepLines:
             return self._name(expr, depth)
         if isinstance(expr, ast.Attribute):
             module = self._module_ref(expr.value)
-            got = self._module_name(module, expr.attr, depth) if module is not None else None
+            got = self._held(self.modules[module], expr.attr, depth, None) if module is not None else None
             if got is not None:
                 return got
         if isinstance(expr, ast.Subscript) and isinstance(expr.slice, ast.Constant):
@@ -707,44 +712,140 @@ class StepLines:
     # -- names ------------------------------------------------------------
     def _name(self, expr: ast.Name, depth: int) -> set[Head]:
         for scope in self._scopes(expr):
-            if isinstance(scope, ast.Module):
-                got = self._module_name(self.module_name(scope), expr.id, depth)
-            else:
-                got = self._local(scope, expr.id, depth)
+            got = self._held(scope, expr.id, depth, expr)
             if got is not None:
                 return got
         self.unresolved.append(expr)
         return set()
 
-    def _module_name(self, module: str, name: str, depth: int) -> set[Head] | None:
-        """The heads a module-level name can hold, or None when the module
-        does not bind it."""
-        found, extended = False, False
-        heads: set[Head] = set()
-        for node in self.modules[module].body:
-            if not self._live(node):
-                continue
-            if _assigns(node, name):
-                found = True
-                heads |= self.heads(node.value, depth)
-            elif isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name) and node.target.id == name:
-                extended = True
-            elif isinstance(node, ast.ImportFrom) and node.module:
-                source = node.module.split(".")[-1]
-                for alias in node.names:
-                    if (alias.asname or alias.name) == name and source in self.modules:
-                        got = self._module_name(source, alias.name, depth)
-                        if got is not None:
-                            found = True
-                            heads |= got
-            elif isinstance(node, ast.For):
-                path = _target_path(node.target, name)
-                if path is not None:
-                    found = True
-                    heads |= self._loop(node.iter, path, depth)
-        if extended:
-            heads = {head for head in heads if head[1]}
-        return heads if found else None
+    def _held(self, scope: Scope, name: str, depth: int, use: ast.AST | None) -> set[Head] | None:
+        """The heads ``name`` can hold at ``use``, or None when ``scope``
+        does not bind it. More than one binding can reach ``use`` only
+        through paths a run picks one of, so a head counts only when every
+        binding gives it."""
+        reaching = self._reaching(scope, name, use)
+        if reaching is None:
+            return None
+        return _meet([self._binding_heads(binding, name, depth) for binding in _ordered(reaching)])
+
+    def _binding_heads(self, binding: Binding, name: str, depth: int) -> set[Head]:
+        """The heads one binding gives ``name``. A ``+=`` keeps only the
+        closed heads of what it extends: an open word could run on into
+        what is added. A binding the reader cannot follow gives none."""
+        kind, node = binding
+        if kind == "param":
+            return self._param(cast("Unit", node), name, depth)  # a "param" binding holds its function
+        if kind == "last":
+            return set()
+        if _assigns(node, name):
+            return self.heads(node.value, depth)
+        if isinstance(node, (ast.For, ast.AsyncFor, ast.comprehension)):
+            path = _target_path(node.target, name)
+            return self._loop(node.iter, path, depth) if path is not None else set()
+        if isinstance(node, ast.AugAssign):
+            if id(node) in self._busy:
+                return set()
+            self._busy.add(id(node))
+            try:
+                before = self._before(node, name)
+                return {head for head in _meet([self._binding_heads(b, name, depth) for b in before]) if head[1]}
+            finally:
+                self._busy.discard(id(node))
+        if isinstance(node, ast.ImportFrom) and node.module:
+            source = node.module.split(".")[-1]
+            for alias in node.names:
+                if (alias.asname or alias.name) == name and source in self.modules:
+                    return self._held(self.modules[source], alias.name, depth, None) or set()
+        return set()
+
+    def _before(self, node: ast.AugAssign, name: str) -> list[Binding]:
+        """The bindings a ``+=`` on ``name`` extends."""
+        flow = self._flow(self._scopes(node)[0], name)
+        return _ordered(frozenset(flow.uses.get(node, ())))
+
+    def _reaching(self, scope: Scope, name: str, use: ast.AST | None) -> State | None:
+        """The bindings of ``name`` in ``scope`` that can hold its value at
+        ``use``, read in statement order (see _Flow), or None when the
+        scope does not bind the name. A function reads a module name as the
+        module's code leaves it (``use`` None is such a read). A nested
+        function or lambda reads a name of the function around it when it
+        runs, so any binding can reach it, and a loop target as the
+        element the loop ended on."""
+        made = self._comprehension(use, name, scope)
+        if made is not None:
+            return frozenset({("bind", made)})
+        if name not in self._local_names(scope):
+            return None
+        flow = self._flow(scope, name)
+        if use is not None and use in flow.uses:
+            return frozenset(flow.uses[use])
+        if isinstance(scope, ast.Module):
+            return flow.end or frozenset()
+        entry: State = frozenset({("param", scope)}) if name in self._params(scope) else frozenset()
+        return entry | _last(frozenset(flow.made))
+
+    def _flow(self, scope: Scope, name: str) -> _Flow:
+        found = self._flows.get((scope, name))
+        if found is None:
+            found = self._flows[(scope, name)] = _Flow(name, self._dead, self._truth)
+            entry: State = frozenset()
+            if not isinstance(scope, ast.Module) and name in self._params(scope):
+                entry = frozenset({("param", scope)})
+            if isinstance(scope, ast.Lambda):
+                found.end = found.expr(scope.body, entry)
+            else:
+                found.end = found.block(scope.body, entry)
+        return found
+
+    def _local_names(self, scope: Scope) -> set[str]:
+        """The names a scope binds, dead code included: Python makes each
+        one local to it. A comprehension's targets are its own."""
+        found: set[str] | None
+        found = self._name_sets.get(scope)
+        if found is None:
+            found = self._name_sets[scope] = set() if isinstance(scope, ast.Module) else set(self._params(scope))
+            stack = [scope.body] if isinstance(scope, ast.Lambda) else list(ast.iter_child_nodes(scope))
+            while stack:
+                node = stack.pop()
+                if isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Load):
+                    found.add(node.id)
+                elif isinstance(node, (*FUNCTIONS, ast.ClassDef)):
+                    found.add(node.name)
+                    continue
+                elif isinstance(node, ast.Lambda):
+                    continue
+                elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                    found.update(alias.asname or alias.name.split(".")[0] for alias in node.names)
+                elif isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)) and node.name:
+                    found.add(node.name)
+                elif isinstance(node, ast.MatchMapping) and node.rest:
+                    found.add(node.rest)
+                elif isinstance(node, ast.comprehension):
+                    stack.extend([node.iter, *node.ifs])
+                    continue
+                stack.extend(ast.iter_child_nodes(node))
+        return found
+
+    def _comprehension(self, use: ast.AST | None, name: str, scope: Scope) -> ast.comprehension | None:
+        """The comprehension generator that binds ``name`` around ``use``,
+        or None. A comprehension's first iterable is read outside it."""
+        if use is None:
+            return None
+        child: ast.AST = use
+        iter_of: ast.comprehension | None = None
+        for up in self._ancestors(use):
+            if up is scope:
+                return None
+            if isinstance(up, ast.comprehension):
+                iter_of = up if child is up.iter else None
+            else:
+                if isinstance(up, COMPREHENSIONS) and iter_of is not up.generators[0]:
+                    for generator in up.generators:
+                        if _target_path(generator.target, name) is not None:
+                            return generator
+                iter_of = None
+            child = up
+        return None
 
     def _own_nodes(self, scope: Scope) -> Iterator[ast.AST]:
         """The nodes of a function, not those of the functions inside it."""
@@ -754,28 +855,6 @@ class StepLines:
             yield node
             if not isinstance(node, (*FUNCTIONS, ast.Lambda, ast.ClassDef)):
                 stack.extend(ast.iter_child_nodes(node))
-
-    def _bindings(self, scope: Scope) -> dict[str, list[ast.AST]]:
-        """{name: the nodes that bind it} in a scope: assignments, ``+=``,
-        and loop targets. A module's are its top-level statements; a
-        function's are its own nodes."""
-        found: dict[str, list[ast.AST]] | None
-        found = self._binding_maps.get(scope)
-        if found is None:
-            found = self._binding_maps[scope] = {}
-            nodes = scope.body if isinstance(scope, ast.Module) else self._own_nodes(scope)
-            for node in nodes:
-                if isinstance(node, ast.Assign):
-                    targets = [t for t in node.targets if isinstance(t, ast.Name)]
-                elif isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name):
-                    targets = [node.target]
-                elif isinstance(node, (ast.For, ast.comprehension)):
-                    targets = [t for t in ast.walk(node.target) if isinstance(t, ast.Name)]
-                else:
-                    continue
-                for target in targets:
-                    found.setdefault(target.id, []).append(node)
-        return found
 
     def _returns(self, func: Unit) -> list[ast.expr]:
         """The live return values of a function, or a lambda's body."""
@@ -790,32 +869,6 @@ class StepLines:
     def _params(self, func: Unit) -> list[str]:
         args = func.args
         return [a.arg for a in args.posonlyargs + args.args + args.kwonlyargs]
-
-    def _local(self, scope: Unit, name: str, depth: int) -> set[Head] | None:
-        """The heads a name bound in a function can hold, or None. A name
-        that ``+=`` extends keeps only its closed heads: an open word
-        could run on into what is added."""
-        found, extended = False, False
-        heads: set[Head] = set()
-        if name in self._params(scope):
-            found = True
-            heads |= self._param(scope, name, depth)
-        for node in self._bindings(scope).get(name, []):
-            if not self._live(node):
-                continue
-            if _assigns(node, name):
-                found = True
-                heads |= self.heads(node.value, depth)
-            elif isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name) and node.target.id == name:
-                extended = True
-            elif isinstance(node, (ast.For, ast.comprehension)):
-                path = _target_path(node.target, name)
-                if path is not None:
-                    found = True
-                    heads |= self._loop(node.iter, path, depth)
-        if extended:
-            heads = {head for head in heads if head[1]}
-        return heads if found else None
 
     def _arguments(self, func: Unit, name: str) -> tuple[list[ast.expr], bool]:
         """([the argument expression each live caller passes for a
@@ -867,19 +920,23 @@ class StepLines:
 
     # -- sequences --------------------------------------------------------
     def _literal(self, expr: ast.expr) -> ast.expr:
-        """The value a name was assigned, when it was assigned once."""
+        """The value a name holds, when the one binding that reaches it is
+        an assignment; else the expression itself."""
+        reaching: State | None = None
+        name = ""
         if isinstance(expr, ast.Name):
-            for scope in self._scopes(expr):
-                binding = self._bindings(scope).get(expr.id, [])
-                values = [n.value for n in binding if _assigns(n, expr.id) and self._live(n)]
-                if values:
-                    return values[0] if len(values) == 1 else expr
-        if isinstance(expr, ast.Attribute):
-            module = self._module_ref(expr.value)
-            if module is not None:
-                for node in self.modules[module].body:
-                    if _assigns(node, expr.attr) and self._live(node):
-                        return node.value
+            reaching = next(
+                (got for scope in self._scopes(expr) if (got := self._reaching(scope, expr.id, expr)) is not None),
+                None,
+            )
+            name = expr.id
+        elif isinstance(expr, ast.Attribute) and (module := self._module_ref(expr.value)) is not None:
+            reaching = self._reaching(self.modules[module], expr.attr, None)
+            name = expr.attr
+        if reaching is not None and len(reaching) == 1:
+            ((_kind, node),) = reaching
+            if _assigns(node, name):
+                return node.value
         return expr
 
     def _loop(self, iterable: ast.expr, path: list[int], depth: int) -> set[Head]:
@@ -933,13 +990,10 @@ class StepLines:
         """A list bound to a name: what it was assigned, and what the scope
         that binds it (or a function inside that scope) appends to it."""
         for scope in self._scopes(name):
-            binding = self._bindings(scope).get(name.id, [])
-            values = [n.value for n in binding if _assigns(n, name.id) and self._live(n)]
-            if not values:
+            reaching = self._reaching(scope, name.id, name)
+            if reaching is None:
                 continue
-            heads: set[Head] = set()
-            for value in values:
-                heads |= self._elements(value, path, depth)
+            heads = _meet([self._binding_elements(binding, name.id, path, depth) for binding in _ordered(reaching)])
             for node in ast.walk(scope):
                 if (
                     isinstance(node, ast.Call)
@@ -955,6 +1009,21 @@ class StepLines:
                         heads |= self._elements(node.args[0], path, depth)
             return heads
         self.unresolved.append(name)
+        return set()
+
+    def _binding_elements(self, binding: Binding, name: str, path: list[int], depth: int) -> set[Head]:
+        """The heads of the elements one binding gives a list name: an
+        assignment's value, or what a ``+=`` adds to the list it extends."""
+        kind, node = binding
+        if kind == "bind" and _assigns(node, name):
+            return self._elements(node.value, path, depth)
+        if isinstance(node, ast.AugAssign) and isinstance(node.op, ast.Add) and id(node) not in self._busy:
+            self._busy.add(id(node))
+            try:
+                before = [self._binding_elements(b, name, path, depth) for b in self._before(node, name)]
+                return _meet(before) | self._elements(node.value, path, depth)
+            finally:
+                self._busy.discard(id(node))
         return set()
 
     def _at(self, item: ast.expr, path: list[int], depth: int) -> set[Head]:
@@ -990,3 +1059,235 @@ def _target_path(target: ast.expr, name: str) -> list[int] | None:
             if sub is not None:
                 return [index] + sub
     return None
+
+
+def _meet[T](sets: list[set[T]]) -> set[T]:
+    """What every set holds: the values a name can hold through each of
+    the bindings that reach a point. No set gives nothing."""
+    if not sets:
+        return set()
+    common = set(sets[0])
+    for other in sets[1:]:
+        common &= other
+    return common
+
+
+def _ordered(state: State) -> list[Binding]:
+    """A state's bindings in source order, parameters first, so the reader
+    always reads them in the same order."""
+
+    def where(binding: Binding) -> tuple[bool, int, int, str]:
+        kind, node = binding
+        spot = node.target if isinstance(node, ast.comprehension) else node
+        return (kind != "param", int(getattr(spot, "lineno", 0)), int(getattr(spot, "col_offset", 0)), kind)
+
+    return sorted(state, key=where)
+
+
+def _merge(*states: State | None) -> State | None:
+    """Where paths meet: the union of the states of the paths that get
+    there, or None when no path does."""
+    going = [state for state in states if state is not None]
+    return frozenset(binding for state in going for binding in state) if going else None
+
+
+def _last(state: State, loop: ast.AST | None = None) -> State:
+    """A state read after a loop (``loop``, or any loop when None): the
+    loop's target holds the element the loop ended on."""
+    return frozenset(
+        ("last", node)
+        if kind == "bind" and isinstance(node, (ast.For, ast.AsyncFor)) and loop in (None, node)
+        else (kind, node)
+        for kind, node in state
+    )
+
+
+class _Flow:
+    """The bindings of one name that reach each read of it in one scope,
+    in statement order. A state is the set of bindings that can hold the
+    name's value at a point; None is a point no path reaches (after a
+    return, raise, break or continue). Where the branches of an ``if``
+    meet, the state is the union of theirs. A loop's body can run any
+    number of times, so its state at the top grows until it settles.
+    Dead statements never run."""
+
+    def __init__(self, name: str, dead: set[ast.AST], truth: Callable[[ast.expr], bool | None]) -> None:
+        self.name = name
+        self.dead = dead
+        self.truth = truth
+        self.uses: dict[ast.AST, set[Binding]] = {}  # a read of the name (or a += on it): what reaches it
+        self.made: set[Binding] = set()  # every binding the scope's code makes
+        self.loops: list[tuple[list[State], list[State]]] = []  # (break states, continue states)
+        self.end: State | None = None
+
+    def bind(self, node: ast.AST) -> State:
+        binding: Binding = ("bind", node)
+        self.made.add(binding)
+        return frozenset({binding})
+
+    def binds(self, target: ast.expr) -> bool:
+        """True when an assignment or loop target binds the name."""
+        return any(
+            isinstance(part, ast.Name) and part.id == self.name and isinstance(part.ctx, ast.Store)
+            for part in ast.walk(target)
+        )
+
+    def block(self, stmts: list[ast.stmt], state: State | None) -> State | None:
+        for stmt in stmts:
+            if state is None:
+                return None
+            if stmt not in self.dead:
+                state = self.stmt(stmt, state)
+        return state
+
+    def stmt(self, stmt: ast.stmt, state: State) -> State | None:
+        if isinstance(stmt, (ast.Return, ast.Raise)):
+            self.expr(stmt, state)
+            return None
+        if isinstance(stmt, (ast.Break, ast.Continue)):
+            if self.loops:
+                self.loops[-1][isinstance(stmt, ast.Continue)].append(state)
+            return None
+        if isinstance(stmt, ast.If):
+            state = self.expr(stmt.test, state)
+            truth = self.truth(stmt.test)
+            if truth is None:
+                return _merge(self.block(stmt.body, state), self.block(stmt.orelse, state))
+            return self.block(stmt.body if truth else stmt.orelse, state)
+        if isinstance(stmt, (ast.For, ast.AsyncFor)):
+            state = self.expr(stmt.iter, state)
+            return self.loop(stmt, state, self.bind(stmt) if self.binds(stmt.target) else None, None)
+        if isinstance(stmt, ast.While):
+            return self.loop(stmt, state, None, stmt.test)
+        if isinstance(stmt, (ast.Try, ast.TryStar)):
+            return self.attempt(stmt, state)
+        if isinstance(stmt, (ast.With, ast.AsyncWith)):
+            for item in stmt.items:
+                state = self.expr(item.context_expr, state)
+                if item.optional_vars is not None:
+                    state = self.target(item.optional_vars, state, stmt)
+            return self.block(stmt.body, state)
+        if isinstance(stmt, ast.Match):
+            return self.match(stmt, state)
+        if isinstance(stmt, (*FUNCTIONS, ast.ClassDef)):
+            for part in _made_with(stmt):
+                state = self.expr(part, state)
+            return self.bind(stmt) if stmt.name == self.name else state
+        if isinstance(stmt, (ast.Import, ast.ImportFrom)):
+            names = [alias.asname or alias.name.split(".")[0] for alias in stmt.names]
+            return self.bind(stmt) if self.name in names else state
+        if isinstance(stmt, ast.Assign):
+            state = self.expr(stmt.value, state)
+            for target in stmt.targets:
+                state = self.target(target, state, stmt)
+            return state
+        if isinstance(stmt, ast.AnnAssign):
+            if stmt.value is None:
+                return state
+            return self.target(stmt.target, self.expr(stmt.value, state), stmt)
+        if isinstance(stmt, ast.AugAssign):
+            state = self.expr(stmt.value, state)
+            if isinstance(stmt.target, ast.Name) and stmt.target.id == self.name:
+                self.uses.setdefault(stmt, set()).update(state)
+                return self.bind(stmt)
+            return self.expr(stmt.target, state)
+        if isinstance(stmt, ast.Delete):
+            state = self.expr(stmt, state)
+            return frozenset() if any(isinstance(t, ast.Name) and t.id == self.name for t in stmt.targets) else state
+        return self.expr(stmt, state)
+
+    def target(self, target: ast.expr, state: State, stmt: ast.stmt) -> State:
+        """An assignment target: binding the name, or reading it inside a
+        subscript or an attribute target."""
+        if isinstance(target, ast.Name):
+            return self.bind(stmt) if target.id == self.name else state
+        if isinstance(target, (ast.Tuple, ast.List)):
+            for part in target.elts:
+                state = self.target(part, state, stmt)
+            return state
+        if isinstance(target, ast.Starred):
+            return self.target(target.value, state, stmt)
+        return self.expr(target, state)
+
+    def loop(
+        self, stmt: ast.For | ast.AsyncFor | ast.While, state: State, target: State | None, test: ast.expr | None
+    ) -> State | None:
+        """A ``for`` (binding ``target``) or ``while`` (testing ``test``)
+        loop: the body runs any number of times, and a ``break`` leaves it.
+        ``while True`` leaves only by a ``break``."""
+        breaks: list[State] = []
+        continues: list[State] = []
+        head = state
+        while True:
+            if test is not None:
+                self.expr(test, head)
+            self.loops.append((breaks, continues))
+            out = self.block(stmt.body, target if target is not None else head)
+            self.loops.pop()
+            grown = _merge(head, out, *continues) or head
+            if grown == head:
+                break
+            head = grown
+        done = None if test is not None and self.truth(test) else self.block(stmt.orelse, _last(head, stmt))
+        return _merge(done, *(_last(left, stmt) for left in breaks))
+
+    def attempt(self, stmt: ast.Try | ast.TryStar, state: State) -> State | None:
+        """A ``try``: a handler can start at any point of the body, so it
+        starts with any binding the body makes; ``finally`` runs after
+        every path."""
+        body = self.block(stmt.body, state)
+        nodes = {id(node) for part in stmt.body for node in ast.walk(part)}
+        inside = state | _last(frozenset(binding for binding in self.made if id(binding[1]) in nodes))
+        outs = [self.block(stmt.orelse, body) if body is not None else None]
+        for handler in stmt.handlers:
+            entry = self.expr(handler.type, inside) if handler.type is not None else inside
+            outs.append(self.block(handler.body, self.bind(handler) if handler.name == self.name else entry))
+        out = _merge(*outs)
+        if not stmt.finalbody:
+            return out
+        final = self.block(stmt.finalbody, _merge(out, inside))
+        return final if out is not None else None
+
+    def match(self, stmt: ast.Match, state: State) -> State | None:
+        state = self.expr(stmt.subject, state)
+        outs: list[State | None] = [state]  # no case matches
+        for case in stmt.cases:
+            names = {n.name for n in ast.walk(case.pattern) if isinstance(n, (ast.MatchAs, ast.MatchStar))}
+            names |= {n.rest for n in ast.walk(case.pattern) if isinstance(n, ast.MatchMapping)}
+            entry = self.bind(stmt) if self.name in names else state
+            if case.guard is not None:
+                entry = self.expr(case.guard, entry)
+            outs.append(self.block(case.body, entry))
+        return _merge(*outs)
+
+    def expr(self, node: ast.AST, state: State) -> State:
+        """Record the reads of the name in an expression: not in a nested
+        lambda's body, nor in a comprehension that binds the name itself
+        (a comprehension's first iterable is read outside it). A walrus
+        that binds the name binds it after the expression."""
+        stack = [node]
+        walrus: ast.NamedExpr | None = None
+        while stack:
+            part = stack.pop()
+            if isinstance(part, ast.Name):
+                if part.id == self.name and isinstance(part.ctx, ast.Load):
+                    self.uses.setdefault(part, set()).update(state)
+                continue
+            if isinstance(part, ast.NamedExpr) and isinstance(part.target, ast.Name) and part.target.id == self.name:
+                walrus = part
+            if isinstance(part, ast.Lambda):
+                stack.extend(_made_with(part))
+            elif isinstance(part, COMPREHENSIONS) and any(self.binds(g.target) for g in part.generators):
+                stack.append(part.generators[0].iter)
+            else:
+                stack.extend(ast.iter_child_nodes(part))
+        return self.bind(walrus) if walrus is not None else state
+
+
+def _made_with(node: Unit | ast.ClassDef) -> list[ast.expr]:
+    """What runs where a function, lambda or class is made (its
+    decorators, defaults and bases), not its body."""
+    if isinstance(node, ast.ClassDef):
+        return [*node.decorator_list, *node.bases, *(keyword.value for keyword in node.keywords)]
+    defaults = [*node.args.defaults, *(d for d in node.args.kw_defaults if d is not None)]
+    return defaults if isinstance(node, ast.Lambda) else [*node.decorator_list, *defaults]

@@ -465,3 +465,56 @@ def test_a_lambda_counts_only_when_it_is_called_or_passed_on(tmp_path):
         """,
     )
     assert words == {"look", "rent", "outfit", "typo", "score"}
+
+
+def test_a_name_gives_only_the_values_that_reach_the_line(tmp_path):
+    """A name bound more than once gives only the bindings that reach the
+    step line in statement order. A function reads a module name as the
+    module's code leaves it. When more than one binding can reach the line
+    (the branches of an if, a loop, a name a nested function reads from
+    the function around it), a word counts only when every one gives it.
+    After a loop, its target holds an element the reader does not pick."""
+    words = _audit(
+        tmp_path,
+        o="""
+        WORD = "murder"
+        WORD = "look"
+
+        def steps(s, name="Bob"):
+            line = "qui"
+            line = "score"
+            s.cmd(name, line)
+            s.cmd(name, WORD)
+            for line in ("rent",):
+                s.cmd(name, line)
+            for line in ("delet",):
+                pass
+            text = "gain"
+            if name:
+                text = "outfit bob"
+            else:
+                text = "outfit tom"
+            s.cmd(name, text)
+            other = "alia"
+            if name:
+                other = "bs"
+            s.cmd(name, other)
+            word = "typo "
+            word += name
+            s.cmd(name, word)
+            tail = "rem"
+            s.cmd(name, tail + "ove")
+            tail += "x"
+            note = "wake"
+
+            def inner():
+                s.cmd(name, note)
+
+            inner()
+            note = "sleep"
+            for last in ("nosummon", "noloot"):
+                pass
+            s.cmd(name, last)
+        """,
+    )
+    assert words == {"score", "look", "rent", "outfit", "typo", "remove"}

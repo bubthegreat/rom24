@@ -61,6 +61,15 @@ the next text starts with a space, or the line ends. So ``"murde" +
 follow gives nothing. A name that ``+=`` extends keeps only its words that
 end inside its own text. An if-expression gives the branch its test
 decides; when the reader cannot decide the test, neither branch counts.
+
+A name gives only the bindings that reach the line, in statement order: a
+later assignment replaces an earlier one, and a function reads a module
+name as the module's code leaves it. When more than one binding can
+reach the line (the branches of an ``if``, a loop that comes round, a
+name that a nested function or lambda reads from the function around
+it), a run gets one of them, so a word counts only when every one gives
+it the same way. After a loop, its target holds an element the reader
+does not pick, so it gives nothing.
 Text in docstrings and comments, login answers, and any string that never
 reaches a step are never read.
 
@@ -69,13 +78,11 @@ A line it cannot follow gives no word. That can only make the gate fail.
 What the reader still does not see. Each can count a word that no run
 types:
 
-- Order: a name bound more than once gives every value bound to it, in
-  any order.
 - An ``if`` statement whose test it cannot decide: both branches count,
   since each is code a run can reach.
 - A loop that runs no times: its body counts.
 
-The wave-7 backlog (Tests and harness 24) tracks these three shapes.
+The wave-7 backlog (Tests and harness 24) tracks these two shapes.
 """
 
 import pathlib
