@@ -304,6 +304,37 @@ def test_act_to_a_room_of_full_listeners_closes_each_one(wire, discord, caplog):
     assert discord.drain() == []
 
 
+def test_a_wiznet_listener_closed_by_net_death_skips_no_other_listener(wire, discord, caplog):
+    """A lost link closes in the input pass, outside any hold (comm.py
+    process_input, close_lost_socket). Its close_socket tells WIZ_LINKS
+    "Net death has claimed $N." (comm.c 993). That line fills the first
+    listener, which closes at once, inside wiznet's walk of the
+    descriptor list (act_wiz.c wiznet 158-171). The walk must still reach
+    the second listener, in list order, with stock's text."""
+    lost, dlost = wire("Lost", 7)
+    first, d1 = wire("Imma", 8, room=OTHER_ROOM, sex=merc.SEX_FEMALE, level=60)
+    second, d2 = wire("Immb", 9, room=OTHER_ROOM, level=60)
+    for imm in (first, second):
+        imm.wiznet.set_bit(merc.WIZ_ON)
+        imm.wiznet.set_bit(merc.WIZ_LINKS)
+    merc.descriptor_list[:] = [dlost, d1, d2]  # the first listener is walked first
+    d1.queue_output("x" * (CAP - 10))  # "Net death has claimed Lost.\r\n" overflows
+    dlost.deactivate()  # the socket failed
+    comm.process_input()
+    assert _closed(lost, dlost)
+    assert _closed(first, d1)
+    assert caplog.text.count(OVERFLOW) == 1
+    # The nested close of the first listener tells the second one first
+    # (its room, then wiznet). Then the outer walk reaches it.
+    assert d2.send_buffer == (
+        "\r\nImma has lost her link.\r\n"
+        "Net death has claimed Imma.\r\n"
+        "Net death has claimed Lost.\r\n"
+    )
+    assert second.desc is d2
+    assert discord.drain() == []
+
+
 def test_a_closing_descriptor_that_pages_closes_once(wired_pc, discord, caplog):
     """Stock close_socket flushes with process_output(d, FALSE), which
     writes "[Hit Return to continue]" for paged text (comm.c 966-967,

@@ -261,9 +261,20 @@ def act(
 def wiznet(string, ch, obj, flag, flag_skip, min_level):
     from rom24.nanny import con_playing
 
-    for d in merc.descriptor_list:
+    # Stock act_wiz.c wiznet 158-171 walks descriptor_list. A line that
+    # fills a listener's output closes that listener at once when no hold
+    # is on (comm._overflow; for example close_socket's "Net death has
+    # claimed $N."), and the close takes it off the list. Stock's walk
+    # then follows the freed descriptor's next pointer (recycle.c
+    # free_descriptor). Walk a snapshot instead, and skip a listener that
+    # is no longer listed or has no character, so the listeners that
+    # remain still get the line, in list order.
+    for d in list(merc.descriptor_list):
+        if d not in merc.descriptor_list:
+            continue
         if (
             d.is_connected(con_playing)
+            and d.character is not None
             and d.character.is_immortal()
             and d.character.wiznet.is_set(merc.WIZ_ON)
             and (not flag or d.character.wiznet.is_set(flag))
