@@ -470,7 +470,7 @@ class Session:
                 paths[side], self._trace_read[side], side
             )
         found = compare_traces(lines["stock"], lines["port"])
-        where, callers = None, {}
+        where, callers, callers_error = None, {}, None
         if found is not None:
             index = found["index"]
             where = {
@@ -485,6 +485,7 @@ class Session:
             addresses = [line.split()[5] for line in found["stock"] if len(line.split()) > 5]
             if resolve is not None and addresses:
                 callers = resolve(addresses)
+                callers_error = getattr(self.servers["stock"], "callers_error", None)
         self._trace_marks = {side: [] for side in SIDES}
         return {
             "lines": {side: len(lines[side]) for side in SIDES},
@@ -492,6 +493,7 @@ class Session:
             "diff": found,
             "where": where,
             "callers": callers,
+            "callers_error": callers_error,
         }
 
     def _pass(self, step):

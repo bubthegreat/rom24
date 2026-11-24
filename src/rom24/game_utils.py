@@ -3,6 +3,7 @@ __author__ = "syn"
 import os
 import re
 import collections
+import functools
 import logging
 from typing import *
 
@@ -646,7 +647,69 @@ class Buffer:
         return "".join(self._parts)
 
 
-def _number_mm():
+# The seven RNG functions (db.c 2938-3098) are wrapped by ``_traced``.
+# Each one runs its body and, only while the harness's RNG trace is on
+# (rom24.rng_trace, PYROM_RNG_TRACE), writes the outer draw's trace line.
+# With the trace off, a draw costs one attribute check and one extra call
+# (the wrapper's call to the body). The bodies call the public names
+# (number_mm, number_range, number_bits), as stock's do, so a draw made
+# inside another RNG function counts into the outer line's n, and a test
+# that pins a public name pins the functions that draw through it too.
+
+
+def _traced(op, arity):
+    """Wrap an RNG body. ``op`` is the trace op name; ``arity`` (0, 1 or
+    2) is how many arguments the body takes, and they are the line's a and
+    b ("-" for each one the body lacks). One wrapper per arity, with fixed
+    parameters, keeps the off path to one check and one call."""
+
+    def decorate(body):
+        if arity == 0:
+
+            def wrapper():
+                if rng_trace.out is None:
+                    return body()
+                outer = rng_trace.enter()
+                result = None
+                try:
+                    result = body()
+                finally:
+                    rng_trace.leave(outer, op, "-", "-", result)
+                return result
+
+        elif arity == 1:
+
+            def wrapper(a):
+                if rng_trace.out is None:
+                    return body(a)
+                outer = rng_trace.enter()
+                result = None
+                try:
+                    result = body(a)
+                finally:
+                    rng_trace.leave(outer, op, a, "-", result)
+                return result
+
+        else:
+
+            def wrapper(a, b):
+                if rng_trace.out is None:
+                    return body(a, b)
+                outer = rng_trace.enter()
+                result = None
+                try:
+                    result = body(a, b)
+                finally:
+                    rng_trace.leave(outer, op, a, b, result)
+                return result
+
+        return functools.update_wrapper(wrapper, body)
+
+    return decorate
+
+
+@_traced("mm", 0)
+def number_mm():
     """Stock db.c number_mm (3053-3077): `return random() >> 6;`, glibc's
     random() (OLD_RAND is not defined). Every stock roll draws through
     here. stock_rng.calls counts the calls, like the harness patch's
@@ -665,7 +728,8 @@ def _not_ints(name, *values):
     return TypeError("%s arguments must be int: %r" % (name, values))
 
 
-def _number_range(a, b):
+@_traced("range", 2)
+def number_range(a, b):
     """Stock db.c number_range (2954-2971): uniform over [a, b] inclusive.
 
     - ``a == 0 and b == 0`` returns 0, and ``b <= a`` returns ``a``, with
@@ -690,7 +754,8 @@ def _number_range(a, b):
             return a + number
 
 
-def _number_percent():
+@_traced("percent", 0)
+def number_percent():
     """Stock db.c number_percent (2979-2986): 1..100. It draws exactly as
     number_range(1, 100) does."""
     while True:
@@ -699,7 +764,8 @@ def _number_percent():
             return 1 + percent
 
 
-def _number_door():
+@_traced("door", 0)
+def number_door():
     """Stock db.c number_door (2994-3001): a door, 0..5. It draws exactly
     as number_range(0, 5) does."""
     while True:
@@ -708,7 +774,8 @@ def _number_door():
             return door
 
 
-def _number_bits(width):
+@_traced("bits", 1)
+def number_bits(width):
     """Stock db.c number_bits (3004-3007): the low `width` bits of one
     number_mm(). number_bits(0) still draws, and is always 0."""
     if not isinstance(width, int):
@@ -716,7 +783,8 @@ def _number_bits(width):
     return number_mm() & ((1 << width) - 1)
 
 
-def _dice(number, size):
+@_traced("dice", 2)
+def dice(number, size):
     """Stock db.c dice (3083-3098): size 0 is always 0, size 1 is always
     `number`, with no draw either way. Otherwise `number` rolls of
     number_range(1, size); zero dice draw nothing."""
@@ -732,7 +800,8 @@ def _dice(number, size):
     return total
 
 
-def _number_fuzzy(number):
+@_traced("fuzzy", 1)
+def number_fuzzy(number):
     """Stock db.c number_fuzzy (2938-2947): number_bits(2) is 0 -> one
     less, 3 -> one more, else unchanged; never below 1."""
     if not isinstance(number, int):
@@ -743,114 +812,6 @@ def _number_fuzzy(number):
     elif bits == 3:
         number += 1
     return max(1, number)
-
-
-# The seven RNG functions below are the stock helpers (db.c 2938-3098).
-# Each public name runs its body (``_<name>``) and, only while the
-# harness's RNG trace is on (rom24.rng_trace, PYROM_RNG_TRACE), writes the
-# outer draw's trace line; with the trace off, a draw costs one attribute
-# check. The bodies call the public names (number_mm, number_range,
-# number_bits), as stock's do, so a draw made inside another RNG function
-# counts into the outer line's n, and a test that pins a public name pins
-# the functions that draw through it too.
-
-
-def number_mm():
-    if rng_trace.out is None:
-        return _number_mm()
-    outer = rng_trace.enter()
-    result = None
-    try:
-        result = _number_mm()
-    finally:
-        rng_trace.leave(outer, "mm", "-", "-", result)
-    return result
-
-
-def number_range(a, b):
-    if rng_trace.out is None:
-        return _number_range(a, b)
-    outer = rng_trace.enter()
-    result = None
-    try:
-        result = _number_range(a, b)
-    finally:
-        rng_trace.leave(outer, "range", a, b, result)
-    return result
-
-
-def number_percent():
-    if rng_trace.out is None:
-        return _number_percent()
-    outer = rng_trace.enter()
-    result = None
-    try:
-        result = _number_percent()
-    finally:
-        rng_trace.leave(outer, "percent", "-", "-", result)
-    return result
-
-
-def number_door():
-    if rng_trace.out is None:
-        return _number_door()
-    outer = rng_trace.enter()
-    result = None
-    try:
-        result = _number_door()
-    finally:
-        rng_trace.leave(outer, "door", "-", "-", result)
-    return result
-
-
-def number_bits(width):
-    if rng_trace.out is None:
-        return _number_bits(width)
-    outer = rng_trace.enter()
-    result = None
-    try:
-        result = _number_bits(width)
-    finally:
-        rng_trace.leave(outer, "bits", width, "-", result)
-    return result
-
-
-def dice(number, size):
-    if rng_trace.out is None:
-        return _dice(number, size)
-    outer = rng_trace.enter()
-    result = None
-    try:
-        result = _dice(number, size)
-    finally:
-        rng_trace.leave(outer, "dice", number, size, result)
-    return result
-
-
-def number_fuzzy(number):
-    if rng_trace.out is None:
-        return _number_fuzzy(number)
-    outer = rng_trace.enter()
-    result = None
-    try:
-        result = _number_fuzzy(number)
-    finally:
-        rng_trace.leave(outer, "fuzzy", number, "-", result)
-    return result
-
-
-# Each public RNG function documents what its body does.
-for _public, _body in (
-    (number_mm, _number_mm),
-    (number_range, _number_range),
-    (number_percent, _number_percent),
-    (number_door, _number_door),
-    (number_bits, _number_bits),
-    (dice, _dice),
-    (number_fuzzy, _number_fuzzy),
-):
-    _public.__doc__ = _body.__doc__
-del _public, _body
 
 
 def number_argument(argument):

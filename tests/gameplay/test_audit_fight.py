@@ -9,7 +9,7 @@ number_range / number_percent) or game_utils.number_bits (helpers.pin_bits).
 """
 import pytest
 
-from helpers import _room, make_pc, pin_bits, run, spawn_item, spawn_mob
+from helpers import pin_bits_by_caller, _room, make_pc, pin_bits, run, spawn_item, spawn_mob
 from rom24 import (
     const,
     effects,
@@ -299,8 +299,7 @@ def test_check_killer_sets_plr_killer_once(monkeypatch, discord, booted_world):
     # its low end, the percent rolls (second and third attack, dodge) too.
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
     monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
-    real_bits = game_utils.number_bits
-    monkeypatch.setattr(game_utils, "number_bits", lambda width: 0 if width == 5 else real_bits(width))
+    pin_bits_by_caller(monkeypatch, {"one_hit": 0})  # the d20 (fight.c 499) is 0: a miss
     banner = "*** You are now a KILLER!! ***"
     try:
         out = run(attacker, "kill Auditkillee")
@@ -342,7 +341,7 @@ def test_death_cry_does_not_move_the_dying_char(monkeypatch, discord, booted_wor
     mob.affect_add(af)
     # number_bits(4) == 8: the plain death cry. Any number_bits(6) (plague
     # spread) rolls 0, and every save fails.
-    pin_bits(monkeypatch, lambda n: 8 if n == 4 else 0)
+    pin_bits_by_caller(monkeypatch, {"death_cry": 8})  # every other caller rolls 0
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
     people_before = list(room.people)
     try:

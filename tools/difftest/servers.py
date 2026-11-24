@@ -263,6 +263,7 @@ class StockServer(Server):
 
     name = "stock"
     log_name = "rom.log"
+    callers_error = None  # why the last resolve_callers found nothing, or None
 
     @property
     def game_dir(self):
@@ -285,8 +286,10 @@ class StockServer(Server):
         addresses, from one ``addr2line -f -e <binary>`` call. The build
         is -no-pie (tools/stock_c/build.py), so an address in the trace
         is an address in the file. An address addr2line cannot place is
-        left out."""
+        left out. When addr2line itself fails, the map is empty and
+        ``callers_error`` says why (the hunk prints it)."""
         addresses = list(dict.fromkeys(addresses))
+        self.callers_error = None
         if not addresses:
             return {}
         try:
@@ -296,10 +299,20 @@ class StockServer(Server):
                 text=True,
                 timeout=ADDR2LINE_TIMEOUT,
             )
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, subprocess.SubprocessError) as error:
+            self.callers_error = "addr2line failed: %s" % (error or type(error).__name__)
             return {}
         lines = done.stdout.splitlines()
-        if done.returncode != 0 or len(lines) != 2 * len(addresses):
+        if done.returncode != 0:
+            detail = (done.stderr or "").strip().splitlines()
+            self.callers_error = "addr2line exited %d%s" % (done.returncode, ": " + detail[0] if detail else "")
+            return {}
+        if len(lines) != 2 * len(addresses):
+            self.callers_error = "addr2line gave %d lines for %d addresses (wanted %d)" % (
+                len(lines),
+                len(addresses),
+                2 * len(addresses),
+            )
             return {}
         found = {}
         for i, address in enumerate(addresses):

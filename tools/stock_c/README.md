@@ -107,6 +107,12 @@ and no result. Only `db.c` changes:
 With `ROM_RNGTRACE` unset, each public function checks one pointer and
 runs its stock body.
 
+The seven public functions are written out one by one, not made with a C
+macro. The port wraps its seven bodies with one Python decorator
+(`_traced` in `src/rom24/game_utils.py`), but C stays as it is: a macro
+would hide the stock bodies, and this patch's diff against stock db.c is
+meant to be read as plain stock code.
+
 ### No 64-bit patch
 
 The 64-bit sanity session (`test_a_64bit_sanity_session`) found no crash.

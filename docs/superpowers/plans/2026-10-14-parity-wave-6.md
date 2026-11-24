@@ -136,7 +136,7 @@ Every wave-4 Global Constraint carries over unchanged. They are copied here, the
 - **Deferred items** go to `docs/superpowers/plans/2026-10-13-parity-wave-6-backlog.md`. The first task to defer something creates that file, with the same header shape as the wave-5 backlog.
 - **The RNG trace is a harness tool only.**
   - It is off unless the harness is on (`PYROM_HARNESS=1` for the port, `ROM_HARNESS` for stock) and the trace path is set (`PYROM_RNG_TRACE` for the port, `ROM_RNGTRACE` for stock).
-  - When it is off, a draw costs one extra attribute check and nothing else.
+  - When it is off, a draw costs one attribute check and one extra call (the wrapper's call to the draw's body).
   - With it on or off, the draws, their order and the game's output are the same.
 - **Trace hunks are never allowed.** Each one is fixed by making the port call the same RNG function, with the same arguments, in the same order, as stock. A trace hunk may be STOCK-BUILD only when a stock-side fault causes it (the GC "obj_update use-after-free not copied" ruling is one), and that is written in `tools/stock_c/README.md`.
 - **Ruling (wave 5, superseded 2026-10-14): the send queue keeps no cap.** Wave-5 Task 3 made appends cheap. The owner then chose stock's 32000-byte close for wave 6 (see "Output cap").

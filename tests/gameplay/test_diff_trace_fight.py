@@ -16,7 +16,7 @@ import io
 
 import pytest
 
-from helpers import _room, make_pc, spawn_item, spawn_mob
+from helpers import pin_bits_by_caller, _room, make_pc, spawn_item, spawn_mob
 from rom24 import fight, game_utils, instance, merc, rng_trace, stock_rng, update
 
 ROOM = 3008
@@ -115,8 +115,7 @@ def test_one_hit_unarmed_draws_number_range_even_when_its_bounds_cross(room, tra
     no draw, and the trace still has its line, "range 4 0 4 0". The port
     skipped the call (fight_events step 772)."""
     monkeypatch.setattr(fight, "damage", lambda *args, **kwargs: True)
-    real_bits = game_utils.number_bits
-    monkeypatch.setattr(game_utils, "number_bits", lambda width: 19 if width == 5 else real_bits(width))
+    pin_bits_by_caller(monkeypatch, {"one_hit": 19})
     pc = make_pc(name="Fister", room_vnum=ROOM, level=1)
     pc.learned["hand to hand"] = 75
     mob = spawn_mob(MOB_VNUM, room, level=1)

@@ -15,8 +15,9 @@ PYROM_RNG_TRACE are both set at boot (comm.harness_init).
 - ``caller`` is the name of the Python function that made the draw. The
   harness never compares it (stock writes a return address there).
 
-game_utils' RNG functions call enter() and leave() only while ``out`` is
-set, so with the trace off a draw costs one attribute check.
+game_utils' RNG functions (wrapped by ``_traced``) call enter() and
+leave() only while ``out`` is set, so with the trace off a draw costs one
+attribute check and one extra call (the wrapper's call to the body).
 """
 
 import sys

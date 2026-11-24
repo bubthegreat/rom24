@@ -11,7 +11,7 @@ import inspect
 
 import pytest
 
-from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
+from helpers import pin_bits_by_caller, _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
 from rom24 import (
     fight,
     game_utils,
@@ -217,20 +217,13 @@ def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(
     fight.set_fighting(victim, ch)
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a, **k: False)
 
-    widths = []
-    real_bits = game_utils.number_bits
-
-    def fake_bits(width):
-        widths.append(width)
-        if len(widths) == 1:
-            return 19  # diceroll 19 always hits (one_hit's number_bits(5), fight.c 499)
-        return real_bits(width)
-
-    pin_bits(monkeypatch, fake_bits)
+    # diceroll 19 always hits (one_hit's number_bits(5), fight.c 499); every other caller draws for real
+    seen = pin_bits_by_caller(monkeypatch, {"one_hit": 19})
 
     try:
         fight.one_hit(ch, victim, merc.TYPE_UNDEFINED)
 
+        assert ("one_hit", 5) in seen, "one_hit drew its number_bits(5) diceroll"
         poison_affect = next(
             (a for a in victim.affected if a.type == "poison"), None
         )

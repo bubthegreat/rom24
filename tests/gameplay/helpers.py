@@ -11,6 +11,7 @@ import os
 import pathlib
 import random
 import shutil
+import sys
 
 from rom24 import handler_pc, const, merc, instance, object_creator
 from rom24 import handler_item, living
@@ -142,6 +143,27 @@ def pin_bits(monkeypatch, roll):
     """Pin game_utils.number_bits: roll(width) is the result of each call.
     number_fuzzy draws number_bits(2), so it is pinned too."""
     monkeypatch.setattr(game_utils, "number_bits", roll)
+
+
+def pin_bits_by_caller(monkeypatch, rolls):
+    """Pin game_utils.number_bits by the function that calls it, not by the
+    width or by the call's place in the order. ``rolls`` maps a caller's
+    function name to the result (or to a function of the width); any other
+    caller gets the real draw. number_fuzzy's own draw has the caller
+    "number_fuzzy". Returns the list of (caller, width) of every call."""
+    real = game_utils.number_bits
+    seen = []
+
+    def bits(width):
+        caller = sys._getframe(1).f_code.co_name
+        seen.append((caller, width))
+        roll = rolls.get(caller)
+        if roll is None:
+            return real(width)
+        return roll(width) if callable(roll) else roll
+
+    monkeypatch.setattr(game_utils, "number_bits", bits)
+    return seen
 
 
 def run(pc, command):

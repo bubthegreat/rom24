@@ -89,7 +89,11 @@ class _TraceServer:
             with open(self.trace_path, "a") as out:
                 out.write("".join(line + "\n" for line in lines))
 
+    callers_error = None
+
     def resolve_callers(self, addresses):
+        if self.callers_error is not None:
+            return {}
         return {addr: "fn_%s" % addr[-2:] for addr in addresses}
 
 
@@ -133,6 +137,43 @@ def _trace_session(tmp_path, counts=((5, 5), (9, 9))):
 def _write_boot(servers_, stock, port):
     servers_["stock"].trace_path.write_text("".join(line + "\n" for line in stock))
     servers_["port"].trace_path.write_text("".join(line + "\n" for line in port))
+
+
+def test_the_hunk_says_why_callers_were_not_resolved(tmp_path):
+    """resolve_callers gives an empty map when addr2line fails. The hunk
+    then says why, so a missing function name is not a silent gap."""
+    s, run, servers_ = _trace_session(tmp_path, counts=((2, 2),))
+    servers_["stock"].callers_error = "addr2line not found"
+    _write_boot(servers_, S, ["range 0 5 4 1 one_hit", "percent - - 37 1 damage"])
+    s.rngcheck()
+    text = report.render(run, report.analyze(run, allows=[]))
+    assert "callers not resolved: addr2line not found" in text
+    assert "fn_2b" not in text
+
+
+def test_resolve_callers_reports_the_reason_when_addr2line_fails(tmp_path, monkeypatch):
+    server = servers.StockServer(tmp_path / "stock", 7, 0)
+
+    def missing(*args, **kwargs):
+        raise FileNotFoundError("addr2line")
+
+    monkeypatch.setattr(servers.subprocess, "run", missing)
+    assert server.resolve_callers(["0x401a2b"]) == {}
+    assert server.callers_error is not None and "addr2line" in server.callers_error
+
+    class Done:
+        returncode, stdout, stderr = 1, "", "no symbols\nmore"
+
+    monkeypatch.setattr(servers.subprocess, "run", lambda *a, **k: Done())
+    assert server.resolve_callers(["0x401a2b"]) == {}
+    assert server.callers_error == "addr2line exited 1: no symbols"
+
+    class Short:
+        returncode, stdout, stderr = 0, "main\n", ""
+
+    monkeypatch.setattr(servers.subprocess, "run", lambda *a, **k: Short())
+    assert server.resolve_callers(["0x401a2b"]) == {}
+    assert server.callers_error == "addr2line gave 1 lines for 1 addresses (wanted 2)"
 
 
 def test_rngcheck_compares_the_traces_and_a_bound_difference_is_an_rng_trace_hunk(tmp_path):

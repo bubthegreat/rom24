@@ -33,22 +33,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Tests and harness
 
-1. **The off-path cost wording** (Task 1; `docs/superpowers/plans/2026-10-13-parity-wave-5.md` 134, the Global Constraints; `src/rom24/game_utils.py` 683-690).
-   - They say a draw with the trace off costs "one extra attribute check". The wrapper also adds one Python call per draw. The review measured no difference (500 to 600 ns a draw either way).
-   - Fix: correct the wording.
-2. **Seven near-copy RNG wrappers** (Task 1; `src/rom24/game_utils.py` 683 on, `tools/stock_c/patches/0003-rngtrace.patch`).
-   - The plan required them, and they are harmless.
-   - Fix (or never): one shared wrapper.
-3. **resolve_callers gives no reason when addr2line fails** (Task 1; `tools/difftest/servers.py` 283-300).
-   - It returns an empty map. It is harness-only.
-   - Fix: report the error in the trace hunk.
-4. **The spec_thief UMIN test lost its own proof of the number_bits(5) roll** (Task 2; `tests/gameplay/test_audit_update.py` 721).
-   - `tests/gameplay/test_diff_trace_specials.py` covers the roll today.
-   - Fix: pin the roll in the unit test again.
-5. **number_bits pins that select by width or call order** (Task 2).
-   - `tests/gameplay/test_task8_round1.py` 220-229 is unguarded. `tests/gameplay/test_audit_fight.py` 303 and `tests/gameplay/test_fight_division_parity.py` 48-56 are guarded.
-   - A change in draw order can make a pin hit the wrong draw.
-   - Fix: assert the pinned draw's width and place, as the guarded ones do.
 11. **The rotation test checks only the config dict** (Task 6; `tests/test_logging_rotation.py` 4).
     - Fix: check the live handlers' class, size and count.
 12. **The worn-only case is not checked across save and reload** (Task 7; `tests/gameplay/test_wave5_pfile_ids.py` 489).

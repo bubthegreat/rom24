@@ -264,6 +264,7 @@ def test_each_public_rng_function_keeps_its_body_docstring(name):
     """The trace wrappers took the public names (Task 1); each public
     function still documents what it does: the body's docstring."""
     public = getattr(game_utils, name)
-    body = getattr(game_utils, "_" + name)
+    body = public.__wrapped__  # _traced wraps the body with functools.update_wrapper
     assert body.__doc__ and "Stock db.c" in body.__doc__
     assert public.__doc__ == body.__doc__
+    assert public.__name__ == name

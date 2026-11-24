@@ -503,6 +503,9 @@ def _trace_section(h, trace):
             where.get("port", "?"),
         ),
         "",
+    ] + (
+        ["callers not resolved: %s" % trace["callers_error"], ""] if trace.get("callers_error") else []
+    ) + [
         "<table><tr><th>stock</th><th>port</th></tr>",
         "<tr><td>%s</td><td>%s</td></tr></table>"
         % (_pre(numbered(found["stock"], True)), _pre(numbered(found["port"], False))),

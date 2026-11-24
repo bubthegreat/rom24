@@ -110,9 +110,10 @@ def test_check_improve_rolls_number_percent(room, trace, monkeypatch):
     pc = make_pc(name="Learner", room_vnum=ROOM, level=10)
     pc.learned["kick"] = 50
     try:
-        real = game_utils._number_range
-        # the learning roll always lets the character try
-        monkeypatch.setattr(game_utils, "_number_range", lambda a, b: 1 if (a, b) == (1, 1000) else real(a, b))
+        real = game_utils.number_range.__wrapped__  # the body, under the trace wrapper
+        # the learning roll always lets the character try; the new body keeps the trace wrapper
+        pinned = game_utils._traced("range", 2)(lambda a, b: 1 if (a, b) == (1, 1000) else real(a, b))
+        monkeypatch.setattr(game_utils, "number_range", pinned)
         stock_rng.srandom(3)
         pc.check_improve("kick", True, 1)
     finally:

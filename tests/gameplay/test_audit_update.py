@@ -154,12 +154,14 @@ def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
     heavy.flags.take = False  # not takeable: skipped
     free.cost = 1  # not above max (1): skipped
     newer.short_descr = "the newer loaf"
-    pin_bits(monkeypatch, lambda n: 0 if n == 6 else 1)
+    draws = []
+    pin_bits(monkeypatch, lambda n: draws.append(n) or (0 if n == 6 else 1))
     _awake_area(monkeypatch, room)
     _only(monkeypatch, mob)
     try:
         update.npc_update()
 
+        assert draws == [6]  # only the scavenge roll, number_bits(6) (update.c 412); the mob is SENTINEL, so no wander roll
         assert newer.instance_id in mob.inventory
         assert older.instance_id in room.items
         assert "The cityguard gets the newer loaf." in _text(watcher)
@@ -188,12 +190,14 @@ def test_mobile_update_wanders_through_an_open_exit(
     mob.act.rem_bit(
         merc.ACT_SENTINEL | merc.ACT_SCAVENGER | merc.ACT_STAY_AREA | merc.ACT_OUTDOORS | merc.ACT_INDOORS
     )
-    pin_bits(monkeypatch, lambda n: {3: 0, 5: door}[n])
+    draws = []
+    pin_bits(monkeypatch, lambda n: draws.append(n) or {3: 0, 5: door}[n])
     _awake_area(monkeypatch, room)
     _only(monkeypatch, mob)
     try:
         update.npc_update()
 
+        assert draws == [3, 5]  # the wander roll, then the door roll (update.c 442-443)
         assert mob.in_room.vnum == end
         assert discord.drain() == []
     finally:
@@ -728,7 +732,8 @@ def test_spec_thief_rolls_twice_when_the_first_roll_is_smaller(booted_world, mon
     victim.gold, victim.silver = 1000, 2000
     thief = spawn_mob(CITYGUARD, room, level=20)
     thief.gold = thief.silver = 0
-    pin_bits(monkeypatch, lambda width: 0)  # number_bits(5) == 0: try this victim (special.c 1014)
+    draws = []
+    pin_bits(monkeypatch, lambda width: draws.append(width) or 0)  # number_bits(5) == 0: try this victim (special.c 1014)
     rolls = {
         (0, 20): [5],  # not caught
         (1, 20): [3, 15, 4, 12],  # gold: 3 < 10, so roll again: 15; silver: 4, 12
@@ -737,6 +742,7 @@ def test_spec_thief_rolls_twice_when_the_first_roll_is_smaller(booted_world, mon
     try:
         assert special.spec_thief(thief) is True
 
+        assert draws == [5]  # the one number_bits(5) roll that picks this victim (special.c 1014)
         assert (victim.gold, thief.gold) == (1000 - 150, 150)
         assert (victim.silver, thief.silver) == (2000 - 240, 240)
         assert all(not left for left in rolls.values())
