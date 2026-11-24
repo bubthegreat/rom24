@@ -295,6 +295,87 @@ def test_the_step_does_not_show(label, text):
     assert not any(text in section for section in sections), "%r printed %r" % (label, text)
 
 
+# do_consider (act_info.c 2348-2354), by CONSIDER_GAPS: the one text each gap
+# prints. The twelve steps share one label, so they are read in order.
+CONSIDER_TEXT = {
+    -10: "You can kill the beggar naked and weaponless.",
+    -9: "The beggar is no match for you.",
+    -5: "The beggar is no match for you.",
+    -4: "The beggar looks like an easy kill.",
+    -2: "The beggar looks like an easy kill.",
+    -1: "The perfect match!",
+    1: "The perfect match!",
+    2: "The beggar says 'Do you feel lucky, punk?'.",
+    4: "The beggar says 'Do you feel lucky, punk?'.",
+    5: "The beggar laughs at you mercilessly.",
+    9: "The beggar laughs at you mercilessly.",
+    10: "Death will thank you for your gift.",
+}
+
+
+def test_each_consider_gap_prints_its_own_text():
+    """The level-gap steps all read "Pilgrim: consider beggar", so a PRESENT
+    row cannot say which gap printed which text. Take the steps in order,
+    one per CONSIDER_GAPS entry, and each shows its own text and no other."""
+    sections = _sections("Pilgrim: consider beggar")
+    assert len(sections) == len(M.CONSIDER_GAPS)
+    assert set(CONSIDER_TEXT) == set(M.CONSIDER_GAPS)
+    every = set(CONSIDER_TEXT.values())
+    for gap, section in zip(M.CONSIDER_GAPS, sections):
+        shown = {text for text in every if text in section}
+        assert shown == {CONSIDER_TEXT[gap]}, (gap, shown)
+
+
+def _all_steps():
+    """Every step of the report in order: (label, number, body)."""
+    if not REPORT.is_file():
+        pytest.skip("no report %s" % REPORT.name)
+    text = REPORT.read_text()
+    found = list(re.finditer(r"^### Step (?P<n>\d+): `(?P<label>.*)`$", text, re.M))
+    return [
+        (
+            m.group("label"),
+            int(m.group("n")),
+            text[m.end() : found[i + 1].start() if i + 1 < len(found) else len(text)],
+        )
+        for i, m in enumerate(found)
+    ]
+
+
+def _shown(body):
+    """The lines of a step's output block, with the blank ones kept."""
+    return re.search(r"```text\n(.*?)```", body, re.S).group(1).split("\n")[:-1]
+
+
+def test_compact_drops_the_blank_line_before_the_prompt_and_only_then():
+    """act_info.c do_compact 834-846, comm.c bust_a_prompt: with compact off
+    each reply ends with a blank line before the prompt; with it on, the
+    blank line is gone. The steps share their labels with others, so they
+    are found by position: the two `compact` steps and their neighbours."""
+    steps = _all_steps()
+    labels = [label for label, _n, _body in steps]
+    first = labels.index("Pilgrim: compact")
+    assert labels[first - 1 : first + 3] == [
+        "Pilgrim: inventory",
+        "Pilgrim: compact",
+        "Pilgrim: inventory",
+        "Pilgrim: look",
+    ]
+    assert labels[first + 3 : first + 5] == ["Pilgrim: compact", "Pilgrim: look"]
+    before, on, inv_on, look_on, off, look_off = (steps[first - 1 + i][2] for i in range(6))
+    assert "Compact mode set." in on and "Compact mode removed." in off
+    assert "( 3) a bread" in before and "( 3) a bread" in inv_on
+    prompt = lambda body: _shown(body)[-1]  # noqa: E731
+    blank_before = lambda body: _shown(body)[-2] == ""  # noqa: E731
+    for body in (before, look_off):  # compact off: a blank line, then the prompt
+        assert prompt(body).startswith("<<") and blank_before(body)
+    for body in (inv_on, look_on):  # compact on: none
+        assert prompt(body).startswith("<<") and not blank_before(body)
+    # The same replies, one line shorter: 4 -> 3 and 11 -> 10.
+    assert "(4 lines)" in before and "(3 lines)" in inv_on
+    assert "(10 lines)" in look_on and "(11 lines)" in look_off
+
+
 def test_the_report_has_no_hunk_left_and_no_lag():
     if not REPORT.is_file():
         pytest.skip("no report %s" % REPORT.name)

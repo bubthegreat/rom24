@@ -33,26 +33,9 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Tests and harness
 
-11. **The rotation test checks only the config dict** (Task 6; `tests/test_logging_rotation.py` 4).
-    - Fix: check the live handlers' class, size and count.
-12. **The worn-only case is not checked across save and reload** (Task 7; `tests/gameplay/test_wave5_pfile_ids.py` 489).
-    - Stability round 1 runs the A-first order only. After the first load it becomes the "worn" case, which is tested in both orders.
-    - Fix: add the reload and the B-first order.
-18. **Wave-5 tests leave spawned objects to the root conftest** (Task 9; `tests/gameplay/test_wave5_player_text.py`: the bag, the keeper, the pet, the jukebox and the clone).
-    - The Global Constraints say to clean up explicitly.
-    - Fix: extract each one in a finally.
-19. **The moves_more key commands are not pinned** (Task 10; `tests/tools/test_wave5_task10_scenarios.py`).
-    - No test checks that each section still sends its key command: quaff misty, sneak, force bull follow, sit saddle.
-    - Fix: one assertion per section.
-20. **No plant on moves_more step 111** (Task 10; `tools/difftest/scenarios/moves_more.py` 218).
-    - The step is an aggressive NPC at a gate into a law room (act_enter.c do_enter 122-127). Its text is shared with the curse branch.
-    - Fix: a planted drift that changes only that branch.
 21. **Harden the command audit gate** (Task 12; `tools/difftest/command_audit.py` step_lines 173, _words 200).
     - It can pass falsely: a glued line ("murde" + "r" counts `murde`), dead code, a step method on any receiver, and both branches of an if-expression. No scenario uses these shapes today. The docstring now says so (wave-5 final fix wave).
     - Fix: count only a Session's step calls, read a whole `+` chain, and treat an if-expression whose branches give different words as unresolved.
-22. **The PRESENT checks for repeated labels** (Task 12; `tests/tools/test_wave5_task12_scenarios.py` 120).
-    - Twelve consider steps share labels, so the checks do not pin which level gap prints which text. The compact blank-line difference is not pinned either.
-    - Fix: give each step its own label, or check by position.
 23. **The snoop-o-rama naming a switched immortal's body is not swept** (`docs/superpowers/audits/2026-10-12-sweep-coverage.md`, the "player text" row; comm.c process_output 1293-1294).
     - The snooper needs more trust than the switched immortal, and the sweep's two immortals are both level 60. It is unit-tested in `tests/gameplay/test_wave5_player_text.py`.
     - Fix: a sweep step with a switched immortal of a lower level.

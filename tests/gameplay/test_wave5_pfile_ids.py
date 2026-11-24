@@ -486,31 +486,52 @@ def test_an_id_a_world_object_holds_loads_as_a_copy(logins, discord):
     world.extract()
 
 
+@pytest.mark.parametrize("order", ["A first", "B first"])
 def test_a_worn_only_id_another_holds_is_not_taken_from_its_holder(
-    two_pfiles_at, logins, discord
+    two_pfiles_at, logins, order, discord
 ):
     """A pfile saved before Task 20 can list a worn object in a slot but not
     in the carried list. When another character holds that id, the load
-    must give this character its own copy, not take the other's."""
+    must give this character its own copy, not take the other's. Checked
+    in both login orders, and again after both save and log back in."""
     a_name, b_name = two_pfiles_at("worn")
     b = _saved(b_name)
     b["inventory"] = []
     _write_saved(b_name, b)
-    da = _log_in(logins, a_name)
+    da, db_ = _both_in(logins, a_name, b_name, order)
     a_sword = da.character.equipped["main_hand"]
-    db_ = _log_in(logins, b_name)
     a_held = _held_ids(da.character)
-    assert da.character.equipped["main_hand"] == a_sword
-    assert a_sword in da.character.inventory
-    for item_id in a_held:
-        assert instance.items[item_id].in_living is da.character
     b_held = _held_ids(db_.character)
-    assert a_held.isdisjoint(b_held)
     b_sword = db_.character.equipped["main_hand"]
-    assert b_sword and instance.items[b_sword].vnum == SWORD
-    for item_id in b_held:
-        assert item_id in db_.character.inventory
-        assert instance.items[item_id].in_living is db_.character
+
+    def check(da, db_, a_held, b_held, a_sword, b_sword):
+        assert da.character.equipped["main_hand"] == a_sword
+        assert a_sword in da.character.inventory
+        for item_id in a_held:
+            assert instance.items[item_id].in_living is da.character
+        assert a_held.isdisjoint(b_held)
+        assert b_sword != a_sword
+        assert instance.items[b_sword].vnum == SWORD
+        assert db_.character.equipped["main_hand"] == b_sword
+        for item_id in b_held:
+            assert item_id in db_.character.inventory
+            assert instance.items[item_id].in_living is db_.character
+
+    check(da, db_, a_held, b_held, a_sword, b_sword)
+    # Across a save and a reload (the other order this time): each pfile now
+    # lists its own worn object in both lists, and nothing is shared.
+    _quit(da)
+    _quit(db_)
+    assert a_sword in _saved(a_name)["inventory"]
+    assert b_sword in _saved(b_name)["inventory"]
+    assert a_sword not in _saved(b_name)["inventory"]
+    if order == "A first":
+        db_ = _log_in(logins, b_name)
+        da = _log_in(logins, a_name)
+    else:
+        da = _log_in(logins, a_name)
+        db_ = _log_in(logins, b_name)
+    check(da, db_, a_held, b_held, a_sword, b_sword)
     assert discord.drain() == []
 
 

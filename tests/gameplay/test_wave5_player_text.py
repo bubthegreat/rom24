@@ -538,11 +538,16 @@ def ostat_descriptions(w):
 
 def ostat_in_object(w):
     bag = spawn_item(BAG, w.imp.in_room)
-    bag.name = "wirebag"
-    w.imp.interpret("string obj wirebag short " + TEXT)
-    w.imp.interpret("get wireitem")
-    w.imp.interpret("put wireitem wirebag")
-    return _imp_sees(w, "stat obj wireitem"), "In object: %s  Carried by:" % TEXT
+    try:
+        bag.name = "wirebag"
+        w.imp.interpret("string obj wirebag short " + TEXT)
+        w.imp.interpret("get wireitem")
+        w.imp.interpret("put wireitem wirebag")
+        return _imp_sees(w, "stat obj wireitem"), "In object: %s  Carried by:" % TEXT
+    finally:
+        # The sword inside goes with the bag; the fixture skips a gone id.
+        if bag.instance_id in instance.items:
+            bag.extract()
 
 
 def ostat_carried_by(w):
@@ -573,7 +578,14 @@ def mwhere_switched(w):
 def clone_wiznet(w):
     _listen(w, "load")
     w.imp.interpret("string mob wiremob short " + TEXT)
-    return _wiz_hears(w, w.imp, "clone mob wiremob"), "Wireimp clones %s.\r\n" % TEXT
+    before = set(instance.characters)
+    try:
+        return _wiz_hears(w, w.imp, "clone mob wiremob"), "Wireimp clones %s.\r\n" % TEXT
+    finally:
+        for char_id in set(instance.characters) - before:
+            clone = instance.characters[char_id]
+            if clone is not w.mob and clone.is_npc():
+                clone.extract(True)
 
 
 def switch_wiznet(w):
@@ -622,26 +634,40 @@ def death_wiznet(w):
 def shop_list(w, monkeypatch):
     monkeypatch.setattr(handler_game.time_info, "hour", 12)
     keeper = spawn_mob(ESME, w.mort.in_room)
-    w.imp.interpret("string obj wireitem short " + TEXT)
-    w.item.environment.get(w.item)
-    keeper.put(w.item)
-    return _mort_sees(w, "list"), "] %s\r\n" % TEXT
+    try:
+        w.imp.interpret("string obj wireitem short " + TEXT)
+        w.item.environment.get(w.item)
+        keeper.put(w.item)
+        return _mort_sees(w, "list"), "] %s\r\n" % TEXT
+    finally:
+        # The fixture extracts the sword by id; the keeper's stock goes with
+        # the keeper.
+        if keeper.instance_id in instance.characters:
+            keeper.extract(True)
 
 
 def pet_shop_list(w):
     pet = spawn_mob(EAGLE, handler_room.get_room_by_vnum(PET_SHOP + 1))
-    pet.name = "wirepet"
-    w.imp.interpret("string mob wirepet short " + TEXT)
-    w.mort.in_room.get(w.mort)
-    handler_room.get_room_by_vnum(PET_SHOP).put(w.mort)
-    return _mort_sees(w, "list"), "- %s\r\n" % TEXT
+    try:
+        pet.name = "wirepet"
+        w.imp.interpret("string mob wirepet short " + TEXT)
+        w.mort.in_room.get(w.mort)
+        handler_room.get_room_by_vnum(PET_SHOP).put(w.mort)
+        return _mort_sees(w, "list"), "- %s\r\n" % TEXT
+    finally:
+        if pet.instance_id in instance.characters:
+            pet.extract(True)
 
 
 def jukebox_list(w):
     juke = spawn_item(JUKEBOX, w.mort.in_room)
-    juke.name = "wirejuke"
-    w.imp.interpret("string obj wirejuke short " + TEXT)
-    return _mort_sees(w, "play list"), "A ]]b[[ c has the following songs available:\r\n"
+    try:
+        juke.name = "wirejuke"
+        w.imp.interpret("string obj wirejuke short " + TEXT)
+        return _mort_sees(w, "play list"), "A ]]b[[ c has the following songs available:\r\n"
+    finally:
+        if juke.instance_id in instance.items:
+            juke.extract()
 
 
 def identify_name(w):
@@ -731,10 +757,14 @@ def act_d_container(w):
     """comm.c act_new 2533-2541: $d is one_argument(arg2), the first word
     of a container's name (which `string` can set), copied as it is."""
     bag = spawn_item(BAG, w.mort.in_room)
-    bag.name = "]]b[[ wirebag"
-    bag.value[1] = merc.CONT_CLOSED
-    w.mort.interpret("get wireitem")
-    return _mort_sees(w, "put wireitem wirebag"), "The ]]b[[ is closed.\r\n"
+    try:
+        bag.name = "]]b[[ wirebag"
+        bag.value[1] = merc.CONT_CLOSED
+        w.mort.interpret("get wireitem")
+        return _mort_sees(w, "put wireitem wirebag"), "The ]]b[[ is closed.\r\n"
+    finally:
+        if bag.instance_id in instance.items:
+            bag.extract()
 
 
 def rstat_characters(w):

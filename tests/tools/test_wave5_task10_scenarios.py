@@ -176,6 +176,55 @@ def test_the_buggy_gate_fails_the_run_when_a_roll_never_shows(leader_at, followe
     assert moves_more.BUGGY_SEED + moves_more.BUGGY_TRIES <= moves_more.CURSE_SEED  # the seed ranges do not meet
 
 
+def _index(calls, call, start=0):
+    return calls.index(call, start)
+
+
+def _cmd(who, line):
+    return ("cmd", who, line)
+
+
+def test_the_pass_door_section_quaffs_before_the_walk_through_the_door():
+    """section_pass_door: the first east is refused (a closed door), then
+    Walker quaffs misty, and the second east goes through. Without the
+    quaff that second east is the same refusal and the sweep would not
+    reach the pass-door branch."""
+    calls = _record(moves_more).calls
+    east = _cmd(moves_more.WALKER, "east")
+    quaff = _index(calls, _cmd(moves_more.WALKER, "quaff misty"))
+    give = _index(calls, _cmd(moves_more.IMP, "give misty %s" % moves_more.WALKER))
+    follow = _index(calls, _cmd(moves_more.SNEAKER, "follow %s" % moves_more.WALKER))
+    refused = _index(calls, east)
+    through = _index(calls, east, quaff)
+    assert refused < give < quaff < follow < through
+    assert _index(calls, _cmd(moves_more.WALKER, "affects")) == quaff + 1
+
+
+def test_the_sneak_section_sneaks_before_the_sneaker_walks():
+    calls = _record(moves_more).calls
+    sneak = _index(calls, _cmd(moves_more.SNEAKER, "sneak"))
+    skill = _index(calls, _cmd(moves_more.IMP, "set skill %s sneak 100" % moves_more.SNEAKER))
+    walk = _index(calls, _cmd(moves_more.SNEAKER, "north"))
+    assert skill < sneak < walk
+
+
+def test_the_law_section_forces_the_bull_to_follow_before_walker_leaves():
+    calls = _record(moves_more).calls
+    load = _index(calls, _cmd(moves_more.IMP, "load mob %d" % moves_more.BULL))
+    force = _index(calls, _cmd(moves_more.IMP, "force bull follow %s" % moves_more.WALKER))
+    walk = _index(calls, _cmd(moves_more.WALKER, "up"))
+    assert load < force < walk
+
+
+def test_the_furniture_section_sits_on_the_saddle_before_the_taker_reacts():
+    calls = _record(objects_more).calls
+    flags = _index(calls, _cmd(objects_more.IMP, "set obj saddle v2 %d" % objects_more.SADDLE_FLAGS))
+    sit = _index(calls, _cmd(objects_more.HOLDER, "sit saddle"))
+    taker = _index(calls, _cmd(objects_more.TAKER, "get saddle"))
+    assert flags < sit < taker
+    assert _index(calls, _cmd(objects_more.HOLDER, "sleep saddle")) > sit
+
+
 def _casts(rec):
     return [i for i, c in enumerate(rec.calls) if c == ("cmd",) + CURSE]
 
