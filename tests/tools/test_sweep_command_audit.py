@@ -383,9 +383,10 @@ def test_the_reader_stops_with_an_error_when_its_rounds_run_out(tmp_path, monkey
 
 def test_a_statement_after_an_if_whose_branches_all_end_is_dead(tmp_path):
     """An if/else whose live branches all end (return, raise, break or
-    continue) ends its block too, so a statement after it never runs. An
-    if with no else does not end its block; a decided test counts only
-    its own branch."""
+    continue) ends its block too, so a statement after it never runs. A
+    decided test counts only its own branch. An if with no else does not
+    end its block, but a run can skip what follows it (see the
+    early-exit tests): open_branch's run returns first."""
     words = _audit(
         tmp_path,
         e="""
@@ -435,7 +436,7 @@ def test_a_statement_after_an_if_whose_branches_all_end_is_dead(tmp_path):
             s.cmd("Bob", "score")
         """,
     )
-    assert words == {"look", "score"}
+    assert words == {"score"}
 
 
 def test_a_lambda_counts_only_when_it_is_called_or_passed_on(tmp_path):
@@ -473,8 +474,9 @@ def test_a_name_gives_only_the_values_that_reach_the_line(tmp_path):
     step line in statement order. A function reads a module name as the
     module's code leaves it. When more than one binding can reach the line
     (the branches of an if, a loop, a name a nested function reads from
-    the function around it), a word counts only when every one gives it.
-    After a loop, its target holds an element the reader does not pick."""
+    the function around it), the name gives nothing, unless every one
+    assigns the same constant. After a loop, its target holds an element
+    the reader does not pick."""
     words = _audit(
         tmp_path,
         o="""
@@ -518,15 +520,16 @@ def test_a_name_gives_only_the_values_that_reach_the_line(tmp_path):
             s.cmd(name, last)
         """,
     )
-    assert words == {"score", "look", "rent", "outfit", "typo", "remove"}
+    assert words == {"score", "look", "rent", "typo", "remove"}
 
 
-def test_a_branch_counts_a_word_only_when_every_branch_types_it(tmp_path):
+def test_a_step_line_in_a_branch_the_reader_cannot_decide_does_not_count(tmp_path):
     """A run takes one branch of an if whose test the reader cannot
-    decide, so a step line in it counts its word only when every branch
-    types that word too (nested ifs the same way). A call in such a
-    branch reaches nothing, and neither does a step line in a branch of
-    an if-expression or after the first part of an ``and``/``or``."""
+    decide, so a step line in such a branch does not count, even when
+    every branch types the same word: each branch can type it on other
+    runs (see the next test). A call in such a branch reaches nothing,
+    and neither does a step line in a branch of an if-expression or after
+    the first part of an ``and``/``or``."""
     words = _audit(
         tmp_path,
         b="""
@@ -554,9 +557,59 @@ def test_a_branch_counts_a_word_only_when_every_branch_types_it(tmp_path):
                 s.cmd("Bob", "score now")
             s.cmd("Bob", "qui") if flag else None
             flag and s.cmd("Bob", "outfit")
+            s.cmd("Bob", "typo")
         """,
     )
-    assert words == {"look", "score"}
+    assert words == {"typo"}
+
+
+def test_branches_that_type_a_word_on_different_runs_count_nothing(tmp_path):
+    """Both branches type murder and look, but each run of f types only
+    look: the run with flag False types b, the run with flag True types a.
+    A branch's words come from every caller, so the reader cannot pair a
+    branch with the runs that take it."""
+    words = _audit(
+        tmp_path,
+        bp="""
+        def f(s, flag, a, b):
+            if flag:
+                s.cmd("Bob", a)
+            else:
+                s.cmd("Bob", b)
+
+        def steps(s):
+            f(s, False, "murder", "look")
+            f(s, True, "look", "murder")
+            s.cmd("Bob", "score")
+        """,
+    )
+    assert words == {"score"}
+
+
+def test_a_name_bound_in_both_branches_gives_nothing(tmp_path):
+    """x holds a on the runs that take the first branch and b on the
+    others. Each binding gives values from every caller, so x gives
+    nothing; every run types score here, never murder. A name that every
+    branch binds to the same constant gives that constant."""
+    words = _audit(
+        tmp_path,
+        bb="""
+        def f(s, flag, a, b):
+            if flag:
+                x = a
+                same = "look"
+            else:
+                x = b
+                same = "look"
+            s.cmd("Bob", x)
+            s.cmd("Bob", same)
+
+        def steps(s):
+            f(s, False, "murder", "score")
+            f(s, True, "score", "murder")
+        """,
+    )
+    assert words == {"look"}
 
 
 def test_a_loop_body_counts_only_when_the_loop_runs(tmp_path):
@@ -601,6 +654,113 @@ def test_a_loop_body_counts_only_when_the_loop_runs(tmp_path):
         """,
     )
     assert words == {"look", "bug", "score", "gain", "typo"}
+
+
+def test_a_line_after_an_early_return_or_raise_does_not_count(tmp_path):
+    """A return or raise in an if whose test the reader cannot decide, or
+    in a loop, can end the function early, so a run can skip every
+    statement after it."""
+    words = _audit(
+        tmp_path,
+        er="""
+        def go(s, flag):
+            s.cmd("Bob", "look")
+            if flag:
+                return
+            s.cmd("Bob", "murder")
+
+        def looped(s, flag):
+            for _ in ("a",):
+                if flag:
+                    return
+            s.cmd("Bob", "rent")
+
+        def raised(s, flag):
+            if flag:
+                raise ValueError(flag)
+            s.cmd("Bob", "gain")
+
+        def steps(s):
+            go(s, True)
+            looped(s, True)
+            raised(s, False)
+        """,
+    )
+    assert words == {"look"}
+
+
+def test_a_line_after_a_break_does_not_count_nor_the_loop_target(tmp_path):
+    """A break the reader cannot rule out ends the loop early: a run can
+    skip the statements after it, and can stop before the later elements,
+    so the loop target gives nothing. A line before the break still runs
+    on the first pass."""
+    words = _audit(
+        tmp_path,
+        eb="""
+        def steps(s, flag=None):
+            for line in ("look", "murder"):
+                s.cmd("Bob", "score")
+                s.cmd("Bob", line)
+                if flag:
+                    break
+                s.cmd("Bob", "rent")
+            for word in ("gain", "qui"):
+                s.cmd("Bob", word)
+                break
+        """,
+    )
+    assert words == {"score"}
+
+
+def test_a_line_after_a_continue_does_not_count(tmp_path):
+    """A continue the reader cannot rule out skips the rest of the body on
+    some passes. The loop still runs over every element, so the target
+    still gives each one."""
+    words = _audit(
+        tmp_path,
+        ec="""
+        def steps(s, flag=None):
+            for line in ("look", "score"):
+                s.cmd("Bob", line)
+                if flag:
+                    continue
+                s.cmd("Bob", "murder")
+        """,
+    )
+    assert words == {"look", "score"}
+
+
+def test_a_line_after_a_with_try_or_endless_loop_that_ends_does_not_count(tmp_path):
+    """The same holds after a with or a try/except whose body can end the
+    function, and after a while True loop with no break, which never
+    leaves."""
+    words = _audit(
+        tmp_path,
+        ew="""
+        def with_return(s, ctx):
+            with ctx:
+                return
+            s.cmd("Bob", "murder")
+
+        def try_return(s):
+            try:
+                return
+            except ValueError:
+                return
+            s.cmd("Bob", "rent")
+
+        def endless(s):
+            while True:
+                s.cmd("Bob", "look")
+            s.cmd("Bob", "gain")
+
+        def steps(s):
+            with_return(s, s)
+            try_return(s)
+            endless(s)
+        """,
+    )
+    assert words == {"look"}
 
 
 # --- the wave-6 Task 7 minors ---------------------------------------------------

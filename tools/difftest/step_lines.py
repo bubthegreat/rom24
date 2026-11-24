@@ -28,6 +28,8 @@ FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 UNITS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)  # what runs when it is called
 ENDS_BLOCK = (ast.Return, ast.Raise, ast.Break, ast.Continue)
 COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)
+EARLY_EXITS = (ast.Return, ast.Raise, ast.Break, ast.Continue)  # what can end a block before its end
+LOOP_EXITS = (ast.Return, ast.Raise, ast.Break)  # what can stop a loop before its last element
 SAME_SIZE = ("enumerate", "sorted", "reversed", "list", "tuple", "set", "iter", "zip")  # empty when an argument is
 PERCENT_RE = re.compile(r"%(\(\w+\))?([-#0 +]*)(\*|\d+)?(?:\.(\*|\d+))?[hlL]?([a-zA-Z%])")
 
@@ -151,6 +153,9 @@ class StepLines:
         self._dead: set[ast.AST] = set()
         for tree in self.modules.values():
             self._mark_dead(tree)
+        self._after_exit: set[ast.AST] = set()
+        for tree in self.modules.values():
+            self._mark_after_exit(tree)
         self._bases: dict[ast.ClassDef, ast.ClassDef | None] = {}
         for tree in self.modules.values():
             for node in ast.walk(tree):
@@ -215,6 +220,59 @@ class StepLines:
         truth = self._truth(stmt.test)
         branches = [stmt.body, stmt.orelse] if truth is None else [stmt.body if truth else stmt.orelse]
         return all(any(self._ends(inner) for inner in branch) for branch in branches)
+
+    def _mark_after_exit(self, tree: ast.Module) -> None:
+        """The statements a run can skip because one before them in their
+        block can end it early (see _may_end)."""
+        for node in ast.walk(tree):
+            blocks = [getattr(node, field, None) for field in ("body", "orelse", "finalbody")]
+            for block in blocks:
+                if isinstance(block, list):
+                    ends = next((i for i, stmt in enumerate(block) if self._may_end(stmt, EARLY_EXITS)), None)
+                    if ends is not None:
+                        self._after_exit.update(block[ends + 1 :])
+
+    def _may_end(self, stmt: ast.stmt, exits: tuple[type[ast.stmt], ...]) -> bool:
+        """True when a live statement can end its block early through one
+        of ``exits``: it is one, or holds one the reader cannot rule out
+        (an ``if`` whose test it cannot decide, a ``with``, a ``try``, a
+        ``match``). Inside a loop's body, ``break`` and ``continue`` end
+        only that loop; ``return`` and ``raise`` end every block. A
+        ``while True`` loop with no ``break`` never leaves, so it ends its
+        block too."""
+        if stmt in self._dead:
+            return False
+        if isinstance(stmt, exits):
+            return True
+        if isinstance(stmt, ast.If):
+            truth = self._truth(stmt.test)
+            branches = [stmt.body, stmt.orelse] if truth is None else [stmt.body if truth else stmt.orelse]
+            return any(self._may_end(inner, exits) for branch in branches for inner in branch)
+        if isinstance(stmt, (ast.With, ast.AsyncWith)):
+            return any(self._may_end(inner, exits) for inner in stmt.body)
+        if isinstance(stmt, (ast.Try, ast.TryStar)):
+            blocks = [stmt.body, stmt.orelse, stmt.finalbody, *(handler.body for handler in stmt.handlers)]
+            return any(self._may_end(inner, exits) for block in blocks for inner in block)
+        if isinstance(stmt, ast.Match):
+            return any(self._may_end(inner, exits) for case in stmt.cases for inner in case.body)
+        if isinstance(stmt, (ast.For, ast.AsyncFor, ast.While)):
+            if (
+                isinstance(stmt, ast.While)
+                and self._truth(stmt.test) is True
+                and not any(self._may_end(inner, (ast.Break,)) for inner in stmt.body)
+            ):
+                return True
+            outer = tuple(kind for kind in exits if kind not in (ast.Break, ast.Continue))
+            return any(self._may_end(inner, outer) for inner in stmt.body) or any(
+                self._may_end(inner, exits) for inner in stmt.orelse
+            )
+        return False
+
+    def _exits_early(self, loop: ast.For | ast.AsyncFor) -> bool:
+        """True when a loop can stop before its last element: a ``break``,
+        ``return`` or ``raise`` in its body that the reader cannot rule
+        out."""
+        return any(self._may_end(stmt, LOOP_EXITS) for stmt in loop.body)
 
     def _truth(self, test: ast.expr) -> bool | None:
         """True or False when the reader can decide a test, else None."""
@@ -291,7 +349,10 @@ class StepLines:
         of a ``for`` loop the reader cannot see run (see _runs) or of a
         ``while`` loop whose test is not a constant true, an ``except``
         handler, a ``match`` case, a comprehension's element, conditions
-        and later loops, an ``assert`` message."""
+        and later loops, an ``assert`` message; and a statement after one
+        that can end its block early (see _may_end)."""
+        if child in self._after_exit:
+            return True
         if isinstance(parent, (ast.If, ast.IfExp)):
             return child is not parent.test and self._truth(parent.test) is None
         if isinstance(parent, ast.BoolOp):
@@ -440,13 +501,10 @@ class StepLines:
             node = self._defs(scope).get(name.id)
             if node is not None:
                 return self._run(node)
-            reaching = self._reaching(scope, name.id, name)
-            bound: list[Unit] = [
-                lam
-                for _kind, node in _ordered(reaching or frozenset())
-                if _assigns(node, name.id) and self._may(node)
-                for lam in _lambdas(node.value)
-            ]
+            one = self._one(self._reaching(scope, name.id, name) or frozenset(), name.id)
+            bound: list[Unit] = []
+            if one is not None and _assigns(one[1], name.id) and self._may(one[1]):
+                bound = list(_lambdas(one[1].value))
             if bound:
                 return bound
             if isinstance(scope, ast.Module):
@@ -558,7 +616,9 @@ class StepLines:
                 return {cls}
             found: set[ast.ClassDef] = set()
             for func in self._targets(expr):
-                found |= _meet([self._instances(value) for value in self._returns(func)])
+                returns = self._returns(func)
+                if len(returns) == 1:
+                    found |= self._instances(returns[0])
             return found
         if not isinstance(expr, ast.Name):
             return set()
@@ -570,7 +630,8 @@ class StepLines:
         for scope in self._scopes(expr):
             reaching = self._reaching(scope, expr.id, expr)
             if reaching is not None:
-                return _meet([self._binding_instances(binding, expr.id) for binding in _ordered(reaching)])
+                one = self._one(reaching, expr.id)
+                return self._binding_instances(one, expr.id) if one is not None else set()
         return set()
 
     def _binding_instances(self, binding: Binding, name: str) -> set[ast.ClassDef]:
@@ -595,37 +656,10 @@ class StepLines:
                 yield line
 
     def typed_words(self) -> set[str]:
-        """The words of the live step lines, and of each live ``if`` whose
-        test the reader cannot decide, the words every branch types."""
+        """The words of the live step lines."""
         words: set[str] = set()
         for line in self.step_lines():
             words |= self.words(line)
-        for unit in [*self.modules.values(), *sorted(self._reachable, key=self._where)]:
-            for node in self._unit_nodes(unit):
-                if isinstance(node, ast.If) and self._truth(node.test) is None:
-                    words |= self._block_words(node.body) & self._block_words(node.orelse)
-        return words
-
-    def _block_words(self, block: list[ast.stmt]) -> set[str]:
-        """The words a block's step lines type each time the block runs:
-        not in its dead parts or the parts a run can skip, nor in a
-        function or lambda it makes. An ``if`` in it whose test the reader
-        cannot decide gives the words every branch types."""
-        words: set[str] = set()
-        stack: list[ast.AST] = [stmt for stmt in block if stmt not in self._dead]
-        while stack:
-            node = stack.pop()
-            line = _step_line(node)
-            if line is not None:
-                words |= self.words(line)
-            if isinstance(node, ast.If) and self._truth(node.test) is None:
-                words |= self._block_words(node.body) & self._block_words(node.orelse)
-            if not isinstance(node, UNITS):
-                stack.extend(
-                    child
-                    for child in ast.iter_child_nodes(node)
-                    if child not in self._dead and not self._conditional(node, child)
-                )
         return words
 
     # -- loops that run ---------------------------------------------------
@@ -708,7 +742,7 @@ class StepLines:
                 return False
             self._busy_proof.add(id(node))
             try:
-                before = self._before(node, name)
+                before = _ordered(self._before(node, name))
                 return bool(before) and all(self._binding_nonempty(b, name) for b in before)
             finally:
                 self._busy_proof.discard(id(node))
@@ -1055,13 +1089,31 @@ class StepLines:
 
     def _held(self, scope: Scope, name: str, depth: int, use: ast.AST | None) -> set[Head] | None:
         """The heads ``name`` can hold at ``use``, or None when ``scope``
-        does not bind it. More than one binding can reach ``use`` only
-        through paths a run picks one of, so a head counts only when every
-        binding gives it."""
+        does not bind it. It reads the one binding that reaches ``use``
+        (see _one)."""
         reaching = self._reaching(scope, name, use)
         if reaching is None:
             return None
-        return _meet([self._binding_heads(binding, name, depth) for binding in _ordered(reaching)])
+        one = self._one(reaching, name)
+        return self._binding_heads(one, name, depth) if one is not None else set()
+
+    def _one(self, reaching: State, name: str) -> Binding | None:
+        """The binding to read ``name`` from: the only one that reaches the
+        read, or the first when every one assigns the same constant; else
+        None. Several bindings reach a read only through paths a run picks
+        one of, and each one can give values from many runs (every caller,
+        every element), so no mix of them is safe: a word common to them
+        all can still be one that no run types."""
+        bindings = _ordered(reaching)
+        if len(bindings) == 1:
+            return bindings[0]
+        constants = {
+            (type(node.value.value), node.value.value)
+            for _kind, node in bindings
+            if _assigns(node, name) and isinstance(node.value, ast.Constant)
+        }
+        everyone = all(_assigns(node, name) and isinstance(node.value, ast.Constant) for _kind, node in bindings)
+        return bindings[0] if bindings and everyone and len(constants) == 1 else None
 
     def _binding_heads(self, binding: Binding, name: str, depth: int) -> set[Head]:
         """The heads one binding gives ``name``. A ``+=`` keeps only the
@@ -1075,6 +1127,8 @@ class StepLines:
         if _assigns(node, name):
             return self.heads(node.value, depth)
         if isinstance(node, (ast.For, ast.AsyncFor, ast.comprehension)):
+            if isinstance(node, (ast.For, ast.AsyncFor)) and self._exits_early(node):
+                return set()  # a run can stop before the later elements
             path = _target_path(node.target, name)
             return self._loop(node.iter, path, depth) if path is not None else set()
         if isinstance(node, ast.AugAssign):
@@ -1082,8 +1136,9 @@ class StepLines:
             if not search.enter(id(node)):
                 return set()
             try:
-                before = self._before(node, name)
-                return {head for head in _meet([self._binding_heads(b, name, depth) for b in before]) if head[1]}
+                before = self._one(self._before(node, name), name)
+                heads = self._binding_heads(before, name, depth) if before is not None else set()
+                return {head for head in heads if head[1]}
             finally:
                 search.leave(id(node))
         if isinstance(node, ast.ImportFrom) and node.module:
@@ -1093,10 +1148,10 @@ class StepLines:
                     return self._held(self.modules[source], alias.name, depth, None) or set()
         return set()
 
-    def _before(self, node: ast.AugAssign, name: str) -> list[Binding]:
+    def _before(self, node: ast.AugAssign, name: str) -> State:
         """The bindings a ``+=`` on ``name`` extends."""
         flow = self._flow(self._scopes(node)[0], name)
-        return _ordered(frozenset(flow.uses.get(node, ())))
+        return frozenset(flow.uses.get(node, ()))
 
     def _reaching(self, scope: Scope, name: str, use: ast.AST | None) -> State | None:
         """The bindings of ``name`` in ``scope`` that can hold its value at
@@ -1315,7 +1370,9 @@ class StepLines:
             if targets:
                 heads = set()
                 for func in targets:
-                    heads |= _meet([self._elements(value, path, depth) for value in self._returns(func)])
+                    returns = self._returns(func)
+                    if len(returns) == 1:
+                        heads |= self._elements(returns[0], path, depth)
                 return heads
         self.unresolved.append(seq)
         return set()
@@ -1327,7 +1384,8 @@ class StepLines:
             reaching = self._reaching(scope, name.id, name)
             if reaching is None:
                 continue
-            heads = _meet([self._binding_elements(binding, name.id, path, depth) for binding in _ordered(reaching)])
+            one = self._one(reaching, name.id)
+            heads: set[Head] = self._binding_elements(one, name.id, path, depth) if one is not None else set()
             for node in ast.walk(scope):
                 if (
                     isinstance(node, ast.Call)
@@ -1353,8 +1411,9 @@ class StepLines:
             return self._elements(node.value, path, depth)
         if isinstance(node, ast.AugAssign) and isinstance(node.op, ast.Add) and self._text_search.enter(id(node)):
             try:
-                before = [self._binding_elements(b, name, path, depth) for b in self._before(node, name)]
-                return _meet(before) | self._elements(node.value, path, depth)
+                one = self._one(self._before(node, name), name)
+                before: set[Head] = self._binding_elements(one, name, path, depth) if one is not None else set()
+                return before | self._elements(node.value, path, depth)
             finally:
                 self._text_search.leave(id(node))
         return set()
@@ -1387,17 +1446,6 @@ def _target_path(target: ast.expr, name: str) -> list[int] | None:
             if sub is not None:
                 return [index] + sub
     return None
-
-
-def _meet[T](sets: list[set[T]]) -> set[T]:
-    """What every set holds: the values a name can hold through each of
-    the bindings that reach a point. No set gives nothing."""
-    if not sets:
-        return set()
-    common = set(sets[0])
-    for other in sets[1:]:
-        common &= other
-    return common
 
 
 def _ordered(state: State) -> list[Binding]:
