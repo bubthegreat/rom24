@@ -6,6 +6,7 @@ from rom24 import api
 from rom24 import interp
 from rom24 import merc
 from rom24 import database
+import rom24.database.read.read_tables
 
 
 def do_tableload(ctx):

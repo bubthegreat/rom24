@@ -6,6 +6,7 @@ from rom24 import merc
 from rom24 import interp
 from rom24 import game_utils
 from rom24 import miniboa
+import rom24.miniboa.colors
 from rom24 import api
 
 

@@ -1,4 +1,5 @@
 import logging
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
@@ -8,6 +9,13 @@ from rom24 import merc
 
 
 class Immortal:
+    if TYPE_CHECKING:
+        # Immortal is mixed into Living (living.py), which defines these.
+        # Declared for the type checker only; nothing here runs.
+        level: int
+
+        def is_npc(self) -> bool: ...
+
     def __init__(self):
         super().__init__()
         # Immortal

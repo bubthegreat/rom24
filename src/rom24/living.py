@@ -659,6 +659,11 @@ class Living(
             return True
         if type(item) == int:
             item = instance.items.get(item, None)
+            # Stock can_see_obj takes the object itself (handler.c 2495), so
+            # it has no lookup to miss. Reading .flags on None raised this
+            # same error; no caller passes an id with no live item.
+            if item is None:
+                raise AttributeError("can_see_item: no live item for that id")
         if item.flags.vis_death:
             return False
         if self.is_affected(merc.AFF_BLIND) and item.item_type != merc.ITEM_POTION:
@@ -711,7 +716,7 @@ class Living(
     # Extract a char from the world.
     def extract(self, fPull):
         if not self.in_room:
-            logger.warn("Character being extracted is not in a room.")
+            logger.warning("Character being extracted is not in a room.")
 
         from rom24 import handler_ch
 

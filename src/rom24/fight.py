@@ -572,7 +572,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
 
     # Stop up any residual loopholes.
     if dam > 1200 and type(dt) == int and dt >= TYPE_HIT:
-        logger.warn("BUG: Damage: %d: more than 1200 points!", dam)
+        logger.warning("BUG: Damage: %d: more than 1200 points!", dam)
         dam = 1200
         if not ch.is_immortal():
             item = ch.slots.main_hand
@@ -695,7 +695,7 @@ def damage(ch, victim, dam, dt, dam_type, show):
         group_gain(ch, victim)
 
         if not victim.is_npc():
-            logger.warn(
+            logger.warning(
                 "%s killed by %s at %d",
                 victim.name,
                 ch.short_descr if ch.is_npc() else ch.name,
@@ -976,7 +976,7 @@ def check_killer(ch, victim):
         # Charm-o-rama.
     if ch.affected_by.is_set(AFF_CHARM):
         if ch.master is None:
-            logger.warn(
+            logger.warning(
                 "BUG: Check_killer: %s bad AFF_CHARM",
                 ch.short_descr if ch.is_npc() else ch.name,
             )
@@ -1095,7 +1095,7 @@ def update_pos(victim):
 # Start fights.
 def set_fighting(ch, victim):
     if ch.fighting:
-        logger.warn("BUG: Set_fighting: already fighting")
+        logger.warning("BUG: Set_fighting: already fighting")
         return
 
     if ch.is_affected(AFF_SLEEP):
@@ -1310,7 +1310,7 @@ def group_gain(ch, victim):
             group_levels += game_utils.c_div(gch.level, 2) if gch.is_npc() else gch.level
 
     if members == 0:
-        logger.warn("BUG: Group_gain: members. %s", members)
+        logger.warning("BUG: Group_gain: members. %s", members)
         members = 1
         group_levels = ch.level
 
@@ -1567,7 +1567,7 @@ def dam_message(ch, victim, dam, dt, immune):
         elif TYPE_HIT <= dt < TYPE_HIT + len(const.attack_table):
             attack = const.attack_table[dt - TYPE_HIT].noun
         else:
-            logger.warn("BUG: Dam_message: bad dt %d.")
+            logger.warning("BUG: Dam_message: bad dt %d.")
             dt = TYPE_HIT
             attack = const.attack_table[0].name
         if immune:

@@ -785,6 +785,10 @@ class Pc(living.Living):
             % ("group", "cp", "group", "cp", "group", "cp")
         )
 
+        # Set from CON_DEFAULT_CHOICE to 'done' (nanny.py 540-609), the only
+        # time this runs. Reading it on None raised this same error.
+        if self.gen_data is None:
+            raise AttributeError("list_group_costs: no gen_data")
         for gn, group in const.group_table.items():
             if (
                 gn not in self.gen_data.group_chosen
@@ -840,6 +844,10 @@ class Pc(living.Living):
             % ("group", "cp", "group", "cp", "group", "cp\n\r")
         )
 
+        # Set from CON_DEFAULT_CHOICE to 'done' (nanny.py 540-609), the only
+        # time this runs. Reading it on None raised this same error.
+        if self.gen_data is None:
+            raise AttributeError("list_group_chosen: no gen_data")
         for gn, group in const.group_table.items():
             if gn in self.gen_data.group_chosen and group.rating[self.guild.name] > 0:
                 self.send("%-18s %-5d " % (group.name, group.rating[self.guild.name]))
@@ -895,6 +903,11 @@ class Pc(living.Living):
                 self.send("You must provide a skill name.\n")
                 return True
 
+            # Set from CON_DEFAULT_CHOICE to 'done' (nanny.py 540-609), the only
+            # time this runs. Reading it on None raised this same error.
+            if self.gen_data is None:
+                raise AttributeError("parse_gen_groups add: no gen_data")
+
             gn = skills.group_lookup(argument)
             if gn is not None:
                 if gn.name in self.gen_data.group_chosen or gn.name in self.group_known:
@@ -946,6 +959,11 @@ class Pc(living.Living):
             if not argument:
                 self.send("You must provide a skill to drop.\n")
                 return True
+
+            # Set from CON_DEFAULT_CHOICE to 'done' (nanny.py 540-609), the only
+            # time this runs. Reading it on None raised this same error.
+            if self.gen_data is None:
+                raise AttributeError("parse_gen_groups drop: no gen_data")
 
             gn = skills.group_lookup(argument)
             if gn is not None and gn.name in self.gen_data.group_chosen:

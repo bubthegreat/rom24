@@ -349,7 +349,7 @@ class Items(
         super().__init__()
         self.is_item = True
         self.vnum = 0
-        self.instance_id = None
+        # instance_id is None here: Instancer.__init__ sets it (super above).
         self.count = 0
         self.reset_num = 0
         self.extra_descr = []

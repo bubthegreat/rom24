@@ -198,7 +198,7 @@ class Npc(living.Living):
     def load(cls, vnum: int = None, instance_id: int = None):
         if instance_id:
             if instance_id in instance.characters:
-                logger.warn("Instance %d of npc already loaded!", instance_id)
+                logger.warning("Instance %d of npc already loaded!", instance_id)
                 return
             pathname = settings.INSTANCE_DIR
             number = instance_id

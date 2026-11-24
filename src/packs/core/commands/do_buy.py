@@ -37,7 +37,7 @@ def do_buy(ctx):
             if ch.in_room.vnum + 1 in instance.room_templates:
                 pRoomIndexNext = handler_room.get_room_by_vnum(ch.in_room.vnum + 1)
         if not pRoomIndexNext:
-            logger.warn("BUG: Do_buy: bad pet shop at vnum %d.", ch.in_room.vnum)
+            logger.warning("BUG: Do_buy: bad pet shop at vnum %d.", ch.in_room.vnum)
             ch.send("Sorry, you can't buy that here.\n")
             return
         old_environment = ch._environment

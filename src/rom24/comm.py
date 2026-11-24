@@ -1285,6 +1285,10 @@ def lockstep_accept():
     global lockstep_listen, lockstep_sock
     logger.info("Lockstep: waiting for the controller.")
     listener, lockstep_listen = lockstep_listen, None
+    # game_loop calls this only while the listener is open. Using a None
+    # listener raised this same error.
+    if listener is None:
+        raise AttributeError("lockstep_accept: no listener")
     try:
         if not _lockstep_ready(listener):
             return
@@ -1302,6 +1306,10 @@ def lockstep_wait():
     byte (README "Lockstep protocol" 3). None when the controller is gone
     (or the game is shutting down); the socket is closed then."""
     global lockstep_sock
+    # lockstep_step runs only while the controller socket is open. Using a
+    # None socket raised this same error.
+    if lockstep_sock is None:
+        raise AttributeError("lockstep_wait: no controller socket")
     byte = b""
     try:
         if _lockstep_ready(lockstep_sock):
@@ -1321,6 +1329,9 @@ def lockstep_ack(byte):
     """The harness patch's lockstep_ack: after the output pass, write back
     the byte that ran it (README "Lockstep protocol" 4). A controller that
     is gone is found by the next lockstep_wait."""
+    # Only lockstep_wait clears the socket, and it just returned a byte.
+    if lockstep_sock is None:
+        raise AttributeError("lockstep_ack: no controller socket")
     try:
         lockstep_sock.sendall(byte)
     except OSError:

@@ -194,20 +194,21 @@ def do_cast(ctx):
         if ch.is_pc:
             ch.check_improve(sn, True, 1)
 
-    if (
-        (
-            sn.target == merc.TAR_CHAR_OFFENSIVE
-            or (sn.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR)
-        )
-        and victim != ch
-        and victim.master != ch.instance_id
+    # Stock magic.c 556-571.
+    if sn.target == merc.TAR_CHAR_OFFENSIVE or (
+        sn.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR
     ):
-        for vch_id in ch.in_room.people[:]:
-            vch = instance.characters[vch_id]
-            if victim == vch and not victim.fighting:
-                fight.check_killer(victim, ch)
-                fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
-                break
+        # Both target kinds set victim above, or returned. Reading
+        # victim.master on None raised this same error.
+        if victim is None:
+            raise AttributeError("do_cast: no victim for a character target")
+        if victim != ch and victim.master != ch.instance_id:
+            for vch_id in ch.in_room.people[:]:
+                vch = instance.characters[vch_id]
+                if victim == vch and not victim.fighting:
+                    fight.check_killer(victim, ch)
+                    fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
+                    break
     return
 
 api.register("cast", do_cast, pos=merc.POS_FIGHTING, level=0, log=merc.LOG_NORMAL, show=1)

@@ -53,6 +53,10 @@ class Ctx:
         caster = self.mob if self.mob is not None else self.actor
         victim = target if target is not None else self.actor
         try:
+            # Every trigger's Ctx has a mob or an actor (prog_triggers.py).
+            # Reading .level on None raised this same error, logged below.
+            if caster is None:
+                raise AttributeError("Prog cast: no mob and no actor")
             skill.spell_fun(spell_name, caster.level, caster, victim, merc.TARGET_CHAR)
         except Exception:
             logger.exception("Prog cast failed for %r", spell_name)

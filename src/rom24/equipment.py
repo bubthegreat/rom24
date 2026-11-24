@@ -27,13 +27,15 @@ class Equipment:
     ):
         pass
 
-    def unequip(self, unequip_from, replace: bool = True):
+    # Living.unequip is the real one; the stub keeps its parameter name.
+    def unequip(self, unequip_from, forced: bool = True):
         pass
 
 
 class Equipped:
     def __init__(self, equip_dict: dict = None):
-        self._equipped = collections.OrderedDict(
+        # Slot name to the worn item's id, or None for an empty slot.
+        self._equipped: collections.OrderedDict[str, int | None] = collections.OrderedDict(
             [
                 ("light", None),
                 ("left_finger", None),

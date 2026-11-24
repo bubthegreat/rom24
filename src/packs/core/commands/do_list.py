@@ -26,7 +26,7 @@ def do_list(ctx):
             if ch.in_room.vnum + 1 in instance.room_templates:
                 pRoomIndexNext = handler_room.get_room_by_vnum(ch.in_room.vnum + 1)
         if not pRoomIndexNext:
-            logger.warn("BUG: Do_list: bad pet shop at vnum %d.", ch.in_room.vnum)
+            logger.warning("BUG: Do_list: bad pet shop at vnum %d.", ch.in_room.vnum)
             ch.send("You can't do that here.\n")
             return
         found = False

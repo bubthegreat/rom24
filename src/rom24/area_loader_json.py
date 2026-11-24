@@ -24,8 +24,14 @@ def _load_progs(area_dir):
         return
     mod_name = "rom24_areaprogs_" + os.path.basename(area_dir.rstrip("/"))
     spec = importlib.util.spec_from_file_location(mod_name, progs_path)
+    # A .py path always gets a source loader. module_from_spec(None)
+    # raised this same error here, and a None loader raised it in the try.
+    if spec is None:
+        raise AttributeError("no import spec for %s" % progs_path)
     module = importlib.util.module_from_spec(spec)
     try:
+        if spec.loader is None:
+            raise AttributeError("no loader for %s" % progs_path)
         spec.loader.exec_module(module)
         logger.info("Loaded progs for area %s", os.path.basename(area_dir))
     except Exception:

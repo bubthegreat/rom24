@@ -128,7 +128,9 @@ def do_heal(ctx):
         ch.mana = min(ch.mana, ch.max_mana)
         ch.send("A warm glow passes through you.\n")
         return
-    if sn == -1:
+    # Stock healer.c 192-193: if (sn == -1) return. The port's no-skill
+    # value is None, not -1.
+    if sn is None:
         return
     spell(sn.name, mob.level, mob, ch, merc.TARGET_CHAR)
 

@@ -1108,17 +1108,15 @@ def find_character(ch, template, target_package):
 def find_room(ch, template, target_package):
     atype, num_or_count, arg_num, target = target_package
     if isinstance(target, int):
-        trash = ""
         try:
             room_id = instance.instances_by_room[target][arg_num - 1]
             return instance.rooms[room_id]
         except:
-            trash = "onion bagels!"
-        if trash:
-            try:
-                return instance.rooms[target]
-            except:
-                return None
+            pass
+        try:
+            return instance.rooms[target]
+        except:
+            return None
 
 
 def find_item(ch, template, target_package):

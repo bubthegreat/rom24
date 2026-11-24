@@ -545,7 +545,7 @@ def clone_item(parent, clone):
 # * Create a 'money' obj.
 def create_money(gold, silver):
     if gold < 0 or silver < 0 or (gold == 0 and silver == 0):
-        logger.warn("BUG: Create_money: zero or negative money. %d ", min(gold, silver))
+        logger.warning("BUG: Create_money: zero or negative money. %d ", min(gold, silver))
         gold = max(1, gold)
         silver = max(1, silver)
 

@@ -1,6 +1,6 @@
 __author__ = "quixadhal"
 
-import psutil  # type: ignore
+import psutil
 import time
 from datetime import datetime
 from collections.abc import Iterable

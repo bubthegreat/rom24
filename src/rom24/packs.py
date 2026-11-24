@@ -121,6 +121,10 @@ def resolve_load_order(packs):
 
 def _import_file(path, mod_name):
     spec = importlib.util.spec_from_file_location(mod_name, path)
+    # A .py path always gets a source loader. module_from_spec(None), or
+    # a None loader, raised this same error.
+    if spec is None or spec.loader is None:
+        raise AttributeError("no import loader for %s" % path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

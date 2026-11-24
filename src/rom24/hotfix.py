@@ -69,7 +69,7 @@ def poll_files():
     for fp, mod in tracked_files.items():
         if mod != os.path.getmtime(fp):
             # File has been modified.
-            logger.warn("%s has been modified", fp)
+            logger.warning("%s has been modified", fp)
             tracked_files[fp] = os.path.getmtime(fp)
             modified_files[fp] = os.path.getmtime(fp)
 
@@ -82,7 +82,7 @@ def reload_files(ch):
         import_path = fp.split("src")[-1]
         module_name = import_path.replace("/", ".").lstrip(".").split(".py")[0]
         module = importlib.import_module(module_name)
-        logger.warn("Reloading %s from %s", module, fp)
+        logger.warning("Reloading %s from %s", module, fp)
         try:
             importlib.reload(module)
         except:

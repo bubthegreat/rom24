@@ -316,7 +316,7 @@ class Room(
     def load(cls, vnum: int = None, instance_id: int = None):
         if instance_id:
             if instance_id in instance.rooms:
-                logger.warn("Instance %d of room already loaded!", instance_id)
+                logger.warning("Instance %d of room already loaded!", instance_id)
                 return
             pathname = settings.INSTANCE_DIR
             number = instance_id

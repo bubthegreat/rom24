@@ -27,7 +27,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
         self.index = 0
         self.name = ""
         self.no_save = False  # TODO: This should be true for instances
-        self.instance_id = None
+        # instance_id is None here: Instancer.__init__ sets it (super above).
         self.reset_list = []
         self.file_name = ""
         self.credits = ""
@@ -195,7 +195,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
     @classmethod
     def load(cls, index: int = None, instance_id: int = None):
         if instance_id and instance_id in instance.characters:
-            logger.warn("Instance %d of npc already loaded!", instance_id)
+            logger.warning("Instance %d of npc already loaded!", instance_id)
             return
 
         if instance_id:

@@ -138,7 +138,7 @@ def check_dispel(dis_level, victim, sn):
     return False
 
 
-target_name = ""
+target_name: str = ""
 fLogAll = False
 
 # for finding mana costs -- temporary version */
