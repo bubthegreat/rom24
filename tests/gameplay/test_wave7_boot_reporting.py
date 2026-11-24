@@ -13,6 +13,7 @@ game_loop is gone. So each boot failure is reported exactly once.
 """
 import errno
 import logging
+import os
 import signal
 import sys
 from types import SimpleNamespace
@@ -181,4 +182,113 @@ def test_a_clean_boot_reports_nothing_and_a_later_error_is_not_a_boot_failure(
     assert ran == SETUP + BOOT + ["on_shutdown"]
     assert reports == []
     assert _boot_failed_lines(caplog) == []
+    assert discord.drain() == []
+
+
+# --- Robustness 6: tabledump and tableload ----------------------------------
+#
+# Both are port-only immortal tools (owner rulings 2026-10-12; stock ROM
+# 2.4b6 has neither). Each called a module, not the function inside it
+# (database.write.write_tables(ch), database.read.read_tables(ch)), so
+# each raised TypeError ("'module' object is not callable"), and the
+# command guard reported it. Owner ruling for wave 7: a kept tool should
+# work. Both stay in the smoke test's DENY list.
+
+
+def _table_copy(table):
+    """A shallow copy that keeps the order: a skill lookup takes the
+    first prefix match in skill_table's order (const.sort_skill_table)."""
+    return list(table.items()) if isinstance(table, dict) else list(table)
+
+
+@pytest.fixture
+def live_tables(booted_world):
+    """Every table tabledump writes and tableload reloads, as it was
+    before the test. tableload clears and refills the live tables in
+    place, so each one is put back afterwards, with its original
+    entries, for the tests after this one."""
+    from rom24.database import tracker
+
+    saved = [(tok.table, _table_copy(tok.table)) for tok in tracker.tables]
+    yield {tok.name: _table_copy(tok.table) for tok in tracker.tables}
+    for table, entries in saved:
+        table.clear()
+        if isinstance(table, dict):
+            table.update(entries)
+        else:
+            table.extend(entries)
+
+
+def _tables_now():
+    from rom24.database import tracker
+
+    return {tok.name: _table_copy(tok.table) for tok in tracker.tables}
+
+
+def _entries(copies):
+    """The tables in `copies` with each dict table's order dropped."""
+    from rom24.database import tracker
+
+    is_dict = {tok.name: isinstance(tok.table, dict) for tok in tracker.tables}
+    return {name: dict(entries) if is_dict[name] else entries for name, entries in copies.items()}
+
+
+def _implementor(name):
+    from helpers import make_pc
+
+    return make_pc(name=name, level=merc.ML)
+
+
+def test_tabledump_writes_every_table_and_tableload_reads_it_back(
+    live_tables, monkeypatch, tmp_path, discord
+):
+    """tabledump writes each table to <DATA_DIR>/<name>.json. Here
+    DATA_DIR is a temporary folder: the test never writes into the real
+    one. Then tableload, pointed at that folder, clears the live tables
+    and reads them back from it. Every entry comes back unchanged.
+
+    The order does not: write_table writes each table with its keys
+    sorted (json sort_keys), so a flag table read from a dump is in
+    name order. The live tableload reads the packs, not a dump, and
+    keeps the boot's order (the next test)."""
+    from helpers import run
+
+    from rom24 import settings
+    from rom24.database import tracker
+    from rom24.database.read import read_tables
+
+    real_data_dir = settings.DATA_DIR
+    real_before = sorted(os.listdir(real_data_dir))
+    dump = tmp_path / "data"
+    monkeypatch.setattr(settings, "DATA_DIR", str(dump))
+    imm = _implementor("Tabledumper")
+
+    out = run(imm, "tabledump")
+
+    names = [tok.name for tok in tracker.tables]
+    assert out == "Dumping all tables.\nWriting tables\n" + "".join("\t%s\n" % n for n in names)
+    assert sorted(os.listdir(dump)) == sorted("%s.json" % n for n in names)
+    assert sorted(os.listdir(real_data_dir)) == real_before
+
+    monkeypatch.setattr(read_tables, "_default_locs", lambda: [str(dump)])
+    out = run(imm, "tableload")
+
+    assert out == "Reloading all tables.Tables cleared. Rebuilding...\n"
+    assert _entries(_tables_now()) == _entries(live_tables)
+    assert discord.drain() == []
+
+
+def test_tableload_reloads_the_live_tables_from_the_packs(live_tables, discord):
+    """On the live server tableload reads every pack's data folder, as
+    the boot does (read_tables._default_locs). It reads, and writes
+    nothing. The tables it rebuilds are the ones the boot built, in the
+    same order (a lookup by prefix takes the first match in order)."""
+    from helpers import run
+
+    imm = _implementor("Tableloader")
+
+    out = run(imm, "tableload")
+
+    assert out == "Reloading all tables.Tables cleared. Rebuilding...\n"
+    assert _tables_now() == live_tables
     assert discord.drain() == []

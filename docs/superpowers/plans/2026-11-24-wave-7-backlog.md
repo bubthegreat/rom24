@@ -4,12 +4,7 @@ Items left open at the end of wave 6 (`docs/superpowers/plans/2026-10-14-parity-
 
 ## Robustness
 
-6. **`tabledump` and `tableload` always raise** (Task 1c; `src/packs/core/commands/do_tabledump.py` 17, `do_tableload.py` 17).
-   - Each one calls a module, not a function: `database.write.write_tables(ch)` and `database.read.read_tables(ch)` name the modules write_tables.py and read_tables.py. The functions inside have the same names.
-   - On the live server, tableload raises TypeError ("'module' object is not callable"). tabledump raised AttributeError before Task 1c (nothing loaded `rom24.database.write`). Task 1c added the submodule import ty asked for, so it now raises the same TypeError. The boundary guard reports each one.
-   - Both are port-only immortal tools (owner rulings 2026-10-12). Stock ROM 2.4b6 has neither. tests/gameplay/test_smoke_all_commands.py keeps both in its DENY list, so no test runs them.
-   - Task 1c did not make them work: that would change a reachable path. tabledump would write every table under `settings.DATA_DIR`, and tableload would reload the live tables.
-   - Fix, if the owner wants them: call `write_tables.write_tables(ch)` and `read_tables.read_tables(ch)`, with a test that writes into a temporary directory.
+None left open.
 
 ## Typing
 
@@ -50,7 +45,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 1d: PRESENT check for `look in bag` only checks "A bag holds:"; pin 128 bread lines then prompt with no empty line.
 - Task 1d: allowlist._replay_line duplicates scenario text builder (guarded by a test).
 - Task 1c: parse_gen_groups add/drop guards sit before the lookups; gen_data None + unknown name now raises (unreachable). Move inside `if gn/sn is not None`.
-- Task 1c: do_tabledump submodule import turns AttributeError into TypeError (Discord text changes); backlog Robustness 6 holds the real fix — owner item.
 - Task 1c: handler_pc.py repeats one two-line gen_data comment 4 times.
 - Task 2: dead listener logs ERROR every ACCEPT_RETRY (4/s) forever (asyncio.py:530-531); log first time only.
 - Task 2: listener is not detached on POLLNVAL; stop() closes its stale number (asyncio.py:339); report claims detach in each case.
@@ -105,3 +99,8 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
   - If it raised before it left its holder, its holder id is still the character's id. The next login of that character keeps it (the wave-6 keep path). If the character never logs in again, it stays live until a reboot.
   - If it raised after it left its holder (Items.extract sets `environment = None` first, then extracts the contents), its holder id is None. No login keeps it: the next login loads a copy, and the old object stays live, held by no one.
   - Fix sketch: after a failed extract, unregister the object and its contents anyway (`instance_destructor`, each guarded), so a failed extract cannot leave a live object. Or report live objects held by no one in a periodic check. Size: about 15 lines plus a test.
+- **A table dump loses each table's order** (Task 4; `src/rom24/database/write/write_tables.py:44` and `:46`, `json.dumps(..., sort_keys=True)`).
+  - tabledump writes every dict table with its keys sorted. A flag table read back from a dump is then in name order, not in the order the packs give it.
+  - Order matters for a lookup by prefix: stock flag_lookup (lookup.c 38-50) returns the first match in table order.
+  - Nothing reads a dump today: tableload reads the packs' data folders (read_tables._default_locs), not `settings.DATA_DIR`. So it matters only if someone copies a dump into a pack.
+  - Fix sketch: drop `sort_keys=True` in write_table (json keeps a dict's order). Then extend Task 4's dump-and-read-back test (tests/gameplay/test_wave7_boot_reporting.py) to compare the order too. Size: 2 lines plus the test change.

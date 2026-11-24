@@ -4,12 +4,16 @@ import json
 
 logger = logging.getLogger(__name__)
 
-from rom24 import const
+from rom24 import const, settings
 from rom24.database.tracker import tables
-from rom24.settings import DATA_EXTN, DATA_DIR
+from rom24.settings import DATA_EXTN
 
 
-def write_tables(listener=None, loc=DATA_DIR, extn=DATA_EXTN):
+def write_tables(listener=None, loc=None, extn=DATA_EXTN):
+    # settings.DATA_DIR is read when called, not bound at import, so a
+    # test can point tabledump at a temporary folder.
+    if loc is None:
+        loc = settings.DATA_DIR
     logger.info("    Writing Tables")
 
     if listener:
