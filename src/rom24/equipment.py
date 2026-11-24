@@ -1,7 +1,6 @@
 __author__ = "syn"
 
 import sys
-import json
 import collections
 import logging
 
@@ -164,7 +163,9 @@ class Equipped:
     # Serialization
     def to_json(self, outer_encoder=None):
         if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
+            # The codec instance.to_json passes in. json.JSONEncoder.default,
+            # taken unbound, raised TypeError (wave 7 Task 9).
+            outer_encoder = instance.to_json
 
         cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
         return {cls_name: {"equipped": outer_encoder(self._equipped)}}
@@ -172,7 +173,9 @@ class Equipped:
     @classmethod
     def from_json(cls, data, outer_decoder=None):
         if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
+            # The codec instance.from_json passes in. json.JSONDecoder.decode,
+            # taken unbound, raised TypeError (wave 7 Task 9).
+            outer_decoder = instance.from_json
 
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
