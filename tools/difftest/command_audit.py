@@ -82,6 +82,7 @@ STEP_METHODS = ("cmd", "send", "final")  # tools/difftest/scenario.py Session: (
 SESSION = "s"  # the name a scenario's steps(s) gives the session
 ENTRY = "steps"  # tools/difftest/scenario.py load: a scenario's entry
 MAX_DEPTH = 60
+MAX_ROUNDS = 100  # _reach rounds; the shipped scenarios settle in 7
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 ENDS_BLOCK = (ast.Return, ast.Raise, ast.Break, ast.Continue)
 PERCENT_RE = re.compile(r"%(\(\w+\))?([-#0 +]*)(\*|\d+)?(?:\.(\*|\d+))?[hlL]?([a-zA-Z%])")
@@ -337,13 +338,18 @@ class StepLines:
                     stack.extend(ast.iter_child_nodes(node))
         return found
 
+    def _where(self, node):
+        return self.module_name(node), node.lineno, node.col_offset
+
     def _reach(self):
         """Grow the reachable functions, and each one's live callers,
         until nothing new is reached. A parameter's class comes from its
-        callers, so each round can reach more."""
-        while True:
+        callers, so each round can reach more. The units are read in
+        source order, and the callers are compared as sets, so a round
+        that adds nothing ends the loop."""
+        for _ in range(MAX_ROUNDS):
             reached, callers = set(self._entries), {}
-            for unit in [*self.modules.values(), *self._reachable]:
+            for unit in [*self.modules.values(), *sorted(self._reachable, key=self._where)]:
                 funcs = set()
                 for node in self._unit_nodes(unit):
                     if isinstance(node, ast.Call):
@@ -359,9 +365,11 @@ class StepLines:
                     ):
                         reached.update(self._referenced(node))
             reached |= self._reachable
-            if reached == self._reachable and callers == self._callers:
+            settled = {target: set(calls) for target, calls in callers.items()}
+            if reached == self._reachable and settled == {t: set(c) for t, c in self._callers.items()}:
                 return
             self._reachable, self._callers = reached, callers
+        raise AuditError("the reachable functions did not settle in %d rounds" % MAX_ROUNDS)
 
     def _referenced(self, node):
         """The functions a name or attribute names as a value (a callback)."""

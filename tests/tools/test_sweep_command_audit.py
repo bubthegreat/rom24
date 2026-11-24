@@ -356,3 +356,22 @@ def test_a_method_runs_on_the_classes_its_callers_make(tmp_path):
         """,
     )
     assert words == {"look", "yell"}
+
+
+def test_the_reader_stops_with_an_error_when_its_rounds_run_out(tmp_path, monkeypatch):
+    """The reader grows the reachable functions round by round. If they
+    have not settled after MAX_ROUNDS rounds, the audit fails loudly; it
+    never loops on. Here the second round is needed to see that `helper`
+    reaches nothing new."""
+    source = """
+    def helper(s):
+        s.cmd("Bob", "look")
+
+    def steps(s):
+        helper(s)
+    """
+    monkeypatch.setattr(command_audit, "MAX_ROUNDS", 1)
+    with pytest.raises(command_audit.AuditError, match="did not settle in 1 rounds"):
+        _audit(tmp_path, a=source)
+    monkeypatch.setattr(command_audit, "MAX_ROUNDS", 2)
+    assert _audit(tmp_path, a=source) == {"look"}
