@@ -38,10 +38,12 @@ second step for the prompt, ``make_imp`` adds several):
   fills the client's small receive buffer and then each server's send
   buffer, so each server's pending output grows. Until ``s.unstall``,
   nothing that server sends to that player is read, compared or timed,
-  and a close is not seen.
+  and a close is not seen by a read. (Sending a line to the player can
+  still mark a connection closed, if the send fails with an OSError.)
 - ``s.unstall(who)`` reads each of the player's connections until the
   server closes it, or until no byte comes for ``STALL_QUIET`` seconds
-  (at most ``STALL_READ_CAP`` seconds in all). It runs no pass. The text
+  (at most ``STALL_READ_CAP`` seconds for each connection, so about
+  twice that in all). It runs no pass. The text
   read is not compared: the step's output is "[connection closed]" on a
   server that closed the connection and nothing on one that did not, so
   the outcome is what is compared. The note gives the bytes read from

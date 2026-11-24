@@ -195,7 +195,7 @@ def test_look_in_cuts_inside_a_line_with_combine_off():
 
 @pytest.mark.parametrize("section, scroll", [(3, "scroll 0"), (4, "scroll 24")])
 def test_replay_gets_more_tells_than_the_buffer_holds(section, scroll):
-    """do_tell 900-911: a tell to an AFK player goes into pcdata->buffer.
+    """do_tell (act_comm.c 876-890): a tell to an AFK player goes into pcdata->buffer.
     65 tells of 252 characters fit; the 66th is the first dropped."""
     part = _section(_record().calls, section)
     commands = _commands(part)
@@ -222,7 +222,7 @@ def test_the_paged_replay_walks_its_pages():
 
 def test_the_scroll_0_replay_is_cleared_after_it_is_shown():
     commands = _commands(_section(_record().calls, 3))
-    assert commands.count((OC.AFKER, OC.REPLAY)) == 2  # do_replay 264: clear_buf
+    assert commands.count((OC.AFKER, OC.REPLAY)) == 2  # do_replay 265: clear_buf
 
 
 def test_the_paged_replay_allows_quote_the_lines_of_its_pages():
@@ -382,20 +382,27 @@ def test_both_closes_give_the_same_outcome(listener):
     port = listener.getsockname()[1]
     s = _session()
     clients = {side: Client(side, port, 2, rcvbuf=OC.STALL_RCVBUF) for side in report.SIDES}
-    conns = {side: _accept_for(listener, clients[side]) for side in report.SIDES}
-    s.players["P"] = clients
-    s.stall("P")
-    for side, data in (("stock", b"a" * 50000), ("port", b"b" * 50000)):
-        conns[side].setblocking(False)
-        try:
-            conns[side].send(data)  # more than the small receive buffer: the rest waits in the sender
-        except BlockingIOError:
-            pass
-        conns[side].close()
-    step = s.unstall("P", quiet=1.0)
-    assert step.outputs["P"] == {"stock": scenario.CLOSED, "port": scenario.CLOSED}
-    assert "P" not in s.players
-    assert report.analyze(s.run).steps[-1].hunks == []
+    conns = {}
+    try:
+        conns = {side: _accept_for(listener, clients[side]) for side in report.SIDES}
+        s.players["P"] = clients
+        s.stall("P")
+        for side, data in (("stock", b"a" * 50000), ("port", b"b" * 50000)):
+            conns[side].setblocking(False)
+            try:
+                conns[side].send(data)  # more than the small receive buffer: the rest waits in the sender
+            except BlockingIOError:
+                pass
+            conns[side].close()
+        step = s.unstall("P", quiet=1.0)
+        assert step.outputs["P"] == {"stock": scenario.CLOSED, "port": scenario.CLOSED}
+        assert "P" not in s.players
+        assert report.analyze(s.run).steps[-1].hunks == []
+    finally:
+        for side in report.SIDES:
+            if side in conns:
+                conns[side].close()
+            clients[side].close()
 
 
 def test_logs_compares_the_matches_written_since_the_last_check():
@@ -465,6 +472,16 @@ def test_the_report_shows_the_cuts_and_nothing_past_them():
     assert not any("Tell 66 of" in body for body in replays)
     logs = [body for label, body in sections if label == "logs: /%s/" % OC.OVERFLOW_LOG]
     assert len(logs) == 4 and all(body.count("buffer overflow past size 16384") == 1 for body in logs)
+
+
+def test_the_report_shows_the_bag_as_128_bread_lines_then_the_prompt():
+    """The 129th bread is cut off. The last kept line has no line end of
+    its own, so the prompt follows it with no empty line between."""
+    (body,) = [body for label, body in _sections() if label == "Harnessimp: look in bag"]
+    block = body.split("```text\n", 1)[1].split("\n```", 1)[0].split("\n")
+    assert block[0] == "A bag holds:" and block[-1].startswith("<<")
+    breads = block[1:-1]
+    assert len(breads) == 128 and all(line.startswith("a bread with a long label") for line in breads)  # no empty line
 
 
 def test_the_report_shows_one_close_at_the_end_of_the_stall():

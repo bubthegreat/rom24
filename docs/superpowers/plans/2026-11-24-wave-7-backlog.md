@@ -22,13 +22,6 @@ None left open.
 
 Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progress.md`) by script, minus the five closed or fixed in wave 6.
 
-- Task 1d: test_wave6_output_caps_scenario.py:198 cites do_tell 900-911 (AFK branch is act_comm.c 876-890); :225 cites do_replay 264 clear_buf (it is 265).
-- Task 1d: output_caps.py:80 cites interp.c 305-344; `set` is at 298.
-- Task 1d: scenario.py:44 + report say unstall read is capped at STALL_READ_CAP in all; deadline is per connection (~2x60 s).
-- Task 1d: scenario.py:41 "a close is not seen" while stalled; send_line can mark closed on OSError in a divergent run.
-- Task 1d: test_both_closes_give_the_same_outcome (test :381) closes sockets only on pass; use try/finally.
-- Task 1d: PRESENT check for `look in bag` only checks "A bag holds:"; pin 128 bread lines then prompt with no empty line.
-- Task 1d: allowlist._replay_line duplicates scenario text builder (guarded by a test).
 - Task 4: game_utils.py:188,201 wrapper params named a/b; number_bits(width=)/dice(number=,size=) keyword calls would now fail (none today). Fix in the typing wave or name params.
 - Task 4: test_diff_trace_percent.py calls private game_utils._traced.
 - Task 4: import ordering in test_audit_fight.py / test_fight_division_parity.py (ruff format; pre-existing).

@@ -77,7 +77,7 @@ IMP = "Harnessimp"
 WATCHER = "Witness"
 AFKER = "Afker"
 STUCK = "Stuckimp"
-STUCK_LEVEL = 58  # SUPREME: mwhere (IM), load (L4), string and clone (L5), set (L2): interp.c 305-344
+STUCK_LEVEL = 58  # SUPREME: mwhere (IM), load (L4), string and clone (L5), set (L2): interp.c 298-344
 
 SCHOOL = 3700  # school.are "Entrance to Mud School": ROOM_NO_MOB, indoors; a new character starts here
 SCHOOL_NAME = "Entrance to Mud School"
