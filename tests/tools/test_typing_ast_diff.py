@@ -51,6 +51,72 @@ DIFFERENT = [
 ]
 
 
+DIFFERENT += [
+    pytest.param(
+        "def f(ctx, v):\n    ctx.cast('x', v)\n", "def f(ctx, v):\n    ctx.cast('y', v)\n", id="attr-cast-is-a-call"
+    ),
+    pytest.param("def f(cast, v):\n    cast(1, v)\n", "def f(cast, v):\n    cast(2, v)\n", id="param-cast-changed"),
+    pytest.param("def f(cast, v):\n    cast(1, v)\n", "def f(cast, v):\n    v\n", id="param-cast-removed"),
+    pytest.param(
+        "from typing import cast\ndef f(cast, v):\n    cast(1, v)\n",
+        "from typing import cast\ndef f(cast, v):\n    v\n",
+        id="rebound-after-typing-import",
+    ),
+    pytest.param("def f(v):\n    cast(int, v)\n", "def f(v):\n    v\n", id="cast-without-import"),
+    pytest.param("def f(v):\n    typing.cast(int, v)\n", "def f(v):\n    v\n", id="typing-name-not-imported"),
+    pytest.param(
+        "import a\nclass C:\n    def f(self):\n        pass\n",
+        "import a\nclass C:\n    @a.override\n    def f(self):\n        pass\n",
+        id="attr-override",
+    ),
+    pytest.param(
+        "class C:\n    def f(self):\n        pass\n",
+        "class C:\n    @override\n    def f(self):\n        pass\n",
+        id="override-without-import",
+    ),
+    pytest.param("if TYPE_CHECKING:\n    import a\n", "pass\n", id="type-checking-without-import"),
+    pytest.param(
+        "from dataclasses import dataclass\n@dataclass\nclass C:\n    a: int\n",
+        "from dataclasses import dataclass\n@dataclass\nclass C:\n    a: int\n    b: int\n",
+        id="dataclass-bare-field",
+    ),
+    pytest.param(
+        "import dataclasses\n@dataclasses.dataclass(frozen=True)\nclass C:\n    a: int\n",
+        "import dataclasses\n@dataclasses.dataclass(frozen=True)\nclass C:\n    a: int\n    b: int\n",
+        id="dataclass-frozen-bare-field",
+    ),
+    pytest.param(
+        "from typing import NamedTuple\nclass C(NamedTuple):\n    a: int\n",
+        "from typing import NamedTuple\nclass C(NamedTuple):\n    a: int\n    b: int\n",
+        id="namedtuple-bare-field",
+    ),
+    pytest.param(
+        "from typing import TypedDict\nclass C(TypedDict):\n    a: int\n",
+        "from typing import TypedDict\nclass C(TypedDict):\n    a: int\n    b: int\n",
+        id="typeddict-bare-field",
+    ),
+]
+SAME += [
+    pytest.param(
+        "class B:\n    pass\nclass C(B):\n    pass\n",
+        "class B:\n    pass\nclass C(B):\n    b: int\n",
+        id="plain-class-with-base-bare-field",
+    ),
+    pytest.param("import typing as t\nx = 1\n", "import typing as t\nx = t.cast(int, 1)\n", id="module-alias-cast"),
+    pytest.param("x = 1\n", "from typing import cast as c\nx = c(int, 1)\n", id="renamed-cast"),
+    pytest.param(
+        "class C:\n    def f(self):\n        pass\n",
+        "import typing\nclass C:\n    @typing.override\n    def f(self):\n        pass\n",
+        id="typing-override",
+    ),
+    pytest.param(
+        "from dataclasses import dataclass\n@dataclass\nclass C:\n    a: int\n    def f(self):\n        pass\n",
+        "from dataclasses import dataclass\n@dataclass\nclass C:\n    a: str\n    def f(self):\n        y: int\n",
+        id="dataclass-method-local-decl-and-retyped-field",
+    ),
+]
+
+
 @pytest.mark.parametrize(("old", "new"), SAME)
 def test_typing_only_edits_are_not_runtime_changes(old: str, new: str) -> None:
     assert runtime_changed(old, new) is False
@@ -77,7 +143,7 @@ def test_strip_does_not_mutate_its_input() -> None:
 def test_other_typing_constructs_are_dropped() -> None:
     old = "x = 1\n"
     new = (
-        "import typing\nfrom collections.abc import Sequence\n"
+        "import typing\nfrom collections.abc import Sequence\nfrom typing_extensions import ParamSpec\nfrom typing import NewType\n"
         "T = typing.TypeVar('T')\nP = ParamSpec('P')\nN = NewType('N', int)\n"
         "type Alias = list[int]\n"
         "if typing.TYPE_CHECKING:\n    import foo\n"

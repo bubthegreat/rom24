@@ -20,6 +20,8 @@ from typing import override
 REPO = Path(__file__).resolve().parent.parent
 
 _TYPING_MODULES = frozenset({"typing", "typing_extensions", "collections.abc"})
+_TYPING_SOURCES = frozenset({"typing", "typing_extensions"})
+_FIELD_BASES = frozenset({"NamedTuple", "TypedDict", "BaseModel"})
 _TYPEVAR_CALLS = frozenset({"TypeVar", "ParamSpec", "TypeVarTuple", "NewType"})
 _SCOPES = ("src/", "tools/")
 
@@ -33,11 +35,72 @@ def _name_of(node: ast.expr) -> str | None:
     return None
 
 
+def _makes_fields(node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef) -> bool:
+    """True for a class whose annotated names are runtime fields."""
+    if not isinstance(node, ast.ClassDef):
+        return False
+    for deco in node.decorator_list:
+        target = deco.func if isinstance(deco, ast.Call) else deco
+        if _name_of(target) == "dataclass":
+            return True
+    return any(_name_of(base) in _FIELD_BASES for base in node.bases)
+
+
 def _is_docstring(stmt: ast.stmt) -> bool:
     return isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Constant) and isinstance(stmt.value.value, str)
 
 
+def _scan(tree: ast.Module) -> tuple[dict[str, str], set[str], set[str]]:
+    """Find how this module binds typing names.
+
+    Returns (names imported from typing, aliases of the typing module, names
+    that the module rebinds itself: parameters, assignments, defs, classes).
+    """
+    from_typing: dict[str, str] = {}
+    modules: set[str] = set()
+    rebound: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            is_typing = node.level == 0 and node.module in _TYPING_SOURCES
+            for alias in node.names:
+                local = alias.asname or alias.name
+                if is_typing:
+                    from_typing[local] = alias.name
+                else:
+                    rebound.add(local)
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name in _TYPING_SOURCES:
+                    modules.add(alias.asname or alias.name)
+                else:
+                    rebound.add(alias.asname or alias.name.split(".")[0])
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            rebound.add(node.id)
+        elif isinstance(node, ast.arg):
+            rebound.add(node.arg)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            rebound.add(node.name)
+    return from_typing, modules, rebound
+
+
 class _Stripper(ast.NodeTransformer):
+    def __init__(self, tree: ast.Module) -> None:
+        self._from_typing, self._modules, self._rebound = _scan(tree)
+        self._field_class: list[bool] = [False]
+
+    def _is_typing(self, node: ast.expr, name: str) -> bool:
+        """True when ``node`` is the typing object ``name`` (not a lookalike)."""
+        if isinstance(node, ast.Name):
+            return self._from_typing.get(node.id) == name and node.id not in self._rebound
+        if isinstance(node, ast.Attribute):
+            return (
+                node.attr == name
+                and isinstance(node.value, ast.Name)
+                and node.value.id in self._modules
+                and node.value.id not in self._rebound
+            )
+        return False
+
     def _body(self, node: ast.Module | ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef) -> None:
         if node.body and _is_docstring(node.body[0]):
             node.body = node.body[1:]
@@ -50,7 +113,9 @@ class _Stripper(ast.NodeTransformer):
 
     def _scope(self, node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef) -> ast.AST:
         self._body(node)
+        self._field_class.append(_makes_fields(node))
         self.generic_visit(node)
+        self._field_class.pop()
         if not node.body:
             node.body = [ast.Pass()]
         return node
@@ -61,7 +126,7 @@ class _Stripper(ast.NodeTransformer):
 
     def _function(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> ast.AST:
         node.returns = None
-        node.decorator_list = [d for d in node.decorator_list if _name_of(d) != "override"]
+        node.decorator_list = [d for d in node.decorator_list if not self._is_typing(d, "override")]
         return self._scope(node)
 
     @override
@@ -79,6 +144,11 @@ class _Stripper(ast.NodeTransformer):
 
     @override
     def visit_AnnAssign(self, node: ast.AnnAssign) -> ast.AST | None:
+        if self._field_class[-1]:
+            # A field of a dataclass, NamedTuple, TypedDict or pydantic model:
+            # adding it changes the runtime class, so keep it in the dump.
+            node.annotation = ast.Constant(value=None)
+            return node
         if node.value is None:
             return None
         assign = ast.Assign(targets=[node.target], value=node.value)
@@ -87,7 +157,7 @@ class _Stripper(ast.NodeTransformer):
     @override
     def visit_Assign(self, node: ast.Assign) -> ast.AST | None:
         value = node.value
-        if isinstance(value, ast.Call) and _name_of(value.func) in _TYPEVAR_CALLS:
+        if isinstance(value, ast.Call) and any(self._is_typing(value.func, n) for n in _TYPEVAR_CALLS):
             return None
         self.generic_visit(node)
         return node
@@ -117,7 +187,7 @@ class _Stripper(ast.NodeTransformer):
 
     @override
     def visit_If(self, node: ast.If) -> ast.AST | None:
-        if _name_of(node.test) == "TYPE_CHECKING" and not node.orelse:
+        if self._is_typing(node.test, "TYPE_CHECKING") and not node.orelse:
             return None
         self.generic_visit(node)
         if not node.body:
@@ -127,14 +197,14 @@ class _Stripper(ast.NodeTransformer):
     @override
     def visit_Call(self, node: ast.Call) -> ast.AST:
         self.generic_visit(node)
-        if _name_of(node.func) == "cast" and len(node.args) == 2 and not node.keywords:
+        if self._is_typing(node.func, "cast") and len(node.args) == 2 and not node.keywords:
             return node.args[1]
         return node
 
 
 def strip(tree: ast.Module) -> ast.Module:
     """Return a copy of ``tree`` with every typing-only construct removed."""
-    result = _Stripper().visit(copy.deepcopy(tree))
+    result = _Stripper(tree).visit(copy.deepcopy(tree))
     if not isinstance(result, ast.Module):
         raise TypeError("strip: the visitor must return a module")
     return ast.fix_missing_locations(result)
