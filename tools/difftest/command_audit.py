@@ -1,5 +1,5 @@
 """Which mortal commands of stock's cmd_table no sweep types (parity wave 5,
-Task 12; the reader hardened in wave 6, Task 7).
+Task 12; the reader hardened in wave 6, Task 7, and wave 7, Task 6).
 
 The audit reads two things:
 
@@ -20,7 +20,7 @@ An abbreviation does not count. Entries such as `murde`, `qui`, `delet`,
 `alia` and `bs` exist to catch one exact word, so only that word types
 them.
 
-Which step calls count. A call counts only when all three hold:
+Which step calls count. A call counts only when all four hold:
 
 - Its receiver is the session: the name ``s``, or ``self.s`` in a helper
   class. ``self.cmd``, another object's ``send``, or the session under
@@ -38,7 +38,8 @@ Which step calls count. A call counts only when all three hold:
   argument, or a value that is not a bare statement), or calls or names
   a name it is bound to. Its parameters read its callers. A function,
   method or lambda nothing reaches is dead, and so is a call inside it,
-  also as a caller whose argument a parameter would read.
+  also as a caller whose argument a parameter would read. Only a live
+  call (see the next two points) reaches anything.
 - It is not in a dead branch: the body of an ``if`` or ``while`` whose
   test is false, the ``else`` of an ``if`` whose test is true, or a
   statement after one that always ends its block. That is ``return``,
@@ -46,6 +47,21 @@ Which step calls count. A call counts only when all three hold:
   all end (an ``if`` with no ``else`` does not). A test is decided only
   when it is a constant, a module constant bound once to a constant, or
   ``not`` of one of those.
+- It is not in a part a run can skip: a branch of an ``if`` or an
+  if-expression whose test the reader cannot decide, a part of
+  ``and``/``or`` after the first, an ``except`` handler, a ``match``
+  case, a comprehension's element or condition, or a loop body the
+  reader cannot see run. A ``while`` body runs only when its test is a
+  constant true. A ``for`` body runs only when the reader can see that
+  the iterable is not empty: a non-empty literal (also through a name
+  whose every binding is one, ``enumerate``, ``sorted`` and the like, or
+  a dict's ``items``), a list with a live ``append``, a function that
+  returns only such values, a ``range`` of numbers the reader knows to
+  be positive, or an if-expression whose test it can decide (also
+  ``name is None``, when it knows every value the name can have). One
+  exception: a step line in a branch of an ``if`` statement whose test
+  the reader cannot decide counts its word when every branch types that
+  word (nested ``if`` statements the same way).
 
 How a line gives its word. A line is often built, not written out. The
 reader follows the common shapes: a string literal; ``+``, an f-string, a
@@ -70,19 +86,21 @@ name that a nested function or lambda reads from the function around
 it), a run gets one of them, so a word counts only when every one gives
 it the same way. After a loop, its target holds an element the reader
 does not pick, so it gives nothing.
+
 Text in docstrings and comments, login answers, and any string that never
 reaches a step are never read.
 
 A line it cannot follow gives no word. That can only make the gate fail.
 
-What the reader still does not see. Each can count a word that no run
+What the reader still does not see. It can count a word that no run
 types:
 
-- An ``if`` statement whose test it cannot decide: both branches count,
-  since each is code a run can reach.
-- A loop that runs no times: its body counts.
+- A list's elements: every live ``append`` gives one, also an ``append``
+  in a part a run can skip (the skills sweep's ``skill_blocks`` appends a
+  block only when one of its players knows the skill at that level), and
+  such an ``append`` is enough to show that a loop over the list runs.
 
-The wave-7 backlog (Tests and harness 24) tracks these two shapes.
+The wave-7 backlog ("Found in wave 7") tracks it.
 """
 
 import pathlib

@@ -443,7 +443,8 @@ def test_a_lambda_counts_only_when_it_is_called_or_passed_on(tmp_path):
     when a live call runs it, or live code passes it on. A lambda bound
     to a name runs when that name is called or passed. Its parameters
     are its own: they read its callers, not a name of the function
-    around it."""
+    around it. A lambda that is one part of an ``or`` is not reached
+    through the name: a run can get the other part."""
     words = _audit(
         tmp_path,
         lam="""
@@ -464,7 +465,7 @@ def test_a_lambda_counts_only_when_it_is_called_or_passed_on(tmp_path):
             keep(later)
         """,
     )
-    assert words == {"look", "rent", "outfit", "typo", "score"}
+    assert words == {"look", "rent", "outfit", "typo"}
 
 
 def test_a_name_gives_only_the_values_that_reach_the_line(tmp_path):
@@ -518,3 +519,85 @@ def test_a_name_gives_only_the_values_that_reach_the_line(tmp_path):
         """,
     )
     assert words == {"score", "look", "rent", "outfit", "typo", "remove"}
+
+
+def test_a_branch_counts_a_word_only_when_every_branch_types_it(tmp_path):
+    """A run takes one branch of an if whose test the reader cannot
+    decide, so a step line in it counts its word only when every branch
+    types that word too (nested ifs the same way). A call in such a
+    branch reaches nothing, and neither does a step line in a branch of
+    an if-expression or after the first part of an ``and``/``or``."""
+    words = _audit(
+        tmp_path,
+        b="""
+        def helper(s):
+            s.cmd("Bob", "murder")
+
+        def steps(s, flag=None):
+            if flag:
+                s.cmd("Bob", "rent")
+            if flag:
+                s.cmd("Bob", "look")
+                s.cmd("Bob", "gain")
+            else:
+                s.cmd("Bob", "look x")
+            if flag:
+                helper(s)
+            if flag:
+                if flag > 1:
+                    s.cmd("Bob", "score")
+                else:
+                    s.cmd("Bob", "score 2")
+            elif flag is None:
+                s.cmd("Bob", "score")
+            else:
+                s.cmd("Bob", "score now")
+            s.cmd("Bob", "qui") if flag else None
+            flag and s.cmd("Bob", "outfit")
+        """,
+    )
+    assert words == {"look", "score"}
+
+
+def test_a_loop_body_counts_only_when_the_loop_runs(tmp_path):
+    """A for body counts only when the reader can see that its iterable is
+    not empty: a non-empty literal (also through a name, enumerate, a
+    dict's items, or an if-expression whose test it can decide), a list
+    with a live append, or a range of known positive numbers. A while
+    body counts only when its test is a constant true."""
+    words = _audit(
+        tmp_path,
+        lp="""
+        NAMES = ("Bob",)
+        EMPTY = ()
+
+        def lines():
+            out = []
+            out.append("bug x")
+            return out
+
+        def steps(s, extra=(), chosen=None):
+            for who in NAMES:
+                s.cmd(who, "look")
+            for who in EMPTY:
+                s.cmd(who, "murder")
+            for line in extra:
+                s.cmd("Bob", "rent")
+            for line in lines():
+                s.cmd("Bob", line)
+            for _ in range(3):
+                s.cmd("Bob", "score")
+            for _ in range(0):
+                s.cmd("Bob", "qui")
+            for who, times in (("Bob", 2), ("Ann", 1)):
+                for _ in range(times):
+                    s.cmd(who, "gain")
+            for who in NAMES if chosen is None else chosen:
+                s.cmd(who, "typo")
+            n = 0
+            while n < 2:
+                s.cmd("Bob", "delet")
+                n += 1
+        """,
+    )
+    assert words == {"look", "bug", "score", "gain", "typo"}

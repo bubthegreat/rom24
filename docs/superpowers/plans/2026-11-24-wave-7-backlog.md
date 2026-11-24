@@ -16,10 +16,7 @@ None left open.
 
 ## Tests and harness
 
-24. **The command audit gate can still pass falsely in two shapes** (wave-6 Task 7 review; `tools/difftest/command_audit.py`, the module docstring's "What the reader still does not see").
-    - Each shape can count a word that no run types. The gate passes truly on HEAD: the Task 7 review checked that no mortal cmd_table entry is typed only through one of these shapes.
-    - An `if` statement whose test the reader cannot decide counts both branches. Fix: count a word only when every branch types it, or name each branch-only line as unresolved. Size: about 60 lines plus tests.
-    - A loop that runs no times still counts its body. Fix: count a `for` body only when the reader can see that its iterable is not empty (a non-empty literal, or a list with a live append). Size: about 20 lines plus a test.
+None left open.
 
 ## Deferred minors from wave 6
 
@@ -51,6 +48,11 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 
 ## Found in wave 7
 
+- **A list's elements come from every live `append`, also one in a part a run can skip** (Task 6; `tools/difftest/step_lines.py` `_list_name` and `_appended`).
+  - The command audit reads a list's elements from every `append` in live code, also one in a branch of an `if` whose test it cannot decide. Such an `append` also shows that a loop over the list runs (the backlog's fix sketch for the loop shape allowed it).
+  - So a word from a branch-only `append` can count when no run types it. The gate passes truly today: no mortal command is typed only that way.
+  - Making it strict (elements only from an `append` every run makes) makes ten skills commands untyped (backstab, bash, berserk, disarm, envenom, hide, kick, rescue, steal, trip): `skills.skill_blocks` appends under `if user is not None:` (`skills.py:152`), which the reader cannot decide.
+  - Fix sketch: let the reader decide `user is not None` from `user_for`'s returns for the sweep's levels, or have `skill_blocks` build an unconditional list and filter it with a decidable test. Then read elements only from appends a run always makes. Size: about 30 lines plus a test.
 - **Four engine import cycles break when a module in them is imported first** (Task 1, found by `tests/tools/test_import_all.py`; it lists each failing module with its reason).
   - The server never hits them: pyom imports `rom24.comm` first, and comm pulls in the whole engine in a working order.
   - `living` cycle: `src/rom24/living.py:10` imports handler_game, which reaches `src/rom24/handler_npc.py:21` `class Npc(living.Living)` before Living exists. Hits `rom24.living`, `rom24.interp`, `rom24.api`, `rom24.uait.legacy_loads`, and the pack files `do_affects`, `do_afk`, `do_alias`, `do_allow` when they load first.

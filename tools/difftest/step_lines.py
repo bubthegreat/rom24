@@ -22,11 +22,12 @@ STEP_METHODS = ("cmd", "send", "final")  # tools/difftest/scenario.py Session: (
 SESSION = "s"  # the name a scenario's steps(s) gives the session
 ENTRY = "steps"  # tools/difftest/scenario.py load: a scenario's entry
 MAX_DEPTH = 60
-MAX_ROUNDS = 100  # _reach rounds; the shipped scenarios settle in 7
+MAX_ROUNDS = 100  # _reach rounds; the shipped scenarios settle in 6
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 UNITS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)  # what runs when it is called
 ENDS_BLOCK = (ast.Return, ast.Raise, ast.Break, ast.Continue)
 COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)
+SAME_SIZE = ("enumerate", "sorted", "reversed", "list", "tuple", "set", "iter", "zip")  # empty when an argument is
 PERCENT_RE = re.compile(r"%(\(\w+\))?([-#0 +]*)(\*|\d+)?(?:\.(\*|\d+))?[hlL]?([a-zA-Z%])")
 
 type Function = ast.FunctionDef | ast.AsyncFunctionDef
@@ -82,6 +83,33 @@ def _is_session(expr: ast.expr) -> bool:
     )
 
 
+def _step_line(node: ast.AST) -> ast.expr | None:
+    """The line a step call types: the line argument of ``s.cmd``,
+    ``s.send`` or ``s.final``; None for any other node."""
+    if not isinstance(node, ast.Call):
+        return None
+    func = node.func
+    if not (isinstance(func, ast.Attribute) and func.attr in STEP_METHODS and _is_session(func.value)):
+        return None
+    line = next((kw.value for kw in node.keywords if kw.arg == "line"), None)
+    if line is None and len(node.args) >= 2:
+        line = node.args[1]
+    return line
+
+
+def _arithmetic(op: ast.operator, a: int, b: int) -> int | None:
+    """``a op b`` for ``+``, ``-``, ``*`` and ``//`` (not by zero), else None."""
+    if isinstance(op, ast.Add):
+        return a + b
+    if isinstance(op, ast.Sub):
+        return a - b
+    if isinstance(op, ast.Mult):
+        return a * b
+    if isinstance(op, ast.FloorDiv) and b:
+        return a // b
+    return None
+
+
 def _assigns(node: ast.AST, name: str) -> TypeGuard[ast.Assign]:
     """True when ``node`` is an assignment to the plain name ``name``."""
     return isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets)
@@ -107,6 +135,9 @@ class StepLines:
         self._busy_instances: set[int] = set()
         self._import_maps: dict[str, dict[str, tuple[str, str | None]]] = {}
         self._flows: dict[tuple[ast.AST, str], _Flow] = {}
+        self._truths: dict[ast.expr, bool | None] = {}
+        self._runs_memo: dict[ast.AST, bool] = {}
+        self._busy_proof: set[int] = set()
         self._name_sets: dict[ast.AST, set[str]] = {}
         self._def_maps: dict[ast.AST, dict[str, Def]] = {}
         self._unit_lists: dict[ast.AST, list[ast.AST]] = {}
@@ -182,10 +213,15 @@ class StepLines:
 
     def _truth(self, test: ast.expr) -> bool | None:
         """True or False when the reader can decide a test, else None."""
+        if test not in self._truths:
+            self._truths[test] = self._decide(test)
+        return self._truths[test]
+
+    def _decide(self, test: ast.expr) -> bool | None:
         if isinstance(test, ast.Constant):
             return bool(test.value)
         if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not):
-            truth = self._truth(test.operand)
+            truth = self._decide(test.operand)
             return None if truth is None else not truth
         if isinstance(test, ast.Name):
             value = self._module_constant(test)
@@ -220,7 +256,7 @@ class StepLines:
             return statement.value
         return None
 
-    def _live(self, node: ast.AST) -> bool:
+    def _may(self, node: ast.AST) -> bool:
         """True when a run can reach ``node``: no dead branch holds it, and
         the function or lambda it is in is reachable from a steps entry."""
         for up in (node, *self._ancestors(node)):
@@ -230,10 +266,51 @@ class StepLines:
                 return up in self._reachable
         return True
 
+    def _live(self, node: ast.AST) -> bool:
+        """True when every run of the function or lambda ``node`` is in
+        runs ``node``: _may, and no part a run can skip holds it (see
+        _conditional)."""
+        child: ast.AST | None = None
+        for up in (node, *self._ancestors(node)):
+            if up in self._dead or (child is not None and self._conditional(up, child)):
+                return False
+            if isinstance(up, UNITS):
+                return up in self._reachable
+            child = up
+        return True
+
+    def _conditional(self, parent: ast.AST, child: ast.AST) -> bool:
+        """True when ``child`` is a part of ``parent`` that a run can skip:
+        a branch of an ``if`` or an if-expression whose test the reader
+        cannot decide, a part of ``and``/``or`` after the first, the body
+        of a ``for`` loop the reader cannot see run (see _runs) or of a
+        ``while`` loop whose test is not a constant true, an ``except``
+        handler, a ``match`` case, a comprehension's element, conditions
+        and later loops, an ``assert`` message."""
+        if isinstance(parent, (ast.If, ast.IfExp)):
+            return child is not parent.test and self._truth(parent.test) is None
+        if isinstance(parent, ast.BoolOp):
+            return child is not parent.values[0]
+        if isinstance(parent, (ast.For, ast.AsyncFor)):
+            return any(child is stmt for stmt in parent.body) and not self._runs(parent)
+        if isinstance(parent, ast.While):
+            return any(child is stmt for stmt in parent.body) and self._truth(parent.test) is not True
+        if isinstance(parent, (ast.Try, ast.TryStar)):
+            return any(child is handler for handler in parent.handlers)
+        if isinstance(parent, ast.Match):
+            return child is not parent.subject
+        if isinstance(parent, COMPREHENSIONS):
+            return child is not parent.generators[0]
+        if isinstance(parent, ast.comprehension):
+            return any(child is test for test in parent.ifs)
+        if isinstance(parent, ast.Assert):
+            return child is parent.msg
+        return False
+
     # -- what runs: the functions reachable from steps(s) ------------------
     def _unit_nodes(self, unit: ast.Module | Unit) -> list[ast.AST]:
-        """The live nodes of a module, a function or a lambda, not those
-        inside the functions and lambdas it defines."""
+        """The live nodes of a module, a function or a lambda (see _live),
+        not those inside the functions and lambdas it defines."""
         found: list[ast.AST] | None
         found = self._unit_lists.get(unit)
         if found is None:
@@ -245,7 +322,7 @@ class StepLines:
                     continue
                 found.append(node)
                 if not isinstance(node, UNITS):
-                    stack.extend(ast.iter_child_nodes(node))
+                    stack.extend(child for child in ast.iter_child_nodes(node) if not self._conditional(node, child))
         return found
 
     def _where(self, node: Unit) -> tuple[str, int, int]:
@@ -256,8 +333,11 @@ class StepLines:
         callers, until nothing new is reached. A parameter's class comes
         from its callers, so each round can reach more. The units are read
         in source order, and the callers are compared as sets, so a round
-        that adds nothing ends the loop."""
+        that adds nothing ends the loop. Which loops run depends on what
+        is reached, so each round reads the units afresh."""
         for _ in range(MAX_ROUNDS):
+            self._unit_lists.clear()
+            self._runs_memo.clear()
             reached: set[Unit] = set(self._entries)
             callers: dict[Unit, list[ast.Call]] = {}
             for unit in [*self.modules.values(), *sorted(self._reachable, key=self._where)]:
@@ -357,7 +437,7 @@ class StepLines:
             bound: list[Unit] = [
                 lam
                 for _kind, node in _ordered(reaching or frozenset())
-                if _assigns(node, name.id) and self._live(node)
+                if _assigns(node, name.id) and self._may(node)
                 for lam in _lambdas(node.value)
             ]
             if bound:
@@ -476,8 +556,7 @@ class StepLines:
                 return {cls}
             found: set[ast.ClassDef] = set()
             for func in self._targets(expr):
-                for value in self._returns(func):
-                    found |= self._instances(value)
+                found |= _meet([self._instances(value) for value in self._returns(func)])
             return found
         if not isinstance(expr, ast.Name):
             return set()
@@ -509,22 +588,282 @@ class StepLines:
     def step_lines(self) -> Iterator[ast.expr]:
         """The line expression of every live s.cmd, s.send and s.final call."""
         for call in self._calls:
-            func = call.func
-            if not (isinstance(func, ast.Attribute) and func.attr in STEP_METHODS and _is_session(func.value)):
-                continue
-            if not self._live(call):
-                continue
-            line = next((kw.value for kw in call.keywords if kw.arg == "line"), None)
-            if line is None and len(call.args) >= 2:
-                line = call.args[1]
-            if line is not None:
+            line = _step_line(call)
+            if line is not None and self._live(call):
                 yield line
 
     def typed_words(self) -> set[str]:
+        """The words of the live step lines, and of each live ``if`` whose
+        test the reader cannot decide, the words every branch types."""
         words: set[str] = set()
         for line in self.step_lines():
             words |= self.words(line)
+        for unit in [*self.modules.values(), *sorted(self._reachable, key=self._where)]:
+            for node in self._unit_nodes(unit):
+                if isinstance(node, ast.If) and self._truth(node.test) is None:
+                    words |= self._block_words(node.body) & self._block_words(node.orelse)
         return words
+
+    def _block_words(self, block: list[ast.stmt]) -> set[str]:
+        """The words a block's step lines type each time the block runs:
+        not in its dead parts or the parts a run can skip, nor in a
+        function or lambda it makes. An ``if`` in it whose test the reader
+        cannot decide gives the words every branch types."""
+        words: set[str] = set()
+        stack: list[ast.AST] = [stmt for stmt in block if stmt not in self._dead]
+        while stack:
+            node = stack.pop()
+            line = _step_line(node)
+            if line is not None:
+                words |= self.words(line)
+            if isinstance(node, ast.If) and self._truth(node.test) is None:
+                words |= self._block_words(node.body) & self._block_words(node.orelse)
+            if not isinstance(node, UNITS):
+                stack.extend(
+                    child
+                    for child in ast.iter_child_nodes(node)
+                    if child not in self._dead and not self._conditional(node, child)
+                )
+        return words
+
+    # -- loops that run ---------------------------------------------------
+    def _runs(self, loop: ast.For | ast.AsyncFor) -> bool:
+        """True when the reader can see that a ``for`` loop's iterable is
+        not empty (see _nonempty), so its body runs."""
+        if loop not in self._runs_memo:
+            self._runs_memo[loop] = self._nonempty(loop.iter)
+        return self._runs_memo[loop]
+
+    def _nonempty(self, expr: ast.expr) -> bool:
+        """True when every value ``expr`` can have is a non-empty sequence:
+        a non-empty literal; a name whose every binding is one (a
+        parameter through its callers and default; ``+=`` on a list), or a
+        list with a live append; ``enumerate``, ``sorted`` and the like of
+        one, or a dict's ``items``; a function that returns one; a range of
+        known positive numbers; an if-expression whose test the reader can
+        decide (also ``name is None``, from the name's values), or both of
+        its branches; ``+`` with one."""
+        if id(expr) in self._busy_proof:
+            return False
+        self._busy_proof.add(id(expr))
+        try:
+            return self._nonempty_of(expr)
+        finally:
+            self._busy_proof.discard(id(expr))
+
+    def _nonempty_of(self, expr: ast.expr) -> bool:
+        if isinstance(expr, (ast.Tuple, ast.List, ast.Set)):
+            return any(not isinstance(item, ast.Starred) or self._nonempty(item.value) for item in expr.elts)
+        if isinstance(expr, ast.Dict):
+            return any(key is not None or self._nonempty(value) for key, value in zip(expr.keys, expr.values))
+        if isinstance(expr, ast.Constant):
+            return isinstance(expr.value, (str, bytes)) and bool(expr.value)
+        if isinstance(expr, ast.IfExp):
+            truth = self._truth(expr.test)
+            if truth is None:
+                truth = self._is_none(expr.test)
+            if truth is not None:
+                return self._nonempty(expr.body if truth else expr.orelse)
+            return self._nonempty(expr.body) and self._nonempty(expr.orelse)
+        if isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Add):
+            return self._nonempty(expr.left) or self._nonempty(expr.right)
+        if isinstance(expr, (ast.Name, ast.Attribute)):
+            reaching, name = self._reaching_at(expr)
+            if reaching and all(self._binding_nonempty(binding, name) for binding in _ordered(reaching)):
+                return True
+            return isinstance(expr, ast.Name) and self._appended(expr)
+        if isinstance(expr, ast.Call):
+            return self._nonempty_call(expr)
+        return False
+
+    def _nonempty_call(self, call: ast.Call) -> bool:
+        f = call.func
+        if isinstance(f, ast.Name) and f.id == "range" and not call.keywords:
+            bounds = [self._ints(arg) for arg in call.args]
+            if len(bounds) == 1 and bounds[0] is not None:
+                return min(bounds[0]) > 0
+            if len(bounds) == 2 and bounds[0] is not None and bounds[1] is not None:
+                return max(bounds[0]) < min(bounds[1])
+            return False
+        if isinstance(f, ast.Name) and f.id in SAME_SIZE and call.args:
+            return all(self._nonempty(arg) for arg in call.args)
+        if isinstance(f, ast.Attribute) and f.attr in ("items", "keys", "values") and not call.args:
+            return self._nonempty(f.value)
+        if isinstance(f, ast.Attribute) and f.attr == "fromkeys" and call.args:
+            return self._nonempty(call.args[0])
+        targets = self._targets(call)
+        return bool(targets) and all(
+            (returns := self._returns(func)) and all(self._nonempty(value) for value in returns) for func in targets
+        )
+
+    def _binding_nonempty(self, binding: Binding, name: str) -> bool:
+        """True when one binding gives ``name`` only non-empty values."""
+        kind, node = binding
+        if kind == "bind" and isinstance(node, ast.AugAssign) and isinstance(node.op, ast.Add):
+            if self._nonempty(node.value):
+                return True
+            if id(node) in self._busy_proof:
+                return False
+            self._busy_proof.add(id(node))
+            try:
+                before = self._before(node, name)
+                return bool(before) and all(self._binding_nonempty(b, name) for b in before)
+            finally:
+                self._busy_proof.discard(id(node))
+        values = self._binding_values(binding, name)
+        return bool(values) and all(self._nonempty(value) for value in values or ())
+
+    def _appended(self, name: ast.Name) -> bool:
+        """True when the scope that binds ``name`` (or a function inside
+        it) has a live ``append`` or ``insert`` on it, or an ``extend``
+        with a non-empty value."""
+        for scope in self._scopes(name):
+            if name.id not in self._local_names(scope):
+                continue
+            for node in ast.walk(scope):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and isinstance(node.func.value, ast.Name)
+                    and node.func.value.id == name.id
+                    and node.args
+                    and self._may(node)
+                    and (
+                        node.func.attr in ("append", "insert")
+                        or (node.func.attr == "extend" and self._nonempty(node.args[0]))
+                    )
+                ):
+                    return True
+            return False
+        return False
+
+    def _ints(self, expr: ast.expr) -> set[int] | None:
+        """Every number ``expr`` can be, or None when the reader cannot
+        list them: an int literal, a name whose every value is one, or
+        ``+``, ``-``, ``*`` or ``//`` of those."""
+        if isinstance(expr, ast.Constant):
+            value = expr.value
+            return {value} if isinstance(value, int) and not isinstance(value, bool) else None
+        if isinstance(expr, ast.UnaryOp) and isinstance(expr.op, ast.USub):
+            inner = self._ints(expr.operand)
+            return None if inner is None else {-number for number in inner}
+        if isinstance(expr, ast.BinOp):
+            left, right = self._ints(expr.left), self._ints(expr.right)
+            if left is None or right is None:
+                return None
+            results: set[int] = set()
+            for a in left:
+                for b in right:
+                    result = _arithmetic(expr.op, a, b)
+                    if result is None:
+                        return None
+                    results.add(result)
+            return results
+        if isinstance(expr, (ast.Name, ast.Attribute)) and id(expr) not in self._busy_proof:
+            self._busy_proof.add(id(expr))
+            try:
+                values = self._values(expr)
+                found: set[int] = set()
+                for value in values or ():
+                    numbers = self._ints(value)
+                    if numbers is None:
+                        return None
+                    found |= numbers
+                return found if values else None
+            finally:
+                self._busy_proof.discard(id(expr))
+        return None
+
+    def _is_none(self, test: ast.expr) -> bool | None:
+        """``name is None`` or ``name is not None``, decided from every
+        value the name can have, or None."""
+        if not (
+            isinstance(test, ast.Compare)
+            and len(test.ops) == 1
+            and isinstance(test.ops[0], (ast.Is, ast.IsNot))
+            and isinstance(test.comparators[0], ast.Constant)
+            and test.comparators[0].value is None
+            and isinstance(test.left, (ast.Name, ast.Attribute))
+        ):
+            return None
+        values = self._values(test.left)
+        if not values:
+            return None
+        nones = [isinstance(value, ast.Constant) and value.value is None for value in values]
+        literal = (ast.Constant, ast.List, ast.Tuple, ast.Dict, ast.Set, ast.JoinedStr)
+        if all(nones):
+            is_none = True
+        elif not any(nones) and all(isinstance(value, literal) for value in values):
+            is_none = False
+        else:
+            return None
+        return is_none if isinstance(test.ops[0], ast.Is) else not is_none
+
+    def _values(self, expr: ast.Name | ast.Attribute) -> list[ast.expr] | None:
+        """Every expression a name (or a scenario module's name) can hold
+        at ``expr``, or None when the reader cannot list them all."""
+        reaching, name = self._reaching_at(expr)
+        if reaching is None:
+            return None
+        values: list[ast.expr] = []
+        for binding in _ordered(reaching):
+            got = self._binding_values(binding, name)
+            if got is None:
+                return None
+            values += got
+        return values
+
+    def _binding_values(self, binding: Binding, name: str) -> list[ast.expr] | None:
+        """The expressions one binding can give ``name``: an assignment's
+        value, a parameter's arguments (and its default when a caller
+        leaves it out), a loop target's elements of a literal sequence;
+        None for any other binding."""
+        kind, node = binding
+        if kind == "bind" and _assigns(node, name):
+            return [node.value]
+        if kind == "param":
+            func = cast("Unit", node)  # a "param" binding holds its function
+            calls = self._callers.get(func, [])
+            if any(isinstance(arg, ast.Starred) for call in calls for arg in call.args) or any(
+                keyword.arg is None for call in calls for keyword in call.keywords
+            ):
+                return None
+            arguments, missing = self._arguments(func, name)
+            default = self._default(func, name)
+            if missing and default is None:
+                return None
+            return [*arguments, default] if missing and default is not None else arguments
+        if kind == "bind" and isinstance(node, (ast.For, ast.AsyncFor)):
+            path = _target_path(node.target, name)
+            seq = self._literal(node.iter)
+            if path is None or not isinstance(seq, (ast.Tuple, ast.List)):
+                return None
+            items: list[ast.expr] = []
+            for item in seq.elts:
+                for index in path:
+                    item = self._literal(item)
+                    if not isinstance(item, (ast.Tuple, ast.List)) or index >= len(item.elts):
+                        return None
+                    item = item.elts[index]
+                if isinstance(item, ast.Starred):
+                    return None
+                items.append(item)
+            return items
+        return None
+
+    def _reaching_at(self, expr: ast.Name | ast.Attribute) -> tuple[State | None, str]:
+        """(the bindings that reach a name or a scenario module's name,
+        the name), or (None, "") when the reader cannot place it."""
+        if isinstance(expr, ast.Name):
+            for scope in self._scopes(expr):
+                reaching = self._reaching(scope, expr.id, expr)
+                if reaching is not None:
+                    return reaching, expr.id
+            return None, ""
+        module = self._module_ref(expr.value)
+        if module is None:
+            return None, ""
+        return self._reaching(self.modules[module], expr.attr, None), expr.attr
 
     # -- the words an expression can give ---------------------------------
     def words(self, expr: ast.expr) -> set[str]:
@@ -863,7 +1202,7 @@ class StepLines:
         return [
             node.value
             for node in self._own_nodes(func)
-            if isinstance(node, ast.Return) and node.value is not None and self._live(node)
+            if isinstance(node, ast.Return) and node.value is not None and self._may(node)
         ]
 
     def _params(self, func: Unit) -> list[str]:
@@ -980,8 +1319,7 @@ class StepLines:
             if targets:
                 heads = set()
                 for func in targets:
-                    for value in self._returns(func):
-                        heads |= self._elements(value, path, depth)
+                    heads |= _meet([self._elements(value, path, depth) for value in self._returns(func)])
                 return heads
         self.unresolved.append(seq)
         return set()
@@ -1001,7 +1339,7 @@ class StepLines:
                     and isinstance(node.func.value, ast.Name)
                     and node.func.value.id == name.id
                     and node.args
-                    and self._live(node)
+                    and self._may(node)
                 ):
                     if node.func.attr == "append":
                         heads |= self._at(node.args[0], path, depth)
@@ -1038,15 +1376,10 @@ class StepLines:
 
 
 def _lambdas(value: ast.expr) -> list[ast.Lambda]:
-    """The lambdas an assigned value can be: the value itself, or a part
-    of an ``or``/``and`` or a branch of an if-expression."""
-    if isinstance(value, ast.Lambda):
-        return [value]
-    if isinstance(value, ast.BoolOp):
-        return [lam for part in value.values for lam in _lambdas(part)]
-    if isinstance(value, ast.IfExp):
-        return _lambdas(value.body) + _lambdas(value.orelse)
-    return []
+    """The lambda an assigned value is. A lambda that is one part of an
+    ``or``/``and`` or one branch of an if-expression is not: a run can
+    get another part."""
+    return [value] if isinstance(value, ast.Lambda) else []
 
 
 def _target_path(target: ast.expr, name: str) -> list[int] | None:
