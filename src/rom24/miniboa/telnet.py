@@ -296,8 +296,15 @@ class TelnetClient(object):
         Send raw text to the distant end.
         """
         if text and isinstance(text, str):
-            self.queue_output(self.encode_for_queue(text, wrap, terminal))
-            self.send_pending = True
+            self.queue_encoded(self.encode_for_queue(text, wrap, terminal))
+
+    def queue_encoded(self, text: str) -> None:
+        """Queue text that encode_for_queue has already converted, and mark
+        output as due. send does both steps; comm.write_to_buffer measures
+        the converted text against stock's 32000 cap first, then queues it
+        here."""
+        self.queue_output(text)
+        self.send_pending = True
 
     # def send_cc(self, text):
     #    """

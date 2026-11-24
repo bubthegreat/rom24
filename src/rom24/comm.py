@@ -375,8 +375,7 @@ def write_to_buffer(d, txt, *args, **kwargs):
         return
     d.snoop_text.append(txt)
     if encode is not None:
-        d.queue_output(queued)  # TelnetClient.send's own two steps
-        d.send_pending = True
+        d.queue_encoded(queued)  # TelnetClient.send's own last step
     else:
         d.raw_send(txt, *args, **kwargs)
 
