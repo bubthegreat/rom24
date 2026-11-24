@@ -50,9 +50,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 2: listener is not detached on POLLNVAL; stop() closes its stale number (asyncio.py:339); report claims detach in each case.
 - Task 2: tests/gameplay/test_lockstep.py:443 fixture says "wired as pyom" but sets no keep hook.
 - Task 2: no test drives the game's close of a POLLNVAL'd descriptor through comm.process_input (game_pulse closes, pfile saved, no raise).
-- Task 3: notify.py:73 fingerprint uses basename; two packs with same-named bad files on the same line dedupe into one post (use path relative to PACKS_DIR).
-- Task 3: band warning (db.py:169) checks only the walk's highest id, not the tracker; warn on the final counter in init_instance.
-- Task 3: the "could not report the boot failure" path is tested only with report_exception failing, not flush.
 - Task 3b: test_wave6_divergences.py:158 `"a SHINY" not in out` redundant with :157.
 - Task 3b: str.capitalize is Unicode-aware; stock LOWER/UPPER is ASCII (non-ASCII jukebox names only).
 - Task 4: game_utils.py:188,201 wrapper params named a/b; number_bits(width=)/dice(number=,size=) keyword calls would now fail (none today). Fix in the typing wave or name params.
@@ -104,3 +101,7 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
   - Order matters for a lookup by prefix: stock flag_lookup (lookup.c 38-50) returns the first match in table order.
   - Nothing reads a dump today: tableload reads the packs' data folders (read_tables._default_locs), not `settings.DATA_DIR`. So it matters only if someone copies a dump into a pack.
   - Fix sketch: drop `sort_keys=True` in write_table (json keeps a dict's order). Then extend Task 4's dump-and-read-back test (tests/gameplay/test_wave7_boot_reporting.py) to compare the order too. Size: 2 lines plus the test change.
+- **An import error before `pyom()` runs is not reported** (Task 4; `src/rom24/pyom.py:8-16`, the module-level imports; `pyproject.toml:28`, the `rom24 = "rom24.pyom:pyom"` entry point).
+  - Robustness 9's wrap starts inside `pyom()`. Python imports the whole engine first (pyom imports comm, and comm imports the rest). An error there (a bad engine file, or an import cycle) crashes before the wrap exists, with no Discord report. On k8s that is a silent crash loop. DEPLOYMENT.md section 3 says so.
+  - A bad pack file is not in this group: `packs.load_pack_code` loads pack code inside `init_monitoring`, under the wrap, and reports each bad file itself.
+  - Fix sketch: a small entry function in its own module that imports only `lifecycle` (it needs `notify` and `settings`, no engine) and then imports `rom24.pyom` inside a try that calls `lifecycle.on_boot_failure` and re-raises. Point the console script and `python -m` at it. Size: about 15 lines plus a test that a raising import is reported once.

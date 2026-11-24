@@ -62,6 +62,19 @@ def http_post(url, payload):
         pass
 
 
+def _file_name(filename: str) -> str:
+    """A file as a fingerprint names it: its path under PACKS_DIR, or
+    else its base name. Two packs can ship files with one name (each
+    pack's commands/do_x.py), and a base name would give both one
+    fingerprint, so only the first would be posted (wave-6 Task 3
+    minor)."""
+    packs = os.path.abspath(settings.PACKS_DIR) + os.sep
+    path = os.path.abspath(filename)
+    if path.startswith(packs):
+        return path[len(packs):]
+    return os.path.basename(filename)
+
+
 def fingerprint(exc):
     """Exception type + file:line of the deepest frame in our code (else the last frame).
 
@@ -70,13 +83,13 @@ def fingerprint(exc):
     loader's line, and only the first would be posted (wave-6 backlog
     Robustness 2)."""
     if isinstance(exc, SyntaxError) and exc.filename and exc.lineno:
-        return "%s@%s:%d" % (type(exc).__name__, os.path.basename(exc.filename), exc.lineno)
+        return "%s@%s:%d" % (type(exc).__name__, _file_name(exc.filename), exc.lineno)
     frames = traceback.extract_tb(exc.__traceback__)
     ours = [f for f in frames if os.path.abspath(f.filename).startswith(_OUR_DIRS)]
     picked = ours or frames
     if picked:
         frame = picked[-1]
-        where = "%s:%d" % (os.path.basename(frame.filename), frame.lineno)
+        where = "%s:%d" % (_file_name(frame.filename), frame.lineno)
     else:
         where = "?"
     return "%s@%s" % (type(exc).__name__, where)

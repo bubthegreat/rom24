@@ -292,3 +292,170 @@ def test_tableload_reloads_the_live_tables_from_the_packs(live_tables, discord):
     assert out == "Reloading all tables.Tables cleared. Rebuilding...\n"
     assert _tables_now() == live_tables
     assert discord.drain() == []
+
+
+# --- the wave-6 Task 3 minors -------------------------------------------------
+
+
+def test_a_boot_failure_whose_flush_raises_still_fails_with_its_own_error(
+    monkeypatch, discord, caplog
+):
+    """Task 3 minor: the "could not report" path was tested only with
+    report_exception failing. Here the report is queued, and then the
+    flush raises. The flush's error is logged. The boot's own error
+    still leaves pyom.pyom(), not the flush's."""
+    ran, reports = _stand_ins(monkeypatch)
+    broke = RuntimeError("the boot broke")
+    gone = OSError("the notify thread is gone")
+
+    def boot_db():
+        raise broke
+
+    def flush(timeout):
+        raise gone
+
+    monkeypatch.setattr(comm.db, "boot_db", boot_db)
+    monkeypatch.setattr(notify, "flush", flush)
+
+    with pytest.raises(RuntimeError) as caught:
+        pyom.pyom()
+
+    assert caught.value is broke
+    assert len(reports) == 1
+    assert _boot_failed_lines(caplog) == ["Boot failed: the boot broke"]
+    (logged,) = [r for r in caplog.records if r.getMessage() == "Could not report the boot failure."]
+    assert logged.levelno == logging.WARNING
+    assert logged.exc_info[1] is gone
+    assert "may not have been delivered" not in caplog.text
+
+
+def test_a_boot_failure_whose_flush_times_out_says_so(monkeypatch, discord, caplog):
+    """A flush that runs out of time (notify.flush returns False) logs
+    that the report may not have been delivered, and the boot's own
+    error still leaves pyom.pyom()."""
+    ran, reports = _stand_ins(monkeypatch)
+    broke = RuntimeError("the boot broke")
+
+    def boot_db():
+        raise broke
+
+    monkeypatch.setattr(comm.db, "boot_db", boot_db)
+    monkeypatch.setattr(notify, "flush", lambda timeout: False)
+
+    with pytest.raises(RuntimeError) as caught:
+        pyom.pyom()
+
+    assert caught.value is broke
+    assert len(reports) == 1
+    (logged,) = [
+        r
+        for r in caplog.records
+        if r.getMessage() == "The boot failure report may not have been delivered."
+    ]
+    assert logged.levelno == logging.WARNING
+    assert "Could not report the boot failure" not in caplog.text
+
+
+def _pack_file(pack):
+    from rom24 import settings
+
+    return os.path.join(settings.PACKS_DIR, pack, "commands", "do_zzsame.py")
+
+
+def _raised(run):
+    try:
+        run()
+    except Exception as exc:  # noqa: BLE001 - the test inspects it
+        return exc
+    raise AssertionError("did not raise")
+
+
+def test_two_packs_with_bad_files_of_one_name_are_two_reports(discord):
+    """Task 3 minor: notify fingerprinted a file by its base name. Two
+    packs that each ship a bad commands/do_zzsame.py, bad on the same
+    line, shared one fingerprint, so only the first reached Discord. Now
+    a file under PACKS_DIR is named by its path under it. That holds for
+    a syntax error (fingerprinted by the file it names) and for an error
+    raised while the file runs (fingerprinted by its frame)."""
+    syntax = [
+        _raised(lambda pack=pack: compile("x = (\n", _pack_file(pack), "exec"))
+        for pack in ("zzalpha", "zzbeta")
+    ]
+    raised = [
+        _raised(lambda pack=pack: exec(compile("raise RuntimeError('no')\n", _pack_file(pack), "exec"), {}))
+        for pack in ("zzalpha", "zzbeta")
+    ]
+
+    assert [notify.fingerprint(exc) for exc in syntax + raised] == [
+        "SyntaxError@zzalpha/commands/do_zzsame.py:1",
+        "SyntaxError@zzbeta/commands/do_zzsame.py:1",
+        "RuntimeError@zzalpha/commands/do_zzsame.py:1",
+        "RuntimeError@zzbeta/commands/do_zzsame.py:1",
+    ]
+    for exc in syntax + raised:
+        discord.notifier.report_exception(exc)
+    assert len(discord.drain()) == 4
+
+
+def _init_instance(monkeypatch, tmp_path, tracker):
+    """Run db.init_instance (the boot's counter setup) with the tracker
+    file holding `tracker`, and no pfile (PLAYER_DIR is this test's empty
+    folder). The counter and not_to_instance (init_instance appends to
+    it) are put back after the test. Returns the counter."""
+    from rom24 import db, instance, settings
+
+    monkeypatch.setattr(instance, "max_instance_id", instance.max_instance_id)
+    monkeypatch.setattr(instance, "not_to_instance", list(instance.not_to_instance))
+    path = tmp_path / "tracker.txt"
+    path.write_text(tracker)
+    monkeypatch.setattr(settings, "INSTANCE_NUM_FILE", str(path))
+    db.init_instance()
+    return instance.max_instance_id
+
+
+@pytest.mark.parametrize("above", [7, 10**12])
+def test_a_tracker_near_the_ceiling_warns_once(monkeypatch, tmp_path, caplog, above):
+    """Task 3 minor: the warning that few ids are left checked only the
+    highest id in the pfiles, not the instance tracker. A tracker within
+    10**12 of the ceiling (a hand edit) gave no warning. Now
+    init_instance warns once on the counter it ends with, whichever
+    source set it."""
+    from rom24 import db
+
+    start = db.MAX_PFILE_ID - 10**12 + above
+
+    assert _init_instance(monkeypatch, tmp_path, str(start)) == start
+
+    warning = "The instance id counter starts at %d; the ceiling is %d, so %d ids are left." % (
+        start,
+        db.MAX_PFILE_ID,
+        10**12 - above,
+    )
+    assert caplog.text.count(warning) == 1
+    assert caplog.text.count("ids are left") == 1
+
+
+def test_a_tracker_above_the_ceiling_warns_that_no_id_is_left(monkeypatch, tmp_path, caplog):
+    """A tracker above the ceiling is a hand edit too. The counter keeps
+    it (instancer() then refuses every new id), and the warning says no
+    id is left, not a negative count."""
+    from rom24 import db
+
+    start = db.MAX_PFILE_ID + 5
+
+    assert _init_instance(monkeypatch, tmp_path, str(start)) == start
+
+    assert caplog.text.count(
+        "The instance id counter starts at %d; the ceiling is %d, so 0 ids are left."
+        % (start, db.MAX_PFILE_ID)
+    ) == 1
+
+
+def test_a_tracker_below_the_band_does_not_warn(monkeypatch, tmp_path, caplog):
+    """MAX_PFILE_ID - 10**12 leaves exactly 10**12 ids: no warning."""
+    from rom24 import db
+
+    start = db.MAX_PFILE_ID - 10**12
+
+    assert _init_instance(monkeypatch, tmp_path, str(start)) == start
+    assert "ids are left" not in caplog.text

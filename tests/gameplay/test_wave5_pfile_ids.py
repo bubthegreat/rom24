@@ -800,15 +800,20 @@ def test_an_id_in_the_warning_band_warns_once_and_new_ids_still_work(
     booted_world, monkeypatch, discord, caplog
 ):
     """An accepted id above MAX_PFILE_ID - 10**12 leaves fewer than 10**12
-    new ids. The walk warns once per boot, naming the highest such id and
-    how many ids are left. instancer() still hands out the next ids."""
+    new ids. The boot warns once, naming the counter it starts from (here
+    the highest such id) and how many ids are left. instancer() still
+    hands out the next ids. Since wave 7 the warning is on the counter
+    init_instance ends with, not the walk's highest id, so a tracker near
+    the ceiling warns too (test_wave7_boot_reporting.py); its text names
+    the counter, not the pfiles."""
     band = db.MAX_PFILE_ID - 10**12
     _stub_here("Bandone", band + 1)
     _stub_here("Bandtwo", band + 7)
     assert _boot_counter(monkeypatch) == band + 7
-    warning = (
-        "The pfiles hold instance id %d, within 10**12 of the ceiling %d: %d ids are left."
-        % (band + 7, db.MAX_PFILE_ID, 10**12 - 7)
+    warning = "The instance id counter starts at %d; the ceiling is %d, so %d ids are left." % (
+        band + 7,
+        db.MAX_PFILE_ID,
+        10**12 - 7,
     )
     assert caplog.text.count(warning) == 1
     assert caplog.text.count("ids are left") == 1

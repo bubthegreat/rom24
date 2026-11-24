@@ -131,7 +131,9 @@ def test_a_syntax_error_is_fingerprinted_by_its_own_file_and_line(discord):
 
 def _frame_fingerprint(exc):
     """The fingerprint rule for every exception but a SyntaxError that
-    names its file: the type and the deepest frame in our code."""
+    names its file: the type and the deepest frame in our code. A frame
+    outside PACKS_DIR is named by its base name, as here; one under it
+    by its path there (test_wave7_boot_reporting.py)."""
     import os
     import traceback
 

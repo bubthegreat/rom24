@@ -111,6 +111,15 @@ def init_instance():
     if in_pfiles > instance.max_instance_id:
         logger.info("The pfiles hold instance ids up to %d; counting on from there.", in_pfiles)
         instance.max_instance_id = in_pfiles
+    # Warn on the counter the boot ends with, whichever source set it: the
+    # tracker can hold an id the pfiles do not (wave-6 Task 3 minor).
+    if instance.max_instance_id > PFILE_ID_WARN:
+        logger.warning(
+            "The instance id counter starts at %d; the ceiling is %d, so %d ids are left.",
+            instance.max_instance_id,
+            MAX_PFILE_ID,
+            max(MAX_PFILE_ID - instance.max_instance_id, 0),
+        )
 
 
 # The highest instance id the boot takes from a pfile (wave-5 backlog
@@ -120,8 +129,8 @@ def init_instance():
 # the next boot's walk counts every id this one makes (wave-6 backlog
 # Robustness 4).
 MAX_PFILE_ID = instance.MAX_PFILE_ID
-# An accepted id above this leaves fewer than 10**12 new ids before
-# instancer() refuses: the walk warns, once per boot.
+# A counter above this leaves fewer than 10**12 new ids before
+# instancer() refuses: init_instance warns, once per boot.
 PFILE_ID_WARN = MAX_PFILE_ID - 10**12
 
 
@@ -134,9 +143,9 @@ def _max_pfile_instance_id(player_dir):
     An id above MAX_PFILE_ID, in a file name or a login stub, is ignored
     and logged: only a hand edit or a corrupt disk makes one, and counting
     on from it could make the next item file name too long to open (Errno
-    36). So the walk never puts the counter above MAX_PFILE_ID. When the
-    highest id is above PFILE_ID_WARN, one warning names it and says how
-    many ids are left before instancer() refuses."""
+    36). So the walk never puts the counter above MAX_PFILE_ID.
+    init_instance warns when the counter it ends with is above
+    PFILE_ID_WARN."""
     highest = 0
     for folder, _dirs, files in os.walk(player_dir):
         for name in files:
@@ -166,13 +175,6 @@ def _max_pfile_instance_id(player_dir):
                         )
                         continue
                     highest = max(highest, found)
-    if highest > PFILE_ID_WARN:
-        logger.warning(
-            "The pfiles hold instance id %d, within 10**12 of the ceiling %d: %d ids are left.",
-            highest,
-            MAX_PFILE_ID,
-            MAX_PFILE_ID - highest,
-        )
     return highest
 
 
