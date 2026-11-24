@@ -646,7 +646,9 @@ def test_a_failed_nanny_cleanup_leaves_no_object_behind(logins, monkeypatch, dis
     assert len(top) >= 3
 
     # The cleanup frees the first carried object, then the second one's
-    # extract raises: it and every object after it are never freed.
+    # extract raises: it is never freed. (Before wave-7 Robustness 8 that
+    # raise also stopped the cleanup; now the cleanup reports it and frees
+    # the rest, so only that one object is left.)
     real_extract = handler_item.Items.extract
     reached = []
 
@@ -663,7 +665,7 @@ def test_a_failed_nanny_cleanup_leaves_no_object_behind(logins, monkeypatch, dis
     assert first not in merc.descriptor_list
     (post,) = discord.drain()
     assert "RuntimeError: extract failed in the nanny cleanup" in post
-    assert "subsystem=close_socket" in post
+    assert "subsystem=free_char" in post  # the cleanup's own guard (Robustness 8)
     left = {i for i, obj in instance.items.items() if obj._environment == pc_id}
     assert left and top[0] not in left, "the cleanup failed partway"
 

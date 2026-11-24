@@ -1,4 +1,5 @@
-"""Parity wave 7 Task 3: the login handoff (wave-7 backlog Robustness 7).
+"""Parity wave 7 Task 3: the login handoff (wave-7 backlog Robustness 7
+and 8).
 
 Stock ROM 2.4b6 has no instance ids. A character who logs in again gets
 their own objects (save.c fread_obj makes a new object for each one the
@@ -17,13 +18,18 @@ free of the old Pc extracted the objects the new Pc now holds, and its
 instance_destructor() took the new Pc off the char list and out of
 global_instances, because both Pcs use one id. A late Pc.__del__ of the
 old Pc did the same through its `instance.players.get(id)` check.
+
+Robustness 8: one carried object whose extract raised stopped that free,
+so the objects after it were never freed, and the Pc stayed registered.
+Stock free_char frees every carried object (recycle.c 353-357). Now each
+object's extract is guarded on its own, and each failure is reported.
 """
 import os
 
 import pytest
 from helpers import spawn_item
 
-from rom24 import comm, handler_pc, instance, merc, nanny, settings
+from rom24 import comm, handler_item, handler_pc, instance, merc, nanny, settings
 from rom24.miniboa.telnet import TelnetClient
 
 SWORD = 3021  # midgaard "a small sword" (weapon, level 0)
@@ -303,3 +309,54 @@ def test_a_late_del_of_the_old_pc_leaves_the_new_login_alone(
     assert _registered(new)
     assert discord.drain() == []
     _quit(d)
+
+
+# --- Robustness 8: one failed extract does not stop the free ----------------
+
+
+def _saved_player_carrying(logins, name, count):
+    """A finished character with a pfile, logged out, that carries only
+    `count` small swords."""
+    d = logins()
+    ch = _enter_game(d, name)
+    for item_id in list(ch.inventory):
+        instance.items[item_id].extract()
+    for _ in range(count):
+        spawn_item(SWORD, ch)
+    _quit(d)
+
+
+def test_one_failed_extract_does_not_stop_the_nanny_free(logins, monkeypatch, discord):
+    """A login dropped at the MOTD carries two objects, and the first
+    one's extract raises. Stock free_char (recycle.c 353-357) frees every
+    carried object, so the second one is still extracted, and the free
+    goes on to unregister the Pc. The one failure is reported once, and
+    the report names the object and the character."""
+    _saved_player_carrying(logins, "Slippy", 2)
+    first = _at_the_motd(logins, "Slippy")
+    ch = first.character
+    pc_id = ch.instance_id
+    bad, good = ch.inventory  # the free walks the list in this order
+
+    real_extract = handler_item.Items.extract
+
+    def extract_raises_for_bad(self):
+        if self.instance_id == bad:
+            raise RuntimeError("extract failed in the nanny free")
+        return real_extract(self)
+
+    monkeypatch.setattr(handler_item.Items, "extract", extract_raises_for_bad)
+    first.active = False  # the client's read failed (miniboa marks it)
+    comm.process_input()  # the input pass closes it (close_lost_socket)
+
+    assert first not in merc.descriptor_list
+    assert good not in instance.items, "the second object was not freed"
+    assert bad in instance.items  # its extract raised: it is still live
+    assert pc_id not in instance.global_instances  # the free went on to the end
+    assert first.character is None  # and so did close_socket
+    (post,) = discord.drain()
+    assert "RuntimeError: extract failed in the nanny free" in post
+    assert "player=Slippy" in post
+    assert "entity=a small sword (vnum %d)" % SWORD in post
+    monkeypatch.setattr(handler_item.Items, "extract", real_extract)
+    instance.items[bad].extract()

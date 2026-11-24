@@ -10,11 +10,6 @@ Items left open at the end of wave 6 (`docs/superpowers/plans/2026-10-14-parity-
    - Both are port-only immortal tools (owner rulings 2026-10-12). Stock ROM 2.4b6 has neither. tests/gameplay/test_smoke_all_commands.py keeps both in its DENY list, so no test runs them.
    - Task 1c did not make them work: that would change a reachable path. tabledump would write every table under `settings.DATA_DIR`, and tableload would reload the live tables.
    - Fix, if the owner wants them: call `write_tables.write_tables(ch)` and `read_tables.read_tables(ch)`, with a test that writes into a temporary directory.
-8. **An object whose extract raised after it left its holder still leaks** (wave-6 Task 3; `src/rom24/handler_item.py` Items.extract, `src/rom24/handler_pc.py` Pc._load_pfile_object).
-   - Items.extract first leaves its holder (`environment = None`), then extracts its contents, then unregisters itself. If a content's extract raises, the object stays live with no holder.
-   - The Task 3 fix keeps only a live object whose holder id is the character's own id. This one names no holder, so the next login loads a copy, and the old object stays live, held by no one.
-   - It needs the same two faults as item 7, and the result is a leak, not a loss.
-   - Fix sketch: in _free_unplaced_character, guard each carried object's extract, so one failure does not stop the rest, and report each failure (boundary). Size: about 10 lines plus a test.
 9. **Pre-boot crashes are not reported to Discord** (wave-6 final review; `src/rom24/comm.py` about 1364-1370).
    - Only `db.boot_db()` is wrapped by `lifecycle.on_boot_failure`. A TelnetServer bind failure, `init_monitoring`, `harness_init` and `lockstep_open` still crash with no report.
    - Fix sketch: widen the wrap to cover the setup in `pyom()`, so any failure before the game loop is reported once. Size: about 10 lines plus a test.
