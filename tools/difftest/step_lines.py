@@ -24,10 +24,12 @@ ENTRY = "steps"  # tools/difftest/scenario.py load: a scenario's entry
 MAX_DEPTH = 60
 MAX_ROUNDS = 100  # _reach rounds; the shipped scenarios settle in 7
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+UNITS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)  # what runs when it is called
 ENDS_BLOCK = (ast.Return, ast.Raise, ast.Break, ast.Continue)
 PERCENT_RE = re.compile(r"%(\(\w+\))?([-#0 +]*)(\*|\d+)?(?:\.(\*|\d+))?[hlL]?([a-zA-Z%])")
 
 type Function = ast.FunctionDef | ast.AsyncFunctionDef
+type Unit = ast.FunctionDef | ast.AsyncFunctionDef | ast.Lambda
 type Def = ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef
 type Scope = ast.FunctionDef | ast.AsyncFunctionDef | ast.Lambda | ast.Module
 type Head = tuple[str, bool]
@@ -117,8 +119,8 @@ class StepLines:
             for node in tree.body
             if isinstance(node, FUNCTIONS) and node.name == ENTRY
         }
-        self._reachable: set[Function] = set(self._entries)
-        self._callers: dict[Function, list[ast.Call]] = {}
+        self._reachable: set[Unit] = set(self._entries)
+        self._callers: dict[Unit, list[ast.Call]] = {}
         self._reach()
 
     # -- where a node is --------------------------------------------------
@@ -137,7 +139,7 @@ class StepLines:
         """The enclosing functions, innermost first, then the module."""
         return [up for up in self._ancestors(node) if isinstance(up, (*FUNCTIONS, ast.Lambda, ast.Module))]
 
-    def _owner(self, func: Function) -> ast.ClassDef | None:
+    def _owner(self, func: Unit) -> ast.ClassDef | None:
         parent = self.parents.get(func)
         return parent if isinstance(parent, ast.ClassDef) else None
 
@@ -213,18 +215,18 @@ class StepLines:
 
     def _live(self, node: ast.AST) -> bool:
         """True when a run can reach ``node``: no dead branch holds it, and
-        the function it is in is reachable from a steps entry."""
+        the function or lambda it is in is reachable from a steps entry."""
         for up in (node, *self._ancestors(node)):
             if up in self._dead:
                 return False
-            if isinstance(up, FUNCTIONS):
+            if isinstance(up, UNITS):
                 return up in self._reachable
         return True
 
     # -- what runs: the functions reachable from steps(s) ------------------
-    def _unit_nodes(self, unit: ast.Module | Function) -> list[ast.AST]:
-        """The live nodes of a module or a function, not those inside the
-        functions it defines (a lambda's are its own)."""
+    def _unit_nodes(self, unit: ast.Module | Unit) -> list[ast.AST]:
+        """The live nodes of a module, a function or a lambda, not those
+        inside the functions and lambdas it defines."""
         found: list[ast.AST] | None
         found = self._unit_lists.get(unit)
         if found is None:
@@ -235,21 +237,22 @@ class StepLines:
                 if node in self._dead:
                     continue
                 found.append(node)
-                if not isinstance(node, FUNCTIONS):
+                if not isinstance(node, UNITS):
                     stack.extend(ast.iter_child_nodes(node))
         return found
 
-    def _where(self, node: Function) -> tuple[str, int, int]:
+    def _where(self, node: Unit) -> tuple[str, int, int]:
         return self.module_name(node), node.lineno, node.col_offset
 
     def _reach(self) -> None:
-        """Grow the reachable functions, and each one's live callers,
-        until nothing new is reached. A parameter's class comes from its
-        callers, so each round can reach more. The units are read in
-        source order, and the callers are compared as sets, so a round
+        """Grow the reachable functions and lambdas, and each one's live
+        callers, until nothing new is reached. A parameter's class comes
+        from its callers, so each round can reach more. The units are read
+        in source order, and the callers are compared as sets, so a round
         that adds nothing ends the loop."""
         for _ in range(MAX_ROUNDS):
-            reached, callers = set(self._entries), {}
+            reached: set[Unit] = set(self._entries)
+            callers: dict[Unit, list[ast.Call]] = {}
             for unit in [*self.modules.values(), *sorted(self._reachable, key=self._where)]:
                 funcs = set()
                 for node in self._unit_nodes(unit):
@@ -258,6 +261,8 @@ class StepLines:
                         for target in self._targets(node):
                             reached.add(target)
                             callers.setdefault(target, []).append(node)
+                    elif isinstance(node, ast.Lambda) and self._passed(node):
+                        reached.add(node)
                 for node in self._unit_nodes(unit):
                     if (
                         isinstance(node, (ast.Name, ast.Attribute))
@@ -272,7 +277,22 @@ class StepLines:
             self._reachable, self._callers = reached, callers
         raise AuditError("the reachable functions did not settle in %d rounds" % MAX_ROUNDS)
 
-    def _referenced(self, node: ast.Name | ast.Attribute) -> list[Function]:
+    def _passed(self, lam: ast.Lambda) -> bool:
+        """True when a lambda is called or passed on where it is made. It
+        is not when its value is dropped (a bare statement or an if test),
+        or bound to plain names: then it runs when a name is called or
+        passed (see _named)."""
+        node: ast.AST = lam
+        parent = self.parents[node]
+        while isinstance(parent, (ast.BoolOp, ast.IfExp)):
+            if isinstance(parent, ast.IfExp) and node is parent.test:
+                return False
+            node, parent = parent, self.parents[parent]
+        if isinstance(parent, ast.Expr):
+            return False
+        return not (isinstance(parent, ast.Assign) and all(isinstance(t, ast.Name) for t in parent.targets))
+
+    def _referenced(self, node: ast.Name | ast.Attribute) -> list[Unit]:
         """The functions a name or attribute names as a value (a callback)."""
         if isinstance(node, ast.Name):
             return self._named(node)
@@ -281,10 +301,12 @@ class StepLines:
             return self._module_defs(module, node.attr)
         return [m for cls in self._instances(node.value) if (m := self._lookup(cls, node.attr)) is not None]
 
-    def _targets(self, call: ast.Call) -> list[Function]:
-        """The function defs a call can run (functions and methods of the
-        scenarios only; a class's ``__init__``)."""
+    def _targets(self, call: ast.Call) -> list[Unit]:
+        """The function defs and lambdas a call can run (functions and
+        methods of the scenarios only; a class's ``__init__``)."""
         f = call.func
+        if isinstance(f, ast.Lambda):
+            return [f]
         if isinstance(f, ast.Name):
             return self._named(f)
         if not isinstance(f, ast.Attribute):
@@ -309,27 +331,36 @@ class StepLines:
                     found.setdefault(node.name, node)
         return found
 
-    def _run(self, node: Def | None) -> list[Function]:
+    def _run(self, node: Def | None) -> list[Unit]:
         """What calling a def runs: a function, or a class's ``__init__``."""
         if isinstance(node, ast.ClassDef):
             node = self._lookup(node, "__init__")
         return [node] if node is not None else []
 
-    def _named(self, name: ast.Name) -> list[Function]:
-        """The function a plain name resolves to, or a class's ``__init__``."""
+    def _named(self, name: ast.Name) -> list[Unit]:
+        """The function a plain name resolves to, a class's ``__init__``,
+        or the lambdas a live assignment binds to it."""
         for scope in self._scopes(name):
             if isinstance(scope, ast.Lambda):
                 continue
             node = self._defs(scope).get(name.id)
             if node is not None:
                 return self._run(node)
+            bound: list[Unit] = [
+                lam
+                for n in self._bindings(scope).get(name.id, [])
+                if _assigns(n, name.id) and self._live(n)
+                for lam in _lambdas(n.value)
+            ]
+            if bound:
+                return bound
             if isinstance(scope, ast.Module):
                 imported = self._imports(self.module_name(scope)).get(name.id)
                 if imported is not None and imported[1] is not None:
                     return self._module_defs(*imported)
         return []
 
-    def _module_defs(self, module: str, name: str | None) -> list[Function]:
+    def _module_defs(self, module: str, name: str | None) -> list[Unit]:
         node = self._defs(self.modules[module]).get(cast("str", name))  # callers pass a name, never None
         return self._run(node) if node is not None else []
 
@@ -457,7 +488,7 @@ class StepLines:
                 )
             found = set()
             bound = False
-            if isinstance(scope, FUNCTIONS) and expr.id in self._params(scope):
+            if expr.id in self._params(scope):
                 bound = True
                 arguments, _missing = self._arguments(scope, expr.id)
                 for arg in arguments:
@@ -746,25 +777,27 @@ class StepLines:
                     found.setdefault(target.id, []).append(node)
         return found
 
-    def _returns(self, func: Function) -> list[ast.expr]:
-        """The live return values of a function."""
+    def _returns(self, func: Unit) -> list[ast.expr]:
+        """The live return values of a function, or a lambda's body."""
+        if isinstance(func, ast.Lambda):
+            return [func.body]
         return [
             node.value
             for node in self._own_nodes(func)
             if isinstance(node, ast.Return) and node.value is not None and self._live(node)
         ]
 
-    def _params(self, func: Function | ast.Lambda) -> list[str]:
+    def _params(self, func: Unit) -> list[str]:
         args = func.args
         return [a.arg for a in args.posonlyargs + args.args + args.kwonlyargs]
 
-    def _local(self, scope: Function | ast.Lambda, name: str, depth: int) -> set[Head] | None:
+    def _local(self, scope: Unit, name: str, depth: int) -> set[Head] | None:
         """The heads a name bound in a function can hold, or None. A name
         that ``+=`` extends keeps only its closed heads: an open word
         could run on into what is added."""
         found, extended = False, False
         heads: set[Head] = set()
-        if isinstance(scope, FUNCTIONS) and name in self._params(scope):
+        if name in self._params(scope):
             found = True
             heads |= self._param(scope, name, depth)
         for node in self._bindings(scope).get(name, []):
@@ -784,7 +817,7 @@ class StepLines:
             heads = {head for head in heads if head[1]}
         return heads if found else None
 
-    def _arguments(self, func: Function, name: str) -> tuple[list[ast.expr], bool]:
+    def _arguments(self, func: Unit, name: str) -> tuple[list[ast.expr], bool]:
         """([the argument expression each live caller passes for a
         parameter], True when some caller can leave it out). A caller whose
         argument the reader cannot place is unresolved."""
@@ -813,7 +846,7 @@ class StepLines:
                 missing = True
         return found, missing
 
-    def _default(self, func: Function, name: str) -> ast.expr | None:
+    def _default(self, func: Unit, name: str) -> ast.expr | None:
         args = func.args
         positional = [a.arg for a in args.posonlyargs + args.args]
         if name in positional and args.defaults:
@@ -822,7 +855,7 @@ class StepLines:
         kwonly = [a.arg for a in args.kwonlyargs]
         return args.kw_defaults[kwonly.index(name)] if name in kwonly else None
 
-    def _param(self, func: Function, name: str, depth: int) -> set[Head]:
+    def _param(self, func: Unit, name: str, depth: int) -> set[Head]:
         arguments, missing = self._arguments(func, name)
         heads: set[Head] = set()
         for arg in arguments:
@@ -933,6 +966,18 @@ class StepLines:
                 self.unresolved.append(item)
                 return set()
         return self.heads(item, depth)
+
+
+def _lambdas(value: ast.expr) -> list[ast.Lambda]:
+    """The lambdas an assigned value can be: the value itself, or a part
+    of an ``or``/``and`` or a branch of an if-expression."""
+    if isinstance(value, ast.Lambda):
+        return [value]
+    if isinstance(value, ast.BoolOp):
+        return [lam for part in value.values for lam in _lambdas(part)]
+    if isinstance(value, ast.IfExp):
+        return _lambdas(value.body) + _lambdas(value.orelse)
+    return []
 
 
 def _target_path(target: ast.expr, name: str) -> list[int] | None:

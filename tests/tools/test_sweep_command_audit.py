@@ -436,3 +436,32 @@ def test_a_statement_after_an_if_whose_branches_all_end_is_dead(tmp_path):
         """,
     )
     assert words == {"look", "score"}
+
+
+def test_a_lambda_counts_only_when_it_is_called_or_passed_on(tmp_path):
+    """A lambda is its own unit, like a function: its body counts only
+    when a live call runs it, or live code passes it on. A lambda bound
+    to a name runs when that name is called or passed. Its parameters
+    are its own: they read its callers, not a name of the function
+    around it."""
+    words = _audit(
+        tmp_path,
+        lam="""
+        def keep(func):
+            func()
+
+        def steps(s):
+            cb = lambda: s.cmd("Bob", "murder")
+            lambda: s.cmd("Bob", "gain")
+            go = lambda: s.cmd("Bob", "look")
+            go()
+            keep(lambda: s.cmd("Bob", "rent"))
+            (lambda: s.cmd("Bob", "outfit"))()
+            line = "qui"
+            say = lambda line: s.cmd("Bob", line)
+            say("typo")
+            later = None or (lambda: s.cmd("Bob", "score"))
+            keep(later)
+        """,
+    )
+    assert words == {"look", "rent", "outfit", "typo", "score"}

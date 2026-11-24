@@ -33,9 +33,12 @@ Which step calls count. A call counts only when all three hold:
   returns one. For ``self``, it is each class that the method's own
   callers run it on, so ``self.block`` runs a subclass's override only
   when live code makes that subclass. A function named as a value (a
-  callback) is reached too. A function or method nothing reaches is dead,
-  and so is a call inside it, also as a caller whose argument a
-  parameter would read.
+  callback) is reached too. A lambda is a unit of its own, like a
+  function: it is reached when live code calls it or passes it on (as an
+  argument, or a value that is not a bare statement), or calls or names
+  a name it is bound to. Its parameters read its callers. A function,
+  method or lambda nothing reaches is dead, and so is a call inside it,
+  also as a caller whose argument a parameter would read.
 - It is not in a dead branch: the body of an ``if`` or ``while`` whose
   test is false, the ``else`` of an ``if`` whose test is true, or a
   statement after one that always ends its block. That is ``return``,
@@ -71,11 +74,8 @@ types:
 - An ``if`` statement whose test it cannot decide: both branches count,
   since each is code a run can reach.
 - A loop that runs no times: its body counts.
-- A lambda that is never called: its body counts as part of the function
-  that holds it (``cb = lambda: s.cmd("Bob", "murder")`` gives
-  `murder`).
 
-The wave-7 backlog (Tests and harness 24) tracks these four shapes.
+The wave-7 backlog (Tests and harness 24) tracks these three shapes.
 """
 
 import pathlib
