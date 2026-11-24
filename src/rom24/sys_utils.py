@@ -193,7 +193,12 @@ def flatten(iterable, ltypes=Iterable):
     """
     remainder = iter(iterable)
     while True:
-        first = next(remainder)
+        # A StopIteration raised in a generator is a RuntimeError (PEP 479),
+        # so the end of the input ends the generator here.
+        try:
+            first = next(remainder)
+        except StopIteration:
+            return
         if isinstance(first, ltypes) and not isinstance(first, str):
             remainder = itertools.chain(first, remainder)
         else:
