@@ -99,6 +99,15 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
     - The snooper needs more trust than the switched immortal, and the sweep's two immortals are both level 60. It is unit-tested in `tests/gameplay/test_wave5_player_text.py`.
     - Fix: a sweep step with a switched immortal of a lower level.
 
+## Divergences found, not fixed yet
+
+1. **The `play list` header skips stock's capitalize()** (Task 1b review; `src/packs/core/commands/do_play.py` 34).
+   - Stock adds the header as `capitalize(buf)` (music.c 261-262). capitalize lowers every letter, then raises the first one (db.c 3241-3251).
+   - The port raises only the first letter. So a jukebox whose short description has a capital letter after the first shows that capital on the port and not on stock.
+   - Stock's own jukebox is "the juke" (midgaard.are 3200), so the stock world never shows the difference. Only a `string obj` on a jukebox can.
+   - capitalize keeps the length. So the header's add to the BUFFER, and the 16384-character cut after it, are the same on both.
+   - Fix: lower the rest of the header, as capitalize does. Size: one line and a test.
+
 ## Not reachable in stock
 
 No work. These are kept for the record.
