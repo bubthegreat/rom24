@@ -33,6 +33,14 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Tests and harness
 
+24. **The command audit gate can still pass falsely in five shapes** (wave-6 Task 7 review; `tools/difftest/command_audit.py`, the module docstring's "What the reader still does not see").
+    - Each shape can count a word that no run types. The gate passes truly on HEAD: the Task 7 review checked that no mortal cmd_table entry is typed only through one of these shapes.
+    - A name bound more than once gives every value bound to it, in any order (`_local` and `_module_name` read all bindings). Fix: read only the bindings that reach the step line in statement order. Size: about 80-120 lines plus tests.
+    - An `if` statement whose test the reader cannot decide counts both branches. Fix: count a word only when every branch types it, or name each branch-only line as unresolved. Size: about 60 lines plus tests.
+    - A loop that runs no times still counts its body. Fix: count a `for` body only when the reader can see that its iterable is not empty (a non-empty literal, or a list with a live append). Size: about 20 lines plus a test.
+    - A lambda that is never called counts its body (`cb = lambda: s.cmd("Bob", "murder")` gives `murder`): `_live` stops only at a def. Fix: treat a lambda as its own unit, reached only when it is called or passed on. Size: about 30 lines plus a test.
+    - A statement after an `if`/`else` whose branches both end (`return`, `raise`, `break`, `continue`) counts: `_mark_dead` kills only the statements after an ending statement in its own block. Fix: a "this block always ends" check that recurses into `if`/`else`. Size: about 25 lines plus a test.
+
 ## Divergences found, not fixed yet
 
 ## Not reachable in stock

@@ -68,6 +68,14 @@ types:
 - An ``if`` statement whose test it cannot decide: both branches count,
   since each is code a run can reach.
 - A loop that runs no times: its body counts.
+- A lambda that is never called: its body counts as part of the function
+  that holds it (``cb = lambda: s.cmd("Bob", "murder")`` gives
+  `murder`).
+- A statement after an ``if``/``else`` whose branches both end (with
+  ``return``, ``raise``, ``break`` or ``continue``): it counts, since
+  only a statement after an ending statement in its own block is dead.
+
+The wave-6 backlog (Tests and harness 24) tracks these five shapes.
 """
 
 import ast
