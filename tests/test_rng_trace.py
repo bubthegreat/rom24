@@ -175,6 +175,49 @@ def test_a_draw_that_raises_writes_nothing_and_the_next_one_is_written(monkeypat
     assert rng_trace._depth == 0
 
 
+# Each traced function takes its arguments under its own names. Stock db.c
+# names them number_fuzzy(int number) 2938, number_bits(int width) 3004 and
+# dice(int number, int size) 3083. number_range(int from, int to) 2954 keeps
+# the port's names a and b: "from" is a Python keyword.
+KEYWORD_CALLS = [
+    ("number_range", (3, 9), (), {"a": 3, "b": 9}),
+    ("number_range", (3, 9), (3,), {"b": 9}),
+    ("number_bits", (3,), (), {"width": 3}),
+    ("dice", (2, 4), (), {"number": 2, "size": 4}),
+    ("dice", (2, 4), (), {"size": 4, "number": 2}),
+    ("dice", (2, 4), (2,), {"size": 4}),
+    ("number_fuzzy", (5,), (), {"number": 5}),
+]
+_OPS = {"number_range": "range", "number_bits": "bits", "dice": "dice", "number_fuzzy": "fuzzy"}
+
+
+@pytest.mark.parametrize("name, positional, args, kwargs", KEYWORD_CALLS)
+def test_a_keyword_call_draws_and_traces_as_a_positional_call(monkeypatch, name, positional, args, kwargs):
+    """A keyword call works with the trace off and on. It makes the same
+    draws as the positional call, and its trace line names the arguments in
+    the function's own order."""
+    function = getattr(game_utils, name)
+    fields = [_OPS[name], *(str(value) for value in positional), "-", "-"][:3]
+    monkeypatch.setattr(rng_trace, "out", None)
+    stock_rng.srandom(13)
+    expected = function(*positional)
+    stock_rng.srandom(13)
+    assert function(*args, **kwargs) == expected
+    buf = _traced(monkeypatch)
+    stock_rng.srandom(13)
+    assert function(*args, **kwargs) == expected
+    assert _ops(buf) == [[*fields, str(expected), _ops(buf)[0][4]]]
+    assert buf.getvalue().split()[-1] == "test_a_keyword_call_draws_and_traces_as_a_positional_call"
+
+
+def test_a_keyword_call_with_a_missing_argument_raises_and_writes_nothing(monkeypatch):
+    buf = _traced(monkeypatch)
+    with pytest.raises(TypeError):
+        game_utils.dice(size=4)
+    assert buf.getvalue() == ""
+    assert rng_trace._depth == 0
+
+
 def test_a_pinned_number_range_still_counts_into_dice(monkeypatch):
     """dice calls the public number_range, as stock's dice does (db.c
     3096-3097), so a test that pins number_range pins dice too."""

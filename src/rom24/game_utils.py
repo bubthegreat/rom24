@@ -4,6 +4,7 @@ import os
 import re
 import collections
 import functools
+import inspect
 import logging
 from typing import *
 
@@ -671,59 +672,52 @@ class Buffer:
 # inside another RNG function counts into the outer line's n, and a test
 # that pins a public name pins the functions that draw through it too.
 
+_P = ParamSpec("_P")
 
-def _traced(op, arity):
-    """Wrap an RNG body. ``op`` is the trace op name; ``arity`` (0, 1 or
-    2) is how many arguments the body takes, and they are the line's a and
-    b ("-" for each one the body lacks). One wrapper per arity, with fixed
-    parameters, keeps the off path to one check and one call."""
 
-    def decorate(body):
-        if arity == 0:
+def _trace_fields(
+    names: tuple[str, ...], args: tuple[object, ...], kwargs: dict[str, object]
+) -> tuple[int | str, int | str]:
+    """The trace line's a and b: the body's arguments in the body's own
+    parameter order, given by position or by name, and "-" for each one the
+    body lacks. rng_trace.leave reads them only for a draw that returned,
+    and each body raises TypeError on an argument that is not an int, so a
+    written field is always an int. Never raises: it runs in the wrapper's
+    finally, also when the call itself was bad."""
+    values = [*args[: len(names)], *(kwargs.get(name, "-") for name in names[len(args) :])]
+    fields: list[int | str] = [value if isinstance(value, int) else "-" for value in values]
+    fields += ["-", "-"]
+    return fields[0], fields[1]
 
-            def wrapper():
-                if rng_trace.out is None:
-                    return body()
-                outer = rng_trace.enter()
-                result = None
-                try:
-                    result = body()
-                finally:
-                    rng_trace.leave(outer, op, "-", "-", result)
-                return result
 
-        elif arity == 1:
+def _traced(op: str) -> Callable[[Callable[_P, int]], Callable[_P, int]]:
+    """Wrap an RNG body. ``op`` is the trace op name. The body's arguments
+    (none, one or two) are the line's a and b ("-" for each one the body
+    lacks). The wrapper takes the body's own parameters, so a keyword call
+    (``dice(number=2, size=4)``) works as it does on the body; the off path
+    stays one check and one call."""
 
-            def wrapper(a):
-                if rng_trace.out is None:
-                    return body(a)
-                outer = rng_trace.enter()
-                result = None
-                try:
-                    result = body(a)
-                finally:
-                    rng_trace.leave(outer, op, a, "-", result)
-                return result
+    def decorate(body: Callable[_P, int]) -> Callable[_P, int]:
+        names = tuple(inspect.signature(body).parameters)
 
-        else:
-
-            def wrapper(a, b):
-                if rng_trace.out is None:
-                    return body(a, b)
-                outer = rng_trace.enter()
-                result = None
-                try:
-                    result = body(a, b)
-                finally:
-                    rng_trace.leave(outer, op, a, b, result)
-                return result
+        def wrapper(*args: _P.args, **kwargs: _P.kwargs) -> int:
+            if rng_trace.out is None:
+                return body(*args, **kwargs)
+            outer = rng_trace.enter()
+            result = None
+            try:
+                result = body(*args, **kwargs)
+            finally:
+                a, b = _trace_fields(names, args, kwargs)
+                rng_trace.leave(outer, op, a, b, result)
+            return result
 
         return functools.update_wrapper(wrapper, body)
 
     return decorate
 
 
-@_traced("mm", 0)
+@_traced("mm")
 def number_mm():
     """Stock db.c number_mm (3053-3077): `return random() >> 6;`, glibc's
     random() (OLD_RAND is not defined). Every stock roll draws through
@@ -743,7 +737,7 @@ def _not_ints(name, *values):
     return TypeError("%s arguments must be int: %r" % (name, values))
 
 
-@_traced("range", 2)
+@_traced("range")
 def number_range(a, b):
     """Stock db.c number_range (2954-2971): uniform over [a, b] inclusive.
 
@@ -769,7 +763,7 @@ def number_range(a, b):
             return a + number
 
 
-@_traced("percent", 0)
+@_traced("percent")
 def number_percent():
     """Stock db.c number_percent (2979-2986): 1..100. It draws exactly as
     number_range(1, 100) does."""
@@ -779,7 +773,7 @@ def number_percent():
             return 1 + percent
 
 
-@_traced("door", 0)
+@_traced("door")
 def number_door():
     """Stock db.c number_door (2994-3001): a door, 0..5. It draws exactly
     as number_range(0, 5) does."""
@@ -789,7 +783,7 @@ def number_door():
             return door
 
 
-@_traced("bits", 1)
+@_traced("bits")
 def number_bits(width):
     """Stock db.c number_bits (3004-3007): the low `width` bits of one
     number_mm(). number_bits(0) still draws, and is always 0."""
@@ -798,7 +792,7 @@ def number_bits(width):
     return number_mm() & ((1 << width) - 1)
 
 
-@_traced("dice", 2)
+@_traced("dice")
 def dice(number, size):
     """Stock db.c dice (3083-3098): size 0 is always 0, size 1 is always
     `number`, with no draw either way. Otherwise `number` rolls of
@@ -815,7 +809,7 @@ def dice(number, size):
     return total
 
 
-@_traced("fuzzy", 1)
+@_traced("fuzzy")
 def number_fuzzy(number):
     """Stock db.c number_fuzzy (2938-2947): number_bits(2) is 0 -> one
     less, 3 -> one more, else unchanged; never below 1."""

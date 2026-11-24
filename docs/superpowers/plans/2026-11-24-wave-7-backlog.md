@@ -9,7 +9,6 @@ None left open.
 ## Typing
 
 10. **Type gaps in wave-6 code** (wave-6 final review; for the typing wave).
-    - `src/rom24/game_utils.py:706`: `update_wrapper` is called on a union of wrapper types.
     - `src/rom24/miniboa/telnet.py:279`: `wrap: int = None`. Fix: `int | None`.
     - `src/rom24/pyom.py:90`: the `keep_inactive` assignment.
     - `d.overflowed` and `d.closing` are set on the fly and never declared on TelnetClient. Fix: declare both flags in `TelnetClient.__init__`.
@@ -22,7 +21,7 @@ None left open.
 
 Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progress.md`) by script, minus the five closed or fixed in wave 6.
 
-- Task 4: game_utils.py:188,201 wrapper params named a/b; number_bits(width=)/dice(number=,size=) keyword calls would now fail (none today). Fix in the typing wave or name params.
+None left open.
 
 ## Found in wave 7
 
