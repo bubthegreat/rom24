@@ -1,4 +1,3 @@
-import json
 from collections import OrderedDict
 import logging
 
@@ -378,7 +377,11 @@ class Bit:
         :rtype: str
         """
         if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
+            # The codec instance.to_json passes in. json.JSONEncoder.default,
+            # taken unbound, raised TypeError (wave 7 Task 8).
+            from rom24 import instance
+
+            outer_encoder = instance.to_json
 
         from rom24 import flag_registry
 
@@ -412,7 +415,11 @@ class Bit:
         :rtype:
         """
         if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
+            # The codec instance.from_json passes in. json.JSONDecoder.decode,
+            # taken unbound, raised TypeError (wave 7 Task 8).
+            from rom24 import instance
+
+            outer_decoder = instance.from_json
 
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
