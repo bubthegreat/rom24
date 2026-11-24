@@ -1,0 +1,86 @@
+"""Wave 7, Task 2: the runtime-change detector."""
+
+from __future__ import annotations
+
+import ast
+
+import pytest
+
+from tools.typing_ast_diff import runtime_changed, strip
+
+SAME = [
+    pytest.param("def f(a):\n    return a\n", "def f(a: int) -> int:\n    return a\n", id="annotations"),
+    pytest.param("x = []\n", "x: list[int] = []\n", id="annassign-with-value-at-module"),
+    pytest.param("class C:\n    pass\n", "class C:\n    y: int\n", id="bare-class-decl"),
+    pytest.param("x = 1\n", "from __future__ import annotations\nx = 1\n", id="future-import"),
+    pytest.param(
+        "x = 1\n",
+        "from typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    from foo import Bar\nx = 1\n",
+        id="type-checking-block",
+    ),
+    pytest.param(
+        "class C:\n    def f(self):\n        pass\n",
+        "from typing import override\nclass C:\n    @override\n    def f(self):\n        pass\n",
+        id="override",
+    ),
+    pytest.param(
+        "def f(v):\n    return v\n",
+        "from typing import cast\ndef f(v):\n    return cast(int, v)\n",
+        id="cast",
+    ),
+    pytest.param(
+        'def f():\n    """old"""\n    return 1\n', 'def f():\n    """new text"""\n    return 1\n', id="docstring"
+    ),
+]
+
+DIFFERENT = [
+    pytest.param("class C:\n    pass\n", "class C:\n    y: int = 0\n", id="class-level-value"),
+    pytest.param(
+        "def f(x):\n    return 1\n",
+        "def f(x):\n    if x is None:\n        raise ValueError\n    return 1\n",
+        id="new-guard",
+    ),
+    pytest.param("def f(a=1):\n    pass\n", "def f(a=2):\n    pass\n", id="default-changed"),
+    pytest.param("a = 1\nb = 2\n", "a = 1\n", id="removed-statement"),
+    pytest.param("x = 1\n", "import os\nx = 1\n", id="new-import"),
+    pytest.param(
+        "x = 1\n",
+        "if TYPE_CHECKING:\n    from foo import Bar\nelse:\n    Bar = None\nx = 1\n",
+        id="type-checking-with-else",
+    ),
+]
+
+
+@pytest.mark.parametrize(("old", "new"), SAME)
+def test_typing_only_edits_are_not_runtime_changes(old: str, new: str) -> None:
+    assert runtime_changed(old, new) is False
+
+
+@pytest.mark.parametrize(("old", "new"), DIFFERENT)
+def test_runtime_edits_are_reported(old: str, new: str) -> None:
+    assert runtime_changed(old, new) is True
+
+
+def test_absent_versus_present_is_a_change() -> None:
+    assert runtime_changed(None, "x = 1\n") is True
+    assert runtime_changed("x = 1\n", None) is True
+    assert runtime_changed(None, None) is False
+
+
+def test_strip_does_not_mutate_its_input() -> None:
+    tree = ast.parse("def f(a: int) -> int:\n    '''doc'''\n    return a\n")
+    before = ast.dump(tree)
+    strip(tree)
+    assert ast.dump(tree) == before
+
+
+def test_other_typing_constructs_are_dropped() -> None:
+    old = "x = 1\n"
+    new = (
+        "import typing\nfrom collections.abc import Sequence\n"
+        "T = typing.TypeVar('T')\nP = ParamSpec('P')\nN = NewType('N', int)\n"
+        "type Alias = list[int]\n"
+        "if typing.TYPE_CHECKING:\n    import foo\n"
+        "x = typing.cast(int, 1)\n"
+    )
+    assert runtime_changed(old, new) is False
