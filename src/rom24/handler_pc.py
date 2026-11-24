@@ -5,6 +5,10 @@ import json
 import copy
 import hashlib
 import logging
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from rom24.world_classes import Gen
 
 logger = logging.getLogger(__name__)
 
@@ -831,6 +835,18 @@ class Pc(living.Living):
             else:
                 self.gn_add(gn)
 
+    def _gen_data(self, caller: str) -> "Gen":
+        """The creation choices (gen_data). Raises AttributeError, naming
+        caller, when there are none.
+
+        nanny sets gen_data from CON_DEFAULT_CHOICE to "done" (nanny.py
+        540-609), the only time the creation menus run. Reading None raised
+        AttributeError, so a missing gen_data still does, with this name."""
+        gen = self.gen_data
+        if gen is None:
+            raise AttributeError("%s: no gen_data" % caller)
+        return gen
+
     # shows skills, groups and costs (only if not bought) */
     def list_group_costs(self):
         if self.is_npc():
@@ -841,13 +857,10 @@ class Pc(living.Living):
             % ("group", "cp", "group", "cp", "group", "cp")
         )
 
-        # Set from CON_DEFAULT_CHOICE to 'done' (nanny.py 540-609), the only
-        # time this runs. Reading it on None raised this same error.
-        if self.gen_data is None:
-            raise AttributeError("list_group_costs: no gen_data")
+        gen = self._gen_data("list_group_costs")
         for gn, group in const.group_table.items():
             if (
-                gn not in self.gen_data.group_chosen
+                gn not in gen.group_chosen
                 and gn not in self.group_known
                 and group.rating[self.guild.name] > 0
             ):
@@ -870,7 +883,7 @@ class Pc(living.Living):
 
         for sn, skill in const.skill_table.items():
             if (
-                sn not in self.gen_data.skill_chosen
+                sn not in gen.skill_chosen
                 and self.learned.get(sn, 0) == 0  # stock learned[sn] == 0
                 and skill.spell_fun is None
                 and skill.rating[self.guild.name] > 0
@@ -886,7 +899,7 @@ class Pc(living.Living):
         self.send("Creation points: %d\n" % self.points)
         self.send(
             "Experience per level: %d\n"
-            % self.exp_per_level(self.gen_data.points_chosen)
+            % self.exp_per_level(gen.points_chosen)
         )
         return
 
@@ -900,12 +913,9 @@ class Pc(living.Living):
             % ("group", "cp", "group", "cp", "group", "cp\n\r")
         )
 
-        # Set from CON_DEFAULT_CHOICE to 'done' (nanny.py 540-609), the only
-        # time this runs. Reading it on None raised this same error.
-        if self.gen_data is None:
-            raise AttributeError("list_group_chosen: no gen_data")
+        gen = self._gen_data("list_group_chosen")
         for gn, group in const.group_table.items():
-            if gn in self.gen_data.group_chosen and group.rating[self.guild.name] > 0:
+            if gn in gen.group_chosen and group.rating[self.guild.name] > 0:
                 self.send("%-18s %-5d " % (group.name, group.rating[self.guild.name]))
                 col += 1
                 if col % 3 == 0:
@@ -922,7 +932,7 @@ class Pc(living.Living):
         )
 
         for sn, skill in const.skill_table.items():
-            if sn in self.gen_data.skill_chosen and skill.rating[self.guild.name] > 0:
+            if sn in gen.skill_chosen and skill.rating[self.guild.name] > 0:
                 self.send("%-18s %-5d " % (skill.name, skill.rating[self.guild.name]))
                 col += 1
                 if col % 3 == 0:
@@ -931,10 +941,10 @@ class Pc(living.Living):
             self.send("\n")
         self.send("\n")
 
-        self.send("Creation points: %d\n" % self.gen_data.points_chosen)
+        self.send("Creation points: %d\n" % gen.points_chosen)
         self.send(
             "Experience per level: %d\n"
-            % self.exp_per_level(self.gen_data.points_chosen)
+            % self.exp_per_level(gen.points_chosen)
         )
         return
 
@@ -959,14 +969,12 @@ class Pc(living.Living):
                 self.send("You must provide a skill name.\n")
                 return True
 
-            # Set from CON_DEFAULT_CHOICE to 'done' (nanny.py 540-609), the only
-            # time this runs. Reading it on None raised this same error.
-            if self.gen_data is None:
-                raise AttributeError("parse_gen_groups add: no gen_data")
-
+            # Stock reads ch->gen_data only once a lookup found the name
+            # (skills.c 691-694, 725-728).
             gn = skills.group_lookup(argument)
             if gn is not None:
-                if gn.name in self.gen_data.group_chosen or gn.name in self.group_known:
+                gen = self._gen_data("parse_gen_groups add")
+                if gn.name in gen.group_chosen or gn.name in self.group_known:
                     self.send("You already know that group!\n")
                     return True
 
@@ -975,21 +983,22 @@ class Pc(living.Living):
                     return True
 
                 # Close security hole */
-                if self.gen_data.points_chosen + gn.rating[self.guild.name] > 300:
+                if gen.points_chosen + gn.rating[self.guild.name] > 300:
                     self.send("You cannot take more than 300 creation points.\n")
                     return True
 
                 self.send("%s group added\n" % gn.name)
-                self.gen_data.group_chosen[gn.name] = True
-                self.gen_data.points_chosen += gn.rating[self.guild.name]
+                gen.group_chosen[gn.name] = True
+                gen.points_chosen += gn.rating[self.guild.name]
                 self.gn_add(gn)
                 self.points += gn.rating[self.guild.name]
                 return True
 
             sn = handler_magic.skill_lookup(argument)
             if sn is not None:
+                gen = self._gen_data("parse_gen_groups add")
                 sn = const.skill_table[sn]
-                if sn.name in self.gen_data.skill_chosen or self.learned.get(sn.name, 0) > 0:
+                if sn.name in gen.skill_chosen or self.learned.get(sn.name, 0) > 0:
                     self.send("You already know that skill!\n")
                     return True
 
@@ -997,13 +1006,13 @@ class Pc(living.Living):
                     self.send("That skill is not available.\n")
                     return True
                 # Close security hole */
-                if self.gen_data.points_chosen + sn.rating[self.guild.name] > 300:
+                if gen.points_chosen + sn.rating[self.guild.name] > 300:
                     self.send("You cannot take more than 300 creation points.\n")
                     return True
 
                 self.send("%s skill added\n" % sn.name)
-                self.gen_data.skill_chosen[sn.name] = True
-                self.gen_data.points_chosen += sn.rating[self.guild.name]
+                gen.skill_chosen[sn.name] = True
+                gen.points_chosen += sn.rating[self.guild.name]
                 self.learned[sn.name] = 1
                 self.points += sn.rating[self.guild.name]
                 return True
@@ -1016,33 +1025,34 @@ class Pc(living.Living):
                 self.send("You must provide a skill to drop.\n")
                 return True
 
-            # Set from CON_DEFAULT_CHOICE to 'done' (nanny.py 540-609), the only
-            # time this runs. Reading it on None raised this same error.
-            if self.gen_data is None:
-                raise AttributeError("parse_gen_groups drop: no gen_data")
-
+            # Stock reads ch->gen_data only once a lookup found the name
+            # (skills.c 771-772, 787-788).
             gn = skills.group_lookup(argument)
-            if gn is not None and gn.name in self.gen_data.group_chosen:
-                self.send("Group dropped.\n")
-                del self.gen_data.group_chosen[gn.name]
-                self.gen_data.points_chosen -= gn.rating[self.guild.name]
-                self.gn_remove(gn)
-                # Stock then loops over every group re-adding
-                # group_chosen[gn] -- the group it has just cleared -- so it
-                # re-adds nothing: a skill another chosen group also teaches
-                # stays removed.
-                self.points -= gn.rating[self.guild.name]
-                return True
+            if gn is not None:
+                gen = self._gen_data("parse_gen_groups drop")
+                if gn.name in gen.group_chosen:
+                    self.send("Group dropped.\n")
+                    del gen.group_chosen[gn.name]
+                    gen.points_chosen -= gn.rating[self.guild.name]
+                    self.gn_remove(gn)
+                    # Stock then loops over every group re-adding
+                    # group_chosen[gn] -- the group it has just cleared -- so it
+                    # re-adds nothing: a skill another chosen group also teaches
+                    # stays removed.
+                    self.points -= gn.rating[self.guild.name]
+                    return True
 
             sn = handler_magic.skill_lookup(argument)
-            if sn is not None and sn in self.gen_data.skill_chosen:
-                sn = const.skill_table[sn]
-                self.send("Skill dropped.\n")
-                del self.gen_data.skill_chosen[sn.name]
-                self.gen_data.points_chosen -= sn.rating[self.guild.name]
-                self.learned.pop(sn.name, None)
-                self.points -= sn.rating[self.guild.name]
-                return True
+            if sn is not None:
+                gen = self._gen_data("parse_gen_groups drop")
+                if sn in gen.skill_chosen:
+                    sn = const.skill_table[sn]
+                    self.send("Skill dropped.\n")
+                    del gen.skill_chosen[sn.name]
+                    gen.points_chosen -= sn.rating[self.guild.name]
+                    self.learned.pop(sn.name, None)
+                    self.points -= sn.rating[self.guild.name]
+                    return True
 
             self.send("You haven't bought any such skill or group.\n")
             return True

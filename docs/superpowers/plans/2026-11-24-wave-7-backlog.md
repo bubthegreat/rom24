@@ -41,8 +41,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 1d: test_both_closes_give_the_same_outcome (test :381) closes sockets only on pass; use try/finally.
 - Task 1d: PRESENT check for `look in bag` only checks "A bag holds:"; pin 128 bread lines then prompt with no empty line.
 - Task 1d: allowlist._replay_line duplicates scenario text builder (guarded by a test).
-- Task 1c: parse_gen_groups add/drop guards sit before the lookups; gen_data None + unknown name now raises (unreachable). Move inside `if gn/sn is not None`.
-- Task 1c: handler_pc.py repeats one two-line gen_data comment 4 times.
 - Task 2: dead listener logs ERROR every ACCEPT_RETRY (4/s) forever (asyncio.py:530-531); log first time only.
 - Task 2: listener is not detached on POLLNVAL; stop() closes its stale number (asyncio.py:339); report claims detach in each case.
 - Task 2: tests/gameplay/test_lockstep.py:443 fixture says "wired as pyom" but sets no keep hook.

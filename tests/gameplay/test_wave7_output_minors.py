@@ -9,6 +9,7 @@ round 1). So stock's "\\n\\r" is "\\r\\n" in the bytes below.
 """
 
 import pytest
+from helpers import make_pc
 from test_wave6_output_cap import (  # noqa: F401  (wire and wired_pc are fixtures)
     CAP,
     OTHER_ROOM,
@@ -206,3 +207,38 @@ def test_the_cut_uses_the_whole_texts_count(caplog):
     assert buf.length == 16382
     assert buf.string == "x" * 16380 + "[[y"
     assert "buffer overflow" not in caplog.text
+
+
+# --- Task 1c: parse_gen_groups reads gen_data only after a lookup ---------
+
+
+def test_an_unknown_name_needs_no_gen_data(booted_world, discord):
+    """Stock reads ch->gen_data only inside `if (gn != -1)` and
+    `if (sn != -1)` (skills.c 691-694, 725-728) and after `gn != -1 &&`
+    (771-772, 787-788). So a name no lookup finds gets its message, with
+    or without gen_data."""
+    pc = make_pc(name="Gennone")
+    try:
+        assert pc.gen_data is None
+        pc.captured.clear()
+        assert pc.parse_gen_groups("add nosuchthing") is True
+        assert pc.captured == ["No skills or groups by that name...\n"]
+        pc.captured.clear()
+        assert pc.parse_gen_groups("drop nosuchthing") is True
+        assert pc.captured == ["You haven't bought any such skill or group.\n"]
+        assert discord.drain() == []
+    finally:
+        pc.extract(True)
+
+
+@pytest.mark.parametrize("line", ["add combat", "add fast healing", "drop combat", "drop fast healing"])
+def test_a_found_name_without_gen_data_still_raises(booted_world, line):
+    """gen_data is set from CON_DEFAULT_CHOICE to "done" (nanny), the only
+    time this runs. Without it, a found name keeps its failure mode: the
+    AttributeError that reading None raised."""
+    pc = make_pc(name="Gennone")
+    try:
+        with pytest.raises(AttributeError, match="no gen_data"):
+            pc.parse_gen_groups(line)
+    finally:
+        pc.extract(True)
