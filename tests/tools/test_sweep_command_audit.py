@@ -375,3 +375,64 @@ def test_the_reader_stops_with_an_error_when_its_rounds_run_out(tmp_path, monkey
         _audit(tmp_path, a=source)
     monkeypatch.setattr(step_lines, "MAX_ROUNDS", 2)
     assert _audit(tmp_path, a=source) == {"look"}
+
+
+# --- the five shapes that could still pass the gate falsely (wave-7
+# backlog, Tests and harness 24) ---------------------------------------------
+
+
+def test_a_statement_after_an_if_whose_branches_all_end_is_dead(tmp_path):
+    """An if/else whose live branches all end (return, raise, break or
+    continue) ends its block too, so a statement after it never runs. An
+    if with no else does not end its block; a decided test counts only
+    its own branch."""
+    words = _audit(
+        tmp_path,
+        e="""
+        def both(s, flag):
+            if flag:
+                return
+            else:
+                raise ValueError(flag)
+            s.cmd("Bob", "murder")
+
+        def nested(s, flag):
+            if flag:
+                return
+            elif flag is None:
+                raise ValueError(flag)
+            else:
+                if flag:
+                    return
+                else:
+                    return
+            s.cmd("Bob", "gain")
+
+        def decided(s):
+            if True:
+                return
+            s.cmd("Bob", "outfit")
+
+        def looped(s, flag):
+            for _ in ("a", "b"):
+                if flag:
+                    break
+                else:
+                    continue
+                s.cmd("Bob", "rent")
+
+        def open_branch(s, flag):
+            if flag:
+                return
+            s.cmd("Bob", "look")
+
+        def steps(s):
+            both(s, True)
+            nested(s, True)
+            decided(s)
+            looped(s, True)
+            open_branch(s, True)
+            s.cmd("Bob", "score")
+        """,
+    )
+    assert words == {"look", "score"}

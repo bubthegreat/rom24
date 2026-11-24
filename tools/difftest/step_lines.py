@@ -149,7 +149,7 @@ class StepLines:
             for field in ("body", "orelse", "finalbody"):
                 block = getattr(node, field, None)
                 if isinstance(block, list):
-                    ends = next((i for i, stmt in enumerate(block) if isinstance(stmt, ENDS_BLOCK)), None)
+                    ends = next((i for i, stmt in enumerate(block) if self._ends(stmt)), None)
                     if ends is not None:
                         self._dead.update(block[ends + 1 :])
             if isinstance(node, (ast.If, ast.While, ast.IfExp)):
@@ -158,6 +158,18 @@ class StepLines:
                     continue
                 never = node.orelse if truth else node.body
                 self._dead.update(never if isinstance(never, list) else [never])
+
+    def _ends(self, stmt: ast.stmt) -> bool:
+        """True when a statement always ends its block: ``return``,
+        ``raise``, ``break`` or ``continue``, or an ``if`` whose live
+        branches all end. An ``if`` with no ``else`` does not end it."""
+        if isinstance(stmt, ENDS_BLOCK):
+            return True
+        if not isinstance(stmt, ast.If):
+            return False
+        truth = self._truth(stmt.test)
+        branches = [stmt.body, stmt.orelse] if truth is None else [stmt.body if truth else stmt.orelse]
+        return all(any(self._ends(inner) for inner in branch) for branch in branches)
 
     def _truth(self, test: ast.expr) -> bool | None:
         """True or False when the reader can decide a test, else None."""

@@ -38,9 +38,11 @@ Which step calls count. A call counts only when all three hold:
   parameter would read.
 - It is not in a dead branch: the body of an ``if`` or ``while`` whose
   test is false, the ``else`` of an ``if`` whose test is true, or a
-  statement after ``return``, ``raise``, ``break`` or ``continue``. A test
-  is decided only when it is a constant, a module constant bound once to
-  a constant, or ``not`` of one of those.
+  statement after one that always ends its block. That is ``return``,
+  ``raise``, ``break`` or ``continue``, or an ``if`` whose live branches
+  all end (an ``if`` with no ``else`` does not). A test is decided only
+  when it is a constant, a module constant bound once to a constant, or
+  ``not`` of one of those.
 
 How a line gives its word. A line is often built, not written out. The
 reader follows the common shapes: a string literal; ``+``, an f-string, a
@@ -72,11 +74,8 @@ types:
 - A lambda that is never called: its body counts as part of the function
   that holds it (``cb = lambda: s.cmd("Bob", "murder")`` gives
   `murder`).
-- A statement after an ``if``/``else`` whose branches both end (with
-  ``return``, ``raise``, ``break`` or ``continue``): it counts, since
-  only a statement after an ending statement in its own block is dead.
 
-The wave-6 backlog (Tests and harness 24) tracks these five shapes.
+The wave-7 backlog (Tests and harness 24) tracks these four shapes.
 """
 
 import pathlib
