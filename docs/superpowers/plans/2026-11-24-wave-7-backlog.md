@@ -96,3 +96,14 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 7: _instances/heads path search has no memo (exponential in principle; 0.9 s today).
 - Task 7: command_audit.py grew 550 → 1039 lines; StepLines could be its own module.
 - Task 7: backlog item numbered 24 while Robustness shows 1-8 (numbering is per-section, continuing wave-5 numbers).
+
+## Found in wave 7
+
+- **Four engine import cycles break when a module in them is imported first** (Task 1, found by `tests/tools/test_import_all.py`; it lists each failing module with its reason).
+  - The server never hits them: pyom imports `rom24.comm` first, and comm pulls in the whole engine in a working order.
+  - `living` cycle: `src/rom24/living.py:10` imports handler_game, which reaches `src/rom24/handler_npc.py:21` `class Npc(living.Living)` before Living exists. Hits `rom24.living`, `rom24.interp`, `rom24.api`, `rom24.uait.legacy_loads`, and the pack files `do_affects`, `do_afk`, `do_alias`, `do_allow` when they load first.
+  - `environment` cycle: `src/rom24/environment.py:6` imports handler_game, which reaches `src/rom24/handler_room.py:23` (subclasses `environment.Environment`). Hits `rom24.environment`, `rom24.handler_item`, `rom24.world_classes`, `rom24.area_loader_json`, `rom24.update`, and the pack file `do_advance`.
+  - `affects` cycle: `src/rom24/affects.py:9` imports handler_game, which reaches `src/rom24/living.py:255` (subclasses `affects.Affects`). Hits `rom24.affects`.
+  - `prog_context` cycle: `src/rom24/prog_context.py:9` imports handler_game, which reaches `src/rom24/prog_triggers.py:15` `from rom24.prog_context import Ctx`. Hits `rom24.prog_context`.
+  - Fix sketch: in each base module, move the import that starts the cycle (handler_game) below the class definition, or into the functions that use it. Then remove the module's entries from `EXPECTED_ENGINE_FAILURES` and `EXPECTED_PACK_FAILURES`. This changes runtime import order, so it is its own commit with the import-all test as its proof.
+- **ty warns on every run that the block-1 include list is too large** (Task 1; `pyproject.toml` first `[[tool.ty.overrides]]`). ty 0.0.109 prints "WARN Glob expressions regex is larger than 1000000 bytes, falling back to full directory traversal!" when an include list holds more than about 300 paths. Block 1 holds 386. Task 1 checked in a scratch worktree that the overrides still apply to exactly the listed files. The warning goes away once block 1 shrinks below about 300. No fix needed.
