@@ -6,6 +6,10 @@ import random
 import socket
 import time
 import logging
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from rom24.miniboa.asyncio import TelnetServer
 
 logger = logging.getLogger(__name__)
 
@@ -1356,12 +1360,15 @@ def lockstep_ack(byte):
         pass
 
 
-def game_loop(server):
-    from rom24 import update
+def boot_game(server: "TelnetServer") -> None:
+    """Everything stock main() does between opening the game port and the
+    game loop (comm.c 416-420: init_socket, boot_db, game_loop_unix):
+    boot the world, then (harness only) take the lockstep controller.
+    pyom.pyom() runs it under its one boot-failure wrap
+    (lifecycle.on_boot_failure; wave-7 backlog Robustness 9), with the
+    game port's bind and the rest of the setup. So a failure here is
+    reported once, by that wrap."""
     from rom24.pyom import startup_time
-
-    # import sysutils
-    global done, shutdown_reason
 
     # Stock main() stamps current_time before boot_db (comm.c: gettimeofday,
     # current_time = now_time.tv_sec, then boot_db). Boot reads the clock:
@@ -1376,13 +1383,7 @@ def game_loop(server):
     # under the harness clock (act_info.c 1706-1709).
     merc.boot_time = merc.current_time
     lockstep_open()
-    try:
-        db.boot_db()
-    except Exception as exc:
-        # No guard can contain a failed boot: the process still exits.
-        # Report it to Discord first (wave-6 Task 3 fix round 1).
-        lifecycle.on_boot_failure(exc)
-        raise
+    db.boot_db()
 
     boot_time = time.time()
     # boot_snapshot = sysutils.ResourceSnapshot()
@@ -1404,6 +1405,13 @@ def game_loop(server):
     # Harness lockstep: accept the one controller before the first pass.
     if lockstep_listen is not None:
         lockstep_accept()
+
+
+def game_loop(server):
+    from rom24 import update
+
+    # import sysutils
+    global done, shutdown_reason
 
     while not done:
         if lockstep_sock is not None:

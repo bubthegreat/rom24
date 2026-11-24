@@ -10,6 +10,7 @@ from rom24.settings import PORT
 from rom24.comm import game_loop, init_descriptor
 from rom24 import boundary
 from rom24 import comm
+from rom24 import lifecycle
 from rom24 import merc
 from rom24.hotfix import init_monitoring
 import time
@@ -75,16 +76,28 @@ def on_disconnect(d):
 def pyom():
     sys.path.append(os.getcwd())
     logger.info("Logging system initialized.")
-    server = TelnetServer(port=PORT)
-    server.on_connect = init_descriptor
-    server.on_disconnect = on_disconnect
-    server.keep_inactive = keep_inactive
+    # Every step before the game loop's first pulse runs under this one
+    # wrap: the game port's bind, init_monitoring (the command and spell
+    # code), the signal handlers, and comm.boot_game (harness_init,
+    # lockstep_open, db.boot_db, the first save, the boot notice). No
+    # guard can contain a failed boot: the process still exits. Report it
+    # to Discord first, once (wave-6 Task 3 fix round 1; wave-7 backlog
+    # Robustness 9).
+    try:
+        server = TelnetServer(port=PORT)
+        server.on_connect = init_descriptor
+        server.on_disconnect = on_disconnect
+        server.keep_inactive = keep_inactive
 
-    # TODO: Fix file monitoring
-    init_monitoring()
-    signal.signal(signal.SIGTERM, on_signal)
-    signal.signal(signal.SIGINT, on_signal)
-    logger.info("Entering Game Loop")
+        # TODO: Fix file monitoring
+        init_monitoring()
+        signal.signal(signal.SIGTERM, on_signal)
+        signal.signal(signal.SIGINT, on_signal)
+        logger.info("Entering Game Loop")
+        comm.boot_game(server)
+    except Exception as exc:
+        lifecycle.on_boot_failure(exc)
+        raise
     game_loop(server)
     logger.critical("System halted.")
 

@@ -843,20 +843,34 @@ def _boot_at_the_ceiling(monkeypatch):
     return boot_db
 
 
-def _game_loop_until_boot(monkeypatch, boot_db):
-    """comm.game_loop up to and including the boot. Every step after the
-    boot is stood in for, and records that it ran."""
+def _pyom_until_boot(monkeypatch, boot_db):
+    """pyom.pyom() up to and including the boot. Since wave 7 (backlog
+    Robustness 9) the boot runs in comm.boot_game, under pyom's one
+    boot-failure wrap, not in comm.game_loop. The game port, the pack
+    code load and the signal handlers are stood in for. Every step after
+    the boot is stood in for, and records that it ran."""
+    import signal
+    import sys
     from types import SimpleNamespace
 
+    from rom24 import pyom
+
     after_boot = []
+    monkeypatch.setattr(sys, "path", list(sys.path))  # pyom() appends the cwd
+    monkeypatch.delenv("PYROM_HARNESS", raising=False)
+    monkeypatch.setattr(comm, "harness_epoch", comm.harness_epoch)
+    monkeypatch.setattr(comm, "harness_passes", comm.harness_passes)
     monkeypatch.setattr(merc, "current_time", merc.current_time)  # tick_clock moves it
     monkeypatch.setattr(merc, "boot_time", merc.boot_time)
     monkeypatch.setattr(comm, "done", True)
+    monkeypatch.setattr(pyom, "TelnetServer", lambda port: SimpleNamespace(port=4000))
+    monkeypatch.setattr(pyom, "init_monitoring", lambda: None)
+    monkeypatch.setattr(signal, "signal", lambda signum, handler: None)
     monkeypatch.setattr(comm.db, "boot_db", boot_db)
     monkeypatch.setattr(comm.instance, "save", lambda: after_boot.append("save"))
     monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: after_boot.append("on_boot"))
     monkeypatch.setattr(comm.lifecycle, "on_shutdown", lambda *a, **k: after_boot.append("on_shutdown"))
-    comm.game_loop(SimpleNamespace(port=4000))
+    pyom.pyom()
     return after_boot
 
 
@@ -866,12 +880,13 @@ def test_a_boot_that_fails_at_the_ceiling_reaches_discord_and_still_fails(
     """Fix round 1. A pfile id of MAX_PFILE_ID puts the counter at the
     ceiling before the areas load, so the first Area(...) raises
     InstanceIdCeilingError, and no guard is around the boot. The boot
-    must still fail (the process exits), but loudly: game_loop reports
-    the error (subsystem "boot") and flushes it to Discord before it
-    raises again. on_boot never runs."""
+    must still fail (the process exits), but loudly: the boot wrap in
+    pyom.pyom() (game_loop's until wave 7) reports the error (subsystem
+    "boot") and flushes it to Discord before it raises again. on_boot
+    never runs."""
     with pytest.raises(instance.InstanceIdCeilingError):
-        _game_loop_until_boot(monkeypatch, _boot_at_the_ceiling(monkeypatch))
-    # Flushed inside game_loop: posted before the error left it.
+        _pyom_until_boot(monkeypatch, _boot_at_the_ceiling(monkeypatch))
+    # Flushed inside pyom.pyom(): posted before the error left it.
     (post,) = discord.posts
     assert post.startswith("🔴 **InstanceIdCeilingError: No instance id is left:")
     assert "subsystem=boot" in post
@@ -883,13 +898,13 @@ def test_a_boot_failure_report_that_fails_does_not_hide_the_boot_error(
     booted_world, monkeypatch, discord, caplog
 ):
     """If the report itself raises, the boot's own error still leaves
-    game_loop, and the report's failure is logged."""
+    pyom.pyom(), and the report's failure is logged."""
 
     def broken(exc, **context):
         raise OSError("notify down")
 
     monkeypatch.setattr(comm.lifecycle.notify, "report_exception", broken)
     with pytest.raises(instance.InstanceIdCeilingError):
-        _game_loop_until_boot(monkeypatch, _boot_at_the_ceiling(monkeypatch))
+        _pyom_until_boot(monkeypatch, _boot_at_the_ceiling(monkeypatch))
     assert "Could not report the boot failure" in caplog.text
     assert discord.drain() == []

@@ -10,16 +10,13 @@ Items left open at the end of wave 6 (`docs/superpowers/plans/2026-10-14-parity-
    - Both are port-only immortal tools (owner rulings 2026-10-12). Stock ROM 2.4b6 has neither. tests/gameplay/test_smoke_all_commands.py keeps both in its DENY list, so no test runs them.
    - Task 1c did not make them work: that would change a reachable path. tabledump would write every table under `settings.DATA_DIR`, and tableload would reload the live tables.
    - Fix, if the owner wants them: call `write_tables.write_tables(ch)` and `read_tables.read_tables(ch)`, with a test that writes into a temporary directory.
-9. **Pre-boot crashes are not reported to Discord** (wave-6 final review; `src/rom24/comm.py` about 1364-1370).
-   - Only `db.boot_db()` is wrapped by `lifecycle.on_boot_failure`. A TelnetServer bind failure, `init_monitoring`, `harness_init` and `lockstep_open` still crash with no report.
-   - Fix sketch: widen the wrap to cover the setup in `pyom()`, so any failure before the game loop is reported once. Size: about 10 lines plus a test.
 
 ## Typing
 
 10. **Type gaps in wave-6 code** (wave-6 final review; for the typing wave).
     - `src/rom24/game_utils.py:706`: `update_wrapper` is called on a union of wrapper types.
     - `src/rom24/miniboa/telnet.py:279`: `wrap: int = None`. Fix: `int | None`.
-    - `src/rom24/pyom.py:81`: the `keep_inactive` assignment.
+    - `src/rom24/pyom.py:90`: the `keep_inactive` assignment.
     - `d.overflowed` and `d.closing` are set on the fly and never declared on TelnetClient. Fix: declare both flags in `TelnetClient.__init__`.
 
 ## Tests and harness

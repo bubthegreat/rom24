@@ -42,11 +42,14 @@ def on_boot(path, *, port, area_count, boot_seconds, now=time.time):
 
 
 def on_boot_failure(exc):
-    """A boot that raises (db.boot_db) runs outside every guard, and the
-    process then exits with the traceback. Report the error (subsystem
-    "boot") and flush it first, so the failure reaches Discord, not only
-    stderr: a crash loop on k8s is otherwise silent. The caller re-raises.
-    Reporting must never hide the boot's own error."""
+    """A boot that raises runs outside every guard, and the process then
+    exits with the traceback. pyom.pyom() calls this once, from the one
+    wrap around every step before the game loop's first pulse (the game
+    port's bind, init_monitoring, comm.boot_game). Report the error
+    (subsystem "boot") and flush it first, so the failure reaches
+    Discord, not only stderr: a crash loop on k8s is otherwise silent.
+    The caller re-raises. Reporting must never hide the boot's own
+    error."""
     logger.critical("Boot failed: %s", exc)
     try:
         notify.report_exception(exc, subsystem="boot")

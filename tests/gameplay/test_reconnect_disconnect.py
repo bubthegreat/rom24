@@ -760,6 +760,8 @@ def test_disconnect_failure_is_reported_to_discord(monkeypatch, booted_world, di
     monkeypatch.setattr(pyom, "TelnetServer", _NoSocketServer)
     monkeypatch.setattr(pyom, "init_monitoring", lambda: None)
     monkeypatch.setattr(pyom, "game_loop", lambda server: None)
+    # The boot runs before the game loop, in comm.boot_game (wave 7).
+    monkeypatch.setattr(pyom.comm, "boot_game", lambda server: None)
     monkeypatch.setattr(pyom.signal, "signal", lambda *args: None)
     monkeypatch.setattr(sys, "path", list(sys.path))
     pyom.pyom()

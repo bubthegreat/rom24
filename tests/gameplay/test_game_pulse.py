@@ -265,6 +265,7 @@ def _run_loop(monkeypatch, passes, pass_ms):
     monkeypatch.setattr(comm, "process_input", lambda: pytest.fail("input outside a pulse"))
     monkeypatch.setattr(update, "update_handler", lambda: pytest.fail("update outside a pulse"))
 
+    comm.boot_game(server)
     comm.game_loop(server)
     return starts, polls
 
@@ -357,6 +358,7 @@ def test_a_wall_clock_step_back_does_not_stall_the_pulse(booted_world, monkeypat
     monkeypatch.setattr(update, "previous_pulse", -1)
     monkeypatch.setattr(comm, "game_pulse", pulse)
 
+    comm.boot_game(server)
     comm.game_loop(server)
 
     assert len(starts) == passes

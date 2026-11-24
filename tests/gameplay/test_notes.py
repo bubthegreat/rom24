@@ -462,6 +462,7 @@ def test_game_loop_boot_prunes_a_400_day_old_note(booted_world, monkeypatch):
     monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: None)
     monkeypatch.setattr(comm.lifecycle, "on_shutdown", lambda *a, **k: None)
 
+    comm.boot_game(SimpleNamespace(port=4000))
     comm.game_loop(SimpleNamespace(port=4000))
 
     assert [n.subject for n in notes.boards[notes.NOTE_NOTE]] == ["fresh"]

@@ -85,7 +85,8 @@ def _recv_exactly(sock, n):
 
 @contextlib.contextmanager
 def _loop(monkeypatch, env):
-    """Run comm.game_loop in a thread, with boot, the save and Discord
+    """Run comm.boot_game, then comm.game_loop, in a thread (pyom.pyom()
+    runs them in that order), with boot, the save and Discord
     stubbed out and game_pulse recording each pass and the clock it saw.
     Yields (events, controller or None, thread). On the way out the loop
     is told to stop and joined, before monkeypatch puts the real game
@@ -122,6 +123,7 @@ def _loop(monkeypatch, env):
 
     def target():
         try:
+            comm.boot_game(server)
             comm.game_loop(server)
         except BaseException as err:  # reported by the test, not lost in the thread
             errors.append(err)
@@ -725,6 +727,7 @@ def test_real_time_keeps_a_client_whose_socket_the_poll_left_full(
     monkeypatch.setattr(server, "poll", poll)
     monkeypatch.setattr(comm, "game_pulse", pulse)
 
+    comm.boot_game(server)
     comm.game_loop(server)
 
     assert len(passes) == 1
