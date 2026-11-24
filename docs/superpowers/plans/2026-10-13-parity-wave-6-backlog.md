@@ -89,13 +89,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Divergences found, not fixed yet
 
-1. **The real-time poll can write to a client whose read just failed** (Task 2; `src/rom24/miniboa/asyncio.py` TelnetServer.poll, the send loop at its end).
-   - Stock clears a failed read from out_set (`FD_CLR`, comm.c 741) and drops its output (`outtop = 0`, 744). So nothing more goes to that socket.
-   - The port's real-time poll reads first, then sends. A client whose read fails in that poll is still in the poll's ready send list, so its waiting output still goes out. The input pass then drops the rest and closes it.
-   - Only a peer that closed its sending side but still reads (a half close) could see this. Output waits in the queue only after a partial send. Lockstep sends nothing in the poll, so the sweeps never see it.
-   - Left out of Task 2: Task 2 covers the lists the poll builds, and this is the list select returns.
-   - Fix: skip an inactive client in that send loop. Size: one line and a real-socket test with a half-closed peer.
-
 ## Not reachable in stock
 
 No work. These are kept for the record.

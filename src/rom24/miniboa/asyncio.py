@@ -494,8 +494,13 @@ class TelnetServer(object):
 
         ## Process sockets with data to send
         for sock_fileno in slist:
-            ## Call the connection's send method
-            self.clients[sock_fileno].socket_send()
+            client = self.clients[sock_fileno]
+            ## A read that failed in this poll took the client out of the
+            ## output set and dropped its output (stock comm.c 741, 744).
+            ## The socket stays open for the game to close (Task 2); only
+            ## the write is skipped.
+            if client.active:
+                client.socket_send()
 
     def _not_open(self, fileno):
         """select.poll gave POLLNVAL for fileno: its socket was closed

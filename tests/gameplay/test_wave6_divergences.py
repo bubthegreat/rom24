@@ -36,3 +36,32 @@ def test_play_list_header_goes_through_stock_capitalize(booted_world):
     finally:
         juke.short_descr = old
         juke.extract()
+
+
+def test_a_failed_read_gets_no_write_in_the_same_poll(net, discord):  # noqa: F811
+    """The peer half-closes (it stops sending but still reads). The poll
+    selects the socket as readable and writable, reads end of file, and
+    must not write the waiting output (comm.c 741, 744). The socket stays
+    open and the game closes the descriptor in the input pass."""
+    server, dial, poll_until, disconnects = net
+    pc = make_pc(name="Halfclose", room_vnum=ROOM)
+    try:
+        peer, d = dial()
+        _play(d, pc)
+        _read(peer)
+        d.send("waiting output\n")
+        assert d.send_pending
+        peer.shutdown(socket.SHUT_WR)
+        server.timeout = 0.2
+        server.poll()
+        assert not d.active and d.input_lost
+        assert _read(peer, wait=0.1) == b"", "the poll wrote to a failed read"
+        # Task 2's behavior is kept: the socket stays open for the game.
+        assert d.sock.fileno() != -1
+        assert d in merc.descriptor_list
+        comm.game_pulse()  # the input pass closes it
+        assert d not in merc.descriptor_list
+        assert _read(peer, wait=0.1) == b""
+        assert discord.drain() == []
+    finally:
+        _gone(pc)
