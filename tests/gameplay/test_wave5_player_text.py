@@ -627,8 +627,15 @@ def death_wiznet(w):
     _listen(w, "mobdeaths")
     w.imp.interpret("string mob wiremob short " + TEXT)
     w.d_wiz.send_buffer = ""
-    fight.damage(w.imp, w.mob, 1000, "bash", merc.DAM_BASH, False)
-    return w.d_wiz.send_buffer, "A ]]b[[ c got toasted by Wireimp at Entrance to Mud School"
+    before = set(instance.items)
+    try:
+        fight.damage(w.imp, w.mob, 1000, "bash", merc.DAM_BASH, False)
+        return w.d_wiz.send_buffer, "A ]]b[[ c got toasted by Wireimp at Entrance to Mud School"
+    finally:
+        # The kill makes a corpse (fight.c raw_kill, make_corpse).
+        for item_id in set(instance.items) - before:
+            if item_id in instance.items:
+                instance.items[item_id].extract()
 
 
 def shop_list(w, monkeypatch):
