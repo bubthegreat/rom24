@@ -1,5 +1,5 @@
 """Parity wave 7 Task 3: the login handoff (wave-7 backlog Robustness 7
-and 8).
+and 8, and the wave-6 deferred minor at handler_pc.py _load_pfile_object).
 
 Stock ROM 2.4b6 has no instance ids. A character who logs in again gets
 their own objects (save.c fread_obj makes a new object for each one the
@@ -23,7 +23,12 @@ Robustness 8: one carried object whose extract raised stopped that free,
 so the objects after it were never freed, and the Pc stayed registered.
 Stock free_char frees every carried object (recycle.c 353-357). Now each
 object's extract is guarded on its own, and each failure is reported.
+
+The minor: Pc._load_pfile_object keeps a live object whose holder id is
+the character's own id. With no id on either side (None == None), a Pc
+with no instance id kept an orphan object, one that no holder names.
 """
+import json
 import os
 
 import pytest
@@ -360,3 +365,36 @@ def test_one_failed_extract_does_not_stop_the_nanny_free(logins, monkeypatch, di
     assert "entity=a small sword (vnum %d)" % SWORD in post
     monkeypatch.setattr(handler_item.Items, "extract", real_extract)
     instance.items[bad].extract()
+
+
+# --- the minor: no id matches no holder -------------------------------------
+
+
+def test_a_pc_with_no_instance_id_keeps_no_orphan_object(logins, discord):
+    """A live object that no one holds (its holder id is None) is not the
+    earlier login's object of a Pc that has no instance id either: None
+    == None is not a match. The pfile's object loads as a copy with a
+    fresh id (wave-5 ruling "an object id held by two pfiles becomes two
+    objects"; stock fread_obj, save.c 1375, makes a new object for each
+    one a pfile holds), and the orphan is left as it was."""
+    _saved_player_carrying(logins, "Idless", 1)
+    with open(os.path.join(handler_pc.pfile_dir("Idless"), "player.json")) as fp:
+        (item_id,) = json.load(fp)["__class__/rom24.handler_pc.Pc"]["inventory"]
+    orphan = handler_item.Items.load(instance_id=item_id, player_name="Idless")
+    orphan._environment = None  # live, and held by no one
+    pc = handler_pc.Pc()  # no pfile and no template: no instance id
+    pc.name = "Idless"
+    assert pc.instance_id is None
+    copies = {}
+
+    obj = pc._load_pfile_object(item_id, False, set(instance.items), copies)
+
+    assert obj is not orphan
+    assert obj.instance_id != item_id
+    assert copies == {item_id: obj.instance_id}
+    assert obj.vnum == orphan.vnum == SWORD
+    assert instance.items[item_id] is orphan
+    assert orphan._environment is None
+    assert discord.drain() == []
+    obj.extract()
+    orphan.extract()

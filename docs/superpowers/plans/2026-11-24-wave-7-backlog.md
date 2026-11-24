@@ -61,7 +61,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 2: no test drives the game's close of a POLLNVAL'd descriptor through comm.process_input (game_pulse closes, pfile saved, no raise).
 - Task 3: notify.py:73 fingerprint uses basename; two packs with same-named bad files on the same line dedupe into one post (use path relative to PACKS_DIR).
 - Task 3: band warning (db.py:169) checks only the walk's highest id, not the tracker; warn on the final counter in init_instance.
-- Task 3: handler_pc.py:577 `live._environment == self.instance_id` matches None == None; add `self.instance_id is not None and`.
 - Task 3: the "could not report the boot failure" path is tested only with report_exception failing, not flush.
 - Task 3b: test_wave6_divergences.py:158 `"a SHINY" not in out` redundant with :157.
 - Task 3b: str.capitalize is Unicode-aware; stock LOWER/UPPER is ASCII (non-ASCII jukebox names only).

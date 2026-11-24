@@ -575,6 +575,9 @@ class Pc(living.Living):
             live is not None
             and item_id in live_before
             and item_id not in copies
+            # A Pc with no id is no object's holder: None == None would keep
+            # an orphan, an object that no holder names.
+            and self.instance_id is not None
             and live._environment == self.instance_id
         ):
             logger.warning(
