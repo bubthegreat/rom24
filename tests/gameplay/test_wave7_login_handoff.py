@@ -21,7 +21,7 @@ old Pc did the same through its `instance.players.get(id)` check.
 
 Robustness 8: one carried object whose extract raised stopped that free,
 so the objects after it were never freed, and the Pc stayed registered.
-Stock free_char frees every carried object (recycle.c 353-357). Now each
+Stock free_char frees every carried object (recycle.c 355-359). Now each
 object's extract is guarded on its own, and each failure is reported.
 
 The minor: Pc._load_pfile_object keeps a live object whose holder id is
@@ -333,7 +333,7 @@ def _saved_player_carrying(logins, name, count):
 
 def test_one_failed_extract_does_not_stop_the_nanny_free(logins, monkeypatch, discord):
     """A login dropped at the MOTD carries two objects, and the first
-    one's extract raises. Stock free_char (recycle.c 353-357) frees every
+    one's extract raises. Stock free_char (recycle.c 355-359) frees every
     carried object, so the second one is still extracted, and the free
     goes on to unregister the Pc. The one failure is reported once, and
     the report names the object and the character."""

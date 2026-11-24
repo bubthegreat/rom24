@@ -869,7 +869,7 @@ def _free_unplaced_character(ch):
         if item is None:
             continue
         # Stock free_char extracts every carried object (recycle.c
-        # 353-357). One whose extract raises is reported (Discord, naming
+        # 355-359). One whose extract raises is reported (Discord, naming
         # the object and this character) and left; the rest are still
         # freed, and so is the character (wave-7 backlog Robustness 8).
         with boundary.guard("free_char", ch=ch, entity=item, trips=False):

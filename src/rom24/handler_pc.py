@@ -625,8 +625,10 @@ class Pc(living.Living):
         inventory, and the old Pc is made inert: it lists nothing and has
         no id, so comm._free_unplaced_character finds nothing to free.
         Stock has no ids: a character who logs in again gets their own
-        objects (save.c fread_obj 1375), and a dropped login's free_char
-        (recycle.c 342-381) frees only that login's own character.
+        objects (save.c fread_obj 1375). Stock free_char marks a freed
+        character invalid (INVALIDATE, recycle.c 379), so a second
+        free_char of it returns at once (349-350); the inert old Pc is the
+        port's form of that.
 
         This runs before instance_setup registers this Pc, so the entry
         under this id is still the earlier login's Pc, if any."""
