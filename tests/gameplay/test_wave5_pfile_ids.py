@@ -801,3 +801,72 @@ def test_an_id_just_below_the_warning_band_does_not_warn(booted_world, monkeypat
     _stub_here("Bandedge", band)
     assert _boot_counter(monkeypatch) == band
     assert "ids are left" not in caplog.text
+
+
+def _boot_at_the_ceiling(monkeypatch):
+    """A stand-in for db.boot_db (the real one is not idempotent): its
+    counter setup (db.init_instance) reads a pfile id of exactly
+    MAX_PFILE_ID, then load_areas_json's first step makes the first
+    area, as the real boot does (area_loader_json.load_areas_json)."""
+    from rom24 import world_classes
+
+    _stub_here("Ceilboot", db.MAX_PFILE_ID)
+    first_area = next(iter(instance.area_templates.values()))
+
+    def boot_db():
+        assert _boot_counter(monkeypatch) == db.MAX_PFILE_ID
+        world_classes.Area(first_area)
+
+    return boot_db
+
+
+def _game_loop_until_boot(monkeypatch, boot_db):
+    """comm.game_loop up to and including the boot. Every step after the
+    boot is stood in for, and records that it ran."""
+    from types import SimpleNamespace
+
+    after_boot = []
+    monkeypatch.setattr(merc, "current_time", merc.current_time)  # tick_clock moves it
+    monkeypatch.setattr(merc, "boot_time", merc.boot_time)
+    monkeypatch.setattr(comm, "done", True)
+    monkeypatch.setattr(comm.db, "boot_db", boot_db)
+    monkeypatch.setattr(comm.instance, "save", lambda: after_boot.append("save"))
+    monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: after_boot.append("on_boot"))
+    monkeypatch.setattr(comm.lifecycle, "on_shutdown", lambda *a, **k: after_boot.append("on_shutdown"))
+    comm.game_loop(SimpleNamespace(port=4000))
+    return after_boot
+
+
+def test_a_boot_that_fails_at_the_ceiling_reaches_discord_and_still_fails(
+    booted_world, monkeypatch, discord
+):
+    """Fix round 1. A pfile id of MAX_PFILE_ID puts the counter at the
+    ceiling before the areas load, so the first Area(...) raises
+    InstanceIdCeilingError, and no guard is around the boot. The boot
+    must still fail (the process exits), but loudly: game_loop reports
+    the error (subsystem "boot") and flushes it to Discord before it
+    raises again. on_boot never runs."""
+    with pytest.raises(instance.InstanceIdCeilingError):
+        _game_loop_until_boot(monkeypatch, _boot_at_the_ceiling(monkeypatch))
+    # Flushed inside game_loop: posted before the error left it.
+    (post,) = discord.posts
+    assert post.startswith("🔴 **InstanceIdCeilingError: No instance id is left:")
+    assert "subsystem=boot" in post
+    assert instance.max_instance_id == db.MAX_PFILE_ID
+    assert discord.drain() == [post]
+
+
+def test_a_boot_failure_report_that_fails_does_not_hide_the_boot_error(
+    booted_world, monkeypatch, discord, caplog
+):
+    """If the report itself raises, the boot's own error still leaves
+    game_loop, and the report's failure is logged."""
+
+    def broken(exc, **context):
+        raise OSError("notify down")
+
+    monkeypatch.setattr(comm.lifecycle.notify, "report_exception", broken)
+    with pytest.raises(instance.InstanceIdCeilingError):
+        _game_loop_until_boot(monkeypatch, _boot_at_the_ceiling(monkeypatch))
+    assert "Could not report the boot failure" in caplog.text
+    assert discord.drain() == []

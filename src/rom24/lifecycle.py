@@ -41,6 +41,21 @@ def on_boot(path, *, port, area_count, boot_seconds, now=time.time):
     )
 
 
+def on_boot_failure(exc):
+    """A boot that raises (db.boot_db) runs outside every guard, and the
+    process then exits with the traceback. Report the error (subsystem
+    "boot") and flush it first, so the failure reaches Discord, not only
+    stderr: a crash loop on k8s is otherwise silent. The caller re-raises.
+    Reporting must never hide the boot's own error."""
+    logger.critical("Boot failed: %s", exc)
+    try:
+        notify.report_exception(exc, subsystem="boot")
+        if not notify.flush(SHUTDOWN_FLUSH_SECONDS):
+            logger.warning("The boot failure report may not have been delivered.")
+    except Exception:  # noqa: BLE001 - the boot's own error must still propagate
+        logger.warning("Could not report the boot failure.", exc_info=True)
+
+
 def on_shutdown(path, reason):
     try:
         os.remove(path)

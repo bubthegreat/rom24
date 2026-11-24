@@ -1361,7 +1361,13 @@ def game_loop(server):
     # under the harness clock (act_info.c 1706-1709).
     merc.boot_time = merc.current_time
     lockstep_open()
-    db.boot_db()
+    try:
+        db.boot_db()
+    except Exception as exc:
+        # No guard can contain a failed boot: the process still exits.
+        # Report it to Discord first (wave-6 Task 3 fix round 1).
+        lifecycle.on_boot_failure(exc)
+        raise
 
     boot_time = time.time()
     # boot_snapshot = sysutils.ResourceSnapshot()
