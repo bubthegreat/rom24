@@ -1142,8 +1142,8 @@ class Pc(living.Living):
             sn = const.skill_table[sn]
 
         if (
-            self.level < sn.skill_level[self.guild.name]  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
-            or sn.rating[self.guild.name] == 0  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+            self.level < sn.skill_level[self.guild.name]  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
+            or sn.rating[self.guild.name] == 0  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
             or self.learned.get(sn.name, 0) == 0  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
             or self.learned[sn.name] == 100  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
         ):
@@ -1151,7 +1151,7 @@ class Pc(living.Living):
 
         # check to see if the character has a chance to learn */
         chance = 10 * const.int_app[self.stat(merc.STAT_INT)].learn
-        chance = game_utils.c_div(chance, multiplier * sn.rating[self.guild.name] * 4)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+        chance = game_utils.c_div(chance, multiplier * sn.rating[self.guild.name] * 4)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
         chance += self.level
 
         if game_utils.number_range(1, 1000) > chance:
@@ -1164,7 +1164,7 @@ class Pc(living.Living):
             if game_utils.number_percent() < chance:
                 self.send("You have become better at %s!\n" % sn.name)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
                 self.learned[sn.name] += 1  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
-                update.gain_exp(self, 2 * sn.rating[self.guild.name])  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+                update.gain_exp(self, 2 * sn.rating[self.guild.name])  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
         else:
             chance = max(5, min(game_utils.c_div(self.learned[sn.name], 2), 30))  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
             if game_utils.number_percent() < chance:
@@ -1174,7 +1174,7 @@ class Pc(living.Living):
                 )
                 self.learned[sn.name] += game_utils.number_range(1, 3)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
                 self.learned[sn.name] = min(self.learned[sn.name], 100)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
-                update.gain_exp(self, 2 * sn.rating[self.guild.name])  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+                update.gain_exp(self, 2 * sn.rating[self.guild.name])  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses. A Pc also has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
 
     # Npc.interpret runs Pc.interpret, which calls this, for a mob too.
     def check_social(ch: Living, command: str, argument: str) -> bool:
