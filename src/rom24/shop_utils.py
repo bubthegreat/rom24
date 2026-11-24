@@ -72,16 +72,16 @@ def get_cost(keeper, item, fBuy):
         return 0
     pShop = instance.npc_templates[keeper.vnum].pShop
     if fBuy:
-        cost = game_utils.c_div(item.cost * pShop.profit_buy, 100)
+        cost = game_utils.c_div(item.cost * pShop.profit_buy, 100)  # ty: ignore[missing-union-attribute] pShop is a Shop here: the test above returned 0 for None
     else:
         cost = 0
         # buy_type holds legacy numeric item-type codes; item_type is a string.
         # Translate each code before comparing (pass strings through unchanged
         # in case an area already stored them that way).
-        for itype in pShop.buy_type.values():
+        for itype in pShop.buy_type.values():  # ty: ignore[missing-union-attribute] pShop is a Shop here: the test above returned 0 for None
             wanted = merc.item_type_number.get(itype, itype)
             if item.item_type == wanted:
-                cost = game_utils.c_div(item.cost * pShop.profit_sell, 100)
+                cost = game_utils.c_div(item.cost * pShop.profit_sell, 100)  # ty: ignore[missing-union-attribute] pShop is a Shop here: the test above returned 0 for None
                 break
 
         if not item.flags.sell_extract:

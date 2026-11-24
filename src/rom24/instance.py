@@ -23,16 +23,31 @@ Likewise you can effect a change TO mob from accessing either dict:
 'bob'
 """
 
+from __future__ import annotations
+
 import os
 import json
 from collections import OrderedDict, namedtuple
 import re
 import logging
-from typing import *
+from typing import TYPE_CHECKING, Any
 
 logger = logging.getLogger(__name__)
 
 from rom24 import settings
+
+if TYPE_CHECKING:
+    from rom24.handler_game import HELP_DATA, SOCIAL_DATA
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
+    from rom24.living import Living
+    from rom24.world_classes import Area, Reset, Shop
+
+    # Everything Instancer.instancer() files in global_instances: the
+    # characters (Pc, Npc), objects, rooms and areas.
+    type GameObject = Living | Items | Room | Area
 
 
 max_instance_id = 0
@@ -49,43 +64,46 @@ MAX_PFILE_ID = 10**18 - 1
 class InstanceIdCeilingError(RuntimeError):
     """instancer() has no id left at or below MAX_PFILE_ID."""
 
-area_templates: Dict[str, Any] = {}
-item_templates: Dict[str, Any] = {}
-room_templates: Dict[str, Any] = {}
-npc_templates: Dict[str, Any] = {}
-shop_templates: Dict[str, Any] = {}
+# The templates (stock's index data): an area's by its name, the rest by vnum.
+area_templates: dict[str, Area] = {}
+item_templates: dict[int, Items] = {}
+room_templates: dict[int, Room] = {}
+npc_templates: dict[int, Npc] = {}
+shop_templates: dict[int, Shop] = {}  # by the keeper's vnum
 
-global_instances: Dict[
-    int, Any
+global_instances: dict[
+    int, GameObject
 ] = {}  # This is the global instance list, the heart of the game data set
 
-areas: Dict[str, Any] = {}
-items: Dict[int, Any] = {}
-rooms: Dict[str, Any] = {}
-npcs: Dict[str, Any] = {}
-shops: Dict[str, Any] = {}
-players: Dict[str, Any] = {}
-characters: Dict[str, Any] = {}  # This is PC and NPC combined
+# The live instances, by instance id.
+areas: dict[int, Area] = {}
+items: dict[int, Items] = {}
+rooms: dict[int, Room] = {}
+npcs: dict[int, Npc] = {}
+shops: dict[int, Shop] = {}  # nothing fills it
+players: dict[int, Pc] = {}
+characters: dict[int, Living] = {}  # This is PC and NPC combined
 
-helps: Dict[str, Any] = {}
-socials: Dict[str, Any] = {}
-resets: Dict[str, Any] = {}
+# By keyword or name.
+helps: dict[str, HELP_DATA] = {}
+socials: dict[str, SOCIAL_DATA] = {}
+resets: dict[int, Reset] = {}  # nothing fills it
 
 # Contains lists of instances,
-# Key: string VNUM
+# Key: VNUM (an area's and a player's by name)
 # Value: list Instance_ID of object associated with Key:VNUM
-instances_by_area: Dict[str, Any] = {}
-instances_by_item: Dict[str, Any] = {}
-instances_by_room: Dict[str, Any] = {}
-instances_by_npc: Dict[str, Any] = {}
-instances_by_shop: Dict[str, Any] = {}
-instances_by_player: Dict[str, Any] = {}
+instances_by_area: dict[str, list[int]] = {}
+instances_by_item: dict[int, list[int]] = {}
+instances_by_room: dict[int, list[int]] = {}
+instances_by_npc: dict[int, list[int]] = {}
+instances_by_shop: dict[int, list[int]] = {}  # nothing fills it
+instances_by_player: dict[str, list[int]] = {}
 
 # Things to omit from instances that are in templates.
-not_to_instance: list = []
+not_to_instance: list[str] = []
 
 
-def isnamedtuple(obj):
+def isnamedtuple(obj: object) -> bool:
     """
     Named Tuples look, to python, like a normal tuple, so we have to poke around
     their innards a bit to see if they're actually the fancy version.
@@ -103,7 +121,7 @@ def isnamedtuple(obj):
     )
 
 
-def to_json(data):
+def to_json(data: Any) -> object:  # noqa: ANN401 the JSON codec: json.dumps's default hook hands in any object
     """
     This function takes an arbitrary data object and attempts to return a JSON
     compatible dict-based structure, which from_json() can use to recreate the
@@ -160,7 +178,7 @@ def to_json(data):
     raise TypeError("Type %r not data-serializable" % type(data))
 
 
-def from_json(data):
+def from_json(data: Any) -> Any:  # noqa: ANN401 the JSON codec: json.load's object_hook hands in any decoded value, and gives back any saved object
     """
     This function takes a JSON-encoded string and returns the original object
     it represents.
@@ -216,7 +234,7 @@ def from_json(data):
     return data
 
 
-def save():
+def save() -> None:
     # Only persist players - areas, rooms, NPCs, and items are ephemeral
     # This significantly speeds up save times and we're okay with losing
     # intermediate mob state on crashes/reboots
@@ -229,7 +247,7 @@ def save():
         players[i].save(force=True)
 
 
-def load():
+def load() -> None:
     filename = os.path.join(settings.INSTANCE_DIR, "list.json")
     if os.path.isfile(filename):
         with open(filename, "r") as fp:
@@ -249,7 +267,9 @@ def load():
 
 
 class Instancer:
-    def __init__(self):
+    instance_id: int | None
+
+    def __init__(self) -> None:
         """Here is the backbone of our instancing. This function takes the global instance
         number and increments it. After dealing with the dicts for our objects, we will save
         the global instance number to a file, which will be important later when persistence
@@ -270,7 +290,7 @@ class Instancer:
         super().__init__()
         self.instance_id = None
 
-    def instancer(self):
+    def instancer(self) -> None:
         global max_instance_id, global_instances
         # Never hand out an id above MAX_PFILE_ID: the next boot's walk
         # would ignore it, and count on from below it. The counter does

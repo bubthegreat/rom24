@@ -156,7 +156,7 @@ def IS_AWAKE(ch: Living) -> bool:
 def GET_AC(ch: Living, ptype: int) -> int:
     from rom24.const import dex_app
 
-    return ch.armor[ptype] + (  # ty: ignore[unsound-return] Living is untyped until Row 9: ch.armor's items read as Unknown
+    return ch.armor[ptype] + (
         dex_app[ch.stat(merc.STAT_DEX)].defensive if IS_AWAKE(ch) else 0
     )
 
@@ -164,17 +164,17 @@ def GET_AC(ch: Living, ptype: int) -> int:
 def GET_HITROLL(ch: Living) -> int:
     from rom24.const import str_app
 
-    return ch.hitroll + str_app[ch.stat(merc.STAT_STR)].tohit  # ty: ignore[unsound-return] Living is untyped until Row 9: ch.hitroll reads as int | Unknown
+    return ch.hitroll + str_app[ch.stat(merc.STAT_STR)].tohit
 
 
 def GET_DAMROLL(ch: Living) -> int:
     from rom24.const import str_app
 
-    return ch.damroll + str_app[ch.stat(merc.STAT_STR)].todam  # ty: ignore[unsound-return] Living is untyped until Row 9: ch.damroll reads as int | Unknown
+    return ch.damroll + str_app[ch.stat(merc.STAT_STR)].todam
 
 
 def IS_OUTSIDE(ch: Living) -> bool:
-    return not IS_SET(ch.in_room.room_flags, merc.ROOM_INDOORS)
+    return not IS_SET(ch.in_room.room_flags, merc.ROOM_INDOORS)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock IS_OUTSIDE (merc.h 1837) reads the NULL in_room's room_flags
 
 
 def WAIT_STATE(ch: Living, npulse: int) -> None:
@@ -186,7 +186,7 @@ def DAZE_STATE(ch: Living, npulse: int) -> None:
 
 
 def get_carry_weight(ch: Living) -> int:
-    return ch.carry_weight + (game_utils.c_div(ch.silver, 10) + game_utils.c_div(ch.gold * 2, 5))  # ty: ignore[unsound-return] Living is untyped until Row 9: ch.carry_weight reads as int | Unknown
+    return ch.carry_weight + (game_utils.c_div(ch.silver, 10) + game_utils.c_div(ch.gold * 2, 5))
 
 
 # Object macros.

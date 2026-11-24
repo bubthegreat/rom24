@@ -60,7 +60,7 @@ def do_owhere(ctx):
                 number,
                 terminal.as_typed(item.short_descr),
                 in_room.name,
-                in_room.vnum,
+                in_room.vnum,  # ty: ignore[missing-union-attribute] in_room is a Room here: only a Room sets is_room (the test above)
             )
         else:
             buf = "%3d) %s is somewhere\n" % (number, terminal.as_typed(item.short_descr))

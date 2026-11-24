@@ -646,7 +646,7 @@ class Items(
         if self.vnum not in instance.instances_by_item.keys():
             instance.instances_by_item[self.vnum] = [self.instance_id]
         else:
-            instance.instances_by_item[self.vnum] += [self.instance_id]
+            instance.instances_by_item[self.vnum] += [self.instance_id]  # ty: ignore[unsupported-operator] instance_setup runs only with an id (__init__ checks it first); a None id would be listed, as before
 
     def instance_destructor(self):
         instance.instances_by_item[self.vnum].remove(self.instance_id)
@@ -922,12 +922,12 @@ class Items(
                 # logger.error('Item %d is in Item %d\'s inventory, but does not exist?', item_id, self.instance_id)
                 continue
             item = instance.global_instances[item_id]
-            item.save(
-                is_equipped=is_equipped,
-                in_inventory=in_inventory,
-                player_name=player_name,
+            item.save(  # ty: ignore[missing-union-attribute] an object holds only objects, and an id is never reused, so item is an Items here
+                is_equipped=is_equipped,  # ty: ignore[unknown-argument] an object holds only objects, and an id is never reused, so item is an Items here
+                in_inventory=in_inventory,  # ty: ignore[unknown-argument] an object holds only objects, and an id is never reused, so item is an Items here
+                player_name=player_name,  # ty: ignore[unknown-argument] an object holds only objects, and an id is never reused, so item is an Items here
                 force=force,
-                keep=keep,
+                keep=keep,  # ty: ignore[unknown-argument] an object holds only objects, and an id is never reused, so item is an Items here
             )
 
     @classmethod

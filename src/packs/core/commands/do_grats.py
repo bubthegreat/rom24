@@ -35,8 +35,8 @@ def do_grats(ctx):
             if (
                 d.is_connected(nanny.con_playing)
                 and d.character != ch
-                and not victim.comm.is_set(merc.COMM_NOGRATS)
-                and not victim.comm.is_set(merc.COMM_QUIET)
+                and not victim.comm.is_set(merc.COMM_NOGRATS)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which has a character; handler_ch.CH gives None only for one with none
+                and not victim.comm.is_set(merc.COMM_QUIET)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which has a character; handler_ch.CH gives None only for one with none
             ):
                 handler_game.act(
                     "$n grats '$t'",

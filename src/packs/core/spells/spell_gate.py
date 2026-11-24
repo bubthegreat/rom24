@@ -70,7 +70,7 @@ def spell_gate(ctx):
             "$n steps through a gate and vanishes.", pet, None, None, merc.TO_ROOM
         )
         pet.send("You step through a gate and vanish.\n")
-        pet.in_room.get(pet)
+        pet.in_room.get(pet)  # ty: ignore[missing-union-attribute] the pet is in a room (it followed ch, gate_pet tests that); a None raises AttributeError, as before
         ch.in_room.put(pet)
         handler_game.act(
             "$n has arrived through a gate.", pet, None, None, merc.TO_ROOM

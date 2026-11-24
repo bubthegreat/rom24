@@ -111,7 +111,7 @@ class Room(
             )
         if instance_object.is_living:
             if not instance_object.is_npc():
-                self.in_area.add_pc(instance_object)
+                self.in_area.add_pc(instance_object)  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
             if (
                 instance_object.slots.light
                 and instance_object.slots.light.value[2] != 0
@@ -143,7 +143,7 @@ class Room(
             )
         if instance_object.is_living:
             if not instance_object.is_npc():
-                self.in_area.remove_pc(instance_object)
+                self.in_area.remove_pc(instance_object)  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
             if (
                 instance_object.slots.light
                 and instance_object.slots.light.value[2] != 0
@@ -181,7 +181,7 @@ class Room(
         if self.vnum not in instance.instances_by_room.keys():
             instance.instances_by_room[self.vnum] = [self.instance_id]
         else:
-            instance.instances_by_room[self.vnum] += [self.instance_id]
+            instance.instances_by_room[self.vnum] += [self.instance_id]  # ty: ignore[unsupported-operator] instance_setup runs only with an id (__init__ checks it first); a None id would be listed, as before
 
     def instance_destructor(self):
         instance.instances_by_room[self.vnum].remove(self.instance_id)
@@ -286,12 +286,12 @@ class Room(
         else:
             top_dir = settings.AREA_DIR
             number = self.vnum
-        if self.in_area.instance_id:
-            area_number = self.in_area.instance_id
+        if self.in_area.instance_id:  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
+            area_number = self.in_area.instance_id  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
         else:
-            area_number = self.in_area.index
+            area_number = self.in_area.index  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
         pathname = os.path.join(
-            top_dir, "%d-%s" % (area_number, self.in_area.name), "rooms"
+            top_dir, "%d-%s" % (area_number, self.in_area.name), "rooms"  # ty: ignore[missing-union-attribute] a room is in an area (area_loader_json makes each room's holder its area); a None raises AttributeError, as before
         )
 
         os.makedirs(pathname, 0o755, True)

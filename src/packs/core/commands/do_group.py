@@ -31,7 +31,7 @@ def do_group(ctx):
                     "[[%2d %s]] %s %4d/%4d hp %4d/%4d mana %4d/%4d mv %5d xp\n"
                     % (
                         gch.level,
-                        "Mob" if state_checks.IS_NPC(gch) else gch.guild.who_name,
+                        "Mob" if state_checks.IS_NPC(gch) else gch.guild.who_name,  # ty: ignore[missing-union-attribute] a player (not IS_NPC) has a guild once nanny's class choice set it; None raises AttributeError, as before
                         terminal.as_typed("%-16s" % state_checks.PERS(gch, ch).capitalize()),
                         gch.hit,
                         gch.max_hit,

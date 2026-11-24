@@ -34,8 +34,8 @@ def do_shout(ctx):
         if (
             d.is_connected(nanny.con_playing)
             and d.character != ch
-            and not victim.comm.is_set(merc.COMM_SHOUTSOFF)
-            and not state_checks.IS_SET(victim.comm, merc.COMM_QUIET)
+            and not victim.comm.is_set(merc.COMM_SHOUTSOFF)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which has a character; handler_ch.CH gives None only for one with none
+            and not state_checks.IS_SET(victim.comm, merc.COMM_QUIET)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which has a character; handler_ch.CH gives None only for one with none
         ):
             handler_game.act("$n shouts '$t'", ch, argument, d.character, merc.TO_VICT)
 

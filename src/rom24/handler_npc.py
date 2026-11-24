@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 import copy
 import os
 import hashlib
 import time
 import logging
 import json
+from typing import TYPE_CHECKING, Any, Self, override
 
 logger = logging.getLogger(__name__)
 
@@ -17,8 +20,37 @@ from rom24 import interp
 from rom24 import game_utils
 from rom24 import merc
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from rom24.world_classes import Shop
+
 
 class Npc(living.Living):
+    vnum: int
+    memory: None
+    # The template holds the spec's name (special.spec_table's key); a mob
+    # made from it holds the function (object_creator.create_mobile).
+    spec_fun: str | Callable[[Npc], bool] | None
+    new_format: bool
+    off_flags: bit.Bit
+    damage: list[int]
+    start_pos: int
+    default_pos: int
+    hit_dice: list[int]
+    mana_dice: list[int]
+    dam_dice: list[int]
+    template_wealth: int
+    wealth: int  # the template's (area data); create_mobile rolls a mob's
+    count: int
+    killed: int
+    pShop: Shop | None
+    # A mob made from a template (stock new_char), or a saved mob.
+    logon: int
+    played: int
+    _last_saved: float | None
+    _md5: str | None
+
     template_count = 0
     instance_count = 0
     # Stock recycle.c new_char (line 322) gives every character, mobs too,
@@ -26,7 +58,7 @@ class Npc(living.Living):
     # A class default, so it is not saved with the mob.
     lines = merc.PAGELEN
 
-    def __init__(self, template=None, **kwargs):
+    def __init__(self, template: Npc | None = None, **kwargs: object) -> None:
         super().__init__()
         # self.is_npc = True
         self.vnum = 0  # Needs to come before the template to setup the instance
@@ -72,9 +104,9 @@ class Npc(living.Living):
         self._last_saved = None
         self._md5 = None
 
-    def __del__(self):
+    def __del__(self) -> None:
         try:
-            logger.trace("Freeing %s" % str(self))
+            logger.trace("Freeing %s" % str(self))  # ty: ignore[missing-attribute] the standard Logger has no trace, so this raises and the except returns: no __del__ body runs (wave-7 backlog, "Every __del__ stops at its first line")
             if self.instance_id:
                 Npc.instance_count -= 1
                 if instance.characters.get(self.instance_id, None):
@@ -84,7 +116,8 @@ class Npc(living.Living):
         except:
             return
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         if self.instance_id:
             return "<NPC Instance: %s ID %d template %d>" % (
                 self.short_descr,
@@ -94,22 +127,23 @@ class Npc(living.Living):
         else:
             return "<NPC Template: %s:%s>" % (self.short_descr, self.vnum)
 
-    def instance_setup(self):
-        instance.global_instances[self.instance_id] = self
-        instance.npcs[self.instance_id] = self
-        instance.characters[self.instance_id] = self
+    def instance_setup(self) -> None:
+        instance.global_instances[self.instance_id] = self  # ty: ignore[invalid-assignment] only a registered NPC gets here, with an id (__init__ calls this only with one); a None id would use the None key, as before
+        instance.npcs[self.instance_id] = self  # ty: ignore[invalid-assignment] only a registered NPC gets here, with an id (__init__ calls this only with one); a None id would use the None key, as before
+        instance.characters[self.instance_id] = self  # ty: ignore[invalid-assignment] only a registered NPC gets here, with an id (__init__ calls this only with one); a None id would use the None key, as before
         if self.vnum not in instance.instances_by_npc.keys():
-            instance.instances_by_npc[self.vnum] = [self.instance_id]
+            instance.instances_by_npc[self.vnum] = [self.instance_id]  # ty: ignore[invalid-assignment] only a registered NPC gets here, with an id (__init__ calls this only with one); a None id would use the None key, as before
         else:
-            instance.instances_by_npc[self.vnum] += [self.instance_id]
+            instance.instances_by_npc[self.vnum] += [self.instance_id]  # ty: ignore[unsupported-operator] only a registered NPC gets here, with an id (__init__ calls this only with one); a None id would use the None key, as before
 
-    def instance_destructor(self):
-        instance.instances_by_npc[self.vnum].remove(self.instance_id)
-        del instance.npcs[self.instance_id]
-        del instance.characters[self.instance_id]
-        del instance.global_instances[self.instance_id]
+    @override
+    def instance_destructor(self) -> None:
+        instance.instances_by_npc[self.vnum].remove(self.instance_id)  # ty: ignore[invalid-argument-type] only a registered NPC gets here, with an id (each caller checks it is registered); a None id would use the None key, as before
+        del instance.npcs[self.instance_id]  # ty: ignore[invalid-argument-type] only a registered NPC gets here, with an id (each caller checks it is registered); a None id would use the None key, as before
+        del instance.characters[self.instance_id]  # ty: ignore[invalid-argument-type] only a registered NPC gets here, with an id (each caller checks it is registered); a None id would use the None key, as before
+        del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] only a registered NPC gets here, with an id (each caller checks it is registered); a None id would use the None key, as before
 
-    def interpret(self, argument):
+    def interpret(self, argument: str) -> None:
         """Stock interp.c interpret (367-511) is one function for every
         character: an NPC also logs (fLogAll, LOG_ALWAYS), is snooped
         through a switched descriptor, and uses socials (force, order,
@@ -120,13 +154,14 @@ class Npc(living.Living):
         return handler_pc.Pc.interpret(self, argument)
 
     # Serialization
-    def to_json(self, outer_encoder=None):
+    @override
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 9).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -141,7 +176,10 @@ class Npc(living.Living):
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    @override
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 9).
@@ -153,7 +191,7 @@ class Npc(living.Living):
             return cls(**tmp_data)
         return data
 
-    def save(self, force: bool = False):
+    def save(self, force: bool = False) -> None:
         if self._last_saved is None:
             self._last_saved = time.time() - settings.SAVE_LIMITER - 2
         if not force and time.time() < self._last_saved + settings.SAVE_LIMITER:
@@ -165,12 +203,12 @@ class Npc(living.Living):
         else:
             top_dir = settings.AREA_DIR
             number = self.vnum
-        if self.in_area.instance_id:
-            area_number = self.in_area.instance_id
+        if self.in_area.instance_id:  # ty: ignore[missing-union-attribute] a mob in no area raises AttributeError here, as before (nothing saves a mob today: instance.save saves players only)
+            area_number = self.in_area.instance_id  # ty: ignore[missing-union-attribute] a mob in no area raises AttributeError here, as before (nothing saves a mob today: instance.save saves players only)
         else:
-            area_number = self.in_area.index
+            area_number = self.in_area.index  # ty: ignore[missing-union-attribute] a mob in no area raises AttributeError here, as before (nothing saves a mob today: instance.save saves players only)
         pathname = os.path.join(
-            top_dir, "%d-%s" % (area_number, self.in_area.name), "npcs"
+            top_dir, "%d-%s" % (area_number, self.in_area.name), "npcs"  # ty: ignore[missing-union-attribute] a mob in no area raises AttributeError here, as before (nothing saves a mob today: instance.save saves players only)
         )
 
         os.makedirs(pathname, 0o755, True)
@@ -199,7 +237,7 @@ class Npc(living.Living):
                 item.save(is_equipped=True, force=force)
 
     @classmethod
-    def load(cls, vnum: int = None, instance_id: int = None):
+    def load(cls, vnum: int | None = None, instance_id: int | None = None) -> Npc | None:
         if instance_id:
             if instance_id in instance.characters:
                 logger.warning("Instance %d of npc already loaded!", instance_id)

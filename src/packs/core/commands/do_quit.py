@@ -45,7 +45,7 @@ def do_quit(ctx):
     for d in merc.descriptor_list[:]:
         tch = handler_ch.CH(d)
         if tch and getattr(tch, "id", None) == id:
-            tch.extract(True)
+            tch.extract(True)  # ty: ignore[missing-union-attribute] a CharDummy has no id (the getattr above gives None), so only a Living with this id gets here
             comm.close_socket(d)
     return
 

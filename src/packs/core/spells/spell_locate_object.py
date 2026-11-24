@@ -63,7 +63,7 @@ def spell_locate_object(ctx):
             # Stock prints in_room->vnum ("[[" / "]]" are the port's colour
             # escapes for "[" / "]").
             if ch.is_immortal() and room is not None:
-                buf = "one is in %s [[Room %d]]\n" % (room.name, room.vnum)
+                buf = "one is in %s [[Room %d]]\n" % (room.name, room.vnum)  # ty: ignore[missing-union-attribute] room is a Room here: only a Room sets is_room (the test above)
             else:
                 # magic.c 3622-3625
                 buf = "one is in %s\n" % ("somewhere" if room is None else room.name)

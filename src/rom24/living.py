@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast, override
 
 logger = logging.getLogger(__name__)
 
@@ -19,8 +22,31 @@ from rom24 import immortal
 from rom24 import environment
 from rom24 import state_checks
 
+if TYPE_CHECKING:
+    import collections
+    from collections.abc import Iterable
+    from typing import Protocol
 
-def index_affects(item):
+    from rom24.handler_item import Items
+    from rom24.handler_room import Room
+    from rom24.nanny import CharDummy
+
+    class Descriptor(Protocol):
+        """The part of a connection (miniboa TelnetClient) a character reads.
+        comm.py sets character, original and snoop_by on each one (stock
+        descriptor_data)."""
+
+        # None before a name is given; nanny's CharDummy until the password
+        # loads the pfile; then the character.
+        character: Living | CharDummy | None
+        # The immortal's own character while switched into a mob.
+        original: Living | None
+        snoop_by: Descriptor | None
+
+        def send(self, text: str) -> None: ...
+
+
+def index_affects(item: Items) -> list[handler_game.AFFECT_DATA]:
     """The index affects an object gives: pIndexData->affected while the
     object is not enchanted (stock handler.c 530, 600, 1071, 1604, 1644),
     and none once it is (affect_enchant has copied them into its own
@@ -32,7 +58,14 @@ def index_affects(item):
 
 
 class Grouping:
-    def __init__(self):
+    # Each an instance id.
+    master: int | None
+    leader: int | None
+    pet: int | None
+    group: int | None  # an NPC's group number (stock group)
+    _clan: str
+
+    def __init__(self) -> None:
         super().__init__()
         self.master = None
         self.leader = None
@@ -44,7 +77,7 @@ class Grouping:
     # * (1) A ~ A
     # * (2) if A ~ B then B ~ A
     # * (3) if A ~ B  and B ~ C, then A ~ C
-    def is_same_group(self, bch):
+    def is_same_group(self: Living, bch: Living | None) -> bool:
         if self is None or bch is None:
             return False
 
@@ -57,19 +90,19 @@ class Grouping:
         return self == bch
 
     @property
-    def clan(self):
+    def clan(self) -> tables.clan_type:
         try:
             return tables.clan_table[self._clan]
         except KeyError as e:
             return tables.clan_table[""]
 
     @clan.setter
-    def clan(self, value):
+    def clan(self, value: str) -> None:
         if value not in tables.clan_table.keys():
             return
         self._clan = value
 
-    def is_friend(ch, victim):
+    def is_friend(ch: Living, victim: Living) -> bool:
         """Stock handler.c is_friend 50-91 ("friend stuff -- for NPC's
         mostly"). Stock never calls it; the port had no copy."""
         if ch.is_same_group(victim):
@@ -77,19 +110,19 @@ class Grouping:
         if not ch.is_npc():
             return False
         if not victim.is_npc():
-            return bool(ch.off_flags.is_set(merc.ASSIST_PLAYERS))
+            return bool(ch.off_flags.is_set(merc.ASSIST_PLAYERS))  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags; a Pc would raise AttributeError, as before
         if ch.is_affected(merc.AFF_CHARM):
             return False
-        if ch.off_flags.is_set(merc.ASSIST_ALL):
+        if ch.off_flags.is_set(merc.ASSIST_ALL):  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags; a Pc would raise AttributeError, as before
             return True
         if ch.group and ch.group == victim.group:
             return True
-        if ch.off_flags.is_set(merc.ASSIST_VNUM) and ch.vnum == victim.vnum:
+        if ch.off_flags.is_set(merc.ASSIST_VNUM) and ch.vnum == victim.vnum:  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags and vnum; a Pc would raise AttributeError, as before
             return True
-        if ch.off_flags.is_set(merc.ASSIST_RACE) and ch.race == victim.race:
+        if ch.off_flags.is_set(merc.ASSIST_RACE) and ch.race == victim.race:  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags; a Pc would raise AttributeError, as before
             return True
         if (
-            ch.off_flags.is_set(merc.ASSIST_ALIGN)
+            ch.off_flags.is_set(merc.ASSIST_ALIGN)  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags; a Pc would raise AttributeError, as before
             and not ch.act.is_set(merc.ACT_NOALIGN)
             and not victim.act.is_set(merc.ACT_NOALIGN)
             and (
@@ -101,16 +134,16 @@ class Grouping:
             return True
         return False
 
-    def is_clan(ch):
+    def is_clan(ch) -> bool:
         return ch.clan.name != ""
 
-    def is_same_clan(ch, victim):
+    def is_same_clan(ch, victim: Living) -> bool:
         if ch.clan.independent:
             return False
         else:
             return ch.clan == victim.clan
 
-    def can_loot(ch, item):
+    def can_loot(ch: Living, item: Items) -> bool:
         if ch.is_immortal():
             return True
         if not item.owner or item.owner is None:
@@ -134,7 +167,23 @@ class Grouping:
 
 
 class Fight:
-    def __init__(self):
+    _fighting: int | None  # the victim's instance id
+    hitroll: int
+    damroll: int
+    dam_type: int
+    armor: list[int]
+    wimpy: int
+    saving_throw: int
+    timer: int
+    wait: int
+    daze: int
+    hit: int
+    max_hit: int
+    imm_flags: bit.Bit
+    res_flags: bit.Bit
+    vuln_flags: bit.Bit
+
+    def __init__(self) -> None:
         super().__init__()
         self._fighting = None
         self.hitroll = 0
@@ -153,25 +202,26 @@ class Fight:
         self.vuln_flags = bit.Bit(flags=tables.imm_flags)
 
     @property
-    def fighting(self):
+    def fighting(self) -> Living | None:
         return instance.characters.get(self._fighting, None)
 
+    # Callers pass a character or None.
     @fighting.setter
-    def fighting(self, value):
+    def fighting(self: Living, value: Living | int | None) -> None:
         if type(value) is int:
             value = instance.characters.get(value, None)  # Ensure fighting exists.
         if value and not isinstance(value, Fight):
             logger.error(
-                "Instance fighting non combat. %s fighting %s", self.name, value.name
+                "Instance fighting non combat. %s fighting %s", self.name, value.name  # ty: ignore[missing-attribute] no caller passes a non-character; one with no name raises AttributeError, as before
             )
             return
         if value:
-            value = value.instance_id
+            value = value.instance_id  # ty: ignore[missing-union-attribute] an id became a character above (type(value) is int); ty keeps int subclasses here
         if type(value) is None:
             value = None
-        self._fighting = value  # None or instance_id
+        self._fighting = value  # None or instance_id  # ty: ignore[invalid-assignment] value is an id or None here: a character is truthy, and became its id above
 
-    def check_immune(self, dam_type):
+    def check_immune(self, dam_type: int) -> int:
         immune = -1
         defence = merc.IS_NORMAL
 
@@ -240,7 +290,12 @@ class Fight:
 
 
 class Communication:
-    def __init__(self):
+    # 0 at first; then a character (do_tell, do_give, do_buy) or None
+    # (do_invis, extract_char).
+    reply: Living | int | None
+    comm: bit.Bit
+
+    def __init__(self) -> None:
         super().__init__()
         self.reply = 0
         self.comm = bit.Bit(merc.COMM_COMBINE | merc.COMM_PROMPT, tables.comm_flags)
@@ -259,7 +314,39 @@ class Living(
     type_bypass.ObjectType,
     equipment.Equipment,
 ):
-    def __init__(self):
+    id: int
+    version: int
+    level: int
+    act: bit.Bit
+    _race: str
+    _guild: str | None
+    sex: int
+    perm_stat: list[int]
+    mod_stat: list[int]
+    mana: int
+    max_mana: int
+    move: int
+    max_move: int
+    gold: int
+    silver: int
+    exp: int
+    position: int
+    alignment: int
+    slots: equipment.Equipped
+
+    if TYPE_CHECKING:
+        # Pc and Npc each define these.
+        def instance_destructor(self) -> None: ...
+
+        # Commands: interp.cmd_type puts each one on Living when its pack
+        # registers it (the core pack's do_*.py).
+        def do_groups(self, argument: str) -> None: ...
+        def do_help(self, argument: str) -> None: ...
+        def do_look(self, argument: str) -> None: ...
+        def do_return(self, argument: str) -> None: ...
+        def do_stand(self, argument: str) -> None: ...
+
+    def __init__(self) -> None:
         super().__init__()
         self.is_living = True
         self.id = 0
@@ -286,38 +373,39 @@ class Living(
         self.slots = equipment.Equipped()
 
     @property
-    def equipped(self):
+    def equipped(self) -> collections.OrderedDict[str, int | None]:
         if self.is_living:
             return self.slots._equipped
         else:
-            return None
+            return None  # ty: ignore[invalid-explicit-return] dead: Living.__init__ sets is_living True, and nothing clears it
 
     @property
-    def race(self):
+    def race(self) -> const.race_type:
         try:
             return const.race_table[self._race]
         except KeyError:
             return const.race_table["human"]
 
     @race.setter
-    def race(self, value):
+    def race(self, value: const.race_type | str) -> None:
         if isinstance(value, const.race_type):
             self._race = value.name
         elif value in const.race_table:
             self._race = value
 
     @property
-    def guild(self):
+    def guild(self) -> const.guild_type | None:
         return const.guild_table.get(self._guild, None)
 
     @guild.setter
-    def guild(self, value):
+    def guild(self, value: const.guild_type | str | None) -> None:
         if isinstance(value, const.guild_type):
             self._guild = value.name
         else:
             self._guild = value
 
-    def get(self, instance_object):
+    @override
+    def get(self, instance_object: Items) -> Items | None:
         if instance_object.is_item and instance_object.instance_id in self.inventory:
             # Stock obj_from_char: a worn object is unequipped as it leaves.
             if instance_object.equipped_to:
@@ -342,11 +430,12 @@ class Living(
                     "to be removed from character object - %s" % type(instance_object)
                 )
 
-    def put(self, instance_object):
+    @override
+    def put(self, instance_object: Items) -> Items:
         # if instance_object.is_item:
         # Stock obj_to_char (handler.c) prepends to ch->carrying: the
         # newest item is first.
-        self.inventory.insert(0, instance_object.instance_id)
+        self.inventory.insert(0, instance_object.instance_id)  # ty: ignore[invalid-argument-type] a live object has an id; only a template has None, and no template is put anywhere
         instance_object.environment = self.instance_id
         if not instance_object.instance_id in self.equipped.values():
             self.carry_number += instance_object.get_number()
@@ -358,28 +447,30 @@ class Living(
                 % instance_object.instance_id
             )
 
-    def send(self, pstr):
+    def send(self, pstr: str) -> None:
         pass
 
-    def is_npc(self):
+    # The ACT_IS_NPC bit: 1 or 0.
+    @override
+    def is_npc(self) -> int:
         return self.act.is_set(merc.ACT_IS_NPC)
 
-    def is_old_mob(self):
+    def is_old_mob(self) -> bool:
         """Stock handler.c is_old_mob 342-349: FALSE with no pIndexData (a
         PC) or a new-format index, TRUE otherwise. Stock never calls it."""
         if not self.is_npc():
             return False
-        template = instance.npc_templates.get(self.vnum)
+        template = instance.npc_templates.get(self.vnum)  # ty: ignore[missing-attribute] only an NPC gets here (is_npc() above): Npc sets vnum; a Pc would raise AttributeError, as before
         if template is None:
             return False
         return not template.new_format
 
     @property
-    def is_pc(self):
+    def is_pc(self) -> bool:
         return not self.act.is_set(merc.ACT_IS_NPC)
 
     @is_pc.setter
-    def is_pc(self, val):
+    def is_pc(self, val: bool) -> None:
         if val is True:
             self.act.rem_bit(merc.ACT_IS_NPC)
         elif val is False:
@@ -389,19 +480,19 @@ class Living(
                 f"Invalid bit set for is_pc: {val}.  Values can only be true or false."
             )
 
-    def is_good(self):
+    def is_good(self) -> bool:
         return self.alignment >= 350
 
-    def is_evil(self):
+    def is_evil(self) -> bool:
         return self.alignment <= -350
 
-    def is_neutral(self):
+    def is_neutral(self) -> bool:
         return not self.is_good() and not self.is_evil()
 
-    def is_awake(self):
+    def is_awake(self) -> bool:
         return self.position > merc.POS_SLEEPING
 
-    def check_blind(self):
+    def check_blind(self) -> bool:
         if not self.is_npc() and self.act.is_set(merc.PLR_HOLYLIGHT):
             return True
 
@@ -411,27 +502,27 @@ class Living(
         return True
 
     # /* command for retrieving stats */
-    def stat(self, stat):
+    def stat(self, stat: int) -> int:
         stat_max = 0
         if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
             stat_max = 25
         else:
             stat_max = const.pc_race_table[self.race.name].max_stats[stat] + 4
 
-            if self.guild.attr_prime == stat:
+            if self.guild.attr_prime == stat:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
                 stat_max += 2
             if self.race == const.race_table["human"]:
                 stat_max += 1
             stat_max = min(stat_max, 25)
         return max(3, min(self.perm_stat[stat] + self.mod_stat[stat], stat_max))
 
-    def fix_sex(self):
+    def fix_sex(self) -> None:
         """Stock comm.c fix_sex (2425-2429): a sex outside 0-2 goes back to
         0 for an NPC or the true sex for a player. Stock never calls it."""
         if self.sex < 0 or self.sex > 2:
             self.sex = 0 if self.is_npc() else self.true_sex
 
-    def exp_per_level(self, points):
+    def exp_per_level(self, points: int) -> int:
         if self.is_npc():
             return 1000
         expl = 1000
@@ -440,7 +531,7 @@ class Living(
         if points < 40:
             # Stock skills.c 633-635: 1000 * (class_mult ? class_mult/100 :
             # 1), the integer division first (an elf cleric's 125 gives 1).
-            class_mult = const.pc_race_table[self.race.name].class_mult[self.guild.name]
+            class_mult = const.pc_race_table[self.race.name].class_mult[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
             return 1000 * (game_utils.c_div(class_mult, 100) if class_mult else 1)
         # processing */
         points -= 40
@@ -455,11 +546,11 @@ class Living(
         expl += game_utils.c_div(points * inc, 10)
         return (
             game_utils.c_div(
-                expl * const.pc_race_table[self.race.name].class_mult[self.guild.name], 100
+                expl * const.pc_race_table[self.race.name].class_mult[self.guild.name], 100  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
             )
         )
 
-    def reset(self):
+    def reset(self) -> None:
         if self.is_npc():
             return
 
@@ -494,7 +585,7 @@ class Living(
             self.perm_hit = self.max_hit
             self.perm_mana = self.max_mana
             self.perm_move = self.max_move
-            self.last_level = game_utils.c_div(self.played, 3600)
+            self.last_level = game_utils.c_div(self.played, 3600)  # ty: ignore[missing-attribute] only a Pc gets here (is_npc() returned above): Pc sets played; an NPC would raise AttributeError, as before
             if self.true_sex < 0 or self.true_sex > 2:
                 if 0 < self.sex < 3:
                     self.true_sex = self.sex
@@ -607,7 +698,7 @@ class Living(
             self.sex = self.true_sex
 
     # * True if char can see victim.
-    def can_see(self, victim):
+    def can_see(self, victim: Living) -> bool:
         # RT changed so that WIZ_INVIS has levels */
         if type(victim) is int:
             victim = instance.characters[victim]
@@ -623,7 +714,7 @@ class Living(
             return True
         if self.is_affected(merc.AFF_BLIND):
             return False
-        if self.in_room.is_dark() and not self.is_affected(merc.AFF_INFRARED):
+        if self.in_room.is_dark() and not self.is_affected(merc.AFF_INFRARED):  # ty: ignore[missing-union-attribute] a viewer in no room raises AttributeError here, as before: stock can_see (handler.c 2460) passes the NULL in_room to room_is_dark (handler.c 2356), which dereferences it
             return False
         if victim.is_affected(merc.AFF_INVISIBLE) and not self.is_affected(
             merc.AFF_DETECT_INVIS
@@ -654,7 +745,7 @@ class Living(
         return True
 
     # * True if char can see obj.
-    def can_see_item(self, item):
+    def can_see_item(self, item: Items | int | None) -> bool:
         if not self.is_npc() and self.act.is_set(merc.PLR_HOLYLIGHT):
             return True
         if type(item) == int:
@@ -664,27 +755,28 @@ class Living(
             # same error; no caller passes an id with no live item.
             if item is None:
                 raise AttributeError("can_see_item: no live item for that id")
-        if item.flags.vis_death:
+        if item.flags.vis_death:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return False
-        if self.is_affected(merc.AFF_BLIND) and item.item_type != merc.ITEM_POTION:
+        if self.is_affected(merc.AFF_BLIND) and item.item_type != merc.ITEM_POTION:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return False
-        if item.flags.light and item.value[2] != 0:
+        if item.flags.light and item.value[2] != 0:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return True
-        if item.flags.invis and not self.is_affected(merc.AFF_DETECT_INVIS):
+        if item.flags.invis and not self.is_affected(merc.AFF_DETECT_INVIS):  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return False
-        if item.flags.glow:
+        if item.flags.glow:  # ty: ignore[missing-union-attribute] an id became its object above (type(item) == int) or raised; ty does not narrow type() ==. None (no caller passes one) raises AttributeError, as before
             return True
-        if self.in_room.is_dark() and not self.is_affected(merc.AFF_DARK_VISION):
+        if self.in_room.is_dark() and not self.is_affected(merc.AFF_DARK_VISION):  # ty: ignore[missing-union-attribute] a viewer in no room raises AttributeError here, as before: stock can_see_obj (handler.c 2516) passes the NULL in_room to room_is_dark (handler.c 2356), which dereferences it
             return False
         return True
 
-    def can_see_room(self, room_id):
+    def can_see_room(self, room_id: Room | int | None) -> bool:
         """Stock handler.c can_see_room 2411-2433. IMP_ONLY is tested
         first and needs get_trust == MAX_LEVEL even for an immortal; the
         port returned True for any immortal before testing it."""
         if not room_id:
             return False
-        room = room_id if getattr(room_id, "is_room", False) else instance.rooms.get(room_id)
+        # Only a Room sets is_room.
+        room = cast("Room", room_id) if getattr(room_id, "is_room", False) else instance.rooms.get(room_id)
         if not room:
             logger.error("No room found for room_id: %s", room_id)
             return False
@@ -714,7 +806,7 @@ class Living(
         return True
 
     # Extract a char from the world.
-    def extract(self, fPull):
+    def extract(self, fPull: bool) -> None:
         if not self.in_room:
             logger.warning("Character being extracted is not in a room.")
 
@@ -730,7 +822,8 @@ class Living(
         # Stock extract_char: extract each carried object once. A worn item
         # is carried too, and leaving the inventory unequips it.
         for item_id in self.inventory[:]:
-            item = instance.global_instances.get(item_id)
+            # A character carries only objects, and an id is never reused.
+            item = cast("Items | None", instance.global_instances.get(item_id))
             if item is None:
                 # A stale id: no live object answers to it any more (eg. a
                 # pfile that still lists an id whose save file is gone).
@@ -779,7 +872,7 @@ class Living(
         return
 
     # * Find a char in the room.
-    def get_char_room(ch, argument):
+    def get_char_room(ch, argument: str) -> Living | None:
         # Stock handler.c get_char_room: count only can_see() matches, in
         # room order, returning on the Nth one (`if (++count == number)
         # return rch;`). The port built the full name-match list first and
@@ -792,7 +885,7 @@ class Living(
         if word == "self":
             return ch
         count = 0
-        for rch_id in ch.in_room.people[:]:
+        for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock get_char_room (handler.c 2023) dereferences the NULL in_room
             rch = instance.characters[rch_id]
             if not ch.can_see(rch) or not game_utils.is_name(word, rch.name):
                 continue
@@ -802,7 +895,7 @@ class Living(
         return None
 
     # * Find a char in the world.
-    def get_char_world(ch, argument):
+    def get_char_world(ch, argument: str) -> Living | None:
         # Stock handler.c get_char_world 2040-2062: same count-only-visible-
         # matches rule as get_char_room, over char_list, which is newest
         # first: create_mobile and the nanny prepend, and
@@ -827,7 +920,7 @@ class Living(
         return None
 
     # * Find an obj in a list.
-    def get_item_list(ch, argument, contents):
+    def get_item_list(ch, argument: str, contents: Iterable[int]) -> Items | None:
         # Stock handler.c get_obj_list: `if (can_see_obj(ch,obj) &&
         # is_name(arg,obj->name)) { if (++count==number) return obj; }` --
         # count only visible matches, in list order. The port built the
@@ -849,7 +942,7 @@ class Living(
         return None
 
     # * Find an obj in player's inventory.
-    def get_item_carry(ch, argument, viewer):
+    def get_item_carry(ch, argument: str, viewer: Living) -> Items | None:
         number, arg = game_utils.number_argument(argument)
         count = 0
         for item_id in ch.items:
@@ -865,7 +958,7 @@ class Living(
         return None
 
     # * Find an obj in player's equipment.
-    def get_item_wear(ch, argument):
+    def get_item_wear(ch, argument: str) -> Items | None:
         # Stock handler.c get_obj_wear walks ch->carrying (newest first) and
         # counts only worn (wear_loc != WEAR_NONE), visible, name-matching
         # items: `if (++count == number) return obj;`. The port walked the
@@ -887,8 +980,8 @@ class Living(
         return None
 
     # * Find an obj in the room or in inventory.
-    def get_item_here(ch, argument):
-        item = ch.get_item_list(argument, ch.in_room.items)
+    def get_item_here(ch, argument: str) -> Items | None:
+        item = ch.get_item_list(argument, ch.in_room.items)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock get_obj_here (handler.c 2173) dereferences the NULL in_room
         if item:
             return item
         item = ch.get_item_carry(argument, ch)
@@ -900,7 +993,7 @@ class Living(
         return None
 
     # * Find an obj in the world.
-    def get_item_world(ch, argument):
+    def get_item_world(ch, argument: str) -> Items | None:
         # Stock handler.c get_obj_world 2191-2213: same count-only-visible-
         # matches rule as get_obj_list, over object_list, which is newest
         # first (create_object prepends); instance.items keeps insertion
@@ -920,14 +1013,14 @@ class Living(
         return None
 
     # * True if char can drop obj.
-    def can_drop_item(self, item):
+    def can_drop_item(self, item: Items) -> bool:
         if not item.flags.no_drop:
             return True
         if not self.is_npc() and self.level >= merc.LEVEL_IMMORTAL:
             return True
         return False
 
-    def get_skill(self, sn):
+    def get_skill(self, sn: str | int) -> int:
         if sn == -1:  # shorthand for level based skills */
             skill = game_utils.c_div(self.level * 5, 2)
         elif sn not in const.skill_table:
@@ -935,19 +1028,19 @@ class Living(
             skill = 0
         elif self.is_pc:
             if (
-                self.level < const.skill_table[sn].skill_level[self.guild.name]
-                or sn not in self.learned
+                self.level < const.skill_table[sn].skill_level[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
+                or sn not in self.learned  # ty: ignore[missing-attribute] only a Pc gets here (is_pc above): Pc sets learned; an NPC would raise AttributeError, as before
             ):
                 skill = 0
             else:
-                skill = self.learned[sn]
+                skill = self.learned[sn]  # ty: ignore[missing-attribute] only a Pc gets here (is_pc above): Pc sets learned; an NPC would raise AttributeError, as before
         else:  # mobiles */
             if const.skill_table[sn].spell_fun is not None:
                 skill = 40 + 2 * self.level
             elif sn == "sneak" or sn == "hide":
                 skill = self.level * 2 + 20
-            elif (sn == "dodge" and self.off_flags.is_set(merc.OFF_DODGE)) or (
-                sn == "parry" and self.off_flags.is_set(merc.OFF_PARRY)
+            elif (sn == "dodge" and self.off_flags.is_set(merc.OFF_DODGE)) or (  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
+                sn == "parry" and self.off_flags.is_set(merc.OFF_PARRY)  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
             ):
                 skill = self.level * 2
             elif sn == "shield block":
@@ -960,17 +1053,17 @@ class Living(
                 skill = 4 * self.level - 40
             elif sn == "hand to hand":
                 skill = 40 + 2 * self.level
-            elif sn == "trip" and self.off_flags.is_set(merc.OFF_TRIP):
+            elif sn == "trip" and self.off_flags.is_set(merc.OFF_TRIP):  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
                 skill = 10 + 3 * self.level
-            elif sn == "bash" and self.off_flags.is_set(merc.OFF_BASH):
+            elif sn == "bash" and self.off_flags.is_set(merc.OFF_BASH):  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
                 skill = 10 + 3 * self.level
             elif sn == "disarm" and (
-                self.off_flags.is_set(merc.OFF_DISARM)
+                self.off_flags.is_set(merc.OFF_DISARM)  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
                 or self.act.is_set(merc.ACT_WARRIOR)
                 or self.act.is_set(merc.ACT_THIEF)
             ):
                 skill = 20 + 3 * self.level
-            elif sn == "berserk" and self.off_flags.is_set(merc.OFF_BERSERK):
+            elif sn == "berserk" and self.off_flags.is_set(merc.OFF_BERSERK):  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
                 skill = 3 * self.level
             elif sn == "kick":
                 skill = 10 + 3 * self.level
@@ -1002,13 +1095,13 @@ class Living(
                 skill = game_utils.c_div(skill, 2)
             else:
                 skill = game_utils.c_div(2 * skill, 3)
-        if self.is_pc and self.condition[merc.COND_DRUNK] > 10:
+        if self.is_pc and self.condition[merc.COND_DRUNK] > 10:  # ty: ignore[missing-attribute] only a Pc gets here (is_pc first): Pc sets condition; an NPC would raise AttributeError, as before
             skill = game_utils.c_div(9 * skill, 10)
 
         return max(0, min(skill, 100))
 
     # for returning weapon information */
-    def get_weapon_sn(self):
+    def get_weapon_sn(self) -> str | int:
         """Stock handler.c get_weapon_sn 458-479: no wield (or not a
         weapon) is gsn_hand_to_hand; one of the eight weapon classes gives
         its gsn; anything else, exotic included, is -1. The port keeps
@@ -1023,7 +1116,7 @@ class Living(
             return -1
         return weapon.gsn
 
-    def get_weapon_skill(self, sn):
+    def get_weapon_skill(self, sn: str | int) -> int:
         """Stock handler.c get_weapon_skill 481-505. -1 is exotic: 3 *
         level for a PC as well as an NPC."""
         if self.is_npc():
@@ -1037,11 +1130,11 @@ class Living(
             if sn == -1:
                 skill = 3 * self.level
             else:
-                skill = self.learned.get(sn, 0)
+                skill = self.learned.get(sn, 0)  # ty: ignore[missing-attribute] only a Pc gets here (is_npc() above): Pc sets learned; an NPC would raise AttributeError, as before
         return max(0, min(skill, 100))
 
     # deduct cost from a character */
-    def deduct_cost(self, cost):
+    def deduct_cost(self, cost: int) -> None:
         """
         :param cost:
         :type cost:
@@ -1064,7 +1157,7 @@ class Living(
             self.silver = 0
 
     # Find a piece of eq on a character.
-    def get_eq(self, check_loc):
+    def get_eq(self, check_loc: str) -> Items | None:
         """
         :param check_loc:
         :type check_loc:
@@ -1080,9 +1173,10 @@ class Living(
             return None
         else:
             item_id = self.equipped[check_loc]
-            return instance.items[item_id]
+            # The slot holds an id: found is set only for a truthy one.
+            return instance.items[cast(int, item_id)]
 
-    def apply_affect(self, aff_object):
+    def apply_affect(self, aff_object: Items) -> None:
         """Stock handler.c equip_char 1604-1612: an object that is not
         enchanted gives its index's affects (all but APPLY_SPELL_AFFECT,
         through affect_modify); then each of its own affects goes on, an
@@ -1098,7 +1192,7 @@ class Living(
             else:
                 self.affect_modify(paf, True)
 
-    def raw_equip(self, item, to_location):
+    def raw_equip(self, item: Items, to_location: str) -> None:
         # Stock handler.c equip_char 1580-1584: a full slot is a bug, and
         # the object is not worn.
         if self.get_eq(to_location) is not None:
@@ -1114,7 +1208,7 @@ class Living(
         if item.flags.light and item.value[2] != 0 and self.in_room:
             self.in_room.available_light += 1
 
-    def can_equip(self, item, loc):
+    def can_equip(self, item: Items, loc: str) -> bool:
         # if item.environment:
         #     logger.debug("item.environment: %s", item.environment)
         #     try:
@@ -1151,7 +1245,7 @@ class Living(
             return False
         return True
 
-    def zapped_by(self, item):
+    def zapped_by(self, item: Items) -> bool:
         """Stock equip_char: an anti-alignment item zaps its wearer, who
         drops it. Returns True when the item was refused this way."""
         if not (
@@ -1167,18 +1261,19 @@ class Living(
             "$n is zapped by $p and drops it.", self, item, None, merc.TO_ROOM
         )
         self.get(item)
-        self.in_room.put(item)
+        self.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock equip_char (handler.c 1595, obj_to_room 1775) dereferences the NULL in_room
         return True
 
     # * Equip a char with an obj.
+    @override
     def equip(
         self,
-        item,
+        item: Items,
         replace: bool = False,
         verbose: bool = False,
         verbose_all: bool = False,
-        to_loc: str = None,
-    ):
+        to_loc: str | None = None,
+    ) -> None:
         """With `to_loc`, put the item straight into that slot (after the
         can_equip checks): a test and setup helper, not a stock path.
 
@@ -1194,7 +1289,7 @@ class Living(
             return
         self.wear_obj(item, replace)
 
-    def remove_obj(self, slot, fReplace):
+    def remove_obj(self, slot: str, fReplace: bool) -> bool:
         """Stock act_obj.c remove_obj (1346-1366): an empty slot is TRUE;
         an occupied one is FALSE unless fReplace, and then unequip_char
         with "You stop using $p." unless the item is NOREMOVE."""
@@ -1204,7 +1299,7 @@ class Living(
             return False
         return self.unequip(slot, True)
 
-    def _equip_char(self, item, slot):
+    def _equip_char(self, item: Items, slot: str) -> None:
         """Stock handler.c equip_char: a full slot is a bug (1580-1584);
         then the anti-alignment zap; a zapped item is dropped and never
         worn."""
@@ -1240,7 +1335,7 @@ class Living(
         "left_wrist": ("wrist", "You already wear two wrist items.\n"),
     }
 
-    def wear_obj(self, item, fReplace):
+    def wear_obj(self, item: Items, fReplace: bool) -> None:
         """Stock act_obj.c wear_obj (1375-1668).
 
         The level gate comes first. Then the item goes by the FIRST wear
@@ -1318,7 +1413,7 @@ class Living(
         if slot == "main_hand":
             self.weapon_skill_message(item)
 
-    def remove_affect(self, aff_object):
+    def remove_affect(self, aff_object: Items) -> None:
         """Stock handler.c unequip_char 1644-1688: an object that is not
         enchanted takes its index's affects off (an APPLY_SPELL_AFFECT one
         removes the wearer's matching affect), then its own affects come
@@ -1339,7 +1434,7 @@ class Living(
                 self.affect_modify(paf, False)
                 self.affect_check(paf.where, paf.bitvector)
 
-    def _remove_spell_affect(self, paf, log=False):
+    def _remove_spell_affect(self, paf: handler_game.AFFECT_DATA, log: bool = False) -> None:
         # Stock: the first of the wearer's affects with the same type and
         # level at APPLY_SPELL_AFFECT is removed (`lpaf_next = NULL`).
         for lpaf in self.affected[:]:
@@ -1355,7 +1450,8 @@ class Living(
                 break
 
     # Unequip a char with an obj.
-    def unequip(self, unequip_from, forced: bool = True, silent: bool = False):
+    @override
+    def unequip(self, unequip_from: int | str | Items, forced: bool = True, silent: bool = False) -> bool:
         """
         :param unequip_from:
         :type unequip_from:
@@ -1371,7 +1467,7 @@ class Living(
                 return False
         elif isinstance(unequip_from, str):
             try:
-                item = instance.items[self.equipped[unequip_from]]
+                item = instance.items[self.equipped[unequip_from]]  # ty: ignore[invalid-argument-type] an empty slot's None raises KeyError, which the except below turns into False, as before
             except:
                 return False
         elif hasattr(unequip_from, "is_item") and unequip_from.is_item:
@@ -1395,7 +1491,7 @@ class Living(
             handler_game.act("You stop using $p.", self, item, None, merc.TO_CHAR)
         return True
 
-    def raw_unequip(self, item):
+    def raw_unequip(self, item: Items | None) -> None:
         if not item or not item.is_item:
             return None
         # Stock handler.c unequip_char 1634-1638: an object not worn is a
@@ -1416,7 +1512,7 @@ class Living(
             self.in_room.available_light -= 1
         return
 
-    def verbose_wear_strings(self, item, slot):
+    def verbose_wear_strings(self, item: Items, slot: str) -> None:
         """
         :param item:
         :type item:
@@ -1565,7 +1661,7 @@ class Living(
         else:
             raise LookupError("Unable to find verbose wear string for %s" % slot)
 
-    def weapon_skill_message(self, item):
+    def weapon_skill_message(self, item: Items) -> None:
         """Stock act_obj.c wear_obj 1618-1639, after equip_char: the skill
         line for the wielded weapon. A zapped weapon left the hand empty,
         so get_weapon_sn is hand to hand and nothing is said."""

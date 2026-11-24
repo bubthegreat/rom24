@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -11,14 +14,20 @@ from rom24 import handler_item
 from rom24 import instance
 from rom24.miniboa import terminal
 
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from rom24.living import Descriptor, Living
+    from rom24.nanny import CharDummy
+
 depth = 0
 
 
-def CH(d):
+def CH(d: Descriptor) -> Living | CharDummy | None:
     return d.original if d.original else d.character
 
 
-def _sector_loss(sector):
+def _sector_loss(sector: int) -> int:
     """Stock act_move.c move_char 168-169 indexes movement_loss[UMIN(SECT_MAX-1,
     sector)]. UMIN clamps a sector above the table to the last entry, but does
     not stop sector -1 (immort.are 1221, sewer.are 7426): an out-of-bounds read.
@@ -29,14 +38,14 @@ def _sector_loss(sector):
     return merc.movement_loss[min(merc.SECT_MAX - 1, sector)]
 
 
-def move_char(ch, door, follow):
+def move_char(ch: Living, door: int, follow: bool) -> None:
     if door < 0 or door > 5:
         logger.error("BUG: Do_move: bad door %d." % door)
         return
     in_room = ch.in_room
     if not ch._room_vnum:
-        ch._room_vnum = in_room.vnum
-    pexit = in_room.exit[door]
+        ch._room_vnum = in_room.vnum  # ty: ignore[missing-union-attribute] a mover in no room raises AttributeError here, as before: stock move_char (act_move.c 79-80) reads the NULL in_room's exit
+    pexit = in_room.exit[door]  # ty: ignore[missing-union-attribute] a mover in no room raises AttributeError here, as before: stock move_char (act_move.c 79-80) reads the NULL in_room's exit
     if not pexit or not pexit.to_room or not ch.can_see_room(pexit.to_room):
         ch.send("Alas, you cannot go that way.\n")
         return
@@ -70,12 +79,12 @@ def move_char(ch, door, follow):
                     if guild != ch.guild and to_room.instance_id == room.instance_id:
                         ch.send("You aren't allowed in there.\n")
                         return
-        if in_room.sector_type == merc.SECT_AIR or to_room.sector_type == merc.SECT_AIR:
+        if in_room.sector_type == merc.SECT_AIR or to_room.sector_type == merc.SECT_AIR:  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
             if not ch.is_affected(merc.AFF_FLYING) and not ch.is_immortal():
                 ch.send("You can't fly.\n")
                 return
         if (
-            in_room.sector_type == merc.SECT_WATER_NOSWIM
+            in_room.sector_type == merc.SECT_WATER_NOSWIM  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
             or to_room.sector_type == merc.SECT_WATER_NOSWIM
         ) and not ch.is_affected(merc.AFF_FLYING):
             # Look for a boat.
@@ -87,7 +96,7 @@ def move_char(ch, door, follow):
             if not boats and not ch.is_immortal():
                 ch.send("You need a boat to go there.\n")
                 return
-        move = _sector_loss(in_room.sector_type) + _sector_loss(to_room.sector_type)
+        move = _sector_loss(in_room.sector_type) + _sector_loss(to_room.sector_type)  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
         move = game_utils.c_div(move, 2)  # i.e. the average */ (movement_loss entries are non-negative)
         # conditional effects */
         if ch.is_affected(merc.AFF_FLYING) or ch.is_affected(merc.AFF_HASTE):
@@ -104,7 +113,7 @@ def move_char(ch, door, follow):
     # arriving, mobs included.
     if not ch.is_affected(merc.AFF_SNEAK) and ch.invis_level < merc.LEVEL_HERO:
         handler_game.act("$n leaves $T.", ch, None, merc.dir_name[door], merc.TO_ROOM)
-    ch.in_room.get(ch)
+    ch.in_room.get(ch)  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
     to_room.put(ch)
     if not ch.is_affected(merc.AFF_SNEAK) and ch.invis_level < merc.LEVEL_HERO:
         handler_game.act("$n has arrived.", ch, None, None, merc.TO_ROOM)
@@ -117,10 +126,10 @@ def move_char(ch, door, follow):
         if mob is not None and mob is not ch and mob.is_npc():
             prog_triggers.fire_greet(mob, ch, to_room)
     ch.do_look("auto")
-    if in_room.instance_id == to_room.instance_id:  # no circular follows */
+    if in_room.instance_id == to_room.instance_id:  # no circular follows */  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
         return
 
-    for fch_id in in_room.people[:]:
+    for fch_id in in_room.people[:]:  # ty: ignore[missing-union-attribute] the mover's room is a room here: in_room.exit[door] above raised AttributeError for None (a None here would raise it too, as before)
         fch = instance.characters.get(fch_id)
         if fch is None:
             continue  # extracted while an earlier follower moved
@@ -136,7 +145,7 @@ def move_char(ch, door, follow):
             and fch.position == merc.POS_STANDING
             and fch.can_see_room(to_room.instance_id)
         ):
-            if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_LAW) and (
+            if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_LAW) and (  # ty: ignore[missing-union-attribute] to_room.put(ch) above put ch in a room (a None here would raise AttributeError, as before)
                 fch.is_npc() and fch.act.is_set(merc.ACT_AGGRESSIVE)
             ):
                 handler_game.act(
@@ -150,7 +159,7 @@ def move_char(ch, door, follow):
             move_char(fch, door, True)
 
 
-def add_follower(ch, master):
+def add_follower(ch: Living, master: Living) -> None:
     if ch.master:
         logger.error("BUG: Add_follower: non-null master.")
         return
@@ -163,7 +172,7 @@ def add_follower(ch, master):
 
 
 # nukes charmed monsters and pets */
-def nuke_pets(ch):
+def nuke_pets(ch: Living) -> None:
     # ch.pet is an instance id; stop_follower clears it, so resolve it first.
     pet = instance.characters.get(ch.pet) if ch.pet else None
     if pet:
@@ -175,7 +184,7 @@ def nuke_pets(ch):
     return
 
 
-def die_follower(ch):
+def die_follower(ch: Living) -> None:
     if ch.master:
         if instance.characters[ch.master].pet == ch.instance_id:
             instance.characters[ch.master].pet = None
@@ -192,7 +201,7 @@ def die_follower(ch):
     return
 
 
-def stop_follower(ch):
+def stop_follower(ch: Living) -> None:
     if not ch.master:
         logger.error("BUG: Stop_follower: null master.")
         return
@@ -226,21 +235,21 @@ def stop_follower(ch):
 
 
 # * Can coalesce duplicated items.
-def show_list_to_char(clist, ch, fShort, fShowNothing):
+def show_list_to_char(clist: Iterable[int], ch: Living, fShort: bool, fShowNothing: bool) -> None:
     # Stock act_info.c show_list_to_char (127-239).
     if not ch.desc:
         return
     combine = ch.is_npc() or ch.comm.is_set(merc.COMM_COMBINE)
     # One [text, count] per line shown, in list order. Only a combining
     # viewer folds a repeated text into the line that first showed it.
-    shown = []
+    shown: list[list[str | int]] = []
     for item_id in clist:
         item = instance.items[item_id]
         if not item.equipped_to and ch.can_see_item(item):
             frmt = handler_item.format_item_to_char(item, ch, fShort)
             for entry in shown if combine else ():
                 if entry[0] == frmt:
-                    entry[1] += 1
+                    entry[1] += 1  # ty: ignore[unsupported-operator] entry[1] is the count: each entry is [text, count]
                     break
             else:
                 shown.append([frmt, 1])
@@ -258,7 +267,8 @@ def show_list_to_char(clist, ch, fShort, fShowNothing):
             continue
         if combine:
             output.add("(%2d) " % count if count != 1 else "     ")
-        output.add(frmt)
+        # Each entry is [text, count].
+        output.add(cast(str, frmt))
         output.add("\n")
 
     if fShowNothing and not shown:
@@ -268,7 +278,7 @@ def show_list_to_char(clist, ch, fShort, fShowNothing):
     comm.page_to_char(output.string, ch)
 
 
-def show_char_to_char_0(victim, ch):
+def show_char_to_char_0(victim: Living, ch: Living) -> None:
     buf = ""
     if victim.comm.is_set(merc.COMM_AFK):
         buf += "[[AFK]] "
@@ -295,14 +305,14 @@ def show_char_to_char_0(victim, ch):
     if not victim.is_npc() and victim.act.is_set(merc.PLR_THIEF):
         buf += "(THIEF) "
 
-    if victim.is_npc() and victim.position == victim.start_pos and victim.long_descr:
+    if victim.is_npc() and victim.position == victim.start_pos and victim.long_descr:  # ty: ignore[missing-attribute] only an NPC gets here (victim.is_npc() first): Npc sets it; a Pc would raise AttributeError, as before
         # Stock 265-270 sends the long description as it is: area text
         # ends in a newline (db.c fread_string keeps it), and stock adds
         # none. `string` can set it, so it goes in as typed.
         buf += terminal.as_typed(victim.long_descr)
         # PLR_OMNI is ACT_GAIN's bit: a player's only.
         if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI) and buf.endswith("\n"):
-            buf = buf[:-1] + "(%d)\n" % victim.vnum
+            buf = buf[:-1] + "(%d)\n" % victim.vnum  # ty: ignore[missing-attribute] only an NPC gets here (victim.is_npc() first): Npc sets it; a Pc would raise AttributeError, as before
         ch.send(buf)
         return
 
@@ -315,7 +325,7 @@ def show_char_to_char_0(victim, ch):
         and victim.position == merc.POS_STANDING
         and not ch.on
     ):
-        buf += terminal.as_typed(victim.title)
+        buf += terminal.as_typed(victim.title)  # ty: ignore[missing-attribute] only a Pc gets here (not victim.is_npc() first): Pc has title; an NPC would raise AttributeError, as before
 
     # A missing furniture id reads as no furniture (stock never has one).
     on_item = instance.items.get(victim.on) if victim.on else None
@@ -382,12 +392,12 @@ def show_char_to_char_0(victim, ch):
     # (buf[0] = UPPER(buf[0])). str.capitalize() lower-cased the rest.
     buf = buf[:1].upper() + buf[1:]
     if victim.is_npc() and not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
-        buf += "(%s)" % victim.vnum
+        buf += "(%s)" % victim.vnum  # ty: ignore[missing-attribute] only an NPC gets here (victim.is_npc() first): Npc sets it; a Pc would raise AttributeError, as before
     ch.send(buf + "\n")
     return
 
 
-def show_char_to_char_1(victim, ch):
+def show_char_to_char_1(victim: Living, ch: Living) -> None:
     if victim.can_see(ch):
         if ch == victim:
             handler_game.act("$n looks at $mself.", ch, None, None, merc.TO_ROOM)
@@ -448,12 +458,12 @@ def show_char_to_char_1(victim, ch):
     ):
         ch.send("\nYou peek at the inventory:\n")
         if ch.is_pc:
-            ch.check_improve("peek", True, 4)
+            ch.check_improve("peek", True, 4)  # ty: ignore[missing-attribute] only a Pc gets here (ch.is_pc): Pc has check_improve; an NPC would raise AttributeError, as before
         show_list_to_char(victim.inventory, ch, True, True)
     return
 
 
-def show_char_to_char(plist, ch):
+def show_char_to_char(plist: Iterable[int], ch: Living) -> None:
     for rch in plist:
         character = instance.characters[rch]
         if character == ch:
@@ -462,5 +472,5 @@ def show_char_to_char(plist, ch):
             continue
         if ch.can_see(character):
             show_char_to_char_0(character, ch)
-        elif ch.in_room.is_dark() and character.is_affected(merc.AFF_INFRARED):
+        elif ch.in_room.is_dark() and character.is_affected(merc.AFF_INFRARED):  # ty: ignore[missing-union-attribute] a viewer in no room raises AttributeError here, as before: stock show_char_to_char (act_info.c 510) passes the NULL in_room to room_is_dark
             ch.send("You see glowing red eyes watching YOU!\n")

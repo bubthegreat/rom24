@@ -9,7 +9,7 @@ import functools
 import inspect
 import logging
 from typing import *
-from typing import TYPE_CHECKING, ParamSpec
+from typing import TYPE_CHECKING, ParamSpec, cast
 
 logger = logging.getLogger(__name__)
 
@@ -481,11 +481,11 @@ def find_location(ch: Living, arg: str) -> Room | None:
         if vnum not in instance.room_templates.keys():
             return None
         else:
-            room_instance = instance.instances_by_room[vnum][0]  # ty: ignore[invalid-argument-type] instance.py types instances_by_room with str keys, but its keys are room vnums (ints); Row 9 types instance.py
-            return instance.rooms[room_instance]  # ty: ignore[unsound-return] instance.rooms is Dict[str, Any] until Row 9; it holds Room objects
+            room_instance = instance.instances_by_room[vnum][0]
+            return instance.rooms[room_instance]
     victim = ch.get_char_world(arg)
     if victim:
-        return victim.in_room  # ty: ignore[unsound-return] Living is untyped until Row 9: in_room reads as Unknown
+        return victim.in_room
     item = ch.get_item_world(arg)
     if item:
         # Stock obj->in_room: set only for an object lying in a room. A
@@ -493,7 +493,8 @@ def find_location(ch: Living, arg: str) -> Room | None:
         # to the holder's room, so read the direct holder instead.
         holder = item.environment
         if holder is not None and holder.is_room:
-            return holder  # ty: ignore[unsound-return] Items is untyped until Row 10: environment reads as Unknown
+            # Only a Room sets is_room.
+            return cast("Room", holder)
         return None
     return None
 
@@ -1118,29 +1119,29 @@ def find_character(ch: Living, template: bool, target_package: _TargetPackage | 
         room_inventory_list = [
             npc_id
             for npc_id in ch.in_room.people[:]
-            if instance.characters[npc_id].vnum == target
+            if instance.characters[npc_id].vnum == target  # ty: ignore[missing-attribute] dead code: only an NPC has a vnum, and a Pc here would raise AttributeError
         ]
         if room_inventory_list:
             try:
-                return instance.characters[room_inventory_list[arg_num - 1]]  # ty: ignore[unsound-return] dead code: instance.characters is Dict[str, Any] until Row 9
+                return instance.characters[room_inventory_list[arg_num - 1]]
             except:
                 room_inventory_list = None
         else:
-            npc_id = instance.instances_by_npc[target][arg_num - 1]  # ty: ignore[invalid-argument-type] dead code: instance.py types instances_by_npc with str keys, but its keys are vnums
+            npc_id = instance.instances_by_npc[target][arg_num - 1]  # ty: ignore[invalid-argument-type] dead code: a str or set target (argument_parser) is no vnum key, and raises KeyError or TypeError here
             if npc_id:
-                return instance.characters[npc_id]  # ty: ignore[unsound-return] dead code: instance.characters is Dict[str, Any] until Row 9
+                return instance.characters[npc_id]
 
 
 def find_room(ch: Living, template: bool, target_package: _TargetPackage | None) -> Room | None:
     atype, num_or_count, arg_num, target = target_package  # ty: ignore[not-iterable] dead code: object_search's default target_package is None, and unpacking it raises TypeError
     if isinstance(target, int):
         try:
-            room_id = instance.instances_by_room[target][arg_num - 1]  # ty: ignore[invalid-argument-type] dead code: instance.py types instances_by_room with str keys, but its keys are vnums
-            return instance.rooms[room_id]  # ty: ignore[unsound-return] dead code: instance.rooms is Dict[str, Any] until Row 9
+            room_id = instance.instances_by_room[target][arg_num - 1]
+            return instance.rooms[room_id]
         except:
             pass
         try:
-            return instance.rooms[target]  # ty: ignore[invalid-argument-type, unsound-return] dead code: instance.rooms is Dict[str, Any] until Row 9, but its keys are ids (ints)
+            return instance.rooms[target]
         except:
             return None
 
@@ -1149,7 +1150,7 @@ def find_item(ch: Living, template: bool, target_package: _TargetPackage | None)
     # TODO change instance dicts to ordered dicts to support searches with predictable results.
     atype, num_or_count, arg_num, target = target_package  # ty: ignore[not-iterable] dead code: object_search's default target_package is None, and unpacking it raises TypeError
 
-    combined_inventory = ch.inventory + ch.in_room.items
+    combined_inventory = ch.inventory + ch.in_room.items  # ty: ignore[unsupported-operator, missing-union-attribute] dead code: list + tuple raises TypeError here (and a character in no room raises AttributeError)
 
     if "vnum" in atype:
         if combined_inventory:
@@ -1159,14 +1160,14 @@ def find_item(ch: Living, template: bool, target_package: _TargetPackage | None)
                 if instance.items[item_id].vnum == target
             ][arg_num - 1]
             if final_item:
-                return final_item  # ty: ignore[unsound-return] dead code: instance.items holds Any until Row 9
+                return final_item  # ty: ignore[unsound-return] dead code: combined_inventory reads as Unknown (its list + tuple raises TypeError above)
         elif ch.is_immortal():
-            item_id = instance.instances_by_item[target][arg_num - 1]  # ty: ignore[invalid-argument-type] dead code: instance.py types instances_by_item with str keys, but its keys are vnums
-            return instance.items.get(item_id, None)  # ty: ignore[unsound-return] dead code: instance.items holds Any until Row 9
+            item_id = instance.instances_by_item[target][arg_num - 1]  # ty: ignore[invalid-argument-type] dead code: a str or set target (argument_parser) is no vnum key, and raises KeyError or TypeError here
+            return instance.items.get(item_id, None)
         else:
             return None
     elif "instance" in atype:
-        return instance.items.get(target, None)  # ty: ignore[unsound-return] dead code: instance.items holds Any until Row 9
+        return instance.items.get(target, None)
     elif "number" in atype:
         pass
     else:
@@ -1174,7 +1175,7 @@ def find_item(ch: Living, template: bool, target_package: _TargetPackage | None)
             if ch.is_immortal():
                 try:
                     # temp
-                    return instance.items[None]  # ty: ignore[invalid-argument-type, unsound-return] dead code: the 'temp' key None is never in instance.items; the KeyError gives None below
+                    return instance.items[None]  # ty: ignore[invalid-argument-type] dead code: the 'temp' key None is never in instance.items; the KeyError gives None below
                 except:
                     return None
 

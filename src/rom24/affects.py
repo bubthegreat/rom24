@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import copy
 import logging
+from typing import TYPE_CHECKING, Any, Self
 
 logger = logging.getLogger(__name__)
 
@@ -11,6 +14,11 @@ from rom24 import tables
 from rom24 import instance
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from rom24.living import Living
+
 # Stock handler.c affect_modify 984: `static int depth;`, the guard against
 # recursion when a wield grown too heavy is dropped. The port read this
 # global without defining it (NameError).
@@ -18,20 +26,25 @@ depth = 0
 
 
 class Affects:
-    def __init__(self, **kwargs):
+    affected: list[handler_game.AFFECT_DATA]
+    affected_by: bit.Bit
+
+    # Affects is mixed into Living only (living.py), so the methods that
+    # read a character's other parts take a Living.
+    def __init__(self, **kwargs: object) -> None:
         super().__init__()
         self.affected = []
         self.affected_by = bit.Bit(flags=tables.affect_flags)
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
-    def to_json(self, outer_encoder=None):
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 9).
             outer_encoder = instance.to_json
 
-        tmp_dict = {}
+        tmp_dict: dict[str, object] = {}
         for k, v in self.__dict__.items():
             if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
                 continue
@@ -42,7 +55,9 @@ class Affects:
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 9).
@@ -54,7 +69,7 @@ class Affects:
             return cls(**tmp_data)
         return data
 
-    def is_affected(self, aff):
+    def is_affected(self, aff: const.skill_type | str | int) -> bool | int:
         if isinstance(aff, const.skill_type):
             aff = aff.name
         if type(aff) == str:
@@ -63,7 +78,7 @@ class Affects:
             )
         return self.affected_by.is_set(aff)
 
-    def affect_add(self, paf):
+    def affect_add(self: Living, paf: handler_game.AFFECT_DATA) -> None:
         paf_new = handler_game.AFFECT_DATA()
         paf_new.__dict__ = paf.__dict__.copy()
         # Stock handler.c affect_to_char 1109-1110: the new affect goes at
@@ -73,7 +88,7 @@ class Affects:
         return
 
     # * Add or enhance an affect.
-    def affect_join(self, paf):
+    def affect_join(self: Living, paf: handler_game.AFFECT_DATA) -> None:
         for paf_old in self.affected:
             if paf_old.type == paf.type:
                 paf.level = game_utils.c_div(paf.level + paf_old.level, 2)
@@ -86,7 +101,7 @@ class Affects:
         return
 
     # * Remove an affect from a char.
-    def affect_remove(self, paf):
+    def affect_remove(self: Living, paf: handler_game.AFFECT_DATA) -> None:
         if not self.affected:
             logger.error("BUG: Affect_remove: no affect.")
             return
@@ -103,7 +118,7 @@ class Affects:
         self.affect_check(where, vector)
         return
 
-    def affect_check(self, where, vector):
+    def affect_check(self: Living, where: int, vector: int) -> None:
         if where in [merc.TO_OBJECT, merc.TO_WEAPON] or not vector:
             return
 
@@ -149,7 +164,7 @@ class Affects:
                     return
 
     # * Apply or remove an affect to a character.
-    def affect_modify(self, paf, fAdd):
+    def affect_modify(self: Living, paf: handler_game.AFFECT_DATA, fAdd: bool) -> None:
         mod = paf.modifier
         if fAdd:
             if paf.where == merc.TO_AFFECTS:
@@ -246,13 +261,13 @@ class Affects:
                     handler_game.act("You drop $p.", self, wield, None, merc.TO_CHAR)
                     handler_game.act("$n drops $p.", self, wield, None, merc.TO_ROOM)
                     self.get(wield)
-                    self.in_room.put(wield)
+                    self.in_room.put(wield)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock obj_to_room (handler.c 992, 1775) dereferences the NULL room
                 finally:
                     depth -= 1
         return
 
     # * Strip all affects of a given sn.
-    def affect_strip(self, sn):
+    def affect_strip(self: Living, sn: str) -> None:
         for paf in self.affected[:]:
             if paf.type == sn:
                 self.affect_remove(paf)

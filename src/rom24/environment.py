@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
 
 logger = logging.getLogger(__name__)
 
@@ -9,9 +12,26 @@ from rom24 import state_checks
 from rom24 import game_utils
 from rom24 import instance
 
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_room import Room
+    from rom24.instance import GameObject
+    from rom24.living import Living
+    from rom24.world_classes import Area
+
 
 class Environment:
-    def __init__(self):
+    _environment: int | None  # the holder's instance id
+    was_in_room: Room | None
+    _room_vnum: int | None
+    on: int | None  # the furniture's instance id
+    zone_template: str
+    # 0 until set; a reset's room's area name, or None (mset, string).
+    zone: int | str | None
+    area: str | None  # a room's or a mob's area name
+    available_light: int
+
+    def __init__(self) -> None:
         """ """
         super().__init__()
         self._environment = None
@@ -25,11 +45,11 @@ class Environment:
         self.available_light = 0
 
     @property
-    def environment(self):
+    def environment(self) -> GameObject | None:
         return instance.global_instances.get(self._environment, None)
 
     @environment.setter
-    def environment(self, input_value):
+    def environment(self, input_value: int | None) -> None:
         if not input_value:
             self._environment = None
         elif type(input_value) is int:
@@ -41,42 +61,47 @@ class Environment:
             )
 
     @property
-    def in_area(self):
+    def in_area(self) -> Area | None:
         current_step = self.environment
         while current_step:
             if current_step.is_area:
-                return current_step
+                # Only an Area sets is_area.
+                return cast("Area", current_step)
             current_step = current_step.environment
         return None
 
     @property
-    def in_living(self):
+    def in_living(self) -> Living | None:
         current_step = self.environment
         while current_step:
             if current_step.is_living:
-                return current_step
+                # Only a Living sets is_living.
+                return cast("Living", current_step)
             current_step = current_step.environment
         return None
 
     @property
-    def in_room(self):
+    def in_room(self) -> Room | None:
         current_step = self.environment
         while current_step:
             if current_step.is_room:
-                return current_step
+                # Only a Room sets is_room.
+                return cast("Room", current_step)
             current_step = current_step.environment
         return None
 
     @property
-    def in_item(self):
+    def in_item(self) -> Items | None:
         current_step = self.environment
         while current_step:
             if current_step.is_item:
-                return current_step
+                # Only an Items sets is_item.
+                return cast("Items", current_step)
             current_step = current_step.environment
         return None
 
-    def spread_plague(self, plague_carrier):
+    # Room.put calls it (stock char_to_room).
+    def spread_plague(self: Room, plague_carrier: Living) -> None:
         af = [af for af in plague_carrier.affected if af.type == "plague"]
         if not af:
             plague_carrier.affected_by.rem_bit(merc.AFF_PLAGUE)
@@ -107,20 +132,20 @@ class Environment:
                 )
                 vch.affect_join(plague)
 
-    def is_room_owner(self, room):
+    def is_room_owner(self: Living, room: Room) -> bool:
         if not room.owner:
             return False
         return True if game_utils.is_name(self.name, room.owner) else False
 
     # * Move an instance from a location
-    def get(self, instance_object):
+    def get(self, instance_object: Items) -> Items | None:
         pass
 
     # * Give an obj to a char.
-    def put(self, instance_object):
+    def put(self, instance_object: Items) -> Items | None:
         pass
 
-    def has_key(self, key):
+    def has_key(self: Living, key: int) -> bool:
         # Stock act_move.c has_key(ch, int key): key is an object VNUM (an
         # exit's key, a container's value[2], a portal's value[4]), matched
         # against each carried object's pIndexData->vnum.
@@ -135,12 +160,13 @@ class Environment:
 
     # * Return # of objects which an object counts as.
     # * Thanks to Tony Chamberlain for the correct recursive code here.
-    def get_number(self, _seen=None):
+    # An object's count; Room.put also counts a character this way.
+    def get_number(self: Items | Living, _seen: frozenset[int | None] | None = None) -> int:
         """Stock handler.c get_obj_number 2308-2323: a container, money, a
         gem or jewelry counts 0, anything else 1, plus each content's own
         get_obj_number (the port counted every content as 1). `_seen`
         stops a loop of objects that hold each other."""
-        _seen = (_seen or frozenset()) | {self.instance_id}
+        _seen = (_seen or cast("frozenset[int | None]", frozenset())) | {self.instance_id}
         noweight = [
             merc.ITEM_CONTAINER,
             merc.ITEM_MONEY,
@@ -157,11 +183,12 @@ class Environment:
 
     #
     # * Return weight of an object, including weight of contents.
-    def get_weight(item, _seen=None):
+    # An object's weight; Room.put also weighs a character this way.
+    def get_weight(item: Items | Living, _seen: frozenset[int | None] | None = None) -> int:
         """Stock handler.c get_obj_weight 2328-2338: the object's weight
         plus each content's get_obj_weight * WEIGHT_MULT(this object) /
         100. The port applied the outer multiplier at every level."""
-        _seen = (_seen or frozenset()) | {item.instance_id}
+        _seen = (_seen or cast("frozenset[int | None]", frozenset())) | {item.instance_id}
         weight = item.weight
         for content_id in item.items:
             if content_id in _seen:
@@ -169,11 +196,15 @@ class Environment:
                 continue
             content = instance.items[content_id]
             weight += game_utils.c_div(
-                content.get_weight(_seen) * state_checks.WEIGHT_MULT(item), 100
+                # A character reaches here only from Room.put and Room.get, and
+                # WEIGHT_MULT raises on it (wave-7 backlog, "A room's carry
+                # counts call WEIGHT_MULT on a character").
+                content.get_weight(_seen) * state_checks.WEIGHT_MULT(item),  # ty: ignore[invalid-argument-type] a character here raises AttributeError, as before (backlog)
+                100,
             )
         return weight
 
-    def true_weight(item):
+    def true_weight(item: Items) -> int:
         weight = item.weight
         for content_id in item.inventory[:]:
             content = instance.items[content_id]

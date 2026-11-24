@@ -23,7 +23,7 @@ def do_drink(ctx):
             if f.item_type == merc.ITEM_FOUNTAIN:
                 obj = f
                 break
-        if not obj:
+        if not obj:  # ty: ignore[redundant-condition] Items.item_type reads as int until Row 10 declares it (it holds a type name such as "fountain"), so ty reads the match above as never true
             ch.send("Drink what?\n")
             return
     else:

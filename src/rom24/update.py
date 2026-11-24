@@ -294,7 +294,7 @@ def npc_update():
             prog_triggers.fire_random(npc)
 
             # Mobs in areas with no players stay idle (ROM: area->empty).
-            if npc.in_area.empty and not npc.act.is_set(merc.ACT_UPDATE_ALWAYS):
+            if npc.in_area.empty and not npc.act.is_set(merc.ACT_UPDATE_ALWAYS):  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
                 continue
 
             # Examine call for special procedure */
@@ -509,7 +509,7 @@ def char_update():
                 if (
                     ch.is_npc()
                     and ch.zone
-                    and ch.zone != ch.in_room.area
+                    and ch.zone != ch.in_room.area  # ty: ignore[missing-union-attribute] a character on the char list is in a room; a None raises AttributeError, as before
                     and not ch.desc
                     and not ch.fighting
                     and not ch.is_affected(merc.AFF_CHARM)
@@ -614,7 +614,7 @@ def char_update():
                 )
                 ch.send("You writhe in agony from the plague.\n")
                 af = next((a for a in ch.affected if a.type == "plague"), None)
-                if not af:
+                if not af:  # ty: ignore[redundant-condition] AFFECT_DATA.type reads as int until Row 12 declares it (it holds a spell name), so ty reads the match above as never true
                     ch.affected_by.rem_bit(merc.AFF_PLAGUE)
                     continue
                 if af.level == 1:
@@ -858,7 +858,7 @@ def aggr_update():
                 wch.is_npc()
                 or wch.level >= merc.LEVEL_IMMORTAL
                 or wch.in_room is None
-                or wch.in_area.empty
+                or wch.in_area.empty  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
             ):
                 continue
 
@@ -868,7 +868,7 @@ def aggr_update():
                     ch is None  # extracted by an earlier kill in this loop
                     or not ch.is_npc()
                     or not ch.act.is_set(merc.ACT_AGGRESSIVE)
-                    or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_SAFE)
+                    or state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_SAFE)  # ty: ignore[missing-union-attribute] a character on the char list is in a room; a None raises AttributeError, as before
                     or ch.is_affected(merc.AFF_CALM)
                     or ch.fighting is not None
                     or ch.is_affected(merc.AFF_CHARM)

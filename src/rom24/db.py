@@ -278,9 +278,9 @@ def m_reset(pReset, last, level, npc):
     # out, and a later 'G' or 'E' gives to that mob.
     count = 0
     npc = None
-    for occupant_id in roomInstance.people[:]:
+    for occupant_id in roomInstance.people[:]:  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
         occupant = instance.global_instances[occupant_id]
-        if occupant.is_npc() and occupant.vnum == npcTemplate.vnum:
+        if occupant.is_npc() and occupant.vnum == npcTemplate.vnum:  # ty: ignore[missing-union-attribute] an occupant is a character, and vnum is read only for an NPC (is_npc() first); Row 14 types db.py
             count += 1
             if count >= pReset.arg4:
                 last = False
@@ -296,10 +296,10 @@ def m_reset(pReset, last, level, npc):
     # * Check for pet shop.
     # */
 
-    if roomInstance.vnum - 1 in instance.room_templates.keys():
-        prevRoomInstance_id = instance.instances_by_room[roomInstance.vnum - 1][0]
+    if roomInstance.vnum - 1 in instance.room_templates.keys():  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+        prevRoomInstance_id = instance.instances_by_room[roomInstance.vnum - 1][0]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
         prevRoomInstance = instance.global_instances[prevRoomInstance_id]
-        if state_checks.IS_SET(prevRoomInstance.room_flags, merc.ROOM_PET_SHOP):
+        if state_checks.IS_SET(prevRoomInstance.room_flags, merc.ROOM_PET_SHOP):  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
             npc.act.set_bit(merc.ACT_PET)
 
     # set area */
@@ -328,7 +328,7 @@ def o_reset(pArea, pReset, last, level, npc):
 
     if (
         pArea.player_count > 0
-        or handler_item.count_obj_list(itemTemplate, roomInstance.items) > 0
+        or handler_item.count_obj_list(itemTemplate, roomInstance.items) > 0  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
     ):
         last = False
         return last, level, npc
@@ -380,14 +380,14 @@ def p_reset(pArea, pReset, last, level, npc):
         or not item_to
         or (not (item_to.environment is not None and item_to.environment.is_room) and not last)
         or (item_count(itemTemplate.vnum) >= limit and game_utils.number_range(0, 4) != 0)
-        or handler_item.count_obj_list(itemTemplate, item_to.inventory) > pReset.arg4
+        or handler_item.count_obj_list(itemTemplate, item_to.inventory) > pReset.arg4  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
     ):
         last = False
         return last, level, npc
-    count = handler_item.count_obj_list(itemTemplate, item_to.inventory)
+    count = handler_item.count_obj_list(itemTemplate, item_to.inventory)  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
     while count < pReset.arg4:
         item = object_creator.create_item(
-            itemTemplate, game_utils.number_fuzzy(item_to.level)
+            itemTemplate, game_utils.number_fuzzy(item_to.level)  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
         )
         item_to.put(item)
         item = None
@@ -396,7 +396,7 @@ def p_reset(pArea, pReset, last, level, npc):
             break
 
     # fix object lock state! */
-    item_to.value[1] = item_toTemplate.value[1]
+    item_to.value[1] = item_toTemplate.value[1]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
     last = True
     return last, level, npc
 
@@ -481,7 +481,7 @@ def d_reset(pReset, last, level, npc):
     else:
         roomInstance_id = instance.instances_by_room[pReset.arg1][0]
         roomInstance = instance.global_instances[roomInstance_id]
-        pexit = roomInstance.exit[pReset.arg2]
+        pexit = roomInstance.exit[pReset.arg2]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
     if not pexit:
         return last, level, npc
 
@@ -507,9 +507,9 @@ def r_reset(pReset, last, level, npc):
         roomInstance = instance.global_instances[roomInstance_id]
     for d0 in range(pReset.arg2 - 1):
         d1 = game_utils.number_range(d0, pReset.arg2 - 1)
-        pexit = roomInstance.exit[d0]
-        roomInstance.exit[d0] = roomInstance.exit[d1]
-        roomInstance.exit[d1] = pexit
+        pexit = roomInstance.exit[d0]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+        roomInstance.exit[d0] = roomInstance.exit[d1]  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
+        roomInstance.exit[d1] = pexit  # ty: ignore[missing-union-attribute] this id names a room, an object, or a character in a room, which has this attribute (global_instances holds all four kinds); Row 14 types db.py
     return last, level, npc
 
 

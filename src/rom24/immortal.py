@@ -10,16 +10,7 @@ from rom24 import const
 from rom24 import merc
 
 if TYPE_CHECKING:
-    from typing import Protocol
-
-    from rom24.living import Living
-
-    class _Descriptor(Protocol):
-        """The part of a connection (miniboa TelnetClient) that trust reads.
-        comm.py sets ``original`` on each one (stock descriptor_data.original:
-        the immortal's own character while switched into a mob)."""
-
-        original: Living | None
+    from rom24.living import Descriptor
 
 
 class Immortal:
@@ -32,9 +23,9 @@ class Immortal:
         # Immortal is mixed into Living (living.py), which defines these.
         # Declared for the type checker only; nothing here runs.
         level: int
-        desc: _Descriptor | None
+        desc: Descriptor | None
 
-        def is_npc(self) -> bool: ...
+        def is_npc(self) -> int: ...
 
     def __init__(self) -> None:
         super().__init__()

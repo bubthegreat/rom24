@@ -134,7 +134,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
         if self.name not in instance.instances_by_area.keys():
             instance.instances_by_area[self.name] = [self.instance_id]
         else:
-            instance.instances_by_area[self.name] += [self.instance_id]
+            instance.instances_by_area[self.name] += [self.instance_id]  # ty: ignore[unsupported-operator] instance_setup runs only with an id (__init__ checks it first); a None id would be listed, as before
 
     def instance_destructor(self):
         instance.instances_by_area[self.name].remove(self.instance_id)

@@ -499,7 +499,7 @@ def _process_descriptor(d):
     if playing:
         try:
             ch = handler_ch.CH(d)
-            room = ch.in_room.vnum if ch and ch.in_room else None
+            room = ch.in_room.vnum if ch and ch.in_room else None  # ty: ignore[missing-union-attribute] a playing descriptor (the test above) holds a character, never a CharDummy; a CharDummy here would raise inside this try, which logs it, as before
             cmd = _posted_cmd(ch, head)
         except Exception:  # noqa: BLE001 - report context must never stop the command
             logger.warning("Could not gather report context for a command.", exc_info=True)
@@ -669,16 +669,16 @@ def process_output(self):
                     # (str.capitalize lowercased the rest).
                     wound = wound[:1].upper() + wound[1:]
                     body.send(wound)
-            if not ch.comm.is_set(merc.COMM_COMPACT):
+            if not ch.comm.is_set(merc.COMM_COMPACT):  # ty: ignore[missing-union-attribute] process_output runs for a playing descriptor here (its prompt), which has a character; a None raises AttributeError inside the output guard, as before
                 self.send("\n")
-            if ch.comm.is_set(merc.COMM_PROMPT):
+            if ch.comm.is_set(merc.COMM_PROMPT):  # ty: ignore[missing-union-attribute] process_output runs for a playing descriptor here (its prompt), which has a character; a None raises AttributeError inside the output guard, as before
                 bust_a_prompt(body)
             # Stock comm.c 1277-1278: `if (IS_SET(ch->comm, COMM_TELNET_GA))
             # write_to_buffer(d, go_ahead_str, 0);` -- IAC GA after the
             # prompt, only for that flag (wave-4 backlog item 26, ruled
             # 2026-10-12). As a telnet command it goes out raw
             # (write_to_buffer), past the snoop.
-            if ch.comm.is_set(merc.COMM_TELNET_GA):
+            if ch.comm.is_set(merc.COMM_TELNET_GA):  # ty: ignore[missing-union-attribute] process_output runs for a playing descriptor here (its prompt), which has a character; a None raises AttributeError inside the output guard, as before
                 self.send(IAC + GA)
         _snoop_output(self)
     _flush(self)
@@ -898,7 +898,7 @@ def _free_unplaced_character(ch):
         # the object and this character) and left; the rest are still
         # freed, and so is the character (wave-7 backlog Robustness 8).
         with boundary.guard("free_char", ch=ch, entity=item, trips=False):
-            item.extract()
+            item.extract()  # ty: ignore[missing-union-attribute] a character carries only objects, and an id is never reused, so item is an Items here
 
     room = ch.in_room
     if room is not None and ch.instance_id in room.inventory:

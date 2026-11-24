@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import os
 import shutil
 import time
@@ -5,9 +7,16 @@ import json
 import copy
 import hashlib
 import logging
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Self, cast, override
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
+
+    from rom24.auth import TwoFactorAuth
+    from rom24.handler_item import Items
+    from rom24.living import Living
+    from rom24.handler_room import Room
+    from rom24.notes import Note
     from rom24.world_classes import Gen
 
 logger = logging.getLogger(__name__)
@@ -46,7 +55,7 @@ LIST_ORDER = "newest_first"
 REPAIRS = ["wave4"]
 
 
-def pfile_dir(player_name):
+def pfile_dir(player_name: str | None) -> str:
     """The folder that holds one character's pfile: login.json (the login
     stub), player.json and inventory/. Stock keeps one file,
     PLAYER_DIR/<Name>.
@@ -70,7 +79,7 @@ def pfile_dir(player_name):
     return path
 
 
-def _room_left_in_the_void(fields):
+def _room_left_in_the_void(fields: dict[str, Any]) -> None:
     """Stock fwrite_char (save.c 197-201) writes "Room was_in_room->vnum"
     while the character idles in limbo. A pfile the master branch saved
     there holds limbo as its room (_room_vnum 2) and the room it left
@@ -91,7 +100,50 @@ class Pc(living.Living):
     template_count = 0
     instance_count = 0
 
-    def __init__(self, template=None, **kwargs):
+    buffer: game_utils.Buffer
+    valid: bool
+    pwd: str
+    auth: TwoFactorAuth | None
+    failed_attempts: int
+    bamfin: str
+    bamfout: str
+    _title: str
+    last_note: int
+    last_idea: int
+    last_penalty: int
+    last_news: int
+    last_changes: int
+    perm_hit: int
+    perm_mana: int
+    perm_move: int
+    true_sex: int
+    last_level: int
+    condition: list[int]  # [DRUNK, FULL, THIRST, HUNGER]
+    learned: dict[str, int]
+    group_known: dict[str, bool]
+    points: int
+    confirm_delete: bool
+    alias: dict[str, str]
+    gen_data: Gen | None
+    prompt: str
+    prefix: str
+    lines: int
+    played: int
+    logon: int
+    practice: int
+    train: int
+    dampen: bool
+    _last_login: float
+    _last_logout: float | None
+    _saved_room_vnum: int
+    _char_list_name: str | None
+    _pet_save: dict[str, Any] | None
+    _repairs: list[str]
+    pnote: Note | None
+    _last_saved: float | None
+    _md5: str | None
+
+    def __init__(self, template: str | None = None, **kwargs: Any) -> None:  # noqa: ANN401 the pfile codec: from_json passes each saved field, of any JSON type
         from rom24 import handler_item
 
         super().__init__()
@@ -316,7 +368,8 @@ class Pc(living.Living):
                         # Another holder's object, which this pfile has
                         # already loaded a copy of in a container: the
                         # slot wears the copy.
-                        self._follow_copy(item_id, copies[item_id])
+                        # A key of copies is an object's id.
+                        self._follow_copy(cast(int, item_id), copies[item_id])
                         item_id = copies[item_id]
                     if item_id and item_id not in self.inventory:
                         try:
@@ -336,7 +389,7 @@ class Pc(living.Living):
                             continue
                         if obj is not None:
                             item_id = obj.instance_id
-                        self._carry_worn_item(instance.items[item_id])
+                        self._carry_worn_item(instance.items[item_id])  # ty: ignore[invalid-argument-type] a loaded object has an id (Items.load files it under one); None would raise KeyError, as before
                 # A dropped stale id (above) never shrank carry_number /
                 # carry_weight, and an orphaned equipped item grew them
                 # without a prior total to diff safely against. Recompute
@@ -378,7 +431,7 @@ class Pc(living.Living):
         self._md5 = None
 
     @staticmethod
-    def _read_aliases(saved):
+    def _read_aliases(saved: dict[str, str] | list[list[str]]) -> dict[str, str]:
         """Stock fread_char "Alias" (save.c 774-788): the aliases in the
         order they were written, at most MAX_ALIAS (a line past that is
         skipped). A pfile saved before the order was kept holds a dict."""
@@ -390,7 +443,7 @@ class Pc(living.Living):
             aliases[name] = sub
         return aliases
 
-    def _read_room(self):
+    def _read_room(self) -> None:
         """Stock fread_char "Room" (save.c 1036-1043) reads a room vnum:
         get_room_index(vnum), or ROOM_VNUM_LIMBO when there is no such room.
         A room's instance id changes at every reboot, so the saved id is
@@ -407,15 +460,16 @@ class Pc(living.Living):
         if vnum is None:
             self._environment = room.instance_id if room is not None else None
             return
-        if room is None or room.vnum != vnum:
+        # room is a Room here: anything else became None above.
+        if room is None or cast("Room", room).vnum != vnum:
             ids = instance.instances_by_room.get(vnum) or instance.instances_by_room.get(
                 merc.ROOM_VNUM_LIMBO
             )
             room = instance.rooms.get(ids[0]) if ids else None
         self._environment = room.instance_id if room is not None else None
-        self._room_vnum = room.vnum if room is not None else None
+        self._room_vnum = cast("Room", room).vnum if room is not None else None
 
-    def _read_session_fields(self):
+    def _read_session_fields(self) -> None:
         """What stock fwrite_char never writes starts as new_char (recycle.c
         313-337), new_pcdata (400-408) and load_char_obj (save.c 548-569)
         make it: confirm_delete FALSE (560), no prefix, an empty replay
@@ -433,7 +487,7 @@ class Pc(living.Living):
         title = self._title.lstrip() if isinstance(self._title, str) else ""
         self._title = title if title[:1] in (".", ",", "!", "?") else " " + title
 
-    def _read_learned(self):
+    def _read_learned(self) -> None:
         """Stock fread_char "Sk" (save.c 1057-1075): a skill is written only
         when learned > 0 (291-298), and a name skill_lookup cannot find is
         bugged and dropped."""
@@ -448,7 +502,7 @@ class Pc(living.Living):
             learned[sn] = value
         self.learned = learned
 
-    def _regain_offline(self, lastlogoff):
+    def _regain_offline(self, lastlogoff: int) -> None:
         """Stock fread_char at End (save.c 916-931): hit, mana and move go
         up by (current_time - LogO) * 25 / 7200 percent of what is missing,
         at most 100, unless the character is poisoned or plagued."""
@@ -463,7 +517,7 @@ class Pc(living.Living):
             self.mana += game_utils.c_div((self.max_mana - self.mana) * percent, 100)
             self.move += game_utils.c_div((self.max_move - self.move) * percent, 100)
 
-    def _init_race(self):
+    def _init_race(self) -> None:
         """Stock load_char_obj's "initialize race" block (save.c 631-653):
         size from pc_race_table, dam_type 17 (punch), the race's skills
         again (group_add, no cost), and the race's aff, imm, res, vuln,
@@ -491,14 +545,14 @@ class Pc(living.Living):
         self.parts = bit.Bit(flags=tables.part_flags)
         self.parts.set_bit(race.parts)
 
-    def _upgrade_version(self):
+    def _upgrade_version(self) -> None:
         """Stock load_char_obj's version fixups (save.c 656-691). Every
         pfile the port writes says version 5; these run only for an older
         one."""
         if self.version < 2:
             self.group_add("rom basics", False)
-            self.group_add(self.guild.base_group, False)
-            self.group_add(self.guild.default_group, True)
+            self.group_add(self.guild.base_group, False)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            self.group_add(self.guild.default_group, True)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             self.learned["recall"] = 50
         if self.version < 3 and (self.level > 35 or self._trust > 35):
             self.level = {40: 60, 39: 58, 38: 56, 37: 53}.get(self.level, self.level)
@@ -508,7 +562,7 @@ class Pc(living.Living):
         if self.version < 4:
             self.gold = game_utils.c_div(self.gold, 100)
 
-    def _repair_wave4(self):
+    def _repair_wave4(self) -> None:
         """Parity wave 4 Task 3, owner ruling 2026-10-12 ("Saved data,
         repaired once on load"): one-time fixes for data a pfile saved
         before a bug fix still carries. Each runs at most once per
@@ -556,7 +610,9 @@ class Pc(living.Living):
                 self.name,
             )
 
-    def _load_pfile_object(self, item_id, oldest_first, live_before, copies):
+    def _load_pfile_object(
+        self, item_id: int, oldest_first: bool, live_before: set[int], copies: dict[int, int]
+    ) -> Items | None:
         """Items.load for an object at the top of this pfile (carried or
         worn). Stock fread_obj (save.c 1375) makes a new object for each
         one a pfile holds, so an id another holder had before this pfile
@@ -615,7 +671,7 @@ class Pc(living.Living):
                 holder,
                 obj.instance_id,
             )
-        return obj
+        return obj  # ty: ignore[unsound-return] Items.load is untyped until Row 10 types handler_item; it gives back an Items or None
 
     def _take_from_earlier_login(self, item_id: int) -> None:
         """A kept object (_load_pfile_object) passes to this Pc. The Pc of
@@ -644,7 +700,7 @@ class Pc(living.Living):
         old.inventory = []
         old.instance_id = None
 
-    def _follow_copy(self, old_id, new_id):
+    def _follow_copy(self, old_id: int, new_id: int) -> None:
         """Put a copy's id in place of the id it was copied from, in the
         carried list and in each worn slot."""
         if old_id in self.inventory:
@@ -653,11 +709,11 @@ class Pc(living.Living):
             if slot_item_id == old_id:
                 self.equipped[slot] = new_id
 
-    def _carry_worn_item(self, item):
+    def _carry_worn_item(self, item: Items) -> None:
         holder = item.environment  # eg. the room it was dropped in
-        if holder is not None and item.instance_id in holder.inventory:
+        if holder is not None and item.instance_id in holder.inventory:  # ty: ignore[missing-union-attribute] an object's holder is a room, a character or a container, never an area
             holder.get(item)
-        self.inventory.append(item.instance_id)
+        self.inventory.append(item.instance_id)  # ty: ignore[invalid-argument-type] a live object has an id; only a template has None, and no template is carried
         item.environment = self.instance_id
         # Task 10 carry-in 4: carry_number/carry_weight are recomputed from
         # scratch, from self.inventory, right after every caller of this
@@ -665,9 +721,9 @@ class Pc(living.Living):
         # site). Incrementing them here was always overwritten before
         # anything could observe it.
 
-    def __del__(self):
+    def __del__(self) -> None:
         try:
-            logger.trace("Freeing %s" % str(self))
+            logger.trace("Freeing %s" % str(self))  # ty: ignore[missing-attribute] the standard Logger has no trace, so this raises and the except returns: no __del__ body runs (wave-7 backlog, "Every __del__ stops at its first line")
             if self.instance_id:
                 Pc.instance_count -= 1
                 # Only this Pc's own entry. An earlier login's Pc with the
@@ -681,59 +737,61 @@ class Pc(living.Living):
         except:
             return
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         return "<PC: %s ID %d>" % (self.name, self.instance_id)
 
-    def instance_setup(self):
+    def instance_setup(self) -> None:
         """Register the Pc: its id in global_instances, and the char list.
         Stock's load_char_obj leaves a character off char_list until
         CON_READ_MOTD, so the nanny calls remove_from_char_list() on every
         Pc it makes or loads (nanny.con_get_name, nanny._password_accepted)."""
-        instance.global_instances[self.instance_id] = self
+        instance.global_instances[self.instance_id] = self  # ty: ignore[invalid-assignment] a Pc registers with an id (instancer gave one, or its pfile held one); a None id would use the None key, as before
         self.add_to_char_list()
 
-    def add_to_char_list(self):
+    def add_to_char_list(self) -> None:
         """Stock CON_READ_MOTD: `ch->next = char_list; char_list = ch`.
 
         instance.characters / players (and the by-name index) are the port's
         char_list: every update loop, autosave and world search walks them.
         """
-        instance.characters[self.instance_id] = self
-        instance.players[self.instance_id] = self
+        instance.characters[self.instance_id] = self  # ty: ignore[invalid-assignment] a Pc registers with an id (instancer gave one, or its pfile held one); a None id would use the None key, as before
+        instance.players[self.instance_id] = self  # ty: ignore[invalid-assignment] a Pc registers with an id (instancer gave one, or its pfile held one); a None id would use the None key, as before
         # Remember the name this id is filed under: if something renames
         # this live Pc afterward (self.name changes), remove_from_char_list
         # must still clean up THIS key, not whatever self.name reads then.
         self._char_list_name = self.name
         ids = instance.instances_by_player.setdefault(self.name, [])
         if self.instance_id not in ids:
-            ids.append(self.instance_id)
+            ids.append(self.instance_id)  # ty: ignore[invalid-argument-type] a registered Pc has an id (instancer gave one, or its pfile held one); a None id would use the None key, as before
 
-    def remove_from_char_list(self):
+    def remove_from_char_list(self) -> None:
         """Take the character off the port's char_list, where stock's
         load_char_obj leaves a character until CON_READ_MOTD. It stays in
         global_instances, so the objects it carries still resolve to it."""
         if instance.players.pop(self.instance_id, None) is None:
             return  # not on it (still in the nanny)
-        del instance.characters[self.instance_id]
+        del instance.characters[self.instance_id]  # ty: ignore[invalid-argument-type] a registered Pc has an id (instancer gave one, or its pfile held one); a None id would use the None key, as before
         name = self._char_list_name if self._char_list_name is not None else self.name
         ids = instance.instances_by_player.get(name)
         if ids and self.instance_id in ids:
             ids.remove(self.instance_id)
         self._char_list_name = None
 
-    def instance_destructor(self):
+    @override
+    def instance_destructor(self) -> None:
         self.remove_from_char_list()
-        del instance.global_instances[self.instance_id]
+        del instance.global_instances[self.instance_id]  # ty: ignore[invalid-argument-type] a registered Pc has an id (instancer gave one, or its pfile held one); a None id would use the None key, as before
 
-    def absorb(self, *args):
+    def absorb(self, *args: object) -> None:
         pass
 
     @property
-    def title(self):
+    def title(self) -> str:
         return self._title
 
     @title.setter
-    def title(self, title):
+    def title(self, title: str) -> None:
         if self.is_npc():
             return
         # Stock act_info.c set_title 2374: title[0] of "" is the NUL, so
@@ -744,19 +802,19 @@ class Pc(living.Living):
         else:
             self._title = " " + title
 
-    def get_age(self):
+    def get_age(self) -> int:
         # Stock merc.h GET_AGE: (int) (17 + (played + current_time - logon) / 72000).
         # merc.current_time is the live game clock (set once per game-loop pass,
         # or by tests); time.time() is the wall clock and must not drive this.
         return 17 + game_utils.c_div(self.played + merc.current_time - self.logon, 72000)
 
     # command for returning max training score
-    def get_max_train(self, stat):
+    def get_max_train(self, stat: int) -> int:
         # Stock handler.c get_max_train 757-758.
         if self.is_npc() or self.level > merc.LEVEL_IMMORTAL:
             return 25
         max = const.pc_race_table[self.race.name].max_stats[stat]
-        if self.guild.attr_prime == stat:
+        if self.guild.attr_prime == stat:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             if self.race.name == "human":
                 max += 3
             else:
@@ -764,7 +822,7 @@ class Pc(living.Living):
         return min(max, 25)
 
     # recursively adds a group given its number -- uses group_add */
-    def gn_add(self, gn):
+    def gn_add(self, gn: const.group_type) -> None:
         self.group_known[gn.name] = True
         for i in gn.spells:
             if not i:
@@ -772,7 +830,7 @@ class Pc(living.Living):
             self.group_add(i, False)
 
     # recursively removes a group given its number -- uses group_remove */
-    def gn_remove(self, gn):
+    def gn_remove(self, gn: const.group_type) -> None:
         if gn.name in self.group_known:
             del self.group_known[gn.name]
 
@@ -782,7 +840,7 @@ class Pc(living.Living):
             self.group_remove(i)
 
     # use for processing a skill or group for addition  */
-    def group_add(self, name, deduct):
+    def group_add(self, name: str, deduct: bool) -> None:
         if self.is_npc():  # NPCs do not have skills */
             return
 
@@ -794,7 +852,7 @@ class Pc(living.Living):
             if self.learned.get(sn.name, 0) == 0:  # i.e. not known (stock == 0)
                 self.learned[sn.name] = 1
                 if deduct:
-                    self.points += sn.rating[self.guild.name]
+                    self.points += sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             return
 
         # now check groups */
@@ -804,12 +862,12 @@ class Pc(living.Living):
             if gn.name not in self.group_known:
                 self.group_known[gn.name] = True
                 if deduct:
-                    self.points += gn.rating[self.guild.name]
+                    self.points += gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
 
             self.gn_add(gn)  # make sure all skills in the group are known */
 
     # used for processing a skill or group for deletion -- no points back! */
-    def group_remove(self, name):
+    def group_remove(self, name: str) -> None:
         # Stock returns once skill_lookup finds the skill, learned or not:
         # "heal" must never fall through to the prefix group "healing".
         sn = handler_magic.skill_lookup(name)
@@ -823,7 +881,7 @@ class Pc(living.Living):
             del self.group_known[gn.name]
             self.gn_remove(gn)  # be sure to call gn_add on all remaining groups */
 
-    def load_groups(self, saved):
+    def load_groups(self, saved: Iterable[str]) -> None:
         """Stock fread_char calls gn_add for each saved group ("Gr"), so a
         skill added to a group later reaches existing characters. A name
         group_lookup cannot find is dropped (stock bugs it)."""
@@ -848,7 +906,7 @@ class Pc(living.Living):
         return gen
 
     # shows skills, groups and costs (only if not bought) */
-    def list_group_costs(self):
+    def list_group_costs(self) -> None:
         if self.is_npc():
             return
         col = 0
@@ -862,11 +920,11 @@ class Pc(living.Living):
             if (
                 gn not in gen.group_chosen
                 and gn not in self.group_known
-                and group.rating[self.guild.name] > 0
+                and group.rating[self.guild.name] > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             ):
                 self.send(
                     "%-18s %-5d "
-                    % (const.group_table[gn].name, group.rating[self.guild.name])
+                    % (const.group_table[gn].name, group.rating[self.guild.name])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 )
                 col += 1
                 if col % 3 == 0:
@@ -886,9 +944,9 @@ class Pc(living.Living):
                 sn not in gen.skill_chosen
                 and self.learned.get(sn, 0) == 0  # stock learned[sn] == 0
                 and skill.spell_fun is None
-                and skill.rating[self.guild.name] > 0
+                and skill.rating[self.guild.name] > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             ):
-                self.send("%-18s %-5d " % (skill.name, skill.rating[self.guild.name]))
+                self.send("%-18s %-5d " % (skill.name, skill.rating[self.guild.name]))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 col += 1
                 if col % 3 == 0:
                     self.send("\n")
@@ -903,7 +961,7 @@ class Pc(living.Living):
         )
         return
 
-    def list_group_chosen(self):
+    def list_group_chosen(self) -> None:
         if self.is_npc():
             return
         col = 0
@@ -915,8 +973,8 @@ class Pc(living.Living):
 
         gen = self._gen_data("list_group_chosen")
         for gn, group in const.group_table.items():
-            if gn in gen.group_chosen and group.rating[self.guild.name] > 0:
-                self.send("%-18s %-5d " % (group.name, group.rating[self.guild.name]))
+            if gn in gen.group_chosen and group.rating[self.guild.name] > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                self.send("%-18s %-5d " % (group.name, group.rating[self.guild.name]))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 col += 1
                 if col % 3 == 0:
                     self.send("\n")
@@ -932,8 +990,8 @@ class Pc(living.Living):
         )
 
         for sn, skill in const.skill_table.items():
-            if sn in gen.skill_chosen and skill.rating[self.guild.name] > 0:
-                self.send("%-18s %-5d " % (skill.name, skill.rating[self.guild.name]))
+            if sn in gen.skill_chosen and skill.rating[self.guild.name] > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                self.send("%-18s %-5d " % (skill.name, skill.rating[self.guild.name]))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 col += 1
                 if col % 3 == 0:
                     self.send("\n")
@@ -949,7 +1007,7 @@ class Pc(living.Living):
         return
 
     # this procedure handles the input parsing for the skill generator */
-    def parse_gen_groups(self, argument):
+    def parse_gen_groups(self, argument: str) -> bool:
         from rom24.game_utils import read_word
 
         if not argument.strip():
@@ -978,20 +1036,20 @@ class Pc(living.Living):
                     self.send("You already know that group!\n")
                     return True
 
-                if gn.rating[self.guild.name] < 1:
+                if gn.rating[self.guild.name] < 1:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.send("That group is not available.\n")
                     return True
 
                 # Close security hole */
-                if gen.points_chosen + gn.rating[self.guild.name] > 300:
+                if gen.points_chosen + gn.rating[self.guild.name] > 300:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.send("You cannot take more than 300 creation points.\n")
                     return True
 
                 self.send("%s group added\n" % gn.name)
                 gen.group_chosen[gn.name] = True
-                gen.points_chosen += gn.rating[self.guild.name]
+                gen.points_chosen += gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 self.gn_add(gn)
-                self.points += gn.rating[self.guild.name]
+                self.points += gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 return True
 
             sn = handler_magic.skill_lookup(argument)
@@ -1002,19 +1060,19 @@ class Pc(living.Living):
                     self.send("You already know that skill!\n")
                     return True
 
-                if sn.rating[self.guild.name] < 1 or sn.spell_fun is not None:
+                if sn.rating[self.guild.name] < 1 or sn.spell_fun is not None:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.send("That skill is not available.\n")
                     return True
                 # Close security hole */
-                if gen.points_chosen + sn.rating[self.guild.name] > 300:
+                if gen.points_chosen + sn.rating[self.guild.name] > 300:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.send("You cannot take more than 300 creation points.\n")
                     return True
 
                 self.send("%s skill added\n" % sn.name)
                 gen.skill_chosen[sn.name] = True
-                gen.points_chosen += sn.rating[self.guild.name]
+                gen.points_chosen += sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 self.learned[sn.name] = 1
-                self.points += sn.rating[self.guild.name]
+                self.points += sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 return True
 
             self.send("No skills or groups by that name...\n")
@@ -1033,13 +1091,13 @@ class Pc(living.Living):
                 if gn.name in gen.group_chosen:
                     self.send("Group dropped.\n")
                     del gen.group_chosen[gn.name]
-                    gen.points_chosen -= gn.rating[self.guild.name]
+                    gen.points_chosen -= gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.gn_remove(gn)
                     # Stock then loops over every group re-adding
                     # group_chosen[gn] -- the group it has just cleared -- so it
                     # re-adds nothing: a skill another chosen group also teaches
                     # stays removed.
-                    self.points -= gn.rating[self.guild.name]
+                    self.points -= gn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     return True
 
             sn = handler_magic.skill_lookup(argument)
@@ -1049,9 +1107,9 @@ class Pc(living.Living):
                     sn = const.skill_table[sn]
                     self.send("Skill dropped.\n")
                     del gen.skill_chosen[sn.name]
-                    gen.points_chosen -= sn.rating[self.guild.name]
+                    gen.points_chosen -= sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     self.learned.pop(sn.name, None)
-                    self.points -= sn.rating[self.guild.name]
+                    self.points -= sn.rating[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                     return True
 
             self.send("You haven't bought any such skill or group.\n")
@@ -1077,23 +1135,23 @@ class Pc(living.Living):
 
     # shows all groups, or the sub-members of a group */
     # checks for skill improvement */
-    def check_improve(self, sn, success, multiplier):
+    def check_improve(self, sn: str | const.skill_type, success: bool, multiplier: int) -> None:
         if self.is_npc():
             return
         if type(sn) == str:
             sn = const.skill_table[sn]
 
         if (
-            self.level < sn.skill_level[self.guild.name]
-            or sn.rating[self.guild.name] == 0
-            or self.learned.get(sn.name, 0) == 0
-            or self.learned[sn.name] == 100
+            self.level < sn.skill_level[self.guild.name]  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+            or sn.rating[self.guild.name] == 0  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+            or self.learned.get(sn.name, 0) == 0  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+            or self.learned[sn.name] == 100  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
         ):
             return  # skill is not known */
 
         # check to see if the character has a chance to learn */
         chance = 10 * const.int_app[self.stat(merc.STAT_INT)].learn
-        chance = game_utils.c_div(chance, multiplier * sn.rating[self.guild.name] * 4)
+        chance = game_utils.c_div(chance, multiplier * sn.rating[self.guild.name] * 4)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
         chance += self.level
 
         if game_utils.number_range(1, 1000) > chance:
@@ -1102,23 +1160,24 @@ class Pc(living.Living):
         # now that the character has a CHANCE to learn, see if they really have */
 
         if success:
-            chance = max(5, min(100 - self.learned[sn.name], 95))
+            chance = max(5, min(100 - self.learned[sn.name], 95))  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
             if game_utils.number_percent() < chance:
-                self.send("You have become better at %s!\n" % sn.name)
-                self.learned[sn.name] += 1
-                update.gain_exp(self, 2 * sn.rating[self.guild.name])
+                self.send("You have become better at %s!\n" % sn.name)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+                self.learned[sn.name] += 1  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+                update.gain_exp(self, 2 * sn.rating[self.guild.name])  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
         else:
-            chance = max(5, min(game_utils.c_div(self.learned[sn.name], 2), 30))
+            chance = max(5, min(game_utils.c_div(self.learned[sn.name], 2), 30))  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
             if game_utils.number_percent() < chance:
                 self.send(
                     "You learn from your mistakes, and your %s skill improves.\n"
-                    % sn.name
+                    % sn.name  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
                 )
-                self.learned[sn.name] += game_utils.number_range(1, 3)
-                self.learned[sn.name] = min(self.learned[sn.name], 100)
-                update.gain_exp(self, 2 * sn.rating[self.guild.name])
+                self.learned[sn.name] += game_utils.number_range(1, 3)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+                self.learned[sn.name] = min(self.learned[sn.name], 100)  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
+                update.gain_exp(self, 2 * sn.rating[self.guild.name])  # ty: ignore[missing-union-attribute] sn is a skill_table entry here: a name became one above (type(sn) == str), and ty keeps str subclasses
 
-    def check_social(ch, command, argument):
+    # Npc.interpret runs Pc.interpret, which calls this, for a mob too.
+    def check_social(ch: Living, command: str, argument: str) -> bool:
         # Stock interp.c check_social (536-543): the FIRST social, in table
         # order, whose name starts with the command (str_prefix). The port
         # kept the last one ("sm" was smirk, not smile).
@@ -1188,7 +1247,8 @@ class Pc(living.Living):
                     handler_game.act("$n slaps you.", victim, None, ch, merc.TO_VICT)
         return True
 
-    def interpret(self, argument):
+    # Npc.interpret runs this for a mob too (stock interpret is one function).
+    def interpret(self: Living, argument: str) -> None:
         # Strip leading spaces.
         argument = argument.lstrip()
 
@@ -1287,7 +1347,7 @@ class Pc(living.Living):
         cmd.do_fun(self, argument.lstrip())
 
     # Serialization
-    def _pfile_objects(self):
+    def _pfile_objects(self) -> list[Items]:
         """The objects at the top of this character's pfile: each carried
         object stock fwrite_obj writes (save.c 145-147, 420-423), and a worn
         one a pre-Task-20 pfile left out of the inventory."""
@@ -1299,7 +1359,7 @@ class Pc(living.Living):
                 top.append(item)
         return top
 
-    def _pfile_object_ids(self):
+    def _pfile_object_ids(self) -> set[int | None]:
         """The id of every object this character's pfile holds, nested
         ones too."""
         ids = set()
@@ -1315,7 +1375,8 @@ class Pc(living.Living):
                     stack.append(child)
         return ids
 
-    def to_json(self, outer_encoder=None):
+    @override
+    def to_json(self, outer_encoder: Callable[[Any], object] | None = None) -> dict[str, object]:
         if outer_encoder is None:
             # The codec instance.to_json passes in. json.JSONEncoder.default,
             # taken unbound, raised TypeError (wave 7 Task 9).
@@ -1430,7 +1491,10 @@ class Pc(living.Living):
         return {cls_name: outer_encoder(tmp_dict)}
 
     @classmethod
-    def from_json(cls, data, outer_decoder=None):
+    @override
+    def from_json(
+        cls, data: dict[str, Any], outer_decoder: Callable[[Any], Any] | None = None
+    ) -> Self | dict[str, Any]:
         if outer_decoder is None:
             # The codec instance.from_json passes in. json.JSONDecoder.decode,
             # taken unbound, raised TypeError (wave 7 Task 9).
@@ -1442,7 +1506,7 @@ class Pc(living.Living):
             return cls(**tmp_data)
         return data
 
-    def save_stub(self, logout: bool = False):
+    def save_stub(self, logout: bool = False) -> None:
         if logout:
             self._last_logout = time.time()
         pathname = pfile_dir(self.name)
@@ -1466,7 +1530,7 @@ class Pc(living.Living):
         atomic_file.write_text(filename, js)
 
     @classmethod
-    def load_stub(cls, player_name: str = None):
+    def load_stub(cls, player_name: str | None = None) -> dict[str, Any] | None:
         if not player_name:
             raise KeyError("Player name is required to load a player!")
 
@@ -1486,7 +1550,7 @@ class Pc(living.Living):
             logger.error("Could not open player stub file for %s", player_name)
             return None
 
-    def save(self, logout: bool = False, force: bool = False):
+    def save(self, logout: bool = False, force: bool = False) -> None:
         """Stock save.c save_char_obj (106-157) writes the whole character
         on every call. The port skipped a save within SAVE_LIMITER (300 s)
         of the last one unless it was forced, so a caller that did not
@@ -1543,7 +1607,7 @@ class Pc(living.Living):
             shutil.rmtree(equipment_dir, ignore_errors=True)
 
     @classmethod
-    def load(cls, player_name: str = None):
+    def load(cls, player_name: str | None = None) -> Pc | None:
         if not player_name:
             raise KeyError("Player name is required to load a player!")
 

@@ -143,7 +143,7 @@ def _global_song_update():
         if not d.is_connected(nanny.con_playing):
             continue
         victim = handler_ch.CH(d)
-        if victim.comm.is_set(merc.COMM_NOMUSIC) or victim.comm.is_set(merc.COMM_QUIET):
+        if victim.comm.is_set(merc.COMM_NOMUSIC) or victim.comm.is_set(merc.COMM_QUIET):  # ty: ignore[missing-union-attribute] a playing descriptor (con_playing, checked above) has a character; a None raises AttributeError, as before
             continue
         # Stock music.c 94: act_new("$t", d->character, buf, NULL, TO_CHAR,
         # POS_SLEEPING), which skips a character below sleeping.

@@ -299,7 +299,7 @@ def substitute_alias(d, argument):
     # does NOT start with "prefix".
     if ch.prefix and not low.startswith("prefix"):
         if len(ch.prefix) + len(argument) > merc.MAX_INPUT_LENGTH:
-            ch.send("Line to long, prefix not processed.\r\n")
+            ch.send("Line to long, prefix not processed.\r\n")  # ty: ignore[missing-union-attribute] substitute_alias runs for a playing descriptor (nanny's con_playing), which has a character; a None raises AttributeError, as before
         else:
             argument = "%s %s" % (ch.prefix, argument)
             low = argument.lower()
@@ -307,7 +307,7 @@ def substitute_alias(d, argument):
     # Stock: !str_prefix("alias",argument) || !str_prefix("una",argument)
     # || !str_prefix("prefix",argument) -- argument starts with one of these.
     if (
-        ch.is_npc()
+        ch.is_npc()  # ty: ignore[missing-union-attribute] substitute_alias runs for a playing descriptor (nanny's con_playing), which has a character; a None raises AttributeError, as before
         or not ch.alias
         or low.startswith("alias")
         or low.startswith("una")
@@ -328,6 +328,6 @@ def substitute_alias(d, argument):
     buf = "%s %s" % (ch.alias[sub], remains)
     # Stock: if (strlen(buf) > MAX_INPUT_LENGTH - 1) { warn; truncate }
     if len(buf) > merc.MAX_INPUT_LENGTH - 1:
-        ch.send("Alias substitution too long. Truncated.\r\n")
+        ch.send("Alias substitution too long. Truncated.\r\n")  # ty: ignore[missing-union-attribute] substitute_alias runs for a playing descriptor (nanny's con_playing), which has a character; a None raises AttributeError, as before
         buf = buf[: merc.MAX_INPUT_LENGTH - 1]
     d.character.interpret(buf)
