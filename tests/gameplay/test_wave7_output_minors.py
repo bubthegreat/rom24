@@ -106,28 +106,61 @@ def test_a_held_overflow_into_an_empty_queue_flushes_the_line_break_at_the_close
 # --- Task 1: a page that itself overflows ---------------------------------
 
 
+PAGER = b"[Hit Return to continue]\r\n"  # comm.c 1225, with the port's line end
+
+
+def _overflow_a_page(wired_pc, free):
+    """Queue all but `free` characters, then run `help` at scroll 3. Its
+    first page is over 100 characters, so it overflows. Returns what went
+    out on the socket."""
+    pc, d, watcher = wired_pc
+    pc.lines = 3
+    before = b"x" * (CAP - free)
+    d.queue_output(before.decode())
+    _line(d, "help")
+    assert _closed(pc, d)
+    assert "Revb has lost his link." in watcher.desc.send_buffer
+    return before, d.sock.bytes()
+
+
 def test_a_page_that_overflows_closes_the_link_when_the_line_ends(wired_pc, discord, caplog):
     """`help` pages its text (page_to_char, show_string). Its first page
     would make the queue reach 32000, so the descriptor closes once the
     line is done (the port's hold; stock closes inside write_to_buffer).
     The page is never queued, the output before it still goes out
-    (close_socket's flush, comm.c 966-967), the rest of the text is
-    dropped with the descriptor, and the character is link-dead.
+    (close_socket's flush, comm.c 966-967), and the character is
+    link-dead.
 
-    Stock's flush also writes "[Hit Return to continue]" here, as the
-    pager is still set (1224-1225). The port does not yet: see "Found in
-    wave 7" in the wave-7 backlog. This test allows both."""
-    pc, d, watcher = wired_pc
-    pc.lines = 3  # the help's first page is far over 10 characters
-    before = b"x" * (CAP - 10)
-    d.queue_output(before.decode())
-    _line(d, "help")
-    assert _closed(pc, d)
-    assert d.showstr_point is None
-    assert d.sock.bytes() in (before, before + b"[Hit Return to continue]\r\n")
-    assert "Revb has lost his link." in watcher.desc.send_buffer
+    Here only 10 characters are free. Stock's flush runs process_output,
+    which writes "[Hit Return to continue]\\n\\r" (26 characters) while
+    showstr_point is set (1224-1225). That write overflows too, and stock's
+    write_to_buffer calls close_socket again (1485-1488), which writes the
+    line again, without end, until the stack runs out. The port drops the
+    line (the descriptor is overflowed, and close_socket marks it closing),
+    so it sends only the output before the page."""
+    before, sent = _overflow_a_page(wired_pc, 10)
+    assert sent == before
     assert caplog.text.count(OVERFLOW) == 1
     assert discord.drain() == []
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason='wave-7 backlog, "Found in wave 7": an overflow close of a paging '
+    "descriptor drops stock's pager line",
+)
+def test_a_page_that_overflows_with_room_for_the_pager_line(wired_pc, discord, caplog):
+    """100 characters are free: the page does not fit, but the pager line
+    does. Stock's close_socket flush (966-967) runs process_output, which
+    writes "[Hit Return to continue]\\n\\r" while showstr_point is set
+    (1224-1225): 31900 + 26 < 32000. So stock sends the output before the
+    page, then the pager line. The port sends only the output before the
+    page. Strict: the backlog fix makes this pass, and then this mark must
+    go."""
+    before, sent = _overflow_a_page(wired_pc, 100)
+    assert caplog.text.count(OVERFLOW) == 1
+    assert discord.drain() == []
+    assert sent == before + PAGER
 
 
 # --- Task 1: TelnetClient.send and write_to_buffer queue the same way -----
