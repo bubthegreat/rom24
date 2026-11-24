@@ -272,9 +272,9 @@ class StepLines:
         return True
 
     def _live(self, node: ast.AST) -> bool:
-        """True when every run of the function or lambda ``node`` is in
-        runs ``node``: _may, and no part a run can skip holds it (see
-        _conditional)."""
+        """True when ``node`` runs each time the function or lambda that
+        holds it runs: _may holds, and no part a run can skip holds it
+        (see _conditional)."""
         child: ast.AST | None = None
         for up in (node, *self._ancestors(node)):
             if up in self._dead or (child is not None and self._conditional(up, child)):
