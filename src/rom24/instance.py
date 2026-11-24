@@ -46,7 +46,7 @@ previous_max_instance_id = 0
 MAX_PFILE_ID = 10**18 - 1
 
 
-class InstanceIdCeiling(RuntimeError):
+class InstanceIdCeilingError(RuntimeError):
     """instancer() has no id left at or below MAX_PFILE_ID."""
 
 area_templates: Dict[str, Any] = {}
@@ -277,7 +277,7 @@ class Instancer:
         # not move, so every later call refuses the same way; the caller's
         # boundary guard reports it.
         if max_instance_id >= MAX_PFILE_ID:
-            raise InstanceIdCeiling(
+            raise InstanceIdCeilingError(
                 "No instance id is left: the next id, %d, is above the ceiling %d"
                 " (instance.MAX_PFILE_ID). Only a hand-edited pfile or instance"
                 " tracker puts the counter there." % (max_instance_id + 1, MAX_PFILE_ID)

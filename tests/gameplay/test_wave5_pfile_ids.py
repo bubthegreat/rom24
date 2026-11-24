@@ -760,7 +760,7 @@ def test_an_id_at_the_ceiling_counts_and_the_next_id_is_refused(
     assert caplog.text.count("0 ids are left") == 1
 
     ticket = instance.Instancer()
-    with pytest.raises(instance.InstanceIdCeiling, match="above the ceiling %d" % ceiling):
+    with pytest.raises(instance.InstanceIdCeilingError, match="above the ceiling %d" % ceiling):
         ticket.instancer()
     assert ticket.instance_id is None
     assert instance.max_instance_id == ceiling
@@ -768,7 +768,7 @@ def test_an_id_at_the_ceiling_counts_and_the_next_id_is_refused(
     d = logins()
     _type(d, "Ceilnew")
     (post,) = discord.drain()
-    assert post.startswith("🔴 **InstanceIdCeiling: No instance id is left:")
+    assert post.startswith("🔴 **InstanceIdCeilingError: No instance id is left:")
     assert "subsystem=command" in post
     assert instance.max_instance_id == ceiling
 
