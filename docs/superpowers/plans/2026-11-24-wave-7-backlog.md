@@ -40,11 +40,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 6: Tests 20 plant wrapper lives only in scratchpad; consider committing under tools/.
 - Task 6: test_logging_rotation.py `len(live) == 2` assumes no other FileHandler on the library logger.
 - Task 6: a rename or .md.gz move of the mortal_more report would skip report checks silently; add an exists assertion.
-- Task 7: `+=` rule (command_audit.py:785, :860) has no test.
-- Task 7: a punctuation head glued to an unknown piece gives no word (stock interp.c 400-413 makes it a one-char word); false fail only.
-- Task 7: docstring says %s and %d; _percent also takes %i.
-- Task 7: _instances/heads path search has no memo (exponential in principle; 0.9 s today).
-- Task 7: backlog item numbered 24 while Robustness shows 1-8 (numbering is per-section, continuing wave-5 numbers).
 
 ## Found in wave 7
 

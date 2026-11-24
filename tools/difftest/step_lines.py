@@ -23,6 +23,7 @@ SESSION = "s"  # the name a scenario's steps(s) gives the session
 ENTRY = "steps"  # tools/difftest/scenario.py load: a scenario's entry
 MAX_DEPTH = 60
 MAX_ROUNDS = 100  # _reach rounds; the shipped scenarios settle in 6
+MEMO = True  # keep search results (see _Search); tests turn it off to show it changes no result
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 UNITS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)  # what runs when it is called
 ENDS_BLOCK = (ast.Return, ast.Raise, ast.Break, ast.Continue)
@@ -61,10 +62,14 @@ def command_word(line: str) -> str | None:
 def _cut(text: str) -> Head:
     """The head of a text: (text, closed). A closed head is the text up to
     the end of its first word and the space after it, so nothing glued
-    after it can change the word. An open head is the whole text: its
-    word runs to its end (or it is blank), so text glued after it joins
-    the word."""
+    after it can change the word. A line that starts with a character
+    that is not a letter or a digit has that one character as its word
+    (command_word), so its head closes right after it. An open head is
+    the whole text: its word runs to its end (or it is blank), so text
+    glued after it joins the word."""
     stripped = text.lstrip()
+    if stripped and not (stripped[0].isalpha() or stripped[0].isdigit()):
+        return text[: len(text) - len(stripped) + 1], True
     gap = re.search(r"\s", stripped)
     if stripped and gap:
         return text[: len(text) - len(stripped) + gap.start() + 1], True
@@ -131,8 +136,8 @@ class StepLines:
         self._calls: list[ast.Call] = [
             node for tree in self.modules.values() for node in ast.walk(tree) if isinstance(node, ast.Call)
         ]
-        self._busy: set[int] = set()
-        self._busy_instances: set[int] = set()
+        self._text_search: _Search[Head] = _Search()  # heads, and the += and list reads inside them
+        self._class_search: _Search[ast.ClassDef] = _Search()  # _instances
         self._import_maps: dict[str, dict[str, tuple[str, str | None]]] = {}
         self._flows: dict[tuple[ast.AST, str], _Flow] = {}
         self._truths: dict[ast.expr, bool | None] = {}
@@ -338,6 +343,8 @@ class StepLines:
         for _ in range(MAX_ROUNDS):
             self._unit_lists.clear()
             self._runs_memo.clear()
+            self._text_search.forget()
+            self._class_search.forget()
             reached: set[Unit] = set(self._entries)
             callers: dict[Unit, list[ast.Call]] = {}
             for unit in [*self.modules.values(), *sorted(self._reachable, key=self._where)]:
@@ -541,13 +548,8 @@ class StepLines:
     def _instances(self, expr: ast.expr) -> set[ast.ClassDef]:
         """The classes whose instance an expression can be (scenario
         classes only)."""
-        if id(expr) in self._busy_instances or len(self._busy_instances) > MAX_DEPTH:
-            return set()
-        self._busy_instances.add(id(expr))
-        try:
-            return self._instances_of(expr)
-        finally:
-            self._busy_instances.discard(id(expr))
+        search = self._class_search
+        return search.run(id(expr), len(search.busy), lambda: self._instances_of(expr))
 
     def _instances_of(self, expr: ast.expr) -> set[ast.ClassDef]:
         if isinstance(expr, ast.Call):
@@ -872,13 +874,7 @@ class StepLines:
 
     def heads(self, expr: ast.expr, depth: int = 0) -> set[Head]:
         """The heads (see _cut) of the texts an expression can give."""
-        if depth > MAX_DEPTH or id(expr) in self._busy:
-            return set()
-        self._busy.add(id(expr))
-        try:
-            return self._heads(expr, depth + 1)
-        finally:
-            self._busy.discard(id(expr))
+        return self._text_search.run(id(expr), depth, lambda: self._heads(expr, depth + 1))
 
     def _heads(self, expr: ast.expr, depth: int) -> set[Head]:
         parts = self._parts(expr)
@@ -1082,14 +1078,14 @@ class StepLines:
             path = _target_path(node.target, name)
             return self._loop(node.iter, path, depth) if path is not None else set()
         if isinstance(node, ast.AugAssign):
-            if id(node) in self._busy:
+            search = self._text_search
+            if not search.enter(id(node)):
                 return set()
-            self._busy.add(id(node))
             try:
                 before = self._before(node, name)
                 return {head for head in _meet([self._binding_heads(b, name, depth) for b in before]) if head[1]}
             finally:
-                self._busy.discard(id(node))
+                search.leave(id(node))
         if isinstance(node, ast.ImportFrom) and node.module:
             source = node.module.split(".")[-1]
             for alias in node.names:
@@ -1301,7 +1297,7 @@ class StepLines:
         return self._elements(iterable, path, depth)
 
     def _elements(self, seq: ast.expr, path: list[int], depth: int) -> set[Head]:
-        if depth > MAX_DEPTH:
+        if not self._text_search.fits(depth):
             return set()
         depth += 1
         if isinstance(seq, ast.Name):
@@ -1355,13 +1351,12 @@ class StepLines:
         kind, node = binding
         if kind == "bind" and _assigns(node, name):
             return self._elements(node.value, path, depth)
-        if isinstance(node, ast.AugAssign) and isinstance(node.op, ast.Add) and id(node) not in self._busy:
-            self._busy.add(id(node))
+        if isinstance(node, ast.AugAssign) and isinstance(node.op, ast.Add) and self._text_search.enter(id(node)):
             try:
                 before = [self._binding_elements(b, name, path, depth) for b in self._before(node, name)]
                 return _meet(before) | self._elements(node.value, path, depth)
             finally:
-                self._busy.discard(id(node))
+                self._text_search.leave(id(node))
         return set()
 
     def _at(self, item: ast.expr, path: list[int], depth: int) -> set[Head]:
@@ -1433,6 +1428,76 @@ def _last(state: State, loop: ast.AST | None = None) -> State:
         else (kind, node)
         for kind, node in state
     )
+
+
+class _Search[T]:
+    """One kind of recursive search of the reader (the heads of a text, or
+    the classes of an instance). It knows the nodes it is inside now: a
+    path back to one of them is a cycle, and gives nothing. It stops past
+    MAX_DEPTH. Either stop is a cut.
+
+    It keeps the result of each node it finishes, and reuses it only when
+    searching that node again would give the same result: no cut
+    happened inside it, none of the nodes it went through is one the
+    search is inside now (that would cut it), and its depth still fits
+    under MAX_DEPTH. So keeping results changes no answer; it only stops
+    the reader from walking the same paths again (the search is
+    exponential in principle). What a search reads changes from one
+    _reach round to the next, so each round forgets the kept results."""
+
+    def __init__(self) -> None:
+        self.busy: set[int] = set()
+        self.trail: list[int] = []  # every node entered, in order
+        self.cuts = 0
+        self.deepest = 0
+        self.kept: dict[int, tuple[frozenset[T], frozenset[int], int]] = {}  # node: (result, went through, height)
+
+    def forget(self) -> None:
+        self.kept.clear()
+        self.trail.clear()
+
+    def fits(self, depth: int) -> bool:
+        """True when ``depth`` is within MAX_DEPTH; past it is a cut."""
+        self.deepest = max(self.deepest, depth)
+        if depth > MAX_DEPTH:
+            self.cuts += 1
+            return False
+        return True
+
+    def enter(self, key: int) -> bool:
+        """Enter a node; False (a cut) when the search is inside it now."""
+        if key in self.busy:
+            self.cuts += 1
+            return False
+        self.busy.add(key)
+        self.trail.append(key)
+        return True
+
+    def leave(self, key: int) -> None:
+        self.busy.discard(key)
+
+    def run(self, key: int, depth: int, compute: Callable[[], set[T]]) -> set[T]:
+        """``compute()`` for the node ``key`` at ``depth``, or its kept
+        result when that is the same."""
+        kept = self.kept.get(key) if MEMO else None
+        if kept is not None and key not in self.busy:
+            result, through, height = kept
+            if depth + height <= MAX_DEPTH and through.isdisjoint(self.busy):
+                self.trail.extend(through)
+                self.deepest = max(self.deepest, depth + height)
+                return set(result)
+        if not self.fits(depth) or not self.enter(key):
+            return set()
+        start, cuts, outer = len(self.trail) - 1, self.cuts, self.deepest
+        self.deepest = depth
+        try:
+            result = compute()
+        finally:
+            self.leave(key)
+        if MEMO and self.cuts == cuts:
+            self.kept[key] = (frozenset(result), frozenset(self.trail[start:]), self.deepest - depth)
+        self.deepest = max(outer, self.deepest)
+        return result
 
 
 class _Flow:

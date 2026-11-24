@@ -65,18 +65,20 @@ Which step calls count. A call counts only when all four hold:
 
 How a line gives its word. A line is often built, not written out. The
 reader follows the common shapes: a string literal; ``+``, an f-string, a
-``%`` format (``%s`` and ``%d``) and ``.format`` (plain fields), read
-piece by piece; a name bound by an assignment, by a ``for`` loop over a
-literal sequence (also through ``enumerate`` and a dict's ``items``), or
-by a parameter, whose live callers it reads (and its default, when a
-caller leaves the argument out); a module constant, also from another
-scenario module; and a list that a function builds with ``append`` and
-returns. A word counts only when it ends inside the piece it came from:
-the next text starts with a space, or the line ends. So ``"murde" +
-"r"`` types "murder", and a word glued to a piece the reader cannot
-follow gives nothing. A name that ``+=`` extends keeps only its words that
-end inside its own text. An if-expression gives the branch its test
-decides; when the reader cannot decide the test, neither branch counts.
+``%`` format (plain ``%s``, ``%d`` and ``%i``) and ``.format`` (plain
+fields), read piece by piece; a name bound by an assignment, by a ``for``
+loop over a literal sequence (also through ``enumerate`` and a dict's
+``items``), or by a parameter, whose live callers it reads (and its
+default, when a caller leaves the argument out); a module constant, also
+from another scenario module; and a list that a function builds with
+``append`` and returns. A line that starts with a character that is not a
+letter or a digit gives that character, whatever follows it. A word counts
+only when it ends inside the piece it came from: the next text starts with
+a space, or the line ends. So ``"murde" + "r"`` types "murder", and a word
+glued to a piece the reader cannot follow gives nothing. A name that
+``+=`` extends keeps only its words that end inside its own text. An
+if-expression gives the branch its test decides; when the reader cannot
+decide the test, neither branch counts.
 
 A name gives only the bindings that reach the line, in statement order: a
 later assignment replaces an earlier one, and a function reads a module

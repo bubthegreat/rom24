@@ -601,3 +601,100 @@ def test_a_loop_body_counts_only_when_the_loop_runs(tmp_path):
         """,
     )
     assert words == {"look", "bug", "score", "gain", "typo"}
+
+
+# --- the wave-6 Task 7 minors ---------------------------------------------------
+
+
+def test_a_name_that_plus_equals_extends_keeps_only_its_closed_words(tmp_path):
+    """``x += more`` glues text after the value x had. A word that ended
+    inside x's own text (a space follows it) stays; an open word could run
+    on into what is added, so it gives nothing. Module names and names in
+    a function alike."""
+    words = _audit(
+        tmp_path,
+        pe="""
+        HEAD = "look "
+        HEAD += "bob"
+        OPEN = "murde"
+        OPEN += "r"
+
+        def steps(s, name="Bob"):
+            line = "score "
+            line += name
+            s.cmd(name, line)
+            word = "rem"
+            word += "ove"
+            s.cmd(name, word)
+            s.cmd(name, HEAD)
+            s.cmd(name, OPEN)
+        """,
+    )
+    assert words == {"score", "look"}
+
+
+def test_a_punctuation_head_is_a_one_character_word(tmp_path):
+    """interp.c 400-413: a line that starts with a character that is not a
+    letter or a digit has that one character as its word, whatever
+    follows it. So a punctuation head glued to a piece the reader cannot
+    follow still types that character."""
+    words = _audit(
+        tmp_path,
+        pu="""
+        def steps(s, text):
+            s.cmd("Bob", "'" + text)
+            s.cmd("Bob", f",{text}")
+            s.cmd("Bob", "  ;%s" % text)
+            s.cmd("Bob", "look" + text)
+        """,
+    )
+    assert words == {"'", ",", ";"}
+
+
+def test_the_kept_search_results_change_no_answer(monkeypatch):
+    """The reader keeps the results of its searches (step_lines.MEMO; see
+    _Search), and reuses one only where searching again would give the
+    same result. On the shipped scenarios the audit is the same without
+    them: the same live step lines, the same words for each, and the same
+    typed words."""
+    paths = sorted(command_audit.SCENARIOS.glob("*.py"))
+
+    def audit():
+        reader = step_lines.StepLines(paths)
+        lines = [
+            (reader.module_name(line), line.lineno, line.col_offset, reader.words(line)) for line in reader.step_lines()
+        ]
+        return lines, reader.typed_words()
+
+    kept = audit()
+    monkeypatch.setattr(step_lines, "MEMO", False)
+    assert audit() == kept
+    assert kept[1] and len(kept[0]) > 1000
+
+
+def test_a_kept_search_result_is_reused_only_where_it_is_the_same():
+    """_Search keeps a result only when no cut happened inside it, and
+    reuses it only where the nodes it went through are not in the search
+    now and its depth still fits. Here node a, searched inside node b,
+    is cut short (b is a cycle back), so a's result is not kept: searched
+    on its own later, it still reaches b. A clean result is reused."""
+    graph = {"a": ["b"], "b": ["a"], "x": ["y"], "y": []}
+    search = step_lines._Search()
+    computed = []
+
+    def reach(node, depth=0):
+        def compute():
+            computed.append(node)
+            return {node.upper()}.union(*(reach(child, depth + 1) for child in graph[node]))
+
+        return search.run(node, depth, compute)
+
+    assert reach("b") == {"A", "B"}
+    assert reach("a") == {"A", "B"}  # a kept result from inside b's search would give {"A"}
+    computed.clear()
+    assert reach("x") == {"X", "Y"}
+    assert reach("x") == {"X", "Y"}
+    assert computed == ["x", "y"]  # the second search reuses x's kept result
+    computed.clear()
+    assert reach("x", step_lines.MAX_DEPTH) == {"X"}  # y would be past MAX_DEPTH: x is searched again
+    assert computed == ["x"]
