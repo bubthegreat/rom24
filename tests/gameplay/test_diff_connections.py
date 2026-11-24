@@ -338,6 +338,34 @@ def test_a_pfile_with_a_field_can_see_cannot_use_leaves_sockets_listing(new_logi
         imp.extract(True)
 
 
+def test_a_pfile_whose_act_holds_the_npc_bit_has_no_view(new_login, discord, caplog):
+    """Stock never writes an NPC to a pfile: save_char_obj returns at once
+    for one (save.c 111-112). A hand-edited act with ACT_IS_NPC would make
+    the view's is_npc() true, and get_skill would take its mobile branch
+    (handler.c 367-377) inside can_see's sneak roll. The view refuses
+    such a pfile (wave-6 backlog Robustness 5), and the connection is
+    listed as for any pfile the view cannot read."""
+
+    def npc_bit(fields):
+        ((_key, act),) = fields["act"].items()
+        act["bits"] |= merc.ACT_IS_NPC
+
+    broken = _saved_then_waiting(new_login, "Cxnpcbit", _sneaking)
+    _edit_pfile("Cxnpcbit", npc_bit)
+    imp = _imp("Cxnpcbitimp", LIT_ROOM)
+    try:
+        caplog.clear()
+        assert nanny.PfileView.read("Cxnpcbit") is None
+        assert "Could not read the pfile of Cxnpcbit" in caplog.text
+        out = run(imp, "sockets")
+        assert "[  1  2] Cxnpcbit@" in out, out
+        assert broken.character.pfile_view() is None
+        assert discord.drain() == []
+    finally:
+        comm.close_socket(broken)
+        imp.extract(True)
+
+
 def test_a_bad_name_is_handled_like_an_unreadable_pfile(new_login, discord, caplog):
     """handler_pc.pfile_dir raises ValueError for a name that would leave
     the players folder. PfileView.read handles it as an unreadable pfile."""

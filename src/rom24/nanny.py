@@ -98,7 +98,7 @@ class PfileView(handler_pc.Pc):
         """Every field can_see's path reads is checked here. A pfile that
         holds a field it cannot use (a class not in guild_table, a race
         with no pc_race_table entry, a level that is not a number, too
-        few stats) raises ValueError, and read() returns None: get_skill
+        few stats, an act with ACT_IS_NPC) raises ValueError, and read() returns None: get_skill
         and stat would raise inside can_see, where nothing guards them."""
         name_field = fields.get("name")
         self.name = name_field if isinstance(name_field, str) and name_field else name
@@ -110,6 +110,11 @@ class PfileView(handler_pc.Pc):
         self.affected_by = _decoded(fields.get("affected_by")) or bit.Bit(flags=tables.affect_flags)
         if not isinstance(self.act, bit.Bit) or not isinstance(self.affected_by, bit.Bit):
             raise ValueError("act or affected_by is not a flag set")
+        # Stock never writes an NPC to a pfile (save.c save_char_obj
+        # 111-112). With ACT_IS_NPC, is_npc() would be true and get_skill
+        # would take its mobile branch (handler.c 367-377).
+        if self.act.is_set(merc.ACT_IS_NPC):
+            raise ValueError("act holds ACT_IS_NPC")
         self.affected = []
         self._trust = _number(fields.get("_trust") or 0, "_trust")
         self.level = _number(fields.get("level") or 0, "level")

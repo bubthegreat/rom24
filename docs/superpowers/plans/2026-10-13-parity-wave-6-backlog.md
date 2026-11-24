@@ -25,10 +25,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
    - The next id is then above the bound, and the next boot's id walk ignores it.
    - Only a hand edit makes such an id.
    - Fix: cap the counter in instancer().
-5. **PfileView does not reject ACT_IS_NPC** (Task 11; `src/rom24/nanny.py` 78, PfileView).
-   - With that bit set, get_skill would take the mobile branch.
-   - It cannot be reached while can_see asks only for "sneak".
-   - Fix: treat a pfile whose act holds ACT_IS_NPC as unreadable (no view).
 6. **`tabledump` and `tableload` always raise** (Task 1c; `src/packs/core/commands/do_tabledump.py` 17, `do_tableload.py` 17).
    - Each one calls a module, not a function: `database.write.write_tables(ch)` and `database.read.read_tables(ch)` name the modules write_tables.py and read_tables.py. The functions inside have the same names.
    - On the live server, tableload raises TypeError ("'module' object is not callable"). tabledump raised AttributeError before Task 1c (nothing loaded `rom24.database.write`). Task 1c added the submodule import ty asked for, so it now raises the same TypeError. The boundary guard reports each one.
