@@ -122,7 +122,6 @@ def test_built_lines_give_their_command_word(tmp_path):
             s.cmd(name, f"bug {name} here")
             s.cmd(name, "typo " + name)
             s.cmd(name, "{} x".format("combine"))
-            s.cmd(name, "rent" if name else "alia")
             for verb in VERBS:
                 s.cmd(name, verb)
             for index, verb in enumerate(("nosummon",)):
@@ -142,8 +141,6 @@ def test_built_lines_give_their_command_word(tmp_path):
         "bug",
         "typo",
         "combine",
-        "rent",
-        "alia",
         "consider",
         "compare",
         "nosummon",
@@ -189,8 +186,173 @@ def test_a_method_reads_only_its_own_class_callers(tmp_path):
         def steps(s):
             other = Other()
             other.block("Bob", "gain")
+            other.go()
             base = Base()
             base.block("Bob", "rent")
+            base.go()
         """,
     )
     assert words == {"outfit", "rent"}
+
+
+# --- the four shapes that could pass the gate falsely (wave-6 backlog,
+# Tests and harness 21) ------------------------------------------------------
+
+
+def test_a_glued_line_counts_only_a_word_that_ends_in_its_piece(tmp_path):
+    """A word counts only when it ends inside the piece it came from: the
+    next text starts with a space, or the line ends. "murde" + "r" types
+    "murder", not `murde`; a word glued to text the reader cannot follow
+    gives nothing."""
+    words = _audit(
+        tmp_path,
+        g="""
+        WORD = "murde"
+
+        def steps(s, target="bob"):
+            s.cmd("Bob", "murde" + "r")
+            s.cmd("Bob", "murde" + "r " + target)
+            s.cmd("Bob", WORD + "r")
+            s.cmd("Bob", f"{WORD}r {target}")
+            s.cmd("Bob", "%sr" % WORD)
+            s.cmd("Bob", "{}r".format(WORD))
+            s.cmd("Bob", "rent" + str(target))
+            s.cmd("Bob", "typo " + str(target))
+            s.cmd("Bob", "alia" + " x")
+        """,
+    )
+    assert words == {"murder", "typo", "alia"}
+
+
+def test_only_code_reachable_from_steps_counts(tmp_path):
+    """A step call counts only in code that steps(s) can run: not in a
+    function nothing calls, not in a method of a class nothing makes, not
+    from a caller that never runs, and not in a branch whose test is
+    known to be false or after a return."""
+    words = _audit(
+        tmp_path,
+        _lib="""
+        def unused(s):
+            s.cmd("Bob", "murder")
+
+        def used(s, line):
+            s.cmd("Bob", line)
+        """,
+        r="""
+        from tools.difftest.scenarios import _lib
+
+        DEBUG = False
+
+        def helper(s):
+            s.cmd("Bob", "rent")
+
+        def never(s):
+            _lib.used(s, "gain")
+            helper(s)
+
+        class Unmade:
+            def go(self):
+                self.s.cmd("Bob", "outfit")
+
+        def steps(s):
+            _lib.used(s, "look")
+            if False:
+                s.cmd("Bob", "qui")
+            if DEBUG:
+                helper(s)
+            else:
+                s.cmd("Bob", "score")
+            while 0:
+                s.cmd("Bob", "delet")
+            return
+            s.cmd("Bob", "bs")
+        """,
+    )
+    assert words == {"look", "score"}
+
+
+def test_only_the_session_receiver_counts(tmp_path):
+    """Only a call on the session (`s`, or `self.s` in a helper class)
+    types a step line: not `self.cmd`, not another object's `send`, not
+    the session under another name."""
+    words = _audit(
+        tmp_path,
+        q="""
+        class Fake:
+            def __init__(self, s):
+                self.s = s
+                self.log = []
+
+            def cmd(self, who, line):
+                self.log.append(line)
+
+            def go(self):
+                self.s.cmd("Bob", "outfit")
+                self.cmd("Bob", "murder")
+                self.log.send("Bob", "rent")
+
+        def steps(s):
+            fake = Fake(s)
+            fake.go()
+            fake.cmd("Bob", "gain")
+            other = s
+            other.cmd("Bob", "qui")
+            s.send("Bob", "look")
+            s.final("Bob", "quit")
+        """,
+    )
+    assert words == {"outfit", "look", "quit"}
+
+
+def test_an_if_expression_counts_only_a_branch_it_can_decide(tmp_path):
+    """A run types one branch of an if-expression. When the test is a
+    constant (or a module constant), only its branch counts; when the
+    reader cannot decide it, neither branch counts."""
+    words = _audit(
+        tmp_path,
+        i="""
+        FAST = True
+
+        def steps(s, name="Bob"):
+            s.cmd(name, "rent" if name else "alia")
+            s.cmd(name, "gain" if True else "outfit")
+            s.cmd(name, "murder" if not FAST else "consider")
+            s.cmd(name, ("qui" if name else "delet") + " x")
+        """,
+    )
+    assert words == {"gain", "consider"}
+
+
+def test_a_method_runs_on_the_classes_its_callers_make(tmp_path):
+    """``self.block`` runs the override of the class the caller made. A
+    subclass's override counts only when some live code makes that
+    subclass and runs the method on it."""
+    words = _audit(
+        tmp_path,
+        m="""
+        class Base:
+            def __init__(self, s):
+                self.s = s
+
+            def go(self):
+                self.block("Bob")
+
+            def block(self, who):
+                self.s.cmd(who, "look")
+
+        class Loud(Base):
+            def block(self, who):
+                self.s.cmd(who, "yell hi")
+
+        class Quiet(Base):
+            def block(self, who):
+                self.s.cmd(who, "murder")
+
+        def steps(s):
+            Base(s).go()
+            loud = Loud(s)
+            loud.go()
+            Quiet(s)
+        """,
+    )
+    assert words == {"look", "yell"}

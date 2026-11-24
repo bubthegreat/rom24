@@ -33,9 +33,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Tests and harness
 
-21. **Harden the command audit gate** (Task 12; `tools/difftest/command_audit.py` step_lines 173, _words 200).
-    - It can pass falsely: a glued line ("murde" + "r" counts `murde`), dead code, a step method on any receiver, and both branches of an if-expression. No scenario uses these shapes today. The docstring now says so (wave-5 final fix wave).
-    - Fix: count only a Session's step calls, read a whole `+` chain, and treat an if-expression whose branches give different words as unresolved.
 23. **The snoop-o-rama naming a switched immortal's body is not swept** (`docs/superpowers/audits/2026-10-12-sweep-coverage.md`, the "player text" row; comm.c process_output 1293-1294).
     - The snooper needs more trust than the switched immortal, and the sweep's two immortals are both level 60. It is unit-tested in `tests/gameplay/test_wave5_player_text.py`.
     - Fix: a sweep step with a switched immortal of a lower level.
