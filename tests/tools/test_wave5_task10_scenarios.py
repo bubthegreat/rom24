@@ -177,7 +177,12 @@ def test_the_buggy_gate_fails_the_run_when_a_roll_never_shows(leader_at, followe
 
 
 def _index(calls, call, start=0):
-    return calls.index(call, start)
+    """The index of ``call`` at or after ``start``. A missing call fails
+    with the call named, not a bare ValueError."""
+    try:
+        return calls.index(call, start)
+    except ValueError:
+        raise AssertionError("the scenario never sends %r (from call %d on)" % (call, start)) from None
 
 
 def _cmd(who, line):

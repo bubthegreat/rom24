@@ -23,11 +23,7 @@ None left open.
 Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progress.md`) by script, minus the five closed or fixed in wave 6.
 
 - Task 4: game_utils.py:188,201 wrapper params named a/b; number_bits(width=)/dice(number=,size=) keyword calls would now fail (none today). Fix in the typing wave or name params.
-- Task 6: Tests 19 missing-command failure is a bare ValueError (list.index); a helper with a message would help.
-- Task 6: compact test lambdas carry noqa: E731; use nested defs.
 - Task 6: Tests 20 plant wrapper lives only in scratchpad; consider committing under tools/.
-- Task 6: test_logging_rotation.py `len(live) == 2` assumes no other FileHandler on the library logger.
-- Task 6: a rename or .md.gz move of the mortal_more report would skip report checks silently; add an exists assertion.
 
 ## Found in wave 7
 

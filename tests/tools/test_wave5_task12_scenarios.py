@@ -268,6 +268,12 @@ ABSENT = [
 ]
 
 
+def test_the_mortal_more_report_is_where_the_tests_look():
+    """The report tests below skip when it is missing. A rename or a move
+    (a .md.gz, say) must fail here, not skip them all."""
+    assert REPORT.is_file(), REPORT
+
+
 def _sections(label):
     if not REPORT.is_file():
         pytest.skip("no report %s" % REPORT.name)
@@ -365,8 +371,13 @@ def test_compact_drops_the_blank_line_before_the_prompt_and_only_then():
     before, on, inv_on, look_on, off, look_off = (steps[first - 1 + i][2] for i in range(6))
     assert "Compact mode set." in on and "Compact mode removed." in off
     assert "( 3) a bread" in before and "( 3) a bread" in inv_on
-    prompt = lambda body: _shown(body)[-1]  # noqa: E731
-    blank_before = lambda body: _shown(body)[-2] == ""  # noqa: E731
+
+    def prompt(body):
+        return _shown(body)[-1]
+
+    def blank_before(body):
+        return _shown(body)[-2] == ""
+
     for body in (before, look_off):  # compact off: a blank line, then the prompt
         assert prompt(body).startswith("<<") and blank_before(body)
     for body in (inv_on, look_on):  # compact on: none
