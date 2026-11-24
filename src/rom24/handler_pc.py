@@ -561,7 +561,27 @@ class Pc(living.Living):
         objects"). The copy takes the id's place in the carried list and in
         each worn slot, and copies records it. Returns the object, or None
         when Items.load finds the id already live (this pfile loaded it).
-        Raises ValueError as Items.load does."""
+        Raises ValueError as Items.load does.
+
+        A live object whose holder id is this character's own instance id
+        is this character's: a nanny cleanup (comm._free_unplaced_character,
+        stock free_char) that raised partway left it live. It is kept as
+        it is, with its contents, and returned; a copy would leave it
+        live, pointing at this character, held by no one (wave-6 backlog
+        Robustness 3)."""
+        live = instance.items.get(item_id)
+        if (
+            live is not None
+            and item_id in live_before
+            and item_id not in copies
+            and live._environment == self.instance_id
+        ):
+            logger.warning(
+                "Pc.__init__: %s's item %d is still live from an earlier login; keeping it.",
+                self.name,
+                item_id,
+            )
+            return live
         fresh = (
             item_id in live_before
             and item_id not in copies

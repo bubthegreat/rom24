@@ -13,10 +13,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Robustness
 
-3. **A failed nanny cleanup leaks objects** (Task 7; `src/rom24/comm.py` 729, _free_unplaced_character).
-   - If the cleanup fails, objects that point at the Pc id stay. The next login copies them.
-   - It needs two faults, and the result is a leak, not a loss.
-   - Fix: free the objects even when a step of the cleanup raises.
 4. **An id equal to MAX_PFILE_ID is still accepted** (Task 7; `src/rom24/db.py` 119, `src/rom24/instance.py` 262 instancer).
    - The next id is then above the bound, and the next boot's id walk ignores it.
    - Only a hand edit makes such an id.
@@ -27,6 +23,17 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
    - Both are port-only immortal tools (owner rulings 2026-10-12). Stock ROM 2.4b6 has neither. tests/gameplay/test_smoke_all_commands.py keeps both in its DENY list, so no test runs them.
    - Task 1c did not make them work: that would change a reachable path. tabledump would write every table under `settings.DATA_DIR`, and tableload would reload the live tables.
    - Fix, if the owner wants them: call `write_tables.write_tables(ch)` and `read_tables.read_tables(ch)`, with a test that writes into a temporary directory.
+7. **A second free of a dropped login's Pc can undo the next login** (wave-6 Task 3, found while fixing the nanny cleanup leak; `src/rom24/comm.py` _free_unplaced_character and close_socket, `src/rom24/handler_pc.py` Pc._load_pfile_object and Pc.instance_destructor).
+   - Fault 1: a login drops at the MOTD, and `_free_unplaced_character` raises partway. The old Pc stays in `instance.global_instances` under its instance id. The closed descriptor still holds it (`d.character`), because close_socket clears that only after the free returns. Its inventory still lists the objects the free did not reach.
+   - The same character logs in again. The new Pc takes the same instance id, and Pc._load_pfile_object keeps those live objects as its own (wave-6 Task 3).
+   - Fault 2: the old Pc's free runs again after that login. It would extract the objects the new Pc now holds, because the old inventory still lists their ids. Then `instance_destructor()` would take the new Pc off the char list and out of `global_instances`, because both Pcs use one id.
+   - Live play cannot reach it today. After the failed close, the next miniboa poll calls `on_disconnect`, which runs close_socket once more and then drops the client. That retry runs at the next poll, before any new login can finish. Nothing else keeps the old Pc.
+   - Fix sketch: when Pc._load_pfile_object keeps a live object from an earlier login, also take it out of the old Pc's inventory. The old Pc is `global_instances[instance_id]` at that point, before `instance_setup` replaces it. Then make the old Pc inert: an empty inventory and no instance id, so a later free, or its `__del__`, finds nothing to free. Size: about 15 lines plus a test.
+8. **An object whose extract raised after it left its holder still leaks** (wave-6 Task 3; `src/rom24/handler_item.py` Items.extract, `src/rom24/handler_pc.py` Pc._load_pfile_object).
+   - Items.extract first leaves its holder (`environment = None`), then extracts its contents, then unregisters itself. If a content's extract raises, the object stays live with no holder.
+   - The Task 3 fix keeps only a live object whose holder id is the character's own id. This one names no holder, so the next login loads a copy, and the old object stays live, held by no one.
+   - It needs the same two faults as item 7, and the result is a leak, not a loss.
+   - Fix sketch: in _free_unplaced_character, guard each carried object's extract, so one failure does not stop the rest, and report each failure (boundary). Size: about 10 lines plus a test.
 
 ## Tests and harness
 

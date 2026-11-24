@@ -590,6 +590,83 @@ def test_a_cycle_of_two_bags_loads_once_and_leaks_nothing(
     assert discord.drain() == []
 
 
+# --- wave-6 Robustness 3: a failed nanny cleanup -----------------------------
+
+
+def test_a_failed_nanny_cleanup_leaves_no_object_behind(logins, monkeypatch, discord):
+    """A login that drops at the MOTD is freed by
+    comm._free_unplaced_character (stock free_char, recycle.c 342-381).
+    If that cleanup raises partway, the objects it did not reach stay
+    live, and each still names the character's instance id as its
+    holder. The next login of that character loaded a copy of each (the
+    wave-5 copy path), so the old objects leaked: live, pointing at the
+    character, held by no one. Now Pc.__init__ keeps a live object whose
+    holder id is the character's own id as the character's object."""
+    _make_saved_player(logins, "Leaky")
+    d = _log_in(logins, "Leaky")
+    ch = d.character
+    worn = spawn_item(SWORD, ch)
+    out = _play(d, "wield small")
+    assert "You wield a small sword." in out
+    assert ch.equipped["main_hand"] == worn.instance_id
+    spawn_item(SWORD, ch)
+    bag = spawn_item(BAG, ch)
+    spawn_item(SWORD, bag)
+    _quit(d)
+
+    before = set(instance.items)
+    first = logins()
+    _type(first, "Leaky")
+    _type(first, "secret1")
+    assert first.is_connected(nanny.con_read_motd)
+    pc_id = first.character.instance_id
+    saved_vnums = sorted(instance.items[i].vnum for i in _held_ids(first.character))
+    top = [i for i in first.character.inventory]
+    assert len(top) >= 3
+
+    # The cleanup frees the first carried object, then the second one's
+    # extract raises: it and every object after it are never freed.
+    real_extract = handler_item.Items.extract
+    reached = []
+
+    def extract_raises_once(self):
+        if self._environment == pc_id:
+            reached.append(self.instance_id)
+            if len(reached) == 2:
+                raise RuntimeError("extract failed in the nanny cleanup")
+        return real_extract(self)
+
+    monkeypatch.setattr(handler_item.Items, "extract", extract_raises_once)
+    first.active = False  # the client's read failed (miniboa marks it)
+    comm.process_input()  # the input pass closes it (close_lost_socket)
+    assert first not in merc.descriptor_list
+    (post,) = discord.drain()
+    assert "RuntimeError: extract failed in the nanny cleanup" in post
+    assert "subsystem=close_socket" in post
+    left = {i for i, obj in instance.items.items() if obj._environment == pc_id}
+    assert left and top[0] not in left, "the cleanup failed partway"
+
+    d = _log_in(logins, "Leaky")
+    ch = d.character
+    assert ch.instance_id == pc_id
+    held = _held_ids(ch)
+    # Each saved object once: the kept ones, and fresh loads of the rest.
+    assert sorted(instance.items[i].vnum for i in held) == saved_vnums
+    assert left <= set(ch.inventory)
+    assert ch.equipped["main_hand"] in ch.inventory
+    # No object points at the character without being held, and every
+    # object the two logins made is one the character holds.
+    for item_id, obj in instance.items.items():
+        if obj._environment == pc_id:
+            assert item_id in ch.inventory, item_id
+    assert set(instance.items) - before == held
+    for item_id in held:
+        assert instance.items[item_id].in_living is ch
+    assert discord.drain() == [post]  # drain() lists every post so far
+    _quit(d)
+    comm.close_socket(first)  # the dropped login's Pc: nothing left to free
+
+
 # --- Data 3: a huge id in a pfile ------------------------------------------
 
 
