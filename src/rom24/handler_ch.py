@@ -249,21 +249,23 @@ def show_list_to_char(clist, ch, fShort, fShowNothing):
     # comm imports this module at load time, so import it here.
     from rom24 import comm
 
-    output = ""
+    # Stock builds the list in a BUFFER (146), three adds a line (206-219).
+    output = game_utils.Buffer()
     for frmt, count in shown:
         # An empty text (no description) is skipped, but it still counts
         # as shown, so "Nothing." is not printed for it (stock 200-204).
         if not frmt:
             continue
         if combine:
-            output += "(%2d) " % count if count != 1 else "     "
-        output += frmt + "\n"
+            output.add("(%2d) " % count if count != 1 else "     ")
+        output.add(frmt)
+        output.add("\n")
 
     if fShowNothing and not shown:
         if combine:
             ch.send("     ")
         ch.send("Nothing.\n")
-    comm.page_to_char(output, ch)
+    comm.page_to_char(output.string, ch)
 
 
 def show_char_to_char_0(victim, ch):

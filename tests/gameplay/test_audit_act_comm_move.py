@@ -124,7 +124,7 @@ def test_tell_to_an_absent_player_buffers_a_capitalized_line(discord, booted_wor
         else:
             victim.comm.set_bit(merc.COMM_AFK)
         run(teller, "tell %s hello there" % victim.name)
-        assert victim.buffer == ["Someone tells you 'hello there'\n"]
+        assert victim.buffer.string == "Someone tells you 'hello there'\n"
         assert discord.drain() == []
     finally:
         _gone(teller, victim)
@@ -161,7 +161,7 @@ def test_reply_to_an_afk_player_buffers_a_capitalized_line(discord, booted_world
         out = run(second, "reply pong")
         # $E is he_she[sex]; make_pc leaves sex 0, so "it".
         assert out == "It is AFK, but your tell will go through when it returns.\n"
-        assert first.buffer == ["Someone tells you 'pong'\n"]
+        assert first.buffer.string == "Someone tells you 'pong'\n"
         assert discord.drain() == []
     finally:
         _gone(first, second)

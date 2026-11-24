@@ -89,8 +89,12 @@ def do_spells(ctx):
         return
 
     # Stock prints spell_list[0..LEVEL_HERO] in level order (skills.c 362-365).
-    output = "".join(spell_list[lev] for lev in sorted(spell_list)) + "\n"
-    comm.page_to_char(output, ch)
+    # Stock adds each level's line to a BUFFER, then "\n\r" (skills.c 366-371).
+    output = game_utils.Buffer()
+    for lev in sorted(spell_list):
+        output.add(spell_list[lev])
+    output.add("\n")
+    comm.page_to_char(output.string, ch)
 
 
 api.register("spells", do_spells, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

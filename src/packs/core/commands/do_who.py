@@ -79,7 +79,7 @@ def do_who(ctx):
 
     # Now show matching chars.
     nMatch = 0
-    output = ""
+    output = game_utils.Buffer()  # stock act_info.c 2007, one add a line (2072)
     for d in merc.descriptor_list:
         # Check for match against restrictions.
         # Don't use trust as that exposes trusted mortals.
@@ -125,7 +125,7 @@ def do_who(ctx):
         elif wch.level == merc.MAX_LEVEL - 8:
             guild = "AVA"
         # a little formatting
-        output += (
+        output.add(
             "[[%2d %6s %s]] %s%s%s%s%s%s%s%s\n"
             % (
                 wch.level,
@@ -144,8 +144,8 @@ def do_who(ctx):
                 "" if wch.is_npc() else terminal.as_typed(wch.title),
             )
         )
-    output += "\nPlayers found: %d\n" % nMatch
-    comm.page_to_char(output, ch)
+    output.add("\nPlayers found: %d\n" % nMatch)
+    comm.page_to_char(output.string, ch)
     return
 
 

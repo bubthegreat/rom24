@@ -149,7 +149,7 @@ Every wave-4 Global Constraint carries over unchanged. They are copied here, the
 ### Wave-6 constraints
 
 - **Branch:** `parity/wave-6`, cut from local `master` at a5513ee. Never push.
-- **Output cap (owner, 2026-10-14):** the port closes a descriptor with stock's "Buffer overflow. Closing." when its pending output would reach 32000 characters (stock comm.c write_to_buffer 1478-1494). This replaces the wave-4 ruling for item 31 and the wave-5 "no cap" ruling. The 16 KB `add_buf` cap (item 22) stays out.
+- **Output cap (owner, 2026-10-14):** the port closes a descriptor with stock's "Buffer overflow. Closing." when its pending output would reach 32000 characters (stock comm.c write_to_buffer 1478-1494). This replaces the wave-4 ruling for item 31 and the wave-5 "no cap" ruling. The 16 KB `add_buf` cap (item 22) stays out. (Reversed by the owner on 2026-11-23 for BUFFER-built text: Task 1b adds stock's 16384-character BUFFER cut with a logged error.)
 - **Log level (owner, 2026-10-14):** keep DEBUG. No code change. The backlog item closes with this ruling.
 - **Reuse window (owner, 2026-10-14):** fix it to match stock: a lost connection's socket stays open until the game closes the descriptor, as stock holds the socket until close_socket (comm.c 1022).
 - **Reports:** a re-run of an existing scenario overwrites its report in place (`docs/superpowers/audits/2026-10-12-diff-<name>.md` or `2026-10-13-diff-<name>.md`, `.md.gz` when over 1,000,000 bytes). A new scenario's report is `docs/superpowers/audits/2026-10-14-diff-<name>.md`.

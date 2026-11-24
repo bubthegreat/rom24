@@ -92,7 +92,7 @@ class Pc(living.Living):
 
         super().__init__()
         self.is_pc = True
-        self.buffer = []
+        self.buffer = game_utils.Buffer()  # the tell replay buffer (recycle.c new_pcdata 408)
         self.valid = False
         self.pwd = ""
         # Stock recycle.c new_char (313-337): ch_zero leaves trust 0 (so
@@ -418,7 +418,7 @@ class Pc(living.Living):
         buffer, no creation data, and timer, wait and daze 0."""
         self.confirm_delete = False
         self.prefix = ""
-        self.buffer = []
+        self.buffer = game_utils.Buffer()
         self.gen_data = None
         self.timer = 0
         self.wait = 0
@@ -1255,6 +1255,9 @@ class Pc(living.Living):
                 "reply",
                 # Nor ch->was_in_room (a live room); see "Room" below.
                 "was_in_room",
+                # Nor pcdata->buffer, the tell replay buffer; a load starts
+                # it empty (_read_session_fields).
+                "buffer",
             ):
                 continue
             else:

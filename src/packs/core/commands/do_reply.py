@@ -32,7 +32,7 @@ def do_reply(ctx):
         )
         buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(argument))
         # Stock: buf[0] = UPPER(buf[0]) ("Someone").
-        victim.buffer.append(buf[:1].upper() + buf[1:])
+        victim.buffer.add(buf[:1].upper() + buf[1:])
         return
     if not ch.is_immortal() and not state_checks.IS_AWAKE(victim):
         handler_game.act("$E can't hear you.", ch, 0, victim, merc.TO_CHAR)
@@ -71,7 +71,7 @@ def do_reply(ctx):
         )
         buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(argument))
         # Stock: buf[0] = UPPER(buf[0]) ("Someone").
-        victim.buffer.append(buf[:1].upper() + buf[1:])
+        victim.buffer.add(buf[:1].upper() + buf[1:])
         return
     handler_game.act(
         "You tell $N '$t'", ch, argument, victim, merc.TO_CHAR, merc.POS_DEAD

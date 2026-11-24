@@ -31,7 +31,7 @@ def spell_locate_object(ctx):
     found = False
     number = 0
     max_found = 200 if ch.is_immortal() else 2 * level
-    output = ""
+    output = game_utils.Buffer()  # stock magic.c 3597, one add a line (3629)
 
     # Stock walks object_list, which is newest first (create_object
     # prepends); instance.items keeps creation order, so walk it reversed.
@@ -68,7 +68,7 @@ def spell_locate_object(ctx):
                 # magic.c 3622-3625
                 buf = "one is in %s\n" % ("somewhere" if room is None else room.name)
         # Stock: buf[0] = UPPER(buf[0]).
-        output += buf[:1].upper() + buf[1:]
+        output.add(buf[:1].upper() + buf[1:])
 
         if number >= max_found:
             break
@@ -76,4 +76,4 @@ def spell_locate_object(ctx):
     if not found:
         ch.send("Nothing like that in heaven or earth.\n")
     else:
-        comm.page_to_char(output, ch)
+        comm.page_to_char(output.string, ch)

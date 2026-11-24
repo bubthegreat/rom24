@@ -27,7 +27,8 @@ def do_help(ctx):
         words.append(word)
     argall = " ".join(words)
 
-    output = ""
+    # Stock builds it in a BUFFER (act_info.c 1753), one add a piece.
+    output = game_utils.Buffer()
     found = False
     for pHelp in merc.help_list:
         level = -pHelp.level - 1 if pHelp.level < 0 else pHelp.level
@@ -37,12 +38,13 @@ def do_help(ctx):
             continue
         # add seperator if found
         if found:
-            output += SEPARATOR
+            output.add(SEPARATOR)
         if pHelp.level >= 0 and argall != "imotd":
-            output += pHelp.keyword + "\n"
+            output.add(pHelp.keyword)
+            output.add("\n")
         # Strip leading '.' to allow initial blanks. Help text ends in its
         # own newline (db.c fread_string keeps it); stock adds none.
-        output += pHelp.text[1:] if pHelp.text.startswith(".") else pHelp.text
+        output.add(pHelp.text[1:] if pHelp.text.startswith(".") else pHelp.text)
         found = True
         # small hack :)
         if (
@@ -55,7 +57,7 @@ def do_help(ctx):
     if not found:
         ch.send("No help on that word.\n")
     else:
-        comm.page_to_char(output, ch)
+        comm.page_to_char(output.string, ch)
 
 
 api.register("help", do_help, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

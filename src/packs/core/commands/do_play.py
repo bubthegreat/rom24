@@ -29,24 +29,24 @@ def _do_list(ch, juke, remainder):
 
     # Stock music.c 260-261: the short description as typed.
     header = "%s has the following songs available:\n" % terminal.as_typed(juke.short_descr)
-    out = header[:1].upper() + header[1:]
+    # Stock builds the list in a BUFFER (music.c 250), one add a piece.
+    out = game_utils.Buffer()
+    out.add(header[:1].upper() + header[1:])
     if artist:
         for song in music.song_table:
             if not match or song.group.lower().startswith(remainder.lower()):
-                out += "%-39s %-39s\n" % (song.group, song.name)
+                out.add("%-39s %-39s\n" % (song.group, song.name))
     else:
         col = 0
-        row = ""
         for song in music.song_table:
             if not match or song.name.lower().startswith(remainder.lower()):
-                row += "%-35s " % song.name
+                out.add("%-35s " % song.name)
                 col += 1
                 if col % 2 == 0:
-                    out += row + "\n"
-                    row = ""
-        if row:
-            out += row + "\n"
-    comm.page_to_char(out, ch)
+                    out.add("\n")
+        if col % 2 != 0:
+            out.add("\n")
+    comm.page_to_char(out.string, ch)
 
 
 def do_play(ctx):

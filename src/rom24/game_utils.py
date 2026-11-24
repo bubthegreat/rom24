@@ -13,6 +13,7 @@ from rom24 import merc
 from rom24 import instance
 from rom24 import stock_rng
 from rom24 import rng_trace
+from rom24.miniboa import terminal
 
 
 # def find_instance_file(
@@ -580,6 +581,69 @@ def c_umax(a, b):
     ``((a) > (b) ? (a) : (b))``. As c_umin: a callable argument runs again
     when chosen (magic.c 1973, 2004, 2965)."""
     return _macro_arg(a) if _macro_arg(a) > _macro_arg(b) else _macro_arg(b)
+
+
+# Stock recycle.c buf_size (502-505): the sizes a BUFFER grows through.
+BUF_SIZES = (16, 32, 64, 128, 256, 1024, 2048, 4096, 8192, 16384)
+BASE_BUF = 1024  # recycle.h 36
+
+
+def _buf_get_size(val):
+    """Stock recycle.c get_size (509-520): the first size >= val, or -1."""
+    return next((size for size in BUF_SIZES if size >= val), -1)
+
+
+def _stock_strlen(text):
+    """strlen of text as stock holds it: the colour pass gives back stock's
+    characters (the port's "[[" is stock's "["; with settings.COLOR_CODES
+    on, a code counts as what it sends), and each line end is stock's
+    "\\n\\r", 2 characters."""
+    text = terminal.color_convert(text.replace("\n\r", "\n").replace("\r\n", "\n"), "pyom", "ansi")
+    return len(text) + text.count("\n")
+
+
+class Buffer:
+    """Stock's BUFFER (recycle.c new_buf 522-543, add_buf 589-627,
+    clear_buf 630-634). Stock builds its long lists in one, so a list
+    stops at 16384 characters (MAX_BUF, recycle.h 34) where stock's does
+    (owner, 2026-11-23; parity wave 6 Task 1b)."""
+
+    def __init__(self):
+        self.size = _buf_get_size(BASE_BUF)
+        self.overflow = False  # BUFFER_OVERFLOW
+        self.length = 0  # stock's strlen of the text
+        self._parts = []
+
+    def add(self, text):
+        """Stock add_buf: keep text only while the whole stays under the
+        size (+ 1 for the NUL), growing one size at a time. Past 16384 the
+        buffer overflows: bug() names the size it had before this add, and
+        this text and every later one are dropped."""
+        if self.overflow:
+            return False
+        length = self.length + _stock_strlen(text) + 1
+        oldsize = self.size
+        while length >= self.size:
+            self.size = _buf_get_size(self.size + 1)
+            if self.size == -1:
+                self.size = oldsize
+                self.overflow = True
+                logger.error("buffer overflow past size %d", self.size)  # stock bug(), recycle.c 611
+                return False
+        self.length = length - 1
+        self._parts.append(text)
+        return True
+
+    def clear(self):
+        """Stock clear_buf: empty, and BUFFER_SAFE again; the size stays."""
+        self._parts = []
+        self.length = 0
+        self.overflow = False
+
+    @property
+    def string(self):
+        """Stock buf_string."""
+        return "".join(self._parts)
 
 
 def _number_mm():

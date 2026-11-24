@@ -17,8 +17,8 @@ def do_mwhere(ctx):
     ch = ctx.ch
     argument = ctx.arg
     count = 0
-    output = ""
     if not argument:
+        output = game_utils.Buffer()  # stock act_wiz.c 1941, one add a line (1958)
         # show characters logged
         for d in merc.descriptor_list:
             # Stock nests the "in the body of"/plain line INSIDE this check
@@ -35,7 +35,7 @@ def do_mwhere(ctx):
                 victim = d.character
                 count += 1
                 if d.original:
-                    output += (
+                    output.add(
                         "%3d) %s (in the body of %s) is in %s [[%d]]\n"
                         % (
                             count,
@@ -46,20 +46,21 @@ def do_mwhere(ctx):
                         )
                     )
                 else:
-                    output += (
+                    output.add(
                         "%3d) %s is in %s [[%d]]\n"
                         % (count, victim.name, victim.in_room.name, victim.in_room.vnum)
                     )
-        comm.page_to_char(output, ch)
+        comm.page_to_char(output.string, ch)
         return
     found = False
+    output = game_utils.Buffer()  # stock act_wiz.c 1968, one add a line (1981)
     # Stock walks char_list, newest first; instance.characters is oldest
     # first.
     for victim in reversed(list(instance.characters.values())):
         if victim.in_room and game_utils.is_name(argument, victim.name):
             found = True
             count += 1
-            output += (
+            output.add(
                 # Stock act_wiz.c 1976-1980 pads the short description as it
                 # is; padded first, then escaped, so its width stays stock's.
                 "%3d) [[%5d]] %s [[%5d]] %s\n"
@@ -74,7 +75,7 @@ def do_mwhere(ctx):
     if not found:
         handler_game.act("You didn't find any $T.", ch, None, argument, merc.TO_CHAR)
     else:
-        comm.page_to_char(output, ch)
+        comm.page_to_char(output.string, ch)
 
 
 api.register("mwhere", do_mwhere, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, show=1)

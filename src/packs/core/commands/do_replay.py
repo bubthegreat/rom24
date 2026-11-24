@@ -14,11 +14,13 @@ def do_replay(ctx):
     if ch.is_npc():
         ch.send("You can't replay.\n")
         return
-    if not ch.buffer:
+    # Stock act_comm.c 258-265: pcdata->buffer is a BUFFER; clear_buf
+    # empties it and keeps its size.
+    if not ch.buffer.string:
         ch.send("You have no tells to replay.\n")
         return
-    comm.page_to_char("".join(ch.buffer), ch)
-    ch.buffer = []
+    comm.page_to_char(ch.buffer.string, ch)
+    ch.buffer.clear()
 
 
 api.register("replay", do_replay, pos=merc.POS_SLEEPING, level=0, log=merc.LOG_NORMAL, show=1)

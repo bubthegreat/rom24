@@ -418,14 +418,14 @@ def test_unsaved_session_fields_start_fresh(booted_world):
     a load has new_char's "" and zeros and an empty buffer."""
     pc = make_pc(name="Aufresh", level=10)
     pc.prefix = "say"
-    pc.buffer.append("Somebody tells you 'hi'.\n")
+    pc.buffer.add("Somebody tells you 'hi'.\n")
     pc.timer = 9
     pc.wait = 12
     pc.daze = 6
     loaded = _reload(pc)
     try:
         assert loaded.prefix == ""
-        assert loaded.buffer == []
+        assert loaded.buffer.string == ""
         assert loaded.gen_data is None
         assert (loaded.timer, loaded.wait, loaded.daze) == (0, 0, 0)
     finally:

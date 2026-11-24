@@ -22,7 +22,7 @@ def do_whois(ctx):
     if not arg:
         ch.send("You must provide a name.\n")
         return
-    output = ""
+    output = game_utils.Buffer()  # stock act_info.c 1827, one add a line (1874)
     for d in merc.descriptor_list[:]:
         if not d.is_connected(nanny.con_playing) or not ch.can_see(d.character):
             continue
@@ -52,7 +52,7 @@ def do_whois(ctx):
             elif wch.level == merc.MAX_LEVEL - 8:
                 guild = "AVA"
             # a little formatting */
-            output += (
+            output.add(
                 "[[%2d %6s %s]] %s%s%s%s%s%s%s%s\n"
                 % (
                     wch.level,
@@ -78,7 +78,7 @@ def do_whois(ctx):
         ch.send("No one of that name is playing.\n")
         return
 
-    comm.page_to_char(output, ch)
+    comm.page_to_char(output.string, ch)
 
 
 api.register("whois", do_whois, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

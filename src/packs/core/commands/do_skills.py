@@ -91,8 +91,12 @@ def do_skills(ctx):
         return
 
     # Stock prints skill_list[0..LEVEL_HERO] in level order (skills.c 480-483).
-    output = "".join(skill_list[lev] for lev in sorted(skill_list)) + "\n"
-    comm.page_to_char(output, ch)
+    # Stock adds each level's line to a BUFFER, then "\n\r" (skills.c 483-488).
+    output = game_utils.Buffer()
+    for lev in sorted(skill_list):
+        output.add(skill_list[lev])
+    output.add("\n")
+    comm.page_to_char(output.string, ch)
 
 
 api.register("skills", do_skills, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

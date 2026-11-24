@@ -416,10 +416,11 @@ def test_replay_pages_the_saved_tells(booted_world, discord):
     try:
         d = _connect(pc)
         _type(d, "scroll 10")
-        pc.buffer = ["Pager line %02d\n" % i for i in range(1, 31)]
+        for i in range(1, 31):
+            pc.buffer.add("Pager line %02d\n" % i)
 
         assert _type(d, "replay") == _lines(1, 8) + CONTINUE
-        assert pc.buffer == []
+        assert pc.buffer.string == ""
         assert discord.drain() == []
     finally:
         _gone(pc)

@@ -143,8 +143,10 @@ def _ban_type_from_arg(arg):
 
 
 def list_bans():
-    """Stock ban_site's listing (`ban` with no argument)."""
-    out = "Banned sites  level  type     status\n"
+    """Stock ban_site's listing (`ban` with no argument), built in a
+    BUFFER (ban.c 155), one add a line (157, 170)."""
+    out = game_utils.Buffer()
+    out.add("Banned sites  level  type     status\n")
     for ban in ban_list:
         site = "%s%s%s" % (
             "*" if "prefix" in ban.flags else "",
@@ -163,8 +165,8 @@ def list_bans():
         status = "perm" if "permanent" in ban.flags else "temp"
         # Stock ban.c 164 pads the site as typed; it is padded first and
         # then escaped, so its width stays stock's.
-        out += "%s    %-3d  %-7s  %s\n" % (terminal.as_typed("%-12s" % site), ban.level, kind, status)
-    return out
+        out.add("%s    %-3d  %-7s  %s\n" % (terminal.as_typed("%-12s" % site), ban.level, kind, status))
+    return out.string
 
 
 def ban_site(ch, argument, perm):

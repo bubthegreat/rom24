@@ -22,7 +22,7 @@ def do_owhere(ctx):
     if not argument:
         ch.send("Find what?\n")
         return
-    output = ""
+    output = game_utils.Buffer()  # stock act_wiz.c 1879, one add a line (1912)
     # Stock walks object_list, newest first (act_wiz.c 1887). The port's
     # instance.items is oldest first.
     for item in reversed(list(instance.items.values())):
@@ -64,14 +64,14 @@ def do_owhere(ctx):
             )
         else:
             buf = "%3d) %s is somewhere\n" % (number, terminal.as_typed(item.short_descr))
-        output += buf[0].upper() + buf[1:]
+        output.add(buf[0].upper() + buf[1:])
         if number >= max_found:
             break
 
     if not found:
         ch.send("Nothing like that in heaven or earth.\n")
     else:
-        comm.page_to_char(output, ch)
+        comm.page_to_char(output.string, ch)
 
 
 api.register("owhere", do_owhere, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, show=1)

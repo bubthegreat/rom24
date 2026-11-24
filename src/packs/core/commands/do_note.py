@@ -183,7 +183,12 @@ def _parse_note(ch, argument, type):
         if len(ch.pnote.text) + ch.pnote.text.count("\n") + len(remainder) >= 4096:
             ch.send("Note too long.\n")
             return
-        ch.pnote.text = ch.pnote.text + remainder + "\n"
+        # Stock note.c 791-797: the new text is built in a BUFFER.
+        buffer = game_utils.Buffer()
+        buffer.add(ch.pnote.text)
+        buffer.add(remainder)
+        buffer.add("\n")
+        ch.pnote.text = buffer.string
         ch.send("Ok.\n")
         return
 
