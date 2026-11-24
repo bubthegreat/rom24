@@ -63,7 +63,14 @@ def http_post(url, payload):
 
 
 def fingerprint(exc):
-    """Exception type + file:line of the deepest frame in our code (else the last frame)."""
+    """Exception type + file:line of the deepest frame in our code (else the last frame).
+
+    A SyntaxError that names its file and line uses those instead: compiling
+    a file puts no frame in it, so every bad pack file would share the
+    loader's line, and only the first would be posted (wave-6 backlog
+    Robustness 2)."""
+    if isinstance(exc, SyntaxError) and exc.filename and exc.lineno:
+        return "%s@%s:%d" % (type(exc).__name__, os.path.basename(exc.filename), exc.lineno)
     frames = traceback.extract_tb(exc.__traceback__)
     ours = [f for f in frames if os.path.abspath(f.filename).startswith(_OUR_DIRS)]
     picked = ours or frames

@@ -12,7 +12,7 @@ import os
 
 import jsonschema
 
-from rom24 import settings
+from rom24 import boundary, settings
 
 logger = logging.getLogger(__name__)
 
@@ -138,6 +138,12 @@ def load_pack_code(packs_root=None):
     commands/spells load). A plain entry is a filesystem subdirectory of the
     pack; every non-dunder ``.py`` in it is imported by path, running the
     ``register_command`` / ``register_spell`` side effects at import.
+
+    A file that raises on import is skipped, and the rest still load. The
+    failure goes through ``boundary.guard``, so it is logged and reported
+    to Discord once per file (wave-6 backlog Robustness 2): a command
+    that vanishes is never only a log line. The guard does not trip the
+    halt breaker, because the failure is contained to that one file.
     """
     for pack in resolve_load_order(discover_packs(packs_root)):
         for code_dir in pack.code_dirs:
@@ -150,9 +156,6 @@ def load_pack_code(packs_root=None):
                 if not fname.endswith(".py") or fname.startswith("_"):
                     continue
                 mod_name = "rom24_pack_%s_%s_%s" % (pack.name, code_dir, fname[:-3])
-                try:
+                where = "%s/%s/%s" % (pack.name, code_dir, fname)
+                with boundary.guard("load_pack_code %s" % where, trips=False):
                     _import_file(os.path.join(directory, fname), mod_name)
-                except Exception:
-                    logger.exception(
-                        "Failed loading pack code %s/%s/%s", pack.name, code_dir, fname
-                    )

@@ -13,10 +13,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Robustness
 
-2. **A pack file with a SyntaxError is skipped at boot** (Task 9; `src/rom24/packs.py` 151-154).
-   - The loader logs the exception and goes on, so a command module can vanish with no other sign.
-   - `tests/test_no_undefined_names.py` reads only pyflakes' stdout, so it misses a syntax error. Only `uv run ty check src` catches one today.
-   - Fix: a test that imports every pack file and fails on any error.
 3. **A failed nanny cleanup leaks objects** (Task 7; `src/rom24/comm.py` 729, _free_unplaced_character).
    - If the cleanup fails, objects that point at the Pc id stay. The next login copies them.
    - It needs two faults, and the result is a leak, not a loss.

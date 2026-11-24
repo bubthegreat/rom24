@@ -110,6 +110,53 @@ def test_fingerprint_falls_back_when_no_frame_is_ours():
     assert ":" in fp
 
 
+def test_a_syntax_error_is_fingerprinted_by_its_own_file_and_line(discord):
+    """A SyntaxError from compiling a file has no frame in that file. Every
+    one the pack loader raised got the loader's own line, so only the
+    first bad file reached Discord (wave-6 backlog Robustness 2). Now it
+    is fingerprinted by the file and line it names, so two bad files are
+    two reports."""
+    first = _raise_from(lambda: compile("x = (\n", "/packs/core/commands/do_aaa.py", "exec"))
+    second = _raise_from(
+        lambda: compile("x = 1\ndef f(:\n", "/packs/core/commands/do_bbb.py", "exec")
+    )
+    indent = _raise_from(lambda: compile("if x:\nx = 1\n", "/packs/core/spells/sp_c.py", "exec"))
+    assert notify.fingerprint(first) == "SyntaxError@do_aaa.py:1"
+    assert notify.fingerprint(second) == "SyntaxError@do_bbb.py:2"
+    assert notify.fingerprint(indent) == "IndentationError@sp_c.py:2"
+    for exc in (first, second, indent):
+        discord.notifier.report_exception(exc)
+    assert len(discord.drain()) == 3
+
+
+def _frame_fingerprint(exc):
+    """The fingerprint rule for every exception but a SyntaxError that
+    names its file: the type and the deepest frame in our code."""
+    import os
+    import traceback
+
+    frames = traceback.extract_tb(exc.__traceback__)
+    ours = [f for f in frames if os.path.abspath(f.filename).startswith(notify._OUR_DIRS)]
+    frame = (ours or frames)[-1]
+    return "%s@%s:%d" % (type(exc).__name__, os.path.basename(frame.filename), frame.lineno)
+
+
+def test_other_exceptions_keep_the_frame_fingerprint(discord, tmp_path):
+    """Only a SyntaxError with a file and a line changes. An OSError also
+    has a filename attribute, and a hand-raised SyntaxError has none:
+    both keep the frame rule, and so does every other exception."""
+    in_ours = _raise_from(lambda: discord.notifier.report_lifecycle("no-such-event"))
+    missing = _raise_from(lambda: open(str(tmp_path / "no-such-file")))
+    bare = _raise(SyntaxError("no file named"))
+    plain = _raise(ValueError("x"))
+    assert isinstance(missing, FileNotFoundError) and missing.filename
+    for exc in (in_ours, missing, bare, plain):
+        assert notify.fingerprint(exc) == _frame_fingerprint(exc)
+    assert notify.fingerprint(in_ours).startswith("KeyError@notify.py:")
+    assert notify.fingerprint(missing).startswith("FileNotFoundError@test_notify.py:")
+    assert notify.fingerprint(bare).startswith("SyntaxError@test_notify.py:")
+
+
 def test_lifecycle_lines(discord):
     discord.notifier.report_lifecycle("boot", "port 1337, 49 areas, boot 4.2 s")
     discord.notifier.report_lifecycle("shutdown", "SIGTERM")
