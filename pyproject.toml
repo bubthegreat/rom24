@@ -21,7 +21,7 @@ dev = [
     "pytest-xdist>=3.6.1",
     "pytest-cov>=6.0.0",
     "ruff>=0.8.4",
-    "ty>=0.0.14",
+    "ty>=0.0.109",
 ]
 
 [project.scripts]
@@ -63,20 +63,20 @@ exclude = ["src/areas/*/tests/"]
 # import / undefined-name breakage) rather than drowning in legacy noise.
 # Re-enable per-rule as the codebase is incrementally typed.
 [tool.ty.rules]
-unresolved-attribute = "ignore"
+missing-attribute = "ignore"
 invalid-argument-type = "ignore"
 unresolved-reference = "ignore"
 missing-argument = "ignore"
 invalid-parameter-default = "ignore"
 invalid-assignment = "ignore"
 index-out-of-bounds = "ignore"
-call-non-callable = "ignore"
+not-callable = "ignore"
 no-matching-overload = "ignore"
 too-many-positional-arguments = "ignore"
 not-subscriptable = "ignore"
 not-iterable = "ignore"
 # living.Living.unequip intentionally widens the Equipment base signature.
-invalid-method-override = "ignore"
+incompatible-method-override = "ignore"
 
 [tool.pytest.ini_options]
 # tests/ is the core suite; src/areas is where each self-contained area ships
