@@ -32,7 +32,6 @@ def test_play_list_header_goes_through_stock_capitalize(booted_world):
         out = run(pc, "play list")
         assert "A shiny jukebox has the following songs available:" in out
         assert "SHINY" not in out
-        assert "a SHINY" not in out
     finally:
         juke.short_descr = old
         juke.extract()

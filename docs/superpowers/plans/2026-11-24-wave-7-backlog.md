@@ -41,8 +41,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 1d: test_both_closes_give_the_same_outcome (test :381) closes sockets only on pass; use try/finally.
 - Task 1d: PRESENT check for `look in bag` only checks "A bag holds:"; pin 128 bread lines then prompt with no empty line.
 - Task 1d: allowlist._replay_line duplicates scenario text builder (guarded by a test).
-- Task 3b: test_wave6_divergences.py:158 `"a SHINY" not in out` redundant with :157.
-- Task 3b: str.capitalize is Unicode-aware; stock LOWER/UPPER is ASCII (non-ASCII jukebox names only).
 - Task 4: game_utils.py:188,201 wrapper params named a/b; number_bits(width=)/dice(number=,size=) keyword calls would now fail (none today). Fix in the typing wave or name params.
 - Task 4: test_diff_trace_percent.py calls private game_utils._traced.
 - Task 4: import ordering in test_audit_fight.py / test_fight_division_parity.py (ruff format; pre-existing).

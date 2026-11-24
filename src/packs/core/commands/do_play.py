@@ -28,12 +28,12 @@ def _do_list(ch, juke, remainder):
     match = remainder != ""
 
     # Stock music.c 260-262: the short description as typed, then
-    # capitalize(buf): every letter lowered, the first raised (db.c
-    # 3241-3251). str.capitalize does the same.
+    # capitalize(buf): every letter lowered, the first raised, ASCII
+    # letters only (db.c 3241-3251; game_utils.capitalize).
     header = "%s has the following songs available:\n" % terminal.as_typed(juke.short_descr)
     # Stock builds the list in a BUFFER (music.c 250), one add a piece.
     out = game_utils.Buffer()
-    out.add(header.capitalize())
+    out.add(game_utils.capitalize(header))
     if artist:
         for song in music.song_table:
             if not match or song.group.lower().startswith(remainder.lower()):

@@ -14,7 +14,7 @@ import os
 import socket
 
 import pytest
-from helpers import make_pc
+from helpers import _room, make_pc, run, spawn_item
 from test_wave5_lost_link import _play, _read
 from test_wave6_output_cap import (  # noqa: F401  (wire and wired_pc are fixtures)
     CAP,
@@ -30,6 +30,9 @@ from test_wave6_socket_lifetime import high_fds  # noqa: F401  (fixture)
 from rom24 import comm, game_utils, handler_pc, merc, pyom, settings, update
 from rom24.miniboa import asyncio as mb
 from rom24.miniboa.telnet import TelnetClient
+
+JUKEBOX_VNUM = 3200
+MUSIC_ROOM = 3001
 
 
 # --- Task 1: the overflow of a text into an empty queue -------------------
@@ -372,3 +375,39 @@ def test_a_pollnval_client_is_closed_by_the_game_and_saved(high_net, discord, ca
         for pc in (watcher, revb):
             if pc.in_room is not None:
                 pc.extract(True)
+
+
+# --- Task 3b: capitalize is ASCII, as stock's LOWER and UPPER -------------
+
+
+@pytest.mark.parametrize(
+    "text, stock",
+    [
+        ("a SHINY Jukebox", "A shiny jukebox"),
+        ("ÉCLAIR BOX", "Éclair box"),  # LOWER leaves a byte outside A-Z as it is
+        ("éclair box", "éclair box"),  # and UPPER one outside a-z
+        ("ßig box", "ßig box"),  # str.capitalize makes "Ssig box"
+        ("", ""),
+    ],
+)
+def test_capitalize_is_stocks_ascii_one(text, stock):
+    """Stock capitalize (db.c 3241-3251): LOWER on every character, then
+    UPPER on the first (merc.h 1804-1805: only 'A'-'Z' and 'a'-'z')."""
+    assert game_utils.capitalize(text) == stock
+
+
+def test_play_list_capitalizes_like_stock_outside_ascii(booted_world):
+    """music.c 261-262: capitalize(buf) on the jukebox's short
+    description. A letter outside ASCII keeps its case."""
+    pc = make_pc(name="Lister", room_vnum=MUSIC_ROOM)
+    juke = spawn_item(JUKEBOX_VNUM, _room(MUSIC_ROOM))
+    old = juke.short_descr
+    try:
+        juke.short_descr = "éTOILE Jukebox"
+        out = run(pc, "play list")
+        assert "étoile jukebox has the following songs available:" in out
+        assert "Étoile" not in out
+    finally:
+        juke.short_descr = old
+        juke.extract()
+        pc.extract(True)

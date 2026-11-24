@@ -940,6 +940,20 @@ def smash_tilde(text):
     return text.replace("~", "-")
 
 
+# Stock merc.h LOWER and UPPER (1804-1805) change only 'A'-'Z' and 'a'-'z'.
+_ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+_ASCII_UPPER = str.maketrans("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+def capitalize(text: str) -> str:
+    """Stock db.c capitalize (3241-3251): every character through LOWER,
+    then the first through UPPER. Both change ASCII letters only, so a
+    letter outside ASCII keeps its case. (str.capitalize changes those
+    too, and makes "ß" into "Ss".)"""
+    lowered = text.translate(_ASCII_LOWER)
+    return lowered[:1].translate(_ASCII_UPPER) + lowered[1:]
+
+
 def argument_parser(arg_string):
     if not arg_string:
         return None
