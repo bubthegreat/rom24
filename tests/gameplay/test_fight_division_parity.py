@@ -23,7 +23,8 @@ A hit always leaves the victim with less hit than before (damage floors at
 1); a miss leaves hit unchanged. So the hit/miss outcome at diceroll=14 is a
 direct, deterministic witness of truncating vs. floor division.
 """
-from helpers import pin_bits_by_caller, _room, make_pc, spawn_mob
+from helpers import _room, make_pc, pin_bits_by_caller, spawn_mob
+
 from rom24 import fight, game_utils, merc, state_checks
 
 

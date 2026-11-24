@@ -24,6 +24,7 @@ from rom24 import handler_magic, instance, merc, rng_trace, stock_rng
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "src"
 ROOM = 3008
 MOB_VNUM = 3068
+SEED = 85  # the first number_range(1, 1000) after srandom(85) is 6: within the learning chance
 
 
 def _percent_stand_ins():
@@ -103,18 +104,14 @@ def test_saves_spell_rolls_number_percent(room, trace):
     assert own(trace, "saves_spell")[0][:3] == ["percent", "-", "-"]
 
 
-def test_check_improve_rolls_number_percent(room, trace, monkeypatch):
-    """skills.c 929: number_range(1, 1000), then 937: number_percent()."""
-    from rom24 import game_utils
-
+def test_check_improve_rolls_number_percent(room, trace):
+    """skills.c 929: number_range(1, 1000), then 937: number_percent().
+    The seed is one whose first learning roll lets the character try
+    (the public RNG, so no private wrapper is needed)."""
     pc = make_pc(name="Learner", room_vnum=ROOM, level=10)
     pc.learned["kick"] = 50
     try:
-        real = game_utils.number_range.__wrapped__  # the body, under the trace wrapper
-        # the learning roll always lets the character try; the new body keeps the trace wrapper
-        pinned = game_utils._traced("range", 2)(lambda a, b: 1 if (a, b) == (1, 1000) else real(a, b))
-        monkeypatch.setattr(game_utils, "number_range", pinned)
-        stock_rng.srandom(3)
+        stock_rng.srandom(SEED)
         pc.check_improve("kick", True, 1)
     finally:
         pc.extract(True)

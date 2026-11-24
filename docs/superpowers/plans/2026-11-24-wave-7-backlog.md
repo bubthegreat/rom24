@@ -23,8 +23,6 @@ None left open.
 Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progress.md`) by script, minus the five closed or fixed in wave 6.
 
 - Task 4: game_utils.py:188,201 wrapper params named a/b; number_bits(width=)/dice(number=,size=) keyword calls would now fail (none today). Fix in the typing wave or name params.
-- Task 4: test_diff_trace_percent.py calls private game_utils._traced.
-- Task 4: import ordering in test_audit_fight.py / test_fight_division_parity.py (ruff format; pre-existing).
 - Task 5: pfile_scan sets sys.dont_write_bytecode on import (affects pytest pyc writes after collection); set it only under __main__.
 - Task 5: no-__pycache__ test does not pin either safeguard alone.
 - Task 5: Tests 16 in-suite time not measured (use --durations in a full run).
