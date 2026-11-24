@@ -298,11 +298,11 @@ The live server had these on before. Now each one is off by default, which gives
 - Before the rollout, and again after any area change to extra-description keywords that ships before every pfile has been saved by this build, scan the live pfiles, read only, against the current areas. Run it from a checkout of the build you are about to deploy (it reads that checkout's own `src/areas` and `src/packs`, never an inherited `PYROM_AREAS_DIR`/`PYROM_PACKS_DIR`), and point it at a copy of the players volume, never the live volume directly. The Docker image has no `tools/`, so the scan cannot run inside the pod. Run it from the root of that checkout, with an interpreter that already exists:
 
   ```bash
-  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src <python> -m tools.pfile_scan <copy of the players volume>
+  <python> tools/pfile_scan.py <copy of the players volume>
   ```
 
-  - `<python>` is Python 3.12 or newer with the project's packages installed (the scan imports `jsonschema`). One choice is `.venv/bin/python` from a working checkout where `uv sync` already ran. `PYTHONPATH=src` makes it run this checkout's own code.
-  - `PYTHONDONTWRITEBYTECODE=1` keeps Python from writing `tools/__pycache__/` into the checkout.
+  - `<python>` is Python 3.12 or newer with the project's packages installed (the scan imports `jsonschema`). One choice is `.venv/bin/python` from a working checkout where `uv sync` already ran.
+  - Run it as a plain script, as shown. Do not use `-m`. No environment variable is needed: the script puts this checkout's own `src` on its path, and it turns off bytecode writing itself, so no `__pycache__/` appears in the checkout (changed in wave 6).
   - Do not use `uv run` here. In a fresh checkout, `uv run` first creates `.venv/` in the checkout and installs the packages into it. In a read-only checkout with no `.venv/`, `uv run` fails ("failed to create directory ... .venv ... Permission denied") before the scan starts.
 
   Run this way, it writes nothing outside one temporary directory it makes and deletes itself, inside and out: nothing in the checkout, nothing in the scanned copy, and nothing in the account that runs it (not even that account's own `~/.rom24` logs or `~/rom24`), even if that account's environment already points `PYROM_PLAYER_DIR`, `PYROM_WORLD_DIR`, `PYROM_SYSTEM_DIR`, `PYROM_DOC_DIR` or `PYROM_AREA_DIR` at the real, live paths. This holds for a fresh checkout (not every checkout tracks an empty `src/data/docs` or `src/data/system`) and for a read-only one: the scan runs, and finishes, either way. A directory that does not exist is an error (exit 2), not a silent, falsely clean report.
@@ -319,7 +319,7 @@ The live server had these on before. Now each one is off by default, which gives
   - Put the marker inside that object. A marker at the top level of the JSON is ignored. The file then reads as unmarked, and an own entry that carries the index's keyword is taken for the copy and its text replaced.
 - **Residual risk the scan cannot find.** A list made only of own entries that carry the index's keywords, in order, with no index copy (an object created before its index gained those entries) is taken for the copy on its first load, and its own text is replaced. Copies can also differ from today's index by more than whitespace: an object with only the copy still refreshes, but one with own entries before such a copy warns and keeps the old text.
 
-<!-- Source: src/rom24/handler_item.py, split_index_tail and Items._read_from_pfile; tools/pfile_scan.py; tests/tools/test_pfile_scan.py (_run_scan_from runs sys.executable with PYTHONPATH and PYTHONDONTWRITEBYTECODE=1); Dockerfile (copies src/ only). Checked in the wave-5 fix wave: from a fresh clone, an existing interpreter scanned and left `git status --porcelain --ignored` empty; without PYTHONDONTWRITEBYTECODE it left tools/__pycache__/; `uv run` left .venv/, and failed in a read-only clone. -->
+<!-- Source: src/rom24/handler_item.py, split_index_tail and Items._read_from_pfile; tools/pfile_scan.py; tests/tools/test_pfile_scan.py (wave 6: the copy tests copy the working tree's tracked files and run `python tools/pfile_scan.py` with PYTHONDONTWRITEBYTECODE and PYTHONPATH unset); Dockerfile (copies src/ only). Checked in the wave-5 fix wave: from a fresh clone, an existing interpreter scanned and left `git status --porcelain --ignored` empty; `uv run` left .venv/, and failed in a read-only clone. Wave 6 (Tests 17): the tool sets sys.dont_write_bytecode before its other imports, so the scan leaves no tools/__pycache__/ even with the variable unset. -->
 
 ### 12. Wave 5 changes players and immortals can see
 

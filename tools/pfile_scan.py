@@ -45,7 +45,7 @@ own docstring says the same, and isolates the same way, for the same
 reason). A caller that already booted the world once -- the repo's
 session-scoped ``booted_world`` pytest fixture -- must never see this
 tool call ``load_areas_json`` again in that same process; a bare `uv run
-python -m tools.pfile_scan` has no such fixture, but still isolates, so
+python tools/pfile_scan.py` has no such fixture, but still isolates, so
 the tool behaves the same way either way.
 
 A path that is not an existing directory is an argparse error (exit 2),
@@ -58,21 +58,32 @@ V" (no area ships that vnum; the load itself drops such an object for
 good -- handler_item.py's ``_read_from_pfile``, "BUG: Fread_obj: bad
 vnum"). Nothing is silently dropped.
 
-Usage, from the checkout's root, with an interpreter that already has the
-project's packages (DEPLOYMENT.md section 11 says why not ``uv run``)::
+Usage, with an interpreter that already has the project's packages
+(DEPLOYMENT.md section 11 says why not ``uv run``). Run it as a plain
+script, from any directory; it needs no environment variable::
 
-    PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src <python> -m tools.pfile_scan <player_dir>
+    <python> tools/pfile_scan.py <player_dir>
+
+Tests 17 (wave 6): the scan writes no bytecode into the checkout. The
+first line of code below sets ``sys.dont_write_bytecode`` before any
+other import, and the child process gets ``PYTHONDONTWRITEBYTECODE=1``.
+The script puts its own checkout's ``src`` on the worker's import path,
+so a plain script run reads this checkout's code, never another install's.
 """
-import argparse
-import json
-import os
-import subprocess
 import sys
-import tempfile
-from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+import argparse  # noqa: E402
+import json  # noqa: E402
+import os  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _WORKER_FLAG = "--worker"
+_RESULT_FLAG = "--result-file"
 
 # Every `rom24` import below is deferred into the functions that need it,
 # as tools/stock_audit/audit_areas.py's load_port_tables/load_port also do.
@@ -223,8 +234,10 @@ def scan(player_dir):
 
     Runs the real scan in a fresh child process, never in this one (see
     the module docstring for why `load_areas_json` itself must not run
-    twice in one process). The child's stdout -- one line of JSON -- is
-    the only channel back; nothing is written anywhere else.
+    twice in one process). The child writes its JSON answer to a file in
+    the scratch directory below, never to stdout, so anything the import
+    chain prints cannot corrupt it (Tests 14). A child that exits 0
+    without leaving a readable answer is an error, never an all-clear.
 
     Fix round 1 (task review Important 1): the child runs with a
     throwaway ``HOME``, inside a fresh ``tempfile.TemporaryDirectory``,
@@ -267,18 +280,32 @@ def scan(player_dir):
         env["PYROM_AREAS_DIR"] = str(_REPO_ROOT / "src" / "areas")
         env["PYROM_PACKS_DIR"] = str(_REPO_ROOT / "src" / "packs")
         env["PYTHONDONTWRITEBYTECODE"] = "1"
+        result_path = os.path.join(scratch, "result.json")
         proc = subprocess.run(
-            [sys.executable, "-m", "tools.pfile_scan", _WORKER_FLAG, str(player_dir)],
+            [
+                sys.executable,
+                str(Path(__file__).resolve()),
+                _WORKER_FLAG,
+                _RESULT_FLAG,
+                result_path,
+                str(player_dir),
+            ],
             cwd=str(_REPO_ROOT),
             env=env,
             capture_output=True,
             text=True,
         )
-    if proc.returncode != 0:
-        raise RuntimeError(
-            "tools.pfile_scan worker failed (exit %d):\n%s" % (proc.returncode, proc.stderr)
-        )
-    raw = json.loads(proc.stdout)
+        if proc.returncode != 0:
+            raise RuntimeError(
+                "pfile_scan worker failed (exit %d):\n%s" % (proc.returncode, proc.stderr)
+            )
+        try:
+            with open(result_path, "r") as fp:
+                raw = json.load(fp)
+        except (OSError, ValueError) as exc:
+            raise RuntimeError(
+                "pfile_scan worker left no readable answer (%s):\n%s" % (exc, proc.stderr)
+            ) from exc
     sections = {
         title: [tuple(row) for row in raw["sections"][title]] for title in SECTION_TITLES
     }
@@ -308,7 +335,7 @@ def _print_report(result, out):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        prog="python -m tools.pfile_scan",
+        prog="python tools/pfile_scan.py",
         description=__doc__.splitlines()[0],
     )
     parser.add_argument(
@@ -317,14 +344,21 @@ def main(argv=None):
         help="a copy of the players volume (read-only)",
     )
     parser.add_argument(_WORKER_FLAG, action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument(_RESULT_FLAG, default=None, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.worker:
         # Inside the isolated child process `scan` started: do the real
         # work in-process (safe here -- this process loads the indexes
-        # once and then exits) and hand the result back as one line of
-        # JSON, the only thing the parent process reads.
+        # once and then exits) and hand the result back in the file the
+        # parent named, the only thing the parent process reads.
+        if not args.result_file:
+            parser.error("%s needs %s" % (_WORKER_FLAG, _RESULT_FLAG))
+        # A plain script run has only tools/ on its path: use this
+        # checkout's own src, whatever else is installed.
+        sys.path.insert(0, str(_REPO_ROOT / "src"))
         result = _scan_in_this_process(args.player_dir)
-        json.dump(result, sys.stdout)
+        with open(args.result_file, "w") as fp:
+            json.dump(result, fp)
         return 0
     result = scan(str(args.player_dir))
     _print_report(result, sys.stdout)

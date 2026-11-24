@@ -27,9 +27,23 @@ is empty for both), so settings.py's import-time makedirs created a real
 directory inside a fresh clone, or crashed outright inside a read-only
 one. `test_fresh_clone_gains_nothing_a_scan_can_leave` and
 `test_the_scan_still_runs_from_a_read_only_checkout` run the scan from an
-actual `git clone` of this repo to catch exactly that."""
+copy of this repo's tracked files to catch exactly that.
 
+Wave 6, Task 5 (backlog Tests 13-17) changes how the tests are built:
+- one fixture file comes from the real save code (`Items.save` through a
+  real character), so a change to the save format's class key fails here;
+- the child's answer comes back in a file, never on stdout;
+- the copy tests copy the working tree's tracked files (`git ls-files`,
+  each file read from the tree), not HEAD, so they test the code in the
+  tree;
+- the tests that read the same scan share one run (module-scoped
+  fixtures);
+- the scan leaves no `__pycache__` in a copy, with
+  PYTHONDONTWRITEBYTECODE unset, and it runs as a plain script."""
+
+import contextlib
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -38,7 +52,9 @@ import sys
 from pathlib import Path
 
 import pytest
+from helpers import make_pc, spawn_item
 
+from rom24 import settings, world_classes
 from tools import pfile_scan
 
 VNUM_WITH_ED = 3702  # Midgaard practice sword index: one extra descr, "sword".
@@ -46,6 +62,9 @@ VNUM_WITH_TWO_ED = 3031  # Midgaard lantern index: two, "lantern" then "letters"
 VNUM_NO_ED = 602  # An index with no extra descriptions at all.
 VNUM_NO_INDEX = 999999  # No area ships an object with this vnum.
 
+# Hand-built fixtures name the save format's keys here. The one fixture
+# the real save code writes (`real_save_item_text`) does not use them, and
+# `test_a_real_save_still_uses_the_keys_the_fixtures_name` ties the two.
 _ED_KEY = "__class__/rom24.world_classes.ExtraDescrData"
 _ITEMS_KEY = "__class__/rom24.handler_item.Items"
 
@@ -93,13 +112,40 @@ def occurrences(out, path):
     return sum(1 for line in out.splitlines() if path in line)
 
 
-@pytest.fixture
-def scan_tree(tmp_path):
+@pytest.fixture(scope="module")
+def real_save_item_text(booted_world, tmp_path_factory):
+    """The text of one object file written by the real save code: a real
+    character holds a real sword (vnum 3702, whose index has the extra
+    description "sword") whose own extra description does not match the
+    index's, and `Pc.save` writes it through `Items.save`. The pfile goes
+    to a temporary player directory, never to src/data/players."""
+    players = tmp_path_factory.mktemp("real_save_players")
+    patch = pytest.MonkeyPatch()
+    patch.setattr(settings, "PLAYER_DIR", str(players))
+    pc = make_pc(name="Realsave", level=10)
+    try:
+        sword = spawn_item(VNUM_WITH_ED, pc)
+        sword.extra_descr = [
+            world_classes.ExtraDescrData(keyword="notsword", description="real save text")
+        ]
+        pc.save(force=True)
+        files = sorted((players / "r" / "Realsave" / "inventory").glob("*-item.json"))
+        assert len(files) == 1, files
+        return files[0].read_text()
+    finally:
+        pc.extract(True)
+        patch.undo()
+
+
+@pytest.fixture(scope="module")
+def scan_tree(real_save_item_text, tmp_path_factory):
     """Writes one object file per scan case into
     tmp_path/<x>/<Name>/inventory/, plus the files that must never be
-    listed under any of the three sections. Returns (tmp_path, expected),
-    where expected is [(section title, file name), ...] for the listed
-    cases, in output order."""
+    listed under any of the three sections. Returns (root, expected,
+    not_listed, skipped, total_files), where expected is [(section title,
+    file name), ...] for the listed cases, in output order. One of the
+    listed cases is the file the real save code wrote."""
+    tmp_path = tmp_path_factory.mktemp("scan_tree")
     inv = tmp_path / "t" / "TestChar" / "inventory"
     inv.mkdir(parents=True)
 
@@ -128,6 +174,11 @@ def scan_tree(tmp_path):
     # match the index's ("sword"); unmarked.
     no_index_copy = _item_file(VNUM_WITH_ED, [_ed("notsword")])
     (inv / "no-index-copy-item.json").write_text(json.dumps(no_index_copy))
+
+    # Case 2, written by the real save code (Items.save through a real
+    # character), not by hand: if the save format's class key ever
+    # changes, the scan stops seeing this file's list and this fails.
+    (inv / "real-save-item.json").write_text(real_save_item_text)
 
     # Case 2, by a short list: the index (vnum 3031) wants two keywords,
     # in order ("lantern", "letters"); this file's list holds only one.
@@ -169,6 +220,7 @@ def scan_tree(tmp_path):
         ("OWN ENTRIES BEFORE A COPY", "top-level-marker-item.json"),
         ("OWN ENTRIES BEFORE A COPY", "false-marker-item.json"),
         ("NO INDEX COPY AT THE END", "no-index-copy-item.json"),
+        ("NO INDEX COPY AT THE END", "real-save-item.json"),
         ("NO INDEX COPY AT THE END", "short-list-item.json"),
         ("INDEX HAS NONE", "index-has-none-item.json"),
     ]
@@ -181,85 +233,23 @@ def scan_tree(tmp_path):
         ("not-an-item-item.json", "no Items object"),
         ("no-index-item.json", "no index for vnum %d" % VNUM_NO_INDEX),
     ]
-    total_files = 11
+    total_files = 12
     return tmp_path, expected, not_listed, skipped, total_files
 
 
-def test_each_case_is_listed_exactly_once_and_nothing_else(scan_tree, capsys):
-    root, expected, not_listed, skipped, _total = scan_tree
-    before = tree_hash(root)
-    exit_code = pfile_scan.main([str(root)])
-    out = capsys.readouterr().out
-    assert exit_code == 0
-    for section, path in expected:
-        lines = section_lines(out, section)
-        matches = [line for line in lines if path in line]
-        assert len(matches) == 1, (section, path, lines)
-    for path in not_listed:
-        assert occurrences(out, path) == 0
-    assert tree_hash(root) == before
+class _SharedScan:
+    """The one scan every test that reads `scan_tree` shares."""
 
 
-def test_skipped_files_are_named_with_their_reason_and_never_flagged(scan_tree, capsys):
-    root, expected, _not_listed, skipped, _total = scan_tree
-    pfile_scan.main([str(root)])
-    out = capsys.readouterr().out
-    for section, _path in expected:
-        for skipped_path, _reason in skipped:
-            assert skipped_path not in section_lines(out, section)
-    for path, reason in skipped:
-        matches = [line for line in out.splitlines() if path in line]
-        assert len(matches) == 1, (path, matches)
-        assert reason in matches[0]
-
-
-def test_read_and_skipped_and_flagged_counts_are_exact(scan_tree, capsys):
-    root, expected, _not_listed, skipped, total_files = scan_tree
-    pfile_scan.main([str(root)])
-    out = capsys.readouterr().out
-    read_count = total_files - len(skipped)
-    assert "%d object file(s) read, %d skipped" % (read_count, len(skipped)) in out
-    assert "%d object file(s) flagged" % len(expected) in out
-
-
-def test_exits_zero(scan_tree):
-    root, *_ = scan_tree
-    assert pfile_scan.main([str(root)]) == 0
-
-
-def test_missing_directory_is_an_argparse_error_not_a_false_all_clear(tmp_path, capsys):
-    missing = tmp_path / "does-not-exist"
-    with pytest.raises(SystemExit) as exc_info:
-        pfile_scan.main([str(missing)])
-    assert exc_info.value.code == 2
-    out, err = capsys.readouterr()
-    assert "flagged" not in out
-    assert str(missing) in err or missing.name in err
-
-
-def test_a_relative_path_resolves_against_the_callers_cwd_not_the_repo_root(
-    scan_tree, capsys, monkeypatch
-):
-    root, expected, *_ = scan_tree
-    monkeypatch.chdir(root)
-    exit_code = pfile_scan.main(["."])
-    out = capsys.readouterr().out
-    assert exit_code == 0
-    for section, path in expected:
-        assert any(path in line for line in section_lines(out, section))
-
-
-def test_child_writes_nothing_outside_its_own_scratch_directory(
-    scan_tree, monkeypatch, tmp_path_factory
-):
-    """Fix round 1, Important 1: the child must not touch the caller's
-    real HOME (~/.rom24 logs, ~/rom24 BASE_DIR) or the repo checkout
-    (PYROM_PLAYER_DIR/WORLD_DIR/SYSTEM_DIR default under src/data, and
-    .pyc files), even when the caller's own environment already points
-    at something real."""
-    root, *_ = scan_tree
+@pytest.fixture(scope="module")
+def shared_scan(scan_tree, tmp_path_factory):
+    """Runs the scan once over `scan_tree`, with a throwaway HOME, and
+    records what the tests below read: the exit code, the report, the
+    tree's hash before and after, the HOME's contents, and the listings
+    of the directories the scan must not touch. One child process (about
+    3.5 s) serves them all."""
+    root = scan_tree[0]
     fake_home = tmp_path_factory.mktemp("fake_home")
-    monkeypatch.setenv("HOME", str(fake_home))
     repo_root = pfile_scan._REPO_ROOT
     watched_dirs = [
         repo_root / "src" / "data" / "world",
@@ -275,105 +265,268 @@ def test_child_writes_nothing_outside_its_own_scratch_directory(
     def pycaches():
         return {d / "__pycache__" for d in code_dirs if (d / "__pycache__").is_dir()}
 
-    before = listing(watched_dirs)
+    patch = pytest.MonkeyPatch()
+    patch.setenv("HOME", str(fake_home))
+    shared = _SharedScan()
+    shared.hash_before = tree_hash(root)
+    listing_before = listing(watched_dirs)
     pycache_before = pycaches()
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            shared.exit_code = pfile_scan.main([str(root)])
+    finally:
+        patch.undo()
+    shared.out = out.getvalue()
+    shared.hash_after = tree_hash(root)
+    shared.home_entries = list(fake_home.iterdir())
+    shared.watched_unchanged = listing(watched_dirs) == listing_before
+    shared.pycaches_unchanged = pycaches() == pycache_before
+    return shared
 
-    pfile_scan.main([str(root)])
 
-    assert list(fake_home.iterdir()) == []
-    assert listing(watched_dirs) == before
-    assert pycaches() == pycache_before
+def test_a_real_save_still_uses_the_keys_the_fixtures_name(real_save_item_text):
+    """The hand-built fixtures name the save format's keys; the real save
+    must agree, or they would test a format the game no longer writes."""
+    raw = json.loads(real_save_item_text)
+    assert _ITEMS_KEY in raw
+    (entry,) = raw[_ITEMS_KEY]["extra_descr"]
+    assert _ED_KEY in entry
+    assert "ed_own_only" not in raw[_ITEMS_KEY]
 
 
-def _git_clone_of_head(dest):
-    """A real, local `git clone` of the checkout `tools.pfile_scan` was
-    imported from, at its current HEAD -- not a copy of the working
-    tree. Fast (a local clone; seconds, not network-bound)."""
-    subprocess.run(
-        ["git", "clone", "--quiet", str(pfile_scan._REPO_ROOT), str(dest)],
+def test_each_case_is_listed_exactly_once_and_nothing_else(scan_tree, shared_scan):
+    _root, expected, not_listed, _skipped, _total = scan_tree
+    out = shared_scan.out
+    for section, path in expected:
+        lines = section_lines(out, section)
+        matches = [line for line in lines if path in line]
+        assert len(matches) == 1, (section, path, lines)
+    for path in not_listed:
+        assert occurrences(out, path) == 0
+    assert shared_scan.hash_after == shared_scan.hash_before
+
+
+def test_skipped_files_are_named_with_their_reason_and_never_flagged(
+    scan_tree, shared_scan
+):
+    _root, expected, _not_listed, skipped, _total = scan_tree
+    out = shared_scan.out
+    for section, _path in expected:
+        for skipped_path, _reason in skipped:
+            assert skipped_path not in section_lines(out, section)
+    for path, reason in skipped:
+        matches = [line for line in out.splitlines() if path in line]
+        assert len(matches) == 1, (path, matches)
+        assert reason in matches[0]
+
+
+def test_read_and_skipped_and_flagged_counts_are_exact(scan_tree, shared_scan):
+    _root, expected, _not_listed, skipped, total_files = scan_tree
+    out = shared_scan.out
+    read_count = total_files - len(skipped)
+    assert "%d object file(s) read, %d skipped" % (read_count, len(skipped)) in out
+    assert "%d object file(s) flagged" % len(expected) in out
+
+
+def test_exits_zero(shared_scan):
+    assert shared_scan.exit_code == 0
+
+
+def test_missing_directory_is_an_argparse_error_not_a_false_all_clear(tmp_path, capsys):
+    missing = tmp_path / "does-not-exist"
+    with pytest.raises(SystemExit) as exc_info:
+        pfile_scan.main([str(missing)])
+    assert exc_info.value.code == 2
+    out, err = capsys.readouterr()
+    assert "flagged" not in out
+    assert str(missing) in err or missing.name in err
+
+
+def test_a_relative_path_resolves_against_the_callers_cwd_not_the_repo_root(
+    tmp_path, monkeypatch
+):
+    """The path is resolved in the parent, against the caller's cwd, before
+    the worker (which runs with cwd=_REPO_ROOT) ever sees it."""
+    monkeypatch.chdir(tmp_path)
+    assert pfile_scan._existing_dir(".") == tmp_path.resolve()
+
+
+def test_child_writes_nothing_outside_its_own_scratch_directory(shared_scan):
+    """Fix round 1, Important 1: the child must not touch the caller's
+    real HOME (~/.rom24 logs, ~/rom24 BASE_DIR) or the repo checkout
+    (PYROM_PLAYER_DIR/WORLD_DIR/SYSTEM_DIR default under src/data, and
+    .pyc files), even when the caller's own environment already points
+    at something real. The shared scan ran with a throwaway HOME."""
+    assert shared_scan.home_entries == []
+    assert shared_scan.watched_unchanged
+    assert shared_scan.pycaches_unchanged
+
+
+def _fake_worker(monkeypatch, payload, stdout="", returncode=0):
+    """Replaces the scan's child process: it writes `payload` (when not
+    None) to the file the parent named with --result-file, and returns a
+    finished process whose stdout is `stdout`."""
+
+    def fake_run(cmd, **kwargs):
+        if payload is not None:
+            result_path = cmd[cmd.index("--result-file") + 1]
+            Path(result_path).write_text(json.dumps(payload))
+        return subprocess.CompletedProcess(cmd, returncode, stdout, "")
+
+    monkeypatch.setattr(pfile_scan.subprocess, "run", fake_run)
+
+
+_EMPTY_ANSWER = {
+    "sections": {title: [] for title in pfile_scan.SECTION_TITLES},
+    "read": 3,
+    "skipped": [],
+}
+
+
+def test_the_childs_answer_comes_from_its_file_not_from_stdout(tmp_path, monkeypatch):
+    """Tests 14: anything the child's import chain prints must not touch
+    the answer."""
+    _fake_worker(monkeypatch, _EMPTY_ANSWER, stdout="a stray print from an import\n")
+    result = pfile_scan.scan(str(tmp_path))
+    assert result["read"] == 3
+    assert result["skipped"] == []
+
+
+def test_a_child_that_leaves_no_answer_is_an_error_not_an_all_clear(
+    tmp_path, monkeypatch
+):
+    _fake_worker(monkeypatch, None, stdout=json.dumps(_EMPTY_ANSWER))
+    with pytest.raises(RuntimeError, match="no readable answer"):
+        pfile_scan.scan(str(tmp_path))
+
+
+def test_a_child_that_fails_is_an_error(tmp_path, monkeypatch):
+    _fake_worker(monkeypatch, _EMPTY_ANSWER, returncode=1)
+    with pytest.raises(RuntimeError, match="worker failed"):
+        pfile_scan.scan(str(tmp_path))
+
+
+def _copy_of_working_tree(dest):
+    """A plain copy of every file `git ls-files` lists, each read from the
+    working tree (not from HEAD), so the copy holds the code in the tree,
+    uncommitted edits included. A listed file that is gone from the tree
+    is left out. It uses no git command that changes the tree."""
+    root = pfile_scan._REPO_ROOT
+    listing = subprocess.run(
+        ["git", "ls-files", "-z"],
+        cwd=str(root),
         check=True,
         capture_output=True,
-        text=True,
-    )
+    ).stdout
+    for name in listing.decode().split("\0"):
+        if not name:
+            continue
+        src = root / name
+        if not src.is_file():
+            continue
+        target = Path(dest) / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, target, follow_symlinks=False)
 
 
-def _run_scan_from(repo_dir, player_dir):
-    """Runs `python -m tools.pfile_scan <player_dir>` as its own process,
-    with `repo_dir` as both its cwd and the source of its own `rom24` and
-    `tools` packages (PYTHONPATH's `<repo_dir>/src` comes before this
-    dev checkout's own install), so this exercises *that* checkout's
-    settings.py and pfile_scan.py -- not the one running the test."""
+def _start_scan_script(repo_dir, player_dir):
+    """Starts `python tools/pfile_scan.py <player_dir>` from `repo_dir` as
+    its own process, the documented command. PYTHONDONTWRITEBYTECODE is
+    removed from its environment, so the tool must keep bytecode out of
+    the checkout itself. No PYTHONPATH is set: the script finds its own
+    checkout's `src`. Returns the running process."""
     env = dict(os.environ)
-    env["PYTHONPATH"] = os.pathsep.join(
-        [str(Path(repo_dir) / "src"), env.get("PYTHONPATH", "")]
-    )
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    return subprocess.run(
-        [sys.executable, "-m", "tools.pfile_scan", str(player_dir)],
+    env.pop("PYTHONDONTWRITEBYTECODE", None)
+    env.pop("PYTHONPATH", None)
+    return subprocess.Popen(
+        [sys.executable, str(Path(repo_dir) / "tools" / "pfile_scan.py"), str(player_dir)],
         cwd=str(repo_dir),
         env=env,
-        capture_output=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
         text=True,
     )
 
 
-# The clone tests need the git command and a checkout with its .git (a
-# directory, or a file in a worktree); a source tarball has neither. They
-# skip then, as test_difftest.py's needs_stock_c skips without the build.
+# The copy tests need the git command and a git checkout to list the
+# tracked files from; a source tarball has neither. They skip then, as
+# test_difftest.py's needs_stock_c skips without the build.
 needs_git_checkout = pytest.mark.skipif(
     shutil.which("git") is None or not (pfile_scan._REPO_ROOT / ".git").exists(),
-    reason="needs the git command and a git checkout to clone",
+    reason="needs the git command and a git checkout to list tracked files",
 )
 
 
-@pytest.fixture
-def fresh_clone(tmp_path_factory):
-    clone_dir = tmp_path_factory.mktemp("pfile_scan_clone") / "rom24"
-    _git_clone_of_head(clone_dir)
-    return clone_dir
+def _everything_under(root):
+    return sorted(p.relative_to(root).as_posix() for p in Path(root).rglob("*"))
+
+
+class _CopyRuns:
+    """What the two script runs from a copy of the tree left behind."""
+
+
+@pytest.fixture(scope="module")
+def copy_runs(tmp_path_factory):
+    """Copies the working tree's tracked files once (and that copy again),
+    then runs the script scan from both copies at the same time: from the
+    first with its tree writable, from the second with its tree read-only.
+    The two runs share their wait, so the file pays for one child's time."""
+    base = tmp_path_factory.mktemp("pfile_scan_copy")
+    runs = _CopyRuns()
+    runs.writable = base / "writable" / "rom24"
+    runs.read_only = base / "read_only" / "rom24"
+    _copy_of_working_tree(runs.writable)
+    shutil.copytree(runs.writable, runs.read_only, symlinks=True)
+    players = tmp_path_factory.mktemp("pfile_scan_copy_players")
+    runs.before = _everything_under(runs.writable)
+    try:
+        subprocess.run(["chmod", "-R", "a-w", str(runs.read_only)], check=True)
+        writable_proc = _start_scan_script(runs.writable, players)
+        read_only_proc = _start_scan_script(runs.read_only, players)
+        runs.writable_out, runs.writable_err = writable_proc.communicate(timeout=300)
+        runs.writable_code = writable_proc.returncode
+        runs.read_only_out, runs.read_only_err = read_only_proc.communicate(timeout=300)
+        runs.read_only_code = read_only_proc.returncode
+    finally:
+        subprocess.run(["chmod", "-R", "u+w", str(base)], check=False)
+    runs.after = _everything_under(runs.writable)
+    return runs
 
 
 @needs_git_checkout
-def test_fresh_clone_gains_nothing_a_scan_can_leave(fresh_clone, tmp_path):
-    """Fix round 2 (task review): a fresh `git clone` does not track
-    src/data/docs or src/data/system (`git ls-files` is empty for both),
-    so settings.py's import-time makedirs used to create a real,
-    untracked directory inside the clone. `git status --porcelain
-    --ignored` must show nothing new -- not even a file the clone's own
-    .gitignore would otherwise hide."""
-    empty_player_dir = tmp_path / "players"
-    empty_player_dir.mkdir(exist_ok=True)
-
-    proc = _run_scan_from(fresh_clone, empty_player_dir)
-
-    assert proc.returncode == 0, proc.stderr
-    status = subprocess.run(
-        ["git", "status", "--porcelain", "--ignored"],
-        cwd=str(fresh_clone),
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    assert status.stdout == ""
+def test_the_copy_holds_the_working_trees_files_not_heads(copy_runs):
+    """Tests 15: the copy is of the tree. This test file is in it, and so
+    is the tool exactly as it is on disk now."""
+    here = Path(__file__).resolve()
+    rel = here.relative_to(pfile_scan._REPO_ROOT)
+    assert (copy_runs.writable / rel).read_bytes() == here.read_bytes()
+    tool = Path(pfile_scan.__file__).resolve()
+    assert (copy_runs.writable / "tools" / "pfile_scan.py").read_bytes() == tool.read_bytes()
+    assert not (copy_runs.writable / ".git").exists()
 
 
 @needs_git_checkout
-def test_the_scan_still_runs_from_a_read_only_checkout(fresh_clone, tmp_path):
+def test_a_script_run_with_no_environment_variable_leaves_the_checkout_unchanged(
+    copy_runs,
+):
+    """Fix round 2 (task review): a checkout does not track src/data/docs
+    or src/data/system, so settings.py's import-time makedirs used to
+    create a real directory inside it. Tests 17: and with
+    PYTHONDONTWRITEBYTECODE unset, Python used to leave tools/__pycache__/.
+    Nothing, not a directory and not a cache, may be new afterward."""
+    assert copy_runs.writable_code == 0, copy_runs.writable_err
+    assert "0 object file(s) read, 0 skipped" in copy_runs.writable_out
+    assert [p for p in copy_runs.after if "__pycache__" in p] == []
+    assert copy_runs.after == copy_runs.before
+
+
+@needs_git_checkout
+def test_the_scan_still_runs_from_a_read_only_checkout(copy_runs):
     """Fix round 2 (task review): in a checkout the scan cannot write
     into at all (an image, or a read-only mount), the old, unredirected
     `os.makedirs(DOC_DIR, ...)` raised PermissionError and crashed the
     scan outright, before it ever got to read a single pfile."""
-    empty_player_dir = tmp_path / "players"
-    empty_player_dir.mkdir(exist_ok=True)
-
-    subprocess.run(["chmod", "-R", "a-w", str(fresh_clone)], check=True)
-    try:
-        proc = _run_scan_from(fresh_clone, empty_player_dir)
-    finally:
-        # Restore write access so the clone's own tmp_path cleanup can
-        # remove it afterward.
-        subprocess.run(["chmod", "-R", "u+w", str(fresh_clone)], check=True)
-
-    assert proc.returncode == 0, proc.stderr
-    assert "0 object file(s) read, 0 skipped" in proc.stdout
-    assert "0 object file(s) flagged" in proc.stdout
+    assert copy_runs.read_only_code == 0, copy_runs.read_only_err
+    assert "0 object file(s) read, 0 skipped" in copy_runs.read_only_out
+    assert "0 object file(s) flagged" in copy_runs.read_only_out

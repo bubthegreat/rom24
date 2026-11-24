@@ -38,20 +38,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 12. **The worn-only case is not checked across save and reload** (Task 7; `tests/gameplay/test_wave5_pfile_ids.py` 489).
     - Stability round 1 runs the A-first order only. After the first load it becomes the "worn" case, which is tested in both orders.
     - Fix: add the reload and the B-first order.
-13. **The pfile_scan fixtures share key constants with the tool** (Task 8; `tests/tools/test_pfile_scan.py` 49-50, `_ED_KEY` and `_ITEMS_KEY`).
-    - The fixtures are hand-built JSON. None comes from the real save code.
-    - Fix: build one fixture with the real save.
-14. **pfile_scan's child answers over stdout** (Task 8; `tools/pfile_scan.py` scan, `json.loads(proc.stdout)`).
-    - Anything in the import chain that prints breaks it. It then fails loudly, never as a false all-clear.
-    - Fix: pass the result through a temporary file.
-15. **The clone tests use committed HEAD, not the working tree** (Task 8; `tests/tools/test_pfile_scan.py` _git_clone_of_head).
-    - Fix: copy the working tree, or say so in the test.
-16. **The pfile_scan tests are slow** (whole-branch review Minor 4; `tests/tools/test_pfile_scan.py`).
-    - Each test starts its own worker process: about 3.5 s each, about 28 s in all when run serially.
-    - Fix: share one scan result per module.
-17. **pfile_scan writes tools/__pycache__/ without PYTHONDONTWRITEBYTECODE** (found in the wave-5 final fix wave; `tools/pfile_scan.py`, `tests/tools/test_pfile_scan.py` _run_scan_from).
-    - Python caches the tool's own bytecode in the checkout. `_run_scan_from` sets `PYTHONDONTWRITEBYTECODE=1` itself, so the clone test cannot see it. DEPLOYMENT.md section 11 now tells the operator to set it.
-    - Fix: a clone test without the variable, and a tool that leaves no cache either way (for example, by running the scan with `python -B`).
 18. **Wave-5 tests leave spawned objects to the root conftest** (Task 9; `tests/gameplay/test_wave5_player_text.py`: the bag, the keeper, the pet, the jukebox and the clone).
     - The Global Constraints say to clean up explicitly.
     - Fix: extract each one in a finally.
