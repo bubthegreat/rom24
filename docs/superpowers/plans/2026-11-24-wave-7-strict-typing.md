@@ -231,7 +231,8 @@ For each task here:
 
 **What to do:**
 - **Robustness 9:**
-  - The pre-loop setup in `pyom()` runs under one wrap that calls `lifecycle.on_boot_failure(exc)` once and then re-raises. The setup is the TelnetServer bind, `init_monitoring`, `harness_init`, `lockstep_open` and `boot_db`.
+  - Everything before the game loop's first pulse runs under one wrap that calls `lifecycle.on_boot_failure(exc)` once and then re-raises. That covers the TelnetServer bind, `init_monitoring`, `harness_init` and `lockstep_open` in `pyom()`, and `db.boot_db()` in `comm.game_loop`.
+  - A failure gives exactly one report, even where the existing `boot_db` wrap and the new wrap both see it.
   - Test: a bind failure, and a `harness_init` failure. Each gives exactly one boot report, and the original exception propagates.
 - **Robustness 6:**
   - Call `write_tables.write_tables(ch)` and `read_tables.read_tables(ch)`.
@@ -343,7 +344,7 @@ Each burn-down task owns one row of the table below. Its implementer follows the
 | 12 | Game systems | `fight`, `handler_magic`, `handler_game`, `update`, `special`, `music`, `notes`, `ban`, `shop_utils`, `save`, `pet_persist` | 357 | 39 |
 | 13 | Network and login | `comm`, `nanny`, `miniboa/*`, `pyom`, `auth`, `boundary`, `notify`, `lifecycle` | 433 | 33 |
 | 14 | Loading | `db`, `area_convert`, `area_loader_json`, `database/**`, `uait/legacy_loads` | 133 | 27 |
-| 15 | Commands A-L | `src/packs/core/commands/do_[a-l]*.py` | ~230 | ~70 |
+| 15 | Commands A-L | `src/packs/core/commands/do_[a-l]*.py`, `src/packs/core/commands/__init__.py` | ~230 | ~70 |
 | 16 | Commands M-Z | `src/packs/core/commands/do_[m-z]*.py` | ~320 | ~45 |
 | 17 | Spells | `src/packs/core/spells/*.py` | 204 | 55 |
 | 18 | Harness core | `tools/difftest/*.py` (not `scenarios/`) | 534 | ~80 |
@@ -359,13 +360,13 @@ Each burn-down task owns one row of the table below. Its implementer follows the
   - `to_json` and `from_json` may use `Any` (with `noqa: ANN401` and a reason).
 - **Row 11:**
   - Type `api.command` with `ParamSpec`/`Callable`, so the 100 pack decorator diagnostics clear when Rows 15-17 run.
-  - The Ctx API is the Phase 2 surface. Make its types exact: no `Any`, and no `object` where a real class exists.
+  - The ctx API (`BaseCtx`, `CommandCtx`, `SpellCtx`) is the Phase 2 surface. Make its types exact: no `Any`, and no `object` where a real class exists.
 - **Row 13:** includes the rest of backlog Typing 10:
   - `telnet.py:279` `wrap: int | None`;
   - the `pyom.py:81` `keep_inactive` type;
   - `overflowed` and `closing` declared in `TelnetClient.__init__`.
 - **Rows 15-17:**
-  - Pack files take `ctx: api.Ctx` and return `None`, unless a file returns a value today.
+  - Command files take `ctx: api.CommandCtx` and spell files take `ctx: api.SpellCtx`. Each returns `None`, unless the file returns a value today.
   - Run the sweeps that reach the commands the detector reports.
 - **Rows 18-20:** tools need no stock cites, but they still follow the no-runtime-change rule.
 
