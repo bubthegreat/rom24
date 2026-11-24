@@ -89,13 +89,7 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Divergences found, not fixed yet
 
-1. **The `play list` header skips stock's capitalize()** (Task 1b review; `src/packs/core/commands/do_play.py` 34).
-   - Stock adds the header as `capitalize(buf)` (music.c 261-262). capitalize lowers every letter, then raises the first one (db.c 3241-3251).
-   - The port raises only the first letter. So a jukebox whose short description has a capital letter after the first shows that capital on the port and not on stock.
-   - Stock's own jukebox is "the juke" (midgaard.are 3200), so the stock world never shows the difference. Only a `string obj` on a jukebox can.
-   - capitalize keeps the length. So the header's add to the BUFFER, and the 16384-character cut after it, are the same on both.
-   - Fix: lower the rest of the header, as capitalize does. Size: one line and a test.
-2. **The real-time poll can write to a client whose read just failed** (Task 2; `src/rom24/miniboa/asyncio.py` TelnetServer.poll, the send loop at its end).
+1. **The real-time poll can write to a client whose read just failed** (Task 2; `src/rom24/miniboa/asyncio.py` TelnetServer.poll, the send loop at its end).
    - Stock clears a failed read from out_set (`FD_CLR`, comm.c 741) and drops its output (`outtop = 0`, 744). So nothing more goes to that socket.
    - The port's real-time poll reads first, then sends. A client whose read fails in that poll is still in the poll's ready send list, so its waiting output still goes out. The input pass then drops the rest and closes it.
    - Only a peer that closed its sending side but still reads (a half close) could see this. Output waits in the queue only after a partial send. Lockstep sends nothing in the poll, so the sweeps never see it.
