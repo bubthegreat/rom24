@@ -19,7 +19,7 @@ from test_wave6_output_cap import (  # noqa: F401  (wire and wired_pc are fixtur
     wired_pc,
 )
 
-from rom24 import comm, update
+from rom24 import comm, game_utils, settings, update
 from rom24.miniboa.telnet import TelnetClient
 
 
@@ -103,7 +103,7 @@ def test_a_page_that_overflows_closes_the_link_when_the_line_ends(wired_pc, disc
     dropped with the descriptor, and the character is link-dead.
 
     Stock's flush also writes "[Hit Return to continue]" here, as the
-    pager is still set (1223-1224). The port does not yet: see "Found in
+    pager is still set (1224-1225). The port does not yet: see "Found in
     wave 7" in the wave-7 backlog. This test allows both."""
     pc, d, watcher = wired_pc
     pc.lines = 3  # the help's first page is far over 10 characters
@@ -156,3 +156,53 @@ class _NullSock:
 
     def close(self):
         pass
+
+
+# --- Task 1b: the BUFFER counts the whole text ----------------------------
+
+
+@pytest.mark.parametrize(
+    "pieces, stock",
+    [
+        (["a[", "[b"], "a[b"),  # the port's "[[" escape, split: stock's one "["
+        (["a]", "]b"], "a]b"),
+        (["ab\r", "\ncd"], "ab\n\rcd"),  # a "\r\n" split: one line end, stock's 2
+        (["ab\n", "\rcd"], "ab\n\rcd"),  # a "\n\r" split
+        (["[", "[", "[", "["], "[["),
+        (["x[", "[", "[y"], "x[[y"),
+    ],
+)
+def test_a_piece_split_across_two_adds_counts_as_stocks_text(pieces, stock):
+    """Stock add_buf measures strlen(buffer->string) + strlen(string)
+    (recycle.c 601): the whole text it holds. The port's escapes and line
+    ends become stock's characters over the whole text, also when one is
+    split between two adds."""
+    buf = game_utils.Buffer()
+    for piece in pieces:
+        assert buf.add(piece)
+    assert buf.length == len(stock)
+    assert buf.length == game_utils._stock_strlen(buf.string)
+
+
+def test_a_split_colour_code_counts_as_what_it_sends(monkeypatch):
+    """With colour codes on, a code counts as what it sends (the BUFFER's
+    measure, game_utils._stock_strlen), also when it is split."""
+    monkeypatch.setattr(settings, "COLOR_CODES", True)
+    whole = game_utils._stock_strlen("a[rb")
+    assert whole != 3  # "[r" is a code
+    buf = game_utils.Buffer()
+    buf.add("a[")
+    buf.add("rb")
+    assert buf.length == whole
+
+
+def test_the_cut_uses_the_whole_texts_count(caplog):
+    """A split "[[" at the cut: stock's text is one character shorter than
+    the two pieces counted apart (16383, + NUL = 16384: an overflow), so
+    the last piece still fits (recycle.c 601-615)."""
+    buf = game_utils.Buffer()
+    assert buf.add("x" * 16380 + "[")
+    assert buf.add("[y")  # stock: 16380 + "[y" = 16382, + NUL = 16383 < 16384
+    assert buf.length == 16382
+    assert buf.string == "x" * 16380 + "[[y"
+    assert "buffer overflow" not in caplog.text

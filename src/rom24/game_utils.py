@@ -614,15 +614,25 @@ class Buffer:
         self.overflow = False  # BUFFER_OVERFLOW
         self.length = 0  # stock's strlen of the text
         self._parts = []
+        # The end of the text from just after its last character that is
+        # not "[", "]", "\r" or "\n". Only these start an escape, a colour
+        # code or a line end, so only this end can join the next add's text.
+        self._tail = ""
 
     def add(self, text):
         """Stock add_buf: keep text only while the whole stays under the
         size (+ 1 for the NUL), growing one size at a time. Past 16384 the
         buffer overflows: bug() names the size it had before this add, and
-        this text and every later one are dropped."""
+        this text and every later one are dropped.
+
+        Stock measures the whole text it holds (strlen(buffer->string),
+        recycle.c 601). The port's "[[" escape or a line end split across
+        two adds is one stock character or one "\\n\\r", so the count is
+        taken again over the open end of the text and this add."""
         if self.overflow:
             return False
-        length = self.length + _stock_strlen(text) + 1
+        tail = self._tail + text
+        length = self.length - _stock_strlen(self._tail) + _stock_strlen(tail) + 1
         oldsize = self.size
         while length >= self.size:
             self.size = _buf_get_size(self.size + 1)
@@ -633,11 +643,16 @@ class Buffer:
                 return False
         self.length = length - 1
         self._parts.append(text)
+        cut = len(tail)
+        while cut and tail[cut - 1] in "[]\r\n":
+            cut -= 1
+        self._tail = tail[cut:]
         return True
 
     def clear(self):
         """Stock clear_buf: empty, and BUFFER_SAFE again; the size stays."""
         self._parts = []
+        self._tail = ""
         self.length = 0
         self.overflow = False
 

@@ -34,7 +34,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 - Task 1: no overflow test on a real OS socket; no test where a page_to_char page itself overflows.
 - Task 1b: DEPLOYMENT.md:204 "logs it once, when it fills" → once each time it fills (clear_buf resets state).
 - Task 1b: DEPLOYMENT.md:330 site list omits room-contents look, peek, note +.
-- Task 1b: _stock_strlen colour-passes each piece alone; a "[[" split across two adds would count 2 (no site does this today).
 - Task 1d: test_wave6_output_caps_scenario.py:198 cites do_tell 900-911 (AFK branch is act_comm.c 876-890); :225 cites do_replay 264 clear_buf (it is 265).
 - Task 1d: output_caps.py:80 cites interp.c 305-344; `set` is at 298.
 - Task 1d: scenario.py:44 + report say unstall read is capped at STALL_READ_CAP in all; deadline is per connection (~2x60 s).
