@@ -26,6 +26,23 @@ def on_signal(signum, frame):
         signal.signal(signal.SIGINT, signal.default_int_handler)
 
 
+def keep_inactive(d):
+    """miniboa's keep hook (TelnetServer.keep_inactive): whether a poll
+    must keep an inactive client, its OS socket open, in its table.
+
+    Stock holds a socket until close_socket closes it (comm.c 1022,
+    `close(dclose->descriptor)`). A failed read closes it in the input
+    pass (game_loop_unix 739-746), and close_socket takes the descriptor
+    off descriptor_list in the same call. So no new connection can get
+    the number of a descriptor that is still listed. miniboa polls
+    several times a pulse, so a lost link waits for the input pass (see
+    on_disconnect): until then the poll keeps the client and its socket
+    (owner decision 2026-10-14, parity wave 6 Task 2). Once close_socket
+    has run, the descriptor is no longer listed, and the next poll drops
+    the client."""
+    return d in merc.descriptor_list
+
+
 def on_disconnect(d):
     """miniboa's disconnect callback, run by a poll for a client that is
     no longer active.
@@ -38,16 +55,17 @@ def on_disconnect(d):
     several times a pulse; a close here, between two passes, found every
     listener's fcommand still set from the last pass (backlog Robustness
     3). So a descriptor still in merc.descriptor_list is left for the
-    next comm.process_input, which closes it (close_lost_socket). The
-    poll then drops the client and closes its OS socket. That is safe:
-    the close drops the output anyway (outtop = 0), and it reads only the
-    descriptor's own fields (the character and the snoop links).
+    next comm.process_input, which closes it (close_lost_socket). With
+    the keep hook (keep_inactive) the poll does not even call this for a
+    listed descriptor: it keeps the client and its socket until that
+    close. The check below stays for a server built without the hook.
 
     A descriptor already gone from the list (quit, an old session a new
-    login took over, a banned site) cannot reach the input pass, so it is
-    closed now. A failure is reported (Discord) and contained to this one
-    connection; miniboa's own try/except in poll() stays as the last
-    resort."""
+    login took over, a banned site, the input pass's own close) cannot
+    reach the input pass, so it is closed now; one the game closed
+    already gets only close_socket again, which is safe. A failure is
+    reported (Discord) and contained to this one connection; miniboa's
+    own try/except in poll() stays as the last resort."""
     if d in merc.descriptor_list:
         return
     with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
@@ -60,6 +78,7 @@ def pyom():
     server = TelnetServer(port=PORT)
     server.on_connect = init_descriptor
     server.on_disconnect = on_disconnect
+    server.keep_inactive = keep_inactive
 
     # TODO: Fix file monitoring
     init_monitoring()

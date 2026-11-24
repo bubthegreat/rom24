@@ -56,28 +56,42 @@ def _fd(item):
     return item if isinstance(item, int) else item.fileno()
 
 
-def wait_fds(rlist, wlist, timeout):
+def wait_fds(rlist, wlist, timeout, invalid=None):
     """select.select for the read and write lists, or select.poll once any
     descriptor reaches FD_SETSIZE (1024). Below the limit this is exactly
     select.select, so every test double that patches select.select keeps
     working. rlist and wlist hold file descriptor numbers or objects with
     fileno(), as select.select takes; the ready lists it returns hold the
-    same objects it was given, in the same two forms select.select uses."""
+    same objects it was given, in the same two forms select.select uses.
+
+    The poll path builds its ready lists as select.select does: in the
+    order the items were given, a duplicate kept (backlog Tests 9).
+
+    select.poll gives POLLNVAL for a number that is not open: its socket
+    was closed behind the server's back. select.select would raise. When
+    invalid is a list, the poll path appends each such item to it, from
+    rlist and then wlist, in order; such an item is in neither ready
+    list (backlog Robustness 1). The select path is unchanged."""
     if all(_fd(i) < _SELECT_LIMIT for i in (*rlist, *wlist)):
         readable, writable, _ = select.select(rlist, wlist, [], timeout)
         return readable, writable
     poller = select.poll()
-    rmap = {_fd(item): item for item in rlist}
-    wmap = {_fd(item): item for item in wlist}
-    for fd in rmap.keys() | wmap.keys():
-        mask = (select.POLLIN if fd in rmap else 0) | (select.POLLOUT if fd in wmap else 0)
+    masks = {}
+    for item in rlist:
+        masks[_fd(item)] = masks.get(_fd(item), 0) | select.POLLIN
+    for item in wlist:
+        masks[_fd(item)] = masks.get(_fd(item), 0) | select.POLLOUT
+    for fd, mask in masks.items():
         poller.register(fd, mask)
-    readable, writable = [], []
-    for fd, event in poller.poll(None if timeout is None else timeout * 1000):
-        if fd in rmap and event & (select.POLLIN | select.POLLHUP | select.POLLERR):
-            readable.append(rmap[fd])
-        if fd in wmap and event & (select.POLLOUT | select.POLLERR):
-            writable.append(wmap[fd])
+    events = dict(poller.poll(None if timeout is None else timeout * 1000))
+    in_mask = select.POLLIN | select.POLLHUP | select.POLLERR
+    out_mask = select.POLLOUT | select.POLLERR
+    readable = [item for item in rlist if events.get(_fd(item), 0) & in_mask]
+    writable = [item for item in wlist if events.get(_fd(item), 0) & out_mask]
+    if invalid is not None:
+        for item in (*rlist, *wlist):
+            if events.get(_fd(item), 0) & select.POLLNVAL:
+                invalid.append(item)
     return readable, writable
 
 
@@ -203,6 +217,14 @@ class _ProxyWaiting(object):
         self.started = time.monotonic()
 
 
+def _give_up(sock):
+    """Make sock let go of its descriptor number without closing it
+    (socket.detach). A test stand-in with no detach is left as it is."""
+    detach = getattr(sock, "detach", None)
+    if detach is not None:
+        detach()
+
+
 def _wants_input(client):
     """Whether poll should read client now (TelnetClient.wants_input)."""
     wants = getattr(client, "wants_input", None)
@@ -300,6 +322,11 @@ class TelnetServer(object):
         self.poll_sends = True
         ## Connections waiting for their PROXY header, by file descriptor
         self.proxy_pending = {}
+        ## The keep hook: keep_inactive(client) is true for an inactive
+        ## client that poll must keep, its socket open, because its owner
+        ## closes it later. Nothing is kept by default; pyom sets the hook
+        ## (pyom.keep_inactive: the game still lists the descriptor).
+        self.keep_inactive = lambda c: False
 
     def stop(self):
         """
@@ -347,6 +374,8 @@ class TelnetServer(object):
                 recv_list.append(fileno)
 
         del_list = []  # list of clients to delete after polling
+        # A server built without __init__ (a test double) has no hook.
+        keep = getattr(self, "keep_inactive", None)
 
         for client in self.clients.values():
             if client.active:
@@ -354,6 +383,15 @@ class TelnetServer(object):
                 # until the game runs one (stock reads only what fits).
                 if _wants_input(client):
                     recv_list.append(client.fileno)
+            elif keep is not None and keep(client):
+                # Stock holds a socket until close_socket closes it
+                # (comm.c 1022); a lost link closes in the input pass
+                # (739-746). Until the game closes this one, the client
+                # stays, its socket open, so no new connection gets its
+                # number (parity wave 6 Task 2). No on_disconnect, no
+                # close, no delete. It is in neither list below: nothing
+                # more is read from it or written to it.
+                continue
             else:
                 # Defense in depth: on_disconnect (comm.close_socket) runs
                 # game logic we don't control from here. If it raises, the
@@ -382,17 +420,20 @@ class TelnetServer(object):
         send_list = []
         if getattr(self, "poll_sends", True):
             for client in self.clients.values():
-                if client.send_pending:
+                if client.active and client.send_pending:
                     send_list.append(client.fileno)
 
         ## Get active socket file descriptors from select.select() (or
         ## select.poll once a descriptor reaches 1024; wait_fds).
+        invalid = []
         try:
-            rlist, slist = wait_fds(recv_list, send_list, self.timeout)
+            rlist, slist = wait_fds(recv_list, send_list, self.timeout, invalid=invalid)
         except select.error as err:
             ## If we can't even use select(), game over man, game over
             logger.critical("SELECT socket error '{}'".format(str(err)))
             raise
+        for fileno in invalid:
+            self._not_open(fileno)
 
         # Lockstep fidelity only. Stock game_loop_unix takes out_set from
         # the select at the top of the pass (comm.c 683-698), before the
@@ -455,6 +496,39 @@ class TelnetServer(object):
         for sock_fileno in slist:
             ## Call the connection's send method
             self.clients[sock_fileno].socket_send()
+
+    def _not_open(self, fileno):
+        """select.poll gave POLLNVAL for fileno: its socket was closed
+        behind the server's back (backlog Robustness 1). The number may
+        already belong to another file, so the socket gives it up unclosed
+        (detach), and no later close can reach that file. Nothing raises:
+        a raise here would reach the circuit breaker.
+
+        - A client is deactivated, with one WARNING line. The game then
+          closes it as a lost link (comm.process_input), and a later poll
+          drops it.
+        - A connection still waiting for its PROXY header is dropped.
+        - The listener sits out the polls for a pulse (ACCEPT_RETRY), as
+          after a failed accept, so a dead listener cannot spin the loop.
+        """
+        client = self.clients.get(fileno)
+        pending = self._pending()
+        if client is not None:
+            if client.active:  # a client in both lists comes back twice
+                logger.warning(
+                    "POLLNVAL on descriptor %d (%s): its socket was closed "
+                    "elsewhere. Dropping the client.",
+                    fileno,
+                    client.addrport(),
+                )
+                _give_up(client.sock)
+                client.deactivate()
+        elif fileno in pending:
+            _give_up(pending[fileno].sock)
+            self._drop_pending(fileno, "descriptor %d is not open (POLLNVAL)" % fileno)
+        elif fileno == self.server_fileno:
+            logger.error("POLLNVAL on the listener's descriptor %d: it is not open.", fileno)
+            self.accept_retry_at = time.monotonic() + ACCEPT_RETRY
 
     def _out_set(self):
         """The active clients whose socket can take output now, as client

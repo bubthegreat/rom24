@@ -10,16 +10,9 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
    - At DEBUG every typed line is logged, so the rotated logs (6 x 10 MB) may hold only hours of play (DEPLOYMENT.md section 3).
    - Fix: read `PYROM_LOG_LEVEL` as a fallback for `ROM24_LOGGING_LEVEL`. This changes prod to WARNING and hides the INFO repair and copy lines, so the owner decides when. The k8s side is the owner's.
    - Not a parity item: stock writes its log to stderr only. Size: about 5 lines plus a test.
-3. **The descriptor-number reuse window** (Task 5; `src/rom24/pyom.py` on_disconnect, `src/rom24/miniboa/asyncio.py` TelnetServer.poll).
-   - A lost link now waits for the input pass, but miniboa's poll drops the client and closes its OS socket at once. For under one pulse, a new connection can get the same descriptor number while the old descriptor is still listed.
-   - Only `sockets` and `disconnect <n>` can see this. Stock has none: it holds the socket until close_socket.
-   - Fix, if wanted: keep the client in miniboa's dict until the game closes it.
 
 ## Robustness
 
-1. **POLLNVAL is dropped silently** (Task 4; `src/rom24/miniboa/asyncio.py` wait_fds, the poll branch).
-   - It cannot happen today. Only active clients with open sockets are registered.
-   - Fix, if handled: log it and deactivate that client. Never raise there: a raise in wait_fds reaches TelnetServer.poll's critical path and then the circuit breaker.
 2. **A pack file with a SyntaxError is skipped at boot** (Task 9; `src/rom24/packs.py` 151-154).
    - The loader logs the exception and goes on, so a command module can vanish with no other sign.
    - `tests/test_no_undefined_names.py` reads only pyflakes' stdout, so it misses a syntax error. Only `uv run ty check src` catches one today.
@@ -61,12 +54,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
    - `tests/gameplay/test_task8_round1.py` 220-229 is unguarded. `tests/gameplay/test_audit_fight.py` 303 and `tests/gameplay/test_fight_division_parity.py` 48-56 are guarded.
    - A change in draw order can make a pin hit the wrong draw.
    - Fix: assert the pinned draw's width and place, as the guarded ones do.
-9. **The poll path's ready lists** (Task 4; `src/rom24/miniboa/asyncio.py` wait_fds, the poll branch). Wave 6 or no action.
-   - They come back in registration order, and a descriptor listed twice comes back once. select keeps list order and duplicates.
-   - Fix, if wanted: keep the caller's order.
-10. **No snooper test on the deferred close** (Task 5; `tests/gameplay/test_wave5_lost_link.py`).
-    - The review checked the path by hand: the output is dropped first, then "Your victim has left the game." is sent, as in stock.
-    - Fix: pin it with a snooper on the closing link.
 11. **The rotation test checks only the config dict** (Task 6; `tests/test_logging_rotation.py` 4).
     - Fix: check the live handlers' class, size and count.
 12. **The worn-only case is not checked across save and reload** (Task 7; `tests/gameplay/test_wave5_pfile_ids.py` 489).
@@ -113,6 +100,12 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
    - Stock's own jukebox is "the juke" (midgaard.are 3200), so the stock world never shows the difference. Only a `string obj` on a jukebox can.
    - capitalize keeps the length. So the header's add to the BUFFER, and the 16384-character cut after it, are the same on both.
    - Fix: lower the rest of the header, as capitalize does. Size: one line and a test.
+2. **The real-time poll can write to a client whose read just failed** (Task 2; `src/rom24/miniboa/asyncio.py` TelnetServer.poll, the send loop at its end).
+   - Stock clears a failed read from out_set (`FD_CLR`, comm.c 741) and drops its output (`outtop = 0`, 744). So nothing more goes to that socket.
+   - The port's real-time poll reads first, then sends. A client whose read fails in that poll is still in the poll's ready send list, so its waiting output still goes out. The input pass then drops the rest and closes it.
+   - Only a peer that closed its sending side but still reads (a half close) could see this. Output waits in the queue only after a partial send. Lockstep sends nothing in the poll, so the sweeps never see it.
+   - Left out of Task 2: Task 2 covers the lists the poll builds, and this is the list select returns.
+   - Fix: skip an inactive client in that send loop. Size: one line and a real-socket test with a half-closed peer.
 
 ## Not reachable in stock
 

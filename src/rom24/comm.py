@@ -68,12 +68,13 @@ def process_input():
             # its output and closes the socket here, in the input pass, in
             # list order. A miniboa poll since the last pass deactivated
             # the client; the polls left a listed descriptor to this pass
-            # (pyom.on_disconnect; parity wave 5 Task 5), and a poll
-            # after the first one dropped the client and closed its OS
-            # socket. Close it now, so the room hears "$n has lost $s
-            # link." in this pass's output, and a listener walked before
-            # it gets the message on a line of its own (fcommand reset,
-            # 733; write_to_buffer 1471-1476), as in stock.
+            # (pyom.on_disconnect; parity wave 5 Task 5), and kept the
+            # client, its OS socket open, until this close (the keep
+            # hook, pyom.keep_inactive; wave 6 Task 2). Close it now, so
+            # the room hears "$n has lost $s link." in this pass's
+            # output, and a listener walked before it gets the message on
+            # a line of its own (fcommand reset, 733; write_to_buffer
+            # 1471-1476), as in stock.
             with boundary.guard("close_socket", ch=getattr(d, "character", None), trips=False):
                 close_lost_socket(d)
             continue
@@ -881,11 +882,13 @@ def close_lost_socket(d):
     first (save_char_obj), and output still waiting is dropped
     (outtop = 0). Then close_socket.
 
-    miniboa's poll hands every inactive client to on_disconnect (pyom),
-    also one that game code already closed. on_disconnect leaves a listed
-    descriptor to the input pass, and that close may run after the poll
-    closed the OS socket: the output is dropped first, so nothing is
-    written to it. close_socket takes a descriptor off descriptor_list,
+    miniboa's poll keeps an inactive client whose descriptor is still
+    listed, its OS socket open (pyom.keep_inactive), so a lost link
+    closes here, in the input or the output pass, while its socket is
+    still open. The output is dropped first (outtop = 0, comm.c 744), so
+    close_socket's flush writes nothing to it. The poll hands every other
+    inactive client to on_disconnect (pyom), also one that game code
+    already closed. close_socket takes a descriptor off descriptor_list,
     so one already closed gets only close_socket again, which is safe."""
     try:
         if d in merc.descriptor_list:

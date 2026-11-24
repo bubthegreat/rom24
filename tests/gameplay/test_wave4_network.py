@@ -122,6 +122,7 @@ def net(booted_world, monkeypatch):
     server = TelnetServer(port=0, address="127.0.0.1", timeout=0)
     server.on_connect = comm.init_descriptor
     server.on_disconnect = pyom.on_disconnect
+    server.keep_inactive = pyom.keep_inactive  # as pyom.pyom wires it (wave 6 Task 2)
     n = _Net(server)
     yield n
     for d in list(server.clients.values()):

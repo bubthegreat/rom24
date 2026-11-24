@@ -100,8 +100,11 @@ class _Sock:
 @pytest.fixture
 def two_wired(monkeypatch, booted_world, quiet_pulses):
     """Watcher and Revb, playing in one room, on two TelnetClients that
-    ONE TelnetServer serves, wired as pyom wires it (on_disconnect =
-    pyom.on_disconnect). select is replaced: every client is readable and
+    ONE TelnetServer serves, wired with on_disconnect =
+    pyom.on_disconnect and no keep hook, so these tests pin
+    on_disconnect's own check for a listed descriptor (pyom.pyom also
+    sets the keep hook; tests/gameplay/test_wave6_socket_lifetime.py
+    covers it). select is replaced: every client is readable and
     writable, and the listener is not. Watcher's descriptor is first in
     merc.descriptor_list unless watcher_first is False. Each pc's .desc
     is its TelnetClient, whose .sock is a _Sock."""
@@ -255,6 +258,7 @@ def net(booted_world, monkeypatch, quiet_pulses):
     server = TelnetServer(port=0, address="127.0.0.1", timeout=0)
     server.on_connect = comm.init_descriptor
     server.on_disconnect = pyom.on_disconnect
+    server.keep_inactive = pyom.keep_inactive  # as pyom.pyom wires it (wave 6 Task 2)
     port = server.server_socket.getsockname()[1]
     peers = []
 
@@ -298,10 +302,10 @@ def _read(peer, wait=0.2):
 
 def test_a_real_hang_up_closes_in_the_input_pass(net, discord):
     """Real sockets, in the live loop's order. Once the peer hangs up,
-    miniboa's next poll drops Revb's client and closes its socket, but
-    the game keeps the descriptor listed. The input pass then saves Revb
-    and closes the link (comm.c 739-746) on the closed socket, and
-    Watcher, walked first, hears the message on its own line."""
+    miniboa's next poll keeps Revb's client, its socket open, while the
+    game keeps the descriptor listed (pyom.keep_inactive; wave 6 Task 2).
+    The input pass then saves Revb and closes the link (comm.c 739-746),
+    and Watcher, walked first, hears the message on its own line."""
     server, dial, poll_until = net
     watcher = make_pc(name="Watcher", room_vnum=ROOM)
     revb = make_pc(name="Revb", room_vnum=ROOM)
@@ -323,9 +327,9 @@ def test_a_real_hang_up_closes_in_the_input_pass(net, discord):
 
         peer_r.close()
         poll_until(lambda: not dr.active)  # end of file
-        server.poll()  # on_disconnect: miniboa drops the client
-        assert dr not in server.clients.values()
-        assert dr.sock.fileno() == -1  # miniboa closed the socket
+        server.poll()  # the keep hook holds the client
+        assert server.clients.get(dr.fileno) is dr
+        assert dr.sock.fileno() != -1  # stock holds it until close_socket
         assert dr in merc.descriptor_list  # the game has not closed it
         assert revb.desc is dr
         assert _read(peer_w, wait=0.05) == b""
@@ -333,8 +337,11 @@ def test_a_real_hang_up_closes_in_the_input_pass(net, discord):
         comm.game_pulse()
         assert revb.desc is None
         assert dr not in merc.descriptor_list
+        assert dr.sock.fileno() == -1  # close_socket closed it (comm.c 1022)
         assert os.path.exists(pfile)
         assert _read(peer_w) == WATCHER_FIRST
+        server.poll()  # on_disconnect: miniboa drops the client
+        assert dr not in server.clients.values()
         assert discord.drain() == []
     finally:
         _gone(watcher, revb)
