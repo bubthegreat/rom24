@@ -364,7 +364,9 @@ class TelnetServer(object):
         # listener readable, so select would return at once, pass after
         # pass. Stock polls its sockets once a pulse (comm.c 698-708), so
         # the listener sits out the selects until a pulse has gone by.
-        if time.monotonic() >= getattr(self, "accept_retry_at", 0.0):
+        # A listener that gave up its number (POLLNVAL, _not_open) has
+        # server_fileno None and is never polled again.
+        if self.server_fileno is not None and time.monotonic() >= getattr(self, "accept_retry_at", 0.0):
             recv_list.append(self.server_fileno)
         pending = self._pending()
         for fileno, waiting in list(pending.items()):
@@ -513,8 +515,11 @@ class TelnetServer(object):
           closes it as a lost link (comm.process_input), and a later poll
           drops it.
         - A connection still waiting for its PROXY header is dropped.
-        - The listener sits out the polls for a pulse (ACCEPT_RETRY), as
-          after a failed accept, so a dead listener cannot spin the loop.
+        - The listener logs one ERROR and gives up its number too, so
+          stop() cannot close a file that now has it. A socket that gave
+          up its number can never accept again, so the listener is not
+          polled again (server_fileno None): no ERROR line each
+          ACCEPT_RETRY, and no poll of a number another file may hold.
         """
         client = self.clients.get(fileno)
         pending = self._pending()
@@ -533,7 +538,9 @@ class TelnetServer(object):
             self._drop_pending(fileno, "descriptor %d is not open (POLLNVAL)" % fileno)
         elif fileno == self.server_fileno:
             logger.error("POLLNVAL on the listener's descriptor %d: it is not open.", fileno)
-            self.accept_retry_at = time.monotonic() + ACCEPT_RETRY
+            # A server built without __init__ (a test double) may have no socket.
+            _give_up(getattr(self, "server_socket", None))
+            self.server_fileno = None
 
     def _out_set(self):
         """The active clients whose socket can take output now, as client

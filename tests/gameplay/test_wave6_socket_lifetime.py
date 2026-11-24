@@ -511,12 +511,13 @@ class _DetachSock:
 def test_pollnval_on_a_waiting_proxy_connection_or_the_listener(monkeypatch, caplog):
     """The other registered numbers: a connection still waiting for its
     PROXY header is dropped, its number given up unclosed; the listener
-    sits out the polls for a pulse (ACCEPT_RETRY), as after a failed
-    accept, so a dead listener cannot spin the loop. Each logs once, and
-    nothing raises."""
+    gives up its number too and is never polled again (wave 7 Task 5),
+    so a dead listener cannot spin the loop or log again. Each logs once,
+    and nothing raises."""
     monkeypatch.setattr(mb.select, "poll", lambda: _NvalPoll({1500, 1600}))
     server = mb.TelnetServer.__new__(mb.TelnetServer)
     server.clients = {}
+    server.server_socket = _DetachSock(1500)
     server.server_fileno = 1500
     server.timeout = 0
     waiting = mb._ProxyWaiting(_DetachSock(1600), ("127.0.0.1", 5004))
@@ -525,11 +526,12 @@ def test_pollnval_on_a_waiting_proxy_connection_or_the_listener(monkeypatch, cap
         server.poll()
     assert server.proxy_pending == {}
     assert waiting.sock.detached
-    assert server.accept_retry_at > time.monotonic()
+    assert server.server_socket.detached and not server.server_socket.closed
+    assert server.server_fileno is None
     messages = [r.getMessage() for r in caplog.records if r.name == mb.__name__]
     assert len(messages) == 2
     assert all("POLLNVAL" in m for m in messages)
-    server.poll()  # the listener sits out this one: no second line
+    server.poll()  # the listener is polled no more: no second line
     assert len([r for r in caplog.records if r.name == mb.__name__]) == 2
 
 

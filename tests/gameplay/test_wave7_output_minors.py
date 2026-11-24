@@ -8,8 +8,14 @@ The port sends every line end as "\\r\\n" (ruled 2026-10-12, Task 8 fix
 round 1). So stock's "\\n\\r" is "\\r\\n" in the bytes below.
 """
 
+import fcntl
+import logging
+import os
+import socket
+
 import pytest
 from helpers import make_pc
+from test_wave5_lost_link import _play, _read
 from test_wave6_output_cap import (  # noqa: F401  (wire and wired_pc are fixtures)
     CAP,
     OTHER_ROOM,
@@ -19,8 +25,10 @@ from test_wave6_output_cap import (  # noqa: F401  (wire and wired_pc are fixtur
     wire,
     wired_pc,
 )
+from test_wave6_socket_lifetime import high_fds  # noqa: F401  (fixture)
 
-from rom24 import comm, game_utils, settings, update
+from rom24 import comm, game_utils, handler_pc, merc, pyom, settings, update
+from rom24.miniboa import asyncio as mb
 from rom24.miniboa.telnet import TelnetClient
 
 
@@ -242,3 +250,125 @@ def test_a_found_name_without_gen_data_still_raises(booted_world, line):
             pc.parse_gen_groups(line)
     finally:
         pc.extract(True)
+
+
+# --- Task 2: a listener closed behind the server's back -------------------
+
+
+def test_a_dead_listener_gives_up_its_number_and_logs_once(high_fds, caplog, monkeypatch):  # noqa: F811
+    """POLLNVAL on the listener (its number 1024 or more, so the poll
+    path): one ERROR, and the socket gives up its number unclosed
+    (detach). Once given up, the listener can never accept, so it is
+    polled no more: no ERROR line every ACCEPT_RETRY. stop() then cannot
+    close the number, which another file may hold by now."""
+    server = mb.TelnetServer(port=0, address="127.0.0.1", timeout=0)
+    server.server_socket.close()
+    peer, listener = high_fds()
+    number = listener.fileno()
+    assert number >= 1024
+    server.server_socket = listener
+    server.server_fileno = number
+    polled = []
+    real_wait_fds = mb.wait_fds
+
+    def spy(rlist, wlist, timeout, *args, **kwargs):
+        polled.extend(rlist)
+        return real_wait_fds(rlist, wlist, timeout, *args, **kwargs)
+
+    monkeypatch.setattr(mb, "wait_fds", spy)
+    other = None
+    try:
+        os.close(number)  # behind the server's back
+        with caplog.at_level(logging.DEBUG, logger=mb.__name__):
+            server.poll()
+            assert listener.fileno() == -1  # given up, not closed
+            for _ in range(3):
+                server.accept_retry_at = 0.0
+                server.poll()
+            # Another file takes the number.
+            other = socket.socket(fileno=fcntl.fcntl(peer.fileno(), fcntl.F_DUPFD, number))
+            assert other.fileno() == number
+            server.accept_retry_at = 0.0
+            server.poll()
+        errors = [r for r in caplog.records if r.name == mb.__name__ and r.levelno >= logging.ERROR]
+        assert len(errors) == 1
+        assert "POLLNVAL" in errors[0].getMessage()
+        assert str(number) in errors[0].getMessage()
+        assert polled.count(number) == 1
+        server.stop()
+        os.fstat(number)  # still open: stop() closed nothing it gave up
+    finally:
+        if other is not None:
+            other.close()
+        server.stop()
+
+
+# --- Task 2: the game closes a POLLNVAL'd client in the input pass --------
+
+
+@pytest.fixture
+def high_net(booted_world, monkeypatch, quiet_pulses, high_fds):  # noqa: F811
+    """A real TelnetServer wired as pyom.pyom wires it (init_descriptor,
+    pyom.on_disconnect, the keep hook pyom.keep_inactive), and a way to
+    put a playing pc on a client whose descriptor is 1024 or more."""
+    monkeypatch.setattr(merc, "descriptor_list", [])
+    monkeypatch.setattr(settings, "PROXY_PROTOCOL", False, raising=False)
+    server = mb.TelnetServer(port=0, address="127.0.0.1", timeout=0)
+    server.on_connect = comm.init_descriptor
+    server.on_disconnect = pyom.on_disconnect
+    server.keep_inactive = pyom.keep_inactive
+    made = []
+
+    def connect(pc):
+        peer, high = high_fds()
+        d = TelnetClient(high, ("127.0.0.1", 5100 + len(made)))
+        server.clients[d.fileno] = d
+        comm.init_descriptor(d)
+        _play(d, pc)
+        made.append((peer, d))
+        return peer, d
+
+    yield server, connect
+    for _, d in made:
+        comm.close_socket(d)
+        if d.sock.fileno() != -1:
+            d.sock.detach()  # never close a number another file may hold
+    server.stop()
+
+
+def test_a_pollnval_client_is_closed_by_the_game_and_saved(high_net, discord, caplog):
+    """The poll finds Revb's socket closed behind its back (POLLNVAL),
+    gives up the number and deactivates the client. The keep hook keeps
+    it while the game lists it. The next game pass closes it as a lost
+    link in the input pass (comm.c 739-746): Revb is saved, the room
+    hears it, and nothing raises. The poll after that drops the client."""
+    server, connect = high_net
+    watcher = make_pc(name="Watcher", room_vnum=3008)
+    revb = make_pc(name="Revb", room_vnum=3008)
+    revb.sex = merc.SEX_MALE
+    pfile = os.path.join(handler_pc.pfile_dir("Revb"), "player.json")
+    try:
+        peer_w, _ = connect(watcher)
+        _, dr = connect(revb)
+        number = dr.fileno
+        assert not os.path.exists(pfile)
+        os.close(number)  # behind the server's back
+        with caplog.at_level(logging.WARNING, logger=mb.__name__):
+            server.poll()
+        assert not dr.active
+        assert dr.sock.fileno() == -1  # given up, not closed
+        assert dr in merc.descriptor_list  # the game closes it, not the poll
+        assert server.clients[number] is dr  # kept (pyom.keep_inactive)
+
+        comm.game_pulse()
+        assert dr not in merc.descriptor_list
+        assert revb.desc is None
+        assert os.path.exists(pfile)  # saved (close_lost_socket, comm.c 742-743)
+        assert b"Revb has lost his link.\r\n" in _read(peer_w)
+        server.poll()
+        assert number not in server.clients
+        assert discord.drain() == []
+    finally:
+        for pc in (watcher, revb):
+            if pc.in_room is not None:
+                pc.extract(True)

@@ -457,6 +457,7 @@ def lockstep(booted_world, monkeypatch):
     server = TelnetServer(port=0, address="127.0.0.1")
     server.on_connect = comm.init_descriptor
     server.on_disconnect = pyom.on_disconnect
+    server.keep_inactive = pyom.keep_inactive  # as pyom.pyom wires it (wave 6 Task 2)
     controller, game_side = socket.socketpair()
     controller.settimeout(5)
     comm.lockstep_sock = game_side
