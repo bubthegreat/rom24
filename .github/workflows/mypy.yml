@@ -31,4 +31,7 @@ jobs:
       run: uv sync --all-extras
 
     - name: Run ty
-      run: uv run ty check src
+      run: uv run ty check src tools
+
+    - name: Run ruff ANN (annotations present)
+      run: uv run ruff check src tools --select ANN

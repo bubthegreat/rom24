@@ -20,7 +20,7 @@ dev = [
     "pytest>=9.0.2",
     "pytest-xdist>=3.6.1",
     "pytest-cov>=6.0.0",
-    "ruff>=0.8.4",
+    "ruff>=0.15.0",
     "ty>=0.0.109",
 ]
 
@@ -39,8 +39,483 @@ line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "W"]
+select = ["E", "F", "I", "N", "W", "ANN"]
 ignore = ["E501"]  # Line too long (handled by formatter)
+
+[tool.ruff.lint.per-file-ignores]
+# Tests are exempt from the strict profile (permanent).
+"src/areas/*/tests/**" = ["ANN"]
+# Legacy list (wave 7): the same files as the two [[tool.ty.overrides]]
+# include lists below. It may only shrink. Never add a file here.
+"src/packs/core/commands/do_advance.py" = ["ANN"]
+"src/packs/core/commands/do_affects.py" = ["ANN"]
+"src/packs/core/commands/do_afk.py" = ["ANN"]
+"src/packs/core/commands/do_alias.py" = ["ANN"]
+"src/packs/core/commands/do_allow.py" = ["ANN"]
+"src/packs/core/commands/do_answer.py" = ["ANN"]
+"src/packs/core/commands/do_apickle.py" = ["ANN"]
+"src/packs/core/commands/do_areas.py" = ["ANN"]
+"src/packs/core/commands/do_auction.py" = ["ANN"]
+"src/packs/core/commands/do_authenticator.py" = ["ANN"]
+"src/packs/core/commands/do_autoassist.py" = ["ANN"]
+"src/packs/core/commands/do_autoexit.py" = ["ANN"]
+"src/packs/core/commands/do_autogold.py" = ["ANN"]
+"src/packs/core/commands/do_autolist.py" = ["ANN"]
+"src/packs/core/commands/do_autoloot.py" = ["ANN"]
+"src/packs/core/commands/do_autosac.py" = ["ANN"]
+"src/packs/core/commands/do_autosplit.py" = ["ANN"]
+"src/packs/core/commands/do_backstab.py" = ["ANN"]
+"src/packs/core/commands/do_bamfin.py" = ["ANN"]
+"src/packs/core/commands/do_bamfout.py" = ["ANN"]
+"src/packs/core/commands/do_ban.py" = ["ANN"]
+"src/packs/core/commands/do_bash.py" = ["ANN"]
+"src/packs/core/commands/do_berserk.py" = ["ANN"]
+"src/packs/core/commands/do_brandish.py" = ["ANN"]
+"src/packs/core/commands/do_brief.py" = ["ANN"]
+"src/packs/core/commands/do_bug.py" = ["ANN"]
+"src/packs/core/commands/do_buy.py" = ["ANN"]
+"src/packs/core/commands/do_cast.py" = ["ANN"]
+"src/packs/core/commands/do_channels.py" = ["ANN"]
+"src/packs/core/commands/do_clantalk.py" = ["ANN"]
+"src/packs/core/commands/do_clone.py" = ["ANN"]
+"src/packs/core/commands/do_close.py" = ["ANN"]
+"src/packs/core/commands/do_combine.py" = ["ANN"]
+"src/packs/core/commands/do_commands.py" = ["ANN"]
+"src/packs/core/commands/do_compact.py" = ["ANN"]
+"src/packs/core/commands/do_compare.py" = ["ANN"]
+"src/packs/core/commands/do_consider.py" = ["ANN"]
+"src/packs/core/commands/do_count.py" = ["ANN"]
+"src/packs/core/commands/do_deaf.py" = ["ANN"]
+"src/packs/core/commands/do_debug.py" = ["ANN"]
+"src/packs/core/commands/do_delete.py" = ["ANN"]
+"src/packs/core/commands/do_deny.py" = ["ANN"]
+"src/packs/core/commands/do_description.py" = ["ANN"]
+"src/packs/core/commands/do_dirt.py" = ["ANN"]
+"src/packs/core/commands/do_disarm.py" = ["ANN"]
+"src/packs/core/commands/do_disconnect.py" = ["ANN"]
+"src/packs/core/commands/do_doat.py" = ["ANN"]
+"src/packs/core/commands/do_down.py" = ["ANN"]
+"src/packs/core/commands/do_drink.py" = ["ANN"]
+"src/packs/core/commands/do_drop.py" = ["ANN"]
+"src/packs/core/commands/do_dump.py" = ["ANN"]
+"src/packs/core/commands/do_east.py" = ["ANN"]
+"src/packs/core/commands/do_eat.py" = ["ANN"]
+"src/packs/core/commands/do_echo.py" = ["ANN"]
+"src/packs/core/commands/do_emote.py" = ["ANN"]
+"src/packs/core/commands/do_enter.py" = ["ANN"]
+"src/packs/core/commands/do_envenom.py" = ["ANN"]
+"src/packs/core/commands/do_equipment.py" = ["ANN"]
+"src/packs/core/commands/do_examine.py" = ["ANN"]
+"src/packs/core/commands/do_exits.py" = ["ANN"]
+"src/packs/core/commands/do_fill.py" = ["ANN"]
+"src/packs/core/commands/do_flags.py" = ["ANN"]
+"src/packs/core/commands/do_flee.py" = ["ANN"]
+"src/packs/core/commands/do_follow.py" = ["ANN"]
+"src/packs/core/commands/do_force.py" = ["ANN"]
+"src/packs/core/commands/do_freeze.py" = ["ANN"]
+"src/packs/core/commands/do_freset.py" = ["ANN"]
+"src/packs/core/commands/do_gain.py" = ["ANN"]
+"src/packs/core/commands/do_get.py" = ["ANN"]
+"src/packs/core/commands/do_give.py" = ["ANN"]
+"src/packs/core/commands/do_gossip.py" = ["ANN"]
+"src/packs/core/commands/do_goto.py" = ["ANN"]
+"src/packs/core/commands/do_grats.py" = ["ANN"]
+"src/packs/core/commands/do_group.py" = ["ANN"]
+"src/packs/core/commands/do_groups.py" = ["ANN"]
+"src/packs/core/commands/do_gtell.py" = ["ANN"]
+"src/packs/core/commands/do_guild.py" = ["ANN"]
+"src/packs/core/commands/do_heal.py" = ["ANN"]
+"src/packs/core/commands/do_help.py" = ["ANN"]
+"src/packs/core/commands/do_hide.py" = ["ANN"]
+"src/packs/core/commands/do_holylight.py" = ["ANN"]
+"src/packs/core/commands/do_immtalk.py" = ["ANN"]
+"src/packs/core/commands/do_incognito.py" = ["ANN"]
+"src/packs/core/commands/do_inventory.py" = ["ANN"]
+"src/packs/core/commands/do_invis.py" = ["ANN"]
+"src/packs/core/commands/do_kick.py" = ["ANN"]
+"src/packs/core/commands/do_kill.py" = ["ANN"]
+"src/packs/core/commands/do_list.py" = ["ANN"]
+"src/packs/core/commands/do_load.py" = ["ANN"]
+"src/packs/core/commands/do_lock.py" = ["ANN"]
+"src/packs/core/commands/do_log.py" = ["ANN"]
+"src/packs/core/commands/do_look.py" = ["ANN"]
+"src/packs/core/commands/do_memory.py" = ["ANN"]
+"src/packs/core/commands/do_mfind.py" = ["ANN"]
+"src/packs/core/commands/do_mload.py" = ["ANN"]
+"src/packs/core/commands/do_mset.py" = ["ANN"]
+"src/packs/core/commands/do_mstat.py" = ["ANN"]
+"src/packs/core/commands/do_murder.py" = ["ANN"]
+"src/packs/core/commands/do_music.py" = ["ANN"]
+"src/packs/core/commands/do_mwhere.py" = ["ANN"]
+"src/packs/core/commands/do_newlock.py" = ["ANN"]
+"src/packs/core/commands/do_nochannels.py" = ["ANN"]
+"src/packs/core/commands/do_noemote.py" = ["ANN"]
+"src/packs/core/commands/do_nofollow.py" = ["ANN"]
+"src/packs/core/commands/do_noloot.py" = ["ANN"]
+"src/packs/core/commands/do_north.py" = ["ANN"]
+"src/packs/core/commands/do_noshout.py" = ["ANN"]
+"src/packs/core/commands/do_nosummon.py" = ["ANN"]
+"src/packs/core/commands/do_note.py" = ["ANN"]
+"src/packs/core/commands/do_notell.py" = ["ANN"]
+"src/packs/core/commands/do_ofind.py" = ["ANN"]
+"src/packs/core/commands/do_oload.py" = ["ANN"]
+"src/packs/core/commands/do_omni.py" = ["ANN"]
+"src/packs/core/commands/do_open.py" = ["ANN"]
+"src/packs/core/commands/do_order.py" = ["ANN"]
+"src/packs/core/commands/do_oset.py" = ["ANN"]
+"src/packs/core/commands/do_ostat.py" = ["ANN"]
+"src/packs/core/commands/do_outfit.py" = ["ANN"]
+"src/packs/core/commands/do_owhere.py" = ["ANN"]
+"src/packs/core/commands/do_pardon.py" = ["ANN"]
+"src/packs/core/commands/do_password.py" = ["ANN"]
+"src/packs/core/commands/do_peace.py" = ["ANN"]
+"src/packs/core/commands/do_pecho.py" = ["ANN"]
+"src/packs/core/commands/do_pick.py" = ["ANN"]
+"src/packs/core/commands/do_play.py" = ["ANN"]
+"src/packs/core/commands/do_pmote.py" = ["ANN"]
+"src/packs/core/commands/do_pose.py" = ["ANN"]
+"src/packs/core/commands/do_pour.py" = ["ANN"]
+"src/packs/core/commands/do_practice.py" = ["ANN"]
+"src/packs/core/commands/do_prefix.py" = ["ANN"]
+"src/packs/core/commands/do_prompt.py" = ["ANN"]
+"src/packs/core/commands/do_protect.py" = ["ANN"]
+"src/packs/core/commands/do_purge.py" = ["ANN"]
+"src/packs/core/commands/do_put.py" = ["ANN"]
+"src/packs/core/commands/do_quaff.py" = ["ANN"]
+"src/packs/core/commands/do_question.py" = ["ANN"]
+"src/packs/core/commands/do_quiet.py" = ["ANN"]
+"src/packs/core/commands/do_quit.py" = ["ANN"]
+"src/packs/core/commands/do_quote.py" = ["ANN"]
+"src/packs/core/commands/do_reboot.py" = ["ANN"]
+"src/packs/core/commands/do_recall.py" = ["ANN"]
+"src/packs/core/commands/do_recho.py" = ["ANN"]
+"src/packs/core/commands/do_recite.py" = ["ANN"]
+"src/packs/core/commands/do_reload.py" = ["ANN"]
+"src/packs/core/commands/do_remove.py" = ["ANN"]
+"src/packs/core/commands/do_rent.py" = ["ANN"]
+"src/packs/core/commands/do_replay.py" = ["ANN"]
+"src/packs/core/commands/do_reply.py" = ["ANN"]
+"src/packs/core/commands/do_report.py" = ["ANN"]
+"src/packs/core/commands/do_rescue.py" = ["ANN"]
+"src/packs/core/commands/do_rest.py" = ["ANN"]
+"src/packs/core/commands/do_restore.py" = ["ANN"]
+"src/packs/core/commands/do_return.py" = ["ANN"]
+"src/packs/core/commands/do_rngseed.py" = ["ANN"]
+"src/packs/core/commands/do_rngstat.py" = ["ANN"]
+"src/packs/core/commands/do_rstat.py" = ["ANN"]
+"src/packs/core/commands/do_sacrifice.py" = ["ANN"]
+"src/packs/core/commands/do_save.py" = ["ANN"]
+"src/packs/core/commands/do_say.py" = ["ANN"]
+"src/packs/core/commands/do_scan.py" = ["ANN"]
+"src/packs/core/commands/do_score.py" = ["ANN"]
+"src/packs/core/commands/do_scroll.py" = ["ANN"]
+"src/packs/core/commands/do_sell.py" = ["ANN"]
+"src/packs/core/commands/do_set.py" = ["ANN"]
+"src/packs/core/commands/do_shout.py" = ["ANN"]
+"src/packs/core/commands/do_show.py" = ["ANN"]
+"src/packs/core/commands/do_shutdown.py" = ["ANN"]
+"src/packs/core/commands/do_sit.py" = ["ANN"]
+"src/packs/core/commands/do_skills.py" = ["ANN"]
+"src/packs/core/commands/do_slay.py" = ["ANN"]
+"src/packs/core/commands/do_sleep.py" = ["ANN"]
+"src/packs/core/commands/do_slookup.py" = ["ANN"]
+"src/packs/core/commands/do_smote.py" = ["ANN"]
+"src/packs/core/commands/do_sneak.py" = ["ANN"]
+"src/packs/core/commands/do_snoop.py" = ["ANN"]
+"src/packs/core/commands/do_socials.py" = ["ANN"]
+"src/packs/core/commands/do_sockets.py" = ["ANN"]
+"src/packs/core/commands/do_south.py" = ["ANN"]
+"src/packs/core/commands/do_spells.py" = ["ANN"]
+"src/packs/core/commands/do_split.py" = ["ANN"]
+"src/packs/core/commands/do_sset.py" = ["ANN"]
+"src/packs/core/commands/do_stand.py" = ["ANN"]
+"src/packs/core/commands/do_stat.py" = ["ANN"]
+"src/packs/core/commands/do_steal.py" = ["ANN"]
+"src/packs/core/commands/do_string.py" = ["ANN"]
+"src/packs/core/commands/do_switch.py" = ["ANN"]
+"src/packs/core/commands/do_tabledump.py" = ["ANN"]
+"src/packs/core/commands/do_tableload.py" = ["ANN"]
+"src/packs/core/commands/do_tell.py" = ["ANN"]
+"src/packs/core/commands/do_term.py" = ["ANN"]
+"src/packs/core/commands/do_time.py" = ["ANN"]
+"src/packs/core/commands/do_title.py" = ["ANN"]
+"src/packs/core/commands/do_train.py" = ["ANN"]
+"src/packs/core/commands/do_transfer.py" = ["ANN"]
+"src/packs/core/commands/do_trip.py" = ["ANN"]
+"src/packs/core/commands/do_trust.py" = ["ANN"]
+"src/packs/core/commands/do_typo.py" = ["ANN"]
+"src/packs/core/commands/do_unalias.py" = ["ANN"]
+"src/packs/core/commands/do_unlock.py" = ["ANN"]
+"src/packs/core/commands/do_unread.py" = ["ANN"]
+"src/packs/core/commands/do_up.py" = ["ANN"]
+"src/packs/core/commands/do_value.py" = ["ANN"]
+"src/packs/core/commands/do_violate.py" = ["ANN"]
+"src/packs/core/commands/do_visible.py" = ["ANN"]
+"src/packs/core/commands/do_vnum.py" = ["ANN"]
+"src/packs/core/commands/do_wake.py" = ["ANN"]
+"src/packs/core/commands/do_wear.py" = ["ANN"]
+"src/packs/core/commands/do_weather.py" = ["ANN"]
+"src/packs/core/commands/do_west.py" = ["ANN"]
+"src/packs/core/commands/do_where.py" = ["ANN"]
+"src/packs/core/commands/do_who.py" = ["ANN"]
+"src/packs/core/commands/do_whois.py" = ["ANN"]
+"src/packs/core/commands/do_wimpy.py" = ["ANN"]
+"src/packs/core/commands/do_wizhelp.py" = ["ANN"]
+"src/packs/core/commands/do_wizlock.py" = ["ANN"]
+"src/packs/core/commands/do_wiznet.py" = ["ANN"]
+"src/packs/core/commands/do_worth.py" = ["ANN"]
+"src/packs/core/commands/do_yell.py" = ["ANN"]
+"src/packs/core/commands/do_zap.py" = ["ANN"]
+"src/packs/core/commands/do_zecho.py" = ["ANN"]
+"src/packs/core/spells/spell_acid_blast.py" = ["ANN"]
+"src/packs/core/spells/spell_acid_breath.py" = ["ANN"]
+"src/packs/core/spells/spell_armor.py" = ["ANN"]
+"src/packs/core/spells/spell_bless.py" = ["ANN"]
+"src/packs/core/spells/spell_blindness.py" = ["ANN"]
+"src/packs/core/spells/spell_burning_hands.py" = ["ANN"]
+"src/packs/core/spells/spell_call_lightning.py" = ["ANN"]
+"src/packs/core/spells/spell_calm.py" = ["ANN"]
+"src/packs/core/spells/spell_cancellation.py" = ["ANN"]
+"src/packs/core/spells/spell_cause_critical.py" = ["ANN"]
+"src/packs/core/spells/spell_cause_light.py" = ["ANN"]
+"src/packs/core/spells/spell_cause_serious.py" = ["ANN"]
+"src/packs/core/spells/spell_chain_lightning.py" = ["ANN"]
+"src/packs/core/spells/spell_change_sex.py" = ["ANN"]
+"src/packs/core/spells/spell_charm_person.py" = ["ANN"]
+"src/packs/core/spells/spell_chill_touch.py" = ["ANN"]
+"src/packs/core/spells/spell_colour_spray.py" = ["ANN"]
+"src/packs/core/spells/spell_continual_light.py" = ["ANN"]
+"src/packs/core/spells/spell_control_weather.py" = ["ANN"]
+"src/packs/core/spells/spell_create_food.py" = ["ANN"]
+"src/packs/core/spells/spell_create_rose.py" = ["ANN"]
+"src/packs/core/spells/spell_create_spring.py" = ["ANN"]
+"src/packs/core/spells/spell_create_water.py" = ["ANN"]
+"src/packs/core/spells/spell_cure_blindness.py" = ["ANN"]
+"src/packs/core/spells/spell_cure_critical.py" = ["ANN"]
+"src/packs/core/spells/spell_cure_disease.py" = ["ANN"]
+"src/packs/core/spells/spell_cure_light.py" = ["ANN"]
+"src/packs/core/spells/spell_cure_poison.py" = ["ANN"]
+"src/packs/core/spells/spell_cure_serious.py" = ["ANN"]
+"src/packs/core/spells/spell_curse.py" = ["ANN"]
+"src/packs/core/spells/spell_demonfire.py" = ["ANN"]
+"src/packs/core/spells/spell_detect_evil.py" = ["ANN"]
+"src/packs/core/spells/spell_detect_good.py" = ["ANN"]
+"src/packs/core/spells/spell_detect_hidden.py" = ["ANN"]
+"src/packs/core/spells/spell_detect_invis.py" = ["ANN"]
+"src/packs/core/spells/spell_detect_magic.py" = ["ANN"]
+"src/packs/core/spells/spell_detect_poison.py" = ["ANN"]
+"src/packs/core/spells/spell_dispel_evil.py" = ["ANN"]
+"src/packs/core/spells/spell_dispel_good.py" = ["ANN"]
+"src/packs/core/spells/spell_dispel_magic.py" = ["ANN"]
+"src/packs/core/spells/spell_earthquake.py" = ["ANN"]
+"src/packs/core/spells/spell_enchant_armor.py" = ["ANN"]
+"src/packs/core/spells/spell_enchant_weapon.py" = ["ANN"]
+"src/packs/core/spells/spell_energy_drain.py" = ["ANN"]
+"src/packs/core/spells/spell_faerie_fire.py" = ["ANN"]
+"src/packs/core/spells/spell_faerie_fog.py" = ["ANN"]
+"src/packs/core/spells/spell_farsight.py" = ["ANN"]
+"src/packs/core/spells/spell_fire_breath.py" = ["ANN"]
+"src/packs/core/spells/spell_fireball.py" = ["ANN"]
+"src/packs/core/spells/spell_fireproof.py" = ["ANN"]
+"src/packs/core/spells/spell_flamestrike.py" = ["ANN"]
+"src/packs/core/spells/spell_floating_disc.py" = ["ANN"]
+"src/packs/core/spells/spell_fly.py" = ["ANN"]
+"src/packs/core/spells/spell_frenzy.py" = ["ANN"]
+"src/packs/core/spells/spell_frost_breath.py" = ["ANN"]
+"src/packs/core/spells/spell_gas_breath.py" = ["ANN"]
+"src/packs/core/spells/spell_gate.py" = ["ANN"]
+"src/packs/core/spells/spell_general_purpose.py" = ["ANN"]
+"src/packs/core/spells/spell_giant_strength.py" = ["ANN"]
+"src/packs/core/spells/spell_harm.py" = ["ANN"]
+"src/packs/core/spells/spell_haste.py" = ["ANN"]
+"src/packs/core/spells/spell_heal.py" = ["ANN"]
+"src/packs/core/spells/spell_heat_metal.py" = ["ANN"]
+"src/packs/core/spells/spell_high_explosive.py" = ["ANN"]
+"src/packs/core/spells/spell_holy_word.py" = ["ANN"]
+"src/packs/core/spells/spell_identify.py" = ["ANN"]
+"src/packs/core/spells/spell_infravision.py" = ["ANN"]
+"src/packs/core/spells/spell_invis.py" = ["ANN"]
+"src/packs/core/spells/spell_know_alignment.py" = ["ANN"]
+"src/packs/core/spells/spell_lightning_bolt.py" = ["ANN"]
+"src/packs/core/spells/spell_lightning_breath.py" = ["ANN"]
+"src/packs/core/spells/spell_locate_object.py" = ["ANN"]
+"src/packs/core/spells/spell_magic_missile.py" = ["ANN"]
+"src/packs/core/spells/spell_mass_healing.py" = ["ANN"]
+"src/packs/core/spells/spell_mass_invis.py" = ["ANN"]
+"src/packs/core/spells/spell_nexus.py" = ["ANN"]
+"src/packs/core/spells/spell_pass_door.py" = ["ANN"]
+"src/packs/core/spells/spell_plague.py" = ["ANN"]
+"src/packs/core/spells/spell_poison.py" = ["ANN"]
+"src/packs/core/spells/spell_portal.py" = ["ANN"]
+"src/packs/core/spells/spell_protection_evil.py" = ["ANN"]
+"src/packs/core/spells/spell_protection_good.py" = ["ANN"]
+"src/packs/core/spells/spell_ray_of_truth.py" = ["ANN"]
+"src/packs/core/spells/spell_recharge.py" = ["ANN"]
+"src/packs/core/spells/spell_refresh.py" = ["ANN"]
+"src/packs/core/spells/spell_remove_curse.py" = ["ANN"]
+"src/packs/core/spells/spell_sanctuary.py" = ["ANN"]
+"src/packs/core/spells/spell_shield.py" = ["ANN"]
+"src/packs/core/spells/spell_shocking_grasp.py" = ["ANN"]
+"src/packs/core/spells/spell_sleep.py" = ["ANN"]
+"src/packs/core/spells/spell_slow.py" = ["ANN"]
+"src/packs/core/spells/spell_stone_skin.py" = ["ANN"]
+"src/packs/core/spells/spell_summon.py" = ["ANN"]
+"src/packs/core/spells/spell_teleport.py" = ["ANN"]
+"src/packs/core/spells/spell_ventriloquate.py" = ["ANN"]
+"src/packs/core/spells/spell_weaken.py" = ["ANN"]
+"src/packs/core/spells/spell_word_of_recall.py" = ["ANN"]
+"src/rom24/__init__.py" = ["ANN"]
+"src/rom24/affects.py" = ["ANN"]
+"src/rom24/api.py" = ["ANN"]
+"src/rom24/area_convert.py" = ["ANN"]
+"src/rom24/area_loader_json.py" = ["ANN"]
+"src/rom24/atomic_file.py" = ["ANN"]
+"src/rom24/auth.py" = ["ANN"]
+"src/rom24/ban.py" = ["ANN"]
+"src/rom24/bit.py" = ["ANN"]
+"src/rom24/boundary.py" = ["ANN"]
+"src/rom24/comm.py" = ["ANN"]
+"src/rom24/const.py" = ["ANN"]
+"src/rom24/database/read/read_tables.py" = ["ANN"]
+"src/rom24/database/tracker.py" = ["ANN"]
+"src/rom24/database/write/write_tables.py" = ["ANN"]
+"src/rom24/db.py" = ["ANN"]
+"src/rom24/effects.py" = ["ANN"]
+"src/rom24/environment.py" = ["ANN"]
+"src/rom24/equipment.py" = ["ANN"]
+"src/rom24/fight.py" = ["ANN"]
+"src/rom24/flag_registry.py" = ["ANN"]
+"src/rom24/game_utils.py" = ["ANN"]
+"src/rom24/handler_ch.py" = ["ANN"]
+"src/rom24/handler_game.py" = ["ANN"]
+"src/rom24/handler_item.py" = ["ANN"]
+"src/rom24/handler_magic.py" = ["ANN"]
+"src/rom24/handler_npc.py" = ["ANN"]
+"src/rom24/handler_pc.py" = ["ANN"]
+"src/rom24/handler_room.py" = ["ANN"]
+"src/rom24/hotfix.py" = ["ANN"]
+"src/rom24/immortal.py" = ["ANN"]
+"src/rom24/instance.py" = ["ANN"]
+"src/rom24/interp.py" = ["ANN"]
+"src/rom24/inventory.py" = ["ANN"]
+"src/rom24/item_flags.py" = ["ANN"]
+"src/rom24/lifecycle.py" = ["ANN"]
+"src/rom24/living.py" = ["ANN"]
+"src/rom24/magic.py" = ["ANN"]
+"src/rom24/mem_report.py" = ["ANN"]
+"src/rom24/merc.py" = ["ANN"]
+"src/rom24/miniboa/asyncio.py" = ["ANN"]
+"src/rom24/miniboa/telnet.py" = ["ANN"]
+"src/rom24/miniboa/terminal.py" = ["ANN"]
+"src/rom24/music.py" = ["ANN"]
+"src/rom24/nanny.py" = ["ANN"]
+"src/rom24/notes.py" = ["ANN"]
+"src/rom24/notify.py" = ["ANN"]
+"src/rom24/object_creator.py" = ["ANN"]
+"src/rom24/packs.py" = ["ANN"]
+"src/rom24/pet_persist.py" = ["ANN"]
+"src/rom24/physical.py" = ["ANN"]
+"src/rom24/prog_context.py" = ["ANN"]
+"src/rom24/prog_triggers.py" = ["ANN"]
+"src/rom24/pyom.py" = ["ANN"]
+"src/rom24/rng_trace.py" = ["ANN"]
+"src/rom24/save.py" = ["ANN"]
+"src/rom24/settings.py" = ["ANN"]
+"src/rom24/shell.py" = ["ANN"]
+"src/rom24/shop_utils.py" = ["ANN"]
+"src/rom24/skills.py" = ["ANN"]
+"src/rom24/special.py" = ["ANN"]
+"src/rom24/state_checks.py" = ["ANN"]
+"src/rom24/stock_rng.py" = ["ANN"]
+"src/rom24/sys_utils.py" = ["ANN"]
+"src/rom24/tables.py" = ["ANN"]
+"src/rom24/type_bypass.py" = ["ANN"]
+"src/rom24/uait/legacy_loads.py" = ["ANN"]
+"src/rom24/update.py" = ["ANN"]
+"src/rom24/world_classes.py" = ["ANN"]
+"tools/difftest/__main__.py" = ["ANN"]
+"tools/difftest/allowlist.py" = ["ANN"]
+"tools/difftest/client.py" = ["ANN"]
+"tools/difftest/command_audit.py" = ["ANN"]
+"tools/difftest/normalize.py" = ["ANN"]
+"tools/difftest/report.py" = ["ANN"]
+"tools/difftest/scenario.py" = ["ANN"]
+"tools/difftest/scenarios/_census.py" = ["ANN"]
+"tools/difftest/scenarios/_fights.py" = ["ANN"]
+"tools/difftest/scenarios/_shops.py" = ["ANN"]
+"tools/difftest/scenarios/_spells.py" = ["ANN"]
+"tools/difftest/scenarios/_stock_text.py" = ["ANN"]
+"tools/difftest/scenarios/bans.py" = ["ANN"]
+"tools/difftest/scenarios/boot.py" = ["ANN"]
+"tools/difftest/scenarios/census_descs_mobs_1.py" = ["ANN"]
+"tools/difftest/scenarios/census_descs_mobs_2.py" = ["ANN"]
+"tools/difftest/scenarios/census_descs_objs.py" = ["ANN"]
+"tools/difftest/scenarios/census_descs_rooms.py" = ["ANN"]
+"tools/difftest/scenarios/census_mobs_1.py" = ["ANN"]
+"tools/difftest/scenarios/census_mobs_2.py" = ["ANN"]
+"tools/difftest/scenarios/census_objs_1.py" = ["ANN"]
+"tools/difftest/scenarios/census_objs_2.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_01.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_02.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_03.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_04.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_05.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_06.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_07.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_08.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_09.py" = ["ANN"]
+"tools/difftest/scenarios/census_rooms_10.py" = ["ANN"]
+"tools/difftest/scenarios/communication.py" = ["ANN"]
+"tools/difftest/scenarios/connections.py" = ["ANN"]
+"tools/difftest/scenarios/creation.py" = ["ANN"]
+"tools/difftest/scenarios/decay.py" = ["ANN"]
+"tools/difftest/scenarios/doors_moves.py" = ["ANN"]
+"tools/difftest/scenarios/fight_events.py" = ["ANN"]
+"tools/difftest/scenarios/fight_specs.py" = ["ANN"]
+"tools/difftest/scenarios/fights_1.py" = ["ANN"]
+"tools/difftest/scenarios/fights_10.py" = ["ANN"]
+"tools/difftest/scenarios/fights_30.py" = ["ANN"]
+"tools/difftest/scenarios/fights_50.py" = ["ANN"]
+"tools/difftest/scenarios/followers.py" = ["ANN"]
+"tools/difftest/scenarios/help_keywords.py" = ["ANN"]
+"tools/difftest/scenarios/idle.py" = ["ANN"]
+"tools/difftest/scenarios/idle_mortal.py" = ["ANN"]
+"tools/difftest/scenarios/idle_reset.py" = ["ANN"]
+"tools/difftest/scenarios/imm_info.py" = ["ANN"]
+"tools/difftest/scenarios/imm_punish.py" = ["ANN"]
+"tools/difftest/scenarios/imm_reboot.py" = ["ANN"]
+"tools/difftest/scenarios/imm_server.py" = ["ANN"]
+"tools/difftest/scenarios/imm_switch.py" = ["ANN"]
+"tools/difftest/scenarios/imm_world.py" = ["ANN"]
+"tools/difftest/scenarios/login_paths.py" = ["ANN"]
+"tools/difftest/scenarios/mortal_more.py" = ["ANN"]
+"tools/difftest/scenarios/moves_more.py" = ["ANN"]
+"tools/difftest/scenarios/music.py" = ["ANN"]
+"tools/difftest/scenarios/notes.py" = ["ANN"]
+"tools/difftest/scenarios/objects.py" = ["ANN"]
+"tools/difftest/scenarios/objects_more.py" = ["ANN"]
+"tools/difftest/scenarios/output_caps.py" = ["ANN"]
+"tools/difftest/scenarios/persist.py" = ["ANN"]
+"tools/difftest/scenarios/player_text.py" = ["ANN"]
+"tools/difftest/scenarios/shops.py" = ["ANN"]
+"tools/difftest/scenarios/skills.py" = ["ANN"]
+"tools/difftest/scenarios/smoke.py" = ["ANN"]
+"tools/difftest/scenarios/snoop_switch.py" = ["ANN"]
+"tools/difftest/scenarios/socials.py" = ["ANN"]
+"tools/difftest/scenarios/spells_10.py" = ["ANN"]
+"tools/difftest/scenarios/spells_30.py" = ["ANN"]
+"tools/difftest/scenarios/spells_51.py" = ["ANN"]
+"tools/difftest/scenarios/weather.py" = ["ANN"]
+"tools/difftest/servers.py" = ["ANN"]
+"tools/pfile_scan.py" = ["ANN"]
+"tools/stock_audit/audit_areas.py" = ["ANN"]
+"tools/stock_audit/audit_tables.py" = ["ANN"]
+"tools/stock_audit/fix_area_cr.py" = ["ANN"]
+"tools/stock_audit/fix_area_data.py" = ["ANN"]
+"tools/stock_audit/function_inventory.py" = ["ANN"]
+"tools/stock_audit/gen_test_data.py" = ["ANN"]
+"tools/stock_c/build.py" = ["ANN"]
+"tools/stock_c/run.py" = ["ANN"]
 
 [tool.black]
 line-length = 120
@@ -53,16 +528,421 @@ python-version = "3.12"
 # Per-area test files live under src/areas/<name>/tests/ but are pytest files,
 # not shipped game logic. They import the gameplay `helpers` module off sys.path
 # (wired in the repo-root conftest), which ty cannot resolve statically. CI runs
-# `ty check src`, so exclude these test dirs to keep it meaningful for real code.
+# `ty check src tools`, so exclude these test dirs to keep it meaningful for real code.
 exclude = ["src/areas/*/tests/"]
 
-# This is a legacy ROM 2.4 port with almost no type annotations. These rules
-# fire pervasively (~460 diagnostics) on the un-annotated engine — the dynamic
-# JSON to_json/from_json codec, attribute injection, positional flag tables —
-# not on real defects. They are disabled so CI is meaningful (catches syntax /
-# import / undefined-name breakage) rather than drowning in legacy noise.
-# Re-enable per-rule as the codebase is incrementally typed.
+# The strict profile (wave 7, ruled 2026-11-24): every ty rule is an error,
+# except the three below. A rule named after `all` wins over it.
+# A file that does not pass yet is on the legacy list: the two
+# [[tool.ty.overrides]] blocks below, plus the matching ruff per-file-ignores.
+# The list may only shrink. tests/tools/test_typing_ratchet.py holds it to
+# that; `uv run python -m tools.typing_ratchet check` lists stale entries.
 [tool.ty.rules]
+all = "error"
+# A preview rule: not stable in ty yet.
+missing-direct-dependency = "ignore"
+# Flags defensive checks that match stock's NULL checks; redundant-condition is on.
+redundant-condition-strict = "ignore"
+# `if arg:` on `str | None` is the port's form of stock's empty-or-NULL test; rewriting it risks behavior.
+truthiness-test-of-none-union = "ignore"
+
+# Legacy list, block 1: the src files that do not pass the strict profile yet.
+# They keep exactly the rules the pre-wave-7 config left off, so no file is
+# checked less than before: the 13 rules it ignored (they fire on the
+# un-annotated engine: the dynamic JSON to_json/from_json codec, attribute
+# injection, positional flag tables), and every rule whose default level is
+# "ignore" in ty 0.0.109 (`uv run ty explain rule`). Never add a file here.
+[[tool.ty.overrides]]
+include = [
+    "src/packs/core/commands/do_advance.py",
+    "src/packs/core/commands/do_affects.py",
+    "src/packs/core/commands/do_afk.py",
+    "src/packs/core/commands/do_alias.py",
+    "src/packs/core/commands/do_allow.py",
+    "src/packs/core/commands/do_answer.py",
+    "src/packs/core/commands/do_apickle.py",
+    "src/packs/core/commands/do_areas.py",
+    "src/packs/core/commands/do_auction.py",
+    "src/packs/core/commands/do_authenticator.py",
+    "src/packs/core/commands/do_autoassist.py",
+    "src/packs/core/commands/do_autoexit.py",
+    "src/packs/core/commands/do_autogold.py",
+    "src/packs/core/commands/do_autolist.py",
+    "src/packs/core/commands/do_autoloot.py",
+    "src/packs/core/commands/do_autosac.py",
+    "src/packs/core/commands/do_autosplit.py",
+    "src/packs/core/commands/do_backstab.py",
+    "src/packs/core/commands/do_bamfin.py",
+    "src/packs/core/commands/do_bamfout.py",
+    "src/packs/core/commands/do_ban.py",
+    "src/packs/core/commands/do_bash.py",
+    "src/packs/core/commands/do_berserk.py",
+    "src/packs/core/commands/do_brandish.py",
+    "src/packs/core/commands/do_brief.py",
+    "src/packs/core/commands/do_bug.py",
+    "src/packs/core/commands/do_buy.py",
+    "src/packs/core/commands/do_cast.py",
+    "src/packs/core/commands/do_channels.py",
+    "src/packs/core/commands/do_clantalk.py",
+    "src/packs/core/commands/do_clone.py",
+    "src/packs/core/commands/do_close.py",
+    "src/packs/core/commands/do_combine.py",
+    "src/packs/core/commands/do_commands.py",
+    "src/packs/core/commands/do_compact.py",
+    "src/packs/core/commands/do_compare.py",
+    "src/packs/core/commands/do_consider.py",
+    "src/packs/core/commands/do_count.py",
+    "src/packs/core/commands/do_deaf.py",
+    "src/packs/core/commands/do_debug.py",
+    "src/packs/core/commands/do_delete.py",
+    "src/packs/core/commands/do_deny.py",
+    "src/packs/core/commands/do_description.py",
+    "src/packs/core/commands/do_dirt.py",
+    "src/packs/core/commands/do_disarm.py",
+    "src/packs/core/commands/do_disconnect.py",
+    "src/packs/core/commands/do_doat.py",
+    "src/packs/core/commands/do_down.py",
+    "src/packs/core/commands/do_drink.py",
+    "src/packs/core/commands/do_drop.py",
+    "src/packs/core/commands/do_dump.py",
+    "src/packs/core/commands/do_east.py",
+    "src/packs/core/commands/do_eat.py",
+    "src/packs/core/commands/do_echo.py",
+    "src/packs/core/commands/do_emote.py",
+    "src/packs/core/commands/do_enter.py",
+    "src/packs/core/commands/do_envenom.py",
+    "src/packs/core/commands/do_equipment.py",
+    "src/packs/core/commands/do_examine.py",
+    "src/packs/core/commands/do_exits.py",
+    "src/packs/core/commands/do_fill.py",
+    "src/packs/core/commands/do_flags.py",
+    "src/packs/core/commands/do_flee.py",
+    "src/packs/core/commands/do_follow.py",
+    "src/packs/core/commands/do_force.py",
+    "src/packs/core/commands/do_freeze.py",
+    "src/packs/core/commands/do_freset.py",
+    "src/packs/core/commands/do_gain.py",
+    "src/packs/core/commands/do_get.py",
+    "src/packs/core/commands/do_give.py",
+    "src/packs/core/commands/do_gossip.py",
+    "src/packs/core/commands/do_goto.py",
+    "src/packs/core/commands/do_grats.py",
+    "src/packs/core/commands/do_group.py",
+    "src/packs/core/commands/do_groups.py",
+    "src/packs/core/commands/do_gtell.py",
+    "src/packs/core/commands/do_guild.py",
+    "src/packs/core/commands/do_heal.py",
+    "src/packs/core/commands/do_help.py",
+    "src/packs/core/commands/do_hide.py",
+    "src/packs/core/commands/do_holylight.py",
+    "src/packs/core/commands/do_immtalk.py",
+    "src/packs/core/commands/do_incognito.py",
+    "src/packs/core/commands/do_inventory.py",
+    "src/packs/core/commands/do_invis.py",
+    "src/packs/core/commands/do_kick.py",
+    "src/packs/core/commands/do_kill.py",
+    "src/packs/core/commands/do_list.py",
+    "src/packs/core/commands/do_load.py",
+    "src/packs/core/commands/do_lock.py",
+    "src/packs/core/commands/do_log.py",
+    "src/packs/core/commands/do_look.py",
+    "src/packs/core/commands/do_memory.py",
+    "src/packs/core/commands/do_mfind.py",
+    "src/packs/core/commands/do_mload.py",
+    "src/packs/core/commands/do_mset.py",
+    "src/packs/core/commands/do_mstat.py",
+    "src/packs/core/commands/do_murder.py",
+    "src/packs/core/commands/do_music.py",
+    "src/packs/core/commands/do_mwhere.py",
+    "src/packs/core/commands/do_newlock.py",
+    "src/packs/core/commands/do_nochannels.py",
+    "src/packs/core/commands/do_noemote.py",
+    "src/packs/core/commands/do_nofollow.py",
+    "src/packs/core/commands/do_noloot.py",
+    "src/packs/core/commands/do_north.py",
+    "src/packs/core/commands/do_noshout.py",
+    "src/packs/core/commands/do_nosummon.py",
+    "src/packs/core/commands/do_note.py",
+    "src/packs/core/commands/do_notell.py",
+    "src/packs/core/commands/do_ofind.py",
+    "src/packs/core/commands/do_oload.py",
+    "src/packs/core/commands/do_omni.py",
+    "src/packs/core/commands/do_open.py",
+    "src/packs/core/commands/do_order.py",
+    "src/packs/core/commands/do_oset.py",
+    "src/packs/core/commands/do_ostat.py",
+    "src/packs/core/commands/do_outfit.py",
+    "src/packs/core/commands/do_owhere.py",
+    "src/packs/core/commands/do_pardon.py",
+    "src/packs/core/commands/do_password.py",
+    "src/packs/core/commands/do_peace.py",
+    "src/packs/core/commands/do_pecho.py",
+    "src/packs/core/commands/do_pick.py",
+    "src/packs/core/commands/do_play.py",
+    "src/packs/core/commands/do_pmote.py",
+    "src/packs/core/commands/do_pose.py",
+    "src/packs/core/commands/do_pour.py",
+    "src/packs/core/commands/do_practice.py",
+    "src/packs/core/commands/do_prefix.py",
+    "src/packs/core/commands/do_prompt.py",
+    "src/packs/core/commands/do_protect.py",
+    "src/packs/core/commands/do_purge.py",
+    "src/packs/core/commands/do_put.py",
+    "src/packs/core/commands/do_quaff.py",
+    "src/packs/core/commands/do_question.py",
+    "src/packs/core/commands/do_quiet.py",
+    "src/packs/core/commands/do_quit.py",
+    "src/packs/core/commands/do_quote.py",
+    "src/packs/core/commands/do_reboot.py",
+    "src/packs/core/commands/do_recall.py",
+    "src/packs/core/commands/do_recho.py",
+    "src/packs/core/commands/do_recite.py",
+    "src/packs/core/commands/do_reload.py",
+    "src/packs/core/commands/do_remove.py",
+    "src/packs/core/commands/do_rent.py",
+    "src/packs/core/commands/do_replay.py",
+    "src/packs/core/commands/do_reply.py",
+    "src/packs/core/commands/do_report.py",
+    "src/packs/core/commands/do_rescue.py",
+    "src/packs/core/commands/do_rest.py",
+    "src/packs/core/commands/do_restore.py",
+    "src/packs/core/commands/do_return.py",
+    "src/packs/core/commands/do_rngseed.py",
+    "src/packs/core/commands/do_rngstat.py",
+    "src/packs/core/commands/do_rstat.py",
+    "src/packs/core/commands/do_sacrifice.py",
+    "src/packs/core/commands/do_save.py",
+    "src/packs/core/commands/do_say.py",
+    "src/packs/core/commands/do_scan.py",
+    "src/packs/core/commands/do_score.py",
+    "src/packs/core/commands/do_scroll.py",
+    "src/packs/core/commands/do_sell.py",
+    "src/packs/core/commands/do_set.py",
+    "src/packs/core/commands/do_shout.py",
+    "src/packs/core/commands/do_show.py",
+    "src/packs/core/commands/do_shutdown.py",
+    "src/packs/core/commands/do_sit.py",
+    "src/packs/core/commands/do_skills.py",
+    "src/packs/core/commands/do_slay.py",
+    "src/packs/core/commands/do_sleep.py",
+    "src/packs/core/commands/do_slookup.py",
+    "src/packs/core/commands/do_smote.py",
+    "src/packs/core/commands/do_sneak.py",
+    "src/packs/core/commands/do_snoop.py",
+    "src/packs/core/commands/do_socials.py",
+    "src/packs/core/commands/do_sockets.py",
+    "src/packs/core/commands/do_south.py",
+    "src/packs/core/commands/do_spells.py",
+    "src/packs/core/commands/do_split.py",
+    "src/packs/core/commands/do_sset.py",
+    "src/packs/core/commands/do_stand.py",
+    "src/packs/core/commands/do_stat.py",
+    "src/packs/core/commands/do_steal.py",
+    "src/packs/core/commands/do_string.py",
+    "src/packs/core/commands/do_switch.py",
+    "src/packs/core/commands/do_tabledump.py",
+    "src/packs/core/commands/do_tableload.py",
+    "src/packs/core/commands/do_tell.py",
+    "src/packs/core/commands/do_term.py",
+    "src/packs/core/commands/do_time.py",
+    "src/packs/core/commands/do_title.py",
+    "src/packs/core/commands/do_train.py",
+    "src/packs/core/commands/do_transfer.py",
+    "src/packs/core/commands/do_trip.py",
+    "src/packs/core/commands/do_trust.py",
+    "src/packs/core/commands/do_typo.py",
+    "src/packs/core/commands/do_unalias.py",
+    "src/packs/core/commands/do_unlock.py",
+    "src/packs/core/commands/do_unread.py",
+    "src/packs/core/commands/do_up.py",
+    "src/packs/core/commands/do_value.py",
+    "src/packs/core/commands/do_violate.py",
+    "src/packs/core/commands/do_visible.py",
+    "src/packs/core/commands/do_vnum.py",
+    "src/packs/core/commands/do_wake.py",
+    "src/packs/core/commands/do_wear.py",
+    "src/packs/core/commands/do_weather.py",
+    "src/packs/core/commands/do_west.py",
+    "src/packs/core/commands/do_where.py",
+    "src/packs/core/commands/do_who.py",
+    "src/packs/core/commands/do_whois.py",
+    "src/packs/core/commands/do_wimpy.py",
+    "src/packs/core/commands/do_wizhelp.py",
+    "src/packs/core/commands/do_wizlock.py",
+    "src/packs/core/commands/do_wiznet.py",
+    "src/packs/core/commands/do_worth.py",
+    "src/packs/core/commands/do_yell.py",
+    "src/packs/core/commands/do_zap.py",
+    "src/packs/core/commands/do_zecho.py",
+    "src/packs/core/spells/spell_acid_blast.py",
+    "src/packs/core/spells/spell_acid_breath.py",
+    "src/packs/core/spells/spell_armor.py",
+    "src/packs/core/spells/spell_bless.py",
+    "src/packs/core/spells/spell_blindness.py",
+    "src/packs/core/spells/spell_burning_hands.py",
+    "src/packs/core/spells/spell_call_lightning.py",
+    "src/packs/core/spells/spell_calm.py",
+    "src/packs/core/spells/spell_cancellation.py",
+    "src/packs/core/spells/spell_cause_critical.py",
+    "src/packs/core/spells/spell_cause_light.py",
+    "src/packs/core/spells/spell_cause_serious.py",
+    "src/packs/core/spells/spell_chain_lightning.py",
+    "src/packs/core/spells/spell_change_sex.py",
+    "src/packs/core/spells/spell_charm_person.py",
+    "src/packs/core/spells/spell_chill_touch.py",
+    "src/packs/core/spells/spell_colour_spray.py",
+    "src/packs/core/spells/spell_continual_light.py",
+    "src/packs/core/spells/spell_control_weather.py",
+    "src/packs/core/spells/spell_create_food.py",
+    "src/packs/core/spells/spell_create_rose.py",
+    "src/packs/core/spells/spell_create_spring.py",
+    "src/packs/core/spells/spell_create_water.py",
+    "src/packs/core/spells/spell_cure_blindness.py",
+    "src/packs/core/spells/spell_cure_critical.py",
+    "src/packs/core/spells/spell_cure_disease.py",
+    "src/packs/core/spells/spell_cure_light.py",
+    "src/packs/core/spells/spell_cure_poison.py",
+    "src/packs/core/spells/spell_cure_serious.py",
+    "src/packs/core/spells/spell_curse.py",
+    "src/packs/core/spells/spell_demonfire.py",
+    "src/packs/core/spells/spell_detect_evil.py",
+    "src/packs/core/spells/spell_detect_good.py",
+    "src/packs/core/spells/spell_detect_hidden.py",
+    "src/packs/core/spells/spell_detect_invis.py",
+    "src/packs/core/spells/spell_detect_magic.py",
+    "src/packs/core/spells/spell_detect_poison.py",
+    "src/packs/core/spells/spell_dispel_evil.py",
+    "src/packs/core/spells/spell_dispel_good.py",
+    "src/packs/core/spells/spell_dispel_magic.py",
+    "src/packs/core/spells/spell_earthquake.py",
+    "src/packs/core/spells/spell_enchant_armor.py",
+    "src/packs/core/spells/spell_enchant_weapon.py",
+    "src/packs/core/spells/spell_energy_drain.py",
+    "src/packs/core/spells/spell_faerie_fire.py",
+    "src/packs/core/spells/spell_faerie_fog.py",
+    "src/packs/core/spells/spell_farsight.py",
+    "src/packs/core/spells/spell_fire_breath.py",
+    "src/packs/core/spells/spell_fireball.py",
+    "src/packs/core/spells/spell_fireproof.py",
+    "src/packs/core/spells/spell_flamestrike.py",
+    "src/packs/core/spells/spell_floating_disc.py",
+    "src/packs/core/spells/spell_fly.py",
+    "src/packs/core/spells/spell_frenzy.py",
+    "src/packs/core/spells/spell_frost_breath.py",
+    "src/packs/core/spells/spell_gas_breath.py",
+    "src/packs/core/spells/spell_gate.py",
+    "src/packs/core/spells/spell_general_purpose.py",
+    "src/packs/core/spells/spell_giant_strength.py",
+    "src/packs/core/spells/spell_harm.py",
+    "src/packs/core/spells/spell_haste.py",
+    "src/packs/core/spells/spell_heal.py",
+    "src/packs/core/spells/spell_heat_metal.py",
+    "src/packs/core/spells/spell_high_explosive.py",
+    "src/packs/core/spells/spell_holy_word.py",
+    "src/packs/core/spells/spell_identify.py",
+    "src/packs/core/spells/spell_infravision.py",
+    "src/packs/core/spells/spell_invis.py",
+    "src/packs/core/spells/spell_know_alignment.py",
+    "src/packs/core/spells/spell_lightning_bolt.py",
+    "src/packs/core/spells/spell_lightning_breath.py",
+    "src/packs/core/spells/spell_locate_object.py",
+    "src/packs/core/spells/spell_magic_missile.py",
+    "src/packs/core/spells/spell_mass_healing.py",
+    "src/packs/core/spells/spell_mass_invis.py",
+    "src/packs/core/spells/spell_nexus.py",
+    "src/packs/core/spells/spell_pass_door.py",
+    "src/packs/core/spells/spell_plague.py",
+    "src/packs/core/spells/spell_poison.py",
+    "src/packs/core/spells/spell_portal.py",
+    "src/packs/core/spells/spell_protection_evil.py",
+    "src/packs/core/spells/spell_protection_good.py",
+    "src/packs/core/spells/spell_ray_of_truth.py",
+    "src/packs/core/spells/spell_recharge.py",
+    "src/packs/core/spells/spell_refresh.py",
+    "src/packs/core/spells/spell_remove_curse.py",
+    "src/packs/core/spells/spell_sanctuary.py",
+    "src/packs/core/spells/spell_shield.py",
+    "src/packs/core/spells/spell_shocking_grasp.py",
+    "src/packs/core/spells/spell_sleep.py",
+    "src/packs/core/spells/spell_slow.py",
+    "src/packs/core/spells/spell_stone_skin.py",
+    "src/packs/core/spells/spell_summon.py",
+    "src/packs/core/spells/spell_teleport.py",
+    "src/packs/core/spells/spell_ventriloquate.py",
+    "src/packs/core/spells/spell_weaken.py",
+    "src/packs/core/spells/spell_word_of_recall.py",
+    "src/rom24/__init__.py",
+    "src/rom24/affects.py",
+    "src/rom24/api.py",
+    "src/rom24/area_convert.py",
+    "src/rom24/area_loader_json.py",
+    "src/rom24/atomic_file.py",
+    "src/rom24/auth.py",
+    "src/rom24/ban.py",
+    "src/rom24/bit.py",
+    "src/rom24/boundary.py",
+    "src/rom24/comm.py",
+    "src/rom24/const.py",
+    "src/rom24/database/read/read_tables.py",
+    "src/rom24/database/tracker.py",
+    "src/rom24/database/write/write_tables.py",
+    "src/rom24/db.py",
+    "src/rom24/effects.py",
+    "src/rom24/environment.py",
+    "src/rom24/equipment.py",
+    "src/rom24/fight.py",
+    "src/rom24/flag_registry.py",
+    "src/rom24/game_utils.py",
+    "src/rom24/handler_ch.py",
+    "src/rom24/handler_game.py",
+    "src/rom24/handler_item.py",
+    "src/rom24/handler_magic.py",
+    "src/rom24/handler_npc.py",
+    "src/rom24/handler_pc.py",
+    "src/rom24/handler_room.py",
+    "src/rom24/hotfix.py",
+    "src/rom24/immortal.py",
+    "src/rom24/instance.py",
+    "src/rom24/interp.py",
+    "src/rom24/inventory.py",
+    "src/rom24/item_flags.py",
+    "src/rom24/lifecycle.py",
+    "src/rom24/living.py",
+    "src/rom24/magic.py",
+    "src/rom24/mem_report.py",
+    "src/rom24/merc.py",
+    "src/rom24/miniboa/asyncio.py",
+    "src/rom24/miniboa/telnet.py",
+    "src/rom24/miniboa/terminal.py",
+    "src/rom24/music.py",
+    "src/rom24/nanny.py",
+    "src/rom24/notes.py",
+    "src/rom24/notify.py",
+    "src/rom24/object_creator.py",
+    "src/rom24/packs.py",
+    "src/rom24/pet_persist.py",
+    "src/rom24/physical.py",
+    "src/rom24/prog_context.py",
+    "src/rom24/prog_triggers.py",
+    "src/rom24/pyom.py",
+    "src/rom24/rng_trace.py",
+    "src/rom24/save.py",
+    "src/rom24/settings.py",
+    "src/rom24/shell.py",
+    "src/rom24/shop_utils.py",
+    "src/rom24/skills.py",
+    "src/rom24/special.py",
+    "src/rom24/state_checks.py",
+    "src/rom24/stock_rng.py",
+    "src/rom24/sys_utils.py",
+    "src/rom24/tables.py",
+    "src/rom24/type_bypass.py",
+    "src/rom24/uait/legacy_loads.py",
+    "src/rom24/update.py",
+    "src/rom24/world_classes.py",
+]
+[tool.ty.overrides.rules]
+# The 13 rules the pre-wave-7 config ignored.
 missing-attribute = "ignore"
 invalid-argument-type = "ignore"
 unresolved-reference = "ignore"
@@ -77,6 +957,119 @@ not-subscriptable = "ignore"
 not-iterable = "ignore"
 # living.Living.unequip intentionally widens the Equipment base signature.
 incompatible-method-override = "ignore"
+# Every rule whose default level is "ignore" in ty 0.0.109.
+blanket-ignore-comment = "ignore"
+disjoint-cast = "ignore"
+division-by-zero = "ignore"
+dynamic-function-decorator-return = "ignore"
+invalid-legacy-positional-parameter = "ignore"
+mismatched-enum-name = "ignore"
+mismatched-namedtuple-name = "ignore"
+mismatched-sentinel-name = "ignore"
+missing-direct-dependency = "ignore"
+missing-override-decorator = "ignore"
+missing-type-argument = "ignore"
+possibly-missing-attribute = "ignore"
+possibly-missing-import = "ignore"
+possibly-unresolved-reference = "ignore"
+redundant-condition-strict = "ignore"
+truthiness-test-of-none-union = "ignore"
+unsound-assignment = "ignore"
+unsound-return = "ignore"
+unsound-yield = "ignore"
+unsupported-dynamic-base = "ignore"
+
+# Legacy list, block 2: the tools files that do not pass the strict profile yet.
+# CI did not check tools before wave 7, so ty checks no rule on them.
+# Never add a file here.
+[[tool.ty.overrides]]
+include = [
+    "tools/difftest/__main__.py",
+    "tools/difftest/allowlist.py",
+    "tools/difftest/client.py",
+    "tools/difftest/command_audit.py",
+    "tools/difftest/normalize.py",
+    "tools/difftest/report.py",
+    "tools/difftest/scenario.py",
+    "tools/difftest/scenarios/_census.py",
+    "tools/difftest/scenarios/_fights.py",
+    "tools/difftest/scenarios/_shops.py",
+    "tools/difftest/scenarios/_spells.py",
+    "tools/difftest/scenarios/_stock_text.py",
+    "tools/difftest/scenarios/bans.py",
+    "tools/difftest/scenarios/boot.py",
+    "tools/difftest/scenarios/census_descs_mobs_1.py",
+    "tools/difftest/scenarios/census_descs_mobs_2.py",
+    "tools/difftest/scenarios/census_descs_objs.py",
+    "tools/difftest/scenarios/census_descs_rooms.py",
+    "tools/difftest/scenarios/census_mobs_1.py",
+    "tools/difftest/scenarios/census_mobs_2.py",
+    "tools/difftest/scenarios/census_objs_1.py",
+    "tools/difftest/scenarios/census_objs_2.py",
+    "tools/difftest/scenarios/census_rooms_01.py",
+    "tools/difftest/scenarios/census_rooms_02.py",
+    "tools/difftest/scenarios/census_rooms_03.py",
+    "tools/difftest/scenarios/census_rooms_04.py",
+    "tools/difftest/scenarios/census_rooms_05.py",
+    "tools/difftest/scenarios/census_rooms_06.py",
+    "tools/difftest/scenarios/census_rooms_07.py",
+    "tools/difftest/scenarios/census_rooms_08.py",
+    "tools/difftest/scenarios/census_rooms_09.py",
+    "tools/difftest/scenarios/census_rooms_10.py",
+    "tools/difftest/scenarios/communication.py",
+    "tools/difftest/scenarios/connections.py",
+    "tools/difftest/scenarios/creation.py",
+    "tools/difftest/scenarios/decay.py",
+    "tools/difftest/scenarios/doors_moves.py",
+    "tools/difftest/scenarios/fight_events.py",
+    "tools/difftest/scenarios/fight_specs.py",
+    "tools/difftest/scenarios/fights_1.py",
+    "tools/difftest/scenarios/fights_10.py",
+    "tools/difftest/scenarios/fights_30.py",
+    "tools/difftest/scenarios/fights_50.py",
+    "tools/difftest/scenarios/followers.py",
+    "tools/difftest/scenarios/help_keywords.py",
+    "tools/difftest/scenarios/idle.py",
+    "tools/difftest/scenarios/idle_mortal.py",
+    "tools/difftest/scenarios/idle_reset.py",
+    "tools/difftest/scenarios/imm_info.py",
+    "tools/difftest/scenarios/imm_punish.py",
+    "tools/difftest/scenarios/imm_reboot.py",
+    "tools/difftest/scenarios/imm_server.py",
+    "tools/difftest/scenarios/imm_switch.py",
+    "tools/difftest/scenarios/imm_world.py",
+    "tools/difftest/scenarios/login_paths.py",
+    "tools/difftest/scenarios/mortal_more.py",
+    "tools/difftest/scenarios/moves_more.py",
+    "tools/difftest/scenarios/music.py",
+    "tools/difftest/scenarios/notes.py",
+    "tools/difftest/scenarios/objects.py",
+    "tools/difftest/scenarios/objects_more.py",
+    "tools/difftest/scenarios/output_caps.py",
+    "tools/difftest/scenarios/persist.py",
+    "tools/difftest/scenarios/player_text.py",
+    "tools/difftest/scenarios/shops.py",
+    "tools/difftest/scenarios/skills.py",
+    "tools/difftest/scenarios/smoke.py",
+    "tools/difftest/scenarios/snoop_switch.py",
+    "tools/difftest/scenarios/socials.py",
+    "tools/difftest/scenarios/spells_10.py",
+    "tools/difftest/scenarios/spells_30.py",
+    "tools/difftest/scenarios/spells_51.py",
+    "tools/difftest/scenarios/weather.py",
+    "tools/difftest/servers.py",
+    "tools/pfile_scan.py",
+    "tools/stock_audit/audit_areas.py",
+    "tools/stock_audit/audit_tables.py",
+    "tools/stock_audit/fix_area_cr.py",
+    "tools/stock_audit/fix_area_data.py",
+    "tools/stock_audit/function_inventory.py",
+    "tools/stock_audit/gen_test_data.py",
+    "tools/stock_c/build.py",
+    "tools/stock_c/run.py",
+]
+[tool.ty.overrides.rules]
+all = "ignore"
 
 [tool.pytest.ini_options]
 # tests/ is the core suite; src/areas is where each self-contained area ships
