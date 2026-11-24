@@ -64,22 +64,21 @@ script, from any directory; it needs no environment variable::
 
     <python> tools/pfile_scan.py <player_dir>
 
-Tests 17 (wave 6): the scan writes no bytecode into the checkout. The
-first line of code below sets ``sys.dont_write_bytecode`` before any
-other import, and the child process gets ``PYTHONDONTWRITEBYTECODE=1``.
+Tests 17 (wave 6): the scan writes no bytecode into the checkout. Run as
+a script, it sets ``sys.dont_write_bytecode`` (under ``__main__`` only,
+so importing this module, as the tests do, changes nothing in the
+importer), and the child process gets ``PYTHONDONTWRITEBYTECODE=1``.
+Each of the two keeps the checkout clean without the other.
 The script puts its own checkout's ``src`` on the worker's import path,
 so a plain script run reads this checkout's code, never another install's.
 """
+import argparse
+import json
+import os
+import subprocess
 import sys
-
-sys.dont_write_bytecode = True
-
-import argparse  # noqa: E402
-import json  # noqa: E402
-import os  # noqa: E402
-import subprocess  # noqa: E402
-import tempfile  # noqa: E402
-from pathlib import Path  # noqa: E402
+import tempfile
+from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _WORKER_FLAG = "--worker"
@@ -366,4 +365,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True  # a script run only: an import of this module must not change it
     raise SystemExit(main())

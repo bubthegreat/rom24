@@ -521,6 +521,82 @@ def test_a_script_run_with_no_environment_variable_leaves_the_checkout_unchanged
     assert copy_runs.after == copy_runs.before
 
 
+_PROBE = (
+    "import runpy, sys\n"
+    "module = runpy.run_path(sys.argv[1], run_name='pfile_scan_probe')\n"  # not __main__: no flag
+    "sys.exit(module['main'](sys.argv[2:]))\n"
+)
+
+
+def _worker_run(repo_dir, scratch, via_main, env_flag):
+    """Run the scan's worker in `repo_dir` with one safeguard on and the
+    other off, and return the __pycache__ directories it left in the
+    checkout's code. `via_main` runs the file as a script (it sets
+    ``sys.dont_write_bytecode``); otherwise it is loaded under another
+    name (it does not). `env_flag` sets PYTHONDONTWRITEBYTECODE."""
+    env = dict(os.environ)
+    env.pop("PYTHONDONTWRITEBYTECODE", None)
+    env.pop("PYTHONPATH", None)
+    for name in ("world", "players", "system", "docs", "area"):
+        env["PYROM_%s_DIR" % name.upper()] = str(scratch / name)
+    env["PYROM_AREAS_DIR"] = str(Path(repo_dir) / "src" / "areas")
+    env["PYROM_PACKS_DIR"] = str(Path(repo_dir) / "src" / "packs")
+    env["HOME"] = str(scratch)
+    if env_flag:
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+    script = str(Path(repo_dir) / "tools" / "pfile_scan.py")
+    tail = ["--worker", "--result-file", str(scratch / "result.json"), str(scratch / "players_in")]
+    (scratch / "players_in").mkdir()
+    cmd = [sys.executable, script, *tail] if via_main else [sys.executable, "-c", _PROBE, script, *tail]
+    done = subprocess.run(cmd, cwd=str(repo_dir), env=env, capture_output=True, text=True, timeout=300)
+    assert done.returncode == 0, done.stderr
+    return sorted(
+        p.relative_to(repo_dir).as_posix()
+        for d in ("src/rom24", "tools")
+        for p in (Path(repo_dir) / d).rglob("__pycache__")
+    )
+
+
+@pytest.fixture(scope="module")
+def safeguard_runs(copy_runs, tmp_path_factory):
+    """The worker run three ways in the copy: only the script flag, only
+    the environment variable, and neither (the control). The copy has no
+    __pycache__ before them (copy_runs asserts that), and the control must
+    leave some, or the first two prove nothing. The control runs last."""
+    repo_dir = copy_runs.writable
+    runs = {}
+    for name, via_main, env_flag in (("flag", True, False), ("env", False, True), ("neither", False, False)):
+        scratch = tmp_path_factory.mktemp("safeguard_" + name)
+        runs[name] = _worker_run(repo_dir, scratch, via_main, env_flag)
+    return runs
+
+
+@needs_git_checkout
+def test_the_script_flag_alone_keeps_the_checkout_free_of_bytecode(safeguard_runs):
+    assert safeguard_runs["flag"] == []
+
+
+@needs_git_checkout
+def test_the_environment_variable_alone_keeps_the_checkout_free_of_bytecode(safeguard_runs):
+    assert safeguard_runs["env"] == []
+
+
+@needs_git_checkout
+def test_with_neither_safeguard_the_worker_does_write_bytecode(safeguard_runs):
+    assert safeguard_runs["neither"] != []
+
+
+def test_importing_the_module_leaves_the_importers_bytecode_setting_alone():
+    """Task 5: the flag is set under __main__ only. A fresh interpreter
+    that imports the module keeps ``dont_write_bytecode`` as it started."""
+    code = "import sys; before = sys.dont_write_bytecode; import tools.pfile_scan; assert sys.dont_write_bytecode == before == False"
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"}
+    done = subprocess.run(
+        [sys.executable, "-c", code], cwd=str(pfile_scan._REPO_ROOT), env=env, capture_output=True, text=True
+    )
+    assert done.returncode == 0, done.stderr
+
+
 @needs_git_checkout
 def test_the_scan_still_runs_from_a_read_only_checkout(copy_runs):
     """Fix round 2 (task review): in a checkout the scan cannot write
