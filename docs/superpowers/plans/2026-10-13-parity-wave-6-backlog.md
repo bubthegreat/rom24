@@ -33,10 +33,6 @@ Items found during wave 5 (`docs/superpowers/plans/2026-10-13-parity-wave-5.md`)
 
 ## Tests and harness
 
-23. **The snoop-o-rama naming a switched immortal's body is not swept** (`docs/superpowers/audits/2026-10-12-sweep-coverage.md`, the "player text" row; comm.c process_output 1293-1294).
-    - The snooper needs more trust than the switched immortal, and the sweep's two immortals are both level 60. It is unit-tested in `tests/gameplay/test_wave5_player_text.py`.
-    - Fix: a sweep step with a switched immortal of a lower level.
-
 ## Divergences found, not fixed yet
 
 ## Not reachable in stock
