@@ -708,3 +708,96 @@ def test_ids_are_bounded_by_value_in_item_names_and_login_stubs(tmp_path, caplog
     (tmp_path / "w" / "Wil" / "login.json").unlink()
     (inv / ("%d-item.json" % db.MAX_PFILE_ID)).write_text("{}")
     assert db._max_pfile_instance_id(str(tmp_path)) == db.MAX_PFILE_ID
+
+
+# --- wave-6 Robustness 4: the id ceiling -------------------------------------
+#
+# Controller ruling (wave 6 Task 3): the boot walk keeps its bound and
+# accepts every id at or below db.MAX_PFILE_ID. An accepted id within
+# 10**12 of it draws one warning per boot. instancer() never hands out an
+# id above it. So the next boot's walk sees every id instancer() made.
+
+
+def _boot_counter(monkeypatch, tracker="5"):
+    """Run db.init_instance (the boot's counter setup) on this test's
+    PLAYER_DIR, with the tracker file holding `tracker`. The counter, the
+    tracker path and not_to_instance (init_instance appends to it) are
+    put back after the test."""
+    monkeypatch.setattr(instance, "max_instance_id", instance.max_instance_id)
+    monkeypatch.setattr(instance, "not_to_instance", list(instance.not_to_instance))
+    path = os.path.join(settings.PLAYER_DIR, os.pardir, "ceiling_tracker.txt")
+    with open(path, "w") as fp:
+        fp.write(tracker)
+    monkeypatch.setattr(settings, "INSTANCE_NUM_FILE", path)
+    db.init_instance()
+    return instance.max_instance_id
+
+
+def _stub_here(name, instance_id):
+    folder = os.path.join(settings.PLAYER_DIR, name[0].lower(), name)
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "login.json"), "w") as fp:
+        json.dump({"name": name, "instance_id": instance_id}, fp)
+
+
+def test_an_id_at_the_ceiling_counts_and_the_next_id_is_refused(
+    logins, monkeypatch, discord, caplog
+):
+    """A pfile id of exactly MAX_PFILE_ID is accepted: the counter starts
+    there. The next instancer() call refuses, and the counter does not
+    move, so no id the next boot's walk would ignore is ever made. A new
+    character at the "Name:" prompt makes a Pc (an instancer() call):
+    the refusal reaches Discord through the input pass's command guard.
+    An id above the ceiling is still ignored, with a log."""
+    ceiling = db.MAX_PFILE_ID
+    _stub_here("Ceilone", ceiling)
+    _stub_here("Ceiltwo", ceiling + 1)
+    assert _boot_counter(monkeypatch) == ceiling
+    assert "Ignoring %s: its instance id is above %d." % (
+        os.path.join(settings.PLAYER_DIR, "c", "Ceiltwo", "login.json"),
+        ceiling,
+    ) in caplog.text
+    assert caplog.text.count("0 ids are left") == 1
+
+    ticket = instance.Instancer()
+    with pytest.raises(instance.InstanceIdCeiling, match="above the ceiling %d" % ceiling):
+        ticket.instancer()
+    assert ticket.instance_id is None
+    assert instance.max_instance_id == ceiling
+
+    d = logins()
+    _type(d, "Ceilnew")
+    (post,) = discord.drain()
+    assert post.startswith("🔴 **InstanceIdCeiling: No instance id is left:")
+    assert "subsystem=command" in post
+    assert instance.max_instance_id == ceiling
+
+
+def test_an_id_in_the_warning_band_warns_once_and_new_ids_still_work(
+    booted_world, monkeypatch, discord, caplog
+):
+    """An accepted id above MAX_PFILE_ID - 10**12 leaves fewer than 10**12
+    new ids. The walk warns once per boot, naming the highest such id and
+    how many ids are left. instancer() still hands out the next ids."""
+    band = db.MAX_PFILE_ID - 10**12
+    _stub_here("Bandone", band + 1)
+    _stub_here("Bandtwo", band + 7)
+    assert _boot_counter(monkeypatch) == band + 7
+    warning = (
+        "The pfiles hold instance id %d, within 10**12 of the ceiling %d: %d ids are left."
+        % (band + 7, db.MAX_PFILE_ID, 10**12 - 7)
+    )
+    assert caplog.text.count(warning) == 1
+    assert caplog.text.count("ids are left") == 1
+    ticket = instance.Instancer()
+    ticket.instancer()
+    assert ticket.instance_id == band + 8
+    assert discord.drain() == []
+
+
+def test_an_id_just_below_the_warning_band_does_not_warn(booted_world, monkeypatch, caplog):
+    """MAX_PFILE_ID - 10**12 itself leaves exactly 10**12 ids: no warning."""
+    band = db.MAX_PFILE_ID - 10**12
+    _stub_here("Bandedge", band)
+    assert _boot_counter(monkeypatch) == band
+    assert "ids are left" not in caplog.text

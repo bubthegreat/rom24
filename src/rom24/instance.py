@@ -38,6 +38,17 @@ from rom24 import settings
 max_instance_id = 0
 previous_max_instance_id = 0
 
+# The highest instance id instancer() hands out (wave-6 backlog Robustness
+# 4): 18 digits, below 2**63 and far below the 255-byte file name limit
+# (an object's id names its pfile item file). The boot's pfile walk
+# (db._max_pfile_instance_id) counts every id up to this one, so it sees
+# every id instancer() made.
+MAX_PFILE_ID = 10**18 - 1
+
+
+class InstanceIdCeiling(RuntimeError):
+    """instancer() has no id left at or below MAX_PFILE_ID."""
+
 area_templates: Dict[str, Any] = {}
 item_templates: Dict[str, Any] = {}
 room_templates: Dict[str, Any] = {}
@@ -261,6 +272,16 @@ class Instancer:
 
     def instancer(self):
         global max_instance_id, global_instances
+        # Never hand out an id above MAX_PFILE_ID: the next boot's walk
+        # would ignore it, and count on from below it. The counter does
+        # not move, so every later call refuses the same way; the caller's
+        # boundary guard reports it.
+        if max_instance_id >= MAX_PFILE_ID:
+            raise InstanceIdCeiling(
+                "No instance id is left: the next id, %d, is above the ceiling %d"
+                " (instance.MAX_PFILE_ID). Only a hand-edited pfile or instance"
+                " tracker puts the counter there." % (max_instance_id + 1, MAX_PFILE_ID)
+            )
         max_instance_id += 1
         if global_instances.get(max_instance_id, None):
             raise ValueError(

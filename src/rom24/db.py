@@ -116,7 +116,13 @@ def init_instance():
 # The highest instance id the boot takes from a pfile (wave-5 backlog
 # Data 3): 18 digits, below 2**63 and far below the 255-byte file name
 # limit. A larger id is ignored wherever the walk below reads one.
-MAX_PFILE_ID = 10**18 - 1
+# instancer() never hands out a larger one (instance.MAX_PFILE_ID), so
+# the next boot's walk counts every id this one makes (wave-6 backlog
+# Robustness 4).
+MAX_PFILE_ID = instance.MAX_PFILE_ID
+# An accepted id above this leaves fewer than 10**12 new ids before
+# instancer() refuses: the walk warns, once per boot.
+PFILE_ID_WARN = MAX_PFILE_ID - 10**12
 
 
 def _max_pfile_instance_id(player_dir):
@@ -128,7 +134,9 @@ def _max_pfile_instance_id(player_dir):
     An id above MAX_PFILE_ID, in a file name or a login stub, is ignored
     and logged: only a hand edit or a corrupt disk makes one, and counting
     on from it could make the next item file name too long to open (Errno
-    36). So the walk never puts the counter above MAX_PFILE_ID."""
+    36). So the walk never puts the counter above MAX_PFILE_ID. When the
+    highest id is above PFILE_ID_WARN, one warning names it and says how
+    many ids are left before instancer() refuses."""
     highest = 0
     for folder, _dirs, files in os.walk(player_dir):
         for name in files:
@@ -158,6 +166,13 @@ def _max_pfile_instance_id(player_dir):
                         )
                         continue
                     highest = max(highest, found)
+    if highest > PFILE_ID_WARN:
+        logger.warning(
+            "The pfiles hold instance id %d, within 10**12 of the ceiling %d: %d ids are left.",
+            highest,
+            MAX_PFILE_ID,
+            MAX_PFILE_ID - highest,
+        )
     return highest
 
 
