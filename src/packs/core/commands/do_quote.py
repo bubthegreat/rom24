@@ -37,8 +37,8 @@ def do_quote(ctx):
             if (
                 d.is_connected(nanny.con_playing)
                 and d.character != ch
-                and not victim.comm.is_set(merc.COMM_NOQUOTE)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which has a character; handler_ch.CH gives None only for one with none
-                and not state_checks.IS_SET(victim.comm, merc.COMM_QUIET)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which has a character; handler_ch.CH gives None only for one with none
+                and not victim.comm.is_set(merc.COMM_NOQUOTE)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
+                and not state_checks.IS_SET(victim.comm, merc.COMM_QUIET)  # ty: ignore[missing-union-attribute] victim is read only for a playing descriptor (is_connected(con_playing) comes first), which holds its character; handler_ch.CH gives None or a nanny CharDummy only before then
             ):
                 handler_game.act(
                     "$n quotes '$t'",
