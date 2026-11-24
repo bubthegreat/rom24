@@ -30,7 +30,29 @@ second step for the prompt, ``make_imp`` adds several):
   (wave 5 Task 11): the connection stays open at that prompt, nothing is
   sent to it, and no sentinel prompt is set. ``s.send`` answers it later,
   ``s.drop`` hangs it up, and ``sockets`` can list it meanwhile. It
-  cannot be combined with ``closes`` or ``imp``.
+  cannot be combined with ``closes`` or ``imp``. ``rcvbuf=<bytes>`` sets
+  a small SO_RCVBUF on the connection before it connects (wave 6 Task
+  1d), for a stuck reader (``s.stall``).
+- ``s.stall(who)`` makes the session stop reading the player's two
+  connections (wave 6 Task 1d). It runs no pass. The servers' output then
+  fills the client's small receive buffer and then each server's send
+  buffer, so each server's pending output grows. Until ``s.unstall``,
+  nothing that server sends to that player is read, compared or timed,
+  and a close is not seen.
+- ``s.unstall(who)`` reads each of the player's connections until the
+  server closes it, or until no byte comes for ``STALL_QUIET`` seconds
+  (at most ``STALL_READ_CAP`` seconds in all). It runs no pass. The text
+  read is not compared: the step's output is "[connection closed]" on a
+  server that closed the connection and nothing on one that did not, so
+  the outcome is what is compared. The note gives the bytes read from
+  each server. Then the session reads the player again as usual.
+- ``s.logs(*patterns)`` compares lines of the two servers' own logs (wave
+  6 Task 1d): stock's rom.log (its stderr: bug() and log_string) and the
+  port's port.log (its log handlers' output). For each regex, every match
+  in a log line written since the last ``s.logs`` is one output line, or
+  "[no line]". It runs no pass. Stock's bug() and the port's
+  logger.error write different prefixes, so a pattern names the message
+  only.
 - ``s.drop(who)`` hangs up: the player's sockets close on both servers,
   and two passes run, so each server reads the end of file.
 - ``s.make_imp(name)`` makes an implementor the stock way (Task 6):
@@ -147,6 +169,7 @@ import importlib.util
 import os
 import pathlib
 import re
+import time
 
 from tools.difftest import normalize
 from tools.difftest.client import Client
@@ -164,6 +187,8 @@ READ_GRACE = 0.05  # seconds to wait for late bytes at the end of a step
 DROP_PASSES = 2  # a hang-up is read in the next pass's poll (stock: its select)
 FINAL_EXIT_TIMEOUT = 30.0  # seconds a server has to exit after s.final closed its last connection
 PULSE_PER_SECOND = 4  # merc.h; the virtual clock's passes per second (tools/stock_c/README.md)
+STALL_QUIET = 2.0  # s.unstall: seconds with no byte that end the read of a connection the server keeps open
+STALL_READ_CAP = 60.0  # s.unstall: seconds a server may keep sending before the read is a harness failure
 
 LINE_END_RE = re.compile(r"\n\r|\r\n|\n|\r")
 SENTINEL_RE = re.compile(r"^<<-?\d+>>\s*$")
@@ -386,6 +411,7 @@ class Session:
         # with the pass's name, so a draw can be traced back to its pass.
         self._trace_read = {side: 0 for side in SIDES}
         self._trace_marks = {side: [] for side in SIDES}
+        self._log_read = {side: 0 for side in SIDES}  # s.logs: each server's log, read up to here
 
     # plumbing
 
@@ -567,7 +593,16 @@ class Session:
     # the scenario API
 
     def login(
-        self, name, password=DEFAULT_PASSWORD, answers=(), closes=False, player=None, source=None, imp=False, until=None
+        self,
+        name,
+        password=DEFAULT_PASSWORD,
+        answers=(),
+        closes=False,
+        player=None,
+        source=None,
+        imp=False,
+        until=None,
+        rcvbuf=None,
     ):
         player = player or name
         if player in self.players:
@@ -580,16 +615,20 @@ class Session:
             label += " from %s" % source
         if stop is not None:
             label += ", up to /%s/" % until
+        if rcvbuf is not None:
+            label += ", SO_RCVBUF %d" % rcvbuf
         step = self._begin(label, "login", player)
         self._greeting_for = player  # strip the greeting from this connection's first output
         pair = {}
         self.players[player] = pair
+        options = {}
+        if source:
+            options["source"] = source
+        if rcvbuf is not None:
+            options["rcvbuf"] = rcvbuf
         for side in SIDES:
             try:
-                if source:
-                    pair[side] = Client(side, self.servers[side].port, self.timeout, source=source)
-                else:
-                    pair[side] = Client(side, self.servers[side].port, self.timeout)
+                pair[side] = Client(side, self.servers[side].port, self.timeout, **options)
             except OSError as exc:
                 raise HarnessError(side, "could not connect a player: %s" % exc) from None
         self._connections += 1
@@ -728,6 +767,64 @@ class Session:
             self._pass(step)
         step.passes = {side: passes for side in SIDES}
         self._finish(step)
+        return step
+
+    def stall(self, who):
+        """Stop reading the player's connections: a stuck reader (see the
+        module docstring). No pass runs."""
+        pair = self._pair(who)
+        step = self._begin("%s: stall (the session stops reading)" % who, "stall", who)
+        step.passes = {side: 0 for side in SIDES}
+        self._finish(step)
+        for client in pair.values():
+            client.reading = False
+        return step
+
+    def unstall(self, who, quiet=STALL_QUIET, cap=STALL_READ_CAP):
+        """Read a stalled player's connections to their end (see the module
+        docstring). No pass runs. The outcome is compared, not the text."""
+        pair = self._pair(who)
+        step = self._begin("%s: unstall (read to the close)" % who, "unstall", who)
+        got = {}
+        for side, client in pair.items():
+            start = len(client.raw)
+            client.reading = True
+            deadline = time.monotonic() + cap
+            while not client.closed:
+                if time.monotonic() > deadline:
+                    raise HarnessError(side, "the stalled connection was still sending after %g s" % cap)
+                if not client.pump(quiet):
+                    break  # quiet for `quiet` seconds: the server keeps the connection open
+            got[side] = len(client.raw) - start
+            # The text read is not compared (the outcome is): the step's
+            # output starts after it.
+            self._marks[(who, side)] = len(client.text)
+            self._iac_marks[(who, side)] = len(_sequences(client))
+        step.passes = {side: 0 for side in SIDES}
+        step.note = "Read after the stall: %s." % ", ".join(
+            "%s %d bytes, %s" % (side, got[side], "then the server closed it" if pair[side].closed else "still open")
+            for side in SIDES
+        )
+        self._finish(step, grace=0)
+        return step
+
+    def logs(self, *patterns):
+        """Compare the lines of each server's log that match ``patterns``
+        (see the module docstring). No pass runs."""
+        regexes = [re.compile(pattern) for pattern in patterns]
+        step = self._begin("logs: %s" % " ".join("/%s/" % pattern for pattern in patterns), "logs")
+        new = {}
+        for side in SIDES:
+            text = self.servers[side].log_text()
+            new[side] = text[self._log_read[side] :]
+            self._log_read[side] = len(text)
+        for pattern, regex in zip(patterns, regexes):
+            out = {}
+            for side in SIDES:
+                found = [m.group(0) for line in new[side].splitlines() for m in [regex.search(line)] if m]
+                out[side] = "".join("%s\n" % line for line in found) or "[no line]\n"
+            step.outputs["log /%s/" % pattern] = out
+        step.passes = {side: 0 for side in SIDES}
         return step
 
     def _imp(self):

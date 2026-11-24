@@ -813,3 +813,35 @@ ALLOWS += [
     ),
     Allow("mortal_more", ["output at passes 1"], ["no output"], _GUILD, kind="timing", step="Harnessimp: guild * rom"),
 ]
+
+
+# Wave 6 Task 1d (output_caps): Witness's tells, replayed by Afker at
+# `scroll 24` (22 lines a page: do_scroll keeps lines - 2, act_info.c 582).
+# The replay buffer keeps 65 tells, one line each. Stock pages them 22,
+# then the lone \r and 21 (tells 23-43), then 22 (44-65); the port by the
+# ruling pages 22, 22 (23-44) and 21 (45-65). So the port's page 2 starts
+# with no \r and ends with tell 44, which starts stock's page 3. The text
+# is the scenario's tell_text (tools/difftest/scenarios/output_caps.py;
+# tests/tools/test_wave6_output_caps_scenario.py checks the two agree).
+def _replay_line(n):
+    words = "Tell %02d of the replay test, the quick brown fox jumps over the lazy dog" % n
+    text = ((words + " ") * (230 // len(words) + 2))[:230].rstrip()
+    return "Witness tells you '%s'" % (text + "." * (230 - len(text)))
+
+
+ALLOWS += [
+    Allow(
+        "output_caps",
+        _exact(_replay_line(23)),
+        ["\\r" + re.escape(_replay_line(23))],
+        _EVEN_PAGES,
+        kind="changed",
+        step="Afker: (empty line, page 2)",
+    ),
+    Allow(
+        "output_caps", _exact(_replay_line(44)), [], _EVEN_PAGES, kind="port only", step="Afker: (empty line, page 2)"
+    ),
+    Allow(
+        "output_caps", [], _exact(_replay_line(44)), _EVEN_PAGES, kind="stock only", step="Afker: (empty line, page 3)"
+    ),
+]
