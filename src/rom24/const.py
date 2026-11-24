@@ -1,34 +1,103 @@
+from __future__ import annotations
+
 from collections import OrderedDict, namedtuple
 import logging
+from typing import TYPE_CHECKING, NamedTuple, override
 
-from typing import *
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 
-spell_lookup_dict: Dict[str, Any] = {}
+# The tables below start empty. database.read.read_tables fills them in
+# place from each pack's <name>.json at boot (spells register into
+# skill_table when their pack code loads). A key that is all digits is read
+# as an int (read_tables), so tables keyed by number have int keys.
+#
+# Each entry type is a collections.namedtuple at run time (the `else`
+# branch). For the type checker it is the NamedTuple class above it, with
+# the same name and fields, so each field has its type. The field types are
+# those of the core pack's <name>.json (and of api.spell for skill_type).
 
-race_type = namedtuple(
-    "race_type", "name, pc_race, act, aff, off, imm, res, vuln, form, parts"
-)
-race_table: Dict[str, Any] = OrderedDict()
+# Each registered spell's name to [its slot] (register_spell).
+spell_lookup_dict: dict[str, list[int]] = {}
 
-pc_race_type = namedtuple(
-    "pc_race_type", "name, who_name, points, class_mult, skills, stats, max_stats, size"
-)
-pc_race_table: Dict[str, Any] = OrderedDict()
+if TYPE_CHECKING:
+
+    class race_type(NamedTuple):
+        name: str
+        pc_race: bool
+        act: int
+        aff: int
+        off: int
+        imm: int
+        res: int
+        vuln: int
+        form: int
+        parts: int
+
+else:
+    race_type = namedtuple(
+        "race_type", "name, pc_race, act, aff, off, imm, res, vuln, form, parts"
+    )
+race_table: OrderedDict[str, race_type] = OrderedDict()
+
+if TYPE_CHECKING:
+
+    class pc_race_type(NamedTuple):
+        name: str
+        who_name: str
+        points: int
+        class_mult: dict[str, int]  # each guild's name to its multiplier
+        skills: list[str]
+        stats: list[int]
+        max_stats: list[int]
+        size: int
+
+else:
+    pc_race_type = namedtuple(
+        "pc_race_type", "name, who_name, points, class_mult, skills, stats, max_stats, size"
+    )
+pc_race_table: OrderedDict[str, pc_race_type] = OrderedDict()
 
 
-def SLOT(i):
+def SLOT(i: int) -> int:
     return i
 
 
-skill_type = namedtuple(
-    "skill_type",
-    "name, skill_level, rating, spell_fun, "
-    "target, minimum_position, pgsn, slot, "
-    "min_mana, beats, noun_damage, msg_off, msg_obj",
-)
-skill_table: Dict[str, Any] = OrderedDict()
+if TYPE_CHECKING:
+    # A spell's function: (skill name, level, caster, target, target type).
+    # api.spell registers each spell's shim with this signature.
+    type SpellFun = Callable[[str, int, Living, object, int], None]
+
+    class skill_type(NamedTuple):
+        name: str
+        skill_level: dict[str, int]  # each guild's name to its level
+        rating: dict[str, int]  # each guild's name to its rating
+        # A spell's function; None for spell_null (a skill); SPELL_FUN_NULL
+        # for stock's NULL; the "NULL" skill_table.json writes until
+        # resolve_null_spell_funs swaps it (read_tables does, at its end).
+        spell_fun: SpellFun | _NullSpellFun | str | None
+        target: int
+        minimum_position: int
+        pgsn: None  # stock's gsn pointer; the port keeps none
+        slot: int
+        min_mana: int
+        beats: int
+        noun_damage: str
+        msg_off: str
+        msg_obj: str
+
+else:
+    skill_type = namedtuple(
+        "skill_type",
+        "name, skill_level, rating, spell_fun, "
+        "target, minimum_position, pgsn, slot, "
+        "min_mana, beats, noun_damage, msg_off, msg_obj",
+    )
+skill_table: OrderedDict[str, skill_type] = OrderedDict()
 
 
 class _NullSpellFun:
@@ -42,27 +111,29 @@ class _NullSpellFun:
 
     __name__ = "NULL"
 
-    def __bool__(self):
+    def __bool__(self) -> bool:
         return False
 
-    def __repr__(self):
+    @override
+    def __repr__(self) -> str:
         return "SPELL_FUN_NULL"
 
-    def __reduce__(self):
+    @override
+    def __reduce__(self) -> str:
         return "SPELL_FUN_NULL"  # copy, deepcopy and pickle keep the one object
 
 
 SPELL_FUN_NULL = _NullSpellFun()
 
 
-def resolve_null_spell_funs():
+def resolve_null_spell_funs() -> None:
     """Swap the "NULL" that skill_table.json writes for SPELL_FUN_NULL."""
     for name, entry in skill_table.items():
         if isinstance(entry.spell_fun, str) and entry.spell_fun == "NULL":
             skill_table[name] = entry._replace(spell_fun=SPELL_FUN_NULL)
 
 
-def register_spell(entry: skill_type):
+def register_spell(entry: skill_type) -> None:
     skill_table[entry.name] = entry
     spell_lookup_dict[entry.name] = [entry.slot]
     logger.debug("    %s  %d added to lookup", entry.name, entry.slot)
@@ -107,7 +178,7 @@ SKILL_ORDER = (
 )
 
 
-def sort_skill_table():
+def sort_skill_table() -> None:
     """Reorder `skill_table` in place: stock skills in `SKILL_ORDER`, then
     any skill stock does not have, in its current (load) order."""
     rank = {name: i for i, name in enumerate(SKILL_ORDER)}
@@ -116,51 +187,149 @@ def sort_skill_table():
         skill_table.move_to_end(name)
 
 
-group_type = namedtuple("group_type", "name, rating, spells")
-group_table: Dict[str, Any] = OrderedDict()
+if TYPE_CHECKING:
 
-guild_type = namedtuple(
-    "guild_type",
-    "name, who_name, attr_prime, weapon, guild_rooms, "
-    "skill_adept, thac0_00, thac0_32, hp_min, hp_max, "
-    "fMana, base_group, default_group",
-)
-guild_table: Dict[str, Any] = OrderedDict()
+    class group_type(NamedTuple):
+        name: str
+        rating: dict[str, int]  # each guild's name to its cost
+        spells: list[str]
 
-weapon_type = namedtuple("weapon_type", "name, vnum, type, gsn")
-weapon_table: Dict[str, Any] = OrderedDict()
+else:
+    group_type = namedtuple("group_type", "name, rating, spells")
+group_table: OrderedDict[str, group_type] = OrderedDict()
 
-title_table: Dict[str, Any] = {}
+if TYPE_CHECKING:
+
+    class guild_type(NamedTuple):
+        name: str
+        who_name: str
+        attr_prime: int
+        weapon: int  # the school weapon's vnum
+        guild_rooms: list[int]
+        skill_adept: int
+        thac0_00: int
+        thac0_32: int
+        hp_min: int
+        hp_max: int
+        fMana: bool
+        base_group: str
+        default_group: str
+
+else:
+    guild_type = namedtuple(
+        "guild_type",
+        "name, who_name, attr_prime, weapon, guild_rooms, "
+        "skill_adept, thac0_00, thac0_32, hp_min, hp_max, "
+        "fMana, base_group, default_group",
+    )
+guild_table: OrderedDict[str, guild_type] = OrderedDict()
+
+if TYPE_CHECKING:
+
+    class weapon_type(NamedTuple):
+        name: str
+        vnum: int
+        type: int
+        gsn: str  # the weapon skill's name
+
+else:
+    weapon_type = namedtuple("weapon_type", "name, vnum, type, gsn")
+weapon_table: OrderedDict[str, weapon_type] = OrderedDict()
+
+# Each guild's name to its titles: for each level, [male title, female title].
+title_table: dict[str, list[list[str]]] = {}
 
 # * Attribute bonus structures.
-str_app_type = namedtuple("str_app_type", "tohit, todam, carry, wield")
-str_app: Dict[str, Any] = OrderedDict()
+if TYPE_CHECKING:
 
-int_app_type = namedtuple("int_app_type", "learn")
-int_app: Dict[str, Any] = OrderedDict()
+    class str_app_type(NamedTuple):
+        tohit: int
+        todam: int
+        carry: int
+        wield: int
 
-wis_app_type = namedtuple("wis_app_type", "practice")
-wis_app: Dict[str, Any] = OrderedDict()
+else:
+    str_app_type = namedtuple("str_app_type", "tohit, todam, carry, wield")
+str_app: OrderedDict[int, str_app_type] = OrderedDict()
 
-dex_app_type = namedtuple("dex_app_type", "defensive")
-dex_app: Dict[str, Any] = OrderedDict()
+if TYPE_CHECKING:
 
-con_app_type = namedtuple("con_app_type", "hitp, shock")
-con_app: Dict[str, Any] = OrderedDict()
+    class int_app_type(NamedTuple):
+        learn: int
+
+else:
+    int_app_type = namedtuple("int_app_type", "learn")
+int_app: OrderedDict[int, int_app_type] = OrderedDict()
+
+if TYPE_CHECKING:
+
+    class wis_app_type(NamedTuple):
+        practice: int
+
+else:
+    wis_app_type = namedtuple("wis_app_type", "practice")
+wis_app: OrderedDict[int, wis_app_type] = OrderedDict()
+
+if TYPE_CHECKING:
+
+    class dex_app_type(NamedTuple):
+        defensive: int
+
+else:
+    dex_app_type = namedtuple("dex_app_type", "defensive")
+dex_app: OrderedDict[int, dex_app_type] = OrderedDict()
+
+if TYPE_CHECKING:
+
+    class con_app_type(NamedTuple):
+        hitp: int
+        shock: int
+
+else:
+    con_app_type = namedtuple("con_app_type", "hitp, shock")
+con_app: OrderedDict[int, con_app_type] = OrderedDict()
 
 
 # /* attack table  -- not very organized :( */
-attack_type = namedtuple("attack_type", "name, noun, damage")
-attack_table: Dict[str, Any] = OrderedDict()
+if TYPE_CHECKING:
+
+    class attack_type(NamedTuple):
+        name: str
+        noun: str
+        damage: int
+
+else:
+    attack_type = namedtuple("attack_type", "name, noun, damage")
+attack_table: OrderedDict[int, attack_type] = OrderedDict()
 
 
-wiznet_type = namedtuple("wiznet_type", "name bit level")
-wiznet_table: Dict[str, Any] = OrderedDict()
+if TYPE_CHECKING:
+
+    class wiznet_type(NamedTuple):
+        name: str
+        bit: int
+        level: int
+
+else:
+    wiznet_type = namedtuple("wiznet_type", "name bit level")
+wiznet_table: OrderedDict[str, wiznet_type] = OrderedDict()
 
 # Register wiznet_table so bit.Bit serializes a name reference, not the table.
 from rom24 import flag_registry as _flag_registry
 
 _flag_registry.register("wiznet_table", wiznet_table)
 
-liq_type = namedtuple("liq_type", "name color proof full thirst food ssize")
-liq_table: Dict[str, Any] = OrderedDict()
+if TYPE_CHECKING:
+
+    class liq_type(NamedTuple):
+        name: str
+        color: str
+        proof: int
+        full: int
+        thirst: int
+        food: int
+        ssize: int
+
+else:
+    liq_type = namedtuple("liq_type", "name color proof full thirst food ssize")
+liq_table: OrderedDict[str, liq_type] = OrderedDict()

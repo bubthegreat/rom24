@@ -8,20 +8,27 @@ reference and rebuilds the table by name on load. Tables register themselves at
 import (see ``tables.py``); anything unregistered falls back to embedding.
 """
 
-_by_name = {}
-_by_id = {}
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from rom24.bit import FlagTable
+
+_by_name: dict[str, FlagTable] = {}
+_by_id: dict[int, str] = {}
 
 
-def register(name, table):
+def register(name: str, table: FlagTable) -> None:
     _by_name[name] = table
     _by_id[id(table)] = name
 
 
-def name_for(table):
+def name_for(table: object) -> str | None:
     """Return the registered name for a flag table object, or None."""
     return _by_id.get(id(table))
 
 
-def table_for(name):
+def table_for(name: str) -> FlagTable | None:
     """Return the flag table registered under ``name``, or None."""
     return _by_name.get(name)

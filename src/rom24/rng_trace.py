@@ -20,18 +20,24 @@ leave() only while ``out`` is set, so with the trace off a draw costs one
 attribute check and one extra call (the wrapper's call to the body).
 """
 
+from __future__ import annotations
+
 import sys
+from typing import TYPE_CHECKING
 
 from rom24 import stock_rng
 
+if TYPE_CHECKING:
+    from typing import TextIO
+
 ENV = "PYROM_RNG_TRACE"
 
-out = None  # an open text file while the trace is on
-_depth = 0
-_start = 0
+out: TextIO | None = None  # an open text file while the trace is on
+_depth: int = 0
+_start: int = 0
 
 
-def enter():
+def enter() -> bool:
     """Called first by each RNG function; returns True for an outer draw."""
     global _depth, _start
     _depth += 1
@@ -41,12 +47,12 @@ def enter():
     return False
 
 
-def _field(value):
+def _field(value: int | str) -> str:
     """An argument or result as C's %d writes it; "-" stays "-"."""
     return value if value == "-" else str(int(value))
 
 
-def leave(outer, op, a, b, result):
+def leave(outer: bool, op: str, a: int | str, b: int | str, result: int | None) -> int | None:
     """Called last by each RNG function, with enter()'s value. ``result``
     None means the draw raised (no RNG function returns None): the depth
     still drops, and no line is written."""
@@ -60,7 +66,7 @@ def leave(outer, op, a, b, result):
     return result
 
 
-def open_trace(path):
+def open_trace(path: str) -> TextIO:
     """Open the trace file (line-buffered, so each draw's line is in the
     file when the pass that made it is acked). A trace already open is
     closed first."""

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 __author__ = "syn"
 
 import logging
@@ -6,7 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 class ObjectType:
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.is_item = False
         self.is_room = False

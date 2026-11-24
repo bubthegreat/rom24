@@ -364,18 +364,14 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/packs/core/spells/spell_ventriloquate.py" = ["ANN"]
 "src/packs/core/spells/spell_weaken.py" = ["ANN"]
 "src/packs/core/spells/spell_word_of_recall.py" = ["ANN"]
-"src/rom24/__init__.py" = ["ANN"]
 "src/rom24/affects.py" = ["ANN"]
 "src/rom24/api.py" = ["ANN"]
 "src/rom24/area_convert.py" = ["ANN"]
 "src/rom24/area_loader_json.py" = ["ANN"]
-"src/rom24/atomic_file.py" = ["ANN"]
 "src/rom24/auth.py" = ["ANN"]
 "src/rom24/ban.py" = ["ANN"]
-"src/rom24/bit.py" = ["ANN"]
 "src/rom24/boundary.py" = ["ANN"]
 "src/rom24/comm.py" = ["ANN"]
-"src/rom24/const.py" = ["ANN"]
 "src/rom24/database/read/read_tables.py" = ["ANN"]
 "src/rom24/database/tracker.py" = ["ANN"]
 "src/rom24/database/write/write_tables.py" = ["ANN"]
@@ -384,8 +380,6 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/environment.py" = ["ANN"]
 "src/rom24/equipment.py" = ["ANN"]
 "src/rom24/fight.py" = ["ANN"]
-"src/rom24/flag_registry.py" = ["ANN"]
-"src/rom24/game_utils.py" = ["ANN"]
 "src/rom24/handler_ch.py" = ["ANN"]
 "src/rom24/handler_game.py" = ["ANN"]
 "src/rom24/handler_item.py" = ["ANN"]
@@ -394,16 +388,12 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/handler_pc.py" = ["ANN"]
 "src/rom24/handler_room.py" = ["ANN"]
 "src/rom24/hotfix.py" = ["ANN"]
-"src/rom24/immortal.py" = ["ANN"]
 "src/rom24/instance.py" = ["ANN"]
 "src/rom24/interp.py" = ["ANN"]
 "src/rom24/inventory.py" = ["ANN"]
 "src/rom24/item_flags.py" = ["ANN"]
 "src/rom24/lifecycle.py" = ["ANN"]
 "src/rom24/living.py" = ["ANN"]
-"src/rom24/magic.py" = ["ANN"]
-"src/rom24/mem_report.py" = ["ANN"]
-"src/rom24/merc.py" = ["ANN"]
 "src/rom24/miniboa/asyncio.py" = ["ANN"]
 "src/rom24/miniboa/telnet.py" = ["ANN"]
 "src/rom24/miniboa/terminal.py" = ["ANN"]
@@ -414,22 +404,12 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 "src/rom24/object_creator.py" = ["ANN"]
 "src/rom24/packs.py" = ["ANN"]
 "src/rom24/pet_persist.py" = ["ANN"]
-"src/rom24/physical.py" = ["ANN"]
 "src/rom24/prog_context.py" = ["ANN"]
 "src/rom24/prog_triggers.py" = ["ANN"]
 "src/rom24/pyom.py" = ["ANN"]
-"src/rom24/rng_trace.py" = ["ANN"]
 "src/rom24/save.py" = ["ANN"]
-"src/rom24/settings.py" = ["ANN"]
-"src/rom24/shell.py" = ["ANN"]
 "src/rom24/shop_utils.py" = ["ANN"]
-"src/rom24/skills.py" = ["ANN"]
 "src/rom24/special.py" = ["ANN"]
-"src/rom24/state_checks.py" = ["ANN"]
-"src/rom24/stock_rng.py" = ["ANN"]
-"src/rom24/sys_utils.py" = ["ANN"]
-"src/rom24/tables.py" = ["ANN"]
-"src/rom24/type_bypass.py" = ["ANN"]
 "src/rom24/uait/legacy_loads.py" = ["ANN"]
 "src/rom24/update.py" = ["ANN"]
 "src/rom24/world_classes.py" = ["ANN"]
@@ -871,18 +851,14 @@ include = [
     "src/packs/core/spells/spell_ventriloquate.py",
     "src/packs/core/spells/spell_weaken.py",
     "src/packs/core/spells/spell_word_of_recall.py",
-    "src/rom24/__init__.py",
     "src/rom24/affects.py",
     "src/rom24/api.py",
     "src/rom24/area_convert.py",
     "src/rom24/area_loader_json.py",
-    "src/rom24/atomic_file.py",
     "src/rom24/auth.py",
     "src/rom24/ban.py",
-    "src/rom24/bit.py",
     "src/rom24/boundary.py",
     "src/rom24/comm.py",
-    "src/rom24/const.py",
     "src/rom24/database/read/read_tables.py",
     "src/rom24/database/tracker.py",
     "src/rom24/database/write/write_tables.py",
@@ -891,8 +867,6 @@ include = [
     "src/rom24/environment.py",
     "src/rom24/equipment.py",
     "src/rom24/fight.py",
-    "src/rom24/flag_registry.py",
-    "src/rom24/game_utils.py",
     "src/rom24/handler_ch.py",
     "src/rom24/handler_game.py",
     "src/rom24/handler_item.py",
@@ -901,16 +875,12 @@ include = [
     "src/rom24/handler_pc.py",
     "src/rom24/handler_room.py",
     "src/rom24/hotfix.py",
-    "src/rom24/immortal.py",
     "src/rom24/instance.py",
     "src/rom24/interp.py",
     "src/rom24/inventory.py",
     "src/rom24/item_flags.py",
     "src/rom24/lifecycle.py",
     "src/rom24/living.py",
-    "src/rom24/magic.py",
-    "src/rom24/mem_report.py",
-    "src/rom24/merc.py",
     "src/rom24/miniboa/asyncio.py",
     "src/rom24/miniboa/telnet.py",
     "src/rom24/miniboa/terminal.py",
@@ -921,22 +891,12 @@ include = [
     "src/rom24/object_creator.py",
     "src/rom24/packs.py",
     "src/rom24/pet_persist.py",
-    "src/rom24/physical.py",
     "src/rom24/prog_context.py",
     "src/rom24/prog_triggers.py",
     "src/rom24/pyom.py",
-    "src/rom24/rng_trace.py",
     "src/rom24/save.py",
-    "src/rom24/settings.py",
-    "src/rom24/shell.py",
     "src/rom24/shop_utils.py",
-    "src/rom24/skills.py",
     "src/rom24/special.py",
-    "src/rom24/state_checks.py",
-    "src/rom24/stock_rng.py",
-    "src/rom24/sys_utils.py",
-    "src/rom24/tables.py",
-    "src/rom24/type_bypass.py",
     "src/rom24/uait/legacy_loads.py",
     "src/rom24/update.py",
     "src/rom24/world_classes.py",

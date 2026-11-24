@@ -72,7 +72,7 @@ def do_sset(ctx):
         for sn in const.skill_table.keys():
             victim.learned[sn] = value
     else:
-        victim.learned[sn.name] = value
+        victim.learned[sn.name] = value  # ty: ignore[missing-union-attribute] sn is not None here: the not-fAll check above returned on a None sn
     # Stock returns with no message.
 
 

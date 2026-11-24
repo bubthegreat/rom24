@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 __author__ = "quixadhal"
 
 import psutil
@@ -6,11 +8,15 @@ from datetime import datetime
 from collections.abc import Iterable
 import itertools
 import logging
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 logger = logging.getLogger(__name__)
 
 
-def sysTimeStamp(timeval):
+def sysTimeStamp(timeval: float) -> str:
     """
     Formats a raw time value into a formatted string in a standard format.
 
@@ -25,10 +31,20 @@ class ResourceSnapshot:
     Creates a snapshot of system information as an object.
     """
 
-    def __init__(self):
+    _time: float
+    _boot_time: float
+    _sysmem_available: int
+    _sysmem_total: int
+    _sysmem_percent: float
+    _proc_create_time: float
+    _proc_rss: int
+    _proc_io_read: int
+    _proc_io_write: int
+
+    def __init__(self) -> None:
         sysmem = psutil.virtual_memory()
         proc = psutil.Process()
-        proc_io = proc.io_counters()
+        proc_io = proc.io_counters()  # ty: ignore[possibly-missing-attribute] psutil has it on Linux, the server's platform; not on macOS
         proc_mem = proc.memory_info()
         self._time = time.time()
         self._boot_time = psutil.boot_time()
@@ -40,7 +56,7 @@ class ResourceSnapshot:
         self._proc_io_read = proc_io.read_count
         self._proc_io_write = proc_io.write_count
 
-    def system_boot_time(self, raw: bool = False):
+    def system_boot_time(self, raw: bool = False) -> float | str:
         """
         Returns the host machine's boot time.
         If raw is True, it returns the raw time value, otherwise
@@ -56,7 +72,7 @@ class ResourceSnapshot:
         else:
             return sysTimeStamp(self._boot_time)
 
-    def system_memory_available(self, raw: bool = False):
+    def system_memory_available(self, raw: bool = False) -> int:
         """
         Returns the current amount of system RAM available.
         If raw is True, the number is in bytes, otherwise
@@ -70,7 +86,7 @@ class ResourceSnapshot:
         else:
             return self._sysmem_available // (1024 * 1024)
 
-    def system_memory_total(self, raw: bool = False):
+    def system_memory_total(self, raw: bool = False) -> int:
         """
         Returns the total amount of RAM in the system.
         If raw is True, the number is in bytes, otherwise
@@ -84,7 +100,7 @@ class ResourceSnapshot:
         else:
             return self._sysmem_total // (1024 * 1024)
 
-    def system_memory_percent_used(self):
+    def system_memory_percent_used(self) -> float:
         """
         Returns the percentage of system memory in use.
 
@@ -92,7 +108,7 @@ class ResourceSnapshot:
         """
         return self._sysmem_percent
 
-    def process_start_time(self, raw: bool = False):
+    def process_start_time(self, raw: bool = False) -> float | str:
         """
         Returns the time this process started running.
         If raw is True, it returns the raw time value, otherwise
@@ -106,7 +122,7 @@ class ResourceSnapshot:
         else:
             return sysTimeStamp(self._proc_create_time)
 
-    def current_time(self, raw: bool = False):
+    def current_time(self, raw: bool = False) -> float | str:
         """
         Returns the time the snapshot was taken.
         If raw is True, it returns the raw time value, otherwise
@@ -120,7 +136,7 @@ class ResourceSnapshot:
         else:
             return sysTimeStamp(self._time)
 
-    def process_memory(self, raw: bool = False):
+    def process_memory(self, raw: bool = False) -> int:
         """
         Returns the RSS size of the process.
         If raw is True, the number is in bytes, otherwise
@@ -134,7 +150,7 @@ class ResourceSnapshot:
         else:
             return self._proc_rss // (1024 * 1024)
 
-    def process_io(self, write: bool = False):
+    def process_io(self, write: bool = False) -> int:
         """
         Returns the number of I/O operations the process has performed.
         If write is True, it returns the number of output operations,
@@ -148,7 +164,7 @@ class ResourceSnapshot:
         else:
             return self._proc_io_read
 
-    def log_data(self):
+    def log_data(self) -> str:
         """
         Returns a string that has been formatted for output through
         the logging system, as we've defined it in all our code.
@@ -176,7 +192,9 @@ class ResourceSnapshot:
         return output
 
 
-def flatten(iterable, ltypes=Iterable):
+def flatten(
+    iterable: Iterable[object], ltypes: type[Iterable[object]] | tuple[type[Iterable[object]], ...] = Iterable
+) -> Iterator[object]:
     """
     This is a generator function which will flatten any iterable container's contents.
     The most common use of it is to collapse nested lists into a single list.

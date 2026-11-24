@@ -1,8 +1,11 @@
 """Configs for the library."""
 
+from __future__ import annotations
+
 import os
 import logging
 import logging.config
+from typing import override
 
 LIBRARY_NAME = os.path.basename(os.path.dirname(__file__))
 
@@ -42,6 +45,7 @@ class ErrorFilter(logging.Filter):
     """Filter class for error only logs."""
 
     # pylint: disable=too-few-public-methods
+    @override
     def filter(self, record: logging.LogRecord) -> bool:
         """Filter down to only error level logs."""
         return record.levelno == logging.ERROR

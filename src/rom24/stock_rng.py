@@ -6,21 +6,23 @@ draws every game roll from this generator, so a port and a stock server
 seeded alike make the same rolls for the same calls.
 """
 
+from __future__ import annotations
+
 _DEG = 31
 _SEP = 3
 
-_state = [0] * _DEG
-_f = _SEP
-_r = 0
-calls = 0
+_state: list[int] = [0] * _DEG
+_f: int = _SEP
+_r: int = 0
+calls: int = 0
 
 
-def _int32(x):
+def _int32(x: int) -> int:
     x &= 0xFFFFFFFF
     return x - 0x100000000 if x & 0x80000000 else x
 
 
-def srandom(seed):
+def srandom(seed: int) -> None:
     global _f, _r
     seed &= 0xFFFFFFFF
     if seed == 0:
@@ -40,7 +42,7 @@ def srandom(seed):
         _next()
 
 
-def _next():
+def _next() -> int:
     global _f, _r
     val = (_state[_f] + _state[_r]) & 0xFFFFFFFF
     _state[_f] = _int32(val)
@@ -49,7 +51,7 @@ def _next():
     return val >> 1
 
 
-def random():
+def random() -> int:
     return _next()
 
 

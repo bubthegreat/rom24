@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 from typing import TYPE_CHECKING
 
@@ -7,16 +9,34 @@ from rom24 import bit
 from rom24 import const
 from rom24 import merc
 
+if TYPE_CHECKING:
+    from typing import Protocol
+
+    from rom24.living import Living
+
+    class _Descriptor(Protocol):
+        """The part of a connection (miniboa TelnetClient) that trust reads.
+        comm.py sets ``original`` on each one (stock descriptor_data.original:
+        the immortal's own character while switched into a mob)."""
+
+        original: Living | None
+
 
 class Immortal:
+    _trust: int
+    invis_level: int
+    incog_level: int
+    wiznet: bit.Bit
+
     if TYPE_CHECKING:
         # Immortal is mixed into Living (living.py), which defines these.
         # Declared for the type checker only; nothing here runs.
         level: int
+        desc: _Descriptor | None
 
         def is_npc(self) -> bool: ...
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         # Immortal
         self._trust = 0
@@ -24,11 +44,11 @@ class Immortal:
         self.incog_level = 0
         self.wiznet = bit.Bit(flags=const.wiznet_table)
 
-    def is_immortal(self):
+    def is_immortal(self) -> bool:
         return self.trust >= merc.LEVEL_IMMORTAL
 
     @property
-    def trust(self):
+    def trust(self) -> int:
         # Stock get_trust: redirect to desc->original FIRST, before the
         # IS_NPC check. The old order checked is_npc() first and returned
         # early for any NPC, so a switched mob's trust never looked past
@@ -46,5 +66,5 @@ class Immortal:
         return target.level
 
     @trust.setter
-    def trust(self, value):
+    def trust(self, value: int) -> None:
         self._trust = int(value)

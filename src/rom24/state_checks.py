@@ -1,32 +1,72 @@
+from __future__ import annotations
+
 __author__ = "syn"
 import logging
+from typing import TYPE_CHECKING, TypeVar, overload
 
 logger = logging.getLogger(__name__)
 
 from rom24 import merc
 from rom24 import game_utils
 
+if TYPE_CHECKING:
+    from collections.abc import Hashable, Mapping
+    from typing import Protocol
 
-def IS_SET(flag, bit):
+    from rom24.bit import Bit
+    from rom24.handler_game import AFFECT_DATA
+    from rom24.handler_item import Items
+    from rom24.handler_pc import Pc
+    from rom24.living import Living
+
+    class _HasWearFlags(Protocol):
+        """An object with stock's wear-flag bits: the legacy .are loader
+        sets ``wear_flags`` on each object it reads (uait.legacy_loads)."""
+
+        wear_flags: int
+
+
+_K = TypeVar("_K", bound="Hashable")
+_V = TypeVar("_V")
+
+# A flag value is a plain int, or a Bit (the port's ch->act, ch->comm, ...).
+# The bit operations give back the same kind they are given.
+if TYPE_CHECKING:
+
+    @overload
+    def IS_SET(flag: int, bit: int) -> int: ...
+    @overload
+    def IS_SET(flag: Bit, bit: int) -> Bit: ...
+    @overload
+    def SET_BIT(var: int, bit: int) -> int: ...
+    @overload
+    def SET_BIT(var: Bit, bit: int) -> Bit: ...
+    @overload
+    def REMOVE_BIT(var: int, bit: int) -> int: ...
+    @overload
+    def REMOVE_BIT(var: Bit, bit: int) -> Bit: ...
+
+
+def IS_SET(flag: int | Bit, bit: int) -> int | Bit:
     return flag & bit
 
 
-def SET_BIT(var, bit):
+def SET_BIT(var: int | Bit, bit: int) -> int | Bit:
     return var | bit
 
 
-def REMOVE_BIT(var, bit):
+def REMOVE_BIT(var: int | Bit, bit: int) -> int | Bit:
     return var & ~bit
 
 
 # utility functions
-def name_lookup(pdict, arg, key="name"):
+def name_lookup(pdict: Mapping[_K, object], arg: str, key: str = "name") -> _K | None:
     for i, n in pdict.items():
         if getattr(n, key) == arg:
             return i
 
 
-def prefix_lookup(pdict, arg):
+def prefix_lookup(pdict: Mapping[str, _V], arg: str) -> _V | None:
     # Stock lookups use str_prefix, which ignores case.
     if not arg:
         return None
@@ -37,13 +77,13 @@ def prefix_lookup(pdict, arg):
     return None
 
 
-def material_lookup(name):
+def material_lookup(name: str) -> int:
     """Stock handler.c material_lookup 110-113: always 0. The port keeps
     materials as names, and nothing calls this (nor does stock)."""
     return 0
 
 
-def value_lookup(pdict, arg):
+def value_lookup(pdict: Mapping[_K, object], arg: object) -> _K | None:
     if not arg:
         return None
     for k, v in pdict.items():
@@ -51,7 +91,7 @@ def value_lookup(pdict, arg):
             return k
 
 
-def PERS(ch, looker):
+def PERS(ch: Living, looker: Living) -> str:
     if not looker.can_see(ch):
         return "someone"
     if ch.is_npc():
@@ -60,114 +100,114 @@ def PERS(ch, looker):
         return ch.name
 
 
-def OPERS(looker, item):
+def OPERS(looker: Living, item: Items) -> str:
     if not looker.can_see_item(item.instance_id):
         return "something"
     return item.short_descr
 
 
-def IS_NPC(ch):
+def IS_NPC(ch: Living) -> int:
     return ch.act.is_set(merc.ACT_IS_NPC)
 
 
-def IS_IMMORTAL(ch):
+def IS_IMMORTAL(ch: Living) -> bool:
     return ch.trust >= merc.LEVEL_IMMORTAL
 
 
-def IS_HERO(ch):
+def IS_HERO(ch: Living) -> bool:
     return ch.trust >= merc.LEVEL_HERO
 
 
-def IS_TRUSTED(ch, level):
+def IS_TRUSTED(ch: Living, level: int) -> bool:
     return ch.trust >= level
 
 
-def is_affected(ch, sn):
+def is_affected(ch: Living, sn: str) -> bool:
     return True if [paf for paf in ch.affected if paf.type == sn][:1] else False
 
 
-def IS_AFFECTED(ch, bit):
+def IS_AFFECTED(ch: Living, bit: int) -> Bit:
     return IS_SET(ch.affected_by, bit)
 
 
-def GET_AGE(ch):
+def GET_AGE(ch: Pc) -> int:
     # Stock merc.h: (int) (17 + (ch->played + current_time - ch->logon) / 72000).
     # Read merc.current_time live (not time.time()): age tracks played time on
     # the game clock, not the wall clock. c_div matches C's truncating `/`.
     return 17 + game_utils.c_div(ch.played + merc.current_time - ch.logon, 72000)
 
 
-def IS_GOOD(ch):
+def IS_GOOD(ch: Living) -> bool:
     return ch.alignment >= 350
 
 
-def IS_EVIL(ch):
+def IS_EVIL(ch: Living) -> bool:
     return ch.alignment <= -350
 
 
-def IS_NEUTRAL(ch):
+def IS_NEUTRAL(ch: Living) -> bool:
     return not IS_GOOD(ch) and not IS_EVIL(ch)
 
 
-def IS_AWAKE(ch):
+def IS_AWAKE(ch: Living) -> bool:
     return ch.position > merc.POS_SLEEPING
 
 
-def GET_AC(ch, ptype):
+def GET_AC(ch: Living, ptype: int) -> int:
     from rom24.const import dex_app
 
-    return ch.armor[ptype] + (
+    return ch.armor[ptype] + (  # ty: ignore[unsound-return] Living is untyped until Row 9: ch.armor's items read as Unknown
         dex_app[ch.stat(merc.STAT_DEX)].defensive if IS_AWAKE(ch) else 0
     )
 
 
-def GET_HITROLL(ch):
+def GET_HITROLL(ch: Living) -> int:
     from rom24.const import str_app
 
-    return ch.hitroll + str_app[ch.stat(merc.STAT_STR)].tohit
+    return ch.hitroll + str_app[ch.stat(merc.STAT_STR)].tohit  # ty: ignore[unsound-return] Living is untyped until Row 9: ch.hitroll reads as int | Unknown
 
 
-def GET_DAMROLL(ch):
+def GET_DAMROLL(ch: Living) -> int:
     from rom24.const import str_app
 
-    return ch.damroll + str_app[ch.stat(merc.STAT_STR)].todam
+    return ch.damroll + str_app[ch.stat(merc.STAT_STR)].todam  # ty: ignore[unsound-return] Living is untyped until Row 9: ch.damroll reads as int | Unknown
 
 
-def IS_OUTSIDE(ch):
+def IS_OUTSIDE(ch: Living) -> bool:
     return not IS_SET(ch.in_room.room_flags, merc.ROOM_INDOORS)
 
 
-def WAIT_STATE(ch, npulse):
+def WAIT_STATE(ch: Living, npulse: int) -> None:
     ch.wait = max(ch.wait, npulse)
 
 
-def DAZE_STATE(ch, npulse):
+def DAZE_STATE(ch: Living, npulse: int) -> None:
     ch.daze = max(ch.daze, npulse)
 
 
-def get_carry_weight(ch):
-    return ch.carry_weight + (game_utils.c_div(ch.silver, 10) + game_utils.c_div(ch.gold * 2, 5))
+def get_carry_weight(ch: Living) -> int:
+    return ch.carry_weight + (game_utils.c_div(ch.silver, 10) + game_utils.c_div(ch.gold * 2, 5))  # ty: ignore[unsound-return] Living is untyped until Row 9: ch.carry_weight reads as int | Unknown
 
 
 # Object macros.
 
 
-def CAN_WEAR(item, part):
+def CAN_WEAR(item: _HasWearFlags, part: int) -> int:
     return IS_SET(item.wear_flags, part)
 
 
-def IS_WEAPON_STAT(item, stat):
-    return IS_SET(item.value[4], stat)
+def IS_WEAPON_STAT(item: Items, stat: int) -> int:
+    return IS_SET(item.value[4], stat)  # ty: ignore[unsound-return] Items is untyped until Row 10: item.value reads as Unknown
 
 
-def WEIGHT_MULT(item):
+def WEIGHT_MULT(item: Items) -> int:
     # merc.h WEIGHT_MULT: a container's value[4], else 100. Compare the type
     # with ==: a type string read from an area file is not the same object
     # as merc.ITEM_CONTAINER, so `is` made every container 100.
     return item.value[4] if item.item_type == merc.ITEM_CONTAINER else 100
 
 
-def check_blind(ch):
+def check_blind(ch: Living) -> bool:
     if not IS_NPC(ch) and IS_SET(ch.act, merc.PLR_HOLYLIGHT):
         return True
 
@@ -178,7 +218,7 @@ def check_blind(ch):
 
 
 # find an effect in an affect list */
-def affect_find(paf, sn):
+def affect_find(paf: list[AFFECT_DATA], sn: str) -> AFFECT_DATA | None:
     found = [paf_find for paf_find in paf if paf_find.type == sn][:1]
     if found:
         return found[0]

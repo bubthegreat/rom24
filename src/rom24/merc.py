@@ -1,11 +1,21 @@
 """Lots of bits and shifts.  All the binary operations you could ever want."""
+
+from __future__ import annotations
+
 import time
 import collections
 import logging
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
 from rom24 import state_checks
+
+if TYPE_CHECKING:
+    from rom24.bit import Bit
+    from rom24.handler_game import HELP_DATA, SOCIAL_DATA
+    from rom24.miniboa.telnet import TelnetClient
+    from rom24.world_classes import Shop
 
 # Merc Setup
 # Letter->Bit conversion
@@ -64,15 +74,15 @@ zz = 1 << 51
 
 # Boot Time, Current Time. comm.game_loop sets boot_time from current_time
 # before boot, as stock main() sets str_boot_time (`time` shows it).
-boot_time = time.time()
-current_time = 0
+boot_time: float = time.time()
+current_time: int = 0
 
 # Old Style Lists
-descriptor_list: list = []
-shop_list: list = []
-help_list: list = []
-greeting_list: list = []
-social_list: list = []
+descriptor_list: list[TelnetClient] = []
+shop_list: list[Shop] = []  # only the legacy .are loader (uait.legacy_loads) fills it
+help_list: list[HELP_DATA] = []
+greeting_list: list[HELP_DATA] = []
+social_list: list[SOCIAL_DATA] = []
 
 # Game Defines
 
@@ -982,7 +992,7 @@ WEAPON_SHOCKING = G
 WEAPON_POISON = H
 
 # Return ascii name of an affect location.
-def affect_loc_name(location):
+def affect_loc_name(location: int) -> str:
     affect_loc = {
         APPLY_NONE: "none",
         APPLY_STR: "strength",
@@ -1017,7 +1027,7 @@ def affect_loc_name(location):
 
 
 # Return ascii name of an affect bit vector.
-def affect_bit_name(vector):
+def affect_bit_name(vector: int | Bit) -> str:
     buf = ""
     if vector & AFF_BLIND:
         buf += " blind"
@@ -1077,7 +1087,7 @@ def affect_bit_name(vector):
 
 
 # Return ascii name of extra flags vector.
-def extra_bit_name(extra_flags):
+def extra_bit_name(extra_flags: int | Bit) -> str:
     buf = ""
     if extra_flags & ITEM_GLOW:
         buf += " glow"
@@ -1125,7 +1135,7 @@ def extra_bit_name(extra_flags):
 
 
 # return ascii name of an act vector
-def act_bit_name(act_flags):
+def act_bit_name(act_flags: int | Bit) -> str:
     buf = ""
 
     if state_checks.IS_SET(act_flags, ACT_IS_NPC):
@@ -1201,7 +1211,7 @@ def act_bit_name(act_flags):
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def comm_bit_name(comm_flags):
+def comm_bit_name(comm_flags: int | Bit) -> str:
     buf = ""
     if comm_flags & COMM_QUIET:
         buf += " quiet"
@@ -1238,7 +1248,7 @@ def comm_bit_name(comm_flags):
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def imm_bit_name(imm_flags):
+def imm_bit_name(imm_flags: int | Bit) -> str:
     buf = ""
     if imm_flags & IMM_SUMMON:
         buf += " summon"
@@ -1287,7 +1297,7 @@ def imm_bit_name(imm_flags):
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def wear_bit_name(wear_flags):
+def wear_bit_name(wear_flags: int | Bit) -> str:
     buf = ""
     if wear_flags & ITEM_TAKE:
         buf += " take"
@@ -1326,7 +1336,7 @@ def wear_bit_name(wear_flags):
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def form_bit_name(form_flags):
+def form_bit_name(form_flags: int | Bit) -> str:
     buf = ""
     if form_flags & FORM_POISON:
         buf += " poison"
@@ -1383,7 +1393,7 @@ def form_bit_name(form_flags):
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def part_bit_name(part_flags):
+def part_bit_name(part_flags: int | Bit) -> str:
     buf = ""
     if part_flags & PART_HEAD:
         buf += " head"
@@ -1430,7 +1440,7 @@ def part_bit_name(part_flags):
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def weapon_bit_name(weapon_flags):
+def weapon_bit_name(weapon_flags: int | Bit) -> str:
     buf = ""
     if weapon_flags & WEAPON_FLAMING:
         buf += " flaming"
@@ -1451,7 +1461,7 @@ def weapon_bit_name(weapon_flags):
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def cont_bit_name(cont_flags):
+def cont_bit_name(cont_flags: int | Bit) -> str:
     buf = ""
     if cont_flags & CONT_CLOSEABLE:
         buf += " closable"
@@ -1464,7 +1474,7 @@ def cont_bit_name(cont_flags):
     return "none" if not buf else buf[1:]  # stock handler.c returns buf+1
 
 
-def off_bit_name(off_flags):
+def off_bit_name(off_flags: int | Bit) -> str:
     buf = ""
     if off_flags & OFF_AREA_ATTACK:
         buf += " area attack"

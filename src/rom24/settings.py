@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import os
 import logging
 from pathlib import Path
@@ -92,7 +94,7 @@ for rom24_file in (INSTANCE_NUM_FILE, AREA_LIST_FILE):
 # Features
 
 
-def _env_on(name):
+def _env_on(name: str) -> bool:
     """An on/off environment switch, read as PYROM_PROXY_PROTOCOL is: "1",
     "true" or "yes" is on; anything else, or unset, is off."""
     return os.environ.get(name, "") in ("1", "true", "yes")
@@ -140,7 +142,7 @@ PROXY_PROTOCOL = _env_on("PYROM_PROXY_PROTOCOL")
 HARNESS_ENV = "PYROM_HARNESS"
 
 
-def harness_on():
+def harness_on() -> bool:
     """Whether PYROM_HARNESS=1 is set (read when asked, not at import)."""
     return os.environ.get(HARNESS_ENV) == "1"
 

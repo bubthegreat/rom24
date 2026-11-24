@@ -9,13 +9,20 @@ A board or ban file that cannot be read back is renamed aside
 (``<name>.corrupt-<epoch>``) before the game goes on without it, so the next
 save cannot overwrite what is in it.
 """
+
+from __future__ import annotations
+
 import json
 import os
 import stat
 import time
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    import logging
 
 
-def write_text(path, text):
+def write_text(path: str, text: str) -> None:
     """Write `text` to `path` atomically.
 
     The temp file picks up the real file's permission mode (when one
@@ -47,12 +54,12 @@ def write_text(path, text):
         raise
 
 
-def write_json(path, payload):
+def write_json(path: str, payload: object) -> None:
     """Write `payload` to `path` as indented JSON, atomically."""
     write_text(path, json.dumps(payload, indent=2))
 
 
-def set_aside(path, log, reason):
+def set_aside(path: str, log: logging.Logger, reason: str) -> None:
     """Rename a corrupt file to <path>.corrupt-<epoch> and log an error."""
     aside = "%s.corrupt-%d" % (path, int(time.time()))
     try:
@@ -63,7 +70,7 @@ def set_aside(path, log, reason):
     log.error("Corrupt file %s (%s): moved aside to %s", path, reason, aside)
 
 
-def load_json_list(path, log):
+def load_json_list(path: str, log: logging.Logger) -> list[dict[str, Any]]:
     """The list of JSON objects stored at `path`; [] when there is no file.
     A 0-byte file (e.g. left by a crash right after os.makedirs/open, before
     any content was ever written) is empty, not corrupt: it loads as []

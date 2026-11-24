@@ -10,10 +10,13 @@ and permanent memory blocks (the "Strings" and "Perms" lines, and the byte
 sizes and free lists of do_dump) belong to its C allocator, which the port
 has not.
 """
+
+from __future__ import annotations
+
 from rom24 import instance, merc
 
 
-def memory_lines():
+def memory_lines() -> list[str]:
     """Stock db.c do_memory 2764-2777: the boot counters, one a line."""
     items = instance.item_templates.values()
     npcs = instance.npc_templates.values()
@@ -36,7 +39,7 @@ def memory_lines():
     ]
 
 
-def dump_lines():
+def dump_lines() -> list[str]:
     """Stock db.c do_dump 2812-2895 (mem.dmp): each count, without the C
     byte sizes and free lists."""
     pcs = sum(1 for ch in instance.characters.values() if not ch.is_npc())
@@ -56,7 +59,7 @@ def dump_lines():
     ]
 
 
-def mob_analysis():
+def mob_analysis() -> list[str]:
     """Stock db.c do_dump 2898-2909 (mob.dmp)."""
     lines = ["", "Mobile Analysis", "---------------"]
     for vnum in sorted(instance.npc_templates):
@@ -68,7 +71,7 @@ def mob_analysis():
     return lines
 
 
-def obj_analysis():
+def obj_analysis() -> list[str]:
     """Stock db.c do_dump 2914-2925 (obj.dmp)."""
     lines = ["", "Object Analysis", "---------------"]
     for vnum in sorted(instance.item_templates):

@@ -1,6 +1,8 @@
 # Thanks to this post http://stackoverflow.com/questions/5597836/how-can-i-embedcreate-an-interactive-python-shell-in-my-python-program
 # I'm setting up a small environment for testing.
 
+from __future__ import annotations
+
 import code
 import logging
 
@@ -11,7 +13,7 @@ from rom24 import db
 db.boot_db()
 
 
-def send(txt):
+def send(txt: str) -> None:
     print(txt)
 
 

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -7,7 +9,7 @@ from rom24 import tables
 
 
 class Physical:
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.name = ""
         self.short_descr = ""

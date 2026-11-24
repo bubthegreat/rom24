@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 __author__ = "syn"
 
 import os
@@ -7,6 +9,7 @@ import functools
 import inspect
 import logging
 from typing import *
+from typing import TYPE_CHECKING, ParamSpec
 
 logger = logging.getLogger(__name__)
 
@@ -16,6 +19,33 @@ from rom24 import instance
 from rom24 import stock_rng
 from rom24 import rng_trace
 from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping
+    from typing import Protocol
+
+    from rom24.handler_item import Items
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
+    from rom24.living import Living
+    from rom24.world_classes import ExtraDescrData
+
+    class _FlagSets(Protocol):
+        """The named-flag sets item_flags_from_bits fills (handler_item
+        builds one as a types.SimpleNamespace)."""
+
+        attributes: set[str]
+        restrictions: set[str]
+        weapon: set[str]
+        slots: set[str]
+
+    # argument_parser's result: (type, "number" or "count", which one, the
+    # target: a vnum, an instance id, a word or a set of words).
+    type _ParsedArgument = tuple[str | None, str | None, int | str | None, int | str | set[str] | None]
+    # What object_search and the find_* helpers read: a type, which one (a
+    # number) and the target. argument_parser can give a type of None and
+    # "which one" as digits in a string; nothing joins the two today.
+    type _TargetPackage = tuple[str, str | None, int, int | str | set[str]]
 
 
 # def find_instance_file(
@@ -37,16 +67,16 @@ from rom24.miniboa import terminal
 #         pass
 
 
-def read_forward(pstr, jump=1):
+def read_forward(pstr: str, jump: int = 1) -> str:
     return pstr[jump:]
 
 
-def read_letter(pstr):
+def read_letter(pstr: str) -> tuple[str, str]:
     pstr = pstr.lstrip()
     return pstr[1:], pstr[:1]
 
 
-def old_read_word(pstr, lower=True):
+def old_read_word(pstr: str | None, lower: bool = True) -> tuple[str, str]:
     if not pstr:
         return "", ""
     pstr = pstr.lstrip()
@@ -84,7 +114,7 @@ def old_read_word(pstr, lower=True):
     return pstr.lstrip()[strip:], word.strip()
 
 
-def read_word(pstr, to_lower=True):
+def read_word(pstr: str | None, to_lower: bool = True) -> tuple[str, str]:
     """Split the first word off `pstr` and return (remainder, word).
 
     Like stock one_argument: only the returned word is lowercased (when
@@ -94,7 +124,7 @@ def read_word(pstr, to_lower=True):
     if not pstr:
         return "", ""
 
-    def _cased(word):
+    def _cased(word: str) -> str:
         return word.lower() if to_lower else word
 
     start = None
@@ -138,7 +168,7 @@ def read_word(pstr, to_lower=True):
     return pstr[end:].lstrip(), _cased(pstr[start:end])
 
 
-def read_int(pstr):
+def read_int(pstr: str | None) -> tuple[str, int] | tuple[None, None]:
     if not pstr:
         return None, None
     pstr = pstr.lstrip()
@@ -162,7 +192,7 @@ def read_int(pstr):
         return pstr, number
 
 
-def read_string(pstr):
+def read_string(pstr: str | None) -> tuple[str, str] | tuple[None, None]:
     if not pstr:
         return None, None
     end = pstr.find("~")
@@ -171,7 +201,7 @@ def read_string(pstr):
     return pstr, word.strip()
 
 
-def read_flags(pstr):
+def read_flags(pstr: str | None) -> tuple[str, int] | tuple[None, None]:
     if not pstr:
         return None, None
     pstr, w = read_word(pstr, False)
@@ -199,7 +229,7 @@ def read_flags(pstr):
     return pstr, flags
 
 
-def read_equipment_flags(item, pstr):
+def read_equipment_flags(item: Items, pstr: str | None) -> tuple[str, set[str]] | tuple[None, None]:
     ret_set = {""}
     if not pstr:
         return None, None
@@ -221,7 +251,7 @@ def read_equipment_flags(item, pstr):
     return pstr, ret_set
 
 
-def item_bitvector_flag_str(bits: int, in_type="extra flags"):
+def item_bitvector_flag_str(bits: int, in_type: str = "extra flags") -> str | None:
     if not bits or not in_type:
         return None
     if bits == 0:
@@ -335,7 +365,7 @@ def item_bitvector_flag_str(bits: int, in_type="extra flags"):
             return None
 
 
-def item_flags_from_bits(bits: int, out_data: Any, in_type="wear flags"):
+def item_flags_from_bits(bits: int, out_data: _FlagSets, in_type: str = "wear flags") -> None:
     if not out_data or not bits or not in_type:
         return None
     if bits == 0:
@@ -443,7 +473,7 @@ def item_flags_from_bits(bits: int, out_data: Any, in_type="wear flags"):
             out_data.weapon.update({"poison"})
 
 
-def find_location(ch, arg):
+def find_location(ch: Living, arg: str) -> Room | None:
     # Stock act_wiz.c find_location 761-776. is_number allows a leading
     # sign, and atoi reads it: "+3001" is room 3001, "-1" is no room.
     if is_number(arg):
@@ -451,11 +481,11 @@ def find_location(ch, arg):
         if vnum not in instance.room_templates.keys():
             return None
         else:
-            room_instance = instance.instances_by_room[vnum][0]
-            return instance.rooms[room_instance]
+            room_instance = instance.instances_by_room[vnum][0]  # ty: ignore[invalid-argument-type] instance.py types instances_by_room with str keys, but its keys are room vnums (ints); Row 9 types instance.py
+            return instance.rooms[room_instance]  # ty: ignore[unsound-return] instance.rooms is Dict[str, Any] until Row 9; it holds Room objects
     victim = ch.get_char_world(arg)
     if victim:
-        return victim.in_room
+        return victim.in_room  # ty: ignore[unsound-return] Living is untyped until Row 9: in_room reads as Unknown
     item = ch.get_item_world(arg)
     if item:
         # Stock obj->in_room: set only for an object lying in a room. A
@@ -463,12 +493,12 @@ def find_location(ch, arg):
         # to the holder's room, so read the direct holder instead.
         holder = item.environment
         if holder is not None and holder.is_room:
-            return holder
+            return holder  # ty: ignore[unsound-return] Items is untyped until Row 10: environment reads as Unknown
         return None
     return None
 
 
-def append_file(ch, fp, pstr):
+def append_file(ch: Living, fp: str, pstr: str) -> None:
     """Stock db.c append_file: nothing for an NPC or an empty string, else
     "[%5d] %s: %s\n" with the room vnum (0 for no room)."""
     if ch.is_npc() or not pstr:
@@ -486,14 +516,14 @@ def append_file(ch, fp, pstr):
         f.write(pstr + "\n")
 
 
-def read_to_eol(pstr):
+def read_to_eol(pstr: str) -> tuple[str, str]:
     locate = pstr.find("\n")
     if locate == -1:
         locate = len(pstr)
     return pstr[locate + 1 :], pstr[:locate]
 
 
-def old_is_name(arg, name):
+def old_is_name(arg: str, name: str) -> bool:
     name, tmp = read_word(name)
     if not arg:
         return False
@@ -504,7 +534,7 @@ def old_is_name(arg, name):
     return False
 
 
-def is_name(string, namelist):
+def is_name(string: str | None, namelist: str | None) -> bool:
     """Stock handler.c is_name: True when every word of `string` is a
     prefix of some word in `namelist` (case-insensitive; quoted words count
     as one, as one_argument reads them). Stock also returns True as soon as
@@ -532,7 +562,7 @@ def is_name(string, namelist):
                 break
 
 
-def is_exact_name(string, namelist):
+def is_exact_name(string: str | None, namelist: str | None) -> bool:
     """Whole-word, case-insensitive match of `string` against the
     space-separated `namelist`. Mirrors stock handler.c is_exact_name, used by
     note.c's is_note_to to match a note's recipient list ("all", "immortal",
@@ -551,7 +581,7 @@ def is_exact_name(string, namelist):
     return False
 
 
-def c_div(a, b):
+def c_div(a: int, b: int) -> int:
     """Integer division that truncates toward zero, like C's `/` operator.
 
     Python's `//` floors toward negative infinity. C's integer division
@@ -565,11 +595,11 @@ def c_div(a, b):
     return q if (a >= 0) == (b >= 0) else -q
 
 
-def _macro_arg(arg):
-    return arg() if callable(arg) else arg
+def _macro_arg(arg: int | Callable[[], int]) -> int:
+    return arg() if callable(arg) else arg  # ty: ignore[invalid-explicit-return] ty reads callable(arg) as maybe a callable int subclass, whose call gives object; arg is an int or a zero-argument roll
 
 
-def c_umin(a, b):
+def c_umin(a: int | Callable[[], int], b: int | Callable[[], int]) -> int:
     """Stock UMIN as the macro runs it (merc.h 1801):
     ``((a) < (b) ? (a) : (b))``. The chosen argument is evaluated a second
     time. Pass an argument with a side effect (a roll) as a zero-argument
@@ -578,7 +608,7 @@ def c_umin(a, b):
     return _macro_arg(a) if _macro_arg(a) < _macro_arg(b) else _macro_arg(b)
 
 
-def c_umax(a, b):
+def c_umax(a: int | Callable[[], int], b: int | Callable[[], int]) -> int:
     """Stock UMAX as the macro runs it (merc.h 1802):
     ``((a) > (b) ? (a) : (b))``. As c_umin: a callable argument runs again
     when chosen (magic.c 1973, 2004, 2965)."""
@@ -590,18 +620,18 @@ BUF_SIZES = (16, 32, 64, 128, 256, 1024, 2048, 4096, 8192, 16384)
 BASE_BUF = 1024  # recycle.h 36
 
 
-def _buf_get_size(val):
+def _buf_get_size(val: int) -> int:
     """Stock recycle.c get_size (509-520): the first size >= val, or -1."""
     return next((size for size in BUF_SIZES if size >= val), -1)
 
 
-def _stock_strlen(text):
+def _stock_strlen(text: str) -> int:
     """strlen of text as stock holds it: the colour pass gives back stock's
     characters (the port's "[[" is stock's "["; with settings.COLOR_CODES
     on, a code counts as what it sends), and each line end is stock's
     "\\n\\r", 2 characters."""
-    text = terminal.color_convert(text.replace("\n\r", "\n").replace("\r\n", "\n"), "pyom", "ansi")
-    return len(text) + text.count("\n")
+    text = terminal.color_convert(text.replace("\n\r", "\n").replace("\r\n", "\n"), "pyom", "ansi")  # ty: ignore[unsound-assignment] miniboa is untyped until Row 13; color_convert gives back a str for a str
+    return len(text) + text.count("\n")  # ty: ignore[unsound-return] text is a str (see above)
 
 
 class Buffer:
@@ -610,7 +640,13 @@ class Buffer:
     stops at 16384 characters (MAX_BUF, recycle.h 34) where stock's does
     (owner, 2026-11-23; parity wave 6 Task 1b)."""
 
-    def __init__(self):
+    size: int
+    overflow: bool
+    length: int
+    _parts: list[str]
+    _tail: str
+
+    def __init__(self) -> None:
         self.size = _buf_get_size(BASE_BUF)
         self.overflow = False  # BUFFER_OVERFLOW
         self.length = 0  # stock's strlen of the text
@@ -620,7 +656,7 @@ class Buffer:
         # code or a line end, so only this end can join the next add's text.
         self._tail = ""
 
-    def add(self, text):
+    def add(self, text: str) -> bool:
         """Stock add_buf: keep text only while the whole stays under the
         size (+ 1 for the NUL), growing one size at a time. Past 16384 the
         buffer overflows: bug() names the size it had before this add, and
@@ -650,7 +686,7 @@ class Buffer:
         self._tail = tail[cut:]
         return True
 
-    def clear(self):
+    def clear(self) -> None:
         """Stock clear_buf: empty, and BUFFER_SAFE again; the size stays."""
         self._parts = []
         self._tail = ""
@@ -658,7 +694,7 @@ class Buffer:
         self.overflow = False
 
     @property
-    def string(self):
+    def string(self) -> str:
         """Stock buf_string."""
         return "".join(self._parts)
 
@@ -676,7 +712,7 @@ _P = ParamSpec("_P")
 
 
 def _trace_fields(
-    names: tuple[str, ...], args: tuple[object, ...], kwargs: dict[str, object]
+    names: tuple[str, ...], args: tuple[object, ...], kwargs: Mapping[str, object]
 ) -> tuple[int | str, int | str]:
     """The trace line's a and b: the body's arguments in the body's own
     parameter order, given by position or by name, and "-" for each one the
@@ -718,7 +754,7 @@ def _traced(op: str) -> Callable[[Callable[_P, int]], Callable[_P, int]]:
 
 
 @_traced("mm")
-def number_mm():
+def number_mm() -> int:
     """Stock db.c number_mm (3053-3077): `return random() >> 6;`, glibc's
     random() (OLD_RAND is not defined). Every stock roll draws through
     here. stock_rng.calls counts the calls, like the harness patch's
@@ -727,7 +763,7 @@ def number_mm():
     return stock_rng.random() >> 6
 
 
-def _not_ints(name, *values):
+def _not_ints(name: str, *values: object) -> TypeError:
     """The error for a helper given an argument that is not an int.
 
     Stock's helpers take C ints. Python's random.randint raised TypeError
@@ -738,7 +774,7 @@ def _not_ints(name, *values):
 
 
 @_traced("range")
-def number_range(a, b):
+def number_range(a: int, b: int) -> int:
     """Stock db.c number_range (2954-2971): uniform over [a, b] inclusive.
 
     - ``a == 0 and b == 0`` returns 0, and ``b <= a`` returns ``a``, with
@@ -764,7 +800,7 @@ def number_range(a, b):
 
 
 @_traced("percent")
-def number_percent():
+def number_percent() -> int:
     """Stock db.c number_percent (2979-2986): 1..100. It draws exactly as
     number_range(1, 100) does."""
     while True:
@@ -774,7 +810,7 @@ def number_percent():
 
 
 @_traced("door")
-def number_door():
+def number_door() -> int:
     """Stock db.c number_door (2994-3001): a door, 0..5. It draws exactly
     as number_range(0, 5) does."""
     while True:
@@ -784,7 +820,7 @@ def number_door():
 
 
 @_traced("bits")
-def number_bits(width):
+def number_bits(width: int) -> int:
     """Stock db.c number_bits (3004-3007): the low `width` bits of one
     number_mm(). number_bits(0) still draws, and is always 0."""
     if not isinstance(width, int):
@@ -793,7 +829,7 @@ def number_bits(width):
 
 
 @_traced("dice")
-def dice(number, size):
+def dice(number: int, size: int) -> int:
     """Stock db.c dice (3083-3098): size 0 is always 0, size 1 is always
     `number`, with no draw either way. Otherwise `number` rolls of
     number_range(1, size); zero dice draw nothing."""
@@ -810,7 +846,7 @@ def dice(number, size):
 
 
 @_traced("fuzzy")
-def number_fuzzy(number):
+def number_fuzzy(number: int) -> int:
     """Stock db.c number_fuzzy (2938-2947): number_bits(2) is 0 -> one
     less, 3 -> one more, else unchanged; never below 1."""
     if not isinstance(number, int):
@@ -823,7 +859,7 @@ def number_fuzzy(number):
     return max(1, number)
 
 
-def number_argument(argument):
+def number_argument(argument: str | None) -> tuple[int, str]:
     """Stock interp.c number_argument (663-683): "14.foo" gives 14 and
     "foo". The text before the first dot is read with atoi, so "all.x" is
     0, "-1.x" is -1 and ".x" is 0; no dot gives 1 and the whole argument."""
@@ -836,7 +872,7 @@ def number_argument(argument):
 
 
 # * Pick off a "N*item" multiplier (used by buy), per stock mult_argument.
-def mult_argument(argument):
+def mult_argument(argument: str | None) -> tuple[int, str]:
     """Stock interp.c mult_argument (687-709): "5*torch" gives 5 and
     "torch", with atoi on the text before the first "*" ("+5" is 5, "x"
     is 0); no "*" gives 1 and the whole argument."""
@@ -849,7 +885,7 @@ def mult_argument(argument):
 
 
 # * Simple linear interpolation.
-def interpolate(level, value_00, value_32):
+def interpolate(level: int, value_00: int, value_32: int) -> int:
     # value_32 - value_00 is negative at nearly every call site (e.g. thac0
     # improves toward 0 and below as level rises, AC improves toward
     # negative), so level * (value_32 - value_00) is usually negative.
@@ -858,14 +894,14 @@ def interpolate(level, value_00, value_32):
     return value_00 + c_div(level * (value_32 - value_00), 32)
 
 
-def mass_replace(pstr, pdict):
+def mass_replace(pstr: str, pdict: dict[str, str]) -> str:
     for k, v in pdict.items():
         if v:
             pstr = pstr.replace(k, v)
     return pstr
 
 
-def set_title(ch, title):
+def set_title(ch: Pc, title: str) -> None:
     if ch.is_npc():
         return
     # Stock set_title() does the leading-space logic below. The port moved
@@ -875,10 +911,10 @@ def set_title(ch, title):
     ch.title = title
 
 
-last_pc_id = 0
+last_pc_id: int = 0
 
 
-def get_pc_id():
+def get_pc_id() -> int:
     """Stock recycle.c get_pc_id: the current time, or one more than the
     last id when the clock has not passed it, so no two player characters
     share an id (do_quit's duplicate check matches on it)."""
@@ -888,10 +924,10 @@ def get_pc_id():
     return val
 
 
-last_mob_id = 0
+last_mob_id: int = 0
 
 
-def get_mob_id():
+def get_mob_id() -> int:
     """Stock recycle.c get_mob_id: ++last_mob_id, a plain counter."""
     global last_mob_id
     last_mob_id += 1
@@ -899,7 +935,7 @@ def get_mob_id():
 
 
 # * Get an extra description from a list.
-def get_extra_descr(name, edlist):
+def get_extra_descr(name: str, edlist: list[ExtraDescrData] | None) -> str | None:
     # Stock db.c get_extra_descr (2052-2060) matches with is_name: each word
     # of `name` must prefix a keyword. A substring test matched "laq" to
     # "plaque", and an empty name matched every keyword.
@@ -911,7 +947,7 @@ def get_extra_descr(name, edlist):
     return None
 
 
-def is_number(arg):
+def is_number(arg: str | None) -> bool:
     """Stock interp.c is_number (640-656): an optional leading + or -, then
     one or more digits only."""
     if not arg:
@@ -921,7 +957,7 @@ def is_number(arg):
     return all(c in "0123456789" for c in arg)
 
 
-def atoi(arg):
+def atoi(arg: str | None) -> int:
     """C atoi: skip leading white space, read an optional sign and then the
     digits up to the first non-digit. No digits reads as 0. Only C's
     isspace and isdigit count (ASCII): "\u0663" (Arabic-Indic three) is 0."""
@@ -929,7 +965,7 @@ def atoi(arg):
     return int(match.group(1)) if match else 0
 
 
-def smash_tilde(text):
+def smash_tilde(text: str) -> str:
     """Stock db.c smash_tilde (3116-3125): every '~' becomes '-'."""
     return text.replace("~", "-")
 
@@ -948,7 +984,13 @@ def capitalize(text: str) -> str:
     return lowered[:1].translate(_ASCII_UPPER) + lowered[1:]
 
 
-def argument_parser(arg_string):
+# argument_parser, object_search and the find_* helpers are dead legacy
+# code: nothing calls them. ty finds real faults in them (object_search's
+# default target_package is None; instance.py types its int-keyed dicts
+# with str keys; find_item looks up instance.items[None]). Their
+# suppressions say "dead code". The wave-7 backlog ("Found in wave 7") has
+# the fix: delete them.
+def argument_parser(arg_string: str | None) -> _ParsedArgument | None:
     if not arg_string:
         return None
 
@@ -982,7 +1024,7 @@ def argument_parser(arg_string):
                 atype = "number_compound"
             else:
                 atype = "count_compound"
-            compound_set = set({})
+            compound_set: set[str] = set({})
             if '"' in target:
                 target = target.replace('"', "")
             else:
@@ -998,7 +1040,7 @@ def argument_parser(arg_string):
                 atype = "number_compound"
             else:
                 atype = "count_compound"
-            compound_set = set({})
+            compound_set: set[str] = set({})
             compound, word = read_word(target, True)
             compound_set |= {word}
             while len(compound) > 0:
@@ -1031,7 +1073,7 @@ def argument_parser(arg_string):
         return atype, None, arg_num, arg_string
 
     elif re.match("^[a-zA-Z ]*$", arg_string):
-        compound_set = set({})
+        compound_set: set[str] = set({})
         compound, word = read_word(arg_string, True)
         compound_set |= {word}
         while len(compound) > 0:
@@ -1048,8 +1090,8 @@ def argument_parser(arg_string):
 
 
 def object_search(
-    ch, template: bool = False, obj_type: str = None, target_package: tuple = None
-):
+    ch: Living, template: bool = False, obj_type: str | None = None, target_package: _TargetPackage | None = None
+) -> Living | Items | Room | None:
     if not obj_type:
         try:
             return find_character(ch, template, target_package)
@@ -1070,8 +1112,8 @@ def object_search(
         return find_item(ch, template, target_package)
 
 
-def find_character(ch, template, target_package):
-    atype, num_or_count, arg_num, target = target_package
+def find_character(ch: Living, template: bool, target_package: _TargetPackage | None) -> Living | None:
+    atype, num_or_count, arg_num, target = target_package  # ty: ignore[not-iterable] dead code: object_search's default target_package is None, and unpacking it raises TypeError
     if ch.in_room:
         room_inventory_list = [
             npc_id
@@ -1080,32 +1122,32 @@ def find_character(ch, template, target_package):
         ]
         if room_inventory_list:
             try:
-                return instance.characters[room_inventory_list[arg_num - 1]]
+                return instance.characters[room_inventory_list[arg_num - 1]]  # ty: ignore[unsound-return] dead code: instance.characters is Dict[str, Any] until Row 9
             except:
                 room_inventory_list = None
         else:
-            npc_id = instance.instances_by_npc[target][arg_num - 1]
+            npc_id = instance.instances_by_npc[target][arg_num - 1]  # ty: ignore[invalid-argument-type] dead code: instance.py types instances_by_npc with str keys, but its keys are vnums
             if npc_id:
-                return instance.characters[npc_id]
+                return instance.characters[npc_id]  # ty: ignore[unsound-return] dead code: instance.characters is Dict[str, Any] until Row 9
 
 
-def find_room(ch, template, target_package):
-    atype, num_or_count, arg_num, target = target_package
+def find_room(ch: Living, template: bool, target_package: _TargetPackage | None) -> Room | None:
+    atype, num_or_count, arg_num, target = target_package  # ty: ignore[not-iterable] dead code: object_search's default target_package is None, and unpacking it raises TypeError
     if isinstance(target, int):
         try:
-            room_id = instance.instances_by_room[target][arg_num - 1]
-            return instance.rooms[room_id]
+            room_id = instance.instances_by_room[target][arg_num - 1]  # ty: ignore[invalid-argument-type] dead code: instance.py types instances_by_room with str keys, but its keys are vnums
+            return instance.rooms[room_id]  # ty: ignore[unsound-return] dead code: instance.rooms is Dict[str, Any] until Row 9
         except:
             pass
         try:
-            return instance.rooms[target]
+            return instance.rooms[target]  # ty: ignore[invalid-argument-type, unsound-return] dead code: instance.rooms is Dict[str, Any] until Row 9, but its keys are ids (ints)
         except:
             return None
 
 
-def find_item(ch, template, target_package):
+def find_item(ch: Living, template: bool, target_package: _TargetPackage | None) -> Items | None:
     # TODO change instance dicts to ordered dicts to support searches with predictable results.
-    atype, num_or_count, arg_num, target = target_package
+    atype, num_or_count, arg_num, target = target_package  # ty: ignore[not-iterable] dead code: object_search's default target_package is None, and unpacking it raises TypeError
 
     combined_inventory = ch.inventory + ch.in_room.items
 
@@ -1117,14 +1159,14 @@ def find_item(ch, template, target_package):
                 if instance.items[item_id].vnum == target
             ][arg_num - 1]
             if final_item:
-                return final_item
+                return final_item  # ty: ignore[unsound-return] dead code: instance.items holds Any until Row 9
         elif ch.is_immortal():
-            item_id = instance.instances_by_item[target][arg_num - 1]
-            return instance.items.get(item_id, None)
+            item_id = instance.instances_by_item[target][arg_num - 1]  # ty: ignore[invalid-argument-type] dead code: instance.py types instances_by_item with str keys, but its keys are vnums
+            return instance.items.get(item_id, None)  # ty: ignore[unsound-return] dead code: instance.items holds Any until Row 9
         else:
             return None
     elif "instance" in atype:
-        return instance.items.get(target, None)
+        return instance.items.get(target, None)  # ty: ignore[unsound-return] dead code: instance.items holds Any until Row 9
     elif "number" in atype:
         pass
     else:
@@ -1132,12 +1174,12 @@ def find_item(ch, template, target_package):
             if ch.is_immortal():
                 try:
                     # temp
-                    return instance.items[None]
+                    return instance.items[None]  # ty: ignore[invalid-argument-type, unsound-return] dead code: the 'temp' key None is never in instance.items; the KeyError gives None below
                 except:
                     return None
 
 
-def to_integer(s: str):
+def to_integer(s: str) -> int:
     try:
         return int(s)
     except ValueError:
