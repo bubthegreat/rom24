@@ -861,8 +861,16 @@ def _free_unplaced_character(ch):
     objects/affects and the struct itself. Mirror that: extract every
     carried item, remove the character from its room ONLY if it is really
     a member there, then unregister it.
+
+    Only a character that global_instances still files under its own id
+    is freed. Stock free_char returns at once for a character it already
+    freed (IS_VALID, recycle.c 349-350; INVALIDATE, 379). An earlier
+    login's Pc whose first free raised keeps the same instance id as the
+    next login's Pc, which the game now files under that id. Its second
+    free must not extract the new Pc's objects, take it out of its room,
+    or unregister it (wave-7 backlog Robustness 7).
     """
-    if getattr(ch, "instance_id", None) not in instance.global_instances:
+    if ch is None or instance.global_instances.get(getattr(ch, "instance_id", None)) is not ch:
         return
     for item_id in ch.inventory[:]:
         item = instance.global_instances.get(item_id)

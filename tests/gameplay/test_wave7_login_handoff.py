@@ -185,6 +185,18 @@ def _saved_player_with_gear(logins, name):
     _quit(d)
 
 
+def _saved_player_carrying(logins, name, count):
+    """A finished character with a pfile, logged out, that carries only
+    `count` small swords."""
+    d = logins()
+    ch = _enter_game(d, name)
+    for item_id in list(ch.inventory):
+        instance.items[item_id].extract()
+    for _ in range(count):
+        spawn_item(SWORD, ch)
+    _quit(d)
+
+
 def _at_the_motd(logins, name):
     """A connection that logs `name` in and waits at the MOTD."""
     d = logins()
@@ -276,6 +288,62 @@ def test_a_second_free_of_the_old_pc_leaves_the_new_login_alone(
     _quit(d)
 
 
+def test_a_second_free_of_an_old_pc_that_kept_nothing_leaves_the_new_login_alone(
+    logins, monkeypatch, discord
+):
+    """Test 1's steps for a character that carries nothing, so the new
+    login keeps no object and the old Pc is never made inert: it keeps
+    its instance id. Its second free must still leave the new Pc, which
+    the game now files under that same id, on the char list, in
+    global_instances and in its room. Stock free_char frees only the
+    character it is given (recycle.c 342-381), and returns at once for one
+    it has already freed (IS_VALID, 349-350); the port frees only the Pc
+    that global_instances still files under the Pc's own id."""
+    _saved_player_carrying(logins, "Pauper", 0)
+    first = _at_the_motd(logins, "Pauper")
+    old = first.character
+    pc_id = old.instance_id
+    assert old.inventory == []
+
+    # The first free raises before it frees anything: the old Pc stays
+    # registered, and keeps its id.
+    real_free = comm._free_unplaced_character
+    calls = []
+
+    def free_raises_at_once(ch):
+        calls.append(ch)
+        if len(calls) == 1:
+            raise RuntimeError("the free failed at once")
+        return real_free(ch)
+
+    monkeypatch.setattr(comm, "_free_unplaced_character", free_raises_at_once)
+    first.active = False  # the client's read failed (miniboa marks it)
+    comm.process_input()  # the input pass closes it (close_lost_socket)
+    assert first not in merc.descriptor_list
+    assert first.character is old
+    assert instance.global_instances.get(pc_id) is old
+    (post,) = discord.drain()
+    assert "RuntimeError: the free failed at once" in post
+
+    d = _log_in(logins, "Pauper")
+    new = d.character
+    assert new.instance_id == pc_id
+    assert old.instance_id == pc_id  # nothing was kept: no handoff
+    assert _registered(new)
+    room = new.in_room
+    assert pc_id in room.inventory
+
+    comm.close_socket(first)  # the second free of the old Pc
+    assert [ch for ch in calls if ch is old] == [old, old]
+
+    assert _registered(new)
+    assert new.in_room is room
+    assert pc_id in room.inventory
+    assert first.character is None
+    assert discord.drain() == [post]  # drain() lists every post so far
+    _quit(d)
+
+
 # --- Robustness 7, path 2: a late Pc.__del__ of the old Pc ------------------
 
 
@@ -317,18 +385,6 @@ def test_a_late_del_of_the_old_pc_leaves_the_new_login_alone(
 
 
 # --- Robustness 8: one failed extract does not stop the free ----------------
-
-
-def _saved_player_carrying(logins, name, count):
-    """A finished character with a pfile, logged out, that carries only
-    `count` small swords."""
-    d = logins()
-    ch = _enter_game(d, name)
-    for item_id in list(ch.inventory):
-        instance.items[item_id].extract()
-    for _ in range(count):
-        spawn_item(SWORD, ch)
-    _quit(d)
 
 
 def test_one_failed_extract_does_not_stop_the_nanny_free(logins, monkeypatch, discord):
