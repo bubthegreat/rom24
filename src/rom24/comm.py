@@ -351,33 +351,47 @@ def write_to_buffer(d, txt, *args, **kwargs):
     are never measured and never refused.
 
     Stock closes the descriptor when the text would make its buffer reach
-    32000 characters (1481-1489), and never adds that text. The port
-    measures its whole pending queue (the unsent backlog and this pass's
-    text; owner, 2026-10-14) and the text as it will be queued: a "\\n"
-    is queued as "\\r\\n", 2 characters, as stock's "\\n\\r" counts 2.
-    Nothing more goes to a descriptor once it overflows (_overflow)."""
+    32000 characters (1481-1489), and never adds that text. The leading
+    line break is already in the buffer then, so close_socket's flush
+    sends it. The port measures its whole pending queue (the unsent
+    backlog and this pass's text; owner, 2026-10-14) and the text as it
+    will be queued: a "\\n" is queued as "\\r\\n", 2 characters, as
+    stock's "\\n\\r" counts 2. Nothing more goes to a descriptor once it
+    overflows (_overflow)."""
     if getattr(d, "overflowed", False):
         return  # stock freed it (close_socket, free_descriptor): nothing more goes to it
     if not isinstance(txt, str) or not txt or txt.startswith(IAC):
         d.raw_send(txt, *args, **kwargs)
         return
+    lead = ""
     if not _queued_output(d):
         # Nothing is waiting, so a snooper has seen everything before this.
         d.snoop_text = []
         if not getattr(d, "fcommand", False):
-            txt = "\n" + txt
+            lead = "\n"
+    txt = lead + txt
     # A real TelnetClient converts the text once, here; it is measured and
     # queued as the same string. A test double has no conversion.
     encode = getattr(d, "encode_for_queue", None)
     queued = encode(txt, *args, **kwargs) if encode is not None else txt
-    if _queued_output(d) + len(queued) >= OUTPUT_CAP:
+    overflow = _queued_output(d) + len(queued) >= OUTPUT_CAP
+    if overflow and not lead:
         _overflow(d)
         return
+    if overflow:
+        # Stock puts its "\n\r" into the empty buffer before the length
+        # check (1471-1476, then 1481), so close_socket's flush (966-967)
+        # still sends it, and a snooper sees it (1290-1296). Only the text
+        # is dropped.
+        txt = lead
+        queued = encode(txt, *args, **kwargs) if encode is not None else txt
     d.snoop_text.append(txt)
     if encode is not None:
         d.queue_encoded(queued)  # TelnetClient.send's own last step
     else:
         d.raw_send(txt, *args, **kwargs)
+    if overflow:
+        _overflow(d)
 
 
 def _overflow(d):

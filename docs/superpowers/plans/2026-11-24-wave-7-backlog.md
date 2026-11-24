@@ -30,7 +30,6 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 
 - Task 1: hold reorders room/echo lines in an overflow pass (ruled above).
 - Task 1: comm.py:331 and test_wave4_network.py:785 cite comm.c 1484; the check is 1485, bug() 1487, close_socket 1488.
-- Task 1: empty-buffer overflow — stock queues "\n\r" first, so close_socket's flush sends it; port queues nothing (only for a text >= 31,998 into an empty queue).
 - Task 1: report Concern 1 wrong — EAGAIN in socket_send is caught as socket.error, logs SEND error, deactivates, close_lost_socket saves (telnet.py:407-410, comm.py:182-184).
 - Task 1: no overflow test on a real OS socket; no test where a page_to_char page itself overflows.
 - Task 1b: DEPLOYMENT.md:204 "logs it once, when it fills" → once each time it fills (clear_buf resets state).

@@ -8,12 +8,114 @@ The port sends every line end as "\\r\\n" (ruled 2026-10-12, Task 8 fix
 round 1). So stock's "\\n\\r" is "\\r\\n" in the bytes below.
 """
 
+import pytest
 from test_wave6_output_cap import (  # noqa: F401  (wire and wired_pc are fixtures)
+    CAP,
+    OTHER_ROOM,
+    OVERFLOW,
+    _closed,
+    _line,
     wire,
     wired_pc,
 )
 
+from rom24 import comm, update
 from rom24.miniboa.telnet import TelnetClient
+
+
+# --- Task 1: the overflow of a text into an empty queue -------------------
+
+
+@pytest.mark.parametrize(
+    "fcommand, sent",
+    [
+        (False, b"\r\n"),  # stock's leading "\n\r" is in the buffer at the close
+        (True, b""),  # a line read this pass: no leading line, an empty buffer
+    ],
+)
+def test_an_overflow_into_an_empty_queue_flushes_stocks_leading_line_break(
+    wired_pc, discord, caplog, fcommand, sent
+):
+    """Stock write_to_buffer: "\\n\\r" goes into the empty buffer first
+    (comm.c 1471-1476). Then the text would reach 32000, so stock calls
+    close_socket (1485-1488), whose flush writes the buffer (966-967).
+    With fcommand set, the buffer stays empty, and close_socket writes
+    nothing (outtop is 0)."""
+    pc, d, watcher = wired_pc
+    d.fcommand = fcommand
+    assert d.queued_output() == 0
+    d.send("x" * CAP)
+    assert _closed(pc, d)
+    assert caplog.text.count(OVERFLOW) == 1
+    assert d.sock.bytes() == sent
+    assert d.queued_output() == 0
+    assert "Revb has lost his link." in watcher.desc.send_buffer
+    assert discord.drain() == []
+
+
+def test_a_snooper_sees_the_leading_line_break_of_an_overflow(wire, discord, caplog):
+    """Stock close_socket's flush runs process_output (966-967), and its
+    snoop sends the name, "> " and the buffer (1290-1296): the "\\n\\r".
+    Then the snooper hears that the victim left (969-970)."""
+    pc, d = wire("Revb", 8)
+    imm, dsn = wire("Snoopy", 9, room=OTHER_ROOM, level=60)
+    d.snoop_by = dsn
+    d.fcommand = False
+    dsn.fcommand = False
+    pc.send("x" * CAP)
+    assert _closed(pc, d)
+    assert d.sock.bytes() == b"\r\n"
+    assert dsn.send_buffer == "\r\nRevb> \r\nYour victim has left the game.\r\n"
+    assert caplog.text.count(OVERFLOW) == 1
+    assert discord.drain() == []
+
+
+def test_a_held_overflow_into_an_empty_queue_flushes_the_line_break_at_the_close(
+    wired_pc, discord, caplog, monkeypatch
+):
+    """In the update pass the close waits until the pass ends (the port's
+    hold). The "\\n\\r" stock put into the buffer is still what the close
+    sends, and nothing written after the overflow."""
+    pc, d, watcher = wired_pc
+
+    def pulse_once():
+        pc.send("x" * CAP)  # overflows; the input pass cleared fcommand (comm.c 733)
+        pc.send("You are hungry.\n")  # goes nowhere
+
+    monkeypatch.setattr(update, "pulse_once", pulse_once)
+    comm.game_pulse()
+    assert _closed(pc, d)
+    assert d.sock.bytes() == b"\r\n"
+    assert b"Revb has lost his link." in watcher.desc.sock.bytes()
+    assert caplog.text.count(OVERFLOW) == 1
+    assert discord.drain() == []
+
+
+# --- Task 1: a page that itself overflows ---------------------------------
+
+
+def test_a_page_that_overflows_closes_the_link_when_the_line_ends(wired_pc, discord, caplog):
+    """`help` pages its text (page_to_char, show_string). Its first page
+    would make the queue reach 32000, so the descriptor closes once the
+    line is done (the port's hold; stock closes inside write_to_buffer).
+    The page is never queued, the output before it still goes out
+    (close_socket's flush, comm.c 966-967), the rest of the text is
+    dropped with the descriptor, and the character is link-dead.
+
+    Stock's flush also writes "[Hit Return to continue]" here, as the
+    pager is still set (1223-1224). The port does not yet: see "Found in
+    wave 7" in the wave-7 backlog. This test allows both."""
+    pc, d, watcher = wired_pc
+    pc.lines = 3  # the help's first page is far over 10 characters
+    before = b"x" * (CAP - 10)
+    d.queue_output(before.decode())
+    _line(d, "help")
+    assert _closed(pc, d)
+    assert d.showstr_point is None
+    assert d.sock.bytes() in (before, before + b"[Hit Return to continue]\r\n")
+    assert "Revb has lost his link." in watcher.desc.send_buffer
+    assert caplog.text.count(OVERFLOW) == 1
+    assert discord.drain() == []
 
 
 # --- Task 1: TelnetClient.send and write_to_buffer queue the same way -----
