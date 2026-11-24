@@ -17,6 +17,8 @@ from rom24.miniboa import terminal
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
     from rom24.living import Descriptor, Living
     from rom24.nanny import CharDummy
 
@@ -305,14 +307,14 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
     if not victim.is_npc() and victim.act.is_set(merc.PLR_THIEF):
         buf += "(THIEF) "
 
-    if victim.is_npc() and victim.position == victim.start_pos and victim.long_descr:  # ty: ignore[missing-attribute] only an NPC gets here (victim.is_npc() first): Npc sets it; a Pc would raise AttributeError, as before
+    if victim.is_npc() and victim.position == cast("Npc", victim).start_pos and victim.long_descr:  # Npc: victim.is_npc() first (see Living.is_npc)
         # Stock 265-270 sends the long description as it is: area text
         # ends in a newline (db.c fread_string keeps it), and stock adds
         # none. `string` can set it, so it goes in as typed.
         buf += terminal.as_typed(victim.long_descr)
         # PLR_OMNI is ACT_GAIN's bit: a player's only.
         if not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI) and buf.endswith("\n"):
-            buf = buf[:-1] + "(%d)\n" % victim.vnum  # ty: ignore[missing-attribute] only an NPC gets here (victim.is_npc() first): Npc sets it; a Pc would raise AttributeError, as before
+            buf = buf[:-1] + "(%d)\n" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
         ch.send(buf)
         return
 
@@ -325,7 +327,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
         and victim.position == merc.POS_STANDING
         and not ch.on
     ):
-        buf += terminal.as_typed(victim.title)  # ty: ignore[missing-attribute] only a Pc gets here (not victim.is_npc() first): Pc has title; an NPC would raise AttributeError, as before
+        buf += terminal.as_typed(cast("Pc", victim).title)  # Pc: not victim.is_npc() above (see Living.is_npc)
 
     # A missing furniture id reads as no furniture (stock never has one).
     on_item = instance.items.get(victim.on) if victim.on else None
@@ -392,7 +394,7 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
     # (buf[0] = UPPER(buf[0])). str.capitalize() lower-cased the rest.
     buf = buf[:1].upper() + buf[1:]
     if victim.is_npc() and not ch.is_npc() and ch.act.is_set(merc.PLR_OMNI):
-        buf += "(%s)" % victim.vnum  # ty: ignore[missing-attribute] only an NPC gets here (victim.is_npc() first): Npc sets it; a Pc would raise AttributeError, as before
+        buf += "(%s)" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
     ch.send(buf + "\n")
     return
 
@@ -458,7 +460,7 @@ def show_char_to_char_1(victim: Living, ch: Living) -> None:
     ):
         ch.send("\nYou peek at the inventory:\n")
         if ch.is_pc:
-            ch.check_improve("peek", True, 4)  # ty: ignore[missing-attribute] only a Pc gets here (ch.is_pc): Pc has check_improve; an NPC would raise AttributeError, as before
+            cast("Pc", ch).check_improve("peek", True, 4)  # Pc: ch.is_pc above (see Living.is_npc)
         show_list_to_char(victim.inventory, ch, True, True)
     return
 

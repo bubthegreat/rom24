@@ -28,6 +28,8 @@ if TYPE_CHECKING:
     from typing import Protocol
 
     from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.nanny import CharDummy
 
@@ -110,19 +112,19 @@ class Grouping:
         if not ch.is_npc():
             return False
         if not victim.is_npc():
-            return bool(ch.off_flags.is_set(merc.ASSIST_PLAYERS))  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags; a Pc would raise AttributeError, as before
+            return bool(cast("Npc", ch).off_flags.is_set(merc.ASSIST_PLAYERS))  # Npc: is_npc() above (see Living.is_npc)
         if ch.is_affected(merc.AFF_CHARM):
             return False
-        if ch.off_flags.is_set(merc.ASSIST_ALL):  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags; a Pc would raise AttributeError, as before
+        if cast("Npc", ch).off_flags.is_set(merc.ASSIST_ALL):  # Npc: is_npc() above (see Living.is_npc)
             return True
         if ch.group and ch.group == victim.group:
             return True
-        if ch.off_flags.is_set(merc.ASSIST_VNUM) and ch.vnum == victim.vnum:  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags and vnum; a Pc would raise AttributeError, as before
+        if cast("Npc", ch).off_flags.is_set(merc.ASSIST_VNUM) and cast("Npc", ch).vnum == cast("Npc", victim).vnum:  # Npc: ch and victim, is_npc() above (see Living.is_npc)
             return True
-        if ch.off_flags.is_set(merc.ASSIST_RACE) and ch.race == victim.race:  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags; a Pc would raise AttributeError, as before
+        if cast("Npc", ch).off_flags.is_set(merc.ASSIST_RACE) and ch.race == victim.race:  # Npc: is_npc() above (see Living.is_npc)
             return True
         if (
-            ch.off_flags.is_set(merc.ASSIST_ALIGN)  # ty: ignore[missing-attribute] only an NPC gets here (the is_npc() checks above): Npc sets off_flags; a Pc would raise AttributeError, as before
+            cast("Npc", ch).off_flags.is_set(merc.ASSIST_ALIGN)  # Npc: is_npc() above (see Living.is_npc)
             and not ch.act.is_set(merc.ACT_NOALIGN)
             and not victim.act.is_set(merc.ACT_NOALIGN)
             and (
@@ -450,9 +452,29 @@ class Living(
     def send(self, pstr: str) -> None:
         pass
 
-    # The ACT_IS_NPC bit: 1 or 0.
     @override
     def is_npc(self) -> int:
+        """The ACT_IS_NPC bit: 1 or 0.
+
+        The invariant: ACT_IS_NPC is set if and only if the character is an
+        Npc. So after an is_npc() or is_pc test, code reads the class's own
+        attributes through cast("Npc", ch) or cast("Pc", ch). The evidence
+        (wave 7 Task 9 review):
+        - Every mob template has the bit: all 986 in src/areas/*/mobiles.json
+          (checked by script).
+        - An Npc is made only from a template (object_creator.create_mobile)
+          or by from_json from a saved Npc.
+        - Pc.__init__ clears the bit (`self.is_pc = True`).
+        - nanny.PfileView rejects a pfile whose act holds the bit.
+        - The "npc" flag is not settable (act_flags.json, plr_flags.json),
+          so do_flags never clears it from an Npc.
+        One way breaks it: do_flags, like stock do_flag (flags.c 215-232),
+        keeps a set bit that is not settable but still sets an unset one.
+        So an immortal's `flag char <player> plr + npc` gives a Pc the bit.
+        That Pc then reads Npc attributes and raises AttributeError, as it
+        did before the casts (a cast does nothing at run time; stock would
+        read the player's NULL pIndexData).
+        """
         return self.act.is_set(merc.ACT_IS_NPC)
 
     def is_old_mob(self) -> bool:
@@ -460,7 +482,7 @@ class Living(
         PC) or a new-format index, TRUE otherwise. Stock never calls it."""
         if not self.is_npc():
             return False
-        template = instance.npc_templates.get(self.vnum)  # ty: ignore[missing-attribute] only an NPC gets here (is_npc() above): Npc sets vnum; a Pc would raise AttributeError, as before
+        template = instance.npc_templates.get(cast("Npc", self).vnum)  # Npc: is_npc() above (see Living.is_npc)
         if template is None:
             return False
         return not template.new_format
@@ -585,7 +607,7 @@ class Living(
             self.perm_hit = self.max_hit
             self.perm_mana = self.max_mana
             self.perm_move = self.max_move
-            self.last_level = game_utils.c_div(self.played, 3600)  # ty: ignore[missing-attribute] only a Pc gets here (is_npc() returned above): Pc sets played; an NPC would raise AttributeError, as before
+            self.last_level = game_utils.c_div(cast("Pc", self).played, 3600)  # Pc: is_npc() returned above (see Living.is_npc)
             if self.true_sex < 0 or self.true_sex > 2:
                 if 0 < self.sex < 3:
                     self.true_sex = self.sex
@@ -1029,18 +1051,18 @@ class Living(
         elif self.is_pc:
             if (
                 self.level < const.skill_table[sn].skill_level[self.guild.name]  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS); None raises AttributeError, as before
-                or sn not in self.learned  # ty: ignore[missing-attribute] only a Pc gets here (is_pc above): Pc sets learned; an NPC would raise AttributeError, as before
+                or sn not in cast("Pc", self).learned  # Pc: is_pc above (see Living.is_npc)
             ):
                 skill = 0
             else:
-                skill = self.learned[sn]  # ty: ignore[missing-attribute] only a Pc gets here (is_pc above): Pc sets learned; an NPC would raise AttributeError, as before
+                skill = cast("Pc", self).learned[sn]  # Pc: is_pc above (see Living.is_npc)
         else:  # mobiles */
             if const.skill_table[sn].spell_fun is not None:
                 skill = 40 + 2 * self.level
             elif sn == "sneak" or sn == "hide":
                 skill = self.level * 2 + 20
-            elif (sn == "dodge" and self.off_flags.is_set(merc.OFF_DODGE)) or (  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
-                sn == "parry" and self.off_flags.is_set(merc.OFF_PARRY)  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
+            elif (sn == "dodge" and cast("Npc", self).off_flags.is_set(merc.OFF_DODGE)) or (  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+                sn == "parry" and cast("Npc", self).off_flags.is_set(merc.OFF_PARRY)  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
             ):
                 skill = self.level * 2
             elif sn == "shield block":
@@ -1053,17 +1075,17 @@ class Living(
                 skill = 4 * self.level - 40
             elif sn == "hand to hand":
                 skill = 40 + 2 * self.level
-            elif sn == "trip" and self.off_flags.is_set(merc.OFF_TRIP):  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
+            elif sn == "trip" and cast("Npc", self).off_flags.is_set(merc.OFF_TRIP):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 10 + 3 * self.level
-            elif sn == "bash" and self.off_flags.is_set(merc.OFF_BASH):  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
+            elif sn == "bash" and cast("Npc", self).off_flags.is_set(merc.OFF_BASH):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 10 + 3 * self.level
             elif sn == "disarm" and (
-                self.off_flags.is_set(merc.OFF_DISARM)  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
+                cast("Npc", self).off_flags.is_set(merc.OFF_DISARM)  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 or self.act.is_set(merc.ACT_WARRIOR)
                 or self.act.is_set(merc.ACT_THIEF)
             ):
                 skill = 20 + 3 * self.level
-            elif sn == "berserk" and self.off_flags.is_set(merc.OFF_BERSERK):  # ty: ignore[missing-attribute] only an NPC gets here (the mobiles branch: is_pc is False): Npc sets off_flags; a Pc would raise AttributeError, as before
+            elif sn == "berserk" and cast("Npc", self).off_flags.is_set(merc.OFF_BERSERK):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 3 * self.level
             elif sn == "kick":
                 skill = 10 + 3 * self.level
@@ -1095,7 +1117,7 @@ class Living(
                 skill = game_utils.c_div(skill, 2)
             else:
                 skill = game_utils.c_div(2 * skill, 3)
-        if self.is_pc and self.condition[merc.COND_DRUNK] > 10:  # ty: ignore[missing-attribute] only a Pc gets here (is_pc first): Pc sets condition; an NPC would raise AttributeError, as before
+        if self.is_pc and cast("Pc", self).condition[merc.COND_DRUNK] > 10:  # Pc: is_pc first (see Living.is_npc)
             skill = game_utils.c_div(9 * skill, 10)
 
         return max(0, min(skill, 100))
@@ -1130,7 +1152,7 @@ class Living(
             if sn == -1:
                 skill = 3 * self.level
             else:
-                skill = self.learned.get(sn, 0)  # ty: ignore[missing-attribute] only a Pc gets here (is_npc() above): Pc sets learned; an NPC would raise AttributeError, as before
+                skill = cast("Pc", self).learned.get(sn, 0)  # Pc: is_npc() above (see Living.is_npc)
         return max(0, min(skill, 100))
 
     # deduct cost from a character */
