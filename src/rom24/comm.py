@@ -418,9 +418,11 @@ def _hold_overflow_closes():
     """Hold overflow closes until the block ends, then close each
     descriptor that overflowed in it, in descriptor-list order. The hold
     stays on while they close: a close that fills another listener (its
-    "$n has lost $s link.") holds that one for the next round, so no close
-    ever runs inside another. Each round closes at least one listed
-    descriptor, so the rounds end."""
+    "$n has lost $s link.") holds that one for the next round, so inside
+    a hold no close runs inside another. Three paths outside a hold still
+    close nested, as stock does: the input pass's lost-link close
+    (process_input), the output pass, and pyom.on_disconnect. Each round
+    closes at least one listed descriptor, so the rounds end."""
     global _overflow_hold
     _overflow_hold += 1
     try:

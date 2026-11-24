@@ -113,7 +113,7 @@ Every wave-4 Global Constraint carries over unchanged. They are copied here, the
   - *Kept as port design:*
     - a broken holder invariant raises, so it reaches Discord (item 18);
     - no GOD_DIR file (item 20);
-    - no 16 KB `add_buf` cap (item 22). The 32000-byte output close (item 31) was reversed by the owner on 2026-10-14: see the wave-6 line "Output cap".
+    - no 16 KB `add_buf` cap (item 22; reversed by the owner on 2026-11-23 for BUFFER-built text: Task 1b adds stock's 16384-character BUFFER cut with a logged error). The 32000-byte output close (item 31) was reversed by the owner on 2026-10-14: see the wave-6 line "Output cap".
   - *Network:*
     - stock line ends, and spaces are kept (item 29), with a stripped-password fallback;
     - stock's input flood kick, with backpressure (item 30);
