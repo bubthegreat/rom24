@@ -23,7 +23,6 @@ None left open.
 Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progress.md`) by script, minus the five closed or fixed in wave 6.
 
 - Task 4: game_utils.py:188,201 wrapper params named a/b; number_bits(width=)/dice(number=,size=) keyword calls would now fail (none today). Fix in the typing wave or name params.
-- Task 6: Tests 20 plant wrapper lives only in scratchpad; consider committing under tools/.
 
 ## Found in wave 7
 
