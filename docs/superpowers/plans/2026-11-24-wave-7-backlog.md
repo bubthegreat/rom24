@@ -43,6 +43,15 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
 
 ## Found in wave 7
 
+- **The command audit counts appends in any order** (Task 6 fix round 1, review finding 2b; `tools/difftest/step_lines.py:1389` `_list_name` and `:759` `_appended` scan `ast.walk(scope)`).
+  - It counts an `append` made after the loop that reads the list, an `append` made before the name is bound to a new list, and an `append` to a nested function's own list of the same name. It ignores `.clear()`. Each probe counts `murder` with no run typing it. None carries the gate today.
+  - Fix sketch: read appends through the flow pass. An `append` (or `extend`, `insert`, `clear`) on a name is a use of the binding that reaches it; count it only when that binding is the one that reaches the loop's read, and only when it comes before the read in statement order (or in the same loop). Skip a nested function that binds the name itself. Size: about 40 lines plus a test.
+- **A callback's parameters read as their defaults** (Task 6 fix round 1, review finding 2c; `tools/difftest/step_lines.py:1273` in `_arguments`: `missing = not calls or func in self._entries`).
+  - A function reached only as a callback (`keep(sweep, s)`, which calls `sweep(s, [])`) has no live callers, so the reader takes each parameter's default. With the `name is None` and `range` loop proofs, a loop the real call skips counts (`for c in (["x"] if chars is None else chars)`, `range(n)` with `n=3` but called with 0). None carries the gate today.
+  - Fix sketch: treat a parameter of a function that a callback reaches (it is in `_reachable` but has no callers and is not an entry) as unknown in `_binding_values` and `_param`. The reviewer's probe found no mortal entry lost that way. Size: about 10 lines plus a test.
+- **An exit through a call, and a lambda kept in a container** (Task 6 fix round 1, from the same review).
+  - A helper that always raises (or `sys.exit()`) ends the run, but the reader still counts the statements after the call. Fix sketch: mark a function whose every path ends in `raise` as never returning (`_may_end` on its body), and treat a call to it like a `raise` in `_may_end`. Size: about 20 lines plus a test.
+  - A lambda stored in a dict, a list or an attribute counts as passed on (`tools/difftest/step_lines.py:435` `_passed`), even when nothing calls it. Fix sketch: reach such a lambda only when the container or attribute is read and called. Size: about 25 lines plus a test.
 - **A list's elements come from every live `append`, also one in a part a run can skip** (Task 6; `tools/difftest/step_lines.py` `_list_name` and `_appended`).
   - The command audit reads a list's elements from every `append` in live code, also one in a branch of an `if` whose test it cannot decide. Such an `append` also shows that a loop over the list runs (the backlog's fix sketch for the loop shape allowed it).
   - So a word from a branch-only `append` can count when no run types it. The gate passes truly today: no mortal command is typed only that way.

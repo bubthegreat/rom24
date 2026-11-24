@@ -58,10 +58,14 @@ Which step calls count. A call counts only when all four hold:
   a dict's ``items``), a list with a live ``append``, a function that
   returns only such values, a ``range`` of numbers the reader knows to
   be positive, or an if-expression whose test it can decide (also
-  ``name is None``, when it knows every value the name can have). One
-  exception: a step line in a branch of an ``if`` statement whose test
-  the reader cannot decide counts its word when every branch types that
-  word (nested ``if`` statements the same way).
+  ``name is None``, when it knows every value the name can have). A
+  statement after one that can end its block early is skippable too: a
+  ``return``, ``raise``, ``break`` or ``continue`` in an ``if`` whose
+  test the reader cannot decide (or in a ``with``, ``try`` or
+  ``match``), a loop that holds a ``return`` or ``raise``, or a ``while
+  True`` loop with no ``break``. A step line in a branch the reader
+  cannot decide never counts, even when every branch types the same
+  word: each branch's words can come from other runs.
 
 How a line gives its word. A line is often built, not written out. The
 reader follows the common shapes: a string literal; ``+``, an f-string, a
@@ -85,24 +89,43 @@ later assignment replaces an earlier one, and a function reads a module
 name as the module's code leaves it. When more than one binding can
 reach the line (the branches of an ``if``, a loop that comes round, a
 name that a nested function or lambda reads from the function around
-it), a run gets one of them, so a word counts only when every one gives
-it the same way. After a loop, its target holds an element the reader
-does not pick, so it gives nothing.
+it), the name gives nothing, unless every one assigns the same constant:
+a run gets one of them, and each one can give values from many runs
+(every caller, every element), so no mix of them is safe. In the same
+way, a function's return value counts only when it has one live
+``return``. After a loop, its target holds an element the reader does
+not pick, so it gives nothing; inside a loop that can stop early (a
+``break``, ``return`` or ``raise`` in its body), the target gives
+nothing either.
 
 Text in docstrings and comments, login answers, and any string that never
 reaches a step are never read.
 
 A line it cannot follow gives no word. That can only make the gate fail.
 
-What the reader still does not see. It can count a word that no run
-types:
+What the reader still does not see. Each can count a word that no run
+types; none carries the gate today:
 
 - A list's elements: every live ``append`` gives one, also an ``append``
   in a part a run can skip (the skills sweep's ``skill_blocks`` appends a
   block only when one of its players knows the skill at that level), and
   such an ``append`` is enough to show that a loop over the list runs.
+- The order of appends: the reader scans the whole scope that binds the
+  list, so it counts an ``append`` made after the loop that reads the
+  list, one made before the name is bound to a new list, and one to a
+  nested function's own list of the same name; it ignores ``.clear()``.
+- A callback's defaults: a function that only a callback reaches has no
+  callers the reader can see, so it reads each parameter as its
+  default. Its loop proofs (``name is None``, ``range``) then hold for a
+  call the real caller makes with other values (``keep(sweep, s)``
+  calling ``sweep(s, [])``).
+- An exit through a call: a helper that always raises (or
+  ``sys.exit()``) ends the run, but the statements after the call still
+  count.
+- A lambda stored in a container or an attribute counts as passed on,
+  even when nothing calls it.
 
-The wave-7 backlog ("Found in wave 7") tracks it.
+The wave-7 backlog ("Found in wave 7") tracks them.
 """
 
 import pathlib
