@@ -333,7 +333,7 @@ def _write_to_descriptor(d, txt):
     (raw if raw is not None else d.send)(txt)
 
 
-OUTPUT_CAP = 32000  # stock comm.c write_to_buffer 1484: outsize stops at 32000
+OUTPUT_CAP = 32000  # stock comm.c write_to_buffer 1485: outsize stops at 32000
 
 # Above 0 while a line runs in the input pass or the update pass runs
 # (_hold_overflow_closes): an overflow then closes its descriptor when that
@@ -395,8 +395,8 @@ def write_to_buffer(d, txt, *args, **kwargs):
 
 
 def _overflow(d):
-    """Stock comm.c write_to_buffer 1484-1489: bug("Buffer overflow.
-    Closing.") and close_socket(d).
+    """Stock comm.c write_to_buffer 1485-1488: bug("Buffer overflow.
+    Closing.") (1487) and close_socket(d) (1488).
 
     - A descriptor that close_socket is closing already (its flush writes
       the pager line, comm.c 966-967 and 1223-1224) only loses the text.

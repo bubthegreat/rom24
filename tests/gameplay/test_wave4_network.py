@@ -723,7 +723,7 @@ def test_a_reply_flood_to_a_client_that_never_reads_stops_at_the_output_hold(net
     its waiting output is over OUTPUT_HOLD (64 KB). That only slows its
     input: nothing is closed. Telnet replies go out raw: they are never
     measured and never refused. Once queued, they do count toward the
-    next game text's 32000-character close (comm.c 1484)."""
+    next game text's 32000-character close (comm.c 1485)."""
     d, data = _flood_a_full_socket(net)
     most, idle, last = 0, 0, -1
     with _deadline(2.0):
@@ -784,7 +784,7 @@ def test_a_big_queue_to_a_fast_reader_does_not_freeze_the_loop(net, quiet_pulses
     _play(d, pc)
     d.sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 16384)
     line = "x" * 78 + "\r\n"
-    # write_to_buffer closes at 32000 (stock comm.c 1484); 16 MB goes in raw, as telnet replies do.
+    # write_to_buffer closes at 32000 (stock comm.c 1485); 16 MB goes in raw, as telnet replies do.
     d.queue_output(line * (16 * 1024 * 1024 // len(line)))
     d.send_pending = True
     stop = threading.Event()

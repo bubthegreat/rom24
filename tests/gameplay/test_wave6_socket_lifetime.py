@@ -213,7 +213,7 @@ def test_an_unlisted_lost_link_is_closed_at_the_next_poll(net, discord):
 
 def test_an_overflow_close_is_dropped_at_the_next_poll(net, discord, caplog):
     """Wave 6 Task 1: output that would reach 32000 characters closes
-    the descriptor (stock comm.c write_to_buffer 1484-1489). close_socket
+    the descriptor (stock comm.c write_to_buffer 1485-1488). close_socket
     takes it off the list and closes the socket, so the keep hook does not
     hold it: the next poll drops the client."""
     server, dial, poll_until, disconnects = net

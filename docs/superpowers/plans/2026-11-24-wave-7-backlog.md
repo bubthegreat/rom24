@@ -28,12 +28,6 @@ None left open.
 
 Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progress.md`) by script, minus the five closed or fixed in wave 6.
 
-- Task 1: hold reorders room/echo lines in an overflow pass (ruled above).
-- Task 1: comm.py:331 and test_wave4_network.py:785 cite comm.c 1484; the check is 1485, bug() 1487, close_socket 1488.
-- Task 1: report Concern 1 wrong — EAGAIN in socket_send is caught as socket.error, logs SEND error, deactivates, close_lost_socket saves (telnet.py:407-410, comm.py:182-184).
-- Task 1: no overflow test on a real OS socket; no test where a page_to_char page itself overflows.
-- Task 1b: DEPLOYMENT.md:204 "logs it once, when it fills" → once each time it fills (clear_buf resets state).
-- Task 1b: DEPLOYMENT.md:330 site list omits room-contents look, peek, note +.
 - Task 1d: test_wave6_output_caps_scenario.py:198 cites do_tell 900-911 (AFK branch is act_comm.c 876-890); :225 cites do_replay 264 clear_buf (it is 265).
 - Task 1d: output_caps.py:80 cites interp.c 305-344; `set` is at 298.
 - Task 1d: scenario.py:44 + report say unstall read is capped at STALL_READ_CAP in all; deadline is per connection (~2x60 s).
@@ -94,3 +88,14 @@ Copied from the wave-6 ledger (`.superpowers/sdd/2026-10-14-parity-wave-6/progre
   - Robustness 9's wrap starts inside `pyom()`. Python imports the whole engine first (pyom imports comm, and comm imports the rest). An error there (a bad engine file, or an import cycle) crashes before the wrap exists, with no Discord report. On k8s that is a silent crash loop. DEPLOYMENT.md section 3 says so.
   - A bad pack file is not in this group: `packs.load_pack_code` loads pack code inside `init_monitoring`, under the wrap, and reports each bad file itself.
   - Fix sketch: a small entry function in its own module that imports only `lifecycle` (it needs `notify` and `settings`, no engine) and then imports `rom24.pyom` inside a try that calls `lifecycle.on_boot_failure` and re-raises. Point the console script and `python -m` at it. Size: about 15 lines plus a test that a raising import is reported once.
+- **An overflow close of a paging descriptor drops stock's pager line** (Task 5; `src/rom24/comm.py` write_to_buffer's first check, `if getattr(d, "overflowed", False): return`, and close_socket's flush, `d.send("[[Hit Return to continue]]\n")`; test `tests/gameplay/test_wave7_output_minors.py` test_a_page_that_overflows_closes_the_link_when_the_line_ends).
+  - Stock close_socket flushes with process_output(d, FALSE) (comm.c 966-967). While d->showstr_point is set, that writes "[Hit Return to continue]\n\r" (1224-1225) before the buffer goes out. On an overflow close, it is set whenever the text that overflowed was a page (show_string clears it only after its write_to_buffer returns, 2403-2414), or whenever paged text was waiting.
+  - The port marks the descriptor overflowed first, so its flush's pager line goes to write_to_buffer and is dropped. Also, the port's close waits for the end of the line (the hold), and by then show_string has set showstr_point to None after the last page, so the port would not write it even without the drop.
+  - Only a client that is still reading sees the difference: one more line before the connection ends. No sweep covers it (output_caps closes at scroll 0).
+  - Stock writes the pager line only while it fits. Past the cap its close_socket calls itself without end; the port's `closing` check must keep dropping it there.
+  - Fix sketch: in `_overflow`, note `d.overflow_paged = _paging(d)` (the pager state at stock's close). In close_socket's flush, write the pager line when `_paging(d)` or that flag is set, measured as write_to_buffer measures text but past its `overflowed` check (a small `_queue_measured(d, text)` that both use). Size: about 15 lines plus tightening the test to stock's bytes.
+- **Three more stock capitalize() sites use str.capitalize** (Task 5; `src/packs/core/commands/do_group.py:35`, `src/packs/core/commands/do_guild.py:44` and `:47`, `src/packs/core/commands/do_exits.py:57`).
+  - Stock: act_comm.c 1721 `capitalize( PERS(gch, ch) )`, act_wiz.c 222 and 225 (the clan name), act_info.c 1355 (the direction name). Stock capitalize changes ASCII letters only; str.capitalize changes every letter, and makes "ß" into "Ss".
+  - Only do_group can differ: PERS gives a mob's short description, which `string` can set to any text, or an old pfile's name. Clan names and direction names are ASCII tables.
+  - Leave `src/rom24/handler_pc.py:62` (the pfile path, stock save.c 137) as it is: a new capitalize there would move an existing non-ASCII name's pfile.
+  - Fix sketch: use `game_utils.capitalize` at the three sites, with a do_group test whose member has a non-ASCII short description. Size: 4 lines plus a test.
