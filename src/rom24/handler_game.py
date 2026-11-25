@@ -5,7 +5,7 @@ __author__ = "syn"
 import copy
 import logging
 import re
-from typing import TYPE_CHECKING, Any, Literal, Self, cast, override
+from typing import TYPE_CHECKING, Any, Self, cast, override
 
 logger = logging.getLogger(__name__)
 
@@ -239,8 +239,8 @@ def _pronoun(code: str, ch: Living) -> str:
 def _act_code(
     code: str,
     ch: Living,
-    arg1: Items | str | Literal[0] | None,
-    arg2: Living | Items | str | Literal[0] | None,
+    arg1: Items | str | None,
+    arg2: Living | Items | str | None,
     to: Living,
 ) -> str:
     """The text for one $ code, as `to` sees it (stock act_new's switch)."""
@@ -285,8 +285,8 @@ def _act_code(
 def _act_buf(
     format: str,
     ch: Living,
-    arg1: Items | str | Literal[0] | None,
-    arg2: Living | Items | str | Literal[0] | None,
+    arg1: Items | str | None,
+    arg2: Living | Items | str | None,
     to: Living,
 ) -> str:
     """One recipient's text: a single pass over format, like stock act_new.
@@ -296,14 +296,14 @@ def _act_buf(
 
 
 # arg1 and arg2 are what stock act_new reads: arg1 is $t's text or $p's
-# object; arg2 is $N's character, $P's object, or $T's or $d's text. 0 is
-# stock's NULL, which some callers still pass, as stock does (fight.c 843,
-# act_obj.c 1782). A social's missing message is a None format.
+# object; arg2 is $N's character, $P's object, or $T's or $d's text. None
+# is stock's NULL: where stock passes 0, the port passes None (for example
+# fight.c 843, act_obj.c 1782). A social's missing message is a None format.
 def act(
     format: str | None,
     ch: Living | None,
-    arg1: Items | str | Literal[0] | None = None,
-    arg2: Living | Items | str | Literal[0] | None = None,
+    arg1: Items | str | None = None,
+    arg2: Living | Items | str | None = None,
     send_to: int = merc.TO_ROOM,
     min_pos: int = merc.POS_RESTING,
 ) -> None:
@@ -351,7 +351,7 @@ def act(
 def wiznet(
     string: str,
     ch: Living | None,
-    obj: Items | Literal[0] | None,  # act's arg1 ($p); 0 is stock's NULL (stock act_wiz.c 2272 passes it; the port's do_return passes None now, and Row 16 drops the 0)
+    obj: Items | None,  # act's arg1 ($p); None is stock's NULL (stock passes 0, for example act_wiz.c 2272)
     flag: int,
     flag_skip: int,
     min_level: int,
