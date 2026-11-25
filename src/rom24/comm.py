@@ -933,9 +933,13 @@ def close_lost_socket(d):
             # real time and in lockstep alike (pyom.on_disconnect).
             if getattr(d, "input_lost", False) and ch is not None and hasattr(ch, "timer"):
                 ch.timer = 0
-            # Stock save_char_obj returns at once for an NPC (save.c
-            # 111-112), so a switched immortal's drop saves nothing.
-            if ch is not None and not ch.is_npc() and d.is_connected(nanny.con_playing):
+            # Stock tests the state first (comm.c 742: d->connected ==
+            # CON_PLAYING), then save_char_obj returns at once for an NPC
+            # (save.c 111-112), so a switched immortal's drop saves
+            # nothing. At the password prompts d.character is a
+            # nanny.CharDummy, which has no is_npc: testing it first
+            # raised AttributeError there (wave 7 Task 13).
+            if ch is not None and d.is_connected(nanny.con_playing) and not ch.is_npc():
                 ch.save(force=True)
             _drop_output(d)
     finally:
