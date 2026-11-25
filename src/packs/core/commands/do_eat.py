@@ -43,7 +43,7 @@ def do_eat(ctx):
         if obj.value[3] != 0:
             # The food was poisoned!
             af = handler_game.AFFECT_DATA()
-            handler_game.act("$n chokes and gags.", ch, 0, 0, merc.TO_ROOM)
+            handler_game.act("$n chokes and gags.", ch, None, None, merc.TO_ROOM)  # stock act_obj.c 1316 passes 0, 0 (NULL)
             ch.send("You choke and gag.\n")
             af.where = merc.TO_AFFECTS
             af.type = "poison"
