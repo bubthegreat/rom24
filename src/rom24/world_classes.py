@@ -143,7 +143,9 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
 
     def to_json(self, outer_encoder=None):
         if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
+            # The codec instance.to_json passes in. json.JSONEncoder.default,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_encoder = instance.to_json
 
         tmp_dict = {}
         for k, v in self.__dict__.items():
@@ -160,7 +162,9 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
     @classmethod
     def from_json(cls, data, outer_decoder=None):
         if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
+            # The codec instance.from_json passes in. json.JSONDecoder.decode,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_decoder = instance.from_json
 
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
@@ -238,7 +242,9 @@ class ExtraDescrData:
 
     def to_json(self, outer_encoder=None):
         if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
+            # The codec instance.to_json passes in. json.JSONEncoder.default,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_encoder = instance.to_json
 
         tmp_dict = {}
         for k, v in self.__dict__.items():
@@ -253,7 +259,9 @@ class ExtraDescrData:
     @classmethod
     def from_json(cls, data, outer_decoder=None):
         if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
+            # The codec instance.from_json passes in. json.JSONDecoder.decode,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_decoder = instance.from_json
 
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
@@ -302,7 +310,9 @@ class Exit:
 
     def to_json(self, outer_encoder=None):
         if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
+            # The codec instance.to_json passes in. json.JSONEncoder.default,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_encoder = instance.to_json
 
         tmp_dict = {}
         for k, v in self.__dict__.items():
@@ -317,7 +327,9 @@ class Exit:
     @classmethod
     def from_json(cls, data, outer_decoder=None):
         if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
+            # The codec instance.from_json passes in. json.JSONDecoder.decode,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_decoder = instance.from_json
 
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
@@ -356,7 +368,9 @@ class Reset:
 
     def to_json(self, outer_encoder=None):
         if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
+            # The codec instance.to_json passes in. json.JSONEncoder.default,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_encoder = instance.to_json
 
         tmp_dict = {}
         for k, v in self.__dict__.items():
@@ -371,7 +385,9 @@ class Reset:
     @classmethod
     def from_json(cls, data, outer_decoder=None):
         if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
+            # The codec instance.from_json passes in. json.JSONDecoder.decode,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_decoder = instance.from_json
 
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
@@ -403,7 +419,9 @@ class Shop:
 
     def to_json(self, outer_encoder=None):
         if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
+            # The codec instance.to_json passes in. json.JSONEncoder.default,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_encoder = instance.to_json
 
         tmp_dict = {}
         for k, v in self.__dict__.items():
@@ -418,7 +436,9 @@ class Shop:
     @classmethod
     def from_json(cls, data, outer_decoder=None):
         if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
+            # The codec instance.from_json passes in. json.JSONDecoder.decode,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_decoder = instance.from_json
 
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
@@ -438,7 +458,9 @@ class Gen:
 
     def to_json(self, outer_encoder=None):
         if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
+            # The codec instance.to_json passes in. json.JSONEncoder.default,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_encoder = instance.to_json
 
         tmp_dict = {}
         for k, v in self.__dict__.items():
@@ -453,7 +475,9 @@ class Gen:
     @classmethod
     def from_json(cls, data, outer_decoder=None):
         if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
+            # The codec instance.from_json passes in. json.JSONDecoder.decode,
+            # taken unbound, raised TypeError (wave 7 Task 10).
+            outer_decoder = instance.from_json
 
         cls_name = "__class__/" + __name__ + "." + cls.__name__
         if cls_name in data:
