@@ -65,7 +65,10 @@ def do_scan(ctx):
     for depth in range(1, 4):
         pexit = scan_room.exit[door]
         if pexit:
-            scan_room = instance.rooms[pexit.to_room]
+            # Stock scan.c 89-90: scan_room = pExit->u1.to_room, NULL for an
+            # exit to no room. scan_list(NULL) returns, and the next pass
+            # reads NULL->exit (scan.c 87): past depth 3 the loop just ends.
+            scan_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
             scan_list(scan_room, ch, depth, door)
 
     return
