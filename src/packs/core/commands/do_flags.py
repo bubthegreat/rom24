@@ -121,6 +121,13 @@ def do_flags(ctx):
             new |= entry.bit
             continue
 
+        # Stock flags.c 223-239 still sets a marked npc bit that is not set
+        # yet, so `flag char <player> plr + npc` would make a Pc read as an
+        # NPC (merc.h 1217: PLR_IS_NPC "Don't EVER set"). The port refuses
+        # it; the bit stays as it was (Living.is_npc's invariant).
+        if not entry.settable and attr_name == "act" and entry.bit == merc.ACT_IS_NPC:
+            continue
+
         if marked & entry.bit:
             if op in ("=", "+"):
                 new |= entry.bit

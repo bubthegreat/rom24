@@ -504,12 +504,10 @@ class Living(
         - nanny.PfileView rejects a pfile whose act holds the bit.
         - The "npc" flag is not settable (act_flags.json, plr_flags.json),
           so do_flags never clears it from an Npc.
-        One way breaks it: do_flags, like stock do_flag (flags.c 215-232),
-        keeps a set bit that is not settable but still sets an unset one.
-        So an immortal's `flag char <player> plr + npc` gives a Pc the bit.
-        That Pc then reads Npc attributes and raises AttributeError, as it
-        did before the casts (a cast does nothing at run time; stock would
-        read the player's NULL pIndexData).
+        - do_flags never sets it on a Pc. Stock do_flag (flags.c 223-239)
+          sets an unset bit that is not settable, so stock's
+          `flag char <player> plr + npc` gives a Pc the bit; the port
+          refuses that one bit (wave 7 Task 15).
         """
         return self.act.is_set(merc.ACT_IS_NPC)
 
